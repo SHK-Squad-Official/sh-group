@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SH-Group Voice Chat Rooms</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#e9fbf3;color:#123}
+header{background:linear-gradient(135deg,#00d9a5,#00b8d9);color:#fff;padding:18px;text-align:center}
+header h1{margin:0;font-size:22px}header p{margin:4px 0 0;opacity:.9;font-size:13px}
+main{max-width:520px;margin:auto;padding:14px}
+.card{background:#fff;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 4px 18px #0001}
+input,button{width:100%;padding:13px;border-radius:12px;border:1px solid #cfe8dd;font-size:16px;margin:6px 0}
+button{background:#00c896;color:#fff;border:0;font-weight:700;cursor:pointer}
+button.alt{background:#fff;color:#00a67e;border:1px solid #00c896}
+button.danger{background:#ff5a5a}.row{display:flex;gap:8px}.row>*{flex:1}
+.room{cursor:pointer}.room b{font-size:17px}.muted{color:#678;font-size:13px}
+#roomView{display:none;background:linear-gradient(180deg,#123a5c,#0b6e6e 55%,#7a4a9e);min-height:100vh;color:#fff}
+#roomView main{padding-bottom:90px}
+.glass{background:#ffffff22;border:1px solid #ffffff33;border-radius:16px;padding:12px;margin:10px 0;backdrop-filter:blur(6px)}
+.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:center;margin:18px 0}
+.seat{cursor:pointer}.ava{width:62px;height:62px;margin:auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7dffcb,#009e6b);border:3px solid #ffd76a;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff}
+.seat.empty .ava{background:#ffffff33;border-color:#ffffff66}
+.seat.speaking .ava{box-shadow:0 0 0 6px #00ffcc88,0 0 24px #00ffcc}
+.seat small{display:block;margin-top:5px;text-shadow:0 1px 3px #000}
+.host{grid-column:2/4}.host .ava{width:76px;height:76px}
+#chat{height:220px;overflow:auto}
+.msg{background:#0006;border-radius:12px;padding:8px 10px;margin:6px 0;font-size:14px}
+.toolbar{position:fixed;left:0;right:0;bottom:0;background:#0009;padding:10px;display:flex;gap:8px;max-width:520px;margin:auto}
+.toolbar input{margin:0}.toolbar button{width:auto;margin:0;padding:12px 14px}
+#setup{display:none;background:#fff3cd;color:#664d03;padding:12px;border-radius:12px;margin:12px}
+.badge{background:#ffd76a;color:#553;border-radius:99px;padding:2px 8px;font-size:12px;font-weight:700}
+</style></head><body>
+<div id="homeView">
+<header><h1>SH-Group Voice Chat Rooms</h1><p>Devoloper By Shakib · Version 1.1</p></header>
+<div id="setup">⚠️ Age index.html e SUPABASE_ANON_KEY bosao, na hole login hobe na.</div>
+<main>
+<section class="card" id="loginCard">
+<h3>Login / New ID</h3>
+<input id="name" placeholder="Your name">
+<input id="mobile" placeholder="Mobile number" inputmode="tel">
+<button onclick="login()">Login</button>
+<p class="muted">Prothom bar nam+mobile dile notun ID hobe. ID 1 theke shuru.</p>
+</section>
+<section class="card" id="meCard" style="display:none">
+<div id="meInfo"></div>
+<div class="row"><button onclick="enterOwnRoom()">🏠 My Room</button>
+<button class="alt" onclick="logout()">Logout</button></div>
+</section>
+<h3>Rooms</h3><div id="rooms"></div>
+<button class="alt" onclick="loadRooms()">↻ Refresh Rooms</button>
+</main></div>
+
+<div id="roomView"><main>
+<div class="glass"><b id="roomName"></b><div class="muted" style="color:#dff" id="roomMeta"></div>
+<div id="announce"></div></div>
+<div class="seats" id="seats"></div>
+<div class="glass">Welcome to SH-Group! Respect each other and talk politely.</div>
+<div class="glass" id="chat"></div>
+<div class="row">
+<button onclick="toggleMute()" id="muteBtn">🎙️ Mic On</button>
+<button onclick="sendGift()">🎁 Gift 100</button>
+<button class="danger" onclick="leaveRoom()">Exit</button>
+</div>
+<p class="muted" style="color:#eafff5" id="voiceNote">Seat e bosle mic Allow dao, tarpor kotha bolo.</p>
+</main>
+<div class="toolbar"><input id="chatInput" placeholder="Say hi..." onkeydown="if(event.key==='Enter')sendChat()">
+<button onclick="sendChat()">Send</button></div>
+</div>
+<div id="audios"></div>
+
+<script>
+// ===== CONFIG: ekhane tumar Supabase anon public key bosao =====
+const SUPABASE_URL = "https://wnruelckvdcwhreykmio.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_YXKlX3xSXK4fW3yMUilBuw_2jeF4ohE";
+// ================================================================
+const configured = !SUPABASE_ANON_KEY.includes("PASTE_");
+if(!configured) document.getElementById('setup').style.display='block';
+const db = configured ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+let me = JSON.parse(localStorage.getItem('shg_me')||'null');
+let room=null, seats=[], profiles={}, timers=[], lastMsg=0, lastSignal=0;
+let localStream=null, peers={}, muted=false, mySeat=null;
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function needDb(){ if(!db){alert('Age index.html e SUPABASE_ANON_KEY bosao'); return false} return true }
+
+async function login(){
+  if(!needDb())return;
+  const name=document.getElementById('name').value.trim();
+  const mobile=document.getElementById('mobile').value.trim();
+  if(!name||!mobile)return alert('Nam ar mobile dao');
+  let {data} = await db.from('profiles').select('*').eq('mobile',mobile).maybeSingle();
+  if(!data){
+    const r=await db.from('profiles').insert({name,mobile}).select().single();
+    if(r.error)return alert(r.error.message); data=r.data;
+  }
+  me=data; localStorage.setItem('shg_me',JSON.stringify(me)); showMe(); loadRooms();
+}
+function logout(){me=null;localStorage.removeItem('shg_me');showMe()}
+function showMe(){
+  document.getElementById('loginCard').style.display=me?'none':'block';
+  document.getElementById('meCard').style.display=me?'block':'none';
+  if(me)document.getElementById('meInfo').innerHTML=
+    `<b>${esc(me.name)}</b> <span class="badge">ID: ${me.id}</span><div class="muted">🪙 ${Number(me.coins).toLocaleString()} coins</div>`;
+}
+async function loadRooms(){
+  if(!db)return;
+  const {data,error}=await db.from('rooms').select('*').order('id',{ascending:false}).limit(50);
+  if(error)return;
+  document.getElementById('rooms').innerHTML=(data||[]).map(r=>
+   `<div class="card room" onclick="enterRoom(${r.id})"><b>${esc(r.name)}</b>
+    <div class="muted">Room ID: ${r.id} · Owner ID: ${r.owner_id}</div>
+    <div>${esc(r.announcement)}</div></div>`).join('')||'<div class="card">Ekhono room nai. Login kore My Room e dhuko.</div>';
+}
+async function enterOwnRoom(){
+  if(!needDb()||!me)return alert('Age login koro');
+  let {data}=await db.from('rooms').select('*').eq('owner_id',me.id).maybeSingle();
+  if(!data){
+    const r=await db.from('rooms').insert({owner_id:me.id,name:me.name+"'s Room"}).select().single();
+    if(r.error)return alert(r.error.message); data=r.data;
+  }
+  enterRoom(data.id);
+}
+async function enterRoom(id){
+  if(!me)return alert('Age login koro');
+  const {data,error}=await db.from('rooms').select('*').eq('id',id).single();
+  if(error)return alert(error.message);
+  room=data; lastMsg=0; lastSignal=0;
+  document.getElementById('homeView').style.display='none';
+  document.getElementById('roomView').style.display='block';
+  document.getElementById('roomName').textContent=room.name;
+  document.getElementById('roomMeta').textContent='ID: '+room.id;
+  document.getElementById('announce').textContent='Announcement: '+room.announcement;
+  document.getElementById('chat').innerHTML='';
+  await refreshSeats(); await loadChat();
+  timers.push(setInterval(refreshSeats,2500));
+  timers.push(setInterval(loadChat,2500));
+  timers.push(setInterval(pollSignals,1500));
+}
+async function refreshSeats(){
+  const {data}=await db.from('seats').select('*').eq('room_id',room.id);
+  seats=data||[];
+  const ids=[...new Set(seats.map(s=>s.profile_id))];
+  if(ids.length){
+    const p=await db.from('profiles').select('*').in('id',ids);
+    (p.data||[]).forEach(x=>profiles[x.id]=x);
+  }
+  mySeat=seats.find(s=>s.profile_id===me.id)||null;
+  renderSeats(); syncPeers();
+}
+function renderSeats(){
+  let html='';
+  for(let i=0;i<=8;i++){
+    const s=seats.find(x=>x.seat_no===i);
+    const p=s?profiles[s.profile_id]:null;
+    html+=`<div class="seat ${i===0?'host':''} ${s?'':'empty'}" id="seat-${s?s.profile_id:''}" onclick="tapSeat(${i})">
+      <div class="ava">${s?esc((p?.name||'?')[0].toUpperCase()):'🎙️'}</div>
+      <small>${s?esc(p?.name||('ID '+s.profile_id))+(s.muted?' 🔇':''):(i===0?'Host':'No.'+i)}</small></div>`;
+  }
+  document.getElementById('seats').innerHTML=html;
+}
+async function tapSeat(no){
+  if(mySeat && mySeat.seat_no===no){
+    await db.from('seats').delete().eq('id',mySeat.id); stopVoice(); refreshSeats(); return;
+  }
+  if(seats.some(s=>s.seat_no===no))return alert('Ei seat e manush ache');
+  await db.from('seats').delete().eq('room_id',room.id).eq('profile_id',me.id);
+  const r=await db.from('seats').insert({room_id:room.id,profile_id:me.id,seat_no:no});
+  if(r.error)return alert(r.error.message);
+  await startMic(); refreshSeats();
+}
+async function loadChat(){
+  const {data}=await db.from('messages').select('*').eq('room_id',room.id).gt('id',lastMsg).order('id').limit(50);
+  (data||[]).forEach(m=>{lastMsg=Math.max(lastMsg,m.id);
+    const d=document.createElement('div');d.className='msg';
+    d.innerHTML=`<b>${esc(m.name)}:</b> ${esc(m.text)}`;
+    const c=document.getElementById('chat');c.appendChild(d);c.scrollTop=c.scrollHeight;});
+}
+async function sendChat(){
+  const i=document.getElementById('chatInput');const t=i.value.trim();if(!t)return;i.value='';
+  await db.from('messages').insert({room_id:room.id,profile_id:me.id,name:me.name,text:t});loadChat();
+}
+async function sendGift(){
+  if(me.coins<100)return alert('Coin nai');
+  me.coins-=100;localStorage.setItem('shg_me',JSON.stringify(me));
+  await db.from('profiles').update({coins:me.coins}).eq('id',me.id);
+  await db.from('messages').insert({room_id:room.id,profile_id:me.id,name:me.name,text:'🎁 Gift pathiyeche 100 coins'});
+  loadChat();
+}
+async function leaveRoom(){
+  timers.forEach(clearInterval);timers=[];
+  if(mySeat)await db.from('seats').delete().eq('id',mySeat.id);
+  stopVoice();room=null;
+  document.getElementById('roomView').style.display='none';
+  document.getElementById('homeView').style.display='block';
+  showMe();loadRooms();
+}
+// ---- Free WebRTC voice (peer to peer, no paid server) ----
+async function startMic(){
+  if(localStream)return true;
+  try{
+    localStream=await navigator.mediaDevices.getUserMedia({audio:true});
+    document.getElementById('voiceNote').textContent='Mic on ache. Kotha bolo.';
+    watchLevel(localStream,me.id); return true;
+  }catch(e){
+    document.getElementById('voiceNote').textContent='Mic Allow dao ni, tai awaz jabe na. Browser setting theke mic Allow koro.';
+    return false;
+  }
+}
+function watchLevel(stream,pid){
+  try{
+    const ctx=new AudioContext(),src=ctx.createMediaStreamSource(stream),an=ctx.createAnalyser();
+    an.fftSize=512;src.connect(an);const buf=new Uint8Array(an.frequencyBinCount);
+    setInterval(()=>{an.getByteFrequencyData(buf);
+      const v=buf.reduce((a,b)=>a+b,0)/buf.length;
+      const el=document.getElementById('seat-'+pid);
+      if(el)el.classList.toggle('speaking',v>18);},200);
+  }catch(e){}
+}
+async function toggleMute(){
+  muted=!muted;
+  if(localStream)localStream.getAudioTracks().forEach(t=>t.enabled=!muted);
+  document.getElementById('muteBtn').textContent=muted?'🔇 Mic Off':'🎙️ Mic On';
+  if(mySeat)await db.from('seats').update({muted}).eq('id',mySeat.id);
+}
+function stopVoice(){
+  Object.values(peers).forEach(p=>p.close());peers={};
+  if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null}
+  document.getElementById('audios').innerHTML='';
+}
+async function signal(to,type,payload){
+  await db.from('voice_signals').insert({room_id:room.id,sender_id:me.id,receiver_id:to,type,payload});
+}
+function makePeer(pid){
+  if(peers[pid])return peers[pid];
+  const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
+  peers[pid]=pc;
+  if(localStream)localStream.getTracks().forEach(t=>pc.addTrack(t,localStream));
+  pc.onicecandidate=e=>{if(e.candidate)signal(pid,'ice',e.candidate.toJSON())};
+  pc.ontrack=e=>{
+    let a=document.getElementById('audio-'+pid);
+    if(!a){a=document.createElement('audio');a.id='audio-'+pid;a.autoplay=true;
+      document.getElementById('audios').appendChild(a);}
+    a.srcObject=e.streams[0];a.play().catch(()=>{});
+    watchLevel(e.streams[0],pid);
+  };
+  return pc;
+}
+async function syncPeers(){
+  if(!room||!mySeat||!localStream)return;
+  for(const s of seats){
+    if(s.profile_id===me.id||peers[s.profile_id])continue;
+    if(me.id<s.profile_id){ // chhoto ID offer pathabe
+      const pc=makePeer(s.profile_id);
+      const offer=await pc.createOffer();await pc.setLocalDescription(offer);
+      signal(s.profile_id,'offer',offer);
+    }
+  }
+  for(const pid of Object.keys(peers)){
+    if(!seats.some(s=>s.profile_id==pid)){peers[pid].close();delete peers[pid]}
+  }
+}
+async function pollSignals(){
+  if(!room)return;
+  const {data}=await db.from('voice_signals').select('*')
+    .eq('room_id',room.id).eq('receiver_id',me.id).gt('id',lastSignal).order('id').limit(50);
+  for(const m of data||[]){
+    lastSignal=Math.max(lastSignal,m.id);
+    if(!localStream)await startMic();
+    const pc=makePeer(m.sender_id);
+    try{
+      if(m.type==='offer'){
+        await pc.setRemoteDescription(m.payload);
+        const ans=await pc.createAnswer();await pc.setLocalDescription(ans);
+        signal(m.sender_id,'answer',ans);
+      }else if(m.type==='answer'){await pc.setRemoteDescription(m.payload)}
+      else if(m.type==='ice'){await pc.addIceCandidate(m.payload)}
+    }catch(e){}
+  }
+}
+showMe();loadRooms();
+setInterval(loadRooms,15000);
+</script></body></html>
