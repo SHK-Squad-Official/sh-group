@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SH-Group Voice Chat Rooms</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#e9fbf3;color:#123;padding-bottom:76px}
+header{background:linear-gradient(135deg,#00d9a5,#00b8d9);color:#fff;padding:16px;text-align:center;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:21px}header p{margin:3px 0 0;opacity:.92;font-size:12px}
+main{max-width:560px;margin:auto;padding:12px}.card{background:#fff;border-radius:18px;padding:15px;margin:11px 0;box-shadow:0 4px 18px #0001}
+input,select,button{width:100%;padding:12px;border-radius:12px;border:1px solid #cfe8dd;font-size:15px;margin:5px 0;background:#fff}
+button{background:#00c896;color:#fff;border:0;font-weight:700;cursor:pointer}button.alt{background:#fff;color:#00a67e;border:1px solid #00c896}button.danger{background:#ff5a5a}button.gold{background:linear-gradient(135deg,#ffb300,#ff7a00)}
+.row{display:flex;gap:8px}.row>*{flex:1}.muted{color:#678;font-size:13px}.badge{background:#ffd76a;color:#553;border-radius:99px;padding:2px 8px;font-size:12px;font-weight:700}
+.tabs{display:flex;background:#fff;border-radius:99px;padding:4px;margin:10px 0}.tabs button{margin:0;background:transparent;color:#456}.tabs button.on{background:#00c896;color:#fff}
+.event{background:linear-gradient(120deg,#7b2ff7,#f107a3,#ff8a00);color:#fff;border-radius:18px;padding:18px;margin:11px 0;box-shadow:0 8px 24px #7b2ff755}
+.shortcuts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.short{background:#fff;border-radius:16px;padding:13px 4px;text-align:center;box-shadow:0 4px 14px #0001;cursor:pointer;font-weight:700}.short span{font-size:27px;display:block}
+.rooms{display:grid;grid-template-columns:1fr 1fr;gap:10px}.room{cursor:pointer;border:3px solid #ffd76a;background:linear-gradient(160deg,#123a5c,#0b6e6e);color:#fff;min-height:128px}.room b{font-size:16px}.room .muted{color:#dff}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;background:#fff;display:flex;max-width:560px;margin:auto;box-shadow:0 -3px 16px #0002;z-index:9}.bottomnav button{background:none;color:#567;margin:0;border-radius:0;padding:9px 2px;font-size:13px}.bottomnav button.on{color:#00a67e}.bottomnav span{display:block;font-size:21px}
+.menurow{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid #eef4f1;cursor:pointer;font-weight:600}.menurow .ic{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:21px;background:#e6fff5}.menurow em{margin-left:auto;color:#9ab;font-style:normal}
+#roomView{display:none;position:fixed;inset:0;overflow:auto;background:linear-gradient(180deg,#123a5c,#0b6e6e 55%,#7a4a9e);color:#fff;z-index:20;padding-bottom:84px}
+.glass{background:#ffffff22;border:1px solid #ffffff33;border-radius:16px;padding:12px;margin:10px 0;backdrop-filter:blur(6px)}
+.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;text-align:center;margin:16px 0}.seat{cursor:pointer}.ava{width:60px;height:60px;margin:auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7dffcb,#009e6b);border:3px solid #ffd76a;display:flex;align-items:center;justify-content:center;font-size:25px;color:#fff}.seat.empty .ava{background:#ffffff33;border-color:#ffffff66}.seat.speaking .ava{box-shadow:0 0 0 6px #00ffcc88,0 0 24px #00ffcc}.seat small{display:block;margin-top:5px;text-shadow:0 1px 3px #000}.host{grid-column:2/4}.host .ava{width:76px;height:76px}
+#chat{height:210px;overflow:auto}.msg{background:#0006;border-radius:12px;padding:8px 10px;margin:6px 0;font-size:14px}
+.toolbar{position:fixed;left:0;right:0;bottom:0;background:#0009;padding:9px;display:flex;gap:7px;max-width:560px;margin:auto;z-index:21}.toolbar input{margin:0}.toolbar button{width:auto;margin:0;padding:11px 13px}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:40;align-items:center;justify-content:center;padding:14px}.sheet{background:#fff;color:#123;border-radius:22px;max-width:540px;width:100%;max-height:90vh;overflow:auto;padding:17px}.sheet h3{margin:2px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.tile{border:2px solid #ffe1a8;background:linear-gradient(160deg,#fff8e6,#ffe9f4);border-radius:15px;padding:11px 3px;text-align:center;cursor:pointer;font-weight:700;font-size:13px}.tile span{font-size:29px;display:block}.tile.sel{border-color:#ff7a00;box-shadow:0 0 0 3px #ffb30066}.tile.lit{background:linear-gradient(160deg,#fff176,#ff9800);transform:scale(1.07)}
+.chips{display:flex;gap:7px;flex-wrap:wrap}.chips button{width:auto;padding:9px 13px;background:#eef7f3;color:#087}.chips button.on{background:#ff7a00;color:#fff}
+.reels{display:flex;gap:10px;justify-content:center;font-size:52px;background:linear-gradient(160deg,#4a148c,#c2185b);border:4px solid gold;border-radius:18px;padding:18px;margin:12px 0}
+#setup{display:none;background:#fff3cd;color:#664d03;padding:12px;border-radius:12px;margin:12px}.coin{color:#e65100;font-weight:800}.svip{background:#111;color:#ffd76a}
+@media(max-width:420px){.rooms{grid-template-columns:1fr 1fr}.grid{grid-template-columns:repeat(4,1fr)}}
+</style></head><body>
+<div id="homeView">
+<header><h1>SH-Group Voice Chat Rooms</h1><p>Devoloper By Shakib · Version 1.1</p></header>
+<div id="setup">⚠️ Age index.html e Publishable key bosao, na hole login hobe na.</div>
+<main>
+<section class="card" id="loginCard">
+<h3 data-t="login">Gmail diye Login</h3>
+<button onclick="googleLogin()" style="background:#fff;color:#222;border:1px solid #ddd;font-size:17px">G &nbsp;Continue with Google</button>
+<p class="muted" style="text-align:center">Mobile number lagbe na. Gmail diye dhuklei nijer room paba.</p>
+<hr style="border:0;border-top:1px solid #eef4f1;margin:14px 0">
+<input id="name" placeholder="Your name"><input id="gmail" placeholder="Your Gmail" inputmode="email" autocomplete="email">
+<button class="alt" onclick="login()" data-t="loginBtn">Gmail diye Login (Test)</button>
+<div class="row"><button class="alt" onclick="social('Facebook')">f Facebook</button></div>
+<p class="muted" data-t="loginNote">Google button asol Gmail login. Nicher ta test login, Google provider on na thakle kaj korbe. Password ekhane diba na.</p>
+</section>
+
+<div id="appPages" style="display:none">
+<section id="page-home">
+<div class="event" id="eventBanner" onclick="openEvents()"><b>🔴 LIVE EVENT</b><h2 style="margin:6px 0" id="eventTitle">Family Honor Week</h2><div id="eventSub">Gift pathao, ranking e upore utho!</div></div>
+<div class="shortcuts">
+<div class="short" onclick="openRanking()"><span>🏆</span>Ranking</div>
+<div class="short" onclick="openFamily()"><span>👨‍👩‍👧</span>Family</div>
+<div class="short" onclick="openCP()"><span>💞</span>CP/Friend</div>
+</div>
+<div class="tabs"><button id="tabMine" onclick="setHomeTab('mine')">Mine</button><button id="tabPopular" class="on" onclick="setHomeTab('popular')">Popular</button></div>
+<div id="mineBox" style="display:none"></div>
+<h3 data-t="rooms">Rooms</h3><div class="rooms" id="rooms"></div>
+<button class="alt" onclick="loadRooms()">↻ Refresh Rooms</button>
+<button class="gold" onclick="dailyCheckin()">🎁 Daily Check-in</button>
+</section>
+
+<section id="page-message" style="display:none">
+<div class="card"><h3>Message</h3>
+<div class="menurow" onclick="note('Notifications')"><div class="ic">🔔</div>Notifications<em>›</em></div>
+<div class="menurow" onclick="openEvents()"><div class="ic">🚩</div>Event <span class="badge">LIVE</span><em>›</em></div>
+<div class="menurow" onclick="openFamily()"><div class="ic">👨‍👩‍👧</div>Family<em>›</em></div>
+<div class="menurow" onclick="note('Feedback')"><div class="ic">💬</div>Feedback<em>›</em></div>
+<div class="menurow" onclick="note('Say Hi')"><div class="ic">👋</div>Say Hi<em>›</em></div>
+<p class="muted">Room chat room er vitore live cholbe.</p></div>
+</section>
+
+<section id="page-me" style="display:none">
+<div class="card" id="meInfo"></div>
+<div class="card">
+<div class="menurow" onclick="openWallet()"><div class="ic">👛</div>Wallet<em id="walletCoins"></em></div>
+<div class="menurow" onclick="openInvite()"><div class="ic">✉️</div>Invite Friends <span class="badge">Earn Coins</span><em>›</em></div>
+<div class="menurow" onclick="openSVIP()"><div class="ic">👑</div>SVIP<em id="svipNow"></em></div>
+<div class="menurow" onclick="openMedal()"><div class="ic">🏅</div>Medal<em>›</em></div>
+<div class="menurow" onclick="openLevel()"><div class="ic">📈</div>Level<em id="levelNow"></em></div>
+<div class="menurow" onclick="openCP()"><div class="ic">💞</div>CP/Friend<em>›</em></div>
+<div class="menurow" onclick="openFamily()"><div class="ic">👨‍👩‍👧</div>Family<em>›</em></div>
+<div class="menurow" onclick="openStore()"><div class="ic">🛍️</div>Store / My Items<em>›</em></div>
+<div class="menurow" onclick="openSettings()"><div class="ic">⚙️</div>Settings<em>›</em></div>
+</div>
+<button class="danger" onclick="logout()">Logout</button>
+</section>
+</div>
+</main>
+<nav class="bottomnav" id="bottomNav" style="display:none">
+<button id="nav-home" class="on" onclick="showPage('home')"><span>🏠</span>Home</button>
+<button id="nav-message" onclick="showPage('message')"><span>💬</span>Message</button>
+<button id="nav-me" onclick="showPage('me')"><span>👤</span>Me</button>
+</nav></div>
+
+<div id="roomView"><main>
+<div class="glass"><b id="roomName"></b> <span class="badge" id="roomMeta"></span>
+<div id="announce"></div><div class="muted" style="color:#dff">🏆 Contribution: <span id="contrib">0</span> coins</div></div>
+<div class="seats" id="seats"></div>
+<div class="glass">Welcome to SH-Group! Respect each other and talk politely.</div>
+<div class="glass" id="chat"></div>
+<div class="row"><button onclick="toggleMute()" id="muteBtn">🎙️ Mic On</button><button onclick="openGifts()">🎁 Gift</button><button onclick="openGames()">🎮 Games</button></div>
+<div class="row"><button class="gold" onclick="openLuckyBag()">🧧 Lucky Bag</button><button class="alt" onclick="shareRoom()">↗ Share</button><button class="danger" onclick="leaveRoom()">Exit</button></div>
+<p class="muted" style="color:#eafff5" id="voiceNote">Seat e bosle mic Allow dao, tarpor kotha bolo.</p>
+</main><div class="toolbar"><input id="chatInput" placeholder="Say hi..." onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">Send</button></div></div>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet" id="sheet"></div></div>
+<div id="audios"></div>
+
+<script>
+// ===== CONFIG: Publishable key ekhane bosao (secret key na) =====
+const SUPABASE_URL = "https://wnruelckvdcwhreykmio.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_YXKlX3xSXK4fW3yMUilBuw_2jeF4ohE";
+// ================================================================
+const configured=!SUPABASE_ANON_KEY.includes("PASTE_");
+if(!configured)document.getElementById('setup').style.display='block';
+const db=configured?supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+let me=JSON.parse(localStorage.getItem('shg_me')||'null');
+let lang=localStorage.getItem('shg_lang')||'en';
+let room=null,seats=[],profiles={},timers=[],lastMsg=0,lastSignal=0,localStream=null,peers={},muted=false,mySeat=null,contrib=0;
+let extra=JSON.parse(localStorage.getItem('shg_extra')||'{"svip":0,"level":1,"todayWin":0,"family":"","cp":"","items":[]}');
+const T={en:{login:'Gmail diye Login',loginBtn:'Gmail diye Login (Test)',loginNote:'Google button asol Gmail login. Password ekhane diba na.',rooms:'Rooms'},bn:{login:'Gmail দিয়ে লগইন',loginBtn:'Gmail দিয়ে লগইন (Test)',loginNote:'Google বাটন আসল Gmail লগইন। পাসওয়ার্ড এখানে দিবা না।',rooms:'রুম'}};
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmt(n){return Number(n||0).toLocaleString()}
+function needDb(){if(!db){alert('Age index.html e Publishable key bosao');return false}return true}
+function saveExtra(){localStorage.setItem('shg_extra',JSON.stringify(extra))}
+function saveMe(){localStorage.setItem('shg_me',JSON.stringify(me));renderMe()}
+async function syncCoins(){if(db&&me)await db.from('profiles').update({coins:me.coins}).eq('id',me.id)}
+function applyLang(){document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[lang][e.dataset.t]||e.textContent)}
+function social(x){alert(x+' login ekhono connect hoy ni. Gmail diye login koro.')}
+function note(x){alert(x+': ekhono notun message nai.')}
+async function profileForGmail(name,gmail){
+ gmail=String(gmail||'').trim().toLowerCase();
+ if(!gmail.includes('@'))throw new Error('Thik Gmail dao');
+ let {data,error}=await db.from('profiles').select('*').eq('mobile',gmail).maybeSingle();
+ if(error)throw error;
+ if(!data){const r=await db.from('profiles').insert({name:name||gmail.split('@')[0],mobile:gmail}).select().single();if(r.error)throw r.error;data=r.data}
+ return data;
+}
+async function afterLogin(){saveMe();showApp();await ensureOwnRoom();loadRooms()}
+async function login(){
+ if(!needDb())return;
+ const name=document.getElementById('name').value.trim(),gmail=document.getElementById('gmail').value.trim();
+ if(!name||!gmail)return alert('Nam ar Gmail dao. Mobile number lagbe na.');
+ try{me=await profileForGmail(name,gmail);await afterLogin()}catch(e){alert(e.message+'\nSupabase SQL Editor e permission grant code Run koro.')}
+}
+async function googleLogin(){
+ if(!needDb())return;
+ const {error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
+ if(error)alert('Google login ekhono Supabase e on hoy ni. Niche nam+Gmail diye test login koro.\n'+error.message);
+}
+async function checkGoogleSession(){
+ if(!db||me)return;
+ try{const {data}=await db.auth.getSession();const u=data&&data.session&&data.session.user;
+  if(u&&u.email){me=await profileForGmail(u.user_metadata?.full_name||u.user_metadata?.name||'',u.email);await afterLogin()}}catch(e){}
+}
+let ownRoom=null;
+async function ensureOwnRoom(){
+ if(!db||!me)return null;
+ let {data}=await db.from('rooms').select('*').eq('owner_id',me.id).maybeSingle();
+ if(!data){const r=await db.from('rooms').insert({owner_id:me.id,name:me.name+"'s Room"}).select().single();if(!r.error)data=r.data}
+ ownRoom=data;renderMe();return data;
+}
+async function logout(){try{if(db)await db.auth.signOut()}catch(e){}me=null;localStorage.removeItem('shg_me');location.reload()}
+function showApp(){
+ document.getElementById('loginCard').style.display=me?'none':'block';
+ document.getElementById('appPages').style.display=me?'block':'none';
+ document.getElementById('bottomNav').style.display=me?'flex':'none';renderMe();
+}
+function renderMe(){
+ if(!me)return;
+ document.getElementById('meInfo').innerHTML=`<div style="display:flex;gap:13px;align-items:center"><div class="ava">${esc(me.name[0].toUpperCase())}</div><div><b style="font-size:20px">${esc(me.name)}</b> ${extra.svip?'<span class="badge">SVIP'+extra.svip+'</span>':''}<div class="muted">ID: ${me.id} · Lv.${extra.level}</div><div class="coin">🪙 ${fmt(me.coins)} coins</div></div></div><div class="row"><button onclick="enterOwnRoom()">🏠 My Room</button><button class="alt" onclick="openWallet()">Wallet</button></div>`;
+ document.getElementById('walletCoins').textContent='🪙 '+fmt(me.coins);
+ document.getElementById('svipNow').textContent=extra.svip?'SVIP'+extra.svip:'›';
+ document.getElementById('levelNow').textContent='Lv.'+extra.level;
+ document.getElementById('mineBox').innerHTML=`<div class="card"><b>🏠 Amar Room</b><p class="muted">Ekbar banale sob somoy thakbe.</p><button onclick="enterOwnRoom()">Nijer Room e Jao</button></div>`;
+}
+function showPage(p){['home','message','me'].forEach(x=>{document.getElementById('page-'+x).style.display=x===p?'block':'none';document.getElementById('nav-'+x).classList.toggle('on',x===p)});window.scrollTo(0,0)}
+function setHomeTab(t){document.getElementById('tabMine').classList.toggle('on',t==='mine');document.getElementById('tabPopular').classList.toggle('on',t==='popular');document.getElementById('mineBox').style.display=t==='mine'?'block':'none';document.getElementById('rooms').style.display=t==='popular'?'grid':'none'}
+async function loadRooms(){
+ if(!db)return;const {data,error}=await db.from('rooms').select('*').order('id',{ascending:false}).limit(50);if(error)return;
+ document.getElementById('rooms').innerHTML=(data||[]).map(r=>`<div class="card room" onclick="enterRoom(${r.id})"><div style="font-size:34px">🎙️</div><b>🇧🇩 ${esc(r.name)}</b><div class="muted">Room ID: ${r.id}</div><div>${esc(r.announcement)}</div></div>`).join('')||'<div class="card">Ekhono room nai. My Room e dhuko.</div>';
+}
+async function enterOwnRoom(){
+ if(!needDb()||!me)return alert('Age Gmail diye login koro');
+ const data=ownRoom||await ensureOwnRoom();
+ if(!data)return alert('Room banano jay ni, abar try koro');
+ enterRoom(data.id);
+}
+async function enterRoom(id){
+ if(!me)return alert('Age login koro');
+ const {data,error}=await db.from('rooms').select('*').eq('id',id).single();if(error)return alert(error.message);
+ room=data;lastMsg=0;lastSignal=0;contrib=0;document.getElementById('contrib').textContent='0';
+ document.getElementById('roomView').style.display='block';
+ document.getElementById('roomName').textContent=room.name;document.getElementById('roomMeta').textContent='ID: '+room.id;
+ document.getElementById('announce').textContent='Announcement: '+room.announcement;document.getElementById('chat').innerHTML='';
+ await refreshSeats();await loadChat();
+ timers.push(setInterval(refreshSeats,2500),setInterval(loadChat,2500),setInterval(pollSignals,1500));
+}
+async function refreshSeats(){
+ if(!room)return;const {data}=await db.from('seats').select('*').eq('room_id',room.id);seats=data||[];
+ const ids=[...new Set(seats.map(s=>s.profile_id))];
+ if(ids.length){const p=await db.from('profiles').select('*').in('id',ids);(p.data||[]).forEach(x=>profiles[x.id]=x)}
+ mySeat=seats.find(s=>s.profile_id===me.id)||null;renderSeats();syncPeers();
+}
+function renderSeats(){
+ let h='';for(let i=0;i<=8;i++){const s=seats.find(x=>x.seat_no===i),p=s?profiles[s.profile_id]:null;
+ h+=`<div class="seat ${i===0?'host':''} ${s?'':'empty'}" id="seat-${s?s.profile_id:''}" onclick="tapSeat(${i})"><div class="ava">${s?esc((p?.name||'?')[0].toUpperCase()):'🎙️'}</div><small>${s?esc(p?.name||('ID '+s.profile_id))+(s.muted?' 🔇':''):(i===0?'Host':'No.'+i)}</small></div>`}
+ document.getElementById('seats').innerHTML=h;
+}
+async function tapSeat(no){
+ if(mySeat&&mySeat.seat_no===no){await db.from('seats').delete().eq('id',mySeat.id);stopVoice();refreshSeats();return}
+ if(seats.some(s=>s.seat_no===no))return alert('Ei seat e manush ache');
+ await db.from('seats').delete().eq('room_id',room.id).eq('profile_id',me.id);
+ const r=await db.from('seats').insert({room_id:room.id,profile_id:me.id,seat_no:no});if(r.error)return alert(r.error.message);
+ await startMic();refreshSeats();
+}
+async function loadChat(){
+ if(!room)return;const {data}=await db.from('messages').select('*').eq('room_id',room.id).gt('id',lastMsg).order('id').limit(50);
+ (data||[]).forEach(m=>{lastMsg=Math.max(lastMsg,m.id);const d=document.createElement('div');d.className='msg';d.innerHTML=`<b>${esc(m.name)}:</b> ${esc(m.text)}`;const c=document.getElementById('chat');c.appendChild(d);c.scrollTop=c.scrollHeight});
+}
+async function roomSay(text){await db.from('messages').insert({room_id:room.id,profile_id:me.id,name:me.name,text});loadChat()}
+async function sendChat(){const i=document.getElementById('chatInput'),t=i.value.trim();if(!t)return;i.value='';roomSay(t)}
+function shareRoom(){const t='SH-Group Room ID: '+room.id+'\n'+location.href;if(navigator.share)navigator.share({title:'SH-Group',text:t,url:location.href});else{navigator.clipboard&&navigator.clipboard.writeText(t);alert('Room link copy hoyeche')}}
+async function leaveRoom(){timers.forEach(clearInterval);timers=[];if(mySeat)await db.from('seats').delete().eq('id',mySeat.id);stopVoice();room=null;document.getElementById('roomView').style.display='none';renderMe();loadRooms()}
+// Modal helpers
+function openModal(html){document.getElementById('sheet').innerHTML=html+'<button class="alt" onclick="closeModal()">Close</button>';document.getElementById('modal').style.display='flex'}
+function closeModal(){document.getElementById('modal').style.display='none'}
+async function spend(amount,label){
+ if(me.coins<amount){alert('Coin kom ache. Wallet theke recharge koro.');return false}
+ me.coins-=amount;saveMe();syncCoins();return true;
+}
+async function earn(amount){me.coins+=amount;extra.todayWin+=amount;saveMe();saveExtra();syncCoins()}
+// Gifts / Lucky Bag
+const GIFTS=[['🌹','Rose',100],['🍦','Ice Cream',500],['🎂','Cake',1000],['🚗','Car',50000],['🦌','Deer',100000],['👑','Crown',500000],['🏰','Castle',1000000],['💎','Diamond',2000000]];
+function openGifts(){openModal(`<h3>🎁 Gift</h3><p class="coin">🪙 ${fmt(me.coins)}</p><div class="grid">${GIFTS.map((g,i)=>`<div class="tile" onclick="sendGift(${i})"><span>${g[0]}</span>${g[1]}<br><small>${fmt(g[2])}</small></div>`).join('')}</div>`)}
+async function sendGift(i){const g=GIFTS[i];if(!await spend(g[2]))return;contrib+=g[2];document.getElementById('contrib').textContent=fmt(contrib);closeModal();roomSay(`🎁 ${g[0]} ${g[1]} gift pathiyeche ${fmt(g[2])} coins`)}
+function openLuckyBag(){openModal(`<h3>🧧 Lucky Bag</h3><p>Bag dile room er sobai tap kore coin pete parbe.</p>${[300000,600000,1500000,3000000].map(a=>`<button class="gold" onclick="dropBag(${a})">🧧 ${fmt(a)} coins</button>`).join('')}`)}
+async function dropBag(a){if(!await spend(a))return;closeModal();roomSay(`🧧 Lucky Bag diyeche ${fmt(a)} coins! Sobai ready thako!`);setTimeout(()=>{const win=Math.floor(a/10);earn(win);alert('🧧 Tumi Lucky Bag theke '+fmt(win)+' coins pele!')},2500)}
+// Games
+let bet=10000,selectedFood=0,gameBusy=false;
+const FOODS=[['🍎','Apple',5],['🍋','Lemon',5],['🍓','Strawberry',5],['🥭','Mango',5],['🐟','Fish',10],['🍔','Burger',15],['🍕','Pizza',25],['🍗','Chicken',45]];
+const FRUITS=[['🍊','Orange',5],['🍋','Lemon',5],['🍇','Grapes',5],['🍒','Cherry',5],['🍓','Strawberry',45],['🥭','Mango',25],['🍉','Watermelon',15],['🍎','Apple',10]];
+function chips(){return `<div class="chips">${[10000,50000,100000,500000,1000000,5000000].map(c=>`<button class="${bet===c?'on':''}" onclick="bet=${c};openGames(currentGame)">${c>=1000000?(c/1000000)+'M':(c/1000)+'K'}</button>`).join('')}</div>`}
+let currentGame='greedy';
+function openGames(g='greedy'){
+ currentGame=g;const items=g==='fruit'?FRUITS:FOODS;
+ let body='';
+ if(g==='slot')body=`<div class="reels" id="reels">🍒 🍋 7️⃣</div><button class="gold" onclick="spinSlot()">SPIN</button>`;
+ else body=`<div class="grid" id="wheel">${items.map((f,i)=>`<div class="tile ${selectedFood===i?'sel':''}" id="tile${i}" onclick="selectedFood=${i};openGames('${g}')"><span>${f[0]}</span>${f[1]}<br>x${f[2]}</div>`).join('')}</div><button class="gold" onclick="playWheel('${g}')">▶ Bet & Play</button>`;
+ openModal(`<h3>🎮 Lucky Games</h3><p class="coin">🪙 ${fmt(me.coins)} · TODAY'S WIN ${fmt(extra.todayWin)}</p>
+ <div class="tabs"><button class="${g==='greedy'?'on':''}" onclick="openGames('greedy')">Greedy</button><button class="${g==='fruit'?'on':''}" onclick="openGames('fruit')">Lucky Fruit</button><button class="${g==='slot'?'on':''}" onclick="openGames('slot')">777</button></div>
+ ${chips()}${body}<p class="muted">Bet dile coin sathe sathe katbe.</p>`);
+}
+async function playWheel(g){
+ if(gameBusy)return;const items=g==='fruit'?FRUITS:FOODS;
+ if(!await spend(bet))return;gameBusy=true;
+ let i=0;const iv=setInterval(()=>{document.querySelectorAll('#wheel .tile').forEach(e=>e.classList.remove('lit'));const el=document.getElementById('tile'+(i%8));if(el)el.classList.add('lit');i++},130);
+ setTimeout(async()=>{clearInterval(iv);const win=Math.floor(Math.random()*8);
+  document.querySelectorAll('#wheel .tile').forEach(e=>e.classList.remove('lit'));
+  const el=document.getElementById('tile'+win);if(el)el.classList.add('lit');gameBusy=false;
+  if(win===selectedFood){const prize=bet*items[win][2];await earn(prize);alert('🎉 '+items[win][0]+' '+items[win][1]+' hit! Tumi '+fmt(prize)+' coins pele!')}
+  else alert(items[win][0]+' '+items[win][1]+' hit hoyeche. Abar try koro.');
+  openGames(g);
+ },2600);
+}
+async function spinSlot(){
+ if(gameBusy||!await spend(bet))return;gameBusy=true;
+ const sym=['🍒','🍋','🍇','🍉','💎','🔔','7️⃣'];let n=0;
+ const iv=setInterval(()=>{document.getElementById('reels').textContent=[0,1,2].map(()=>sym[Math.floor(Math.random()*sym.length)]).join(' ');n++},120);
+ setTimeout(async()=>{clearInterval(iv);gameBusy=false;
+  const r=[0,1,2].map(()=>sym[Math.floor(Math.random()*sym.length)]);
+  document.getElementById('reels').textContent=r.join(' ');
+  let mult=0;if(r[0]===r[1]&&r[1]===r[2])mult=r[0]==='7️⃣'?200:r[0]==='🔔'?60:r[0]==='💎'?20:10;
+  else if(r[0]==='🍒'&&r[1]==='🍒')mult=6;
+  if(mult){const prize=bet*mult;await earn(prize);alert('🎉 BIG WIN '+fmt(prize)+' coins!')}else alert('Win hoy ni, abar try koro.');
+ },1800);
+}
+// Wallet / SVIP / profile panels
+function openWallet(){openModal(`<h3>👛 Wallet</h3><div class="card" style="background:linear-gradient(135deg,#ff9800,#ff5722);color:#fff"><b>My Coins</b><h2>🪙 ${fmt(me.coins)}</h2><small>1,000 coins = 1 BDT</small></div>
+${[[100000,100],[500000,500],[1000000,1000],[5000000,5000]].map(p=>`<button class="alt" onclick="recharge(${p[0]},${p[1]})">🪙 ${fmt(p[0])} — ৳${fmt(p[1])}</button>`).join('')}
+<p class="muted">bKash / Nagad / Bank Card / Google Play Card — ekhon test system, asol taka connect hoy ni.</p>`)}
+async function recharge(coins,bdt){if(confirm('Test recharge: ৳'+bdt+' diye '+fmt(coins)+' coins niba?')){await earn(coins);openWallet();alert('Coins jog hoyeche (test).')}}
+function openSVIP(){
+ const prices=[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000];
+ openModal(`<h3>👑 SVIP 1–9</h3><p class="coin">🪙 ${fmt(me.coins)} · Ekhon: ${extra.svip?'SVIP'+extra.svip:'SVIP nai'}</p>`+
+ prices.map((p,i)=>`<button class="${extra.svip===i+1?'gold':'alt'}" onclick="buySVIP(${i+1},${p})">SVIP${i+1} — ${fmt(p)} coins</button>`).join('')+
+ `<p class="muted">Badge, entry effect, name colour, visitor list soho subidha barbe.</p>`);
+}
+async function buySVIP(lv,price){if(extra.svip>=lv)return alert('Ei SVIP already ache');if(!await spend(price))return;extra.svip=lv;saveExtra();renderMe();openSVIP();alert('👑 SVIP'+lv+' hoye geche!')}
+function openInvite(){openModal(`<h3>✉️ Invite Friends</h3><p>1 friend invite korle 300,000 coins reward.</p><p><b>Tumar ID: ${me.id}</b></p><button onclick="navigator.clipboard&&navigator.clipboard.writeText(location.href);alert('Link copy hoyeche')">Invite Link Copy</button>`)}
+function openMedal(){openModal(`<h3>🏅 Medal</h3><div class="grid">${['🥇','🥈','🥉','🏆','⭐','💎','👑','🎖️'].map(m=>`<div class="tile"><span>${m}</span>Medal</div>`).join('')}</div>`)}
+function openLevel(){openModal(`<h3>📈 Level</h3><p>Boro kore: <b>Lv.${extra.level}</b></p><p class="muted">Room e kotha, gift ar game khelle level barbe.</p>`)}
+async function openRanking(){
+ let rows='';if(db){const {data}=await db.from('profiles').select('id,name,coins').order('coins',{ascending:false}).limit(10);rows=(data||[]).map((p,i)=>`<div class="menurow"><b>${i+1}.</b> ${esc(p.name)}<em>🪙 ${fmt(p.coins)}</em></div>`).join('')}
+ openModal(`<h3>🏆 Ranking</h3>${rows||'<p>Ranking ekhono nai.</p>'}`);
+}
+function openFamily(){openModal(`<h3>👨‍👩‍👧 Family</h3><p>${extra.family?'Tumar family: <b>'+esc(extra.family)+'</b>':'Ekhono family te nai.'}</p><input id="famName" placeholder="Family name"><button onclick="extra.family=document.getElementById('famName').value.trim();saveExtra();openFamily();alert('Family save hoyeche')">Family Join / Create</button>`)}
+function openCP(){openModal(`<h3>💞 CP / Friend</h3><p>${extra.cp?'CP: <b>'+esc(extra.cp)+'</b>':'Ekhono CP nai.'}</p><input id="cpId" placeholder="Friend ID"><button onclick="extra.cp=document.getElementById('cpId').value.trim();saveExtra();openCP();alert('CP request save hoyeche')">CP Request Pathao</button><p class="muted">Bind korte 600,000 coins lage (test).</p>`)}
+function openStore(){openModal(`<h3>🛍️ Store / My Items</h3><div class="grid">${[['🖼️','Frame',50000],['🌌','Theme',100000],['🚗','Vehicle',500000],['💬','Chat Bubble',30000]].map((x,i)=>`<div class="tile" onclick="buyItem('${x[1]}',${x[2]})"><span>${x[0]}</span>${x[1]}<br>${fmt(x[2])}</div>`).join('')}</div><p>My Items: ${extra.items.join(', ')||'nai'}</p>`)}
+async function buyItem(name,price){if(!await spend(price))return;extra.items.push(name);saveExtra();openStore();alert(name+' kena hoyeche')}
+function openEvents(){openModal(`<h3>🚩 Events</h3><div class="event"><b>🔴 LIVE</b><h3>Family Honor Week</h3>Gift pathao, ranking e utho.</div><div class="card"><b>Weekly Gift Star</b><p class="muted">Proti soptahe top gifter reward pabe.</p></div><div class="card"><b>Lucky Bag Festival</b><p class="muted">Coming soon.</p></div><button class="alt" onclick="ownerPanel()">🔐 Owner Panel</button>`)}
+function ownerPanel(){
+ const pin=prompt('Owner PIN dao');if(pin===null)return;
+ if(pin!==(localStorage.getItem('shg_owner_pin')||'123456'))return alert('PIN vul');
+ openModal(`<h3>🔐 Owner Panel</h3><p class="muted">Event, announcement, game on/off ekhan theke edit hobe. Default PIN bodle nao.</p><input id="evTitle" placeholder="Event title"><button onclick="document.getElementById('eventTitle').textContent=document.getElementById('evTitle').value;closeModal();alert('Event update hoyeche')">Event Update</button><input id="newPin" placeholder="Notun PIN (6 digit)"><button class="alt" onclick="localStorage.setItem('shg_owner_pin',document.getElementById('newPin').value);alert('PIN bodle geche')">PIN Bodlao</button>`);
+}
+function openSettings(){openModal(`<h3>⚙️ Settings</h3><p>Language / ভাষা</p><div class="row"><button class="${lang==='bn'?'':'alt'}" onclick="setLang('bn')">বাংলা</button><button class="${lang==='en'?'':'alt'}" onclick="setLang('en')">English</button></div><p class="muted">SH-Group Voice Chat Rooms · Version 1.1<br>Devoloper By Shakib</p><button class="danger" onclick="logout()">Logout</button>`)}
+function setLang(l){lang=l;localStorage.setItem('shg_lang',l);applyLang();openSettings()}
+async function dailyCheckin(){
+ const today=new Date().toDateString();
+ if(localStorage.getItem('shg_checkin')===today)return alert('Ajker check-in already neya hoyeche');
+ localStorage.setItem('shg_checkin',today);await earn(100);alert('🎁 Daily Check-in 100 coins pele!');
+}
+// Free WebRTC voice
+async function startMic(){
+ if(localStream)return true;
+ try{localStream=await navigator.mediaDevices.getUserMedia({audio:true});document.getElementById('voiceNote').textContent='Mic on ache. Kotha bolo.';watchLevel(localStream,me.id);return true}
+ catch(e){document.getElementById('voiceNote').textContent='Mic Allow dao ni, tai awaz jabe na.';return false}
+}
+function watchLevel(stream,pid){try{const ctx=new AudioContext(),src=ctx.createMediaStreamSource(stream),an=ctx.createAnalyser();an.fftSize=512;src.connect(an);const buf=new Uint8Array(an.frequencyBinCount);setInterval(()=>{an.getByteFrequencyData(buf);const v=buf.reduce((a,b)=>a+b,0)/buf.length;const el=document.getElementById('seat-'+pid);if(el)el.classList.toggle('speaking',v>18)},200)}catch(e){}}
+async function toggleMute(){muted=!muted;if(localStream)localStream.getAudioTracks().forEach(t=>t.enabled=!muted);document.getElementById('muteBtn').textContent=muted?'🔇 Mic Off':'🎙️ Mic On';if(mySeat)await db.from('seats').update({muted}).eq('id',mySeat.id)}
+function stopVoice(){Object.values(peers).forEach(p=>p.close());peers={};if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null}document.getElementById('audios').innerHTML=''}
+async function signal(to,type,payload){await db.from('voice_signals').insert({room_id:room.id,sender_id:me.id,receiver_id:to,type,payload})}
+function makePeer(pid){
+ if(peers[pid])return peers[pid];
+ const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});peers[pid]=pc;
+ if(localStream)localStream.getTracks().forEach(t=>pc.addTrack(t,localStream));
+ pc.onicecandidate=e=>{if(e.candidate)signal(pid,'ice',e.candidate.toJSON())};
+ pc.ontrack=e=>{let a=document.getElementById('audio-'+pid);if(!a){a=document.createElement('audio');a.id='audio-'+pid;a.autoplay=true;document.getElementById('audios').appendChild(a)}a.srcObject=e.streams[0];a.play().catch(()=>{});watchLevel(e.streams[0],pid)};
+ return pc;
+}
+async function syncPeers(){
+ if(!room||!mySeat||!localStream)return;
+ for(const s of seats){if(s.profile_id===me.id||peers[s.profile_id])continue;
+  if(me.id<s.profile_id){const pc=makePeer(s.profile_id);const offer=await pc.createOffer();await pc.setLocalDescription(offer);signal(s.profile_id,'offer',offer)}}
+ for(const pid of Object.keys(peers))if(!seats.some(s=>s.profile_id==pid)){peers[pid].close();delete peers[pid]}
+}
+async function pollSignals(){
+ if(!room)return;const {data}=await db.from('voice_signals').select('*').eq('room_id',room.id).eq('receiver_id',me.id).gt('id',lastSignal).order('id').limit(50);
+ for(const m of data||[]){lastSignal=Math.max(lastSignal,m.id);if(!localStream)await startMic();const pc=makePeer(m.sender_id);
+  try{if(m.type==='offer'){await pc.setRemoteDescription(m.payload);const ans=await pc.createAnswer();await pc.setLocalDescription(ans);signal(m.sender_id,'answer',ans)}
+  else if(m.type==='answer')await pc.setRemoteDescription(m.payload);
+  else if(m.type==='ice')await pc.addIceCandidate(m.payload)}catch(e){}}
+}
+const EVENTS=[['Family Honor Week','Gift pathao, ranking e upore utho!'],['Weekly Gift Star','Top gifter reward pabe!'],['Lucky Bag Festival','Lucky Bag khulo, coin jito!']];let evi=0;
+setInterval(()=>{evi=(evi+1)%EVENTS.length;document.getElementById('eventTitle').textContent=EVENTS[evi][0];document.getElementById('eventSub').textContent=EVENTS[evi][1]},4000);
+applyLang();showApp();checkGoogleSession();if(me){ensureOwnRoom();loadRooms()}setInterval(()=>{if(me&&!room)loadRooms()},15000);
+</script></body></html>
