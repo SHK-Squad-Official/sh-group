@@ -352,6 +352,48 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 .loginTerms a{color:#35e0c0;font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .loginDev{margin-top:5px;font-size:13px;font-weight:800;letter-spacing:.7px;color:#fff;text-shadow:0 2px 9px #000}
 @media(max-height:700px){.shLoginLogo{margin-top:1vh;width:84px;height:84px;font-size:35px;border-radius:24px}.shLoginName{font-size:33px;margin-top:12px}.loginPill{height:54px;margin-bottom:13px}.loginButtons{padding-top:16px}}
+
+/* ===== Reference room: full phone display aurora lake ===== */
+#roomView{padding:0;overflow-x:hidden;background:#04182e}
+#roomView:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:
+ radial-gradient(ellipse 55% 38% at 28% -4%,#00ff9d99,transparent 70%),
+ radial-gradient(ellipse 48% 42% at 62% -6%,#00e5ff77,transparent 70%),
+ radial-gradient(ellipse 36% 34% at 88% 2%,#7b2ff766,transparent 70%),
+ repeating-linear-gradient(96deg,transparent 0 34px,#00ffcc14 42px,transparent 58px),
+ linear-gradient(180deg,#020d24 0%,#04304a 30%,#065a63 52%,#0a7a68 68%,#063b4d 82%,#02182e 100%)}
+#roomView:after{content:"";position:fixed;left:0;right:0;bottom:0;height:34vh;z-index:0;pointer-events:none;
+ background:linear-gradient(168deg,transparent 38%,#06283d 39% 58%,transparent 59%),linear-gradient(192deg,transparent 34%,#041c30 35% 56%,transparent 57%),linear-gradient(180deg,transparent 52%,#0b8a72aa 66%,#064e63 100%);
+ clip-path:polygon(0 42%,14% 30%,30% 52%,46% 62%,60% 54%,76% 34%,100% 46%,100% 100%,0 100%);opacity:.92}
+#roomView main{position:relative;z-index:1;max-width:560px;min-height:100dvh;margin:auto;padding:10px 14px 96px}
+#roomView .roomtop{background:transparent;border:0;box-shadow:none;backdrop-filter:none;padding:2px 0;margin:0;align-items:flex-start}
+.roomidbox{display:flex;gap:9px;align-items:center;background:#0009;border-radius:0 99px 99px 0;padding:5px 20px 5px 5px;cursor:pointer;max-width:62%}
+#roomCoverThumb{width:42px;height:42px;border-radius:7px;flex:0 0 42px;background:linear-gradient(145deg,#00c896,#123a5c);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font-size:21px}
+#roomName{display:block;font-size:16px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:38vw}
+#roomMeta{background:none;color:#eafff5;padding:0;font-size:13px;font-weight:500}
+#announce{display:none}
+.trophybtn{width:auto!important;height:auto!important;border-radius:0 0 12px 0!important;background:#0009!important;padding:4px 12px 5px 8px!important;font-size:15px;color:#ffd76a;font-weight:800;margin-top:3px!important}
+.roomtop .topbtns{margin-left:auto;display:flex;gap:14px;padding-top:8px}
+.roomtop .topbtns button{width:34px;height:34px;background:transparent;border:0;font-size:23px;color:#fff;text-shadow:0 2px 6px #000}
+#voiceNote{font-size:11px;padding:6px 9px;opacity:.92}
+.seats{padding:6px 4px 0;margin:8px 0 4px;gap:14px 8px}
+.seat.host{grid-column:1/-1;justify-self:center;width:120px}
+.seat.host .avatarwrap{width:72px;height:72px}
+.seat .avatarwrap{width:62px;height:62px}
+.seat.empty .avatar{background:#cfd8dc55;border:1.5px solid #ffffff55;color:#eef;font-size:25px;box-shadow:inset 0 0 18px #ffffff33;backdrop-filter:blur(3px)}
+.seat.empty .avatarwrap:before{display:none}
+.seat small{background:none;border:0;box-shadow:none;margin-top:5px;padding:0;font-size:13px;font-weight:500}
+.seat.occupied small{font-weight:700}
+.roomside{display:none}
+.welcomebox,.announcebox{width:calc(100% - 82px);background:#031826a8;border:0;border-radius:10px;padding:11px 13px;margin:9px 0;font-size:14.5px;line-height:1.45;color:#b9f6e4}
+.announcebox{color:#fff}.announcebox .editpen{cursor:pointer;opacity:.9}
+.getcoins{position:absolute;right:8px;width:72px;text-align:center;cursor:pointer;z-index:4;transform:translateY(-118px)}
+.getcoins .shield{font-size:52px;filter:drop-shadow(0 6px 10px #0009);animation:floaty 2s infinite}
+.getcoins b{display:block;background:linear-gradient(90deg,#5e35b1,#8e24aa);border:2px solid #ffd76a;border-radius:8px;padding:3px 0;font-size:12px;color:#ffe082}
+#rocketBox{position:absolute;right:6px;width:86px;background:transparent;border:0;box-shadow:none;backdrop-filter:none;text-align:center;font-size:11px;padding:4px;transform:translateY(-6px)}
+#chat{height:150px;background:#03182688;border:0;width:calc(100% - 92px)}
+#roomCoverBanner{display:none!important}
+.comemic{display:none}
+@media(max-width:420px){.seat .avatarwrap{width:58px;height:58px}.seat.host .avatarwrap{width:68px;height:68px}.welcomebox,.announcebox{font-size:13.5px}}
 </style></head><body class="login-mode">
 <div id="globalBanner"><div style="flex:1" id="bannerText"></div><button onclick="bannerGo()">Go</button><button onclick="hideBanner()">×</button></div>
 <div id="toast"></div>
@@ -456,12 +498,12 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 </nav></div>
 
 <div id="roomView"><main>
-<div class="glass roomtop"><div class="grow"><b id="roomName"></b> <span class="badge" id="roomMeta"></span>
-<div id="announce"></div><button class="alt" style="width:auto;padding:6px 10px" onclick="openContribution()">🏆 <span id="contrib">0</span></button></div>
-<button onclick="roomSettings()" title="Settings">⚙️</button><button onclick="shareRoom()" title="Share">↗</button><button onclick="confirmLeave()" title="Exit">⏻</button></div>
+<div class="glass roomtop"><div class="grow"><div class="roomidbox" onclick="copyRoomId()" title="Tap kore Room ID copy"><div id="roomCoverThumb">🎙️</div><div><b id="roomName"></b><span class="badge" id="roomMeta"></span></div></div>
+<div id="announce"></div><button class="trophybtn" onclick="openContribution()">🏆 <span id="contrib">0</span> ›</button></div>
+<div class="topbtns"><button onclick="roomSettings()" title="Settings">⚙️</button><button onclick="shareRoom()" title="Share">↗</button><button onclick="confirmLeave()" title="Exit">⏻</button></div></div>
 <p id="voiceNote">🎙️ Voice status: seat e boslei mic on hobe.</p>
 <div class="roomside"><div class="sidebtn" onclick="openEvents()"><div class="evicon ev1" id="roomEventIcon">🎁</div>Event</div><div class="sidebtn" onclick="openLuckyBag()"><div class="evicon ev2">🧧</div>Lucky Bag</div><div class="sidebtn" onclick="rocketPanel()"><div class="evicon ev3">🚀</div>Rocket</div><div class="sidebtn" onclick="openContribution()"><div class="evicon ev4">🏆</div>Ranking</div></div><div id="roomCoverBanner"></div><div class="seats" id="seats"></div><div style="text-align:center"><span class="comemic">🎙️ Come on mic and chat together~</span></div>
-<div class="glass">Welcome to SH-Group! Respect each other and talk politely.<div id="roomAnnounce2" class="muted" style="color:#dff"></div></div>
+<div class="welcomebox">Welcome to SH-Group! Please respect each other and talk politely. Abusing, third-party advertising, fake official information and politically sensitive topics are strictly prohibited. Please report if you find these situations.</div><div class="getcoins" onclick="openWallet()"><div class="shield">🛡️</div><b>GET COINS!</b></div><div class="announcebox">Announcement: <span class="editpen" onclick="editAnnouncement()">✎</span><div id="roomAnnounce2"></div></div>
 <div class="glass" id="rocketBox"></div>
 <div class="glass" id="chat"></div>
 <div class="row"><button onclick="toggleSpeaker()" id="speakerBtn" class="speakerBtn">🔊 Speaker On</button><button onclick="toggleMute()" id="muteBtn">🎙️ Mic On</button><button onclick="emojiPicker()">😊 Emoji</button><button onclick="morePanel()">▦ More <span class="redbadge">●</span></button></div>
@@ -608,7 +650,9 @@ async function enterRoom(id){if(!me)return alert('Age login koro');
  await refreshSeats();await loadChat();
  timers.forEach(clearInterval);timers=[setInterval(refreshSeats,2500),setInterval(loadChat,2500),setInterval(pollSignals,700),setInterval(syncPeers,3000),setInterval(seatHeartbeat,5000)];seatHeartbeat();
 }
-function applyRoomTheme(){const cv=roomCoverOf(room);const b=document.getElementById('roomCoverBanner');if(b){b.style.display=cv?'block':'none';if(cv)b.style.backgroundImage=`url(${cv})`}
+function copyRoomId(){const id=String(1100000+Number(room.id));if(navigator.clipboard)navigator.clipboard.writeText(id);toast('Room ID copy hoyeche: '+id)}
+function editAnnouncement(){if(isOwner())roomSettings();else toast('Sudhu room owner announcement change korte parbe')}
+function applyRoomTheme(){const cv=roomCoverOf(room);const th=document.getElementById('roomCoverThumb');if(th){th.style.backgroundImage=cv?`url(${cv})`:'';th.textContent=cv?'':'🎙️'}const b=document.getElementById('roomCoverBanner');if(b){b.style.display=cv?'block':'none';if(cv)b.style.backgroundImage=`url(${cv})`}
  const t=extra.roomTheme[room?.id]||'aurora';
  const bg={aurora:'radial-gradient(circle at 20% 0,#00ffcc55,transparent 35%),linear-gradient(180deg,#0a2a4a,#0b6e6e 55%,#3d2b63)',palace:'linear-gradient(180deg,#2b1055,#7597de)',castle:'linear-gradient(180deg,#141e30,#35577d)',garden:'linear-gradient(180deg,#134e5e,#71b280)',gold:'linear-gradient(180deg,#3a2c00,#8a5a00)'};
  document.getElementById('roomView').style.background=bg[t]||bg.aurora}
