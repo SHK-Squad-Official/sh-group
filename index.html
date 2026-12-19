@@ -401,6 +401,21 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 .setupId{text-align:center;background:#eafff6;border:1px solid #b8f7e3;border-radius:14px;padding:10px;margin:13px 0;color:#087;font-weight:800;word-break:break-word}
 #createProfileBtn{background:linear-gradient(135deg,#00c896,#00a8cc);font-size:18px;padding:15px;margin-top:16px;border-radius:99px;box-shadow:0 10px 24px #00a67e44}
 .profileSetupCard textarea{min-height:86px;resize:vertical}.setupLogout{background:#fff;color:#d92626;border:1px solid #ffcdd2}
+/* Persistent login: remembered Gmail accounts */
+#rememberedAccounts{display:none;margin:0 0 15px;padding:12px;border-radius:22px;background:#07111fd9;border:1.5px solid #ffffff80;backdrop-filter:blur(10px);box-shadow:0 14px 34px #0008;text-align:left}
+#rememberedAccounts.open{display:block}
+#rememberedAccounts h3{margin:2px 4px 10px;font-size:16px;color:#b9f6e4}
+.rememberedRow{display:flex;align-items:center;gap:11px;width:100%;margin:0 0 8px;padding:9px 11px;border-radius:16px;background:#fff;color:#263238;text-align:left;box-shadow:0 6px 18px #0005}
+.rememberedRow:last-child{margin-bottom:2px}
+.rememberedRow .avatar{width:44px;height:44px;flex:0 0 44px;font-size:19px}
+.rememberedRow .grow{flex:1;min-width:0}.rememberedRow b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rememberedRow small{display:block;color:#607d8b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rememberedForget{width:34px;height:34px;flex:0 0 34px;margin:0;padding:0;border-radius:50%;background:#ffebee;color:#d92626;font-size:17px}
+.loginKeepNote{margin-top:9px;font-size:12.5px;line-height:1.45;color:#eafff5}
+#restoringLogin{display:none;position:fixed;inset:0;z-index:95;background:#07111fe8;color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px;backdrop-filter:blur(6px)}
+#restoringLogin.open{display:flex}
+#restoringLogin .box{max-width:340px}#restoringLogin .spin{font-size:46px;animation:floaty 1.2s infinite}
+#restoringLogin b{font-size:21px}#restoringLogin p{color:#b9f6e4;line-height:1.5}
 </style></head><body class="login-mode">
 <div id="globalBanner"><div style="flex:1" id="bannerText"></div><button onclick="bannerGo()">Go</button><button onclick="hideBanner()">×</button></div>
 <div id="toast"></div>
@@ -414,6 +429,7 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 <h1 class="shLoginName">SH-Group</h1>
 <div class="shLoginSub">Voice Chat Rooms</div>
 <div class="loginButtons">
+<div id="rememberedAccounts" aria-label="আগের Gmail"></div>
 <button class="loginPill" onclick="toggleFb()"><span class="brandIcon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#1877F2"/><path fill="#fff" d="M32.5 47V29.7h5.8l.9-6.7h-6.7v-4.3c0-1.9.5-3.2 3.3-3.2h3.5V9.5c-.6-.1-2.7-.3-5.1-.3-5 0-8.5 3.1-8.5 8.7V23H20v6.7h5.7V47h6.8z"/></svg></span>Facebook</button>
 <button class="loginPill" onclick="googleLogin()"><span class="brandIcon"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg></span>Google</button>
 <div class="loginDivider">Or log in with</div>
@@ -430,7 +446,7 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 <button onclick="login()">Gmail diye Login (Test)</button>
 <p class="muted">Mobile number lagbe na. Gmail diye dhuklei nijer room paba.</p>
 </div>
-<div class="loginTerms">Log In means you agree to <a href="#" onclick="return loginTerms('Term of Service')">Term of Service</a>, <a href="#" onclick="return loginTerms('Privacy Policy')">Privacy Policy</a><div class="loginVersion">Version 1.1</div></div>
+<div class="loginKeepNote">✅ Login save থাকবে — app বন্ধ করে আবার খুললেও আগের Gmail দিয়েই ঢুকবা, logout না করলে আবার login লাগবে না।<br>⚠️ Clear data মারলে phone থেকে login মুছে যাবে, কিন্তু তোমার ID, profile আর coin server-এ থাকবে — একই Gmail দিয়ে ঢুকলেই আগের ID ফিরে আসবে।</div><div class="loginTerms">Log In means you agree to <a href="#" onclick="return loginTerms('Term of Service')">Term of Service</a>, <a href="#" onclick="return loginTerms('Privacy Policy')">Privacy Policy</a><div class="loginVersion">Version 1.1</div></div>
 </div>
 </div>
 </section>
@@ -505,6 +521,7 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
  </div>
 </section>
 
+<div id="restoringLogin" aria-live="polite"><div class="box"><div class="spin">🎙️</div><b>আগের Gmail দিয়ে ঢুকছো…</b><p>একটু অপেক্ষা করো, তোমার আগের ID আর profile ফিরিয়ে আনা হচ্ছে।</p></div></div>
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet" id="sheet"></div></div>
 <div id="effect" onclick="this.style.display='none'"></div>
 <div id="audios"></div>
@@ -516,7 +533,9 @@ const SUPABASE_ANON_KEY = "sb_publishable_YXKlX3xSXK4fW3yMUilBuw_2jeF4ohE";
 const googleOAuthReturn=/access_token|refresh_token|provider_token|[?&]code=/.test(location.hash+location.search);
 const configured=!SUPABASE_ANON_KEY.includes("PASTE_");
 if(!configured)document.getElementById('setup').style.display='block';
-const db=configured?supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+const SUPABASE_AUTH_KEY='sb-'+new URL(SUPABASE_URL).hostname.split('.')[0]+'-auth-token';
+const db=configured?supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage,storageKey:SUPABASE_AUTH_KEY}}):null;
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 let me=JSON.parse(localStorage.getItem('shg_me')||'null');
 let lang=localStorage.getItem('shg_lang')||'en';
 let room=null,allRooms=[],seats=[],profiles={},roomCounts={},roomHosts={},roomCat='All',timers=[],lastMsg=0,lastSignal=0,localStream=null,micFallback=false,silentCtx=null,peers={},muted=false,speakerOn=true,mySeat=null,ownRoom=null;
@@ -531,9 +550,49 @@ let localMode=!configured;
 function seedLocal(){ownRoom={id:1,owner_id:me.id,name:me.name+"'s Room",announcement:"Welcome to my room, let's chat together!"};
  allRooms=[ownRoom,{id:2,owner_id:2,name:'fsfs',announcement:'আড্ডা'},{id:3,owner_id:3,name:'dg',announcement:'আড্ডা'},{id:4,owner_id:4,name:'Music Room',announcement:'Gaan ar adda'},{id:5,owner_id:5,name:'Games Room',announcement:'Greedy khelbo'}];
  roomHosts={[me.id]:me.name,2:'fsfsd',3:'Sakib Hasan',4:'Music Host',5:'Game Host'};roomCounts={1:1,2:1,3:1,4:8,5:6}}
-function localLogin(name,email){me={id:1,name:name||'Shakib',email:email,coins:500000};seedLocal();afterLogin();toast('Local test login: key bosale asol live hobe')}
+function localLogin(name,email){setLoginProvider('gmail');me={id:1,name:name||'Shakib',email:email,coins:500000};seedLocal();afterLogin();toast('Local test login: key bosale asol live hobe')}
 function saveExtra(){localStorage.setItem('shg_extra',JSON.stringify(extra))}
-function saveMe(){localStorage.setItem('shg_me',JSON.stringify(me));renderMe()}
+let loginProvider=localStorage.getItem('shg_login_provider')||'';
+function setLoginProvider(p){loginProvider=p||'';if(p)localStorage.setItem('shg_login_provider',p);else localStorage.removeItem('shg_login_provider')}
+function rememberedAccounts(){try{const a=JSON.parse(localStorage.getItem('shg_remembered_accounts')||'[]');return Array.isArray(a)?a.filter(x=>x&&x.email):[]}catch(e){return[]}}
+function rememberAccount(provider){
+ if(!me||!(me.email||me.mobile))return;
+ const email=String(me.email||me.mobile).trim().toLowerCase();if(!email.includes('@'))return;
+ const old=rememberedAccounts().find(x=>String(x.email).toLowerCase()===email);
+ let avatar=(extra&&extra.profileOwnerEmail&&String(extra.profileOwnerEmail).toLowerCase()===email&&extra.avatar)||me.avatar||googleProfileMeta.avatar||(old&&old.avatar)||'';
+ if(avatar&&avatar.length>30000&&!avatar.startsWith('http'))avatar='';
+ const rec={id:me.id,name:me.name||email.split('@')[0],email:email,avatar:avatar,provider:provider||loginProvider||(old&&old.provider)||'gmail',lastUsed:Date.now()};
+ const list=[rec,...rememberedAccounts().filter(x=>String(x.email).toLowerCase()!==email)].slice(0,5);
+ try{localStorage.setItem('shg_remembered_accounts',JSON.stringify(list))}catch(e){}
+ renderRememberedAccounts();
+}
+function forgetRemembered(email,ev){if(ev)ev.stopPropagation();
+ const list=rememberedAccounts().filter(x=>String(x.email).toLowerCase()!==String(email).toLowerCase());
+ localStorage.setItem('shg_remembered_accounts',JSON.stringify(list));renderRememberedAccounts();toast('এই Gmail টা list থেকে সরানো হয়েছে')}
+function renderRememberedAccounts(){
+ const box=document.getElementById('rememberedAccounts');if(!box)return;
+ const list=rememberedAccounts();
+ if(!list.length){box.classList.remove('open');box.innerHTML='';return}
+ box.innerHTML='<h3>👤 আগের Gmail দিয়ে ঢোকো</h3>'+list.map(a=>{
+  const av=a.avatar?`style="background-image:url(${esc(a.avatar)})"`:'';
+  return `<div style="display:flex;gap:7px;align-items:center"><button class="rememberedRow" onclick="useRemembered('${esc(a.email)}')"><span class="avatar" ${av}>${a.avatar?'':esc(String(a.name||a.email)[0].toUpperCase())}</span><span class="grow"><b>${esc(a.name||a.email)}</b><small>${esc(a.email)}${a.id?' · ID: '+(100000+Number(a.id)):''}</small></span><span>›</span></button><button class="rememberedForget" title="List থেকে সরাও" onclick="forgetRemembered('${esc(a.email)}',event)">×</button></div>`}).join('');
+ box.classList.add('open');
+ const first=list[0];
+ const g=document.getElementById('gmail'),n=document.getElementById('name'),fe=document.getElementById('fbEmail'),fn=document.getElementById('fbName');
+ if(g&&!g.value)g.value=first.email;if(n&&!n.value)n.value=first.name||'';
+ if(fe&&!fe.value)fe.value=first.email;if(fn&&!fn.value)fn.value=first.name||'';
+}
+async function useRemembered(email){
+ const acc=rememberedAccounts().find(x=>String(x.email).toLowerCase()===String(email).toLowerCase());
+ if(!acc)return;
+ if(db){try{const {data}=await db.auth.getSession();const u=data&&data.session&&data.session.user;
+  if(u&&String(u.email||'').toLowerCase()===String(email).toLowerCase()){showRestoring(true);await checkGoogleSession(true);return}}catch(e){}}
+ if(acc.provider==='google'){googleLogin(acc.email);return}
+ if(!db)return localLogin(acc.name,acc.email);
+ try{setLoginProvider(acc.provider||'gmail');me=await profileForEmail(acc.name,acc.email);await afterLogin()}catch(e){alert(e.message)}
+}
+function showRestoring(on){const el=document.getElementById('restoringLogin');if(el)el.classList.toggle('open',!!on)}
+function saveMe(){if(me)localStorage.setItem('shg_me',JSON.stringify(me));rememberAccount();renderMe()}
 function toast(x){const t=document.getElementById('toast');t.textContent=x;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
 async function syncCoins(){if(db&&me)try{await db.from('profiles').update({coins:me.coins}).eq('id',me.id)}catch(e){}}
 function applyLang(){document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[lang][e.dataset.t]||e.textContent);document.documentElement.lang=lang==='bn'?'bn':'en'}
@@ -653,41 +712,55 @@ async function afterLogin(options){
 }
 async function login(){const name=document.getElementById('name').value.trim(),gmail=document.getElementById('gmail').value.trim();
  if(!name||!gmail)return alert('Nam ar Gmail dao. Mobile number lagbe na.');
- if(!db)return localLogin(name,gmail);try{me=await profileForEmail(name,gmail);await afterLogin()}catch(e){alert(e.message+'\nSupabase SQL Editor e permission grant code Run koro.')}}
+ if(!db)return localLogin(name,gmail);try{setLoginProvider('gmail');me=await profileForEmail(name,gmail);await afterLogin()}catch(e){alert(e.message+'\nSupabase SQL Editor e permission grant code Run koro.')}}
 function toggleFb(){const b=document.getElementById('fbBox'),t=document.getElementById('testBox');const open=!b.classList.contains('open');b.classList.toggle('open',open);t.classList.remove('open');if(open)setTimeout(()=>document.getElementById('fbName').focus(),60)}
 function toggleTestLogin(force){const b=document.getElementById('testBox'),f=document.getElementById('fbBox');const open=force===true?true:!b.classList.contains('open');b.classList.toggle('open',open);f.classList.remove('open');if(open)setTimeout(()=>document.getElementById('name').focus(),60)}
 function loginTerms(x){toast(x+' — SH-Group Voice Chat Rooms');return false}
 async function fbLogin(){const name=document.getElementById('fbName').value.trim(),email=document.getElementById('fbEmail').value.trim();
  if(!name||!email)return alert('Facebook nam ar email dao. Password diba na.');
- if(!db)return localLogin(name,email);try{me=await profileForEmail(name,email);await afterLogin();toast('Facebook email test login hoyeche')}catch(e){alert(e.message)}}
-async function googleLogin(){if(!db){toggleTestLogin(true);return}
- const {error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
+ if(!db)return localLogin(name,email);try{setLoginProvider('facebook');me=await profileForEmail(name,email);await afterLogin();toast('Facebook email test login hoyeche')}catch(e){alert(e.message)}}
+async function googleLogin(emailHint){if(!db){toggleTestLogin(true);return}
+ setLoginProvider('google');
+ const qp={prompt:'select_account'};if(emailHint)qp.login_hint=emailHint;
+ const {error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:qp}});
  if(error){toggleTestLogin(true);toast('Google login ekhono on hoy ni — Gmail diye dhuko')}}
-async function checkGoogleSession(){if(!db)return;
- try{
-  const {data}=await db.auth.getSession();
-  const u=data&&data.session&&data.session.user;
-  if(!u||!u.email)return;
-  const meta=u.user_metadata||{};
-  googleProfileMeta={name:meta.full_name||meta.name||'',avatar:meta.avatar_url||meta.picture||meta.photo_url||''};
-  const currentEmail=String(me&&(me.email||me.mobile)||'').trim().toLowerCase();
-  if(me&&currentEmail===String(u.email).trim().toLowerCase()){
-   // Refresh the cached profile so a newly-created/incomplete Google ID is detected.
-   try{me=await profileForEmail(googleProfileMeta.name,u.email)}catch(e){}
-   hydrateProfileExtraFromMe();saveMe();showApp();
-   if(!profileIsComplete())showProfileSetup();
-   return;
-  }
-  if(me&&!googleOAuthReturn)return;
-  me=await profileForEmail(googleProfileMeta.name,u.email);
-  hydrateProfileExtraFromMe();
-  await afterLogin({google:true});
- }catch(e){}}
+let restoringSession=null,explicitLogout=false;
+async function checkGoogleSession(force){
+ if(!db){showRestoring(false);return}
+ if(restoringSession)return restoringSession;
+ restoringSession=(async()=>{
+  try{
+   const {data}=await db.auth.getSession();
+   const u=data&&data.session&&data.session.user;
+   if(!u||!u.email){showRestoring(false);return} // cached profile thakle login screen e ferot pathabo na
+   const meta=u.user_metadata||{};
+   googleProfileMeta={name:meta.full_name||meta.name||'',avatar:meta.avatar_url||meta.picture||meta.photo_url||''};
+   setLoginProvider('google');
+   const currentEmail=String(me&&(me.email||me.mobile)||'').trim().toLowerCase();
+   const sameUser=me&&currentEmail===String(u.email).trim().toLowerCase();
+   if(sameUser&&!force&&!googleOAuthReturn){
+    // App khullei cached profile diye dhuke geche; server theke fresh profile nao, login chaibo na.
+    try{me=await profileForEmail(googleProfileMeta.name,u.email)}catch(e){}
+    hydrateProfileExtraFromMe();saveMe();showApp();
+    if(!profileIsComplete())showProfileSetup();
+    showRestoring(false);return;
+   }
+   if(me&&!sameUser&&!googleOAuthReturn&&!force){showRestoring(false);return}
+   showRestoring(true);
+   me=await profileForEmail(googleProfileMeta.name,u.email);
+   hydrateProfileExtraFromMe();
+   try{history.replaceState(null,'',location.pathname)}catch(e){}
+   await afterLogin({google:true});
+   showRestoring(false);
+  }catch(e){showRestoring(false)}
+ })();
+ try{return await restoringSession}finally{restoringSession=null}
+}
 async function ensureOwnRoom(){if(!me)return null;if(!db){if(!ownRoom)seedLocal();return ownRoom}
  let {data}=await db.from('rooms').select('*').eq('owner_id',me.id).order('id').limit(1).maybeSingle();
  if(!data){const r=await db.from('rooms').insert({owner_id:me.id,name:me.name+"'s Room"}).select().single();if(!r.error)data=r.data}
  ownRoom=data;renderMe();return data}
-async function logout(){try{if(db)await db.auth.signOut()}catch(e){}me=null;localStorage.removeItem('shg_me');location.reload()}
+async function logout(){explicitLogout=true;try{if(db)await db.auth.signOut()}catch(e){}me=null;localStorage.removeItem('shg_me');setLoginProvider('');location.reload()}
 function showApp(){document.body.classList.toggle('login-mode',!me);document.getElementById('loginCard').style.display=me?'none':'block';
  document.getElementById('appPages').style.display=me?'block':'none';
  document.getElementById('bottomNav').style.display=me?'flex':'none';renderMe();renderMsgMenu();renderCats()}
@@ -1894,7 +1967,22 @@ setInterval(()=>{const ev=eventList().filter(e=>e.live!==false);if(!ev.length)re
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},4000);
-applyLang();showApp();checkGoogleSession();
+applyLang();renderRememberedAccounts();
+if(!me&&(googleOAuthReturn||localStorage.getItem(SUPABASE_AUTH_KEY))){showRestoring(true);setTimeout(()=>showRestoring(false),9000)}
+showApp();checkGoogleSession();
+if(db&&db.auth.onAuthStateChange){db.auth.onAuthStateChange((event,session)=>{
+ if(event==='SIGNED_OUT'){if(!explicitLogout&&me){/* token problem holeo cached profile diye app e thakbe, jor kore logout na */}return}
+ const u=session&&session.user;if(!u||!u.email)return;
+ const cur=String(me&&(me.email||me.mobile)||'').toLowerCase();
+ if(!me||cur!==String(u.email).toLowerCase())checkGoogleSession(true);
+ else if(event==='TOKEN_REFRESHED')rememberAccount('google');
+})}
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='hidden'&&me){try{localStorage.setItem('shg_me',JSON.stringify(me));rememberAccount()}catch(e){}}
+ else if(document.visibilityState==='visible'&&!me)checkGoogleSession();
+});
+window.addEventListener('focus',()=>{if(!me)checkGoogleSession()});
+window.addEventListener('beforeunload',()=>{if(me){try{localStorage.setItem('shg_me',JSON.stringify(me))}catch(e){}}});
 if(me){if(!db)seedLocal();showApp();ensureOwnRoom();loadRooms();startAdminSync()}
 setInterval(()=>{if(me&&!room)loadRooms()},20000);
 </script></body></html>
