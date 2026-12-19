@@ -4,108 +4,134 @@
 <title>SH-Group Voice Chat Rooms</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#e9fbf3;color:#123;padding-bottom:76px}
-header{background:linear-gradient(135deg,#00d9a5,#00b8d9);color:#fff;padding:16px;text-align:center;position:sticky;top:0;z-index:5}
-header h1{margin:0;font-size:21px}header p{margin:3px 0 0;opacity:.92;font-size:12px}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(180deg,#b8f7e3,#eafff6 260px,#f7fffc);color:#123;padding-bottom:78px}
+header{background:linear-gradient(135deg,#00e0aa,#00b8d9);color:#fff;padding:14px;position:sticky;top:0;z-index:8;box-shadow:0 4px 18px #00a67e44}
+.headrow{display:flex;align-items:center;gap:10px;max-width:560px;margin:auto}.iconbtn{width:42px;height:42px;border-radius:50%;background:#ffffff33;color:#fff;font-size:20px;padding:0;margin:0;flex:0 0 42px}
+header h1{margin:0;font-size:19px;flex:1;text-align:center}header p{margin:2px 0 0;opacity:.92;font-size:11px;text-align:center}
 main{max-width:560px;margin:auto;padding:12px}.card{background:#fff;border-radius:18px;padding:15px;margin:11px 0;box-shadow:0 4px 18px #0001}
-input,select,button{width:100%;padding:12px;border-radius:12px;border:1px solid #cfe8dd;font-size:15px;margin:5px 0;background:#fff}
-button{background:#00c896;color:#fff;border:0;font-weight:700;cursor:pointer}button.alt{background:#fff;color:#00a67e;border:1px solid #00c896}button.danger{background:#ff5a5a}button.gold{background:linear-gradient(135deg,#ffb300,#ff7a00)}
-.row{display:flex;gap:8px}.row>*{flex:1}.muted{color:#678;font-size:13px}.badge{background:#ffd76a;color:#553;border-radius:99px;padding:2px 8px;font-size:12px;font-weight:700}
-.tabs{display:flex;background:#fff;border-radius:99px;padding:4px;margin:10px 0}.tabs button{margin:0;background:transparent;color:#456}.tabs button.on{background:#00c896;color:#fff}
-.event{background:linear-gradient(120deg,#7b2ff7,#f107a3,#ff8a00);color:#fff;border-radius:18px;padding:18px;margin:11px 0;box-shadow:0 8px 24px #7b2ff755}
+input,select,textarea,button{width:100%;padding:12px;border-radius:12px;border:1px solid #cfe8dd;font-size:15px;margin:5px 0;background:#fff;font-family:inherit}
+button{background:#00c896;color:#fff;border:0;font-weight:700;cursor:pointer}button.alt{background:#fff;color:#00a67e;border:1px solid #00c896}button.danger{background:#ff5a5a}button.gold{background:linear-gradient(135deg,#ffb300,#ff7a00)}button.purple{background:linear-gradient(135deg,#7b2ff7,#f107a3)}button:disabled{opacity:.55}
+.row{display:flex;gap:8px}.row>*{flex:1}.muted{color:#678;font-size:13px}.badge{background:#ffd76a;color:#553;border-radius:99px;padding:2px 8px;font-size:12px;font-weight:700}.redbadge{background:#ff3355;color:#fff;border-radius:99px;padding:1px 7px;font-size:11px}
+.tabs{display:flex;background:#fff;border-radius:99px;padding:4px;margin:10px 0;overflow:auto}.tabs button{margin:0;background:transparent;color:#456;white-space:nowrap;padding:9px 12px}.tabs button.on{background:#00c896;color:#fff}
+.event{background:linear-gradient(120deg,#7b2ff7,#f107a3,#ff8a00);color:#fff;border-radius:18px;padding:18px;margin:11px 0;box-shadow:0 8px 24px #7b2ff755;cursor:pointer}.dots{text-align:center;letter-spacing:5px}
 .shortcuts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.short{background:#fff;border-radius:16px;padding:13px 4px;text-align:center;box-shadow:0 4px 14px #0001;cursor:pointer;font-weight:700}.short span{font-size:27px;display:block}
-.rooms{display:grid;grid-template-columns:1fr 1fr;gap:10px}.room{cursor:pointer;border:3px solid #ffd76a;background:linear-gradient(160deg,#123a5c,#0b6e6e);color:#fff;min-height:128px}.room b{font-size:16px}.room .muted{color:#dff}
-.bottomnav{position:fixed;left:0;right:0;bottom:0;background:#fff;display:flex;max-width:560px;margin:auto;box-shadow:0 -3px 16px #0002;z-index:9}.bottomnav button{background:none;color:#567;margin:0;border-radius:0;padding:9px 2px;font-size:13px}.bottomnav button.on{color:#00a67e}.bottomnav span{display:block;font-size:21px}
-.menurow{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid #eef4f1;cursor:pointer;font-weight:600}.menurow .ic{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:21px;background:#e6fff5}.menurow em{margin-left:auto;color:#9ab;font-style:normal}
-#roomView{display:none;position:fixed;inset:0;overflow:auto;background:linear-gradient(180deg,#123a5c,#0b6e6e 55%,#7a4a9e);color:#fff;z-index:20;padding-bottom:84px}
+.rooms{display:grid;grid-template-columns:1fr 1fr;gap:10px}.room{cursor:pointer;border:3px solid #d4af37;background:linear-gradient(160deg,#123a5c,#0b6e6e);color:#fff;min-height:140px;position:relative;overflow:hidden}.room b{font-size:16px}.room .muted{color:#dff}.roomcover{font-size:38px;text-align:center;padding:8px;background:radial-gradient(circle,#ffffff33,transparent)}
+.listrow{display:flex;gap:11px;align-items:center;background:#fff;border-radius:15px;padding:11px;margin:8px 0;box-shadow:0 3px 12px #0001;cursor:pointer}.listrow .grow{flex:1}.listrow button{width:auto;margin:0;padding:8px 12px}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;background:#fff;display:flex;max-width:560px;margin:auto;box-shadow:0 -3px 16px #0002;z-index:9}.bottomnav button{background:none;color:#567;margin:0;border-radius:0;padding:8px 2px;font-size:13px}.bottomnav button.on{color:#00a67e}.bottomnav span{display:block;font-size:21px}.bottomnav .mid span{background:#00c896;color:#fff;width:44px;height:44px;line-height:44px;border-radius:50%;margin:-18px auto 0;box-shadow:0 5px 14px #00c89666}
+.menurow{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid #eef4f1;cursor:pointer;font-weight:600}.menurow .ic{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:21px;background:#e6fff5;flex:0 0 42px}.menurow em{margin-left:auto;color:#9ab;font-style:normal}
+.cover{height:150px;border-radius:20px;background:linear-gradient(135deg,#0b6e6e,#123a5c,#7b2ff7);background-size:cover;background-position:center;position:relative;overflow:hidden}.cover:after{content:"✦ ✦ ✦";position:absolute;right:16px;top:14px;color:#ffd76a;font-size:24px}
+.avatar{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7dffcb,#009e6b);border:3px solid #ffd76a;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;background-size:cover;background-position:center;flex:0 0 auto}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}.stats div{cursor:pointer;padding:8px}.stats b{font-size:19px;display:block}
+#roomView{display:none;position:fixed;inset:0;overflow:auto;background:radial-gradient(circle at 20% 0,#00ffcc55,transparent 35%),radial-gradient(circle at 85% 15%,#ff00aa44,transparent 32%),linear-gradient(180deg,#0a2a4a,#0b6e6e 55%,#3d2b63);color:#fff;z-index:20;padding-bottom:92px}
 .glass{background:#ffffff22;border:1px solid #ffffff33;border-radius:16px;padding:12px;margin:10px 0;backdrop-filter:blur(6px)}
-.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;text-align:center;margin:16px 0}.seat{cursor:pointer}.ava{width:60px;height:60px;margin:auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7dffcb,#009e6b);border:3px solid #ffd76a;display:flex;align-items:center;justify-content:center;font-size:25px;color:#fff}.seat.empty .ava{background:#ffffff33;border-color:#ffffff66}.seat.speaking .ava{box-shadow:0 0 0 6px #00ffcc88,0 0 24px #00ffcc}.seat small{display:block;margin-top:5px;text-shadow:0 1px 3px #000}.host{grid-column:2/4}.host .ava{width:76px;height:76px}
-#chat{height:210px;overflow:auto}.msg{background:#0006;border-radius:12px;padding:8px 10px;margin:6px 0;font-size:14px}
-.toolbar{position:fixed;left:0;right:0;bottom:0;background:#0009;padding:9px;display:flex;gap:7px;max-width:560px;margin:auto;z-index:21}.toolbar input{margin:0}.toolbar button{width:auto;margin:0;padding:11px 13px}
-.modal{display:none;position:fixed;inset:0;background:#0009;z-index:40;align-items:center;justify-content:center;padding:14px}.sheet{background:#fff;color:#123;border-radius:22px;max-width:540px;width:100%;max-height:90vh;overflow:auto;padding:17px}.sheet h3{margin:2px 0 10px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.tile{border:2px solid #ffe1a8;background:linear-gradient(160deg,#fff8e6,#ffe9f4);border-radius:15px;padding:11px 3px;text-align:center;cursor:pointer;font-weight:700;font-size:13px}.tile span{font-size:29px;display:block}.tile.sel{border-color:#ff7a00;box-shadow:0 0 0 3px #ffb30066}.tile.lit{background:linear-gradient(160deg,#fff176,#ff9800);transform:scale(1.07)}
+.roomtop{display:flex;gap:8px;align-items:flex-start}.roomtop .grow{flex:1}.roomtop button{width:42px;height:42px;border-radius:50%;padding:0;margin:0;background:#ffffff2b}
+.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;text-align:center;margin:16px 0}.seat{cursor:pointer;position:relative}.seat .avatar{margin:auto;width:60px;height:60px}.seat.empty .avatar{background:#ffffff2b;border-color:#ffffff66}.seat.speaking .avatar{box-shadow:0 0 0 6px #00ffcc88,0 0 26px #00ffcc;animation:pulse 1s infinite}.seat small{display:block;margin-top:5px;text-shadow:0 1px 3px #000;word-break:break-word}.host{grid-column:2/4}.host .avatar{width:78px;height:78px}.locktag{position:absolute;right:8px;top:0}
+@keyframes pulse{50%{transform:scale(1.06)}}@keyframes floaty{50%{transform:translateY(-7px) rotate(-4deg)}}@keyframes rain{to{transform:translateY(110vh) rotate(360deg)}}@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1)}}
+#chat{height:220px;overflow:auto}.msg{background:#0007;border-radius:12px;padding:8px 10px;margin:6px 0;font-size:14px}.msg.sys{text-align:center;background:#ffffff2b}.giftmsg{background:linear-gradient(90deg,#8a5a00,#d4af37);color:#fff}
+.toolbar{position:fixed;left:0;right:0;bottom:0;background:#000c;padding:8px;display:flex;gap:6px;max-width:560px;margin:auto;z-index:21;align-items:center}.toolbar input{margin:0;flex:1}.toolbar button{width:auto;margin:0;padding:11px 10px}.giftfloat{animation:floaty 1.2s infinite;font-size:20px}
+.modal{display:none;position:fixed;inset:0;background:#000a;z-index:40;align-items:center;justify-content:center;padding:14px}.sheet{background:#fff;color:#123;border-radius:22px;max-width:540px;width:100%;max-height:92vh;overflow:auto;padding:17px;animation:pop .22s}.sheet h3{margin:2px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.tile{border:2px solid #ffe1a8;background:linear-gradient(160deg,#fff8e6,#ffe9f4);border-radius:15px;padding:11px 3px;text-align:center;cursor:pointer;font-weight:700;font-size:12px;word-break:break-word}.tile span{font-size:29px;display:block}.tile.sel{border-color:#ff7a00;box-shadow:0 0 0 3px #ffb30066}.tile.lit{background:linear-gradient(160deg,#fff176,#ff9800);transform:scale(1.08);box-shadow:0 0 22px #ffb300}.tile.off{opacity:.4}
 .chips{display:flex;gap:7px;flex-wrap:wrap}.chips button{width:auto;padding:9px 13px;background:#eef7f3;color:#087}.chips button.on{background:#ff7a00;color:#fff}
-.reels{display:flex;gap:10px;justify-content:center;font-size:52px;background:linear-gradient(160deg,#4a148c,#c2185b);border:4px solid gold;border-radius:18px;padding:18px;margin:12px 0}
-#setup{display:none;background:#fff3cd;color:#664d03;padding:12px;border-radius:12px;margin:12px}.coin{color:#e65100;font-weight:800}.svip{background:#111;color:#ffd76a}
-@media(max-width:420px){.rooms{grid-template-columns:1fr 1fr}.grid{grid-template-columns:repeat(4,1fr)}}
+.reels{display:flex;gap:10px;justify-content:center;font-size:52px;background:linear-gradient(160deg,#4a148c,#c2185b);border:4px solid gold;border-radius:18px;padding:18px;margin:12px 0;text-align:center}
+#setup{display:none;background:#fff3cd;color:#664d03;padding:12px;border-radius:12px;margin:12px}.coin{color:#e65100;font-weight:800}.progress{height:12px;background:#ffffff33;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#ffb300,#ff3355)}
+#globalBanner{display:none;position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:60;width:min(94vw,540px);background:linear-gradient(90deg,#ff7a00,#f107a3);color:#fff;border-radius:16px;padding:11px;box-shadow:0 10px 30px #0006;align-items:center;gap:9px}#globalBanner button{width:auto;margin:0;background:#fff;color:#d81b60}
+#effect{display:none;position:fixed;inset:0;z-index:70;background:radial-gradient(circle,#3d2b63,#050510);color:#fff;text-align:center;padding:12vh 18px;overflow:hidden}#effect .big{font-size:110px;animation:floaty 1.4s infinite}#effect h1{color:#ffd76a}.coinrain span{position:absolute;top:-40px;font-size:30px;animation:rain 2.6s linear infinite}
+#toast{display:none;position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:80;background:#123;color:#fff;padding:11px 16px;border-radius:99px;box-shadow:0 8px 24px #0005;font-weight:800;white-space:nowrap}
+.profileSheet{text-align:center}.profileSheet .avatar{margin:-8px auto 8px;width:92px;height:92px;font-size:38px}.pillrow{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.pillrow span{background:#fff3cd;border:1px solid #ffd76a;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:700}
+.diamond{color:#0091ea;font-size:28px}.sellerbtns{display:flex;gap:6px}.sellerbtns button{width:auto;padding:8px 10px;margin:0}
+@media(max-width:420px){.grid{grid-template-columns:repeat(4,1fr)}.tile span{font-size:24px}}
+
+/* Main-app parity visible layer */
+header{background:linear-gradient(135deg,#00e5b0,#00c2a8 55%,#00a8cc)}
+.headtabs{display:flex;background:#ffffff2b;border-radius:99px;padding:3px;flex:1;max-width:280px;margin:auto}
+.headtabs button{margin:0;background:transparent;color:#eafff8;padding:8px 6px}.headtabs button.on{background:#fff;color:#008f73}
+.short{color:#fff;min-height:92px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 8px 20px #0002}
+.short:nth-child(1){background:linear-gradient(145deg,#00c9a7,#009e8c)}.short:nth-child(2){background:linear-gradient(145deg,#ffb300,#ff7a00)}.short:nth-child(3){background:linear-gradient(145deg,#ff2e7e,#e91e63)}
+.short small{font-weight:500;opacity:.92}.gamesbanner{background:linear-gradient(100deg,#8e24aa,#d81b60);color:#fff;border-radius:18px;padding:16px;margin:11px 0;display:flex;align-items:center;gap:12px;cursor:pointer;box-shadow:0 8px 24px #d81b6055}
+.gamesbanner .grow{flex:1}.gamesbanner button{width:auto;margin:0;background:#fff;color:#c2185b;border-radius:99px}
+.cats{display:flex;gap:7px;overflow:auto;padding:3px 0 9px}.cats button{width:auto;white-space:nowrap;margin:0;background:#fff;color:#345;border:1px solid #d9eee6;padding:8px 13px;border-radius:99px}.cats button.on{background:#00a67e;color:#fff}
+.room{padding:0!important;border-radius:18px}.roomcover{min-height:118px;display:flex;align-items:center;justify-content:center;font-size:46px;position:relative;text-shadow:0 4px 18px #0008}
+.roomcover:before{content:"✦ 🎧 ✦";position:absolute;top:8px;left:0;right:0;font-size:17px;letter-spacing:5px}
+.livebadge{position:absolute;left:8px;bottom:8px;background:#ff1744;color:#fff;border-radius:6px;padding:2px 7px;font-size:11px;font-weight:800}
+.listeners{position:absolute;right:8px;bottom:8px;background:#0008;color:#fff;border-radius:99px;padding:2px 8px;font-size:12px}
+.roombody{padding:10px 11px 12px}.roombody .hostline{font-size:12px;opacity:.9;margin-top:3px}
+.fab{position:fixed;right:16px;bottom:150px;z-index:15;width:58px;height:58px;border-radius:50%;font-size:27px;box-shadow:0 8px 24px #00a67e66;padding:0}
+.checkinFab{position:fixed;right:12px;bottom:92px;z-index:15;width:auto;border-radius:99px;background:linear-gradient(135deg,#ffb300,#ff7a00);box-shadow:0 8px 22px #ff7a0066;padding:11px 14px}
+.msgrow{display:flex;gap:12px;align-items:center;padding:13px 2px;border-bottom:1px solid #eef4f1;cursor:pointer}.msgrow .ic{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;flex:0 0 50px}.msgrow .grow{flex:1;min-width:0}.msgrow small{display:block;color:#789;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.msgrow time{color:#9ab;font-size:12px}
+.statbadge{background:#ff3355;color:#fff;border-radius:99px;padding:0 6px;font-size:11px;vertical-align:top}
+.roomside{position:absolute;right:10px;top:150px;z-index:3;text-align:center}.roomside .evicon{width:54px;height:54px;border-radius:16px;background:linear-gradient(145deg,#7b2ff7,#f107a3);display:flex;align-items:center;justify-content:center;font-size:27px;box-shadow:0 8px 22px #0006;animation:floaty 2s infinite}
+.comemic{display:inline-block;background:#ffffff2b;border:1px solid #ffffff55;border-radius:99px;padding:7px 14px;margin:2px 0 8px}
+.seat.empty .avatar{background:radial-gradient(circle at 35% 30%,#69f0ae,#00a152);border-color:#c8ffd9;color:#fff}
+#roomView main{position:relative}.toolbar .micbtn{background:#00c896;border-radius:50%;width:46px;height:46px}
 </style></head><body>
+<div id="globalBanner"><div style="flex:1" id="bannerText"></div><button onclick="bannerGo()">Go</button><button onclick="hideBanner()">×</button></div>
+<div id="toast"></div>
 <div id="homeView">
-<header><h1>SH-Group Voice Chat Rooms</h1><p>Devoloper By Shakib · Version 1.1</p></header>
+<header><div class="headrow"><button class="iconbtn" onclick="enterOwnRoom()" title="My Room">⌂</button><div class="headtabs"><button id="headMine" onclick="showPage('home');setHomeTab('mine')">Mine</button><button id="headPopular" class="on" onclick="showPage('home');setHomeTab('popular')">Popular</button></div><button class="iconbtn" onclick="focusSearch()" title="Search">⌕</button></div></header>
 <div id="setup">⚠️ Age index.html e Publishable key bosao, na hole login hobe na.</div>
 <main>
-<section class="card" id="loginCard">
-<h3 data-t="login">Gmail diye Login</h3>
+<section class="card" id="loginCard" style="text-align:center">
+<div style="font-size:54px">SH</div><h3 data-t="login">Gmail diye Login</h3>
 <button onclick="googleLogin()" style="background:#fff;color:#222;border:1px solid #ddd;font-size:17px">G &nbsp;Continue with Google</button>
-<p class="muted" style="text-align:center">Mobile number lagbe na. Gmail diye dhuklei nijer room paba.</p>
+<p class="muted">Mobile number lagbe na. Gmail diye dhuklei nijer room paba.</p>
 <hr style="border:0;border-top:1px solid #eef4f1;margin:14px 0">
 <input id="name" placeholder="Your name"><input id="gmail" placeholder="Your Gmail" inputmode="email" autocomplete="email">
 <button class="alt" onclick="login()" data-t="loginBtn">Gmail diye Login (Test)</button>
-<div class="row"><button class="alt" onclick="social('Facebook')">f Facebook</button></div>
-<p class="muted" data-t="loginNote">Google button asol Gmail login. Nicher ta test login, Google provider on na thakle kaj korbe. Password ekhane diba na.</p>
+<button class="alt" onclick="toggleFb()">f &nbsp;Continue with Facebook (Email)</button>
+<div id="fbBox" style="display:none"><input id="fbName" placeholder="Facebook name"><input id="fbEmail" placeholder="Facebook email" inputmode="email"><button onclick="fbLogin()">Facebook Email diye Login (Test)</button></div>
+<p class="muted" data-t="loginNote">Google button asol Gmail login. Password ekhane diba na, password sudhu Google/Facebook er nijer page e.</p>
 </section>
 
 <div id="appPages" style="display:none">
 <section id="page-home">
-<div class="event" id="eventBanner" onclick="openEvents()"><b>🔴 LIVE EVENT</b><h2 style="margin:6px 0" id="eventTitle">Family Honor Week</h2><div id="eventSub">Gift pathao, ranking e upore utho!</div></div>
+<div class="event" id="eventBanner" onclick="openEvents()"><b>🔴 LIVE EVENT</b><h2 style="margin:6px 0" id="eventTitle">Family Honor Week</h2><div id="eventSub">Gift pathao, ranking e upore utho!</div><div class="dots" id="eventDots">●○○</div></div>
 <div class="shortcuts">
-<div class="short" onclick="openRanking()"><span>🏆</span>Ranking</div>
-<div class="short" onclick="openFamily()"><span>👨‍👩‍👧</span>Family</div>
-<div class="short" onclick="openCP()"><span>💞</span>CP/Friend</div>
+<div class="short" onclick="openRanking()"><span>🏆</span>Ranking<small>Top 1 · Top 2 · Top 3</small></div>
+<div class="short" onclick="openFamily()"><span>👨‍👩‍👧</span>Family<small>Your family</small></div>
+<div class="short" onclick="openCP()"><span>💞</span>CP / Friend<small>Make friends</small></div>
 </div>
-<div class="tabs"><button id="tabMine" onclick="setHomeTab('mine')">Mine</button><button id="tabPopular" class="on" onclick="setHomeTab('popular')">Popular</button></div>
+<div class="gamesbanner" onclick="openGamesPanel()"><span style="font-size:34px">🎮</span><div class="grow"><b>Lucky Games</b><br><small>Greedy · Lucky Fruit · Crash Rocket · Teen Patti and all games</small></div><button>Play ›</button></div>
+<div class="cats" id="roomCats"></div>
+<input id="searchBox" placeholder="🔍 Room name / Room ID search" oninput="renderRooms()">
 <div id="mineBox" style="display:none"></div>
-<h3 data-t="rooms">Rooms</h3><div class="rooms" id="rooms"></div>
+<div id="popularBox"><h3 data-t="rooms">Rooms</h3><div class="rooms" id="rooms"></div></div>
 <button class="alt" onclick="loadRooms()">↻ Refresh Rooms</button>
-<button class="gold" onclick="dailyCheckin()">🎁 Daily Check-in</button>
+<button class="checkinFab" onclick="dailyCheckin()">🎁 Daily Check-in</button><button class="fab" onclick="enterOwnRoom()" title="My Room">⌂</button>
 </section>
 
 <section id="page-message" style="display:none">
-<div class="card"><h3>Message</h3>
-<div class="menurow" onclick="note('Notifications')"><div class="ic">🔔</div>Notifications<em>›</em></div>
-<div class="menurow" onclick="openEvents()"><div class="ic">🚩</div>Event <span class="badge">LIVE</span><em>›</em></div>
-<div class="menurow" onclick="openFamily()"><div class="ic">👨‍👩‍👧</div>Family<em>›</em></div>
-<div class="menurow" onclick="note('Feedback')"><div class="ic">💬</div>Feedback<em>›</em></div>
-<div class="menurow" onclick="note('Say Hi')"><div class="ic">👋</div>Say Hi<em>›</em></div>
-<p class="muted">Room chat room er vitore live cholbe.</p></div>
+<div class="card"><h3 style="text-align:center">Message ✓</h3><div id="msgMenu"></div><h4>Private Chats</h4><div id="privateChats"></div></div>
 </section>
 
 <section id="page-me" style="display:none">
 <div class="card" id="meInfo"></div>
-<div class="card">
-<div class="menurow" onclick="openWallet()"><div class="ic">👛</div>Wallet<em id="walletCoins"></em></div>
-<div class="menurow" onclick="openInvite()"><div class="ic">✉️</div>Invite Friends <span class="badge">Earn Coins</span><em>›</em></div>
-<div class="menurow" onclick="openSVIP()"><div class="ic">👑</div>SVIP<em id="svipNow"></em></div>
-<div class="menurow" onclick="openMedal()"><div class="ic">🏅</div>Medal<em>›</em></div>
-<div class="menurow" onclick="openLevel()"><div class="ic">📈</div>Level<em id="levelNow"></em></div>
-<div class="menurow" onclick="openCP()"><div class="ic">💞</div>CP/Friend<em>›</em></div>
-<div class="menurow" onclick="openFamily()"><div class="ic">👨‍👩‍👧</div>Family<em>›</em></div>
-<div class="menurow" onclick="openStore()"><div class="ic">🛍️</div>Store / My Items<em>›</em></div>
-<div class="menurow" onclick="openSettings()"><div class="ic">⚙️</div>Settings<em>›</em></div>
-</div>
+<div class="card" id="meMenu"></div>
 <button class="danger" onclick="logout()">Logout</button>
 </section>
 </div>
 </main>
 <nav class="bottomnav" id="bottomNav" style="display:none">
-<button id="nav-home" class="on" onclick="showPage('home')"><span>🏠</span>Home</button>
-<button id="nav-message" onclick="showPage('message')"><span>💬</span>Message</button>
+<button id="nav-home" class="on" onclick="showPage('home')"><span>⌂</span>Home</button>
+<button id="nav-message" class="mid" onclick="showPage('message')"><span>✉</span>Message</button>
 <button id="nav-me" onclick="showPage('me')"><span>👤</span>Me</button>
 </nav></div>
 
 <div id="roomView"><main>
-<div class="glass"><b id="roomName"></b> <span class="badge" id="roomMeta"></span>
-<div id="announce"></div><div class="muted" style="color:#dff">🏆 Contribution: <span id="contrib">0</span> coins</div></div>
-<div class="seats" id="seats"></div>
-<div class="glass">Welcome to SH-Group! Respect each other and talk politely.</div>
+<div class="glass roomtop"><div class="grow"><b id="roomName"></b> <span class="badge" id="roomMeta"></span>
+<div id="announce"></div><button class="alt" style="width:auto;padding:6px 10px" onclick="openContribution()">🏆 <span id="contrib">0</span></button></div>
+<button onclick="roomSettings()" title="Settings">⚙️</button><button onclick="shareRoom()" title="Share">↗</button><button onclick="confirmLeave()" title="Exit">⏻</button></div>
+<div class="roomside" onclick="openEvents()"><div class="evicon" id="roomEventIcon">🎁</div><small>Event</small></div><div class="seats" id="seats"></div><div style="text-align:center"><span class="comemic">🎙️ Come on mic and chat together~</span></div>
+<div class="glass">Welcome to SH-Group! Respect each other and talk politely.<div id="roomAnnounce2" class="muted" style="color:#dff"></div></div>
+<div class="glass" id="rocketBox"></div>
 <div class="glass" id="chat"></div>
-<div class="row"><button onclick="toggleMute()" id="muteBtn">🎙️ Mic On</button><button onclick="openGifts()">🎁 Gift</button><button onclick="openGames()">🎮 Games</button></div>
-<div class="row"><button class="gold" onclick="openLuckyBag()">🧧 Lucky Bag</button><button class="alt" onclick="shareRoom()">↗ Share</button><button class="danger" onclick="leaveRoom()">Exit</button></div>
-<p class="muted" style="color:#eafff5" id="voiceNote">Seat e bosle mic Allow dao, tarpor kotha bolo.</p>
-</main><div class="toolbar"><input id="chatInput" placeholder="Say hi..." onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">Send</button></div></div>
+<div class="row"><button onclick="toggleSpeaker()" id="speakerBtn" class="speakerBtn">🔊 Speaker On</button><button onclick="toggleMute()" id="muteBtn">🎙️ Mic On</button><button onclick="emojiPicker()">😊 Emoji</button><button onclick="morePanel()">▦ More <span class="redbadge">●</span></button></div>
+<div class="row"><button onclick="openGifts()">🎁 Gift</button><button onclick="openGamesPanel()">🎮 Games</button><button class="gold" onclick="openLuckyBag()">🧧 Lucky Bag</button></div>
+<p class="muted" style="color:#eafff5" id="voiceNote">Seat e boslei mic on hobe. Mute korle awaz jabe na, unmute korle abar jabe.</p>
+</main><div class="toolbar"><button onclick="toggleSpeaker()" id="speakerBtn2" class="speakerBtn" title="Speaker">🔊</button><button onclick="toggleMute()" id="muteBtn2" class="micbtn" title="Mic">🎙️</button><input id="chatInput" placeholder="Say hi..." onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">➤</button><button onclick="showPage('message');leaveRoomSoft()">✉</button><button class="giftfloat" onclick="openGifts()">🎁</button><button onclick="morePanel()">▦</button></div></div>
 
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet" id="sheet"></div></div>
+<div id="effect" onclick="this.style.display='none'"></div>
 <div id="audios"></div>
-
 <script>
 // ===== CONFIG: Publishable key ekhane bosao (secret key na) =====
 const SUPABASE_URL = "https://wnruelckvdcwhreykmio.supabase.co";
@@ -116,233 +142,770 @@ if(!configured)document.getElementById('setup').style.display='block';
 const db=configured?supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
 let me=JSON.parse(localStorage.getItem('shg_me')||'null');
 let lang=localStorage.getItem('shg_lang')||'en';
-let room=null,seats=[],profiles={},timers=[],lastMsg=0,lastSignal=0,localStream=null,peers={},muted=false,mySeat=null,contrib=0;
-let extra=JSON.parse(localStorage.getItem('shg_extra')||'{"svip":0,"level":1,"todayWin":0,"family":"","cp":"","items":[]}');
+let room=null,allRooms=[],seats=[],profiles={},roomCounts={},roomHosts={},roomCat='All',timers=[],lastMsg=0,lastSignal=0,localStream=null,peers={},muted=false,speakerOn=true,mySeat=null,ownRoom=null;
+const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',cp:'',items:[],using:{},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],visitors:[],blocked:[],contrib:[],giftRecord:[],bagRecord:[],rocket:0,rocketClaimed:[],lockedSeats:{},roomAdmins:[],kicked:{},roomPass:{},roomTheme:{},seatCount:{},events:null,announcement:'',gameCfg:{},eventGifts:null,sellers:null,sellerContact:{name:'SH Support',whatsapp:''},apiKey:'',configVersion:1,loginConnect:{},maintenance:false,updateNotice:'',privateChats:{},notifications:[],checkinStreak:0,inviteCount:0,medals:['🥇','🥈','🥉','🏆','⭐','💎']};
+let extra=Object.assign({},DEF,JSON.parse(localStorage.getItem('shg_extra')||'{}'));
 const T={en:{login:'Gmail diye Login',loginBtn:'Gmail diye Login (Test)',loginNote:'Google button asol Gmail login. Password ekhane diba na.',rooms:'Rooms'},bn:{login:'Gmail দিয়ে লগইন',loginBtn:'Gmail দিয়ে লগইন (Test)',loginNote:'Google বাটন আসল Gmail লগইন। পাসওয়ার্ড এখানে দিবা না।',rooms:'রুম'}};
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function fmt(n){return Number(n||0).toLocaleString()}
 function needDb(){if(!db){alert('Age index.html e Publishable key bosao');return false}return true}
 function saveExtra(){localStorage.setItem('shg_extra',JSON.stringify(extra))}
 function saveMe(){localStorage.setItem('shg_me',JSON.stringify(me));renderMe()}
-async function syncCoins(){if(db&&me)await db.from('profiles').update({coins:me.coins}).eq('id',me.id)}
-function applyLang(){document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[lang][e.dataset.t]||e.textContent)}
-function social(x){alert(x+' login ekhono connect hoy ni. Gmail diye login koro.')}
-function note(x){alert(x+': ekhono notun message nai.')}
-async function profileForGmail(name,gmail){
- gmail=String(gmail||'').trim().toLowerCase();
- if(!gmail.includes('@'))throw new Error('Thik Gmail dao');
- let {data,error}=await db.from('profiles').select('*').eq('mobile',gmail).maybeSingle();
- if(error)throw error;
- if(!data){const r=await db.from('profiles').insert({name:name||gmail.split('@')[0],mobile:gmail}).select().single();if(r.error)throw r.error;data=r.data}
- return data;
+function toast(x){const t=document.getElementById('toast');t.textContent=x;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
+async function syncCoins(){if(db&&me)try{await db.from('profiles').update({coins:me.coins}).eq('id',me.id)}catch(e){}}
+function applyLang(){document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[lang][e.dataset.t]||e.textContent);document.documentElement.lang=lang==='bn'?'bn':'en'}
+function avatarHtml(name,img,size){const st=[size?`width:${size}px;height:${size}px`:'',img?`background-image:url(${img})`:''].filter(Boolean).join(';');return `<div class="avatar" ${st?`style="${st}"`:''}>${img?'':esc((name||'?')[0].toUpperCase())}</div>`}
+async function profileForEmail(name,email){
+ email=String(email||'').trim().toLowerCase();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))throw new Error('Thik email/Gmail dao');
+ let q=await db.from('profiles').select('*').eq('email',email).maybeSingle();
+ if(q.error&&/email/.test(q.error.message||''))q=await db.from('profiles').select('*').eq('mobile',email).maybeSingle();
+ if(q.error)throw q.error;
+ if(q.data)return q.data;
+ let r=await db.from('profiles').insert({name:name||email.split('@')[0],email:email,mobile:email}).select().single();
+ if(r.error&&/email/.test(r.error.message||''))r=await db.from('profiles').insert({name:name||email.split('@')[0],mobile:email}).select().single();
+ if(r.error)throw r.error;return r.data;
 }
-async function afterLogin(){saveMe();showApp();await ensureOwnRoom();loadRooms()}
-async function login(){
- if(!needDb())return;
- const name=document.getElementById('name').value.trim(),gmail=document.getElementById('gmail').value.trim();
+async function afterLogin(){saveMe();showApp();await ensureOwnRoom();loadRooms();if(extra.updateNotice)toast(extra.updateNotice)}
+async function login(){if(!needDb())return;const name=document.getElementById('name').value.trim(),gmail=document.getElementById('gmail').value.trim();
  if(!name||!gmail)return alert('Nam ar Gmail dao. Mobile number lagbe na.');
- try{me=await profileForGmail(name,gmail);await afterLogin()}catch(e){alert(e.message+'\nSupabase SQL Editor e permission grant code Run koro.')}
-}
-async function googleLogin(){
- if(!needDb())return;
+ try{me=await profileForEmail(name,gmail);await afterLogin()}catch(e){alert(e.message+'\nSupabase SQL Editor e permission grant code Run koro.')}}
+function toggleFb(){const b=document.getElementById('fbBox');b.style.display=b.style.display==='none'?'block':'none'}
+async function fbLogin(){if(!needDb())return;const name=document.getElementById('fbName').value.trim(),email=document.getElementById('fbEmail').value.trim();
+ if(!name||!email)return alert('Facebook nam ar email dao. Password diba na.');
+ try{me=await profileForEmail(name,email);await afterLogin();toast('Facebook email test login hoyeche')}catch(e){alert(e.message)}}
+async function googleLogin(){if(!needDb())return;
  const {error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
- if(error)alert('Google login ekhono Supabase e on hoy ni. Niche nam+Gmail diye test login koro.\n'+error.message);
-}
-async function checkGoogleSession(){
- if(!db||me)return;
+ if(error)alert('Google login ekhono Supabase e on hoy ni (provider is not enabled).\nSupabase > Authentication > Providers > Google on koro.\nTotokkhon niche nam+Gmail diye test login koro.')}
+async function checkGoogleSession(){if(!db||me)return;
  try{const {data}=await db.auth.getSession();const u=data&&data.session&&data.session.user;
-  if(u&&u.email){me=await profileForGmail(u.user_metadata?.full_name||u.user_metadata?.name||'',u.email);await afterLogin()}}catch(e){}
-}
-let ownRoom=null;
-async function ensureOwnRoom(){
- if(!db||!me)return null;
- let {data}=await db.from('rooms').select('*').eq('owner_id',me.id).maybeSingle();
+  if(u&&u.email){me=await profileForEmail(u.user_metadata?.full_name||u.user_metadata?.name||'',u.email);await afterLogin()}}catch(e){}}
+async function ensureOwnRoom(){if(!db||!me)return null;
+ let {data}=await db.from('rooms').select('*').eq('owner_id',me.id).order('id').limit(1).maybeSingle();
  if(!data){const r=await db.from('rooms').insert({owner_id:me.id,name:me.name+"'s Room"}).select().single();if(!r.error)data=r.data}
- ownRoom=data;renderMe();return data;
-}
+ ownRoom=data;renderMe();return data}
 async function logout(){try{if(db)await db.auth.signOut()}catch(e){}me=null;localStorage.removeItem('shg_me');location.reload()}
-function showApp(){
- document.getElementById('loginCard').style.display=me?'none':'block';
+function showApp(){document.getElementById('loginCard').style.display=me?'none':'block';
  document.getElementById('appPages').style.display=me?'block':'none';
- document.getElementById('bottomNav').style.display=me?'flex':'none';renderMe();
+ document.getElementById('bottomNav').style.display=me?'flex':'none';renderMe();renderMsgMenu();renderCats()}
+function renderCats(){const el=document.getElementById('roomCats');if(!el)return;
+ const cats=[['All','🔥'],['Chat','💬'],['Music','🎵'],['Games','🎮'],['Comedy','😂'],['Education','🎓'],['Others','⭐']];
+ el.innerHTML=cats.map(c=>`<button class="${roomCat===c[0]?'on':''}" onclick="roomCat='${c[0]}';renderCats();renderRooms()">${c[1]} ${c[0]}</button>`).join('')}
+function renderMe(){if(!me)return;
+ const vis=extra.visitors.length;
+ document.getElementById('meInfo').innerHTML=`<div style="display:flex;gap:13px;align-items:center;cursor:pointer" onclick="openProfileDetail()">${avatarHtml(me.name,extra.avatar)}<div style="flex:1"><b style="font-size:21px;letter-spacing:1px">${esc(me.name)}</b> ${extra.svip?'<span class="badge">SVIP'+extra.svip+'</span>':''}<div class="muted">Id: ${100000+Number(me.id)} <button class="alt" style="width:auto;padding:2px 8px;margin:0" onclick="event.stopPropagation();copyText('${100000+Number(me.id)}')">Copy</button> · Lv.${extra.level}</div></div><span style="font-size:24px">›</span></div>
+ <div class="stats"><div onclick="openPeople('followers')"><b>${extra.followers.length}</b>Followers <span class="statbadge">+</span></div><div onclick="openPeople('following')"><b>${extra.following.length}</b>Following <span class="statbadge">+</span></div><div onclick="openPeople('visitors')"><b>${vis}</b>Visitors <span class="statbadge">${vis}</span></div></div>
+ <div class="row"><button onclick="enterOwnRoom()">⌂ My Room</button><button class="alt" onclick="openProfileDetail()">Profile</button></div>`;
+ document.getElementById('meMenu').innerHTML=[
+  ['👛','Wallet','🪙 '+fmt(me.coins),'openWallet()','#e8fff1'],
+  ['✉️','Invite Friends <span class="badge">Earn Coins</span>','›','openInvite()','#fff8d6'],
+  ['👑','SVIP',extra.svip?'SVIP'+extra.svip:'›','openSVIP()','#fff3cd'],
+  ['🏅','Medal','›','openMedal()','#e3f2fd'],
+  ['📈','Level','Lv.'+extra.level,'openLevel()','#e3f2fd'],
+  ['💞','CP/Friend','›','openCP()','#ffe4f1'],
+  ['👨‍👩‍👧','Family','›','openFamily()','#fff8d6'],
+  ['🛍️','Store','›','openStore()','#f3e5f5'],
+  ['🎒','My Items','›','openMyItems()','#e8f5e9'],
+  ['⚙️','Settings','›','openSettings()','#eceff1']
+ ].map(m=>`<div class="menurow" onclick="${m[3]}"><div class="ic" style="background:${m[4]}">${m[0]}</div>${m[1]}<em>${m[2]}</em></div>`).join('');
+ document.getElementById('mineBox').innerHTML=`<div class="card room" onclick="enterOwnRoom()"><div class="roomcover">🏠🎙️</div><b>🇧🇩 ${esc(ownRoom?ownRoom.name:me.name+"'s Room")}</b><div class="muted">Room ID: ${ownRoom?1100000+Number(ownRoom.id):'—'} · Permanent</div><div>${esc(ownRoom?ownRoom.announcement:'')}</div></div>
+ <div class="tabs"><button class="on" onclick="homeList('recent',this)">Recent</button><button onclick="homeList('followedRooms',this)">Followed Rooms</button><button onclick="homeList('followedUsers',this)">Followed Users</button></div><div id="mineList"></div>`;
+ homeList('recent');
 }
-function renderMe(){
- if(!me)return;
- document.getElementById('meInfo').innerHTML=`<div style="display:flex;gap:13px;align-items:center"><div class="ava">${esc(me.name[0].toUpperCase())}</div><div><b style="font-size:20px">${esc(me.name)}</b> ${extra.svip?'<span class="badge">SVIP'+extra.svip+'</span>':''}<div class="muted">ID: ${me.id} · Lv.${extra.level}</div><div class="coin">🪙 ${fmt(me.coins)} coins</div></div></div><div class="row"><button onclick="enterOwnRoom()">🏠 My Room</button><button class="alt" onclick="openWallet()">Wallet</button></div>`;
- document.getElementById('walletCoins').textContent='🪙 '+fmt(me.coins);
- document.getElementById('svipNow').textContent=extra.svip?'SVIP'+extra.svip:'›';
- document.getElementById('levelNow').textContent='Lv.'+extra.level;
- document.getElementById('mineBox').innerHTML=`<div class="card"><b>🏠 Amar Room</b><p class="muted">Ekbar banale sob somoy thakbe.</p><button onclick="enterOwnRoom()">Nijer Room e Jao</button></div>`;
-}
-function showPage(p){['home','message','me'].forEach(x=>{document.getElementById('page-'+x).style.display=x===p?'block':'none';document.getElementById('nav-'+x).classList.toggle('on',x===p)});window.scrollTo(0,0)}
-function setHomeTab(t){document.getElementById('tabMine').classList.toggle('on',t==='mine');document.getElementById('tabPopular').classList.toggle('on',t==='popular');document.getElementById('mineBox').style.display=t==='mine'?'block':'none';document.getElementById('rooms').style.display=t==='popular'?'grid':'none'}
-async function loadRooms(){
- if(!db)return;const {data,error}=await db.from('rooms').select('*').order('id',{ascending:false}).limit(50);if(error)return;
- document.getElementById('rooms').innerHTML=(data||[]).map(r=>`<div class="card room" onclick="enterRoom(${r.id})"><div style="font-size:34px">🎙️</div><b>🇧🇩 ${esc(r.name)}</b><div class="muted">Room ID: ${r.id}</div><div>${esc(r.announcement)}</div></div>`).join('')||'<div class="card">Ekhono room nai. My Room e dhuko.</div>';
-}
-async function enterOwnRoom(){
- if(!needDb()||!me)return alert('Age Gmail diye login koro');
- const data=ownRoom||await ensureOwnRoom();
- if(!data)return alert('Room banano jay ni, abar try koro');
- enterRoom(data.id);
-}
-async function enterRoom(id){
- if(!me)return alert('Age login koro');
+function copyText(t){navigator.clipboard&&navigator.clipboard.writeText(t);toast('Copy hoyeche')}
+function homeList(kind,btn){if(btn){btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on'));btn.classList.add('on')}
+ const el=document.getElementById('mineList');if(!el)return;
+ if(kind==='followedUsers'){el.innerHTML=extra.following.length?extra.following.map(n=>`<div class="listrow">${avatarHtml(n)}<div class="grow"><b>${esc(n)}</b></div><button onclick="privateChat('${esc(n)}')">Chat</button></div>`).join(''):'<div class="card muted">Follow kora user nai.</div>';return}
+ const list=kind==='recent'?allRooms.slice(0,5):allRooms.filter(r=>extra.following.includes('room:'+r.id));
+ el.innerHTML=list.length?list.map(r=>roomRow(r)).join(''):'<div class="card muted">Ekhono kichu nai.</div>'}
+function roomRow(r){return `<div class="listrow" onclick="enterRoom(${r.id})"><div class="avatar">🎙️</div><div class="grow"><b>🇧🇩 ${esc(r.name)}</b><div class="muted">ID: ${1100000+Number(r.id)} · ${esc(r.announcement||'')}</div></div><span>›</span></div>`}
+function showPage(p){['home','message','me'].forEach(x=>{document.getElementById('page-'+x).style.display=x===p?'block':'none';document.getElementById('nav-'+x).classList.toggle('on',x===p)});window.scrollTo(0,0);if(p==='message')renderMsgMenu()}
+function setHomeTab(t){const hm=document.getElementById('headMine'),hp=document.getElementById('headPopular');if(hm)hm.classList.toggle('on',t==='mine');if(hp)hp.classList.toggle('on',t==='popular');
+ document.getElementById('mineBox').style.display=t==='mine'?'block':'none';document.getElementById('popularBox').style.display=t==='popular'?'block':'none'}
+function focusSearch(){showPage('home');setHomeTab('popular');document.getElementById('searchBox').focus()}
+async function loadRooms(){if(!db)return;const {data,error}=await db.from('rooms').select('*').order('id',{ascending:false}).limit(80);if(error)return;allRooms=data||[];
+ try{const sr=await db.from('seats').select('room_id');roomCounts={};(sr.data||[]).forEach(x=>roomCounts[x.room_id]=(roomCounts[x.room_id]||0)+1);
+ const ids=[...new Set(allRooms.map(r=>r.owner_id))];
+ if(ids.length){const pr=await db.from('profiles').select('id,name').in('id',ids);(pr.data||[]).forEach(x=>roomHosts[x.id]=x.name)}}catch(e){}
+ renderRooms();renderMe()}
+function renderRooms(){const q=(document.getElementById('searchBox')?.value||'').toLowerCase();
+ const cats=['Chat','Music','Games','Comedy','Education','Others'];
+ const list=allRooms.filter(r=>(roomCat==='All'||cats[Number(r.id)%cats.length]===roomCat)&&(!q||r.name.toLowerCase().includes(q)||String(1100000+Number(r.id)).includes(q)||String(r.id)===q));
+ const covers=[['🎉🎧💖','linear-gradient(150deg,#4a148c,#d81b60,#ff8a00)'],['🌙🎙️✨','linear-gradient(150deg,#0d47a1,#00838f,#00c896)'],['👑🎤💎','linear-gradient(150deg,#311b92,#7b2ff7,#f107a3)'],['🌸🎵🦋','linear-gradient(150deg,#00695c,#26a69a,#ab47bc)'],['🚀⭐🎮','linear-gradient(150deg,#1a237e,#3949ab,#00acc1)'],['🏰🌹👑','linear-gradient(150deg,#4e342e,#ad1457,#ffb300)']];
+ document.getElementById('rooms').innerHTML=list.map(r=>{const c=covers[Number(r.id)%covers.length];const own=ownRoom&&ownRoom.id===r.id;
+  return `<div class="card room" onclick="enterRoom(${r.id})"><div class="roomcover" style="background:${c[1]}">${c[0]}<span class="livebadge">● LIVE</span><span class="listeners">👤 ${roomCounts[r.id]||0}</span></div><div class="roombody"><b>🇧🇩 ${esc(r.name)}</b> ${own?'<span class="badge">My room</span>':''} ${extra.roomPass[r.id]?'🔒':''}<div class="hostline">Host: ${esc(roomHosts[r.owner_id]||'SH User')} · ID: ${1100000+Number(r.id)}</div><div class="muted">${esc(r.announcement||'')}</div></div></div>`}).join('')||'<div class="card">Room paoa jay ni.</div>'}
+async function dailyCheckin(){const today=new Date().toDateString();
+ if(localStorage.getItem('shg_checkin')===today)return alert('Ajker check-in already neya hoyeche');
+ localStorage.setItem('shg_checkin',today);extra.checkinStreak++;saveExtra();await earn(100);alert('🎁 Daily Check-in 100 coins pele! Streak: '+extra.checkinStreak)}
+</script>
+<script>
+// ===== Room =====
+async function enterOwnRoom(){if(!me)return alert('Age Gmail diye login koro');if(!needDb())return;
+ const data=ownRoom||await ensureOwnRoom();if(!data)return alert('Room banano jay ni, abar try koro');enterRoom(data.id)}
+async function enterRoom(id){if(!me)return alert('Age login koro');
+ if(extra.maintenance&&(!ownRoom||ownRoom.id!==id))return alert('App maintenance cholche, pore try koro.');
+ const kickedUntil=extra.kicked[id];if(kickedUntil&&Date.now()<kickedUntil)return alert('Tumake ei room theke ber kore deya hoyeche. Pore abar dhukte parba.');
+ if(extra.roomPass[id]&&(!ownRoom||ownRoom.id!==id)){const p=prompt('Room password dao (4 digit)');if(p!==extra.roomPass[id])return alert('Password vul, dhukte parba na.')}
  const {data,error}=await db.from('rooms').select('*').eq('id',id).single();if(error)return alert(error.message);
- room=data;lastMsg=0;lastSignal=0;contrib=0;document.getElementById('contrib').textContent='0';
+ stopVoice();muted=false;speakerOn=true;updateVoiceButtons();room=data;lastMsg=0;lastSignal=0;
+ try{const q=await db.from('voice_signals').select('id').eq('room_id',room.id).eq('receiver_id',me.id).order('id',{ascending:false}).limit(1);if(q.data&&q.data[0])lastSignal=q.data[0].id}catch(e){}
  document.getElementById('roomView').style.display='block';
- document.getElementById('roomName').textContent=room.name;document.getElementById('roomMeta').textContent='ID: '+room.id;
- document.getElementById('announce').textContent='Announcement: '+room.announcement;document.getElementById('chat').innerHTML='';
+ document.getElementById('roomName').textContent=room.name;
+ document.getElementById('roomMeta').textContent='ID: '+(1100000+Number(room.id));
+ document.getElementById('announce').textContent='Announcement: '+(room.announcement||'');
+ document.getElementById('roomAnnounce2').textContent=room.announcement||'';
+ document.getElementById('chat').innerHTML='<div class="msg sys">👋 '+esc(me.name)+' room e dhukeche</div>';
+ applyRoomTheme();renderRocket();updateContribLabel();
  await refreshSeats();await loadChat();
- timers.push(setInterval(refreshSeats,2500),setInterval(loadChat,2500),setInterval(pollSignals,1500));
+ timers.forEach(clearInterval);timers=[setInterval(refreshSeats,2500),setInterval(loadChat,2500),setInterval(pollSignals,1200),setInterval(syncPeers,3000)];
 }
-async function refreshSeats(){
- if(!room)return;const {data}=await db.from('seats').select('*').eq('room_id',room.id);seats=data||[];
+function applyRoomTheme(){const t=extra.roomTheme[room?.id]||'aurora';
+ const bg={aurora:'radial-gradient(circle at 20% 0,#00ffcc55,transparent 35%),linear-gradient(180deg,#0a2a4a,#0b6e6e 55%,#3d2b63)',palace:'linear-gradient(180deg,#2b1055,#7597de)',castle:'linear-gradient(180deg,#141e30,#35577d)',garden:'linear-gradient(180deg,#134e5e,#71b280)',gold:'linear-gradient(180deg,#3a2c00,#8a5a00)'};
+ document.getElementById('roomView').style.background=bg[t]||bg.aurora}
+function seatTotal(){return Number(extra.seatCount[room?.id]||8)}
+async function refreshSeats(){if(!room)return;const {data}=await db.from('seats').select('*').eq('room_id',room.id);seats=data||[];
  const ids=[...new Set(seats.map(s=>s.profile_id))];
  if(ids.length){const p=await db.from('profiles').select('*').in('id',ids);(p.data||[]).forEach(x=>profiles[x.id]=x)}
- mySeat=seats.find(s=>s.profile_id===me.id)||null;renderSeats();syncPeers();
-}
-function renderSeats(){
- let h='';for(let i=0;i<=8;i++){const s=seats.find(x=>x.seat_no===i),p=s?profiles[s.profile_id]:null;
- h+=`<div class="seat ${i===0?'host':''} ${s?'':'empty'}" id="seat-${s?s.profile_id:''}" onclick="tapSeat(${i})"><div class="ava">${s?esc((p?.name||'?')[0].toUpperCase()):'🎙️'}</div><small>${s?esc(p?.name||('ID '+s.profile_id))+(s.muted?' 🔇':''):(i===0?'Host':'No.'+i)}</small></div>`}
- document.getElementById('seats').innerHTML=h;
-}
-async function tapSeat(no){
- if(mySeat&&mySeat.seat_no===no){await db.from('seats').delete().eq('id',mySeat.id);stopVoice();refreshSeats();return}
- if(seats.some(s=>s.seat_no===no))return alert('Ei seat e manush ache');
+ const prevSeat=mySeat;mySeat=seats.find(s=>s.profile_id===me.id)||null;
+ if(mySeat&&Date.now()>muteSyncUntil&&!!mySeat.muted!==muted){muted=!!mySeat.muted;applyMuteState();toast(muted?'🔇 Tumar mic mute kora hoyeche':'🎙️ Tumar mic unmute hoyeche')}
+ if(prevSeat&&!mySeat&&localStream){stopVoice();toast('Seat theke sorano hoyeche, mic bondho')}
+ document.getElementById('roomMeta').textContent='ID: '+(1100000+Number(room.id))+' · 👤 '+seats.length;
+ renderSeats();syncPeers()}
+function isOwner(){return room&&me&&room.owner_id===me.id}
+function isRoomAdmin(){return isOwner()||(extra.roomAdmins[room?.id]||[]).includes(me.id)}
+function renderSeats(){let h='';const total=seatTotal();
+ for(let i=0;i<=total;i++){const s=seats.find(x=>x.seat_no===i),p=s?profiles[s.profile_id]:null;
+ const locked=(extra.lockedSeats[room.id]||[]).includes(i);
+ h+=`<div class="seat ${i===0?'host':''} ${s?'':'empty'}" id="seat-${s?s.profile_id:''}" onclick="tapSeat(${i})">${locked?'<span class="locktag">🔒</span>':''}<div class="avatar">${s?esc((p?.name||'?')[0].toUpperCase()):(locked?'🔒':'🎙️')}</div><small>${s?esc(p?.name||('ID '+s.profile_id))+(s.muted?' 🔇':'')+(i===0?' 👑':''):(i===0?'Host':'No.'+i)}</small></div>`}
+ document.getElementById('seats').innerHTML=h}
+async function tapSeat(no){const s=seats.find(x=>x.seat_no===no);
+ if(s){seatProfile(s);return}
+ const locked=(extra.lockedSeats[room.id]||[]).includes(no);
+ if(locked&&!isRoomAdmin())return alert('Ei seat lock kora ache.');
+ if(locked&&isRoomAdmin()&&confirm('Seat lock ache. Unlock korba?')){extra.lockedSeats[room.id]=extra.lockedSeats[room.id].filter(x=>x!==no);saveExtra();renderSeats();return}
+ ensureAudioCtx();muted=false;updateVoiceButtons();
+ const micOk=await startMic();
  await db.from('seats').delete().eq('room_id',room.id).eq('profile_id',me.id);
- const r=await db.from('seats').insert({room_id:room.id,profile_id:me.id,seat_no:no});if(r.error)return alert(r.error.message);
- await startMic();refreshSeats();
-}
-async function loadChat(){
- if(!room)return;const {data}=await db.from('messages').select('*').eq('room_id',room.id).gt('id',lastMsg).order('id').limit(50);
- (data||[]).forEach(m=>{lastMsg=Math.max(lastMsg,m.id);const d=document.createElement('div');d.className='msg';d.innerHTML=`<b>${esc(m.name)}:</b> ${esc(m.text)}`;const c=document.getElementById('chat');c.appendChild(d);c.scrollTop=c.scrollHeight});
-}
-async function roomSay(text){await db.from('messages').insert({room_id:room.id,profile_id:me.id,name:me.name,text});loadChat()}
+ const r=await db.from('seats').insert({room_id:room.id,profile_id:me.id,seat_no:no,muted:false});
+ if(r.error)return alert(r.error.message);
+ newVoiceSession();await refreshSeats();
+ toast(micOk?'🎙️ Seat e boshecho, mic on — ekhon kotha bolo':'Seat e boshecho, kintu mic Allow dao ni') }
+function seatProfile(s){const p=profiles[s.profile_id]||{name:'ID '+s.profile_id};const mine=s.profile_id===me.id;
+ const adminBtns=isOwner()&&!mine?`<div class="row"><button class="alt" onclick="toggleRoomAdmin(${s.profile_id})">Room Admin ${((extra.roomAdmins[room.id]||[]).includes(s.profile_id))?'Soraw':'Dao'}</button><button class="danger" onclick="kickUser(${s.profile_id})">Kick</button></div>
+ <div class="row"><button class="alt" onclick="ownerMute(${s.profile_id},${s.muted?'false':'true'})">${s.muted?'Unmute':'Mute'} Seat</button><button class="alt" onclick="lockSeat(${s.seat_no})">Lock Seat</button></div>`:
+ (isRoomAdmin()&&!mine?`<div class="row"><button class="danger" onclick="kickUser(${s.profile_id})">Kick</button><button class="alt" onclick="lockSeat(${s.seat_no})">Lock/Unlock Seat</button></div>`:'');
+ openModal(`<div class="profileSheet">${avatarHtml(p.name,mine?extra.avatar:'')}
+ <h3>${esc(p.name)} ${mine&&extra.svip?'<span class="badge">SVIP'+extra.svip+'</span>':''}</h3>
+ <div class="pillrow"><span>Lv.${mine?extra.level:1}</span>${isOwner()&&mine?'<span>👑 Owner</span>':''}${mine&&extra.family?'<span>👨‍👩‍👧 '+esc(extra.family)+'</span>':''}</div>
+ <p>${extra.medals.join(' ')}</p><p class="muted">ID: ${100000+Number(s.profile_id)} · Followers: ${mine?extra.followers.length:0}</p>
+ <p>${esc(mine?extra.bio||'':'')}</p>
+ <div class="row"><button onclick="closeModal();${mine?'openProfileDetail()':`followUser('${esc(p.name)}')`}">${mine?'Profile':'Follow'}</button>
+ ${mine?'<button class="danger" onclick="leaveSeat()">Leave the seat</button>':`<button class="alt" onclick="privateChat('${esc(p.name)}')">Message</button>`}</div>
+ ${adminBtns}</div>`)}
+async function leaveSeat(){if(mySeat)await db.from('seats').delete().eq('id',mySeat.id);mySeat=null;muted=false;stopVoice();closeModal();refreshSeats();toast('Seat cherecho, mic bondho')}
+function followUser(name){if(!extra.following.includes(name)){extra.following.push(name);saveExtra()}closeModal();toast(name+' ke follow korecho')}
+async function kickUser(pid){await db.from('seats').delete().eq('room_id',room.id).eq('profile_id',pid);
+ extra.kicked[room.id]=extra.kicked[room.id]||{};closeModal();roomSay('🚫 Ekjon ke room theke ber kore deya hoyeche.');refreshSeats()}
+function toggleRoomAdmin(pid){extra.roomAdmins[room.id]=extra.roomAdmins[room.id]||[];
+ const a=extra.roomAdmins[room.id];const i=a.indexOf(pid);if(i>=0)a.splice(i,1);else a.push(pid);saveExtra();closeModal();toast('Room Admin update hoyeche')}
+async function ownerMute(pid,mute){await db.from('seats').update({muted:mute}).eq('room_id',room.id).eq('profile_id',pid);closeModal();refreshSeats()}
+function lockSeat(no){extra.lockedSeats[room.id]=extra.lockedSeats[room.id]||[];
+ const a=extra.lockedSeats[room.id];const i=a.indexOf(no);if(i>=0)a.splice(i,1);else a.push(no);saveExtra();closeModal();renderSeats()}
+async function loadChat(){if(!room)return;const {data}=await db.from('messages').select('*').eq('room_id',room.id).gt('id',lastMsg).order('id').limit(60);
+ (data||[]).forEach(m=>{lastMsg=Math.max(lastMsg,m.id);const d=document.createElement('div');
+ d.className='msg'+(/gift|Lucky Bag|🚀/.test(m.text)?' giftmsg':'');
+ d.innerHTML=`<b>${esc(m.name)}:</b> ${esc(m.text)}`;const c=document.getElementById('chat');c.appendChild(d);c.scrollTop=c.scrollHeight})}
+async function roomSay(text){if(!room)return;await db.from('messages').insert({room_id:room.id,profile_id:me.id,name:me.name,text});loadChat()}
 async function sendChat(){const i=document.getElementById('chatInput'),t=i.value.trim();if(!t)return;i.value='';roomSay(t)}
-function shareRoom(){const t='SH-Group Room ID: '+room.id+'\n'+location.href;if(navigator.share)navigator.share({title:'SH-Group',text:t,url:location.href});else{navigator.clipboard&&navigator.clipboard.writeText(t);alert('Room link copy hoyeche')}}
-async function leaveRoom(){timers.forEach(clearInterval);timers=[];if(mySeat)await db.from('seats').delete().eq('id',mySeat.id);stopVoice();room=null;document.getElementById('roomView').style.display='none';renderMe();loadRooms()}
-// Modal helpers
+function emojiPicker(){openModal('<h3>😊 Emoji</h3><div class="grid">'+['😀','😂','😍','🥰','😎','🤔','😴','🥳','❤️','🔥','👏','🎉','🌹','💎','👑','🚀'].map(e=>`<div class="tile" onclick="roomSay('${e}');closeModal()"><span>${e}</span></div>`).join('')+'</div>')}
+function shareRoom(){const t='SH-Group Room: '+room.name+'\nRoom ID: '+(1100000+Number(room.id))+'\n'+location.href;
+ if(navigator.share)navigator.share({title:'SH-Group',text:t,url:location.href}).catch(()=>{});
+ else{navigator.clipboard&&navigator.clipboard.writeText(t);alert('Room link copy hoyeche')}}
+function confirmLeave(){openModal('<h3>Room theke ber hoba?</h3><div class="row"><button class="danger" onclick="closeModal();leaveRoom()">Exit</button><button class="alt" onclick="closeModal()">Keep / Thako</button></div>')}
+async function leaveRoom(){timers.forEach(clearInterval);timers=[];
+ if(mySeat)await db.from('seats').delete().eq('id',mySeat.id);
+ mySeat=null;muted=false;stopVoice();room=null;document.getElementById('roomView').style.display='none';renderMe();loadRooms()}
+function leaveRoomSoft(){/* message page room er upore na, tai room chere jao */leaveRoom()}
+function roomSettings(){if(!isOwner()){openModal(`<h3>⚙️ Room Settings</h3><p><b>${esc(room.name)}</b></p><p class="muted">${esc(room.announcement||'')}</p><p>Theme: ${esc(extra.roomTheme[room.id]||'aurora')}</p>`);return}
+ openModal(`<h3>⚙️ Room Settings</h3>
+ <label>Room name</label><input id="rsName" value="${esc(room.name)}">
+ <label>Announcement</label><textarea id="rsAnn">${esc(room.announcement||'')}</textarea>
+ <label>Seat count</label><select id="rsSeats">${[8,12,15].map(n=>`<option ${seatTotal()===n?'selected':''}>${n}</option>`).join('')}</select>
+ <label>Theme</label><select id="rsTheme">${['aurora','palace','castle','garden','gold'].map(t=>`<option ${extra.roomTheme[room.id]===t?'selected':''}>${t}</option>`).join('')}</select>
+ <label>Room password (4 digit, khali = lock nai)</label><input id="rsPass" maxlength="4" inputmode="numeric" value="${esc(extra.roomPass[room.id]||'')}">
+ <button onclick="saveRoomSettings()">Save</button>
+ <div class="row"><button class="alt" onclick="muteAll(true)">🔇 Mute All</button><button class="alt" onclick="muteAll(false)">🔊 Unmute All</button></div>
+ <button class="alt" onclick="effectsPreview()">✨ Effects Preview</button>`)}
+async function saveRoomSettings(){const name=document.getElementById('rsName').value.trim(),ann=document.getElementById('rsAnn').value.trim();
+ const pass=document.getElementById('rsPass').value.trim();
+ if(pass&&!/^\d{4}$/.test(pass))return alert('Password 4 digit hote hobe');
+ extra.seatCount[room.id]=Number(document.getElementById('rsSeats').value);
+ extra.roomTheme[room.id]=document.getElementById('rsTheme').value;
+ if(pass)extra.roomPass[room.id]=pass;else delete extra.roomPass[room.id];saveExtra();
+ const r=await db.from('rooms').update({name,announcement:ann}).eq('id',room.id).select().single();
+ if(!r.error){room=r.data;ownRoom=room}
+ document.getElementById('roomName').textContent=name;document.getElementById('announce').textContent='Announcement: '+ann;
+ document.getElementById('roomAnnounce2').textContent=ann;applyRoomTheme();renderSeats();closeModal();toast('Room settings save hoyeche')}
+async function muteAll(mute){await db.from('seats').update({muted:mute}).eq('room_id',room.id);closeModal();refreshSeats();toast(mute?'Sob seat mute':'Sob seat unmute')}
+function morePanel(){openModal(`<h3>▦ More</h3><div class="grid">
+ ${[['🎮','Games','openGamesPanel()'],['🎁','Gift','openGifts()'],['🧧','Lucky Bag','openLuckyBag()'],['✨','Effects','effectsPreview()'],['🎵','Music','musicPanel()'],['🛍️','Shop','openStore()'],['👕','Outfit','openMyItems()'],['🏆','Contribution','openContribution()'],['🚀','Rocket','rocketPanel()'],['⚙️','Settings','roomSettings()'],['↗','Share','shareRoom()'],['🔊','Sound Test','soundTest()']].map(x=>`<div class="tile" onclick="${x[2]}"><span>${x[0]}</span>${x[1]}</div>`).join('')}
+ </div>`)}
+function musicPanel(){openModal('<h3>🎵 Music</h3><p class="muted">Room music test system.</p>'+['🎹 Piano','🎸 Guitar','🥁 Beat','🎻 Violin'].map(m=>`<button class="alt" onclick="roomSay('🎵 ${m} bajche');closeModal()">${m}</button>`).join(''))}
+function effectsPreview(){openModal(`<h3>✨ Effects Preview</h3><p class="muted">Coin chara effect dekho.</p>
+ <button class="gold" onclick="showEffect('rocket')">🚀 Rocket Launch</button>
+ <button class="purple" onclick="showEffect('svip')">👑 SVIP Entry</button>
+ <button onclick="showEffect('gift')">🎁 Gift Show</button>
+ <button class="alt" onclick="showEffect('bag')">🧧 Lucky Bag</button>`)}
+function showEffect(kind){closeModal();const e=document.getElementById('effect');
+ const data={rocket:['🚀','ROCKET LAUNCH!','3,000,000 progress puron hole rocket urbe'],svip:['🦌👑','SVIP ENTRY',esc(me.name)+' room e dhukeche'],gift:['🚗💎','GIFT SHOW',esc(me.name)+' gift pathiyeche'],bag:['🧧','LUCKY BAG','Tap kore coin jito!']}[kind];
+ e.innerHTML=`<div class="coinrain">${Array.from({length:24},(_,i)=>`<span style="left:${i*4.2}%;animation-delay:${(i%7)*.3}s">🪙</span>`).join('')}</div><div class="big">${data[0]}</div><h1>${data[1]}</h1><p>${data[2]}</p><p class="muted" style="color:#ccc">Bondho korte tap koro</p>`;
+ e.style.display='block';setTimeout(()=>e.style.display='none',4500)}
+// Contribution + Rocket
+function addContrib(amount,label){extra.contrib.push({room:room?room.id:0,name:me.name,amount,at:Date.now(),label});saveExtra();updateContribLabel();addRocket(amount)}
+function roomContribTotal(){const today=new Date().toDateString();return extra.contrib.filter(c=>c.room===(room?room.id:0)&&new Date(c.at).toDateString()===today).reduce((a,c)=>a+c.amount,0)}
+function updateContribLabel(){const el=document.getElementById('contrib');if(el)el.textContent=fmt(roomContribTotal())}
+function openContribution(tab='daily'){const now=Date.now();const span=tab==='daily'?864e5:tab==='weekly'?7*864e5:30*864e5;
+ const rows=extra.contrib.filter(c=>c.room===(room?room.id:0)&&now-c.at<span);
+ const by={};rows.forEach(c=>by[c.name]=(by[c.name]||0)+c.amount);
+ const list=Object.entries(by).sort((a,b)=>b[1]-a[1]);
+ openModal(`<h3>🏆 Contribution</h3><div class="tabs">${['daily','weekly','monthly'].map(t=>`<button class="${tab===t?'on':''}" onclick="openContribution('${t}')">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>
+ <p class="coin">Total: 🪙 ${fmt(rows.reduce((a,c)=>a+c.amount,0))}</p>
+ ${list.length?list.map((x,i)=>`<div class="listrow">${avatarHtml(x[0])}<div class="grow"><b>${i+1}. ${esc(x[0])}</b></div><b>🪙 ${fmt(x[1])}</b></div>`).join(''):'<p class="muted">Ekhono gift nai. Gift pathale ekhane dekhabe.</p>'}`)}
+const ROCKET_TIERS=[3000000,6000000,9000000,15000000,22000000];
+function rocketTier(){let t=0;ROCKET_TIERS.forEach((x,i)=>{if(extra.rocket>=x)t=i+1});return t}
+function renderRocket(){const el=document.getElementById('rocketBox');if(!el)return;
+ const next=ROCKET_TIERS.find(x=>extra.rocket<x)||ROCKET_TIERS[4];
+ el.innerHTML=`<div style="display:flex;gap:10px;align-items:center"><span style="font-size:38px">🚀</span><div style="flex:1"><b>Rocket Lv.${rocketTier()+1}</b><div class="progress"><i style="width:${Math.min(100,extra.rocket/next*100)}%"></i></div><small>${fmt(extra.rocket)} / ${fmt(next)} coins</small></div><button style="width:auto;margin:0" onclick="rocketPanel()">Rocket</button></div>`}
+function addRocket(amount){const before=rocketTier();extra.rocket+=amount;saveExtra();renderRocket();
+ if(rocketTier()>before)launchRocket(rocketTier())}
+function launchRocket(tier){showEffect('rocket');showBanner(`🚀 Rocket Lv.${tier} launch! Room: ${room?room.name:''} ID ${room?1100000+Number(room.id):''}`,room?room.id:null);
+ if(room)roomSay(`🚀 Rocket Lv.${tier} launch hoyeche! Prothom 30 jon coin share pabe.`)}
+function rocketPanel(){openModal(`<h3>🚀 Rocket</h3><p>Progress: <b>${fmt(extra.rocket)}</b> coins</p>
+ ${ROCKET_TIERS.map((t,i)=>`<div class="menurow">🚀 Lv.${i+1}<em>${fmt(t)} coins ${extra.rocket>=t?'✅':''}</em></div>`).join('')}
+ <p class="muted">Gift/game coin diye rocket bhore. Burst hole prothom 30 jon share pabe.</p>
+ <button class="gold" onclick="claimRocket()">🪙 Coin Rain Claim</button>
+ <button class="alt" onclick="showEffect('rocket')">Effects Preview</button>`)}
+async function claimRocket(){const key=rocketTier()+'-'+new Date().toDateString();
+ if(extra.rocketClaimed.includes(key))return alert('Ei rocket er share already neya hoyeche');
+ if(rocketTier()<1)return alert('Rocket ekhono launch hoy ni. Gift/game diye progress barao.');
+ extra.rocketClaimed.push(key);saveExtra();const win=50000*rocketTier();await earn(win);closeModal();alert('🚀 Rocket share pele '+fmt(win)+' coins!')}
+let bannerRoom=null;
+function showBanner(text,rid){bannerRoom=rid;document.getElementById('bannerText').innerHTML=text;document.getElementById('globalBanner').style.display='flex';
+ setTimeout(hideBanner,12000)}
+function hideBanner(){document.getElementById('globalBanner').style.display='none'}
+function bannerGo(){hideBanner();if(bannerRoom)enterRoom(bannerRoom)}
+</script>
+<script>
+// ===== Coins / Gifts / Lucky Bag =====
 function openModal(html){document.getElementById('sheet').innerHTML=html+'<button class="alt" onclick="closeModal()">Close</button>';document.getElementById('modal').style.display='flex'}
 function closeModal(){document.getElementById('modal').style.display='none'}
-async function spend(amount,label){
- if(me.coins<amount){alert('Coin kom ache. Wallet theke recharge koro.');return false}
- me.coins-=amount;saveMe();syncCoins();return true;
-}
-async function earn(amount){me.coins+=amount;extra.todayWin+=amount;saveMe();saveExtra();syncCoins()}
-// Gifts / Lucky Bag
-const GIFTS=[['🌹','Rose',100],['🍦','Ice Cream',500],['🎂','Cake',1000],['🚗','Car',50000],['🦌','Deer',100000],['👑','Crown',500000],['🏰','Castle',1000000],['💎','Diamond',2000000]];
-function openGifts(){openModal(`<h3>🎁 Gift</h3><p class="coin">🪙 ${fmt(me.coins)}</p><div class="grid">${GIFTS.map((g,i)=>`<div class="tile" onclick="sendGift(${i})"><span>${g[0]}</span>${g[1]}<br><small>${fmt(g[2])}</small></div>`).join('')}</div>`)}
-async function sendGift(i){const g=GIFTS[i];if(!await spend(g[2]))return;contrib+=g[2];document.getElementById('contrib').textContent=fmt(contrib);closeModal();roomSay(`🎁 ${g[0]} ${g[1]} gift pathiyeche ${fmt(g[2])} coins`)}
-function openLuckyBag(){openModal(`<h3>🧧 Lucky Bag</h3><p>Bag dile room er sobai tap kore coin pete parbe.</p>${[300000,600000,1500000,3000000].map(a=>`<button class="gold" onclick="dropBag(${a})">🧧 ${fmt(a)} coins</button>`).join('')}`)}
-async function dropBag(a){if(!await spend(a))return;closeModal();roomSay(`🧧 Lucky Bag diyeche ${fmt(a)} coins! Sobai ready thako!`);setTimeout(()=>{const win=Math.floor(a/10);earn(win);alert('🧧 Tumi Lucky Bag theke '+fmt(win)+' coins pele!')},2500)}
-// Games
-let bet=10000,selectedFood=0,gameBusy=false;
+async function spend(amount){if(me.coins<amount){alert('Coin kom ache. Wallet theke recharge koro.');return false}
+ me.coins-=amount;saveMe();syncCoins();toast('−🪙 '+fmt(amount));return true}
+async function earn(amount){me.coins+=amount;extra.todayWin+=amount;saveMe();saveExtra();syncCoins();toast('+🪙 '+fmt(amount))}
+const GIFT_TABS={
+ Gifts:[['🌹','Rose',500],['🍦','Ice Cream',1000],['🎂','Cake',5000],['🚗','Car',50000],['🦌','Golden Deer',100000],['👑','Crown',500000],['🏰','Castle',1000000],['💎','Diamond',2500000]],
+ Customized:[['⭐','Gift Star',600000],['💖','Love Star',600000],['🔥','Fire Star',600000],['🌈','Rainbow',300000]],
+ Lucky:[['🍀','Four-leaf Clover',500],['🎁','Rare Box',5000],['🔮','Magic Box',50000],['🐉','Legendary',500000],['👑','Supreme',2000000]],
+ CP:[['💞','CP Heart',10000],['💍','CP Ring',100000],['🕊️','Love Birds',50000],['🌹','CP Rose',5000]],
+ SVIP:[['🦁','SVIP Lion',1000000],['🦅','SVIP Eagle',800000],['🐆','SVIP Leopard',600000],['🐘','SVIP Elephant',500000]],
+ Country:[['🇧🇩','Bangladesh Heart',10000],['🐅','Bengal Tiger',50000],['🎉','Victory Day',25000],['💚','Flag Heart',5000]],
+ Baggage:[['🎒','Bag Gift',1000],['🧳','Travel Bag',10000],['👛','Purse',5000],['🎁','Surprise Bag',25000]],
+ Event:[['🎊','Event Star',10000],['🏆','Event Trophy',100000]]
+};
+let giftTab='Gifts',giftQty=1,giftTo='All';
+function giftItems(){if(giftTab==='Event'&&extra.eventGifts)return extra.eventGifts.filter(g=>g.on!==false).map(g=>[g.icon||'🎁',g.name,Number(g.price)||10000]);return GIFT_TABS[giftTab]}
+function openGifts(tab){if(tab)giftTab=tab;
+ const people=['All',...seats.map(s=>profiles[s.profile_id]?.name||('ID '+s.profile_id))];
+ openModal(`<h3>🎁 Gift</h3><p class="coin">🪙 ${fmt(me.coins)}</p>
+ <div class="tabs">${Object.keys(GIFT_TABS).map(t=>`<button class="${giftTab===t?'on':''}" onclick="openGifts('${t}')">${t}</button>`).join('')}</div>
+ <p class="muted">Send a gift and win the jackpot 🎰</p>
+ <div class="row"><select id="giftTo" onchange="giftTo=this.value">${people.map(p=>`<option ${giftTo===p?'selected':''}>${esc(p)}</option>`).join('')}</select>
+ <select id="giftQty" onchange="giftQty=Number(this.value)">${[1,5,10,50,100].map(q=>`<option ${giftQty===q?'selected':''}>${q}</option>`).join('')}</select></div>
+ <div class="grid">${giftItems().map((g,i)=>`<div class="tile" onclick="sendGift(${i})"><span>${g[0]}</span>${esc(g[1])}<br><small>🪙 ${fmt(g[2])}</small></div>`).join('')||'<p class="muted">Ei tab e gift nai.</p>'}</div>
+ <button class="alt" onclick="giftRecord()">Gift Record</button>`)}
+async function sendGift(i){const g=giftItems()[i];const total=g[2]*giftQty;
+ if(!await spend(total))return;addContrib(total,g[1]);
+ extra.giftRecord.push({gift:g[1],to:giftTo,qty:giftQty,total,at:Date.now()});saveExtra();
+ closeModal();if(g[2]>=50000)showEffect('gift');
+ roomSay(`🎁 ${g[0]} ${g[1]} x${giftQty} gift pathiyeche ${giftTo} ke · ${fmt(total)} coins`)}
+function giftRecord(){openModal('<h3>🎁 Gift Record</h3>'+(extra.giftRecord.slice().reverse().map(r=>`<div class="menurow">${esc(r.gift)} x${r.qty} → ${esc(r.to)}<em>🪙 ${fmt(r.total)}</em></div>`).join('')||'<p class="muted">Record nai.</p>'))}
+function openLuckyBag(){openModal(`<h3>🧧 Lucky Bag</h3><p>Bag dile room er sobai tap kore coin pete parbe. Prothom jon beshi pabe.</p>
+ ${[300000,600000,1500000,3000000].map(a=>`<button class="gold" onclick="dropBag(${a})">🧧 ${fmt(a)} coins</button>`).join('')}
+ <button class="alt" onclick="bagRecord()">Record</button>`)}
+async function dropBag(a){if(!await spend(a))return;addContrib(a,'Lucky Bag');
+ extra.bagRecord.push({amount:a,at:Date.now()});saveExtra();closeModal();
+ showBanner(`🧧 ${esc(me.name)} Lucky Bag diyeche ${fmt(a)} coins!`,room?room.id:null);
+ roomSay(`🧧 Lucky Bag diyeche ${fmt(a)} coins! Sobai ready thako!`);
+ let n=3;openModal(`<div class="profileSheet"><div style="font-size:80px">🧧</div><h3>${esc(me.name)} sent you a Lucky Bag</h3><h1 id="bagCount">3</h1></div>`);
+ const iv=setInterval(async()=>{n--;const el=document.getElementById('bagCount');if(el)el.textContent=n>0?n:'Open!';
+  if(n<=0){clearInterval(iv);const win=Math.floor(a*(0.05+Math.random()*0.15));await earn(win);
+   openModal(`<div class="profileSheet"><div style="font-size:70px">🧧</div><h3>You got</h3><h1 class="coin">🪙 ${fmt(win)}</h1><p>TOP1 ${esc(me.name)} · TOP2 —</p></div>`)}},900)}
+function bagRecord(){openModal('<h3>🧧 Lucky Bag Record</h3>'+(extra.bagRecord.slice().reverse().map(r=>`<div class="menurow">🧧 Lucky Bag<em>🪙 ${fmt(r.amount)}</em></div>`).join('')||'<p class="muted">Record nai.</p>'))}
+// ===== Games =====
+const GAME_LIST=[['🍎','GreedyBaby','greedy'],['🍓','LuckyFruit','fruit'],['7️⃣','Lucky77 Pro','slot'],['🎡','GiftWheel','wheel'],['🚀','CrashRocket','crash'],['⭐','Greedy Star','greedy'],['💎','Super Gems','gems'],['🎰','Original 777','slot'],['🏆','MegaJackpot','slot'],['🐉','DragonVSTiger','dvt'],['🍀','Lucky777','slot'],['👑','SVIPGreedy','greedy'],['🃏','Teen Patti','cards'],['🌾','GreedyFarm','greedy'],['🍇','CrazyFruit','fruit'],['🎣','Fishing','fish'],['🔮','CrazyGems','gems'],['🏛️','GateOfOlympus','gems'],['🏮','FortuneLamp','wheel'],['🥇','LuckyWinnerPro','wheel'],['💰','GreedyTreasure','greedy'],['🍯','FortunePot','wheel'],['🚀','Rocket','crash'],['🎲','Dice','dice'],['🐲','Dragon Tiger','dvt'],['🎡','Party Wheel','wheel'],['🎲','Ludo PK','dice']];
+let bet=10000,selectedFood=0,gameBusy=false,currentGame='greedy',currentGameName='GreedyBaby',gameHistory=[];
 const FOODS=[['🍎','Apple',5],['🍋','Lemon',5],['🍓','Strawberry',5],['🥭','Mango',5],['🐟','Fish',10],['🍔','Burger',15],['🍕','Pizza',25],['🍗','Chicken',45]];
 const FRUITS=[['🍊','Orange',5],['🍋','Lemon',5],['🍇','Grapes',5],['🍒','Cherry',5],['🍓','Strawberry',45],['🥭','Mango',25],['🍉','Watermelon',15],['🍎','Apple',10]];
-function chips(){return `<div class="chips">${[10000,50000,100000,500000,1000000,5000000].map(c=>`<button class="${bet===c?'on':''}" onclick="bet=${c};openGames(currentGame)">${c>=1000000?(c/1000000)+'M':(c/1000)+'K'}</button>`).join('')}</div>`}
-let currentGame='greedy';
-function openGames(g='greedy'){
- currentGame=g;const items=g==='fruit'?FRUITS:FOODS;
- let body='';
- if(g==='slot')body=`<div class="reels" id="reels">🍒 🍋 7️⃣</div><button class="gold" onclick="spinSlot()">SPIN</button>`;
- else body=`<div class="grid" id="wheel">${items.map((f,i)=>`<div class="tile ${selectedFood===i?'sel':''}" id="tile${i}" onclick="selectedFood=${i};openGames('${g}')"><span>${f[0]}</span>${f[1]}<br>x${f[2]}</div>`).join('')}</div><button class="gold" onclick="playWheel('${g}')">▶ Bet & Play</button>`;
- openModal(`<h3>🎮 Lucky Games</h3><p class="coin">🪙 ${fmt(me.coins)} · TODAY'S WIN ${fmt(extra.todayWin)}</p>
- <div class="tabs"><button class="${g==='greedy'?'on':''}" onclick="openGames('greedy')">Greedy</button><button class="${g==='fruit'?'on':''}" onclick="openGames('fruit')">Lucky Fruit</button><button class="${g==='slot'?'on':''}" onclick="openGames('slot')">777</button></div>
- ${chips()}${body}<p class="muted">Bet dile coin sathe sathe katbe.</p>`);
-}
-async function playWheel(g){
- if(gameBusy)return;const items=g==='fruit'?FRUITS:FOODS;
- if(!await spend(bet))return;gameBusy=true;
- let i=0;const iv=setInterval(()=>{document.querySelectorAll('#wheel .tile').forEach(e=>e.classList.remove('lit'));const el=document.getElementById('tile'+(i%8));if(el)el.classList.add('lit');i++},130);
+function gameCfg(name){return extra.gameCfg[name]||{}}
+function openGamesPanel(){openModal(`<h3>🎮 Lucky Games</h3><p class="coin">🪙 ${fmt(me.coins)}</p><div class="grid">
+ ${GAME_LIST.map(g=>{const c=gameCfg(g[1]);return `<div class="tile ${c.on===false?'off':''}" style="${c.color?`background:${esc(c.color)}`:''}" onclick="${c.on===false?`alert('Game bondho ache')`:`openGame('${g[2]}','${esc(c.name||g[1])}')`}"><span>${g[0]}</span>${esc(c.name||g[1])}</div>`}).join('')}
+ </div><h4>Tools</h4><div class="grid">
+ ${[['🎵','Music','musicPanel()'],['🛍️','Shop','openStore()'],['✨','Effects','effectsPreview()'],['👕','Outfit','openMyItems()']].map(x=>`<div class="tile" onclick="${x[2]}"><span>${x[0]}</span>${x[1]}</div>`).join('')}</div>`)}
+function chipsHtml(){const c=gameCfg(currentGameName);const list=c.chips?c.chips.split(',').map(x=>Number(x.trim())).filter(Boolean):[10000,50000,100000,500000,1000000,5000000];
+ return `<div class="chips">${list.map(x=>`<button class="${bet===x?'on':''}" onclick="bet=${x};openGame(currentGame,currentGameName)">${x>=1000000?(x/1000000)+'M':(x/1000)+'K'}</button>`).join('')}</div>`}
+function gameHead(){const c=gameCfg(currentGameName);
+ return `<h3>🎮 ${esc(currentGameName)}</h3><p class="coin">🪙 ${fmt(me.coins)} · TODAY'S WIN ${fmt(extra.todayWin)} · Aj khela ${extra.gamesToday}ti</p>
+ <p class="muted">Bet 30s → Spin 6s → Show 9s · Agertay jitechilo: ${esc(extra.prevWinner||'—')} ${c.note?'· '+esc(c.note):''}</p>
+ <div class="pillrow"><span>🥇 Top1 ${esc(me.name)}</span><span>🥈 Top2 —</span><span>🥉 Top3 —</span></div>
+ <p class="muted">Choose the amount wager → Choose food/item. Bet dile coin sathe sathe katbe.</p>${chipsHtml()}`}
+function openGame(kind,name){currentGame=kind;currentGameName=name;let body='';
+ if(kind==='greedy'||kind==='fruit'){const items=kind==='fruit'?FRUITS:FOODS;
+  body=`<div style="text-align:center;font-size:44px">${kind==='fruit'?'🍓':'🐘'}</div><div class="grid" id="wheel">${items.map((f,i)=>`<div class="tile ${selectedFood===i?'sel':''}" id="tile${i}" onclick="selectedFood=${i};openGame('${kind}','${esc(name)}')"><span>${f[0]}</span>${f[1]}<br>x${f[2]}</div>`).join('')}</div>
+  <div class="row"><button class="alt" onclick="playCategory('${kind}','fruit')">🍎 Fruit Side Bet</button><button class="alt" onclick="playCategory('${kind}','pizza')">🍕 Pizza/Outside</button></div>
+  <button class="gold" onclick="playWheel('${kind}')">▶ Bet & Play</button>`}
+ else if(kind==='slot')body=`<div class="reels" id="reels">🍒 🍋 7️⃣</div><p class="muted">5 Lines · 7-7-7 boro win · Bell/Diamond/Watermelon paytable ache</p><div class="row"><button class="gold" onclick="spinSlot()">SPIN</button><button class="alt" onclick="autoSlot()">AUTO</button></div>`;
+ else if(kind==='crash')body=`<div class="reels" id="crashBox">🚀 1.00x</div><button class="gold" onclick="playCrash()">Place Bet & Fly</button><p class="muted">Crash howar age collect koro.</p>`;
+ else if(kind==='dice')body=`<div class="reels" id="diceBox">🎲 🎲</div><div class="row"><button onclick="playDice('low')">Low (2-6) x2</button><button onclick="playDice('seven')">7 x5</button><button onclick="playDice('high')">High (8-12) x2</button></div>`;
+ else if(kind==='dvt')body=`<div class="reels">🐉 ⚔️ 🐅</div><div class="row"><button onclick="playDVT('dragon')">🐉 Dragon x2</button><button onclick="playDVT('tie')">Tie x8</button><button onclick="playDVT('tiger')">🐅 Tiger x2</button></div>`;
+ else if(kind==='wheel')body=`<div class="reels" id="wheelBox">🎡</div><button class="gold" onclick="playGiftWheel()">Spin Wheel</button>`;
+ else body=`<div class="reels" id="genBox">🎲</div><button class="gold" onclick="playGeneric()">▶ Play</button><p class="muted">Win hole bet er 2x-10x coin paba.</p>`;
+ openModal(gameHead()+body+`<p class="muted">History: ${gameHistory.slice(-6).join(' · ')||'—'} · Milestone 5M / 50M / 250M / 500M / 2.5B</p>
+ <button class="alt" onclick="openGamesPanel()">← Sob Games</button>`)}
+async function gameSpend(){if(gameBusy)return false;if(!await spend(bet))return false;
+ gameBusy=true;extra.gamesToday++;saveExtra();if(room)addRocket(bet);return true}
+async function gameWin(prize,label){gameBusy=false;extra.prevWinner=label;gameHistory.push(label);saveExtra();
+ if(prize>0){await earn(prize);alert('🎉 '+label+' hit! Tumi '+fmt(prize)+' coins pele!')}
+ else alert(label+' hit hoyeche. Win hoy ni, abar try koro.');
+ openGame(currentGame,currentGameName)}
+async function playWheel(kind){if(!await gameSpend())return;const items=kind==='fruit'?FRUITS:FOODS;
+ let i=0;const iv=setInterval(()=>{document.querySelectorAll('#wheel .tile').forEach(e=>e.classList.remove('lit'));
+  const el=document.getElementById('tile'+(i%8));if(el)el.classList.add('lit');i++},120);
  setTimeout(async()=>{clearInterval(iv);const win=Math.floor(Math.random()*8);
   document.querySelectorAll('#wheel .tile').forEach(e=>e.classList.remove('lit'));
-  const el=document.getElementById('tile'+win);if(el)el.classList.add('lit');gameBusy=false;
-  if(win===selectedFood){const prize=bet*items[win][2];await earn(prize);alert('🎉 '+items[win][0]+' '+items[win][1]+' hit! Tumi '+fmt(prize)+' coins pele!')}
-  else alert(items[win][0]+' '+items[win][1]+' hit hoyeche. Abar try koro.');
-  openGames(g);
- },2600);
-}
-async function spinSlot(){
- if(gameBusy||!await spend(bet))return;gameBusy=true;
- const sym=['🍒','🍋','🍇','🍉','💎','🔔','7️⃣'];let n=0;
- const iv=setInterval(()=>{document.getElementById('reels').textContent=[0,1,2].map(()=>sym[Math.floor(Math.random()*sym.length)]).join(' ');n++},120);
- setTimeout(async()=>{clearInterval(iv);gameBusy=false;
+  const el=document.getElementById('tile'+win);if(el)el.classList.add('lit');
+  await gameWin(win===selectedFood?bet*items[win][2]:0,items[win][0]+' '+items[win][1])},2600)}
+async function playCategory(kind,side){if(!await gameSpend())return;
+ const special=Math.random()<0.18;const label=side==='fruit'?'🍎 Fruit (sob x5)':'🍕 Pizza/Outside';
+ setTimeout(()=>gameWin(special?bet*5:0,label),1400)}
+async function spinSlot(){if(!await gameSpend())return;
+ const sym=['🍒','🍋','🍇','🍉','🥭','💎','🔔','7️⃣'];let n=0;
+ const iv=setInterval(()=>{const el=document.getElementById('reels');if(el)el.textContent=[0,1,2].map(()=>sym[Math.floor(Math.random()*sym.length)]).join(' ');n++},110);
+ setTimeout(async()=>{clearInterval(iv);
   const r=[0,1,2].map(()=>sym[Math.floor(Math.random()*sym.length)]);
-  document.getElementById('reels').textContent=r.join(' ');
-  let mult=0;if(r[0]===r[1]&&r[1]===r[2])mult=r[0]==='7️⃣'?200:r[0]==='🔔'?60:r[0]==='💎'?20:10;
+  const el=document.getElementById('reels');if(el)el.textContent=r.join(' ');
+  let mult=0;if(r[0]===r[1]&&r[1]===r[2])mult=r[0]==='7️⃣'?200:r[0]==='🔔'?60:r[0]==='💎'?20:r[0]==='🍉'?10:r[0]==='🍇'?6:r[0]==='🥭'?3:1;
   else if(r[0]==='🍒'&&r[1]==='🍒')mult=6;
-  if(mult){const prize=bet*mult;await earn(prize);alert('🎉 BIG WIN '+fmt(prize)+' coins!')}else alert('Win hoy ni, abar try koro.');
- },1800);
-}
-// Wallet / SVIP / profile panels
-function openWallet(){openModal(`<h3>👛 Wallet</h3><div class="card" style="background:linear-gradient(135deg,#ff9800,#ff5722);color:#fff"><b>My Coins</b><h2>🪙 ${fmt(me.coins)}</h2><small>1,000 coins = 1 BDT</small></div>
-${[[100000,100],[500000,500],[1000000,1000],[5000000,5000]].map(p=>`<button class="alt" onclick="recharge(${p[0]},${p[1]})">🪙 ${fmt(p[0])} — ৳${fmt(p[1])}</button>`).join('')}
-<p class="muted">bKash / Nagad / Bank Card / Google Play Card — ekhon test system, asol taka connect hoy ni.</p>`)}
-async function recharge(coins,bdt){if(confirm('Test recharge: ৳'+bdt+' diye '+fmt(coins)+' coins niba?')){await earn(coins);openWallet();alert('Coins jog hoyeche (test).')}}
-function openSVIP(){
- const prices=[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000];
- openModal(`<h3>👑 SVIP 1–9</h3><p class="coin">🪙 ${fmt(me.coins)} · Ekhon: ${extra.svip?'SVIP'+extra.svip:'SVIP nai'}</p>`+
- prices.map((p,i)=>`<button class="${extra.svip===i+1?'gold':'alt'}" onclick="buySVIP(${i+1},${p})">SVIP${i+1} — ${fmt(p)} coins</button>`).join('')+
- `<p class="muted">Badge, entry effect, name colour, visitor list soho subidha barbe.</p>`);
-}
-async function buySVIP(lv,price){if(extra.svip>=lv)return alert('Ei SVIP already ache');if(!await spend(price))return;extra.svip=lv;saveExtra();renderMe();openSVIP();alert('👑 SVIP'+lv+' hoye geche!')}
-function openInvite(){openModal(`<h3>✉️ Invite Friends</h3><p>1 friend invite korle 300,000 coins reward.</p><p><b>Tumar ID: ${me.id}</b></p><button onclick="navigator.clipboard&&navigator.clipboard.writeText(location.href);alert('Link copy hoyeche')">Invite Link Copy</button>`)}
-function openMedal(){openModal(`<h3>🏅 Medal</h3><div class="grid">${['🥇','🥈','🥉','🏆','⭐','💎','👑','🎖️'].map(m=>`<div class="tile"><span>${m}</span>Medal</div>`).join('')}</div>`)}
-function openLevel(){openModal(`<h3>📈 Level</h3><p>Boro kore: <b>Lv.${extra.level}</b></p><p class="muted">Room e kotha, gift ar game khelle level barbe.</p>`)}
-async function openRanking(){
- let rows='';if(db){const {data}=await db.from('profiles').select('id,name,coins').order('coins',{ascending:false}).limit(10);rows=(data||[]).map((p,i)=>`<div class="menurow"><b>${i+1}.</b> ${esc(p.name)}<em>🪙 ${fmt(p.coins)}</em></div>`).join('')}
- openModal(`<h3>🏆 Ranking</h3>${rows||'<p>Ranking ekhono nai.</p>'}`);
-}
-function openFamily(){openModal(`<h3>👨‍👩‍👧 Family</h3><p>${extra.family?'Tumar family: <b>'+esc(extra.family)+'</b>':'Ekhono family te nai.'}</p><input id="famName" placeholder="Family name"><button onclick="extra.family=document.getElementById('famName').value.trim();saveExtra();openFamily();alert('Family save hoyeche')">Family Join / Create</button>`)}
-function openCP(){openModal(`<h3>💞 CP / Friend</h3><p>${extra.cp?'CP: <b>'+esc(extra.cp)+'</b>':'Ekhono CP nai.'}</p><input id="cpId" placeholder="Friend ID"><button onclick="extra.cp=document.getElementById('cpId').value.trim();saveExtra();openCP();alert('CP request save hoyeche')">CP Request Pathao</button><p class="muted">Bind korte 600,000 coins lage (test).</p>`)}
-function openStore(){openModal(`<h3>🛍️ Store / My Items</h3><div class="grid">${[['🖼️','Frame',50000],['🌌','Theme',100000],['🚗','Vehicle',500000],['💬','Chat Bubble',30000]].map((x,i)=>`<div class="tile" onclick="buyItem('${x[1]}',${x[2]})"><span>${x[0]}</span>${x[1]}<br>${fmt(x[2])}</div>`).join('')}</div><p>My Items: ${extra.items.join(', ')||'nai'}</p>`)}
-async function buyItem(name,price){if(!await spend(price))return;extra.items.push(name);saveExtra();openStore();alert(name+' kena hoyeche')}
-function openEvents(){openModal(`<h3>🚩 Events</h3><div class="event"><b>🔴 LIVE</b><h3>Family Honor Week</h3>Gift pathao, ranking e utho.</div><div class="card"><b>Weekly Gift Star</b><p class="muted">Proti soptahe top gifter reward pabe.</p></div><div class="card"><b>Lucky Bag Festival</b><p class="muted">Coming soon.</p></div><button class="alt" onclick="ownerPanel()">🔐 Owner Panel</button>`)}
-function ownerPanel(){
- const pin=prompt('Owner PIN dao');if(pin===null)return;
+  await gameWin(bet*mult,r.join(' '))},1800)}
+let autoOn=false;
+async function autoSlot(){autoOn=!autoOn;toast(autoOn?'AUTO on':'AUTO off');
+ while(autoOn&&me.coins>=bet){await spinSlot();await new Promise(r=>setTimeout(r,600))}autoOn=false}
+async function playCrash(){if(!await gameSpend())return;let m=1;const crashAt=1.2+Math.random()*4;
+ const iv=setInterval(async()=>{m+=0.08;const el=document.getElementById('crashBox');if(el)el.textContent='🚀 '+m.toFixed(2)+'x';
+  if(m>=crashAt){clearInterval(iv);const collect=Math.random()<0.55;
+   await gameWin(collect?Math.floor(bet*Math.max(1,m-0.3)):0,'Crash '+crashAt.toFixed(2)+'x')}},120)}
+async function playDice(choice){if(!await gameSpend())return;
+ const a=1+Math.floor(Math.random()*6),b=1+Math.floor(Math.random()*6),sum=a+b;
+ document.getElementById('diceBox').textContent='🎲'+a+' 🎲'+b+' = '+sum;
+ const win=(choice==='low'&&sum<7)||(choice==='seven'&&sum===7)||(choice==='high'&&sum>7);
+ setTimeout(()=>gameWin(win?bet*(choice==='seven'?5:2):0,'Dice '+sum),700)}
+async function playDVT(choice){if(!await gameSpend())return;
+ const r=Math.random();const result=r<0.45?'dragon':r<0.9?'tiger':'tie';
+ setTimeout(()=>gameWin(choice===result?bet*(result==='tie'?8:2):0,result==='dragon'?'🐉 Dragon':result==='tiger'?'🐅 Tiger':'Tie'),900)}
+async function playGiftWheel(){if(!await gameSpend())return;const prizes=[0,2,0,3,5,0,10,2];
+ const p=prizes[Math.floor(Math.random()*prizes.length)];
+ document.getElementById('wheelBox').textContent='🎡 x'+p;
+ setTimeout(()=>gameWin(bet*p,'Wheel x'+p),900)}
+async function playGeneric(){if(!await gameSpend())return;const mult=[0,0,2,3,5,10][Math.floor(Math.random()*6)];
+ document.getElementById('genBox').textContent=mult?'🎉 x'+mult:'💨';
+ setTimeout(()=>gameWin(bet*mult,currentGameName+' x'+mult),900)}
+</script>
+<script>
+// ===== Wallet / SVIP / Profile / Social =====
+let walletTab='coins';
+function openWallet(tab){if(tab)walletTab=tab;
+ const sellers=extra.sellers||[];
+ openModal(`<h3>👛 Wallet</h3>
+ <div class="tabs"><button class="${walletTab==='coins'?'on':''}" onclick="openWallet('coins')">Coins</button><button class="${walletTab==='diamonds'?'on':''}" onclick="openWallet('diamonds')">Diamonds</button></div>
+ ${walletTab==='coins'?`
+ <div class="card" style="background:linear-gradient(135deg,#ff9800,#ff5722);color:#fff"><b>My Coins</b><h2>🪙 ${fmt(me.coins)}</h2><small>1,000 coins = 1 BDT</small></div>
+ <div class="menurow" onclick="openMyItems()"><div class="ic">🎒</div>Inventory<em>›</em></div>
+ <h4>Recharge Methods · Bangladesh</h4>
+ ${[['💗','bKash','bkash'],['🧡','Nagad','nagad'],['🎫','Google Play Card','googleplay'],['💳','Bank Card','card'],['👑','Official Seller','seller']].map(m=>`<button class="alt" onclick="rechargeMethod('${m[2]}')">${m[0]} ${m[1]}</button>`).join('')}
+ <h4>Coin Sellers</h4>
+ ${sellers.length?sellers.filter(s=>s.on!==false).map((s,i)=>`<div class="listrow">${avatarHtml(s.name)}<div class="grow"><b>${esc(s.name)}</b> <span class="badge">ID ${esc(s.id||'')}</span><div class="muted">🇧🇩 Bangladesh · 🟢 Online · 30 days orders ${esc(s.orders||0)}</div></div><div class="sellerbtns"><button onclick="sellerChat(${i})">Chat</button>${s.whatsapp?`<button class="gold" onclick="window.open('https://wa.me/${esc(s.whatsapp)}','_blank')">WhatsApp</button>`:''}</div></div>`).join(''):'<p class="muted">Ekhono seller add hoy ni. Owner Panel theke seller add hobe.</p>'}
+ <p class="muted">Support: ${esc(extra.sellerContact.name||'SH Support')}${extra.sellerContact.whatsapp?' · WhatsApp ache':''}</p>`
+ :`
+ <div class="card" style="background:linear-gradient(135deg,#29b6f6,#1565c0);color:#fff"><b>My Diamonds</b><h2><span class="diamond">💎</span> ${fmt(extra.diamonds)}</h2></div>
+ <div class="card" style="background:#fff8d6"><b>Exchange diamonds to coins</b><p class="muted">1000 diamonds = 330 coins</p>
+ <button class="gold" onclick="exchangeDiamonds()">Exchange</button></div>`}
+ <button class="alt" onclick="walletHistory()">History / Record</button>`)}
+function rechargeMethod(method){if(method==='seller'){toast('Niche seller list theke Chat koro');return}
+ const packs=[[100000,100],[500000,500],[1000000,1000],[3000000,3000],[5000000,5000]];
+ openModal(`<h3>${method==='bkash'?'💗 bKash':method==='nagad'?'🧡 Nagad':method==='googleplay'?'🎫 Google Play Card':'💳 Bank Card'}</h3>
+ <p class="muted">Merchant: SH-Group Voice Chat Rooms · Test system, asol taka ekhono connect hoy ni.</p>
+ ${packs.map(p=>`<button class="alt" onclick="checkout('${method}',${p[0]},${p[1]})">🪙 ${fmt(p[0])} — ৳${fmt(p[1])}</button>`).join('')}
+ <button class="alt" onclick="openWallet()">← Wallet</button>`)}
+function checkout(method,coins,bdt){
+ const field=method==='googleplay'?'<input id="payField" placeholder="Google Play Card code">':method==='card'?'<input id="payField" placeholder="Card number"><div class="row"><input placeholder="MM/YY"><input placeholder="CVV"></div>':'<input id="payField" placeholder="Tumar nijer number" inputmode="tel">';
+ openModal(`<h3>Checkout</h3><p><b>🪙 ${fmt(coins)} coins · ৳${fmt(bdt)}</b></p>${field}
+ <input id="payOtp" placeholder="OTP (test: 123456)" inputmode="numeric">
+ <button onclick="confirmPay(${coins},${bdt})">Confirm</button><button class="alt" onclick="openWallet()">Cancel</button>
+ <p class="muted">Owner er number ekhane dekhano hoy na.</p>`)}
+async function confirmPay(coins,bdt){if(document.getElementById('payOtp').value.trim()!=='123456')return alert('OTP vul. Test OTP: 123456');
+ await earn(coins);extra.giftRecord.push({gift:'Recharge ৳'+bdt,to:'Wallet',qty:1,total:coins,at:Date.now()});saveExtra();
+ openWallet();alert('🪙 '+fmt(coins)+' coins jog hoyeche (test).')}
+async function exchangeDiamonds(){if(extra.diamonds<1000)return alert('Diamond kom ache');
+ extra.diamonds-=1000;saveExtra();await earn(330);openWallet('diamonds')}
+function walletHistory(){openModal('<h3>🧾 History / Record</h3>'+(extra.giftRecord.slice().reverse().map(r=>`<div class="menurow">${esc(r.gift)}<em>🪙 ${fmt(r.total)} · Successful</em></div>`).join('')||'<p class="muted">Record nai.</p>')+'<button class="alt" onclick="openWallet()">← Wallet</button>')}
+function sellerChat(i){const s=(extra.sellers||[])[i];if(!s)return;privateChat(s.name)}
+function openSVIP(){const prices=[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000];
+ const animals=['🐺','🦅','🐆','🐘','🦁','🐉','🦄','👑','💎'];
+ openModal(`<div style="background:#111;color:#ffd76a;border-radius:16px;padding:14px"><h3>👑 SVIP 1–9</h3><p>🪙 ${fmt(me.coins)} · Ekhon: ${extra.svip?'SVIP'+extra.svip:'SVIP nai'}</p>
+ <p style="color:#ddd;font-size:13px">Identity · Coins Reward · Title · Medal · Daily Treasure · Frame · Room Card · Chat Bubble · Mic Wave · Vehicle</p></div>`+
+ prices.map((p,i)=>`<button class="${extra.svip===i+1?'gold':'alt'}" onclick="buySVIP(${i+1},${p})">${animals[i]} SVIP${i+1} — ${fmt(p)} coins (${fmt(p/1000)} BDT)</button>`).join('')+
+ `<p class="muted">Subidha: badge/frame, entry effect, name colour (SVIP2+), daily bonus, gift discount, rocket bonus, lucky bag priority, visitor list sob (SVIP1+), custom ID.</p>
+ <h4>SVIP Settings</h4>${['Hide visitor records','Avoid disturbing','Hide online status'].map(x=>`<div class="menurow">${x}<em><input type="checkbox" style="width:auto"></em></div>`).join('')}`)}
+async function buySVIP(lv,price){if(extra.svip>=lv)return alert('Ei SVIP already ache');
+ if(!await spend(price))return;extra.svip=lv;saveExtra();renderMe();showEffect('svip');openSVIP()}
+function openInvite(){openModal(`<div class="event"><h3>✉️ Invite Friends</h3><p>1 friend invite korle <b>300,000 coins</b></p><p>Friend recharge 600,000 korle tumi 300,000 · Friend gift er 5%</p></div>
+ <p><b>Tumar ID: ${100000+Number(me.id)}</b> · Invited: ${extra.inviteCount}</p>
+ <button onclick="copyText(location.href)">Invite Link Copy</button>
+ <button class="alt" onclick="extra.inviteCount++;saveExtra();earn(300000);openInvite()">Test: Friend Join Reward</button>`)}
+function openMedal(){openModal('<h3>🏅 Medal</h3><div class="grid">'+extra.medals.concat(['🎖️','🌟']).map(m=>`<div class="tile"><span>${m}</span>Medal</div>`).join('')+'</div>')}
+function openLevel(){openModal(`<h3>📈 Level</h3><h1>Lv.${extra.level}</h1><div class="progress" style="background:#eee"><i style="width:${(extra.level%10)*10}%"></i></div><p class="muted">Room e kotha, gift ar game khelle level barbe.</p>`)}
+async function openRanking(tab='gift'){let rows='';
+ if(db){const {data}=await db.from('profiles').select('id,name,coins').order('coins',{ascending:false}).limit(10);
+ rows=(data||[]).map((p,i)=>`<div class="listrow"><b>${i+1}.</b>${avatarHtml(p.name,'',44)}<div class="grow"><b>${esc(p.name)}</b><div class="muted">ID ${100000+Number(p.id)}</div></div><b>🪙 ${fmt(p.coins)}</b></div>`).join('')}
+ openModal(`<h3>🏆 Ranking</h3><div class="tabs">${[['gift','Gift Star'],['family','Family'],['friend','Friend Star']].map(t=>`<button class="${tab===t[0]?'on':''}" onclick="openRanking('${t[0]}')">${t[1]}</button>`).join('')}</div>
+ <div class="event">👑 TOP 1 Poster<br><b>${esc(me.name)}</b></div>${rows||'<p>Ranking ekhono nai.</p>'}`)}
+function openFamily(){openModal(`<h3>👨‍👩‍👧 Family</h3>
+ <div class="event"><b>🔴 Family Honor · This Week</b><p>TOP1-5 ranking, gift diye family upore uthao.</p></div>
+ <p>${extra.family?'Tumar family: <b>'+esc(extra.family)+'</b> · Family ID 1200001':'Ekhono family te nai.'}</p>
+ <input id="famName" placeholder="Family name">
+ <button onclick="extra.family=document.getElementById('famName').value.trim();saveExtra();openFamily();toast('Family save hoyeche')">Family Join / Create</button>
+ <h4>Members</h4><div class="menurow">👑 ${esc(me.name)}<em>Leader</em></div><div class="menurow">⭐ Co-Leader<em>—</em></div>`)}
+function openCP(){openModal(`<div class="event"><h3>💞 CP / Friend</h3><p>CP Lv1-15 · Ring Gallery · Room Emoji · Profile · Broadcast · Frame & Theme</p></div>
+ <p>${extra.cp?'CP: <b>'+esc(extra.cp)+'</b>':'Ekhono CP nai.'}</p>
+ <input id="cpId" placeholder="Friend ID / Name">
+ <button onclick="bindCP()">CP Request / Bind (600,000 coins)</button>
+ <p class="muted">Friend 0/9 invite · Privileges level barle barbe.</p>`)}
+async function bindCP(){const v=document.getElementById('cpId').value.trim();if(!v)return alert('Friend ID dao');
+ if(extra.cp!==v&&!await spend(600000))return;extra.cp=v;saveExtra();openCP();toast('CP bind hoyeche 💞')}
+const STORE={Frame:[['🖼️','Gold Frame',50000],['💖','Pink Frame',80000],['👑','King Frame',500000]],
+ Theme:[['🌌','Aurora Theme',100000],['🏰','Castle Theme',200000],['🌸','Garden Theme',150000]],
+ Vehicle:[['🚗','Sports Car',500000],['🦌','Golden Deer',800000],['🐎','Carriage',1000000]]};
+let storeTab='Frame';
+function openStore(tab){if(tab)storeTab=tab;
+ openModal(`<h3>🛍️ Store</h3><div class="tabs">${Object.keys(STORE).map(t=>`<button class="${storeTab===t?'on':''}" onclick="openStore('${t}')">${t}</button>`).join('')}</div>
+ <div class="grid">${STORE[storeTab].map(x=>`<div class="tile" onclick="buyItem('${x[1]}',${x[2]})"><span>${x[0]}</span>${x[1]}<br>🪙 ${fmt(x[2])}<br><small>3 Days · Preview</small></div>`).join('')}</div>
+ <button class="alt" onclick="openMyItems()">My Items</button>`)}
+async function buyItem(name,price){if(extra.items.includes(name))return alert('Ei item already ache');
+ if(!await spend(price))return;extra.items.push(name);saveExtra();openStore();toast(name+' kena hoyeche')}
+function openMyItems(){const cats=['Frame','Theme','Vehicle','Custom ID','Room Card','Chat Bubble','Mic Wave','Mic Skin'];
+ openModal(`<h3>🎒 My Items</h3><div class="tabs">${cats.map(c=>`<button>${c}</button>`).join('')}</div>
+ ${extra.items.length?extra.items.map(n=>`<div class="menurow">🎁 ${esc(n)}<em><button style="width:auto;padding:7px 12px;margin:0" onclick="useItem('${esc(n)}')">${extra.using[n]?'Using':'Use'}</button></em></div>`).join(''):'<p class="muted">Item nai. Store theke keno.</p>'}`)}
+function useItem(n){extra.using[n]=!extra.using[n];saveExtra();openMyItems();toast(n+(extra.using[n]?' use hocche':' bondho'))}
+function openProfileDetail(){openModal(`
+ <div class="cover" ${extra.cover?`style="background-image:url(${extra.cover})"`:''}></div>
+ <div class="profileSheet" style="margin-top:-46px">${avatarHtml(me.name,extra.avatar,92)}
+ <h3 style="letter-spacing:2px">${esc(me.name)} ${extra.gender==='female'?'♀':extra.gender==='male'?'♂':''}</h3>
+ <p class="muted">Id: ${100000+Number(me.id)} <button class="alt" style="width:auto;padding:2px 8px;margin:0" onclick="copyText('${100000+Number(me.id)}')">Copy</button></p>
+ <div class="pillrow">${extra.svip?`<span>👑 SVIP${extra.svip}</span>`:''}<span>Lv.${extra.level}</span>${extra.family?`<span>👨‍👩‍👧 ${esc(extra.family)}</span>`:''}</div>
+ <p>${extra.medals.join(' ')}</p>
+ <div class="stats"><div onclick="openPeople('followers')"><b>${extra.followers.length}</b>Followers <span class="statbadge">+</span></div><div onclick="openPeople('following')"><b>${extra.following.length}</b>Following <span class="statbadge">+</span></div><div onclick="openPeople('visitors')"><b>${extra.visitors.length}</b>Visitors</div></div>
+ </div>
+ <div class="card"><b>About Me</b><p>${esc(extra.bio||'Bio nai. Edit theke dao.')}</p>
+ ${extra.cp?`<p>💞 CP: <b>${esc(extra.cp)}</b></p>`:''}${extra.family?`<p>👨‍👩‍👧 Family: <b>${esc(extra.family)}</b></p>`:''}
+ <p class="muted">Photos · Vehicle · Frame · Medal showcase · Gift Wall: ${extra.giftRecord.length} gifts</p></div>
+ <button onclick="editProfile()">✏️ Edit Profile</button>`)}
+function editProfile(){openModal(`<h3>✏️ Edit Profile</h3>
+ <label>Profile photo</label><input type="file" accept="image/*" onchange="readImg(this,'avatar')">
+ <label>Cover photo</label><input type="file" accept="image/*" onchange="readImg(this,'cover')">
+ <label>Nickname</label><input id="epName" value="${esc(me.name)}" maxlength="24">
+ <label>Gender</label><select id="epGender"><option value="">Select</option><option value="male" ${extra.gender==='male'?'selected':''}>Male</option><option value="female" ${extra.gender==='female'?'selected':''}>Female</option></select>
+ <label>Birthday</label><input id="epBirth" type="date" value="${esc(extra.birthday)}">
+ <label>Bio</label><textarea id="epBio" maxlength="160">${esc(extra.bio)}</textarea>
+ <button onclick="saveProfile()">Save</button>`)}
+function readImg(input,key){const f=input.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{extra[key]=r.result;saveExtra();toast('Photo save hoyeche')};r.readAsDataURL(f)}
+async function saveProfile(){me.name=document.getElementById('epName').value.trim()||me.name;
+ extra.gender=document.getElementById('epGender').value;extra.birthday=document.getElementById('epBirth').value;
+ extra.bio=document.getElementById('epBio').value.trim();saveExtra();saveMe();
+ if(db)try{await db.from('profiles').update({name:me.name}).eq('id',me.id)}catch(e){}
+ openProfileDetail();toast('Profile save hoyeche')}
+function openPeople(kind){let list=extra[kind]||[];let note='';
+ if(kind==='visitors'&&extra.svip<1&&list.length>5){list=list.slice(0,5);note='<div class="card">👑 SVIP1 hole sob visitor dekhte parba. <button class="gold" onclick="openSVIP()">SVIP Nao</button></div>'}
+ openModal(`<h3>${kind[0].toUpperCase()+kind.slice(1)}</h3>${note}`+
+ (list.length?list.map(n=>`<div class="listrow">${avatarHtml(n)}<div class="grow"><b>${esc(n)}</b></div><button onclick="privateChat('${esc(n)}')">Chat</button></div>`).join(''):'<p class="muted">Ekhono keu nai.</p>'))}
+function renderMsgMenu(){const el=document.getElementById('msgMenu');if(!el||!me)return;
+ el.innerHTML=[['🔔','Notifications','Room, gift ar system khobor','#2196f3','openNotifications()',extra.notifications.length],['🚩','Event <span class="badge">LIVE</span>','Family Honor Week cholche','#ff7a00','openEvents()',1],['👨‍👩‍👧','Family',extra.family||'Family te join koro','#ffb300','openFamily()',0],['💬','Feedback','Problem janaw, help paba','#00a67e','feedbackPanel()',0],['👋','Say Hi','Notun bondhu ke hi bolo','#7b2ff7','sayHiPanel()',0]]
+ .map(m=>`<div class="msgrow" onclick="${m[4]}"><div class="ic" style="background:${m[3]}">${m[0]}</div><div class="grow"><b>${m[1]}</b><small>${esc(m[2])}</small></div>${m[5]?`<span class="redbadge">${m[5]}</span>`:''}<time>›</time></div>`).join('');
+ const chats=Object.keys(extra.privateChats);
+ document.getElementById('privateChats').innerHTML=chats.length?chats.map(n=>{const ms=extra.privateChats[n];const last=ms[ms.length-1];
+  return `<div class="listrow" onclick="privateChat('${esc(n)}')">${avatarHtml(n,'',46)}<div class="grow"><b>${esc(n)}</b><div class="muted">${esc(last?last.text:'')}</div></div><span>›</span></div>`}).join(''):'<p class="muted">Private chat nai. Room e karo profile theke Message dao.</p>'}
+function openNotifications(){openModal('<h3>🔔 Notifications</h3>'+(extra.notifications.slice().reverse().map(n=>`<div class="menurow">${esc(n)}</div>`).join('')||'<p class="muted">Notun notification nai.</p>'))}
+function feedbackPanel(){openModal(`<h3>💬 Feedback</h3><select id="fbCat"><option>App problem</option><option>Coin problem</option><option>Room problem</option><option>Other</option></select><textarea id="fbText" placeholder="Problem likho"></textarea><button onclick="extra.notifications.push('Feedback pathano hoyeche: '+document.getElementById('fbCat').value);saveExtra();closeModal();toast('Feedback pathano hoyeche')">Send</button>`)}
+function sayHiPanel(){openModal('<h3>👋 Say Hi</h3><p class="muted">Notun bondhu ke hi bolo.</p><button onclick="privateChat(\'SH Friend\')">👋 Say Hi</button>')}
+function privateChat(name){extra.privateChats[name]=extra.privateChats[name]||[];saveExtra();
+ const ms=extra.privateChats[name];
+ openModal(`<h3>${esc(name)} <button class="alt" style="width:auto;padding:4px 10px;margin:0" onclick="followUser('${esc(name)}');privateChat('${esc(name)}')">Follow</button></h3>
+ <div class="card">🎙️ I'm having fun in this room</div>
+ <div style="max-height:300px;overflow:auto">${ms.map(m=>`<div class="msg" style="background:${m.me?'#d9fbe9':'#f1f5f3'};color:#123"><b>${m.me?esc(me.name):esc(name)}:</b> ${esc(m.text)}</div>`).join('')||'<p class="muted">Message nai.</p>'}</div>
+ <div class="row"><input id="pcInput" placeholder="Message..." onkeydown="if(event.key==='Enter')sendPrivate('${esc(name)}')"><button style="flex:0 0 76px" onclick="sendPrivate('${esc(name)}')">Send</button></div>`)}
+function sendPrivate(name){const i=document.getElementById('pcInput'),t=i.value.trim();if(!t)return;
+ extra.privateChats[name].push({me:true,text:t,at:Date.now()});saveExtra();privateChat(name);
+ setTimeout(()=>{extra.privateChats[name].push({me:false,text:'👋 Hello! Room e asho, kotha boli.',at:Date.now()});saveExtra();renderMsgMenu()},1200)}
+</script>
+<script>
+// ===== Events / Settings / Owner =====
+const DEF_EVENTS=[{title:'Family Honor Week',sub:'Gift pathao, ranking e upore utho!',live:true},{title:'Weekly Gift Star',sub:'Top gifter reward pabe!',live:true},{title:'Lucky Bag Festival',sub:'Lucky Bag khulo, coin jito!',live:false}];
+function eventList(){return extra.events||DEF_EVENTS}
+function openEvents(){openModal('<h3>🚩 Events</h3>'+eventList().map(e=>`<div class="${e.live?'event':'card'}"><b>${e.live?'🔴 LIVE':'Upcoming'}</b><h3>${esc(e.title)}</h3><p>${esc(e.sub||'')}</p><p class="muted" style="color:inherit">Reward: coins, frame, medal · Countdown cholche</p></div>`).join('')+
+ '<button class="alt" onclick="ownerPanel()">🔐 Owner Panel — Event / Announcement / Game Edit</button>')}
+function openSettings(){openModal(`<h3>⚙️ Settings</h3>
+ <p>Language / ভাষা</p><div class="row"><button class="${lang==='bn'?'':'alt'}" onclick="setLang('bn')">বাংলা</button><button class="${lang==='en'?'':'alt'}" onclick="setLang('en')">English</button></div>
+ <div class="menurow" onclick="accountPanel()"><div class="ic">👤</div>Account<em>${esc(me.email||me.mobile||'')}</em></div>
+ <div class="menurow" onclick="openSVIP()"><div class="ic">👑</div>SVIP Settings<em>›</em></div>
+ <div class="menurow" onclick="blockedPanel()"><div class="ic">🚫</div>Privacy / Blocked List<em>${extra.blocked.length}</em></div>
+ <div class="menurow" onclick="feedbackPanel()"><div class="ic">❓</div>Help / Feedback<em>›</em></div>
+ <div class="menurow" onclick="localStorage.removeItem('shg_checkin');toast('Cache clean hoyeche')"><div class="ic">🧹</div>Clean Cache<em>›</em></div>
+ <div class="menurow" onclick="termsPanel()"><div class="ic">📄</div>Terms / Privacy / Refund<em>›</em></div>
+ <p class="muted">SH-Group Voice Chat Rooms · Version 1.1 · Config v${extra.configVersion}<br>Devoloper By Shakib</p>
+ <button class="danger" onclick="logout()">Logout / Switch Account</button>`)}
+function setLang(l){lang=l;localStorage.setItem('shg_lang',l);applyLang();openSettings();toast(l==='bn'?'ভাষা বাংলা হয়েছে':'Language English')}
+function accountPanel(){openModal(`<h3>👤 Account</h3><p><b>${esc(me.name)}</b></p><p class="muted">ID: ${100000+Number(me.id)}<br>${esc(me.email||me.mobile||'')}</p><p class="muted">Google/Facebook password app kokhono ney na.</p><button class="danger" onclick="logout()">Logout / Switch Account</button>`)}
+function blockedPanel(){openModal('<h3>🚫 Blocked List</h3>'+(extra.blocked.length?extra.blocked.map(n=>`<div class="menurow">${esc(n)}<em><button style="width:auto;padding:6px 10px;margin:0" onclick="extra.blocked=extra.blocked.filter(x=>x!=='${esc(n)}');saveExtra();blockedPanel()">Unblock</button></em></div>`).join(''):'<p class="muted">Keu block nai.</p>'))}
+function termsPanel(){openModal('<h3>📄 Terms</h3><p class="muted">Coin virtual, room e kharap bebohar korle kick/ban hote pare. Asol taka recharge merchant connect hole chalu hobe. Privacy: password app ney na.</p>')}
+function ownerPanel(){const pin=prompt('Owner PIN dao');if(pin===null)return;
  if(pin!==(localStorage.getItem('shg_owner_pin')||'123456'))return alert('PIN vul');
- openModal(`<h3>🔐 Owner Panel</h3><p class="muted">Event, announcement, game on/off ekhan theke edit hobe. Default PIN bodle nao.</p><input id="evTitle" placeholder="Event title"><button onclick="document.getElementById('eventTitle').textContent=document.getElementById('evTitle').value;closeModal();alert('Event update hoyeche')">Event Update</button><input id="newPin" placeholder="Notun PIN (6 digit)"><button class="alt" onclick="localStorage.setItem('shg_owner_pin',document.getElementById('newPin').value);alert('PIN bodle geche')">PIN Bodlao</button>`);
-}
-function openSettings(){openModal(`<h3>⚙️ Settings</h3><p>Language / ভাষা</p><div class="row"><button class="${lang==='bn'?'':'alt'}" onclick="setLang('bn')">বাংলা</button><button class="${lang==='en'?'':'alt'}" onclick="setLang('en')">English</button></div><p class="muted">SH-Group Voice Chat Rooms · Version 1.1<br>Devoloper By Shakib</p><button class="danger" onclick="logout()">Logout</button>`)}
-function setLang(l){lang=l;localStorage.setItem('shg_lang',l);applyLang();openSettings()}
-async function dailyCheckin(){
- const today=new Date().toDateString();
- if(localStorage.getItem('shg_checkin')===today)return alert('Ajker check-in already neya hoyeche');
- localStorage.setItem('shg_checkin',today);await earn(100);alert('🎁 Daily Check-in 100 coins pele!');
-}
-// Free WebRTC voice
-async function startMic(){
- if(localStream)return true;
- try{localStream=await navigator.mediaDevices.getUserMedia({audio:true});document.getElementById('voiceNote').textContent='Mic on ache. Kotha bolo.';watchLevel(localStream,me.id);return true}
- catch(e){document.getElementById('voiceNote').textContent='Mic Allow dao ni, tai awaz jabe na.';return false}
-}
-function watchLevel(stream,pid){try{const ctx=new AudioContext(),src=ctx.createMediaStreamSource(stream),an=ctx.createAnalyser();an.fftSize=512;src.connect(an);const buf=new Uint8Array(an.frequencyBinCount);setInterval(()=>{an.getByteFrequencyData(buf);const v=buf.reduce((a,b)=>a+b,0)/buf.length;const el=document.getElementById('seat-'+pid);if(el)el.classList.toggle('speaking',v>18)},200)}catch(e){}}
-async function toggleMute(){muted=!muted;if(localStream)localStream.getAudioTracks().forEach(t=>t.enabled=!muted);document.getElementById('muteBtn').textContent=muted?'🔇 Mic Off':'🎙️ Mic On';if(mySeat)await db.from('seats').update({muted}).eq('id',mySeat.id)}
-function stopVoice(){Object.values(peers).forEach(p=>p.close());peers={};if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null}document.getElementById('audios').innerHTML=''}
-async function signal(to,type,payload){await db.from('voice_signals').insert({room_id:room.id,sender_id:me.id,receiver_id:to,type,payload})}
-function makePeer(pid){
- if(peers[pid])return peers[pid];
- const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});peers[pid]=pc;
+ ownerHome()}
+function ownerHome(){openModal(`<h3>🔐 Owner Panel</h3><p class="muted">Config v${extra.configVersion} · Save korle app auto update (ei device e). Default PIN bodle nao.</p>
+ <div class="grid">
+ ${[['🚩','Events','ownerEvents()'],['📢','Announcement','ownerAnnounce()'],['🎮','Games Editor','ownerGames()'],['🎁','Event Gifts','ownerEventGifts()'],['👛','Coin Sellers','ownerSellers()'],['🔑','API Key','ownerApi()'],['🔐','Login Connect','ownerLogin()'],['⚙️','App Settings','ownerApp()']].map(x=>`<div class="tile" onclick="${x[2]}"><span>${x[0]}</span>${x[1]}</div>`).join('')}
+ </div><input id="newPin" placeholder="Notun PIN (kompokkhe 6 digit)"><button class="alt" onclick="changePin()">PIN Bodlao</button>`)}
+function changePin(){const p=document.getElementById('newPin').value.trim();if(p.length<6)return alert('PIN kompokkhe 6 digit dao');
+ localStorage.setItem('shg_owner_pin',p);alert('PIN bodle geche. Mone rekho, chat e likho na.');closeModal()}
+function bumpConfig(){extra.configVersion++;saveExtra()}
+function ownerEvents(){const ev=eventList();
+ openModal('<h3>🚩 Events Edit</h3>'+ev.map((e,i)=>`<div class="card"><input id="evT${i}" value="${esc(e.title)}"><input id="evS${i}" value="${esc(e.sub||'')}"><label><input type="checkbox" id="evL${i}" ${e.live?'checked':''} style="width:auto"> LIVE / On</label></div>`).join('')+
+ '<button onclick="saveOwnerEvents()">Save & Publish</button><button class="alt" onclick="ownerHome()">← Owner</button>')}
+function saveOwnerEvents(){extra.events=eventList().map((e,i)=>({title:document.getElementById('evT'+i).value,sub:document.getElementById('evS'+i).value,live:document.getElementById('evL'+i).checked}));
+ bumpConfig();saveExtra();toast('Event publish hoyeche');ownerHome()}
+function ownerAnnounce(){openModal(`<h3>📢 Announcement</h3><textarea id="oaText">${esc(extra.announcement)}</textarea>
+ <button onclick="extra.announcement=document.getElementById('oaText').value;bumpConfig();saveExtra();showBanner('📢 '+esc(extra.announcement),null);ownerHome()">Publish</button>`)}
+function ownerGames(){openModal('<h3>🎮 Games Editor</h3><p class="muted">Protita game on/off, nam, bet chips, multiplier note, rong.</p>'+
+ GAME_LIST.map((g,i)=>{const c=gameCfg(g[1]);return `<div class="card"><b>${g[0]} ${esc(g[1])}</b>
+ <label><input type="checkbox" id="gOn${i}" ${c.on!==false?'checked':''} style="width:auto"> On</label>
+ <input id="gName${i}" placeholder="Display name" value="${esc(c.name||'')}">
+ <input id="gChips${i}" placeholder="Bet chips: 10000,50000,100000" value="${esc(c.chips||'')}">
+ <input id="gNote${i}" placeholder="Multiplier note" value="${esc(c.note||'')}">
+ <input id="gColor${i}" placeholder="Colour e.g. #ffe9f4" value="${esc(c.color||'')}"></div>`}).join('')+
+ '<button onclick="saveOwnerGames()">Save Sob Game</button>')}
+function saveOwnerGames(){GAME_LIST.forEach((g,i)=>{extra.gameCfg[g[1]]={on:document.getElementById('gOn'+i).checked,name:document.getElementById('gName'+i).value.trim(),chips:document.getElementById('gChips'+i).value.trim(),note:document.getElementById('gNote'+i).value.trim(),color:document.getElementById('gColor'+i).value.trim()}});
+ bumpConfig();saveExtra();toast('Game update publish hoyeche');ownerHome()}
+function ownerEventGifts(){const list=extra.eventGifts||GIFT_TABS.Event.map(g=>({icon:g[0],name:g[1],price:g[2],on:true}));
+ openModal('<h3>🎁 Event Gifts (Weekly)</h3>'+list.map((g,i)=>`<div class="card"><input id="egI${i}" value="${esc(g.icon||'🎁')}"><input id="egN${i}" value="${esc(g.name)}"><input id="egP${i}" type="number" value="${g.price}"><label><input type="checkbox" id="egOn${i}" ${g.on!==false?'checked':''} style="width:auto"> On</label></div>`).join('')+
+ '<button onclick="saveEventGifts()">Save</button>')}
+function saveEventGifts(){const list=extra.eventGifts||GIFT_TABS.Event.map(g=>({icon:g[0],name:g[1],price:g[2],on:true}));
+ extra.eventGifts=list.map((g,i)=>({icon:document.getElementById('egI'+i).value,name:document.getElementById('egN'+i).value,price:Number(document.getElementById('egP'+i).value)||10000,on:document.getElementById('egOn'+i).checked}));
+ bumpConfig();saveExtra();toast('Event gift update hoyeche');ownerHome()}
+function ownerSellers(){const list=extra.sellers||[];
+ openModal(`<h3>👛 Coin Sellers</h3><p class="muted">Seller er nijer WhatsApp number dao, onner ta na.</p>
+ <input id="scName" placeholder="Support name" value="${esc(extra.sellerContact.name||'')}"><input id="scWa" placeholder="Support WhatsApp" value="${esc(extra.sellerContact.whatsapp||'')}">
+ ${list.map((s,i)=>`<div class="card"><input id="sN${i}" value="${esc(s.name)}"><input id="sId${i}" placeholder="Seller ID" value="${esc(s.id||'')}"><input id="sWa${i}" placeholder="WhatsApp" value="${esc(s.whatsapp||'')}"><label><input type="checkbox" id="sOn${i}" ${s.on!==false?'checked':''} style="width:auto"> On</label></div>`).join('')}
+ <button class="alt" onclick="addSeller()">+ Seller Add</button><button onclick="saveSellers()">Save</button>`)}
+function addSeller(){extra.sellers=extra.sellers||[];extra.sellers.push({name:'New Seller',id:'',whatsapp:'',orders:0,on:true});saveExtra();ownerSellers()}
+function saveSellers(){extra.sellerContact={name:document.getElementById('scName').value,whatsapp:document.getElementById('scWa').value.trim()};
+ extra.sellers=(extra.sellers||[]).map((s,i)=>({name:document.getElementById('sN'+i).value,id:document.getElementById('sId'+i).value,whatsapp:document.getElementById('sWa'+i).value.trim(),orders:s.orders||0,on:document.getElementById('sOn'+i).checked}));
+ bumpConfig();saveExtra();toast('Seller save hoyeche');ownerHome()}
+function ownerApi(){openModal(`<h3>🔑 App Connect / API Key</h3><p class="muted">Content/settings auto update er jonno. Notun feature er jonno notun file upload lagbe.</p>
+ <p>Config Version: <b>v${extra.configVersion}</b></p><p>API Key: <b>${extra.apiKey?esc(extra.apiKey.slice(0,12))+'••••••':'banano hoy ni'}</b></p>
+ <button onclick="extra.apiKey='sh_live_'+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);bumpConfig();saveExtra();alert('Notun API key banano hoyeche. Kauke dio na.');ownerApi()">Generate / Regenerate Key</button>`)}
+function ownerLogin(){const c=extra.loginConnect||{};
+ openModal(`<h3>🔐 Login Connect</h3><p class="muted">Google: Supabase Authentication > Providers > Google e Client ID/Secret bosiye Enable koro. Secret chat e dio na.</p>
+ <input id="lcGoogle" placeholder="Google Client ID" value="${esc(c.google||'')}">
+ <input id="lcFb" placeholder="Facebook App ID" value="${esc(c.facebook||'')}">
+ <input id="lcSms" placeholder="SMS gateway sender name" value="${esc(c.sms||'')}">
+ <button onclick="extra.loginConnect={google:document.getElementById('lcGoogle').value,facebook:document.getElementById('lcFb').value,sms:document.getElementById('lcSms').value};bumpConfig();saveExtra();toast('Login connect save hoyeche');ownerHome()">Save</button>`)}
+function ownerApp(){openModal(`<h3>⚙️ App Settings</h3>
+ <label><input type="checkbox" id="oaMaint" ${extra.maintenance?'checked':''} style="width:auto"> Maintenance mode</label>
+ <input id="oaNotice" placeholder="Update notice" value="${esc(extra.updateNotice)}">
+ <button onclick="extra.maintenance=document.getElementById('oaMaint').checked;extra.updateNotice=document.getElementById('oaNotice').value;bumpConfig();saveExtra();toast('App settings save hoyeche');ownerHome()">Save</button>`)}
+// ===== Free WebRTC voice: seat = mic on, mute = no audio sent =====
+let audioCtx=null,voiceStatus={},peerMeta={},pendingIce={},levelTimers=[],muteSyncUntil=0;
+let voiceSession=Math.random().toString(36).slice(2)+Date.now().toString(36);
+function newVoiceSession(){voiceSession=Math.random().toString(36).slice(2)+Date.now().toString(36)}
+function ensureAudioCtx(){try{if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+ if(audioCtx.state==='suspended')audioCtx.resume()}catch(e){}return audioCtx}
+function playAllRemote(){document.querySelectorAll('#audios audio').forEach(a=>{a.muted=!speakerOn;a.volume=1;
+ if(speakerOn&&a.paused)a.play().catch(()=>setVoiceNote())})}
+document.addEventListener('click',()=>{ensureAudioCtx();playAllRemote()},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){ensureAudioCtx();playAllRemote()}});
+function updateVoiceButtons(){const m=document.getElementById('muteBtn');
+ if(m)m.textContent=!mySeat&&!localStream?'🎙️ Mic (Seat e bosho)':muted?'🔇 Mic Off (Mute)':'🎙️ Mic On';
+ const m2=document.getElementById('muteBtn2');if(m2)m2.textContent=muted?'🔇':'🎙️';
+ document.querySelectorAll('.speakerBtn').forEach((b,i)=>b.textContent=i===0?(speakerOn?'🔊 Speaker On':'🔇 Speaker Off'):(speakerOn?'🔊':'🔇'))}
+function applyMuteState(){if(localStream)localStream.getAudioTracks().forEach(t=>t.enabled=!muted);
+ updateVoiceButtons();setVoiceNote()}
+function setVoiceNote(){const el=document.getElementById('voiceNote');if(!el)return;
+ const vals=Object.values(voiceStatus),connected=vals.filter(v=>v.includes('connected')).length;
+ if(!mySeat){el.textContent='🎙️ Kotha bolte khali seat e bosho. Seat e boslei mic on hobe, onnoder awaz shunba.';return}
+ if(!localStream){el.textContent='⚠️ Mic on hoy ni. Mic button e tap kore Allow dao, MuMu hole MuMu mic on koro.';return}
+ el.textContent=(muted?'🔇 Mic mute — tumar awaz keu shunbe na. Unmute korte Mic button dao. ':'🎙️ Mic on — kotha bolo, seat er sobai shunbe. ')
+  +(speakerOn?'':'🔇 Speaker off — onner awaz shunba na. ')
+  +(connected?('✅ '+connected+' joner sathe awaz connected.'):vals.length?'⏳ Awaz connect hocche…':'Arekjon seat e boslei awaz connect hobe.')}
+async function startMic(){ensureAudioCtx();
+ if(localStream&&localStream.getAudioTracks().some(t=>t.readyState==='live')){applyMuteState();return true}
+ try{localStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+  localStream.getAudioTracks().forEach(t=>{t.enabled=!muted;t.onended=()=>{voiceStatus={};setVoiceNote()}});
+  watchLevel(localStream,me.id);
+  Object.values(peers).forEach(pc=>{try{localStream.getTracks().forEach(t=>{if(!pc.getSenders().some(x=>x.track===t))pc.addTrack(t,localStream)})}catch(e){}});
+  applyMuteState();return true}
+ catch(e){localStream=null;updateVoiceButtons();setVoiceNote();return false}}
+function watchLevel(stream,pid){try{const ctx=ensureAudioCtx();if(!ctx||!stream)return;
+ const src=ctx.createMediaStreamSource(stream),an=ctx.createAnalyser();an.fftSize=512;src.connect(an);
+ const buf=new Uint8Array(an.frequencyBinCount);
+ const timer=setInterval(()=>{an.getByteFrequencyData(buf);const v=buf.reduce((a,b)=>a+b,0)/buf.length;
+  const el=document.getElementById('seat-'+pid);
+  if(el)el.classList.toggle('speaking',v>14&&!(pid===me.id&&muted))},180);
+ levelTimers.push(timer)}catch(e){}}
+async function toggleMute(){ensureAudioCtx();
+ if(!mySeat){toast('Age khali seat e bosho, tarpor mic on hobe');return}
+ if(!localStream){muted=false;const ok=await startMic();if(!ok){toast('Mic Allow dao ni');return}
+  muteSyncUntil=Date.now()+4000;await db.from('seats').update({muted:false}).eq('id',mySeat.id);
+  toast('🎙️ Mic on hoyeche');syncPeers();return}
+ muted=!muted;muteSyncUntil=Date.now()+4000;applyMuteState();
+ try{await db.from('seats').update({muted}).eq('id',mySeat.id)}catch(e){}
+ toast(muted?'🔇 Mic mute — awaz jabe na':'🎙️ Mic on — ekhon kotha bolo')}
+function toggleSpeaker(){speakerOn=!speakerOn;ensureAudioCtx();updateVoiceButtons();playAllRemote();
+ toast(speakerOn?'🔊 Speaker on — onner awaz shunba':'🔇 Speaker off — onner awaz shunba na');setVoiceNote()}
+function soundTest(){ensureAudioCtx();const vals=Object.entries(voiceStatus);
+ openModal(`<h3>🔊 Sound Test</h3>
+ <p class="muted">Mic: <b>${localStream?(muted?'Mute 🔇':'On 🎙️'):'On hoy ni'}</b> · Speaker: <b>${speakerOn?'On 🔊':'Off 🔇'}</b><br>
+ Awaz connection: <b>${vals.length?vals.map(x=>'ID '+x[0]+' '+esc(x[1])).join(', '):'ekhono keu seat e nai'}</b></p>
+ <p class="muted">1. Speaker Test e beep shunle speaker thik.<br>2. Mic Test e kotha bolle nijer awaz shunba (headphone bhalo, na hole echo hobe).<br>3. MuMu hole MuMu Settings e Microphone/Speaker on, PC volume baraw.</p>
+ <button onclick="beepTest()">🔊 Speaker Test (Beep)</button>
+ <button class="alt" onclick="micTest()">🎙️ Mic Test</button>
+ <button class="alt" onclick="stopMicTest()">⏹ Mic Test Bondho</button>
+ <p id="soundResult" class="muted"></p>`)}
+function beepTest(){const ctx=ensureAudioCtx();if(!ctx)return;
+ const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=880;
+ g.gain.setValueAtTime(0.0001,ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.18,ctx.currentTime+0.05);
+ g.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+0.7);
+ o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+0.75);
+ const el=document.getElementById('soundResult');if(el)el.textContent='Beep bajlo. Shunte na pele speaker/PC/MuMu volume dekho.'}
+async function micTest(){const wasMuted=muted;muted=false;const ok=await startMic();muted=wasMuted;applyMuteState();
+ const el=document.getElementById('soundResult');if(!el)return;
+ if(!ok){el.textContent='Mic paoa jay ni. Browser/MuMu te mic Allow koro.';return}
+ let a=document.getElementById('micTestAudio');
+ if(!a){a=document.createElement('audio');a.id='micTestAudio';a.autoplay=true;a.playsInline=true;document.body.appendChild(a)}
+ a.srcObject=localStream;a.muted=false;a.play().catch(()=>{});
+ el.textContent='🎙️ Mic test cholche, kotha bolo. 8 second por bondho hobe.';
+ setTimeout(stopMicTest,8000)}
+function stopMicTest(){const a=document.getElementById('micTestAudio');if(a)a.srcObject=null;
+ const el=document.getElementById('soundResult');if(el)el.textContent='Mic test bondho.'}
+function closePeer(pid){try{peers[pid]&&peers[pid].close()}catch(e){}
+ delete peers[pid];delete peerMeta[pid];delete pendingIce[pid];delete voiceStatus[pid];
+ const a=document.getElementById('audio-'+pid);if(a){a.srcObject=null;a.remove()}}
+function stopVoice(){Object.keys(peers).forEach(closePeer);voiceStatus={};peerMeta={};pendingIce={};
+ levelTimers.forEach(clearInterval);levelTimers=[];
+ if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null}
+ stopMicTest();const box=document.getElementById('audios');if(box)box.innerHTML='';
+ updateVoiceButtons();setVoiceNote()}
+async function signal(to,type,data){if(!room||!me)return;
+ try{await db.from('voice_signals').insert({room_id:room.id,sender_id:me.id,receiver_id:to,type,
+  payload:{v:2,session:voiceSession,ts:Date.now(),data}})}catch(e){}}
+const ICE_SERVERS=[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},
+ {urls:'stun:stun2.l.google.com:19302'},{urls:'stun:stun3.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}];
+function makePeer(pid){const old=peers[pid];
+ if(old&&old.connectionState!=='closed'&&old.connectionState!=='failed')return old;
+ if(old)closePeer(pid);
+ const pc=new RTCPeerConnection({iceServers:ICE_SERVERS,iceCandidatePoolSize:4});peers[pid]=pc;
+ peerMeta[pid]=peerMeta[pid]||{lastOffer:0,attempts:0,session:'',makingOffer:false,ignoreOffer:false};
  if(localStream)localStream.getTracks().forEach(t=>pc.addTrack(t,localStream));
  pc.onicecandidate=e=>{if(e.candidate)signal(pid,'ice',e.candidate.toJSON())};
- pc.ontrack=e=>{let a=document.getElementById('audio-'+pid);if(!a){a=document.createElement('audio');a.id='audio-'+pid;a.autoplay=true;document.getElementById('audios').appendChild(a)}a.srcObject=e.streams[0];a.play().catch(()=>{});watchLevel(e.streams[0],pid)};
- return pc;
-}
-async function syncPeers(){
- if(!room||!mySeat||!localStream)return;
- for(const s of seats){if(s.profile_id===me.id||peers[s.profile_id])continue;
-  if(me.id<s.profile_id){const pc=makePeer(s.profile_id);const offer=await pc.createOffer();await pc.setLocalDescription(offer);signal(s.profile_id,'offer',offer)}}
- for(const pid of Object.keys(peers))if(!seats.some(s=>s.profile_id==pid)){peers[pid].close();delete peers[pid]}
-}
-async function pollSignals(){
- if(!room)return;const {data}=await db.from('voice_signals').select('*').eq('room_id',room.id).eq('receiver_id',me.id).gt('id',lastSignal).order('id').limit(50);
- for(const m of data||[]){lastSignal=Math.max(lastSignal,m.id);if(!localStream)await startMic();const pc=makePeer(m.sender_id);
-  try{if(m.type==='offer'){await pc.setRemoteDescription(m.payload);const ans=await pc.createAnswer();await pc.setLocalDescription(ans);signal(m.sender_id,'answer',ans)}
-  else if(m.type==='answer')await pc.setRemoteDescription(m.payload);
-  else if(m.type==='ice')await pc.addIceCandidate(m.payload)}catch(e){}}
-}
-const EVENTS=[['Family Honor Week','Gift pathao, ranking e upore utho!'],['Weekly Gift Star','Top gifter reward pabe!'],['Lucky Bag Festival','Lucky Bag khulo, coin jito!']];let evi=0;
-setInterval(()=>{evi=(evi+1)%EVENTS.length;document.getElementById('eventTitle').textContent=EVENTS[evi][0];document.getElementById('eventSub').textContent=EVENTS[evi][1]},4000);
-applyLang();showApp();checkGoogleSession();if(me){ensureOwnRoom();loadRooms()}setInterval(()=>{if(me&&!room)loadRooms()},15000);
+ pc.onconnectionstatechange=()=>{const st=pc.connectionState;
+  voiceStatus[pid]=st==='connected'?'awaz connected ✅':st==='connecting'||st==='new'?'connect hocche…':st;
+  if(st==='connected'&&peerMeta[pid])peerMeta[pid].attempts=0;
+  if(st==='failed'){voiceStatus[pid]='connect hoy ni, abar try hocche…';
+   setTimeout(()=>{if(peers[pid]===pc){closePeer(pid);syncPeers()}},1200)}
+  if(st==='disconnected')setTimeout(()=>{if(peers[pid]===pc&&pc.connectionState==='disconnected')sendOffer(pid,true)},2500);
+  setVoiceNote()};
+ pc.oniceconnectionstatechange=()=>{if(['connected','completed'].includes(pc.iceConnectionState)){
+   voiceStatus[pid]='awaz connected ✅';playAllRemote();setVoiceNote()}};
+ pc.ontrack=e=>{ensureAudioCtx();const stream=(e.streams&&e.streams[0])||new MediaStream([e.track]);
+  let a=document.getElementById('audio-'+pid);
+  if(!a){a=document.createElement('audio');a.id='audio-'+pid;a.autoplay=true;a.playsInline=true;
+   a.setAttribute('playsinline','');document.getElementById('audios').appendChild(a)}
+  if(a.srcObject!==stream)a.srcObject=stream;
+  a.muted=!speakerOn;a.volume=1;watchLevel(stream,pid);
+  const play=()=>{if(speakerOn)a.play().catch(()=>{voiceStatus[pid]='screen e tap korle awaz chalu hobe';setVoiceNote()})};
+  play();setTimeout(play,600);setTimeout(play,1800)};
+ return pc}
+async function sendOffer(pid,force){if(!room||!mySeat||!localStream)return;
+ const pc=makePeer(pid),meta=peerMeta[pid];if(!pc||meta.makingOffer)return;
+ if(pc.connectionState==='connected')return;
+ if(!force&&Date.now()-meta.lastOffer<6000)return;
+ try{meta.makingOffer=true;meta.lastOffer=Date.now();meta.attempts++;
+  if(meta.attempts>1){try{pc.restartIce()}catch(e){}}
+  const offer=await pc.createOffer({offerToReceiveAudio:true});
+  if(pc.signalingState!=='stable'&&pc.signalingState!=='have-local-offer')return;
+  await pc.setLocalDescription(offer);await signal(pid,'offer',pc.localDescription);
+  voiceStatus[pid]='connect hocche…';setVoiceNote()}
+ catch(e){voiceStatus[pid]='abar try hocche…';setVoiceNote()}
+ finally{meta.makingOffer=false}}
+async function syncPeers(){if(!room||!mySeat)return;
+ if(!localStream){const ok=await startMic();if(!ok)return}
+ const others=seats.filter(s=>s.profile_id!==me.id);
+ for(const s of others){makePeer(s.profile_id);
+  if(peers[s.profile_id].connectionState!=='connected')sendOffer(s.profile_id,false)}
+ for(const pid of Object.keys(peers))if(!others.some(s=>String(s.profile_id)===String(pid)))closePeer(pid);
+ updateVoiceButtons();setVoiceNote()}
+async function pollSignals(){if(!room||!me)return;
+ let data;try{const r=await db.from('voice_signals').select('*').eq('room_id',room.id)
+  .eq('receiver_id',me.id).gt('id',lastSignal).order('id').limit(80);data=r.data}catch(e){return}
+ for(const m of data||[]){lastSignal=Math.max(lastSignal,m.id);
+  if(!mySeat)continue; // seat e na bosle mic/awaz na
+  if(!seats.some(s=>s.profile_id===m.sender_id))await refreshSeats();
+  if(!mySeat||!seats.some(s=>s.profile_id===m.sender_id))continue;
+  if(!localStream){const ok=await startMic();if(!ok)continue}
+  const wrapped=m.payload&&m.payload.v===2,payload=wrapped?m.payload.data:m.payload;
+  const session=wrapped?m.payload.session:'';
+  if(wrapped&&Date.now()-Number(m.payload.ts||0)>120000)continue; // purono signal bad
+  let pc=makePeer(m.sender_id),meta=peerMeta[m.sender_id];
+  if(session&&meta.session&&meta.session!==session&&m.type==='offer'){closePeer(m.sender_id);pc=makePeer(m.sender_id);meta=peerMeta[m.sender_id]}
+  if(session)meta.session=session;
+  const polite=Number(me.id)>Number(m.sender_id);
+  try{
+   if(m.type==='offer'){
+    const collision=meta.makingOffer||pc.signalingState!=='stable';
+    meta.ignoreOffer=!polite&&collision;
+    if(meta.ignoreOffer)continue;
+    if(collision)await pc.setLocalDescription({type:'rollback'});
+    await pc.setRemoteDescription(payload);
+    if(localStream)localStream.getTracks().forEach(t=>{if(!pc.getSenders().some(x=>x.track===t))pc.addTrack(t,localStream)});
+    for(const c of pendingIce[m.sender_id]||[]){try{await pc.addIceCandidate(c)}catch(e){}}
+    pendingIce[m.sender_id]=[];
+    const ans=await pc.createAnswer();await pc.setLocalDescription(ans);
+    await signal(m.sender_id,'answer',pc.localDescription);
+    voiceStatus[m.sender_id]='connect hocche…'}
+   else if(m.type==='answer'){
+    if(pc.signalingState==='have-local-offer')await pc.setRemoteDescription(payload);
+    for(const c of pendingIce[m.sender_id]||[]){try{await pc.addIceCandidate(c)}catch(e){}}
+    pendingIce[m.sender_id]=[]}
+   else if(m.type==='ice'){
+    if(pc.remoteDescription){try{await pc.addIceCandidate(payload)}catch(e){}}
+    else{(pendingIce[m.sender_id]=pendingIce[m.sender_id]||[]).push(payload)}}
+  }catch(e){if(!meta.ignoreOffer){voiceStatus[m.sender_id]='abar try hocche…';
+    setTimeout(()=>sendOffer(m.sender_id,true),1500)}}
+  setVoiceNote()}}
+// Event carousel + init
+let evi=0;
+setInterval(()=>{const ev=eventList().filter(e=>e.live!==false);if(!ev.length)return;
+ evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
+ if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
+ if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},4000);
+applyLang();showApp();checkGoogleSession();
+if(me){ensureOwnRoom();loadRooms()}
+setInterval(()=>{if(me&&!room)loadRooms()},20000);
 </script></body></html>
