@@ -766,6 +766,11 @@ async function placeGreedyBet(target){const info=greedyInfo();
  if(room)addRocket(amount);floatCoin(amount,false);
  renderGreedyBody();greedyTick()}
 function greedyWinLabel(win){return win==='fruit'?'🍎 Fruit':win==='pizza'?'🍕 Pizza':FOODS[win][0]+' '+FOODS[win][1]}
+function greedyFinalCards(win){return win==='fruit'?[0,1,2,3]:win==='pizza'?[4,5,6,7]:[win]}
+function greedyLightState(round,elapsed){const win=greedyWinner(round),target=typeof win==='number'?win:win==='fruit'?0:4;
+ const totalSteps=32+target,lockAt=4.2,p=Math.max(0,Math.min(1,elapsed/lockAt)),eased=1-Math.pow(1-p,3);
+ const step=Math.min(totalSteps,Math.floor(eased*(totalSteps+1))),idx=step%8,locked=elapsed>=lockAt;
+ return{win,target,idx:locked?target:idx,locked,finalCards:greedyFinalCards(win)}}
 function greedyPrizeCalc(g,win){
  if(win==='fruit')return (g.bets.fruit||0)*5+[0,1,2,3].reduce((a,i)=>a+(g.bets[i]||0)*5,0);
  if(win==='pizza')return (g.bets.pizza||0)*10+[4,5,6,7].reduce((a,i)=>a+(g.bets[i]||0)*FOODS[i][2],0);
@@ -793,16 +798,14 @@ function greedyTick(){const body=document.getElementById('greedyBody');if(!body)
   renderGreedyBody()}
  const c=document.getElementById('roundCount');if(c)c.textContent=info.left;
  const lb=document.getElementById('roundLabel');if(lb)lb.textContent=info.phase==='bet'?'Bet Time':info.phase==='drawing'?'Drawing':'Show Time';
- if(info.phase==='drawing'){const win=greedyWinner(info.round);
-  const target=typeof win==='number'?win:win==='fruit'?0:4;
-  const elapsed=(Date.now()/1000)%45-30,steps=34+target;
-  const p=Math.min(1,elapsed/5),eased=1-Math.pow(1-p,3);
-  const idx=Math.floor(eased*steps)%8;
-  document.querySelectorAll('.foodCard').forEach((e,j)=>{e.classList.toggle('lit',j===idx);e.classList.toggle('dim',j!==idx);e.classList.remove('winner')});
-  const r=document.getElementById('lightReadout');if(r)r.textContent='💡 আলো এখন: '+FOODS[idx][0]+' '+FOODS[idx][1]}
- if(info.phase==='show'){const win=greedyWinner(info.round);
-  const shown=win==='fruit'?[0,1,2,3]:win==='pizza'?[4,5,6,7]:[win];
-  document.querySelectorAll('.foodCard').forEach((e,j)=>{e.classList.remove('lit');e.classList.toggle('winner',shown.includes(j));e.classList.toggle('dim',!shown.includes(j))})}}
+ if(info.phase==='drawing'){const elapsed=(Date.now()/1000)%45-30,st=greedyLightState(info.round,elapsed);
+  document.querySelectorAll('.foodCard').forEach((e,j)=>{const on=st.locked?st.finalCards.includes(j):j===st.idx;
+   e.classList.toggle('lit',on);e.classList.toggle('winner',st.locked&&on);e.classList.toggle('dim',!on)});
+  const r=document.getElementById('lightReadout');
+  if(r)r.textContent=st.locked?'💡 আলো থামলো: '+greedyWinLabel(st.win):'💡 আলো এখন: '+FOODS[st.idx][0]+' '+FOODS[st.idx][1]}
+ if(info.phase==='show'){const win=greedyWinner(info.round),shown=greedyFinalCards(win);
+  document.querySelectorAll('.foodCard').forEach((e,j)=>{e.classList.toggle('lit',shown.includes(j));e.classList.toggle('winner',shown.includes(j));e.classList.toggle('dim',!shown.includes(j))});
+  const r=document.getElementById('lightReadout');if(r)r.textContent='💡 আলো থামলো: '+greedyWinLabel(win)}}
 
 function greedyRoundTime(round){const d=new Date(round*45000);
  return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'})+' · '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}
