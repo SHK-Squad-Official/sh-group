@@ -125,12 +125,14 @@ async function refreshRechargeRequests(){const map={};
   (q.data||[]).forEach(m=>{try{const r=JSON.parse(m.text);if(r&&r.reqId)map[r.reqId]=Object.assign({},map[r.reqId]||{},r)}catch(e){}})}catch(e){}
  rechargeAll=Object.values(map).sort((a,b)=>(b.at||0)-(a.at||0));
  extra.rechargeRequests=rechargeAll.slice(0,100);saveExtra();return rechargeAll}
-async function loadLatestConfig(){let cfg=null;
- try{const q=await db.from('app_config').select('config').eq('id',1).maybeSingle();if(q.data&&q.data.config)cfg=q.data.config}catch(e){}
- if(!cfg){try{const q=await db.from('messages').select('text').eq('name','__SH_ADMIN__').order('id',{ascending:false}).limit(1);
-  if(q.data&&q.data[0])cfg=JSON.parse(q.data[0].text)}catch(e){}}
+async function loadLatestConfig(){const cfgs=[];
+ try{const q=await db.from('app_config').select('config').eq('id',1).maybeSingle();if(q.data&&q.data.config)cfgs.push(q.data.config)}catch(e){}
+ try{const q=await db.from('messages').select('text').eq('name','__SH_ADMIN__').order('id',{ascending:false}).limit(1);
+  if(q.data&&q.data[0])cfgs.push(JSON.parse(q.data[0].text))}catch(e){}
+ cfgs.sort((a,b)=>(Number(b.at||0)-Number(a.at||0))||(Number(b.v||0)-Number(a.v||0)));
+ const cfg=cfgs[0]||null;
  if(cfg){ADMIN_KEYS.forEach(k=>{if(cfg[k]!==undefined)extra[k]=cfg[k]});
-  extra.configVersion=Math.max(Number(extra.configVersion||1),Number(cfg.v||1));
+  extra.configVersion=Math.max(Number(extra.configVersion||1),Number(cfg.v||1));extra.configAt=Math.max(Number(extra.configAt||0),Number(cfg.at||0));
   extra.adminSync='Supabase live';saveExtra()}
  return cfg}
 async function ownerRecharge(){sessionStorage.setItem('shg_admin_unlocked','1');
@@ -226,7 +228,7 @@ function validNewPin(p,p2){if(!/^\d{6,}$/.test(p))return toast('PIN kompokkhe 6 
 function changePin(){const p=document.getElementById('newPin').value.trim(),p2=document.getElementById('newPin2').value.trim();
  if(!validNewPin(p,p2))return;
  localStorage.setItem('shg_owner_pin',p);toast('PIN bodle geche. Mone rekho, chat e likho na.');ownerHome()}
-function bumpConfig(){extra.configVersion++;saveExtra();publishAdminConfig()}
+function bumpConfig(){extra.configVersion=Math.max(Number(extra.configVersion||1)+1,Date.now());extra.configAt=Date.now();saveExtra();publishAdminConfig()}
 const ADMIN_KEYS=['events','announcement','gameCfg','eventGifts','sellers','sellerContact','payNumbers','paySettings','loginConnect','turnCfg','maintenance','maintenanceMsg','updateNotice','coinRate','coinPackages','svipPrices','svipGrants','bannedUsers','rocketTiers','rocketReceivers','rocketBanner','adminLog'];
 function logAdmin(action){extra.adminLog=extra.adminLog||[];extra.adminLog.unshift({at:Date.now(),action});extra.adminLog=extra.adminLog.slice(0,60)}
 function adminPayload(){const cfg={v:extra.configVersion,at:Date.now()};ADMIN_KEYS.forEach(k=>cfg[k]=extra[k]);return cfg}
@@ -241,20 +243,22 @@ async function publishAdminConfig(){if(!db||adminPublishing)return;adminPublishi
    extra.adminSync=r.error?'local (Supabase save hoy ni)':'Supabase live';}
  }catch(e){extra.adminSync='local (Supabase save hoy ni)'}
  saveExtra();adminPublishing=false}
-function applyAdminConfig(cfg){if(!cfg||Number(cfg.v||0)<=Number(extra.configVersion||1))return false;
+function applyAdminConfig(cfg){if(!cfg)return false;const cv=Number(cfg.v||0),cat=Number(cfg.at||0);
+ if(cv<=Number(extra.configVersion||1)&&cat<=Number(extra.configAt||0))return false;
  ADMIN_KEYS.forEach(k=>{if(cfg[k]!==undefined)extra[k]=cfg[k]});
- extra.configVersion=Number(cfg.v);extra.adminSync='Supabase live';
- if(me&&extra.svipGrants&&extra.svipGrants[me.id]!=null)extra.svip=Number(extra.svipGrants[me.id])||0;
+ extra.configVersion=Math.max(Number(extra.configVersion||1),cv);if(cat)extra.configAt=Math.max(Number(extra.configAt||0),cat);extra.adminSync='Supabase live';
  saveExtra();renderMe();renderRooms();renderRocket();
  if(extra.announcement)showBanner('📢 '+esc(extra.announcement),null);
  if(extra.updateNotice)toast(extra.updateNotice);
  if(me&&(extra.bannedUsers||[]).map(String).includes(String(me.id)))toast('Tumar account Admin theke bondho kora hoyeche.');
  return true}
-async function pollAdminConfig(){if(!db)return false;
+async function pollAdminConfig(){if(!db)return false;const cfgs=[];
  try{const q=await db.from('app_config').select('config').eq('id',1).maybeSingle();
-  if(q.data&&q.data.config)return applyAdminConfig(q.data.config)}catch(e){}
+  if(q.data&&q.data.config)cfgs.push(q.data.config)}catch(e){}
  try{const q=await db.from('messages').select('text').eq('name','__SH_ADMIN__').order('id',{ascending:false}).limit(1);
-  if(q.data&&q.data[0])return applyAdminConfig(JSON.parse(q.data[0].text))}catch(e){}
+  if(q.data&&q.data[0])cfgs.push(JSON.parse(q.data[0].text))}catch(e){}
+ cfgs.sort((a,b)=>(Number(b.at||0)-Number(a.at||0))||(Number(b.v||0)-Number(a.v||0)));
+ for(const cfg of cfgs){if(applyAdminConfig(cfg))return true}
  return false}
 function startAdminSync(){pollAdminConfig();refreshRechargeRequests();refreshMyCoins();if(adminSyncTimer)clearInterval(adminSyncTimer);
  adminSyncTimer=setInterval(()=>{pollAdminConfig();refreshRechargeRequests();refreshMyCoins()},20000)}
@@ -341,14 +345,15 @@ function ownerSVIP(){const prices=extra.svipPrices||[];
  openModal(adminHead('svip')+`<h3>👑 SVIP Control</h3><div class="adminCard"><h4>SVIP Grant / Remove</h4>
  <input id="svUid" placeholder="User ID (jemon 100001)" inputmode="numeric" value="${adminSelUser?100000+Number(adminSelUser):''}">
  <select id="svLv">${[0,1,2,3,4,5,6,7,8,9].map(n=>`<option value="${n}">${n?'SVIP'+n+' dao':'SVIP soraw (0)'}</option>`).join('')}</select>
- <button class="gold" onclick="adminGrantSVIP()">Grant / Remove</button></div>
+ <button class="gold" onclick="adminGrantSVIP()">Grant / Remove</button><p class="muted">Save kora SVIP: ${Object.entries(extra.svipGrants||{}).filter(([k,v])=>Number(v)>0).map(([k,v])=>'ID '+(100000+Number(k))+' = SVIP'+v).join(' · ')||'ekhono keu nai'}</p></div>
  <h4>SVIP Prices (coins)</h4>${prices.map((x,i)=>`<div class="row"><span style="align-self:center;font-weight:1000">SVIP${i+1}</span><input id="svP${i}" type="number" value="${x}"></div>`).join('')}
  <button onclick="saveOwnerSVIP()">Price Save & Publish</button><button class="alt" onclick="ownerHome()">← Admin</button>`)}
-async function adminGrantSVIP(){const uid=adminUserId(document.getElementById('svUid').value),lv=Number(document.getElementById('svLv').value);
- if(!uid)return toast('User ID dao');extra.svipGrants=extra.svipGrants||{};extra.svipGrants[uid]=lv;
- if(me&&String(me.id)===String(uid)){extra.svip=lv;renderMe()}
- await sendGrant(uid,'svip',{svip:lv});
- logAdmin('SVIP'+lv+' grant user ID '+(100000+uid));bumpConfig();toast(lv?'👑 SVIP'+lv+' deya hoyeche':'SVIP sorano hoyeche');ownerSVIP()}
+async function adminGrantSVIP(){const uid=adminUserId(document.getElementById('svUid').value),lv=Math.max(0,Math.min(9,Number(document.getElementById('svLv').value)||0));
+ if(!uid)return toast('User ID dao');await loadLatestConfig().catch(()=>{});
+ extra.svipGrants=extra.svipGrants||{};extra.svipGrants[uid]=lv;saveExtra();
+ const sent=await sendGrant(uid,'svip',{svip:lv});
+ logAdmin('SVIP'+lv+' grant user ID '+(100000+uid));bumpConfig();
+ toast(lv?('👑 SVIP'+lv+' deya hoyeche — client profile/room/chat-e badge dekhabe'+(sent?'':' (notification jay ni, config sync-e badge asbe)')):'SVIP sorano hoyeche');ownerSVIP()}
 function saveOwnerSVIP(){extra.svipPrices=[0,1,2,3,4,5,6,7,8].map(i=>Math.max(0,Number(document.getElementById('svP'+i).value)||0));
  logAdmin('SVIP prices update');bumpConfig();toast('SVIP price publish hoyeche');ownerHome()}
 function ownerRocket(){const tiers=rocketTiers();

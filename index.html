@@ -52,6 +52,7 @@ button{background:#00c896;color:#fff;border:0;font-weight:700;cursor:pointer}but
 #setup{display:none;background:#fff3cd;color:#664d03;padding:12px;border-radius:12px;margin:12px}.coin{color:#e65100;font-weight:800}.progress{height:12px;background:#ffffff33;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#ffb300,#ff3355)}
 #globalBanner{display:none;position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:60;width:min(94vw,540px);background:linear-gradient(90deg,#ff7a00,#f107a3);color:#fff;border-radius:16px;padding:11px;box-shadow:0 10px 30px #0006;align-items:center;gap:9px}#globalBanner button{width:auto;margin:0;background:#fff;color:#d81b60}
 #effect{display:none;position:fixed;inset:0;z-index:70;background:radial-gradient(circle,#3d2b63,#050510);color:#fff;text-align:center;padding:12vh 18px;overflow:hidden}#effect .big{font-size:110px;animation:floaty 1.4s infinite}#effect h1{color:#ffd76a}.coinrain span{position:absolute;top:-40px;font-size:30px;animation:rain 2.6s linear infinite}
+.svipbadge{display:inline-flex;align-items:center;gap:2px;background:linear-gradient(120deg,#2b1055,#7b2ff7 45%,#f5b301);color:#fff7d6;border:1px solid #ffd76a;border-radius:99px;padding:2px 8px;font-size:11px;font-weight:1000;letter-spacing:.3px;vertical-align:middle;box-shadow:0 2px 8px #7b2ff766;white-space:nowrap}.svipbadge.seatsvip{display:flex;width:fit-content;margin:3px auto 0;padding:1px 7px;font-size:10px}.msg .svipbadge{margin:0 3px}
 #grantBanner{display:none;position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:400;width:min(94vw,520px);background:linear-gradient(120deg,#12002f,#7b2ff7 45%,#f107a3);color:#fff;border:2px solid #ffd76a;border-radius:20px;padding:13px 15px;box-shadow:0 16px 44px #000a;align-items:center;gap:12px;animation:grantDrop .45s cubic-bezier(.2,1.6,.4,1)}
 #grantBanner .gIcon{font-size:42px;filter:drop-shadow(0 5px 6px #0009);animation:grantBounce 1s ease-in-out infinite}
 #grantBanner b{font-size:17px}#grantBanner small{display:block;opacity:.92;font-weight:700;margin-top:2px}
@@ -1031,9 +1032,12 @@ function showApp(){document.body.classList.toggle('login-mode',!me);const curren
 function renderCats(){const el=document.getElementById('roomCats');if(!el)return;
  const cats=[['All','🔥'],['Chat','💬'],['Music','🎵'],['Games','🎮'],['Comedy','😂'],['Education','🎓'],['Others','⭐']];
  el.innerHTML=cats.map(c=>`<button class="${roomCat===c[0]?'on':''}" onclick="roomCat='${c[0]}';renderCats();renderRooms()">${c[1]} ${c[0]}</button>`).join('')}
-function renderMe(){if(!me)return;
+function svipOf(id){const g=extra.svipGrants||{};if(id!=null&&Object.prototype.hasOwnProperty.call(g,id))return Math.max(0,Math.min(9,Number(g[id])||0));if(me&&String(id)===String(me.id))return Math.max(0,Math.min(9,Number(extra.svip)||0));const pr=(typeof profiles!=='undefined'&&profiles)?profiles[id]:null;return Math.max(0,Math.min(9,Number(pr&&pr.svip)||0))}
+function svipBadge(id,cls){const lv=svipOf(id);return lv?'<span class="svipbadge '+(cls||'')+'">👑SVIP'+lv+'</span>':''}
+function syncMySvip(render){if(!me)return false;const g=extra.svipGrants||{};if(!Object.prototype.hasOwnProperty.call(g,me.id))return false;const lv=Math.max(0,Math.min(9,Number(g[me.id])||0));const changed=Number(extra.svip||0)!==lv;extra.svip=lv;if(changed){saveExtra();if(render!==false){renderMe();if(room)renderSeats()}}return changed}
+function renderMe(){if(!me)return;syncMySvip(false);
  const vis=extra.visitors.length;
- document.getElementById('meInfo').innerHTML=`<div class="mehead" onclick="openProfileDetail()"><div class="megem">${avatarHtml(me.name,extra.avatar)}</div><div style="flex:1;min-width:0"><div class="mename">${esc(me.name)} ${extra.svip?'<span class="badge">SVIP'+extra.svip+'</span>':''}</div><div class="meid">Id: ${100000+Number(me.id)} <span class="copyic" title="Copy ID" onclick="event.stopPropagation();copyText('${100000+Number(me.id)}')">⧉</span></div></div><span class="mearrow" onclick="event.stopPropagation();openSettings()" title="Settings" style="font-size:18px;margin-right:2px">⚙</span><span class="mearrow">›</span></div>
+ document.getElementById('meInfo').innerHTML=`<div class="mehead" onclick="openProfileDetail()"><div class="megem">${avatarHtml(me.name,extra.avatar)}</div><div style="flex:1;min-width:0"><div class="mename">${esc(me.name)} ${svipBadge(me.id)}</div><div class="meid">Id: ${100000+Number(me.id)} <span class="copyic" title="Copy ID" onclick="event.stopPropagation();copyText('${100000+Number(me.id)}')">⧉</span></div></div><span class="mearrow" onclick="event.stopPropagation();openSettings()" title="Settings" style="font-size:18px;margin-right:2px">⚙</span><span class="mearrow">›</span></div>
  <div class="stats"><div onclick="openPeople('followers')"><b>${extra.followers.length}</b>${extra.followers.length?'<span class="statbadge">+'+extra.followers.length+'</span>':''}<span class="lbl">Followers</span></div><div onclick="openPeople('following')"><b>${extra.following.length}</b><span class="lbl">Following</span></div><div onclick="openPeople('visitors')"><b>${vis}</b><span class="lbl">Visitors</span></div></div>`;
  const ic={
  wallet:'<svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="13" rx="3" fill="#00c9a7"/><path d="M2.5 9.5h19" stroke="#009e7a" stroke-width="1.6"/><circle cx="17.5" cy="14.5" r="1.7" fill="#fff"/></svg>',
@@ -1048,7 +1052,7 @@ function renderMe(){if(!me)return;
  document.getElementById('meMenu').innerHTML=[
   [ic.wallet,'Wallet','›','openWallet()'],
   [ic.invite,'Invite Friends','<span class="earn">🎁 Earn Coins</span> ›','openInvite()'],
-  [ic.svip,'SVIP',(extra.svip?'SVIP'+extra.svip+' ›':'Join Now ›'),'openSVIP()'],
+  [ic.svip,'SVIP',(svipOf(me.id)?'SVIP'+svipOf(me.id)+' ›':'Join Now ›'),'openSVIP()'],
   [ic.medal,'Medal','›','openMedal()'],
   [ic.level,'Level','<span class="lvbadge">Lv.'+extra.level+'</span> ›','openLevel()'],
   [ic.cp,'CP/Friend','›','openCP()'],
@@ -1188,7 +1192,7 @@ function renderSeats(){let h='';const total=seatTotal();
  const lvl=s?Number(speakingLevels[s.profile_id]||0):0;
  const speaking=!!s&&lvl>0.08&&!s.muted&&!(String(s.profile_id)===String(me.id)&&muted);
  const seatStyle=`--seat-a:${c[0]};--seat-b:${c[1]};--seat-c:${c[2]};--seat-glow:${c[3]};--lvl:${speaking?lvl.toFixed(2):0}`;
- h+=`<div class="seat ${i===0?'host':''} ${s?'occupied':'empty'} ${locked?'lockedseat':''} ${s&&s.muted?'mutedseat':''} ${speaking?'speaking':''}" style="${seatStyle}" id="seat-${s?s.profile_id:''}" onclick="tapSeat(${i})">${locked?'<span class="locktag">🔒</span>':''}<div class="avatarwrap"><span class="soundwaves"><i></i><i></i><i></i></span><span class="soundbars"><b></b><b></b><b></b><b></b><b></b></span><span class="soundfloat">♪</span><div class="avatar ${s&&avatarOf(s.profile_id,p)?'hasphoto':''}" ${s&&avatarOf(s.profile_id,p)?`style="background-image:url(${avatarOf(s.profile_id,p)})"`:''}>${s?(avatarOf(s.profile_id,p)?'':esc((p?.name||'?')[0].toUpperCase())):(locked?'🔒':'<svg class="micglass" viewBox="0 0 24 24" aria-hidden="true"><path class="micbody" d="M12 2.8a3.2 3.2 0 0 1 3.2 3.2v5a3.2 3.2 0 0 1-6.4 0V6A3.2 3.2 0 0 1 12 2.8z"/><circle class="micdot" cx="12" cy="7" r="1"/><circle class="micdot" cx="12" cy="10" r="1"/><path class="micline" d="M5.4 11.2a6.6 6.6 0 0 0 13.2 0M12 17.8V21M8.6 21h6.8"/></svg>')}</div></div><small>${s?esc(p?.name||('ID '+s.profile_id))+(s.muted?' 🔇':'')+(i===0?' 👑':''):(i===0?'Host':'No.'+i)}</small></div>`}
+ h+=`<div class="seat ${i===0?'host':''} ${s?'occupied':'empty'} ${locked?'lockedseat':''} ${s&&s.muted?'mutedseat':''} ${speaking?'speaking':''}" style="${seatStyle}" id="seat-${s?s.profile_id:''}" onclick="tapSeat(${i})">${locked?'<span class="locktag">🔒</span>':''}<div class="avatarwrap"><span class="soundwaves"><i></i><i></i><i></i></span><span class="soundbars"><b></b><b></b><b></b><b></b><b></b></span><span class="soundfloat">♪</span><div class="avatar ${s&&avatarOf(s.profile_id,p)?'hasphoto':''}" ${s&&avatarOf(s.profile_id,p)?`style="background-image:url(${avatarOf(s.profile_id,p)})"`:''}>${s?(avatarOf(s.profile_id,p)?'':esc((p?.name||'?')[0].toUpperCase())):(locked?'🔒':'<svg class="micglass" viewBox="0 0 24 24" aria-hidden="true"><path class="micbody" d="M12 2.8a3.2 3.2 0 0 1 3.2 3.2v5a3.2 3.2 0 0 1-6.4 0V6A3.2 3.2 0 0 1 12 2.8z"/><circle class="micdot" cx="12" cy="7" r="1"/><circle class="micdot" cx="12" cy="10" r="1"/><path class="micline" d="M5.4 11.2a6.6 6.6 0 0 0 13.2 0M12 17.8V21M8.6 21h6.8"/></svg>')}</div></div><small>${s?esc(p?.name||('ID '+s.profile_id))+(s.muted?' 🔇':'')+(i===0?' 👑':'')+svipBadge(s.profile_id,'seatsvip'):(i===0?'Host':'No.'+i)}</small></div>`}
  document.getElementById('seats').innerHTML=h}
 async function tapSeat(no){const s=seats.find(x=>x.seat_no===no);
  if(s){seatProfile(s);return}
@@ -1224,7 +1228,7 @@ function seatProfile(s){const p=profiles[s.profile_id]||{name:'ID '+s.profile_id
  <div class="row"><button class="alt" onclick="ownerMute(${s.profile_id},${s.muted?'false':'true'})">${s.muted?'Unmute':'Mute'} Seat</button><button class="alt" onclick="lockSeat(${s.seat_no})">Lock Seat</button></div>`:
  (isRoomAdmin()&&!mine?`<div class="row"><button class="danger" onclick="kickUser(${s.profile_id})">Kick</button><button class="alt" onclick="lockSeat(${s.seat_no})">Lock/Unlock Seat</button></div>`:'');
  openModal(`<div class="profileSheet">${avatarHtml(p.name,avatarOf(s.profile_id,p))}
- <h3>${esc(p.name)} ${mine&&extra.svip?'<span class="badge">SVIP'+extra.svip+'</span>':''}</h3>
+ <h3>${esc(p.name)} ${svipBadge(s.profile_id)}</h3>
  <div class="pillrow"><span>Lv.${mine?extra.level:1}</span>${isOwner()&&mine?'<span>👑 Owner</span>':''}${mine&&extra.family?'<span>👨‍👩‍👧 '+esc(extra.family)+'</span>':''}</div>
  <p>${extra.medals.join(' ')}</p><p class="muted">ID: ${100000+Number(s.profile_id)} · Followers: ${mine?extra.followers.length:0}</p>
  <p>${esc(mine?extra.bio||'':'')}</p>
@@ -1243,8 +1247,8 @@ function lockSeat(no){extra.lockedSeats[room.id]=extra.lockedSeats[room.id]||[];
 async function loadChat(){if(!room||!db)return;const {data}=await db.from('messages').select('*').eq('room_id',room.id).gt('id',lastMsg).order('id').limit(60);
  (data||[]).forEach(m=>{lastMsg=Math.max(lastMsg,m.id);if(String(m.name||'').startsWith('__SH_'))return;const d=document.createElement('div');
  d.className='msg'+(/gift|Lucky Bag|🚀/.test(m.text)?' giftmsg':'');
- const av=avatarOf(m.profile_id,profiles[m.profile_id]);d.innerHTML=`<span class="chatava" ${av?`style="background-image:url(${av})"`:''}>${av?'':esc((m.name||'?')[0].toUpperCase())}</span><b>${esc(m.name)}:</b> ${esc(m.text)}`;const c=document.getElementById('chat');c.appendChild(d);c.scrollTop=c.scrollHeight})}
-async function roomSay(text){if(!room)return;if(!db){document.getElementById('chat').innerHTML+=`<div class="msg"><span class="chatava" ${extra.avatar?`style="background-image:url(${extra.avatar})"`:''}>${extra.avatar?'':esc((me.name||'?')[0].toUpperCase())}</span><b>${esc(me.name)}:</b> ${esc(text)}</div>`;return}await db.from('messages').insert({room_id:room.id,profile_id:me.id,name:me.name,text});loadChat()}
+ const av=avatarOf(m.profile_id,profiles[m.profile_id]);d.innerHTML=`<span class="chatava" ${av?`style="background-image:url(${av})"`:''}>${av?'':esc((m.name||'?')[0].toUpperCase())}</span><b>${esc(m.name)}</b>${svipBadge(m.profile_id)}<b>:</b> ${esc(m.text)}`;const c=document.getElementById('chat');c.appendChild(d);c.scrollTop=c.scrollHeight})}
+async function roomSay(text){if(!room)return;if(!db){document.getElementById('chat').innerHTML+=`<div class="msg"><span class="chatava" ${extra.avatar?`style="background-image:url(${extra.avatar})"`:''}>${extra.avatar?'':esc((me.name||'?')[0].toUpperCase())}</span><b>${esc(me.name)}</b>${svipBadge(me.id)}<b>:</b> ${esc(text)}</div>`;return}await db.from('messages').insert({room_id:room.id,profile_id:me.id,name:me.name,text});loadChat()}
 async function sendChat(){const i=document.getElementById('chatInput'),t=i.value.trim();if(!t)return;i.value='';roomSay(t)}
 function toggleChatBar(){const b=document.getElementById('chatBar');const show=b.style.display!=='flex';b.style.display=show?'flex':'none';if(show)setTimeout(()=>document.getElementById('chatInput').focus(),50)}
 function emojiPicker(){openModal('<h3>😊 Emoji</h3><div class="grid">'+['😀','😂','😍','🥰','😎','🤔','😴','🥳','❤️','🔥','👏','🎉','🌹','💎','👑','🚀'].map(e=>`<div class="tile" onclick="roomSay('${e}');closeModal()"><span>${e}</span></div>`).join('')+'</div>')}
@@ -1883,13 +1887,13 @@ function sellerChat(i){const s=(extra.sellers||[])[i];if(!s)return;closeModal();
 function sellerWhatsApp(i){const s=(extra.sellers||[])[i];if(!s)return;const d=sellerWa(s.whatsapp);if(!d)return toast('WhatsApp number nai');window.open('https://wa.me/'+d+'?text='+encodeURIComponent('Assalamu alaikum, ami SH-Group theke coin kinte chai. Amar User ID: '+(100000+Number(me.id||0))),'_blank')}
 function openSVIP(){const prices=(extra.svipPrices&&extra.svipPrices.length===9?extra.svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000]).map(Number);
  const animals=['🐺','🦅','🐆','🐘','🦁','🐉','🦄','👑','💎'];
- openModal(`<div style="background:#111;color:#ffd76a;border-radius:16px;padding:14px"><h3>👑 SVIP 1–9</h3><p>🪙 ${fmt(me.coins)} · Ekhon: ${extra.svip?'SVIP'+extra.svip:'SVIP nai'}</p>
+ openModal(`<div style="background:#111;color:#ffd76a;border-radius:16px;padding:14px"><h3>👑 SVIP 1–9</h3><p>🪙 ${fmt(me.coins)} · Ekhon: ${svipOf(me.id)?'SVIP'+svipOf(me.id):'SVIP nai'}</p>
  <p style="color:#ddd;font-size:13px">Identity · Coins Reward · Title · Medal · Daily Treasure · Frame · Room Card · Chat Bubble · Mic Wave · Vehicle</p></div>`+
- prices.map((p,i)=>`<button class="${extra.svip===i+1?'gold':'alt'}" onclick="buySVIP(${i+1},${p})">${animals[i]} SVIP${i+1} — ${fmt(p)} coins (${fmt(p/(extra.coinRate||1000))} BDT)</button>`).join('')+
+ prices.map((p,i)=>`<button class="${svipOf(me.id)===i+1?'gold':'alt'}" onclick="buySVIP(${i+1},${p})">${animals[i]} SVIP${i+1} — ${fmt(p)} coins (${fmt(p/(extra.coinRate||1000))} BDT)</button>`).join('')+
  `<p class="muted">Subidha: badge/frame, entry effect, name colour (SVIP2+), daily bonus, gift discount, rocket bonus, lucky bag priority, visitor list sob (SVIP1+), custom ID.</p>
  <h4>SVIP Settings</h4>${['Hide visitor records','Avoid disturbing','Hide online status'].map(x=>`<div class="menurow">${x}<em><input type="checkbox" style="width:auto"></em></div>`).join('')}`)}
-async function buySVIP(lv,price){if(extra.svip>=lv)return toast('Ei SVIP already ache');
- if(!await spend(price))return;extra.svip=lv;saveExtra();renderMe();showEffect('svip');openSVIP()}
+async function buySVIP(lv,price){if(svipOf(me.id)>=lv)return toast('Ei SVIP already ache');
+ if(!await spend(price))return;extra.svip=lv;extra.svipGrants=extra.svipGrants||{};extra.svipGrants[me.id]=lv;extra.svipGrantAt=Date.now();saveExtra();renderMe();if(room)renderSeats();showEffect('svip');openSVIP()}
 function openInvite(){openModal(`<div class="event"><h3>✉️ Invite Friends</h3><p>1 friend invite korle <b>300,000 coins</b></p><p>Friend recharge 600,000 korle tumi 300,000 · Friend gift er 5%</p></div>
  <p><b>Tumar ID: ${100000+Number(me.id)}</b> · Invited: ${extra.inviteCount}</p>
  <button onclick="copyText(location.href)">Invite Link Copy</button>
@@ -1948,7 +1952,7 @@ function openProfileDetail(){openModal(`
  <div class="profileSheet" style="margin-top:-46px">${avatarHtml(me.name,extra.avatar,92)}
  <h3 style="letter-spacing:2px">${esc(me.name)} ${extra.gender==='female'?'♀':extra.gender==='male'?'♂':''}</h3>
  <p class="muted">Id: ${100000+Number(me.id)} <button class="alt" style="width:auto;padding:2px 8px;margin:0" onclick="copyText('${100000+Number(me.id)}')">Copy</button></p>
- <div class="pillrow">${extra.svip?`<span>👑 SVIP${extra.svip}</span>`:''}<span>Lv.${extra.level}</span>${extra.family?`<span>👨‍👩‍👧 ${esc(extra.family)}</span>`:''}</div>
+ <div class="pillrow">${svipBadge(me.id)}<span>Lv.${extra.level}</span>${extra.family?`<span>👨‍👩‍👧 ${esc(extra.family)}</span>`:''}</div>
  <p>${extra.medals.join(' ')}</p>
  <div class="stats"><div onclick="openPeople('followers')"><b>${extra.followers.length}</b>Followers <span class="statbadge">+</span></div><div onclick="openPeople('following')"><b>${extra.following.length}</b>Following <span class="statbadge">+</span></div><div onclick="openPeople('visitors')"><b>${extra.visitors.length}</b>Visitors</div></div>
  </div>
@@ -1975,7 +1979,7 @@ async function saveProfile(){me.name=document.getElementById('epName').value.tri
  me.gender=extra.gender;me.birthday=extra.birthday;me.bio=extra.bio;me.avatar=extra.avatar;extra.profileOwnerId=me.id;extra.profileOwnerEmail=me.email||me.mobile||'';saveExtra();if(extra.gender&&extra.birthday)markProfileComplete();profiles[me.id]=Object.assign({},profiles[me.id]||{},me,{avatar:extra.avatar});if(room)renderSeats();if(db){await updateProfileInSupabase({name:me.name,avatar:extra.avatar,cover:extra.cover,gender:extra.gender,birthday:extra.birthday||null,bio:extra.bio,profile_complete:!!(extra.gender&&extra.birthday)})}
  openProfileDetail();toast('Profile save hoyeche')}
 function openPeople(kind){let list=extra[kind]||[];let note='';
- if(kind==='visitors'&&extra.svip<1&&list.length>5){list=list.slice(0,5);note='<div class="card">👑 SVIP1 hole sob visitor dekhte parba. <button class="gold" onclick="openSVIP()">SVIP Nao</button></div>'}
+ if(kind==='visitors'&&svipOf(me.id)<1&&list.length>5){list=list.slice(0,5);note='<div class="card">👑 SVIP1 hole sob visitor dekhte parba. <button class="gold" onclick="openSVIP()">SVIP Nao</button></div>'}
  openModal(`<h3>${kind[0].toUpperCase()+kind.slice(1)}</h3>${note}`+
  (list.length?list.map(n=>`<div class="listrow">${avatarHtml(n)}<div class="grow"><b>${esc(n)}</b></div><button onclick="privateChat('${esc(n)}')">Chat</button></div>`).join(''):'<p class="muted">Ekhono keu nai.</p>'))}
 function renderMsgMenu(){const el=document.getElementById('msgMenu');if(!el||!me)return;fetchPrivateMessages();
@@ -2035,20 +2039,23 @@ function termsPanel(){openModal('<h3>📄 Terms</h3><p class="muted">Coin virtua
 // ===== Admin config sync (read-only): alada Admin app theke update ashe, client-e admin nai =====
 const ADMIN_KEYS=['events','announcement','gameCfg','eventGifts','sellers','sellerContact','payNumbers','paySettings','loginConnect','turnCfg','maintenance','maintenanceMsg','updateNotice','coinRate','coinPackages','svipPrices','svipGrants','bannedUsers','rocketTiers','rocketReceivers','rocketBanner','adminLog'];
 let adminSyncTimer=null;
-function applyAdminConfig(cfg){if(!cfg||Number(cfg.v||0)<=Number(extra.configVersion||1))return false;
+function applyAdminConfig(cfg){if(!cfg)return false;const cv=Number(cfg.v||0),cat=Number(cfg.at||0);
+ if(cv<=Number(extra.configVersion||1)&&cat<=Number(extra.configAt||0))return false;
  ADMIN_KEYS.forEach(k=>{if(cfg[k]!==undefined)extra[k]=cfg[k]});
- extra.configVersion=Number(cfg.v);extra.adminSync='Supabase live';
- if(me&&extra.svipGrants&&extra.svipGrants[me.id]!=null)extra.svip=Number(extra.svipGrants[me.id])||0;
- saveExtra();renderMe();renderRooms();renderRocket();
+ extra.configVersion=Math.max(Number(extra.configVersion||1),cv);if(cat)extra.configAt=Math.max(Number(extra.configAt||0),cat);extra.adminSync='Supabase live';
+ if(me&&extra.svipGrants&&Object.prototype.hasOwnProperty.call(extra.svipGrants,me.id)){extra.svip=Math.max(0,Math.min(9,Number(extra.svipGrants[me.id])||0));if(cat)extra.svipGrantAt=Math.max(Number(extra.svipGrantAt||0),cat)}
+ saveExtra();renderMe();renderRooms();renderRocket();if(room)renderSeats();
  if(extra.announcement)showBanner('📢 '+esc(extra.announcement),null);
  if(extra.updateNotice)toast(extra.updateNotice);
  if(me&&(extra.bannedUsers||[]).map(String).includes(String(me.id)))toast('Tumar account Admin theke bondho kora hoyeche.');
  return true}
-async function pollAdminConfig(){if(!db)return false;
+async function pollAdminConfig(){if(!db)return false;const cfgs=[];
  try{const q=await db.from('app_config').select('config').eq('id',1).maybeSingle();
-  if(q.data&&q.data.config)return applyAdminConfig(q.data.config)}catch(e){}
+  if(q.data&&q.data.config)cfgs.push(q.data.config)}catch(e){}
  try{const q=await db.from('messages').select('text').eq('name','__SH_ADMIN__').order('id',{ascending:false}).limit(1);
-  if(q.data&&q.data[0])return applyAdminConfig(JSON.parse(q.data[0].text))}catch(e){}
+  if(q.data&&q.data[0])cfgs.push(JSON.parse(q.data[0].text))}catch(e){}
+ cfgs.sort((a,b)=>(Number(b.at||0)-Number(a.at||0))||(Number(b.v||0)-Number(a.v||0)));
+ for(const cfg of cfgs){if(applyAdminConfig(cfg))return true}
  return false}
 
 let grantQueue=[],grantShowing=false,grantTimer=null;
@@ -2065,7 +2072,7 @@ async function applyGrant(g){if(!g||!me||String(g.toId)!==String(me.id))return;
  if(g.type==='coin'){await refreshMyCoins();const amt=fmt(g.amount||0);
   if(g.mode==='remove')queueGrant('🪙','Admin '+amt+' coin kete niyeche','Ekhon balance: 🪙 '+fmt(me.coins));
   else queueGrant('🪙','Admin theke 🪙 '+amt+' Coins pele! 🎉','Ekhon balance: 🪙 '+fmt(me.coins));renderMe()}
- else if(g.type==='svip'){extra.svip=Number(g.svip)||0;saveExtra();renderMe();
+ else if(g.type==='svip'){extra.svip=Math.max(0,Math.min(9,Number(g.svip)||0));extra.svipGrants=extra.svipGrants||{};extra.svipGrants[me.id]=extra.svip;extra.svipGrantAt=Math.max(Number(extra.svipGrantAt||0),Number(g.at||Date.now()));saveExtra();renderMe();if(room)renderSeats();
   queueGrant('👑',extra.svip?('Admin theke SVIP'+extra.svip+' pele! 👑🎉'):'Admin SVIP soriye diyeche',extra.svip?'Profile, room ar chat-e SVIP badge dekhabe':'')}
  else if(g.type==='item'&&g.item){extra.items=extra.items||[];if(!extra.items.includes(g.item))extra.items.push(g.item);
   const it=typeof storeItem==='function'?storeItem(g.item):null;extra.using=extra.using||{};
@@ -2078,9 +2085,11 @@ async function pollGrants(){if(!db||!me)return;try{
  const q=await db.from('messages').select('id,text').eq('name','__SH_GRANT__').order('id',{ascending:false}).limit(60);
  if(q.error||!q.data)return;
  let seen=[];try{seen=JSON.parse(localStorage.getItem('shg_seen_grants')||'[]')}catch(e){}
- const fresh=[];
+ const fresh=[];let latestSvip=null;
  q.data.slice().reverse().forEach(m=>{try{const g=JSON.parse(m.text);
+  if(g&&String(g.toId)===String(me.id)&&g.type==='svip'&&Number(g.at||0)>Number(extra.svipGrantAt||0))latestSvip=g;
   if(g&&g.grantId&&String(g.toId)===String(me.id)&&!seen.includes(g.grantId)){seen.push(g.grantId);fresh.push(g)}}catch(e){}});
+ if(latestSvip&&!fresh.includes(latestSvip)){extra.svip=Math.max(0,Math.min(9,Number(latestSvip.svip)||0));extra.svipGrants=extra.svipGrants||{};extra.svipGrants[me.id]=extra.svip;extra.svipGrantAt=Number(latestSvip.at||Date.now());saveExtra();renderMe();if(room)renderSeats()}
  if(fresh.length){localStorage.setItem('shg_seen_grants',JSON.stringify(seen.slice(-300)));
   for(const g of fresh)await applyGrant(g)}}catch(e){}}
 function startAdminSync(){pollAdminConfig();refreshRechargeRequests();refreshMyCoins();pollGrants();if(grantTimer)clearInterval(grantTimer);grantTimer=setInterval(pollGrants,3000);if(adminSyncTimer)clearInterval(adminSyncTimer);
