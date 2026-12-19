@@ -693,6 +693,35 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 .giftBanner small{display:block;font-size:14px;color:#fff7cc;margin-top:3px}
 .giftParticle{position:absolute;font-size:30px;animation:giftParticle 3.4s ease-out forwards;filter:drop-shadow(0 5px 7px #0008)}
 @keyframes giftParticle{0%{transform:translateY(22vh) scale(.5) rotate(0);opacity:0}25%{opacity:1}100%{transform:translateY(-58vh) scale(1.45) rotate(300deg);opacity:0}}
+/* Rocket launch: gift coins only, coin burst + coin rain */
+#rocketBox .rocketWidget{cursor:pointer;background:linear-gradient(160deg,#2b1055e8,#7b2ff7e8 55%,#ff7a00e8);border:2px solid #ffd76a;border-radius:18px;padding:7px 5px 8px;color:#fff;box-shadow:0 8px 22px #0009,0 0 18px #ff7a0066}
+#rocketBox .rocketWidgetIcon{font-size:38px;line-height:1;filter:drop-shadow(0 5px 7px #000a) drop-shadow(0 0 12px #ffb300);animation:rocketBob 1.5s ease-in-out infinite}
+#rocketBox .rocketWidget b{display:block;font-size:11px;text-shadow:0 2px 4px #000}
+#rocketBox .rocketWidget small{display:block;font-size:9.5px;line-height:1.25;color:#fff3c4}
+#rocketBox .progress{height:8px;margin:5px 2px 3px;background:#0008;border:1px solid #ffffff66}
+#rocketBox .progress i{background:linear-gradient(90deg,#ffe082,#ffb300,#ff4081);box-shadow:0 0 10px #ffb300}
+@keyframes rocketBob{0%,100%{transform:translateY(2px) rotate(-4deg)}50%{transform:translateY(-4px) rotate(4deg) scale(1.06)}}
+.rocketOverlay{position:fixed;inset:0;z-index:10030;pointer-events:none;overflow:hidden;background:radial-gradient(circle at 50% 42%,#ffffff38,transparent 30%),radial-gradient(circle at 50% 110%,var(--rc,#ff7a00)55,transparent 55%),linear-gradient(180deg,#02061788,#2b105566 55%,#000a)}
+.rocketOverlay.lv1{--rc:#ff7a00}.rocketOverlay.lv2{--rc:#ff2e7e}.rocketOverlay.lv3{--rc:#7b2ff7}.rocketOverlay.lv4{--rc:#00b0ff}.rocketOverlay.lv5{--rc:#f5b301}
+.rocketRays{position:absolute;left:50%;top:42%;width:155vmax;height:155vmax;transform:translate(-50%,-50%);border-radius:50%;background:repeating-conic-gradient(from 0deg,#ffd60040 0 6deg,transparent 6deg 16deg);animation:rocketRaysSpin 8s linear infinite}
+@keyframes rocketRaysSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.rocketStar{position:absolute;color:#fff;text-shadow:0 0 12px #fff,0 0 22px var(--rc);animation:rocketTwinkle 1.1s ease-in-out infinite alternate}
+@keyframes rocketTwinkle{from{opacity:.25;transform:scale(.7) rotate(0)}to{opacity:1;transform:scale(1.25) rotate(35deg)}}
+.rocketShipWrap{position:absolute;left:50%;top:42%;width:min(58vw,280px);height:min(58vw,280px);transform:translate(-50%,-50%);animation:rocketLaunchFly 5.2s cubic-bezier(.18,.85,.24,1) forwards}
+.rocketShip{position:absolute;inset:0;display:grid;place-items:center;font-size:min(48vw,230px);line-height:1;filter:drop-shadow(0 24px 28px #000c) drop-shadow(0 0 38px var(--rc)) drop-shadow(0 0 72px #ffd60088)}
+.rocketFlame{position:absolute;left:50%;bottom:-4%;width:34%;height:58%;transform:translateX(-50%) rotate(180deg);border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(ellipse at 50% 18%,#fff 0 10%,#ffe082 24%,#ffb300 45%,#ff5722 68%,transparent 74%);filter:blur(1px) drop-shadow(0 0 26px #ff7a00);animation:rocketFlameFlicker .16s ease-in-out infinite alternate;z-index:-1}
+.rocketSmoke{position:absolute;left:50%;bottom:-13%;transform:translateX(-50%);font-size:min(16vw,72px);opacity:.9;filter:drop-shadow(0 8px 12px #0009);animation:rocketSmokePuff 1s ease-out infinite}
+@keyframes rocketFlameFlicker{from{transform:translateX(-50%) rotate(180deg) scaleY(.82) scaleX(.92)}to{transform:translateX(-50%) rotate(180deg) scaleY(1.18) scaleX(1.08)}}
+@keyframes rocketSmokePuff{0%{transform:translateX(-50%) translateY(0) scale(.7);opacity:.95}100%{transform:translateX(-50%) translateY(42px) scale(1.35);opacity:0}}
+@keyframes rocketLaunchFly{0%{transform:translate(-50%,68vh) scale(.45) rotate(-8deg);opacity:0}18%{transform:translate(-50%,18vh) scale(.82) rotate(3deg);opacity:1}34%{transform:translate(-50%,-50%) scale(1.16) rotate(-3deg);opacity:1}48%{transform:translate(-50%,-56%) scale(1.02) rotate(3deg)}62%{transform:translate(-50%,-50%) scale(1.2) rotate(0)}82%{transform:translate(-18%,-92%) scale(1.05) rotate(18deg);opacity:1}100%{transform:translate(42%,-165%) scale(.62) rotate(34deg);opacity:0}}
+.rocketCoinBurst span{position:absolute;left:50%;top:42%;font-size:clamp(24px,6vw,42px);opacity:0;filter:drop-shadow(0 6px 8px #000a) drop-shadow(0 0 10px #ffd600);animation:rocketCoinBurst 2.7s cubic-bezier(.12,.75,.25,1) forwards}
+@keyframes rocketCoinBurst{0%{transform:translate(-50%,-50%) scale(.25) rotate(0);opacity:0}14%{opacity:1}58%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.18) rotate(var(--r));opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y) + 34vh)) scale(.92) rotate(calc(var(--r) + 260deg));opacity:0}}
+.rocketCoinRain span{position:absolute;top:-48px;font-size:clamp(24px,5.5vw,40px);opacity:0;filter:drop-shadow(0 6px 8px #000a);animation:rocketCoinRain 3.4s linear forwards}
+@keyframes rocketCoinRain{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:1}88%{opacity:1}100%{transform:translateY(112vh) rotate(620deg);opacity:0}}
+.rocketLaunchBanner{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);width:max-content;max-width:94vw;text-align:center;color:#fff;background:linear-gradient(90deg,#2b1055,var(--rc),#f5b301);border:3px solid #fff;border-radius:28px;padding:15px 26px;font-weight:1000;font-size:clamp(24px,7vw,42px);letter-spacing:.4px;text-shadow:0 3px 8px #0009;box-shadow:0 0 48px var(--rc),0 18px 38px #000a;animation:rocketBannerPop .7s cubic-bezier(.18,1.4,.3,1) both}
+.rocketLaunchBanner small{display:block;font-size:clamp(13px,3.8vw,18px);color:#fff7cc;margin-top:5px;letter-spacing:0}
+@keyframes rocketBannerPop{0%{transform:translateX(-50%) translateY(55px) scale(.65);opacity:0}100%{transform:translateX(-50%) translateY(0) scale(1);opacity:1}}
+
 .framePreview{overflow:visible;background-size:cover;background-position:center}
 .framePreview:before{content:"";position:absolute;inset:-13px;border-radius:50%;background:conic-gradient(from 0deg,#ffd700,#fff,#ff2d78,#7c3aed,#22d3ee,#ffd700);animation:storeSpin 2.8s linear infinite;z-index:-1;box-shadow:0 0 30px #ffd700}
 .framePreview:after{content:"✨👑✨";position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-size:20px;animation:giftTileFloat 1.5s ease-in-out infinite;white-space:nowrap}
@@ -1034,6 +1063,59 @@ body.homeSwiping #page-home,body.homeSwiping #homeHeader{-webkit-user-select:non
 .commentComposer{display:flex;gap:8px;align-items:center}
 .commentComposer input{flex:1;margin:0;border-radius:99px}
 .commentComposer button{width:auto;margin:0;border-radius:99px;padding:11px 16px;white-space:nowrap}
+
+/* Rocket right-side widget + game marquee + 5 colours/animations (2026-12-19) */
+#rocketBox{position:fixed;right:max(8px,calc(50vw - 272px));bottom:calc(92px + env(safe-area-inset-bottom));width:82px;max-width:82px;z-index:25;transform:none;padding:0;overflow:visible}
+#roomGameMarquee{position:fixed;right:max(6px,calc(50vw - 274px));bottom:calc(224px + env(safe-area-inset-bottom));width:88px;height:66px;z-index:25;overflow:hidden;border-radius:16px;background:linear-gradient(160deg,#031826b8,#2b1055a8);border:1.5px solid #ffffff55;box-shadow:0 8px 20px #0009;backdrop-filter:blur(4px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+.rgmTrack{display:flex;gap:8px;width:max-content;padding:6px 4px;animation:rgmMove 11s linear infinite}
+#roomGameMarquee:active .rgmTrack{animation-play-state:paused}
+@keyframes rgmMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.rgmItem{flex:0 0 54px;text-align:center;color:#fff;cursor:pointer}
+.rgmItem span{display:grid;place-items:center;width:42px;height:42px;margin:auto;font-size:25px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff8,#ffd76a55 42%,#7b2ff766);border:2px solid #ffd76a;box-shadow:0 5px 12px #000a,0 0 12px #ffb30066;animation:rgmBob 1.4s ease-in-out infinite}
+.rgmItem:nth-child(2n) span{background:radial-gradient(circle at 32% 28%,#fff8,#7ee7ff55 42%,#0066ff66);border-color:#7ee7ff;animation-delay:.25s}
+.rgmItem:nth-child(3n) span{background:radial-gradient(circle at 32% 28%,#fff8,#ffb1e255 42%,#ff2e7e66);border-color:#ffb1e2;animation-delay:.5s}
+.rgmItem small{display:block;margin-top:2px;font-size:9px;font-weight:800;text-shadow:0 2px 4px #000;white-space:nowrap}
+@keyframes rgmBob{0%,100%{transform:translateY(1px) rotate(-3deg)}50%{transform:translateY(-3px) rotate(3deg) scale(1.06)}}
+.rocketDots{display:flex;justify-content:center;gap:4px;margin:3px 0 1px}
+.rocketDots i{width:8px;height:8px;border-radius:50%;opacity:.45;border:1px solid #fff9}
+.rocketDots i.on{opacity:1;transform:scale(1.35);box-shadow:0 0 9px #fff}
+.rocketDots .rd1{background:#ff7a00}.rocketDots .rd2{background:#ff2e7e}.rocketDots .rd3{background:#9d4dff}.rocketDots .rd4{background:#00b0ff}.rocketDots .rd5{background:#ffd600}
+#rocketBox .rocketWidget.lv1{background:linear-gradient(160deg,#7a2b00e8,#ff7a00e8 58%,#ffb300e8)}
+#rocketBox .rocketWidget.lv2{background:linear-gradient(160deg,#6d0036e8,#ff2e7ee8 58%,#ff8ac2e8)}
+#rocketBox .rocketWidget.lv3{background:linear-gradient(160deg,#2b1055e8,#7b2ff7e8 58%,#c77dffe8)}
+#rocketBox .rocketWidget.lv4{background:linear-gradient(160deg,#002b5ce8,#0077ffe8 58%,#00e5ffe8)}
+#rocketBox .rocketWidget.lv5{background:linear-gradient(160deg,#6d4c00e8,#f5b301e8 45%,#ff7a00e8 75%,#ff2e7ee8)}
+#rocketBox .rocketWidget.lv1 .rocketWidgetIcon{animation:rocketBob1 1.5s ease-in-out infinite}
+#rocketBox .rocketWidget.lv2 .rocketWidgetIcon{animation:rocketBob2 1.3s ease-in-out infinite;filter:drop-shadow(0 5px 7px #000a) drop-shadow(0 0 12px #ff2e7e) hue-rotate(-35deg)}
+#rocketBox .rocketWidget.lv3 .rocketWidgetIcon{animation:rocketBob3 1.7s ease-in-out infinite;filter:drop-shadow(0 5px 7px #000a) drop-shadow(0 0 12px #9d4dff) hue-rotate(55deg)}
+#rocketBox .rocketWidget.lv4 .rocketWidgetIcon{animation:rocketBob4 1.4s ease-in-out infinite;filter:drop-shadow(0 5px 7px #000a) drop-shadow(0 0 12px #00b0ff) hue-rotate(130deg)}
+#rocketBox .rocketWidget.lv5 .rocketWidgetIcon{animation:rocketBob5 1.1s ease-in-out infinite;filter:drop-shadow(0 5px 7px #000a) drop-shadow(0 0 16px #ffd600) hue-rotate(18deg) saturate(1.6)}
+@keyframes rocketBob1{0%,100%{transform:translateY(3px)}50%{transform:translateY(-5px) scale(1.05)}}
+@keyframes rocketBob2{0%,100%{transform:translate(-3px,2px) rotate(-9deg)}50%{transform:translate(3px,-4px) rotate(9deg) scale(1.06)}}
+@keyframes rocketBob3{0%{transform:translateY(2px) rotate(0)}50%{transform:translateY(-5px) rotate(14deg) scale(1.08)}100%{transform:translateY(2px) rotate(0)}}
+@keyframes rocketBob4{0%,100%{transform:translateX(-4px) translateY(1px) rotate(-6deg)}50%{transform:translateX(4px) translateY(-4px) rotate(6deg) scale(1.05)}}
+@keyframes rocketBob5{0%,100%{transform:translateY(3px) rotate(-7deg) scale(1)}50%{transform:translateY(-7px) rotate(7deg) scale(1.14)}}
+/* Launch: 5 levels = 5 colours + 5 flight animations, coins scatter around */
+.rocketOverlay.lv1{--rc:#ff7a00;--rc2:#ffb300}.rocketOverlay.lv2{--rc:#ff2e7e;--rc2:#ff8ac2}.rocketOverlay.lv3{--rc:#9d4dff;--rc2:#c77dff}.rocketOverlay.lv4{--rc:#00b0ff;--rc2:#00e5ff}.rocketOverlay.lv5{--rc:#f5b301;--rc2:#ff2e7e}
+.rocketOverlay .rocketRays{background:repeating-conic-gradient(from 0deg,var(--rc)55 0 6deg,transparent 6deg 16deg)}
+.rocketOverlay.lv5 .rocketRays{background:repeating-conic-gradient(from 0deg,#ff2e7e55 0 5deg,#ff7a0055 5deg 10deg,#ffd60055 10deg 15deg,#00e67655 15deg 20deg,#00b0ff55 20deg 25deg,#9d4dff55 25deg 30deg,transparent 30deg 38deg);animation-duration:4.5s}
+.rocketOverlay .rocketFlame{background:radial-gradient(ellipse at 50% 18%,#fff 0 10%,var(--rc2) 28%,var(--rc) 55%,#ff5722 76%,transparent 82%)}
+.rocketOverlay.lv1 .rocketShipWrap{animation:rocketFly1 5.2s cubic-bezier(.18,.85,.24,1) forwards}
+.rocketOverlay.lv2 .rocketShipWrap{animation:rocketFly2 5.2s cubic-bezier(.18,.85,.24,1) forwards}
+.rocketOverlay.lv3 .rocketShipWrap{animation:rocketFly3 5.2s cubic-bezier(.18,.85,.24,1) forwards}
+.rocketOverlay.lv4 .rocketShipWrap{animation:rocketFly4 5.2s cubic-bezier(.18,.85,.24,1) forwards}
+.rocketOverlay.lv5 .rocketShipWrap{animation:rocketFly5 5.2s cubic-bezier(.18,.85,.24,1) forwards;width:min(66vw,320px);height:min(66vw,320px)}
+.rocketOverlay.lv1 .rocketShip{filter:drop-shadow(0 24px 28px #000c) drop-shadow(0 0 38px #ff7a00)}
+.rocketOverlay.lv2 .rocketShip{filter:drop-shadow(0 24px 28px #000c) drop-shadow(0 0 38px #ff2e7e) hue-rotate(-35deg) saturate(1.5)}
+.rocketOverlay.lv3 .rocketShip{filter:drop-shadow(0 24px 28px #000c) drop-shadow(0 0 38px #9d4dff) hue-rotate(55deg) saturate(1.5)}
+.rocketOverlay.lv4 .rocketShip{filter:drop-shadow(0 24px 28px #000c) drop-shadow(0 0 38px #00b0ff) hue-rotate(130deg) saturate(1.5)}
+.rocketOverlay.lv5 .rocketShip{font-size:min(54vw,260px);filter:drop-shadow(0 24px 28px #000c) drop-shadow(0 0 46px #ffd600) drop-shadow(0 0 84px #ff2e7e88) hue-rotate(18deg) saturate(1.8)}
+@keyframes rocketFly1{0%{transform:translate(-50%,68vh) scale(.45);opacity:0}20%{transform:translate(-50%,10vh) scale(.85);opacity:1}38%{transform:translate(-50%,-50%) scale(1.14)}60%{transform:translate(-50%,-58%) scale(1.05)}100%{transform:translate(-50%,-175%) scale(.6);opacity:0}}
+@keyframes rocketFly2{0%{transform:translate(-85%,68vh) scale(.45) rotate(-18deg);opacity:0}18%{transform:translate(-15%,22vh) scale(.82) rotate(14deg);opacity:1}34%{transform:translate(-78%,-28%) scale(1.1) rotate(-12deg)}50%{transform:translate(-22%,-62%) scale(1.16) rotate(10deg)}68%{transform:translate(-72%,-88%) scale(1.02) rotate(-14deg);opacity:1}100%{transform:translate(-8%,-180%) scale(.58) rotate(24deg);opacity:0}}
+@keyframes rocketFly3{0%{transform:translate(-50%,68vh) scale(.45) rotate(0);opacity:0}20%{transform:translate(-50%,8vh) scale(.85) rotate(90deg);opacity:1}38%{transform:translate(-50%,-50%) scale(1.15) rotate(180deg)}55%{transform:translate(-50%,-58%) scale(1.05) rotate(270deg)}75%{transform:translate(-38%,-105%) scale(.95) rotate(330deg);opacity:1}100%{transform:translate(-15%,-180%) scale(.58) rotate(395deg);opacity:0}}
+@keyframes rocketFly4{0%{transform:translate(-110%,55vh) scale(.45) rotate(-28deg);opacity:0}20%{transform:translate(-72%,5vh) scale(.85) rotate(18deg);opacity:1}38%{transform:translate(-28%,-42%) scale(1.14) rotate(-14deg)}56%{transform:translate(-74%,-72%) scale(1.05) rotate(16deg)}76%{transform:translate(-20%,-112%) scale(.95) rotate(-8deg);opacity:1}100%{transform:translate(28%,-178%) scale(.58) rotate(26deg);opacity:0}}
+@keyframes rocketFly5{0%{transform:translate(-50%,72vh) scale(.4) rotate(-14deg);opacity:0}16%{transform:translate(-78%,24vh) scale(.8) rotate(16deg);opacity:1}32%{transform:translate(-22%,-30%) scale(1.18) rotate(-12deg)}48%{transform:translate(-50%,-58%) scale(1.3) rotate(0)}64%{transform:translate(-18%,-92%) scale(1.12) rotate(20deg)}82%{transform:translate(-70%,-128%) scale(.9) rotate(-16deg);opacity:1}100%{transform:translate(35%,-190%) scale(.55) rotate(38deg);opacity:0}}
+@media(max-width:420px){#rocketBox{width:76px;max-width:76px;bottom:calc(88px + env(safe-area-inset-bottom))}#roomGameMarquee{width:82px;bottom:calc(214px + env(safe-area-inset-bottom))}}
 </style></head><body class="login-mode page-home">
 <div id="globalBanner"><div style="flex:1" id="bannerText"></div><button onclick="bannerGo()">Go</button><button onclick="hideBanner()">×</button></div>
 <div id="grantBanner"><div class="gIcon" id="grantIcon">🎁</div><div style="flex:1" id="grantText"></div><button onclick="hideGrantBanner()">OK</button></div>
@@ -1107,6 +1189,7 @@ body.homeSwiping #page-home,body.homeSwiping #homeHeader{-webkit-user-select:non
 <div class="roomside"><div class="sidebtn" onclick="openEvents()"><div class="evicon ev1" id="roomEventIcon">🎁</div>Event</div><div class="sidebtn" onclick="openLuckyBag()"><div class="evicon ev2">🧧</div>Lucky Bag</div><div class="sidebtn" onclick="rocketPanel()"><div class="evicon ev3">🚀</div>Rocket</div><div class="sidebtn" onclick="openContribution()"><div class="evicon ev4">🏆</div>Ranking</div></div><div id="roomCoverBanner"></div><div class="seats" id="seats"></div><div style="text-align:center"><span class="comemic">🎙️ Come on mic and chat together~</span></div>
 <div class="welcomebox">Welcome to SH-Group! Please respect each other and talk politely. Abusing, third-party advertising, fake official information and politically sensitive topics are strictly prohibited. Please report if you find these situations.</div><div class="getcoins" onclick="openWallet()"><div class="shield">🛡️</div><b>GET COINS!</b></div><div class="announcebox">Announcement: <span class="editpen" onclick="editAnnouncement()">✎</span><div id="roomAnnounce2"></div></div>
 <div id="chat"></div>
+<div id="roomGameMarquee" aria-label="Games"><div class="rgmTrack"><div class="rgmItem" onclick="openGame('greedy','GreedyBaby')"><span>🍎</span><small>Greedy</small></div><div class="rgmItem" onclick="openGame('ludo','Ludo')"><span>🎲</span><small>Ludo</small></div><div class="rgmItem" onclick="openLuckyBag()"><span>🧧</span><small>Lucky Bag</small></div><div class="rgmItem" onclick="openEvents()"><span>🎁</span><small>Event</small></div><div class="rgmItem" onclick="openContribution()"><span>🏆</span><small>Ranking</small></div><div class="rgmItem" onclick="openGamesPanel()"><span>🎮</span><small>Games</small></div><div class="rgmItem" onclick="openGame('greedy','GreedyBaby')"><span>🍎</span><small>Greedy</small></div><div class="rgmItem" onclick="openGame('ludo','Ludo')"><span>🎲</span><small>Ludo</small></div><div class="rgmItem" onclick="openLuckyBag()"><span>🧧</span><small>Lucky Bag</small></div><div class="rgmItem" onclick="openEvents()"><span>🎁</span><small>Event</small></div><div class="rgmItem" onclick="openContribution()"><span>🏆</span><small>Ranking</small></div><div class="rgmItem" onclick="openGamesPanel()"><span>🎮</span><small>Games</small></div></div></div>
 <div class="glass" id="rocketBox"></div>
 </main><div class="toolbar"><button onclick="toggleSpeaker()" id="speakerBtn2" class="speakerBtn" title="Speaker">🔊</button><button onclick="toggleMute()" id="muteBtn2" class="micbtn" title="Mic mute/unmute">🎙️</button><button onclick="openCommentComposer()" title="Comment" aria-label="Comment">💬</button><button onclick="emojiPicker()" title="Emoji">😊</button><div class="gap"></div><button onclick="keepRoom('message')" title="Message">✉️<span class="msgbadge">36</span></button><button class="giftbtn" onclick="openGifts()" title="Gift">🎁</button><button class="gridbtn" onclick="morePanel()" title="More">▦<span class="reddot"></span></button></div></div>
 
@@ -1155,7 +1238,7 @@ let me=JSON.parse(localStorage.getItem('shg_me')||'null');
 let lang=localStorage.getItem('shg_lang')||'en';
 let room=null,allRooms=[],seats=[],profiles={},roomCounts={},roomHosts={},roomCat='All',timers=[],lastMsg=0,lastSignal=0,localStream=null,micFallback=false,silentCtx=null,peers={},muted=false,speakerOn=true,mySeat=null,ownRoom=null,wantSeatNo=null,lastAutoSeat=0,voiceChannel=null,seatChannel=null,micPromise=null,roomMinimized=false;
 let lastProfileCreated=false,googleProfileMeta={},setupAvatarData='';
-const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',cp:'',items:['Free Fire Mic Skin'],using:{'Free Fire Mic Skin':true},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],followingIds:[],followerIds:[],followNames:{},followPending:[],visitors:[],blocked:[],contrib:[],giftRecord:[],giftReceived:[],giftSeen:[],diamondWallets:{},bagRecord:[],rocket:0,rocketClaimed:[],lockedSeats:{},roomAdmins:[],kicked:{},roomPass:{},roomTheme:{},roomCover:{},seatCount:{},events:null,announcement:'',gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},rechargeRequests:[],apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance cholche, pore try koro.',updateNotice:'',coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:30,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},notifications:[],checkinStreak:0,inviteCount:0,medals:['🥇','🥈','🥉','🏆','⭐','💎']};
+const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',cp:'',items:['Free Fire Mic Skin'],using:{'Free Fire Mic Skin':true},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],followingIds:[],followerIds:[],followNames:{},followPending:[],visitors:[],blocked:[],contrib:[],giftRecord:[],giftReceived:[],giftSeen:[],diamondWallets:{},bagRecord:[],rocket:0,rocketClaimed:[],rocketRooms:{},lockedSeats:{},roomAdmins:[],kicked:{},roomPass:{},roomTheme:{},roomCover:{},seatCount:{},events:null,announcement:'',gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},rechargeRequests:[],apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance cholche, pore try koro.',updateNotice:'',coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:30,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},notifications:[],checkinStreak:0,inviteCount:0,medals:['🥇','🥈','🥉','🏆','⭐','💎']};
 let extra=Object.assign({},DEF,JSON.parse(localStorage.getItem('shg_extra')||'{}'));
 extra.items=Array.isArray(extra.items)?extra.items:[];extra.using=extra.using&&typeof extra.using==='object'?extra.using:{};
 if(!extra.items.includes('Free Fire Mic Skin'))extra.items.push('Free Fire Mic Skin');
@@ -1975,12 +2058,12 @@ function morePanel(){openModal(`<h3>▦ More</h3><div class="grid">
  </div>`)}
 function musicPanel(){openModal('<h3>🎵 Music</h3><p class="muted">Room music test system.</p>'+['🎹 Piano','🎸 Guitar','🥁 Beat','🎻 Violin'].map(m=>`<button class="alt" onclick="roomSay('🎵 ${m} bajche');closeModal()">${m}</button>`).join(''))}
 function effectsPreview(){openModal(`<h3>✨ Effects Preview</h3><p class="muted">Coin chara effect dekho.</p>
- <button class="gold" onclick="showEffect('rocket')">🚀 Rocket Launch</button>
+ <button class="gold" onclick="showEffect('rocket')">🚀 Rocket Launch Preview</button>
  <button class="purple" onclick="showEffect('svip')">👑 SVIP Entry</button>
  <button onclick="showEffect('gift')">🎁 Gift Show</button>
  <button class="alt" onclick="showEffect('bag')">🧧 Lucky Bag</button>`)}
-function showEffect(kind){closeModal();const e=document.getElementById('effect');
- const data={rocket:['🚀','ROCKET LAUNCH!','3,000,000 progress puron hole rocket urbe'],svip:['🦌👑','SVIP ENTRY',esc(me.name)+' joined the room'],gift:['🚗💎','GIFT SHOW',esc(me.name)+' gift pathiyeche'],bag:['🧧','LUCKY BAG','Tap kore coin jito!']}[kind];
+function showEffect(kind){closeModal();if(kind==='rocket'){queueRocketLaunch({tier:5,preview:true,roomName:room?room.name:'SH-Group',roomId:room?room.id:null});return}const e=document.getElementById('effect');
+ const data={svip:['🦌👑','SVIP ENTRY',esc(me.name)+' joined the room'],gift:['🚗💎','GIFT SHOW',esc(me.name)+' gift pathiyeche'],bag:['🧧','LUCKY BAG','Tap kore coin jito!']}[kind];
  e.innerHTML=`<div class="coinrain">${Array.from({length:24},(_,i)=>`<span style="left:${i*4.2}%;animation-delay:${(i%7)*.3}s">🪙</span>`).join('')}</div><div class="big">${data[0]}</div><h1>${data[1]}</h1><p>${data[2]}</p><p class="muted" style="color:#ccc">Bondho korte tap koro</p>`;
  e.style.display='block';setTimeout(()=>e.style.display='none',4500)}
 // Contribution + Rocket
@@ -2001,7 +2084,7 @@ function addContrib(amount,label,meta){meta=meta||{};extra.contrib=extra.contrib
    if(Number(old.amount)!==amount){old.amount=amount;fixed=true}
    if(fixed)saveExtra();updateContribLabel();refreshContributionModal();return fixed}}
  extra.contrib.push({room:meta.roomId!=null?meta.roomId:(room?room.id:0),name:senderName,senderId,avatar:senderAvatar||'',toId:meta.toId||null,amount,at:meta.at||Date.now(),label,giftId:meta.giftId||null});
- extra.contrib=extra.contrib.slice(-1000);saveExtra();updateContribLabel();refreshContributionModal();if(!meta.noRocket)addRocket(amount);return true}
+ extra.contrib=extra.contrib.slice(-1000);saveExtra();updateContribLabel();refreshContributionModal();return true}
 function roomContribTotal(){const today=new Date().toDateString();return (extra.contrib||[]).filter(c=>room&&String(c.room)===String(room.id)&&new Date(c.at).toDateString()===today).reduce((a,c)=>a+(Number(c.amount)||0),0)}
 function updateContribLabel(){const el=document.getElementById('contrib');if(el)el.textContent=fmt(roomContribTotal())}
 let contribModalTab=null;
@@ -2025,24 +2108,94 @@ function openContribution(tab='daily',skipFetch){contribModalTab=tab;
   return `<div class="listrow" ${x.id!=null?`onclick="openUserProfile(${Number(x.id)})"`:''}><b>${i+1}.</b><span style="position:relative;flex:0 0 auto">${avatarHtml(nm,av,52)}${online?'<span style="position:absolute;right:1px;bottom:1px;width:13px;height:13px;border-radius:50%;background:#22c55e;border:2px solid #fff"></span>':''}</span><div class="grow"><b>${x.id!=null?svipName(nm,x.id):esc(nm)}</b>${x.id!=null?svipBadge(x.id):''}<div class="muted">${x.id!=null?'ID: '+(100000+Number(x.id))+' · ':''}${online?'🟢 Online':'Gift diyechen'}</div></div><b>🪙 ${fmt(x.total)}</b></div>`}).join(''):'<p class="muted">Ekhono gift nai. Gift pathale ekhane dekhabe.</p>'}`);
  const sheet=document.getElementById('sheet');if(sheet)sheet.dataset.contrib=tab}
 const ROCKET_TIERS=[3000000,6000000,9000000,15000000,22000000];
-function rocketTiers(){const t=(extra.rocketTiers||[]).map(Number).filter(x=>x>0);return t.length?t:ROCKET_TIERS}
-function rocketTier(){let t=0;rocketTiers().forEach((x,i)=>{if(extra.rocket>=x)t=i+1});return t}
+function rocketTiers(){const t=[...new Set((extra.rocketTiers||[]).map(Number).filter(x=>x>0))].sort((a,b)=>a-b);return t.length?t:ROCKET_TIERS}
+function rocketRoomState(rid){extra.rocketRooms=extra.rocketRooms&&typeof extra.rocketRooms==='object'?extra.rocketRooms:{};
+ const k=String(rid);if(!extra.rocketRooms[k]||typeof extra.rocketRooms[k]!=='object')extra.rocketRooms[k]={seenTotal:null,seen:[],claims:[]};
+ const st=extra.rocketRooms[k];st.seen=Array.isArray(st.seen)?st.seen:[];st.claims=Array.isArray(st.claims)?st.claims:[];st.totalGift=Number(st.totalGift)||0;
+ return st}
+function rocketGiftTotal(rid){if(rid==null)return 0;
+ return (extra.contrib||[]).filter(c=>String(c.room)===String(rid)&&(c.giftId||(c.label&&c.label!=='Lucky Bag')))
+  .reduce((a,c)=>a+(Number(c.amount)||0),0)}
+function rocketProgressInfo(rid){const tiers=rocketTiers(),max=tiers[tiers.length-1],total=Math.max(rocketGiftTotal(rid),rid==null?0:(rocketRoomState(rid).totalGift||0));
+ const cycle=max?Math.floor(total/max):0,progress=max?total-cycle*max:0;
+ let nextIndex=tiers.findIndex(t=>progress<t);if(nextIndex<0)nextIndex=0;
+ const next=tiers[nextIndex],prev=nextIndex?tiers[nextIndex-1]:0;
+ const reached=tiers.filter(t=>progress>=t).length;
+ const pct=next>prev?Math.max(0,Math.min(100,(progress-prev)/(next-prev)*100)):0;
+ return{tiers,max,total,cycle,progress,next,nextTier:nextIndex+1,prev,reached,pct,remaining:Math.max(0,next-progress)}}
+function rocketTier(rid){return rocketProgressInfo(rid==null?(room?room.id:null):rid).reached}
 function renderRocket(){const el=document.getElementById('rocketBox');if(!el)return;
- const tiers=rocketTiers(),next=tiers.find(x=>extra.rocket<x)||tiers[tiers.length-1];
- el.innerHTML=`<div onclick="rocketPanel()" style="cursor:pointer"><div style="font-size:40px;line-height:1">🚀</div><b>Rocket Lv.${rocketTier()+1}</b><div class="progress" style="margin:4px 0"><i style="width:${Math.min(100,extra.rocket/next*100)}%"></i></div><small>${fmt(extra.rocket)} / ${fmt(next)}</small></div>`}
-function addRocket(amount){const before=rocketTier();extra.rocket+=amount;saveExtra();renderRocket();
- if(rocketTier()>before)launchRocket(rocketTier())}
-function launchRocket(tier){showEffect('rocket');if(extra.rocketBanner!==false)showBanner(`🚀 Rocket Lv.${tier} launch! Room: ${room?room.name:''} ID ${room?roomDisplayId(room):''}`,room?room.id:null);
- if(room)roomSay(`🚀 Rocket Lv.${tier} launch hoyeche! Prothom '+(extra.rocketReceivers||30)+' jon coin share pabe.`)}
-function rocketPanel(){openModal(`<h3>🚀 Rocket</h3><p>Progress: <b>${fmt(extra.rocket)}</b> coins</p>
- ${rocketTiers().map((t,i)=>`<div class="menurow">🚀 Lv.${i+1}<em>${fmt(t)} coins ${extra.rocket>=t?'✅':''}</em></div>`).join('')}
- <p class="muted">Gift/game coin diye rocket bhore. Burst hole prothom ${extra.rocketReceivers||30} jon share pabe.</p>
- <button class="gold" onclick="claimRocket()">🪙 Coin Rain Claim</button>
- <button class="alt" onclick="showEffect('rocket')">Effects Preview</button>`)}
-async function claimRocket(){const key=rocketTier()+'-'+new Date().toDateString();
- if(extra.rocketClaimed.includes(key))return toast('Ei rocket er share already neya hoyeche');
- if(rocketTier()<1)return toast('Rocket ekhono launch hoy ni. Gift/game diye progress barao.');
- extra.rocketClaimed.push(key);saveExtra();const win=50000*rocketTier();await earn(win);closeModal();toast('🚀 Rocket share pele '+fmt(win)+' coins!')}
+ const info=rocketProgressInfo(room?room.id:null);extra.rocket=info.progress;
+ el.innerHTML=`<div class="rocketWidget lv${info.nextTier}" onclick="rocketPanel()"><div class="rocketWidgetIcon">🚀</div><b>Rocket Lv.${info.nextTier}</b><div class="rocketDots">${[1,2,3,4,5].map(n=>`<i class="rd${n}${n===info.nextTier?' on':''}"></i>`).join('')}</div><div class="progress"><i style="width:${info.pct}%"></i></div><small>🎁 ${fmt(info.progress)} / ${fmt(info.next)}</small><small>Gift coins only</small></div>`}
+function syncRocketBaseline(rid){if(rid==null)return;const st=rocketRoomState(rid);
+ st.totalGift=Math.max(st.totalGift||0,rocketGiftTotal(rid));st.seenTotal=st.totalGift;
+ saveExtra();if(room&&String(room.id)===String(rid))renderRocket()}
+/* Legacy guard: game/lucky-bag code can never feed the rocket. */
+function addRocket(){return false}
+function addRocketGift(amount,rid,giftId,gv){amount=Number(amount)||0;if(!amount||rid==null)return[];
+ const st=rocketRoomState(rid);
+ if(giftId&&st.seen.includes(giftId)){if(room&&String(room.id)===String(rid))renderRocket();return[]}
+ const total=Math.max(rocketGiftTotal(rid),(st.totalGift||0)+amount);
+ let before=st.seenTotal==null?Math.max(0,total-amount):Number(st.seenTotal)||0;
+ before=Math.max(before,total-amount);if(before>total)before=Math.max(0,total-amount);
+ const tiers=rocketTiers(),max=tiers[tiers.length-1],crossed=[];
+ if(max>0){let cycleStart=Math.floor(before/max)*max;
+  while(cycleStart<=total){tiers.forEach((tierAmount,i)=>{const threshold=cycleStart+tierAmount;
+   if(before<threshold&&threshold<=total)crossed.push({tier:i+1,cycle:cycleStart/max,threshold})});
+   cycleStart+=max}}
+ st.totalGift=total;st.seenTotal=total;
+ if(giftId){st.seen.push(giftId);st.seen=st.seen.slice(-2000)}
+ saveExtra();if(room&&String(room.id)===String(rid))renderRocket();
+ crossed.forEach(x=>launchRocket(x.tier,rid,gv,x.cycle,x.threshold));
+ return crossed}
+let rocketLaunchQueue=[],rocketLaunchBusy=false;
+function queueRocketLaunch(item){rocketLaunchQueue.push(item);if(rocketLaunchBusy)return;rocketLaunchBusy=true;
+ const next=()=>{const x=rocketLaunchQueue.shift();if(!x){rocketLaunchBusy=false;return}
+  if(document.querySelector('.giftOverlay')){rocketLaunchQueue.unshift(x);setTimeout(next,450);return}
+  showRocketLaunch(x);setTimeout(next,5450)};
+ setTimeout(next,350)}
+function showRocketLaunch(x){const tier=Math.max(1,Math.min(5,Number(x.tier)||1));
+ const burstN=44+tier*12,burst=Array.from({length:burstN},(_,i)=>{const a=(i/burstN)*Math.PI*2+(i%5)*.13,d=24+(i%9)*7+tier*2;
+  return `<span style="--x:${Math.cos(a)*d}vw;--y:${Math.sin(a)*d*.72}vh;--r:${(i*47)%360}deg;animation-delay:${1.28+(i%8)*.045}s">${i%9===0?'💎':i%7===0?'⭐':'🪙'}</span>`}).join('');
+ const rain=Array.from({length:36+tier*10},(_,i)=>`<span style="left:${(i*1.93)%98}%;animation-delay:${1.15+(i%13)*.16}s">${i%11===0?'💎':'🪙'}</span>`).join('');
+ const stars=Array.from({length:42},(_,i)=>`<span class="rocketStar" style="left:${(i*23)%100}%;top:${(i*37)%88}%;font-size:${13+(i%4)*7}px;animation-delay:${(i%9)*.14}s">${i%5===0?'⭐':'✨'}</span>`).join('');
+ const d=document.createElement('div');d.className='rocketOverlay lv'+tier;
+ d.innerHTML=`<div class="rocketRays"></div>${stars}<div class="rocketCoinRain">${rain}</div><div class="rocketCoinBurst">${burst}</div>
+ <div class="rocketShipWrap"><div class="rocketFlame"></div><div class="rocketShip">🚀</div><div class="rocketSmoke">💨</div></div>
+ <div class="rocketLaunchBanner">🚀 ROCKET Lv.${tier} ${['ORANGE','PINK','PURPLE','BLUE','GOLD'][tier-1]} LAUNCH!<small>${esc(x.roomName||'SH-Group')}${x.roomDisplayId?' · ID '+esc(x.roomDisplayId):''}${x.threshold?' · 🎁 '+fmt(x.threshold)+' gift coins':''}</small><small>${x.preview?'Effects Preview · Coin Rain!':'🪙 Coin Rain! First '+(extra.rocketReceivers||30)+' users can claim from Rocket panel'}</small></div>`;
+ document.body.appendChild(d);try{navigator.vibrate&&navigator.vibrate([120,60,180,60,240])}catch(e){}
+ setTimeout(()=>d.remove(),5400)}
+function launchRocket(tier,rid,gv,cycle,threshold){
+ const targetRoom=(room&&String(room.id)===String(rid))?room:(allRooms||[]).find(r=>String(r.id)===String(rid));
+ const roomName=(gv&&gv.roomName)||(targetRoom&&targetRoom.name)||'SH-Group';
+ const roomDisplay=targetRoom?roomDisplayId(targetRoom):'';
+ const st=rocketRoomState(rid),key=String(rid)+'-'+(Number(cycle)||0)+'-'+tier;
+ if(!st.claims.some(c=>c.key===key)){
+  st.claims.push({key,tier,at:Date.now(),claimed:false,amount:50000*tier});
+  st.claims=st.claims.slice(-30);saveExtra()}
+ if(room&&String(room.id)===String(rid)){
+  queueRocketLaunch({tier,roomId:rid,roomName,roomDisplayId:roomDisplay,threshold});
+ }else if(extra.rocketBanner!==false){
+  showBanner(`🚀 Rocket Lv.${tier} launch! Room: ${esc(roomName)}${roomDisplay?' ID '+roomDisplay:''} · 🪙 Coin Rain!`,rid)}
+ if(room&&String(room.id)===String(rid))renderRocket()}
+function rocketPanel(){const rid=room?room.id:null,info=rocketProgressInfo(rid);
+ const st=rid==null?{claims:[]}:rocketRoomState(rid),now=Date.now();
+ const claims=(st.claims||[]).filter(c=>!c.claimed&&now-(c.at||0)<15*60*1000);
+ openModal(`<h3>🚀 Rocket</h3>
+ <p>🎁 Gift progress: <b>${fmt(info.progress)}</b> / <b>${fmt(info.next)}</b> coins</p>
+ <p class="muted">Only gift coins fill this rocket. Game coins and Lucky Bag do not count. Next launch: <b>Lv.${info.nextTier}</b> · ${fmt(info.remaining)} gift coins left${info.cycle?' · Cycle '+(info.cycle+1):''}</p>
+ ${info.tiers.map((t,i)=>`<div class="menurow">🚀 Lv.${i+1}<em>${fmt(t)} gift coins ${info.progress>=t?'✅':i+1===info.nextTier?'⬅️ Next':''}</em></div>`).join('')}
+ <p class="muted">When a tier fills, the rocket launches with coin rain. First ${extra.rocketReceivers||30} users can claim the share.</p>
+ ${claims.length?claims.map(c=>`<button class="gold" onclick="claimRocket('${c.key}')">🪙 Claim Lv.${c.tier} Coin Rain · ${fmt(c.amount||50000*c.tier)}</button>`).join(''):'<p class="muted">No coin rain to claim now. Send gifts in this room to launch the rocket.</p>'}
+ <button class="alt" onclick="showEffect('rocket')">🚀 Effects Preview</button>`)}
+async function claimRocket(key){if(!room)return toast('Age room-e dhuko');
+ const st=rocketRoomState(room.id),now=Date.now();
+ const claim=key?(st.claims||[]).find(c=>c.key===key&&!c.claimed)
+  :(st.claims||[]).find(c=>!c.claimed&&now-(c.at||0)<15*60*1000);
+ if(!claim)return toast('No rocket coin rain to claim. Gift coins diye rocket launch koro.');
+ if(now-(claim.at||0)>=15*60*1000){claim.claimed=true;saveExtra();return toast('Ei rocket coin rain-er somoy sesh hoye geche.')}
+ claim.claimed=true;saveExtra();const win=Number(claim.amount)||50000*claim.tier;
+ await earn(win);rocketPanel();toast('🚀 Rocket Lv.'+claim.tier+' share pele '+fmt(win)+' coins!')}
 let bannerRoom=null;
 function showBanner(text,rid){bannerRoom=rid;document.getElementById('bannerText').innerHTML=text;document.getElementById('globalBanner').style.display='flex';
  setTimeout(hideBanner,12000)}
@@ -2113,8 +2266,10 @@ function recordGiftEvent(gv,m){if(!gv||!me)return false;
  const senderId=gv.senderId||(m&&m.profile_id);
  const roomId=gv.roomId||(m&&m.room_id);
  let changed=false;
- if(roomId&&typeof addContrib==='function')
-  changed=addContrib(total,gv.name||'Gift',{giftId,roomId,name:gv.sender||'',avatar:gv.senderAvatar||'',senderId,toId:gv.toId||null,at:gv.at||Date.now(),noRocket:!(room&&String(room.id)===String(roomId)&&Date.now()-(gv.at||0)<120000)})||changed;
+ if(roomId&&typeof addContrib==='function'){
+  changed=addContrib(total,gv.name||'Gift',{giftId,roomId,name:gv.sender||'',avatar:gv.senderAvatar||'',senderId,toId:gv.toId||null,at:gv.at||Date.now()})||changed;
+  if(Date.now()-(gv.at||0)<120000)addRocketGift(total,roomId,giftId,gv);
+  else syncRocketBaseline(roomId)}
  const mine=gv.toId!=null?String(gv.toId)===String(me.id)
    :(gv.to&&String(gv.to)===String(me.name)&&String(senderId)!==String(me.id));
  if(mine){const w=myDiamondWallet();
@@ -2132,7 +2287,7 @@ async function fetchRoomContrib(rid){if(!db||!rid)return false;let changed=false
   (q.data||[]).slice().reverse().forEach(m=>{try{const gv=JSON.parse(m.text);const sid=gv.senderId||m.profile_id;if(sid!=null)senderIds.push(sid);
    if(recordGiftEvent(gv,m))changed=true}catch(e){}})}catch(e){}
  if(senderIds.length&&typeof fetchProfiles==='function'){try{if(await fetchProfiles(senderIds,true))changed=true}catch(e){}}
- if(changed){updateContribLabel();refreshContributionModal()}return changed}
+ if(changed){updateContribLabel();refreshContributionModal();if(room&&String(room.id)===String(rid))renderRocket()}return changed}
 let giftPolling=false;
 async function pollGiftWallet(){if(!db||!me||giftPolling)return;giftPolling=true;
  try{const q=await db.from('messages').select('id,room_id,profile_id,text').in('name',['__SH_GIFT__','__SH_DIAMOND__']).order('id',{ascending:false}).limit(300);
@@ -2151,14 +2306,15 @@ async function sendGift(i){const g=giftItems()[i];const total=g[2]*giftQty;
  if(!await spend(total))return;
  const giftId='gift'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
  const gv={giftId,icon:g[0],name:g[1],price:g[2],qty:giftQty,total,diamonds:total,
-  to:rec.name,toId:rec.id,sender:me.name,senderId:me.id,senderAvatar:extra.avatar||'',roomId:room?room.id:null,at:Date.now()};
+  to:rec.name,toId:rec.id,sender:me.name,senderId:me.id,senderAvatar:extra.avatar||'',roomId:room?room.id:null,roomName:room?room.name:'',at:Date.now()};
  addContrib(total,g[1],{giftId,roomId:gv.roomId,name:me.name,avatar:extra.avatar||'',senderId:me.id,toId:rec.id,at:gv.at});
  extra.giftRecord.push({gift:g[1],icon:g[0],to:rec.name,toId:rec.id,qty:giftQty,total,at:gv.at});saveExtra();
  closeModal();showGiftAnimation(g,giftQty,rec.name,me.name);
  let sent=true;
  if(db&&room){try{const r=await db.from('messages').insert({room_id:room.id,profile_id:me.id,name:'__SH_GIFT__',text:JSON.stringify(gv)});
    if(r.error)sent=false}catch(e){sent=false}}
- if(!sent){me.coins+=total;saveMe();syncCoins();toast('Gift jay ni, coin ferot deya hoyeche. Net check kore abar try koro.');return}
+ if(!sent){extra.contrib=(extra.contrib||[]).filter(c=>c.giftId!==giftId);saveExtra();updateContribLabel();refreshContributionModal();renderRocket();me.coins+=total;saveMe();syncCoins();toast('Gift jay ni, coin ferot deya hoyeche. Net check kore abar try koro.');return}
+ addRocketGift(total,gv.roomId,giftId,gv);
  toast('🎁 Gift geche · '+rec.name+' er Wallet-e 💎 '+fmt(total)+' Diamonds jog hobe');
  roomSay(`🎁 ${g[0]} ${g[1]} x${giftQty} gift pathiyeche ${rec.name} ke · ${fmt(total)} coins · 💎 ${fmt(total)} diamonds`)}
 function giftRecord(){const w=myDiamondWallet();
@@ -2169,7 +2325,7 @@ function giftRecord(){const w=myDiamondWallet();
 function openLuckyBag(){openModal(`<h3>🧧 Lucky Bag</h3><p>Bag dile room er sobai tap kore coin pete parbe. Prothom jon beshi pabe.</p>
  ${[300000,600000,1500000,3000000].map(a=>`<button class="gold" onclick="dropBag(${a})">🧧 ${fmt(a)} coins</button>`).join('')}
  <button class="alt" onclick="bagRecord()">Record</button>`)}
-async function dropBag(a){if(!await spend(a))return;addContrib(a,'Lucky Bag');
+async function dropBag(a){if(!await spend(a))return;addContrib(a,'Lucky Bag',{noRocket:true});
  extra.bagRecord.push({amount:a,at:Date.now()});saveExtra();closeModal();
  showBanner(`🧧 ${esc(me.name)} Lucky Bag diyeche ${fmt(a)} coins!`,room?room.id:null);
  roomSay(`🧧 Lucky Bag diyeche ${fmt(a)} coins! Sobai ready thako!`);
@@ -2362,7 +2518,7 @@ async function placeGreedyBet(target){if(target==='fruit'||target==='pizza')retu
  const gev={betId:'gb'+Date.now().toString(36)+Math.random().toString(36).slice(2,9),round:info.round,userId:me.id,name:me.name,target:String(target),amount,at:Date.now()};
  if(greedyBetEvents.round!==info.round)greedyBetEvents={round:info.round,map:{},fetchAt:0,fetching:false};
  greedyBetEvents.map[gev.betId]=gev;publishGreedyBet(gev);
- if(room)addRocket(amount);floatCoin(amount,false);
+ floatCoin(amount,false);
  renderGreedyBody();greedyTick()}
 function greedyWinLabel(win){return win==='fruit'?'🍎 Fruit':win==='pizza'?'🍕 Pizza':FOODS[win][0]+' '+FOODS[win][1]}
 function greedyFinalCards(win){return win==='fruit'?[0,1,2,3]:win==='pizza'?[4,5,6,7]:[win]}
@@ -2550,7 +2706,7 @@ function floatCoin(amount,plus){const s=document.getElementById('gameSheet');if(
  const c=document.getElementById('gameCoins');if(c){c.textContent='🪙 '+fmt(me.coins);c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),220)}}
 async function gameSpend(){if(gameBusy)return false;const amount=bet;
  if(!await spend(amount))return false;gameBusy=true;extra.gamesToday=(extra.gamesToday||0)+1;saveExtra();
- if(room)addRocket(amount);floatCoin(amount,false);return true}
+ floatCoin(amount,false);return true}
 async function gameWin(prize,label,delay){gameBusy=false;extra.prevWinner=label;gameHistory.push(label);
  if(prize>0){extra.gameTop=extra.gameTop||[];extra.gameTop.push({name:me.name,prize});extra.gameTop=extra.gameTop.slice(-30)}
  saveExtra();
@@ -3331,6 +3487,8 @@ window.__shHandleBack=function(){
  try{
   const dlg=document.getElementById('appDialog');
   if(dlg){const c=dlg.querySelector('#appDialogCancel');if(c)c.click();else dlg.remove();return 'handled'}
+  const rocketFx=document.querySelector('.rocketOverlay');
+  if(rocketFx){rocketFx.remove();try{rocketLaunchQueue.length=0;rocketLaunchBusy=false}catch(e){}return 'handled'}
   const gift=document.querySelector('.giftOverlay');
   if(gift){gift.remove();try{giftAnimQueue.length=0}catch(e){}return 'handled'}
   const entry=document.getElementById('entryOverlay');
