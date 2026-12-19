@@ -972,7 +972,7 @@ async function useRemembered(email){
 }
 function showRestoring(on){const el=document.getElementById('restoringLogin');if(el)el.classList.toggle('open',!!on)}
 function saveMe(){if(me)localStorage.setItem('shg_me',JSON.stringify(me));cacheProfile();rememberAccount();renderMe()}
-let toastTimer=null;function toast(x){const t=document.getElementById('toast');if(!t)return;t.textContent=String(x);t.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display='none',3600)}
+let toastTimer=null;function toast(x){const rv=document.getElementById('roomView');if(rv&&rv.style.display==='block'){const old=document.getElementById('toast');if(old)old.style.display='none';clearTimeout(toastTimer);return}const t=document.getElementById('toast');if(!t)return;t.textContent=String(x);t.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display='none',3600)}
 let appDialogResolve=null;
 function appDialog(msg,inputType){return new Promise(res=>{appDialogResolve=res;const old=document.getElementById('appDialog');if(old)old.remove();
  const d=document.createElement('div');d.id='appDialog';d.style.cssText='position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px';
@@ -1459,7 +1459,7 @@ async function enterRoom(id){if(!me)return toast('Age login koro');
  playRoomEntry();autoSeat();sigPromise.then(()=>pollSignals());roomMic.then(()=>{syncPeers();pollSignals()});pollSignals();syncPeers();
 }
 function copyRoomId(){copyText(String(roomDisplayId(room)))}
-function editAnnouncement(){if(isOwner())roomSettings();else toast('Sudhu room owner announcement change korte parbe')}
+function editAnnouncement(){if(isOwner())roomSettings()}
 function applyRoomTheme(){const cv=roomCoverOf(room);const th=document.getElementById('roomCoverThumb');if(th){th.style.backgroundImage=cv?`url(${cv})`:'';th.textContent=cv?'':'🎙️'}const b=document.getElementById('roomCoverBanner');if(b){b.style.display=cv?'block':'none';if(cv)b.style.backgroundImage=`url(${cv})`}
  const t=extra.roomTheme[room?.id]||'aurora';
  const bg={'Aurora Theme':'linear-gradient(180deg,#082f49,#0f766e,#581c87)','Castle Theme':'linear-gradient(180deg,#111827,#334155,#7c3aed)','Garden Theme':'linear-gradient(180deg,#831843,#db2777,#86efac)','Royal Palace Theme':'linear-gradient(180deg,#2e1065,#7c3aed,#f59e0b)','Ocean Theme':'linear-gradient(180deg,#0c4a6e,#0284c7,#22d3ee)','Sunset Theme':'linear-gradient(180deg,#7c2d12,#ea580c,#facc15)','Snow Theme':'linear-gradient(180deg,#0f172a,#38bdf8,#f8fafc)','Neon Theme':'linear-gradient(180deg,#090014,#7c3aed,#ec4899)',aurora:'radial-gradient(circle at 20% 0,#00ffcc55,transparent 35%),linear-gradient(180deg,#0a2a4a,#0b6e6e 55%,#3d2b63)',palace:'linear-gradient(180deg,#2b1055,#7597de)',castle:'linear-gradient(180deg,#141e30,#35577d)',garden:'linear-gradient(180deg,#134e5e,#71b280)',gold:'linear-gradient(180deg,#3a2c00,#8a5a00)'};
@@ -1498,19 +1498,18 @@ let lastSeatHtml='';function renderSeats(){let h='';const total=seatTotal();
  seats.forEach(x=>{if(Number(speakingLevels[x.profile_id]||0)>0.08)setSpeaking(x.profile_id,speakingLevels[x.profile_id])})}
 async function tapSeat(no){const s=seats.find(x=>x.seat_no===no);
  if(s){seatProfile(s);return}
- if(Number(no)===0&&!isOwner())return toast('Host seat-e sudhu room owner boshte parbe.');
+ if(Number(no)===0&&!isOwner())return;
  const locked=(extra.lockedSeats[room.id]||[]).includes(no);
- if(locked&&!isRoomAdmin())return toast('Ei seat lock kora ache.');
+ if(locked&&!isRoomAdmin())return;
  if(locked&&isRoomAdmin()&&await appConfirm('Seat lock ache. Unlock korba?')){extra.lockedSeats[room.id]=extra.lockedSeats[room.id].filter(x=>x!==no);saveExtra();renderSeats();return}
  ensureAudioCtx();muted=false;wantSeatNo=no;updateVoiceButtons();
  const micPromise=startMic();
  if(db)await db.from('seats').delete().eq('room_id',room.id).eq('profile_id',me.id);
  const r=db?await db.from('seats').insert({room_id:room.id,profile_id:me.id,seat_no:no,muted:false,updated_at:new Date().toISOString()}).select().single():{data:{id:Date.now(),room_id:room.id,profile_id:me.id,seat_no:no,muted:false}};if(!db){seats=seats.filter(x=>x.profile_id!==me.id);seats.push(r.data);mySeat=r.data}
- if(r.error)return toast(r.error.message);
+ if(r.error)return;
  mySeat=r.data;seats=seats.filter(x=>String(x.profile_id)!==String(me.id));seats.push(r.data);renderSeats();
  newVoiceSession();syncPeers();pollSignals();refreshSeats();
- const micOk=await micPromise;syncPeers();
- if(!micOk)toast('Mic Allow dao ni') }
+ await micPromise;syncPeers()}
 async function autoSeat(reseat){if(!room||!me||mySeat)return false;const now=Date.now();if(now-lastAutoSeat<300)return false;lastAutoSeat=now;
  const total=seatTotal(),locked=extra.lockedSeats[room.id]||[];
  let no=null;
@@ -1561,7 +1560,7 @@ function shareRoom(){const t='SH-Group Room: '+room.name+'\nRoom ID: '+(roomDisp
  else{copyText(t)}}
 function confirmLeave(){openModal('<h3>Room theke ber hoba?</h3><p class="muted">Keep চাপলে homepage-এ যাবা, কিন্তু room-এর ভিতরেই থাকবা — voice শোনা আর কথা বলা চলতে থাকবে। Floating button চাপলেই room-এ ফিরতে পারবা।</p><div class="row"><button class="danger" onclick="closeModal();leaveRoom()">Exit</button><button class="alt" onclick="closeModal();keepRoom(\'home\')">Keep · Homepage</button></div>')}
 function updateRoomFloat(){const f=document.getElementById('roomFloat');if(!f)return;const show=!!(room&&roomMinimized&&me);f.style.display=show?'flex':'none';if(!show)return;document.getElementById('roomFloatName').textContent=room.name||'Room';document.getElementById('roomFloatIcon').textContent=muted?'🔇':'🎙️';document.getElementById('roomFloatMute').textContent=muted?'🔇':'🎙️';document.getElementById('roomFloatState').textContent=muted?'Mic mute · Voice shunchho · Tap kore room-e jao':'Voice cholche · Tap kore room-e jao'}
-function keepRoom(page){if(!room){showPage(page||'home');return}roomMinimized=true;document.getElementById('roomView').style.display='none';showPage(page||'home');updateRoomFloat();ensureAudioCtx();playAllRemote();toast('🎙️ Room Keep করা আছে — homepage-এ থাকলেও voice চলবে')}
+function keepRoom(page){if(!room){showPage(page||'home');return}roomMinimized=true;document.getElementById('roomView').style.display='none';showPage(page||'home');updateRoomFloat();ensureAudioCtx();playAllRemote()}
 function returnRoom(){if(!room)return;roomMinimized=false;updateRoomFloat();document.getElementById('roomView').style.display='block';ensureAudioCtx();playAllRemote();refreshSeats();loadChat();pollSignals();syncPeers()}
 function leaveSeatOnClose(){if(!db||!room||!me||!mySeat)return;const seatId=mySeat.id,profileId=me.id;wantSeatNo=null;
  try{let token=SUPABASE_ANON_KEY;try{const raw=JSON.parse(localStorage.getItem(SUPABASE_AUTH_KEY)||'null');token=(raw&&(raw.access_token||(raw.currentSession&&raw.currentSession.access_token)))||token}catch(e){}
@@ -1593,8 +1592,8 @@ async function saveRoomSettings(){const name=document.getElementById('rsName').v
  if(!r.error){room=Object.assign({},r.data,{cover:roomCoverOf(room)});ownRoom=room}else{room.name=name;room.announcement=ann;if(ownRoom&&ownRoom.id===room.id)ownRoom=room}
  const ai=allRooms.find(x=>x.id===room.id);if(ai)Object.assign(ai,room);saveExtra();renderRooms();renderMe();
  document.getElementById('roomName').textContent=name;document.getElementById('announce').textContent='Announcement: '+ann;
- document.getElementById('roomAnnounce2').textContent=ann;applyRoomTheme();renderSeats();closeModal();toast('Room settings save hoyeche')}
-async function muteAll(mute){await db.from('seats').update({muted:mute}).eq('room_id',room.id);closeModal();refreshSeats();toast(mute?'Sob seat mute':'Sob seat unmute')}
+ document.getElementById('roomAnnounce2').textContent=ann;applyRoomTheme();renderSeats();closeModal()}
+async function muteAll(mute){await db.from('seats').update({muted:mute}).eq('room_id',room.id);closeModal();refreshSeats()}
 function morePanel(){openModal(`<h3>▦ More</h3><div class="grid">
  ${[['🎮','Games','openGamesPanel()'],['🎲','Ludo','openGame(\'ludo\',\'Ludo\')'],['🎁','Gift','openGifts()'],['🧧','Lucky Bag','openLuckyBag()'],['✨','Effects','effectsPreview()'],['🎵','Music','musicPanel()'],['🛍️','Shop','openStore()'],['👕','Outfit','openMyItems()'],['🏆','Contribution','openContribution()'],['🚀','Rocket','rocketPanel()'],['⚙️','Settings','roomSettings()'],['↗','Share','shareRoom()'],['🔊','Sound Test','soundTest()']].map(x=>`<div class="tile" onclick="${x[2]}"><span>${x[0]}</span>${x[1]}</div>`).join('')}
  </div>`)}
@@ -2511,15 +2510,15 @@ function watchLevel(stream,pid){const key=String(pid);if(watchedLevels.has(key))
   if(String(pid)===String(me.id))broadcastLevel(muted?0:level)},140);
  levelTimers.push(timer)}catch(e){}}
 async function toggleMute(){ensureAudioCtx();
- if(!mySeat){toast('Age khali seat e bosho, tarpor mic on hobe');return}
- if(!localStream){muted=false;const ok=await startMic();if(!ok){toast('Mic Allow dao ni');return}
+ if(!mySeat)return;
+ if(!localStream){muted=false;const ok=await startMic();if(!ok)return;
   muteSyncUntil=Date.now()+4000;await db.from('seats').update({muted:false}).eq('id',mySeat.id);
-  toast('🎙️ Mic on hoyeche');syncPeers();return}
+  syncPeers();return}
  muted=!muted;muteSyncUntil=Date.now()+4000;applyMuteState();
  try{await db.from('seats').update({muted}).eq('id',mySeat.id)}catch(e){}
- toast(muted?'🔇 Mic mute — awaz jabe na':'🎙️ Mic on — ekhon kotha bolo')}
+}
 function toggleSpeaker(){speakerOn=!speakerOn;ensureAudioCtx();updateVoiceButtons();playAllRemote();
- toast(speakerOn?'🔊 Speaker on — onner awaz shunba':'🔇 Speaker off — onner awaz shunba na');setVoiceNote()}
+ setVoiceNote()}
 function soundTest(){ensureAudioCtx();const vals=Object.entries(voiceStatus);
  openModal(`<h3>🔊 Sound Test</h3>
  <p class="muted">Mic: <b>${localStream?(muted?'Mute 🔇':'On 🎙️'):'On hoy ni'}</b> · Speaker: <b>${speakerOn?'On 🔊':'Off 🔇'}</b><br>
