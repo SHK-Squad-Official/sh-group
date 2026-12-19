@@ -2672,7 +2672,7 @@ const remoteStreams={};
 let lastNativeSpeakerAt=0;
 function nativeLoudspeaker(on){try{const now=Date.now();if(on&&now-lastNativeSpeakerAt<1200)return;lastNativeSpeakerAt=now;
  if(window.SHNative&&window.SHNative.setLoudspeaker)window.SHNative.setLoudspeaker(!!on)}catch(e){}}
-const remoteGainNodes={};let remoteCompressor=null;
+const remoteGainNodes={};let remoteCompressor=null;let relayPrimaryUntil={};
 function setupRemoteGain(pid,stream){
  /* Decoder driver = <audio> element (muted). Audible path = WebAudio
     MediaStreamSource -> gain(3x) -> compressor -> destination.
@@ -2700,6 +2700,11 @@ function playRemoteEl(a){if(!a||!a.isConnected)return;try{a.autoplay=true;a.play
  if(a.setSinkId&&!a.dataset.sinkSet){a.dataset.sinkSet='1';a.setSinkId('').catch(()=>{})}
  const pid=a.id.replace('audio-','');
  if(!speakerOn){a.muted=true;setRemoteGain(pid,false);return}
+ /* Relay packet recent ele relay-i ekmatro audible path: WebRTC level
+    dekhlei relay bondho korle ekdike awaz asto, onnodike asto na
+    (level ache kintu playback silent). Double awaz atkate WebRTC mute. */
+ if(Date.now()<(relayPrimaryUntil[pid]||0)){a.muted=true;setRemoteGain(pid,false);
+  if(a.paused){const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{})}return}
  nativeLoudspeaker(true);
  const ctx=ensureAudioCtx();
  const gainReady=!!(remoteGainNodes[pid]&&ctx&&ctx.state==='running');
@@ -2716,7 +2721,7 @@ function playAllRemote(){const els=[...document.querySelectorAll('#audios audio'
 ['pointerdown','touchstart','touchend','mousedown','click','keydown'].forEach(ev=>document.addEventListener(ev,()=>{ensureAudioCtx();
  const _c=ensureAudioCtx();if(_c&&_c.state==='suspended')_c.resume().then(()=>playAllRemote()).catch(()=>{});
  playAllRemote()},{passive:true}));
-setInterval(()=>{if(room&&mySeat){nativeLoudspeaker(speakerOn);playAllRemote()}},1500);
+setInterval(()=>{if(room&&mySeat){nativeLoudspeaker(speakerOn);ensureAudioCtx();if(typeof ensureRelayAudio==='function')ensureRelayAudio();playAllRemote()}},1500);
 async function refreshPeerStats(){for(const [pid,pc] of Object.entries(peers)){try{const st=await pc.getStats();let bytes=0,path='',level=0;
  st.forEach(r=>{if(r.type==='inbound-rtp'&&(r.kind==='audio'||r.mediaType==='audio')){bytes+=Number(r.bytesReceived||0);if(typeof r.audioLevel==='number')level=Math.max(level,r.audioLevel)}
   if(r.type==='candidate-pair'&&(r.selected||r.nominated)&&r.state==='succeeded'){const lc=st.get(r.localCandidateId),rc=st.get(r.remoteCandidateId);
@@ -2786,7 +2791,7 @@ function watchLevel(stream,pid){if(!me||String(pid)!==String(me.id))return;/* re
    audio 16kHz mu-law chunk Supabase Realtime broadcast diye relay hobe.
    WebRTC bytes recent thakle fallback play/send bondho, double awaz hobe na. */
 let relayAudioChannel=null,relayAudioRoomId=null,relayAudioReady=false;
-let relayCapture=null,relaySeq=0,relayBuffer=[],relayHangoverUntil=0,relayPreBuffer=[],relayWasSending=false;
+let relayCapture=null,relaySeq=0,relayBuffer=[],relayHangoverUntil=0,relayPreBuffer=[],relayWasSending=false,relayGainSmooth=1,relaySession=Math.random().toString(36).slice(2)+Date.now().toString(36);
 let relayPlayState={},relayStats={sent:0,recv:0,lastSentAt:0,lastRecvAt:0,lastError:'',cap:0,lastRms:0,sendStatus:'',gate:'',plc:0,underruns:0,reordered:0,late:0};
 function relayMuEncode(sample){
  const BIAS=0x84,CLIP=32635;let sign=0;
@@ -2800,6 +2805,34 @@ function relayMuDecode(u){
  u=(~u)&0xff;const sign=u&0x80,exp=(u>>4)&7,mant=u&0x0f;
  let pcm=((mant<<3)+0x84)<<(exp);pcm-=0x84;
  return (sign?-pcm:pcm)/32767}
+const RELAY_ADPCM_STEP=[7,8,9,10,11,12,13,14,16,17,19,21,23,25,28,31,34,37,41,45,50,55,60,66,73,80,88,97,107,118,130,143,157,173,190,209,230,253,279,307,337,371,408,449,494,544,598,658,724,796,876,963,1060,1166,1282,1411,1552,1707,1878,2066,2272,2499,2749,3024,3327,3660,4026,4428,4871,5358,5894,6484,7132,7845,8630,9493,10442,11487,12635,13899,15289,16818,18500,20350,22385,24623,27086,29794,32767];
+const RELAY_ADPCM_INDEX=[-1,-1,-1,-1,2,4,6,8,-1,-1,-1,-1,2,4,6,8];
+function relayAdpcmEncode(samples){
+ /* 16kHz IMA-ADPCM: 100ms chunk = 800 byte (mu-law-e 1600), packet
+    10/sec. Predictor/index payload-e jay, tai packet hariye geleo
+    porer chunk thikmoto decode hobe. */
+ let pred=0,idx=0;const bytes=new Uint8Array(Math.ceil(samples.length/2));
+ for(let i=0;i<samples.length;i++){
+  const step=RELAY_ADPCM_STEP[idx];let diff=Math.round(Math.max(-1,Math.min(1,samples[i]))*32767)-pred;
+  let code=0;if(diff<0){code=8;diff=-diff}
+  let delta=step>>3;
+  if(diff>=step){code|=4;diff-=step;delta+=step}
+  if(diff>=step>>1){code|=2;diff-=step>>1;delta+=step>>1}
+  if(diff>=step>>2){code|=1;delta+=step>>2}
+  pred+=((code&8)?-delta:delta);pred=Math.max(-32768,Math.min(32767,pred));
+  idx=Math.max(0,Math.min(88,idx+RELAY_ADPCM_INDEX[code]));
+  if(i%2===0)bytes[i>>1]=code;else bytes[i>>1]|=code<<4}
+ return bytes}
+function relayAdpcmDecode(bin,count){
+ let pred=0,idx=0;const out=new Float32Array(count);
+ for(let i=0;i<count;i++){
+  const byte=bin.charCodeAt(i>>1)||0,code=(i%2===0)?(byte&15):(byte>>4);
+  const step=RELAY_ADPCM_STEP[idx];let delta=step>>3;
+  if(code&4)delta+=step;if(code&2)delta+=step>>1;if(code&1)delta+=step>>2;
+  pred+=((code&8)?-delta:delta);pred=Math.max(-32768,Math.min(32767,pred));
+  idx=Math.max(0,Math.min(88,idx+RELAY_ADPCM_INDEX[code]));
+  out[i]=pred/32767}
+ return out}
 function relayWebRtcAudible(pid){
  const pc=peers[pid],meta=peerMeta[pid];
  /* Shudhu bytesReceived barlei awaz shona jacche na (silent track-eo bytes
@@ -2810,7 +2843,7 @@ function stopRelayAudio(){
  if(relayCapture){try{relayCapture.proc.onaudioprocess=null;relayCapture.src.disconnect();relayCapture.proc.disconnect();relayCapture.gain.disconnect()}catch(e){}relayCapture=null}
  if(relayAudioChannel&&db){try{db.removeChannel(relayAudioChannel)}catch(e){}}
  Object.values(relayPlayState).forEach(st=>{if(st.timer)clearTimeout(st.timer);(st.sources||[]).forEach(src=>{try{src.stop()}catch(e){}})});
- relayAudioChannel=null;relayAudioRoomId=null;relayAudioReady=false;relayBuffer=[];relayPreBuffer=[];relayWasSending=false;relayPlayState={}}
+ relayAudioChannel=null;relayAudioRoomId=null;relayAudioReady=false;relayBuffer=[];relayPreBuffer=[];relayWasSending=false;relayPlayState={};relayPrimaryUntil={};relaySession=Math.random().toString(36).slice(2)+Date.now().toString(36)}
 function ensureRelayAudio(){
  if(!db||!room||!me)return;
  const chState=relayAudioChannel&&relayAudioChannel.state;
@@ -2835,45 +2868,39 @@ function ensureRelayCapture(){
   proc.onaudioprocess=e=>captureRelayAudio(e.inputBuffer.getChannelData(0),ctx.sampleRate);
  }catch(e){relayStats.lastError=String(e&&e.message||e)}}
 function flushRelayChunks(forcePartial){
- while(relayBuffer.length>=800||(forcePartial&&relayBuffer.length>=160)){
-  const n=Math.min(800,relayBuffer.length),chunk=relayBuffer.splice(0,n);
-  let bin='';for(let i=0;i<chunk.length;i+=512)bin+=String.fromCharCode.apply(null,chunk.slice(i,i+512));
-  const payload={from:Number(me.id),room:Number(room.id),seq:++relaySeq,ts:Date.now(),sr:16000,data:btoa(bin)};
+ while(relayBuffer.length>=1600||(forcePartial&&relayBuffer.length>=320)){
+  const n=Math.min(1600,relayBuffer.length),chunk=relayBuffer.splice(0,n);
+  const bytes=relayAdpcmEncode(chunk);
+  let bin='';for(let i=0;i<bytes.length;i+=512)bin+=String.fromCharCode.apply(null,bytes.slice(i,i+512));
+  const payload={from:Number(me.id),room:Number(room.id),seq:++relaySeq,sid:relaySession,ts:Date.now(),sr:16000,codec:'adpcm',n:chunk.length,data:btoa(bin)};
   try{const sent=relayAudioChannel.send({type:'broadcast',event:'audio',payload});
    relayStats.sent++;relayStats.lastSentAt=Date.now();
    if(sent&&sent.then)sent.then(st=>{relayStats.sendStatus=String(st||'ok');
     if(st&&st!=='ok')relayStats.lastError='relay send '+st}).catch(err=>{relayStats.lastError=String(err&&err.message||err)})}
   catch(e){relayStats.lastError=String(e&&e.message||e)}
-  if(forcePartial&&relayBuffer.length<800)break}}
+  if(forcePartial&&relayBuffer.length<1600)break}}
 function captureRelayAudio(input,sampleRate){
  relayStats.cap++;
  if(!room||!mySeat||muted||!relayAudioChannel){relayStats.gate=!room?'no-room':!mySeat?'no-seat':muted?'muted':'no-channel';relayBuffer=[];relayPreBuffer=[];relayWasSending=false;return}
  const others=seats.filter(x=>String(x.profile_id)!==String(me.id));
  if(!others.length){relayStats.gate='no-others';relayBuffer=[];relayPreBuffer=[];relayWasSending=false;return}
- /* Send kokhonoi WebRTC-audible guess diye bondho hobe na: silent bytes
-    eleo age relay bondho hoye duidikei chup chilo. Receiver play gate-e
-    real level dekhle relay bajabe na, double awaz hobe na.
-    50ms chunk (800 sample): ekta packet hariye geleo matro 50ms gap,
-    age 100ms chunk-e kotha venge venge shona jeto. */
- let sum=0;for(let i=0;i<input.length;i++)sum+=input[i]*input[i];
- const rms=Math.sqrt(sum/Math.max(1,input.length)),now=Date.now();
+ /* VAD gate diye ar pathano bondho hobe na: low mic-e gate kotha kete
+    dito, ekjonke venge venge shona jeto, onnojonke ekdom-i na.
+    Seat-e unmuted thakle continuous chunk jabe (100ms ADPCM, 10/sec),
+    receiver jitter buffer soman tale bajabe. Dynamic gain low mic
+    barabe, soft-clip jore awaz fatabe na. */
+ let sum=0,peak=0;for(let i=0;i<input.length;i++){sum+=input[i]*input[i];peak=Math.max(peak,Math.abs(input[i]))}
+ const rms=Math.sqrt(sum/Math.max(1,input.length));
  relayStats.lastRms=rms;
- if(rms>0.0025)relayHangoverUntil=now+1200; /* lomba hangover: bakyer majhe chhoto birotite stream katbe na */
- const ratio=sampleRate/16000,outLen=Math.floor(input.length/ratio),enc=[];
+ if(rms>0.0015){const want=Math.max(1,Math.min(6,0.085/Math.max(rms,0.004)));
+  relayGainSmooth+=(want-relayGainSmooth)*0.08}
+ relayStats.gate='sending gain '+relayGainSmooth.toFixed(1);
+ const ratio=sampleRate/16000,outLen=Math.floor(input.length/ratio);
  for(let i=0;i<outLen;i++){
   const start=Math.floor(i*ratio),end=Math.max(start+1,Math.floor((i+1)*ratio));
   let v=0,c=0;for(let j=start;j<end&&j<input.length;j++){v+=input[j];c++}
-  enc.push(relayMuEncode(Math.max(-1,Math.min(1,(c?v/c:0)*1.15))))}
- if(now>relayHangoverUntil){
-  relayStats.gate='silence rms '+rms.toFixed(4);
-  if(relayWasSending)flushRelayChunks(true); /* shesh syllable atke thakbe na */
-  relayWasSending=false;
-  relayPreBuffer=relayPreBuffer.concat(enc).slice(-2400); /* 150ms pre-roll: prothom shobdo katbe na */
-  return}
- relayStats.gate='sending';
- if(!relayWasSending&&relayPreBuffer.length){relayBuffer.push.apply(relayBuffer,relayPreBuffer);relayPreBuffer=[]}
+  relayBuffer.push(Math.tanh((c?v/c:0)*relayGainSmooth))}
  relayWasSending=true;
- relayBuffer.push.apply(relayBuffer,enc);
  flushRelayChunks(false)}
 function relayScheduleChunk(state,ctx,samples){
  if(!remoteCompressor){remoteCompressor=ctx.createDynamicsCompressor();
@@ -2888,8 +2915,8 @@ function relayScheduleChunk(state,ctx,samples){
  src.start(state.nextTime);state.nextTime+=buffer.duration;
  state.sources.push(src);src.onended=()=>{const i=state.sources.indexOf(src);if(i>=0)state.sources.splice(i,1)}}
 function relayPlcSamples(state){
- const n=800,out=new Float32Array(n),last=state.lastSamples;
- if(last&&last.length){for(let i=0;i<n;i++){const v=last[last.length-n+i]!==undefined?last[last.length-n+i]:last[i%last.length];
+ const last=state.lastSamples,n=last&&last.length?last.length:1600,out=new Float32Array(n);
+ if(last&&last.length){for(let i=0;i<n;i++){const v=last[i%last.length];
    out[i]=v*(0.65*(1-i/n)+0.1)}} /* hariye jawa chunk: ager awaz halka fade kore chaliye dao, faka gap na */
  return out}
 function drainRelayAudio(pid,state){
@@ -2898,7 +2925,7 @@ function drainRelayAudio(pid,state){
  /* Jitter buffer: shurute ~240ms jomiye tarpor soman tale bajao.
     Packet deri kore eleo gap hobe na; underrun hole buffer nijei barbe. */
  if(!state.nextTime||state.nextTime<ctx.currentTime+0.02){
-  if(state.started){relayStats.underruns++;state.target=Math.min(0.45,state.target+0.05)}
+  if(state.started){relayStats.underruns++;state.target=Math.min(0.60,state.target+0.05)}
   state.nextTime=ctx.currentTime+state.target;state.started=true}
  let guard=0;
  while(guard++<60){
@@ -2913,7 +2940,7 @@ function drainRelayAudio(pid,state){
   const wait=Math.max(5,(state.nextTime-ctx.currentTime-0.10)*1000);
   state.timer=setTimeout(()=>drainRelayAudio(pid,state),wait);break}
  /* onek age chole gele (latency jome gele) purono schedule kete fresh theke shuru */
- if(state.nextTime>ctx.currentTime+0.9){
+ if(state.nextTime>ctx.currentTime+1.1){
   state.sources.forEach(src=>{try{src.stop()}catch(e){}});state.sources=[];
   const seqs=Object.keys(state.pending).map(Number);
   if(seqs.length)state.nextSeq=Math.max.apply(null,seqs);
@@ -2924,29 +2951,39 @@ function playRelayAudio(payload){
   if(!pid||pid===String(me.id)||String(payload.room)!==String(room.id))return;
   const seat=seats.find(x=>String(x.profile_id)===pid);
   if(seat&&seat.muted)return;
-  if(relayWebRtcAudible(pid))return;
+  relayPrimaryUntil[pid]=Date.now()+4000; /* relay-i audible path, WebRTC double/silent gate na */
   const seq=Number(payload.seq||0);
-  const state=relayPlayState[pid]||(relayPlayState[pid]={nextSeq:0,nextTime:0,pending:{},sources:[],lastSamples:null,target:0.24,started:false,timer:null,ctx:null});
+  let state=relayPlayState[pid];
+  /* Sender reload/rejoin korle seq 1 theke shuru hoy; sid na dekhle
+     receiver sob packet 'late' vebe fele dito — ekdike awaz, onnodike
+     ekdom nai, etai asymmetric bug. Notun sid = notun stream. */
+  if(state&&payload.sid&&state.sid&&state.sid!==payload.sid){
+   if(state.timer)clearTimeout(state.timer);
+   (state.sources||[]).forEach(src=>{try{src.stop()}catch(e){}});
+   delete relayPlayState[pid];state=null}
+  if(!state)state=relayPlayState[pid]={nextSeq:0,nextTime:0,pending:{},sources:[],lastSamples:null,target:0.32,started:false,timer:null,ctx:null,sid:payload.sid||''};
+  if(payload.sid)state.sid=payload.sid;
   const ctx=ensureAudioCtx();if(!ctx)return;state.ctx=ctx;
   if(ctx.state==='suspended'){ctx.resume().catch(()=>{})} /* chunk fele na diye schedule rakho; ctx resume holei bajbe */
   const bin=atob(String(payload.data||''));
   if(!bin.length||bin.length>8000)return;
-  if(!state.nextSeq||seq-state.nextSeq>60){ /* notun stream / boro gap: fresh sync */
+  if(!state.nextSeq||seq-state.nextSeq>60||state.nextSeq-seq>5){ /* notun stream / seq reset / boro gap: fresh sync */
    Object.keys(state.pending).forEach(k=>delete state.pending[k]);
    state.nextSeq=seq;state.nextTime=0;state.started=false}
   if(state.started&&Date.now()-(state.lastArrival||0)>1500){state.nextTime=0;state.started=false} /* notun bakko: underrun na, fresh buffer */
   state.lastArrival=Date.now();
   if(seq<state.nextSeq){relayStats.late++;return} /* deri kore asha purono packet */
   if(seq>state.nextSeq)relayStats.reordered++;
-  const samples=new Float32Array(bin.length);
-  for(let i=0;i<bin.length;i++)samples[i]=relayMuDecode(bin.charCodeAt(i));
-  const fade=Math.min(32,Math.floor(bin.length/4));
-  for(let i=0;i<fade;i++){const f=i/fade;samples[i]*=f;samples[bin.length-1-i]*=f} /* chunk joray click bondho */
+  const samples=payload.codec==='adpcm'?relayAdpcmDecode(bin,Math.min(3200,Number(payload.n)||bin.length*2))
+   :(()=>{const o=new Float32Array(bin.length);for(let i=0;i<bin.length;i++)o[i]=relayMuDecode(bin.charCodeAt(i));return o})();
+  const fade=Math.min(48,Math.floor(samples.length/8));
+  for(let i=0;i<fade;i++){const f=0.35+0.65*(i/fade);samples[i]*=f;samples[samples.length-1-i]*=f} /* chunk joray click bondho, shobdo-o katbe na */
   state.pending[seq]=samples;
   relayStats.recv++;relayStats.lastRecvAt=Date.now();
   drainRelayAudio(pid,state);
-  voiceStatus[pid]='awaz connected ✅ (relay)';nativeLoudspeaker(true);setSpeaking(pid,0.55);
-  setTimeout(()=>setSpeaking(pid,0),180);
+  voiceStatus[pid]='awaz connected ✅ (relay)';nativeLoudspeaker(true);
+  let _sum=0;for(let i=0;i<samples.length;i++)_sum+=samples[i]*samples[i];
+  setSpeaking(pid,Math.min(1,Math.sqrt(_sum/Math.max(1,samples.length))*4));
  }catch(e){relayStats.lastError=String(e&&e.message||e)}}
 
 async function toggleMute(){ensureAudioCtx();
