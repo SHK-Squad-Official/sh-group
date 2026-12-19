@@ -2819,6 +2819,13 @@ async function pollGrants(){if(!db||!me)return;try{
   for(const g of fresh)await applyGrant(g)}}catch(e){}}
 function startAdminSync(){pollAdminConfig();refreshRechargeRequests();refreshMyCoins();pollGrants();if(grantTimer)clearInterval(grantTimer);grantTimer=setInterval(()=>{pollGrants();if(typeof pollGiftWallet==='function')pollGiftWallet()},3000);if(typeof pollGiftWallet==='function')pollGiftWallet();if(adminSyncTimer)clearInterval(adminSyncTimer);
  adminSyncTimer=setInterval(()=>{pollAdminConfig();refreshRechargeRequests();refreshMyCoins();refreshSellerProfiles();syncMyProfileFromServer()},20000)}
+// ####################################################################
+// VOICE FREEZE (2026-12-19, user-er nirdesh): niche-r voice block
+// (mic on/off, speaker, WebRTC offer/answer/ICE, signaling) ager
+// working system-er hubohu copy. Jekono notun update-e ei block
+// PORIBORTON KORA JABE NA - kotha bola/shona kokhono bodlabe na.
+// Shudhu user nije voice bodlate bollei ei block-e haat deya jabe.
+// ####################################################################
 // ===== Free WebRTC voice: seat = mic on, mute = no audio sent =====
 let audioCtx=null,voiceStatus={},peerMeta={},pendingIce={},levelTimers=[],muteSyncUntil=0,speakingLevels={},lastLevelSent=0,lastLevelState=false,peerBytes={},peerCand={},peerPath={};
 let voiceSession=Math.random().toString(36).slice(2)+Date.now().toString(36);
@@ -3094,6 +3101,7 @@ async function pollSignalsInner(){if(!room||!me)return;
     setTimeout(()=>sendOffer(m.sender_id,true),500)}}
   setVoiceNote()}
  if(data&&data.length>=120)setTimeout(pollSignals,50)}
+// ################ VOICE FREEZE END - uporer block bodlano jabe na ################
 // Event carousel + init
 let evi=0;
 setInterval(()=>{const ev=eventList().filter(e=>e.live!==false);if(!ev.length)return;
