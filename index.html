@@ -574,6 +574,28 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 #searchResults h3{margin:8px 8px 4px;color:#00775f}
 #searchResults .card{margin:7px 0;box-shadow:0 4px 16px #0001}
 #searchResults .card button{width:auto;margin:0;white-space:nowrap}
+
+/* small dark translucent grey mic seats like reference */
+.seats{gap:16px 10px!important;margin:10px 0 6px!important;padding-top:4px!important}
+.seat{padding-top:0!important}
+.seat .avatarwrap{width:52px!important;height:52px!important;filter:none!important}
+.seat.host .avatarwrap{width:64px!important;height:64px!important}
+.seat .avatarwrap:before{display:none!important}
+.seat .avatarwrap:after{display:none!important}
+.seat.empty .avatar,.seat.lockedseat .avatar{background:rgba(35,42,52,.58)!important;border:1px solid rgba(255,255,255,.28)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 12px rgba(0,0,0,.35)!important;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);color:#d7dde3!important;filter:none!important}
+.seat.empty .avatar:after{display:none!important}
+.micglass{width:24px!important;height:24px!important;filter:none!important;opacity:.92}
+.micglass .micbody{fill:#c9d1d8!important;stroke:#9aa7b1!important;stroke-width:1.1!important}
+.micglass .micline{stroke:#c9d1d8!important;stroke-width:1.8!important}
+.micglass .micdot{fill:#8d9aa5!important}
+.seat.host.empty .micglass{width:29px!important;height:29px!important}
+.seat.host .avatar{border:2px solid rgba(220,230,240,.85)!important;box-shadow:0 0 0 3px rgba(180,200,220,.25),0 6px 16px rgba(0,0,0,.45)!important}
+.seat.occupied .avatar{border:1.5px solid rgba(255,255,255,.55)!important;box-shadow:0 4px 12px rgba(0,0,0,.4)!important}
+.seat.occupied .avatar:not(.hasphoto){background:rgba(45,55,68,.75)!important;color:#fff!important}
+.seat.occupied .avatar:after{display:none!important}
+.seat small{margin-top:6px!important;font-size:12px!important;color:#e8edf1!important;font-weight:500!important;text-shadow:0 1px 3px rgba(0,0,0,.8)!important}
+.seat.speaking .avatar{box-shadow:0 0 0 3px rgba(120,220,200,.55),0 0 16px rgba(120,220,200,.55)!important;animation:none!important}
+@media(max-width:420px){.seat .avatarwrap{width:50px!important;height:50px!important}.seat.host .avatarwrap{width:60px!important;height:60px!important}.seats{gap:14px 6px!important}}
 </style></head><body class="login-mode">
 <div id="globalBanner"><div style="flex:1" id="bannerText"></div><button onclick="bannerGo()">Go</button><button onclick="hideBanner()">×</button></div>
 <div id="toast"></div>
