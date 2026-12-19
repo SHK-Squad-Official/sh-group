@@ -52,7 +52,7 @@ button{background:#00c896;color:#fff;border:0;font-weight:700;cursor:pointer}but
 #setup{display:none;background:#fff3cd;color:#664d03;padding:12px;border-radius:12px;margin:12px}.coin{color:#e65100;font-weight:800}.progress{height:12px;background:#ffffff33;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#ffb300,#ff3355)}
 #globalBanner{display:none;position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:60;width:min(94vw,540px);background:linear-gradient(90deg,#ff7a00,#f107a3);color:#fff;border-radius:16px;padding:11px;box-shadow:0 10px 30px #0006;align-items:center;gap:9px}#globalBanner button{width:auto;margin:0;background:#fff;color:#d81b60}
 #effect{display:none;position:fixed;inset:0;z-index:70;background:radial-gradient(circle,#3d2b63,#050510);color:#fff;text-align:center;padding:12vh 18px;overflow:hidden}#effect .big{font-size:110px;animation:floaty 1.4s infinite}#effect h1{color:#ffd76a}.coinrain span{position:absolute;top:-40px;font-size:30px;animation:rain 2.6s linear infinite}
-#toast{display:none;position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:100;background:#123;color:#fff;padding:11px 16px;border-radius:99px;box-shadow:0 8px 24px #0005;font-weight:800;white-space:nowrap}
+#toast{display:none;position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:100;background:#123;color:#fff;padding:11px 16px;border-radius:18px;box-shadow:0 8px 24px #0005;font-weight:800;white-space:pre-line;max-width:min(92vw,420px);text-align:center;line-height:1.35}
 .profileSheet{text-align:center}.profileSheet .avatar{margin:-8px auto 8px;width:92px;height:92px;font-size:38px}.pillrow{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.pillrow span{background:#fff3cd;border:1px solid #ffd76a;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:700}
 .diamond{color:#0091ea;font-size:28px}.sellerbtns{display:flex;gap:6px}.sellerbtns button{width:auto;padding:8px 10px;margin:0}
 @media(max-width:420px){.grid{grid-template-columns:repeat(4,1fr)}.tile span{font-size:24px}}
@@ -740,12 +740,24 @@ async function useRemembered(email){
   if(acc.provider==='google'){showRestoring(false);googleLogin(acc.email);return}
   if(!db)return localLogin(acc.name,acc.email);
   setLoginProvider(acc.provider||'gmail');me=await profileForEmail(acc.name,acc.email);await afterLogin();
- }catch(e){showRestoring(false);alert('Gmail diye dhukte problem: '+(e.message||e)+'\nGoogle button diye abar try koro.')}
+ }catch(e){showRestoring(false);toast('Gmail diye dhukte problem: '+(e.message||e)+'\nGoogle button diye abar try koro.')}
  showRestoring(false);
 }
 function showRestoring(on){const el=document.getElementById('restoringLogin');if(el)el.classList.toggle('open',!!on)}
 function saveMe(){if(me)localStorage.setItem('shg_me',JSON.stringify(me));cacheProfile();rememberAccount();renderMe()}
-function toast(x){const t=document.getElementById('toast');t.textContent=x;t.style.display='block';setTimeout(()=>t.style.display='none',3200)}
+let toastTimer=null;function toast(x){const t=document.getElementById('toast');if(!t)return;t.textContent=String(x);t.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display='none',3600)}
+let appDialogResolve=null;
+function appDialog(msg,inputType){return new Promise(res=>{appDialogResolve=res;const old=document.getElementById('appDialog');if(old)old.remove();
+ const d=document.createElement('div');d.id='appDialog';d.style.cssText='position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px';
+ d.innerHTML='<div style="background:#fff;color:#123;border-radius:20px;padding:20px;width:min(92vw,380px);box-shadow:0 18px 50px #0008"><h3 style="margin:0 0 14px">'+esc(msg)+'</h3>'+(inputType?'<input id="appDialogInput" type="'+inputType+'" inputmode="numeric" autocomplete="off" style="width:100%;box-sizing:border-box;padding:12px;border:2px solid #00bfa5;border-radius:12px;font-size:17px;margin-bottom:12px">':'')+'<button id="appDialogOk" style="width:100%;padding:13px;border:0;border-radius:12px;background:linear-gradient(135deg,#00c896,#0077b6);color:#fff;font-weight:900;font-size:16px">OK</button><button id="appDialogCancel" style="width:100%;padding:12px;border:0;border-radius:12px;background:#eef4f4;color:#123;font-weight:800;font-size:15px;margin-top:9px">Cancel</button></div>';
+ document.body.appendChild(d);
+ d.querySelector('#appDialogOk').onclick=()=>appDialogDone(inputType?document.getElementById('appDialogInput').value:true);
+ d.querySelector('#appDialogCancel').onclick=()=>appDialogDone(inputType?null:false);
+ d.onclick=e=>{if(e.target===d)appDialogDone(inputType?null:false)};
+ if(inputType)setTimeout(()=>{const i=document.getElementById('appDialogInput');if(i){i.focus();i.onkeydown=e=>{if(e.key==='Enter')appDialogDone(i.value)}}},60)})}
+function appPrompt(msg,type){return appDialog(msg,type||'text')}
+function appConfirm(msg){return appDialog(msg,null)}
+function appDialogDone(v){const d=document.getElementById('appDialog');if(d)d.remove();const r=appDialogResolve;appDialogResolve=null;if(r)r(v)}
 function withTimeout(promise,ms,label){return Promise.race([Promise.resolve(promise),new Promise((_,rej)=>setTimeout(()=>rej(new Error((label||'Server')+' timeout — internet slow, abar try koro')),ms||10000))])}
 function cachedProfileFor(email){try{const all=JSON.parse(localStorage.getItem('shg_cached_profiles')||'{}');return all[String(email||'').toLowerCase()]||null}catch(e){return null}}
 function cacheProfile(){if(!me||!(me.email||me.mobile))return;try{const all=JSON.parse(localStorage.getItem('shg_cached_profiles')||'{}');all[String(me.email||me.mobile).toLowerCase()]=me;localStorage.setItem('shg_cached_profiles',JSON.stringify(all))}catch(e){}}
@@ -847,10 +859,10 @@ async function createProfileId(){
  const gender=document.getElementById('setupGender').value;
  const birthday=document.getElementById('setupBirthday').value;
  const bio=document.getElementById('setupBio').value.trim();
- if(!name)return alert('তোমার নাম লিখো।');
- if(!gender)return alert('লিঙ্গ সিলেক্ট করো।');
- if(!birthday)return alert('জন্মতারিখ দাও।');
- if(birthday>new Date().toISOString().slice(0,10))return alert('জন্মতারিখ ঠিক করে দাও।');
+ if(!name)return toast('তোমার নাম লিখো।');
+ if(!gender)return toast('লিঙ্গ সিলেক্ট করো।');
+ if(!birthday)return toast('জন্মতারিখ দাও।');
+ if(birthday>new Date().toISOString().slice(0,10))return toast('জন্মতারিখ ঠিক করে দাও।');
  const btn=document.getElementById('createProfileBtn');
  btn.disabled=true;btn.textContent='ID তৈরি হচ্ছে…';
  try{
@@ -871,7 +883,7 @@ async function createProfileId(){
    if(result&&result.error)toast('Profile phone-e save ache, server-e pore sync hobe');
   }).catch(()=>toast('Profile phone-e save ache, server-e pore sync hobe'));
  }catch(e){
-  alert('ID তৈরি করতে সমস্যা হয়েছে: '+(e.message||e));
+  toast('ID তৈরি করতে সমস্যা হয়েছে: '+(e.message||e));
  }finally{
   btn.disabled=false;btn.textContent='✅ ID তৈরি করো';
  }
@@ -887,20 +899,20 @@ async function afterLogin(options){
  if(extra.updateNotice)toast(extra.updateNotice)
 }
 async function login(){const name=document.getElementById('name').value.trim(),gmail=document.getElementById('gmail').value.trim();
- if(!name||!gmail)return alert('Nam ar Gmail dao. Mobile number lagbe na.');
- if(!db)return localLogin(name,gmail);try{setLoginProvider('gmail');me=await profileForEmail(name,gmail);await afterLogin()}catch(e){alert(e.message+'\nSupabase SQL Editor e permission grant code Run koro.')}}
+ if(!name||!gmail)return toast('Nam ar Gmail dao. Mobile number lagbe na.');
+ if(!db)return localLogin(name,gmail);try{setLoginProvider('gmail');me=await profileForEmail(name,gmail);await afterLogin()}catch(e){toast(e.message+'\nSupabase SQL Editor e permission grant code Run koro.')}}
 function toggleFb(){const b=document.getElementById('fbBox'),t=document.getElementById('testBox');const open=!b.classList.contains('open');b.classList.toggle('open',open);t.classList.remove('open');if(open)setTimeout(()=>document.getElementById('fbName').focus(),60)}
 function toggleTestLogin(force){const b=document.getElementById('testBox'),f=document.getElementById('fbBox');const open=force===true?true:!b.classList.contains('open');b.classList.toggle('open',open);f.classList.remove('open');if(open)setTimeout(()=>document.getElementById('name').focus(),60)}
 function loginTerms(x){toast(x+' — SH-Group Voice Chat Rooms');return false}
 async function fbLogin(){const name=document.getElementById('fbName').value.trim(),email=document.getElementById('fbEmail').value.trim();
- if(!name||!email)return alert('Facebook nam ar email dao. Password diba na.');
- if(!db)return localLogin(name,email);try{setLoginProvider('facebook');me=await profileForEmail(name,email);await afterLogin();toast('Facebook email test login hoyeche')}catch(e){alert(e.message)}}
+ if(!name||!email)return toast('Facebook nam ar email dao. Password diba na.');
+ if(!db)return localLogin(name,email);try{setLoginProvider('facebook');me=await profileForEmail(name,email);await afterLogin();toast('Facebook email test login hoyeche')}catch(e){toast(e.message)}}
 async function googleLogin(emailHint){if(!db){toggleTestLogin(true);return}
  setLoginProvider('google');
  const qp={prompt:'select_account'};if(emailHint)qp.login_hint=emailHint;
  toast('Google page khulche… nijer Gmail select koro');
  try{const {error}=await withTimeout(db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:qp}}),12000,'Google login');
- if(error)throw error}catch(e){toggleTestLogin(true);alert('Google login khulte problem: '+(e.message||e)+'\nNiche Gmail diye dhuke ID banate paro.')}}
+ if(error)throw error}catch(e){toggleTestLogin(true);toast('Google login khulte problem: '+(e.message||e)+'\nNiche Gmail diye dhuke ID banate paro.')}}
 let restoringSession=null,explicitLogout=false;
 async function checkGoogleSession(force){
  if(!db){showRestoring(false);return}
@@ -935,7 +947,7 @@ async function checkGoogleSession(force){
    try{history.replaceState(null,'',location.pathname)}catch(e){}
    await afterLogin({google:true});
    showRestoring(false);
-  }catch(e){showRestoring(false);if(googleOAuthReturn){toggleTestLogin(true);alert('Gmail login-e problem: '+(e.message||e)+'\nNiche nijer Gmail likhe dhuko, ID create page asbe.')}}
+  }catch(e){showRestoring(false);if(googleOAuthReturn){toggleTestLogin(true);toast('Gmail login-e problem: '+(e.message||e)+'\nNiche nijer Gmail likhe dhuko, ID create page asbe.')}}
  })();
  try{return await restoringSession}finally{restoringSession=null}
 }
@@ -1027,19 +1039,19 @@ function renderRooms(){const q=(document.getElementById('searchBox')?.value||'')
  document.getElementById('rooms').innerHTML=list.map(r=>{const c=covers[Number(r.id)%covers.length];const own=ownRoom&&ownRoom.id===r.id;
   const cv=roomCoverOf(r);return `<div class="card room" onclick="enterRoom(${r.id})"><div class="roomcover" style="${cv?`background-image:url(${cv});background-size:cover;background-position:center`:`background:${c[1]}`}"><span class="party">🧑‍🎤👩‍🎤🕺👩‍🎧</span><span class="livebadge">● LIVE</span><span class="listeners">👤 ${roomCounts[r.id]||0}</span></div><div class="roombody"><b>🇧🇩 ${esc(r.name)}</b> ${own?'<span class="badge">My room</span>':''} ${extra.roomPass[r.id]?'🔒':''}<div class="hostline">Host: ${esc(roomHosts[r.owner_id]||'SH User')} · ID: ${1100000+Number(r.id)}</div><div class="muted">${esc(r.announcement||'')}</div></div></div>`}).join('')||'<div class="card">এখন কোনো room-এ কেউ seat-এ নেই। কেউ room-এ বসলে Popular-এ show করবে।</div>'}
 async function dailyCheckin(){const today=new Date().toDateString();
- if(localStorage.getItem('shg_checkin')===today)return alert('Ajker check-in already neya hoyeche');
- localStorage.setItem('shg_checkin',today);extra.checkinStreak++;saveExtra();await earn(100);alert('🎁 Daily Check-in 100 coins pele! Streak: '+extra.checkinStreak)}
+ if(localStorage.getItem('shg_checkin')===today)return toast('Ajker check-in already neya hoyeche');
+ localStorage.setItem('shg_checkin',today);extra.checkinStreak++;saveExtra();await earn(100);toast('🎁 Daily Check-in 100 coins pele! Streak: '+extra.checkinStreak)}
 </script>
 <script>
 // ===== Room =====
-async function enterOwnRoom(){if(!me)return alert('Age Gmail diye login koro');
- const data=ownRoom||await ensureOwnRoom();if(!data)return alert('Room banano jay ni, abar try koro');enterRoom(data.id)}
-async function enterRoom(id){if(!me)return alert('Age login koro');
- if((extra.bannedUsers||[]).map(String).includes(String(me.id)))return alert('Tumar account Admin theke bondho kora hoyeche.');
- if(extra.maintenance&&(!ownRoom||ownRoom.id!==id))return alert(extra.maintenanceMsg||'App maintenance cholche, pore try koro.');
- const kickedUntil=extra.kicked[id];if(kickedUntil&&Date.now()<kickedUntil)return alert('Tumake ei room theke ber kore deya hoyeche. Pore abar dhukte parba.');
- if(extra.roomPass[id]&&(!ownRoom||ownRoom.id!==id)){const p=prompt('Room password dao (4 digit)');if(p!==extra.roomPass[id])return alert('Password vul, dhukte parba na.')}
- let data=allRooms.find(r=>r.id===id);if(db){const q=await db.from('rooms').select('*').eq('id',id).single();if(q.error)return alert(q.error.message);data=q.data}if(!data)return alert('Room paoa jay ni');
+async function enterOwnRoom(){if(!me)return toast('Age Gmail diye login koro');
+ const data=ownRoom||await ensureOwnRoom();if(!data)return toast('Room banano jay ni, abar try koro');enterRoom(data.id)}
+async function enterRoom(id){if(!me)return toast('Age login koro');
+ if((extra.bannedUsers||[]).map(String).includes(String(me.id)))return toast('Tumar account Admin theke bondho kora hoyeche.');
+ if(extra.maintenance&&(!ownRoom||ownRoom.id!==id))return toast(extra.maintenanceMsg||'App maintenance cholche, pore try koro.');
+ const kickedUntil=extra.kicked[id];if(kickedUntil&&Date.now()<kickedUntil)return toast('Tumake ei room theke ber kore deya hoyeche. Pore abar dhukte parba.');
+ if(extra.roomPass[id]&&(!ownRoom||ownRoom.id!==id)){const p=await appPrompt('Room password dao (4 digit)','password');if(p!==extra.roomPass[id])return toast('Password vul, dhukte parba na.')}
+ let data=allRooms.find(r=>r.id===id);if(db){const q=await db.from('rooms').select('*').eq('id',id).single();if(q.error)return toast(q.error.message);data=q.data}if(!data)return toast('Room paoa jay ni');
  stopVoice();muted=false;speakerOn=true;updateVoiceButtons();room=data;lastMsg=0;lastSignal=0;wantSeatNo=null;
  const micPromise=startMic();subscribeVoiceRealtime();loadTurnCredentials();
  const sigPromise=(async()=>{try{if(db){const q=await db.from('voice_signals').select('id').eq('room_id',room.id).eq('receiver_id',me.id).order('id',{ascending:false}).limit(1);if(q.data&&q.data[0])lastSignal=q.data[0].id}}catch(e){}})();
@@ -1095,15 +1107,15 @@ function renderSeats(){let h='';const total=seatTotal();
  document.getElementById('seats').innerHTML=h}
 async function tapSeat(no){const s=seats.find(x=>x.seat_no===no);
  if(s){seatProfile(s);return}
- if(Number(no)===0&&!isOwner())return alert('Host seat-e sudhu room owner boshte parbe.');
+ if(Number(no)===0&&!isOwner())return toast('Host seat-e sudhu room owner boshte parbe.');
  const locked=(extra.lockedSeats[room.id]||[]).includes(no);
- if(locked&&!isRoomAdmin())return alert('Ei seat lock kora ache.');
- if(locked&&isRoomAdmin()&&confirm('Seat lock ache. Unlock korba?')){extra.lockedSeats[room.id]=extra.lockedSeats[room.id].filter(x=>x!==no);saveExtra();renderSeats();return}
+ if(locked&&!isRoomAdmin())return toast('Ei seat lock kora ache.');
+ if(locked&&isRoomAdmin()&&await appConfirm('Seat lock ache. Unlock korba?')){extra.lockedSeats[room.id]=extra.lockedSeats[room.id].filter(x=>x!==no);saveExtra();renderSeats();return}
  ensureAudioCtx();muted=false;wantSeatNo=no;updateVoiceButtons();
  const micPromise=startMic();
  if(db)await db.from('seats').delete().eq('room_id',room.id).eq('profile_id',me.id);
  const r=db?await db.from('seats').insert({room_id:room.id,profile_id:me.id,seat_no:no,muted:false,updated_at:new Date().toISOString()}).select().single():{data:{id:Date.now(),room_id:room.id,profile_id:me.id,seat_no:no,muted:false}};if(!db){seats=seats.filter(x=>x.profile_id!==me.id);seats.push(r.data);mySeat=r.data}
- if(r.error)return alert(r.error.message);
+ if(r.error)return toast(r.error.message);
  const micOk=await micPromise;
  newVoiceSession();await refreshSeats();syncPeers();pollSignals();
  toast(micOk?'🎙️ Seat e boshecho, mic on — ekhon kotha bolo':'Seat e boshecho, kintu mic Allow dao ni') }
@@ -1153,7 +1165,7 @@ function toggleChatBar(){const b=document.getElementById('chatBar');const show=b
 function emojiPicker(){openModal('<h3>😊 Emoji</h3><div class="grid">'+['😀','😂','😍','🥰','😎','🤔','😴','🥳','❤️','🔥','👏','🎉','🌹','💎','👑','🚀'].map(e=>`<div class="tile" onclick="roomSay('${e}');closeModal()"><span>${e}</span></div>`).join('')+'</div>')}
 function shareRoom(){const t='SH-Group Room: '+room.name+'\nRoom ID: '+(1100000+Number(room.id))+'\n'+location.href;
  if(navigator.share)navigator.share({title:'SH-Group',text:t,url:location.href}).catch(()=>{});
- else{navigator.clipboard&&navigator.clipboard.writeText(t);alert('Room link copy hoyeche')}}
+ else{navigator.clipboard&&navigator.clipboard.writeText(t);toast('Room link copy hoyeche')}}
 function confirmLeave(){openModal('<h3>Room theke ber hoba?</h3><div class="row"><button class="danger" onclick="closeModal();leaveRoom()">Exit</button><button class="alt" onclick="closeModal()">Keep / Thako</button></div>')}
 function leaveSeatOnClose(){if(!db||!room||!me||!mySeat)return;const seatId=mySeat.id,profileId=me.id;wantSeatNo=null;
  try{let token=SUPABASE_ANON_KEY;try{const raw=JSON.parse(localStorage.getItem(SUPABASE_AUTH_KEY)||'null');token=(raw&&(raw.access_token||(raw.currentSession&&raw.currentSession.access_token)))||token}catch(e){}
@@ -1176,7 +1188,7 @@ function roomSettings(){if(!isOwner()){openModal(`<h3>⚙️ Room Settings</h3><
  <button class="alt" onclick="effectsPreview()">✨ Effects Preview</button>`)}
 async function saveRoomSettings(){const name=document.getElementById('rsName').value.trim(),ann=document.getElementById('rsAnn').value.trim();
  const pass=document.getElementById('rsPass').value.trim();
- if(pass&&!/^\d{4}$/.test(pass))return alert('Password 4 digit hote hobe');
+ if(pass&&!/^\d{4}$/.test(pass))return toast('Password 4 digit hote hobe');
  extra.seatCount[room.id]=Number(document.getElementById('rsSeats').value);
  extra.roomTheme[room.id]=document.getElementById('rsTheme').value;
  if(pass)extra.roomPass[room.id]=pass;else delete extra.roomPass[room.id];saveExtra();
@@ -1227,9 +1239,9 @@ function rocketPanel(){openModal(`<h3>🚀 Rocket</h3><p>Progress: <b>${fmt(extr
  <button class="gold" onclick="claimRocket()">🪙 Coin Rain Claim</button>
  <button class="alt" onclick="showEffect('rocket')">Effects Preview</button>`)}
 async function claimRocket(){const key=rocketTier()+'-'+new Date().toDateString();
- if(extra.rocketClaimed.includes(key))return alert('Ei rocket er share already neya hoyeche');
- if(rocketTier()<1)return alert('Rocket ekhono launch hoy ni. Gift/game diye progress barao.');
- extra.rocketClaimed.push(key);saveExtra();const win=50000*rocketTier();await earn(win);closeModal();alert('🚀 Rocket share pele '+fmt(win)+' coins!')}
+ if(extra.rocketClaimed.includes(key))return toast('Ei rocket er share already neya hoyeche');
+ if(rocketTier()<1)return toast('Rocket ekhono launch hoy ni. Gift/game diye progress barao.');
+ extra.rocketClaimed.push(key);saveExtra();const win=50000*rocketTier();await earn(win);closeModal();toast('🚀 Rocket share pele '+fmt(win)+' coins!')}
 let bannerRoom=null;
 function showBanner(text,rid){bannerRoom=rid;document.getElementById('bannerText').innerHTML=text;document.getElementById('globalBanner').style.display='flex';
  setTimeout(hideBanner,12000)}
@@ -1240,7 +1252,7 @@ function bannerGo(){hideBanner();if(bannerRoom)enterRoom(bannerRoom)}
 // ===== Coins / Gifts / Lucky Bag =====
 function openModal(html){document.getElementById('sheet').innerHTML=html+'<button class="alt" onclick="closeModal()">Close</button>';document.getElementById('modal').style.display='flex'}
 function closeModal(){if(typeof clearGameTimer==='function')clearGameTimer();document.getElementById('modal').style.display='none'}
-async function spend(amount){if(me.coins<amount){alert('Coin kom ache. Wallet theke recharge koro.');return false}
+async function spend(amount){if(me.coins<amount){toast('Coin kom ache. Wallet theke recharge koro.');if(typeof openWallet==='function')openWallet('coins');return false}
  me.coins-=amount;saveMe();syncCoins();toast('−🪙 '+fmt(amount));return true}
 async function earn(amount){me.coins+=amount;extra.todayWin+=amount;saveMe();saveExtra();syncCoins();toast('+🪙 '+fmt(amount))}
 const GIFT_TABS={
@@ -1318,7 +1330,7 @@ function openGamesPanel(){clearGameTimer();gameBusy=false;
  <div class="gameTop"><span class="gamePill coinNow">🪙 ${fmt(me.coins)}</span><span class="gamePill">TODAY'S WIN 🪙 ${fmt(extra.todayWin||0)}</span><span class="gamePill">Games Today: ${extra.gamesToday||0}</span></div>
  ${podiumHtml()}
  <div class="gameTiles" style="grid-template-columns:repeat(${Math.min(visible.length,2)},minmax(130px,1fr));justify-content:center">${visible.map(([g,i])=>{const c=gameCfg(g[1]);const isGreedy=g[1]==='GreedyBaby';const nm=isGreedy?'GreedyBaby':(c.name||g[1]);const off=!isGreedy&&c.on===false;
-  return `<div class="gameTile ${off?'off':''}" style="min-height:118px;font-size:16px;background:${c.color?esc(c.color):TILE_COLORS[i%TILE_COLORS.length]}"  onclick="${off?"alert('This game is off')":'openGameByIndex('+i+')'}"><span>${g[0]}</span>${esc(nm)}</div>`}).join('')}</div></div>`)}
+  return `<div class="gameTile ${off?'off':''}" style="min-height:118px;font-size:16px;background:${c.color?esc(c.color):TILE_COLORS[i%TILE_COLORS.length]}"  onclick="${off?"toast('This game is off')":'openGameByIndex('+i+')'}"><span>${g[0]}</span>${esc(nm)}</div>`}).join('')}</div></div>`)}
 function openGameByIndex(i){const g=GAME_LIST[i];if(!VISIBLE_GAMES.includes(g[1]))return;openGame(g[2],g[1]==='GreedyBaby'?'GreedyBaby':(gameCfg(g[1]).name||g[1]))}
 function roundPhase(){const t=Math.floor(Date.now()/1000)%45;
  if(t<30)return{label:'Bet Time',left:30-t};if(t<36)return{label:'Spin Time',left:36-t};return{label:'Show Time',left:45-t}}
@@ -1717,10 +1729,10 @@ function checkout(method,coins,bdt){
  <input id="payOtp" placeholder="OTP (test: 123456)" inputmode="numeric">
  <button onclick="confirmPay(${coins},${bdt})">Confirm</button><button class="alt" onclick="openWallet()">Cancel</button>
  <p class="muted">Owner er number ekhane dekhano hoy na.</p>`)}
-async function confirmPay(coins,bdt){if(document.getElementById('payOtp').value.trim()!=='123456')return alert('OTP vul. Test OTP: 123456');
+async function confirmPay(coins,bdt){if(document.getElementById('payOtp').value.trim()!=='123456')return toast('OTP vul. Test OTP: 123456');
  await earn(coins);extra.giftRecord.push({gift:'Recharge ৳'+bdt,to:'Wallet',qty:1,total:coins,at:Date.now()});saveExtra();
- openWallet();alert('🪙 '+fmt(coins)+' coins jog hoyeche (test).')}
-async function exchangeDiamonds(){if(extra.diamonds<1000)return alert('Diamond kom ache');
+ openWallet();toast('🪙 '+fmt(coins)+' coins jog hoyeche (test).')}
+async function exchangeDiamonds(){if(extra.diamonds<1000)return toast('Diamond kom ache');
  extra.diamonds-=1000;saveExtra();await earn(330);openWallet('diamonds')}
 function walletHistory(){openModal('<h3>🧾 History / Record</h3>'+(extra.giftRecord.slice().reverse().map(r=>`<div class="menurow">${esc(r.gift)}<em>🪙 ${fmt(r.total)} · Successful</em></div>`).join('')||'<p class="muted">Record nai.</p>')+'<button class="alt" onclick="openWallet()">← Wallet</button>')}
 function sellerChat(i){const s=(extra.sellers||[])[i];if(!s)return;privateChat(s.name)}
@@ -1731,7 +1743,7 @@ function openSVIP(){const prices=(extra.svipPrices&&extra.svipPrices.length===9?
  prices.map((p,i)=>`<button class="${extra.svip===i+1?'gold':'alt'}" onclick="buySVIP(${i+1},${p})">${animals[i]} SVIP${i+1} — ${fmt(p)} coins (${fmt(p/(extra.coinRate||1000))} BDT)</button>`).join('')+
  `<p class="muted">Subidha: badge/frame, entry effect, name colour (SVIP2+), daily bonus, gift discount, rocket bonus, lucky bag priority, visitor list sob (SVIP1+), custom ID.</p>
  <h4>SVIP Settings</h4>${['Hide visitor records','Avoid disturbing','Hide online status'].map(x=>`<div class="menurow">${x}<em><input type="checkbox" style="width:auto"></em></div>`).join('')}`)}
-async function buySVIP(lv,price){if(extra.svip>=lv)return alert('Ei SVIP already ache');
+async function buySVIP(lv,price){if(extra.svip>=lv)return toast('Ei SVIP already ache');
  if(!await spend(price))return;extra.svip=lv;saveExtra();renderMe();showEffect('svip');openSVIP()}
 function openInvite(){openModal(`<div class="event"><h3>✉️ Invite Friends</h3><p>1 friend invite korle <b>300,000 coins</b></p><p>Friend recharge 600,000 korle tumi 300,000 · Friend gift er 5%</p></div>
  <p><b>Tumar ID: ${100000+Number(me.id)}</b> · Invited: ${extra.inviteCount}</p>
@@ -1755,7 +1767,7 @@ function openCP(){openModal(`<div class="event"><h3>💞 CP / Friend</h3><p>CP L
  <input id="cpId" placeholder="Friend ID / Name">
  <button onclick="bindCP()">CP Request / Bind (600,000 coins)</button>
  <p class="muted">Friend 0/9 invite · Privileges level barle barbe.</p>`)}
-async function bindCP(){const v=document.getElementById('cpId').value.trim();if(!v)return alert('Friend ID dao');
+async function bindCP(){const v=document.getElementById('cpId').value.trim();if(!v)return toast('Friend ID dao');
  if(extra.cp!==v&&!await spend(600000))return;extra.cp=v;saveExtra();openCP();toast('CP bind hoyeche 💞')}
 const STORE={Frame:[['🖼️','Gold Frame',50000],['💖','Pink Frame',80000],['👑','King Frame',500000]],
  Theme:[['🌌','Aurora Theme',100000],['🏰','Castle Theme',200000],['🌸','Garden Theme',150000]],
@@ -1765,7 +1777,7 @@ function openStore(tab){if(tab)storeTab=tab;
  openModal(`<h3>🛍️ Store</h3><div class="tabs">${Object.keys(STORE).map(t=>`<button class="${storeTab===t?'on':''}" onclick="openStore('${t}')">${t}</button>`).join('')}</div>
  <div class="grid">${STORE[storeTab].map(x=>`<div class="tile" onclick="buyItem('${x[1]}',${x[2]})"><span>${x[0]}</span>${x[1]}<br>🪙 ${fmt(x[2])}<br><small>3 Days · Preview</small></div>`).join('')}</div>
  <button class="alt" onclick="openMyItems()">My Items</button>`)}
-async function buyItem(name,price){if(extra.items.includes(name))return alert('Ei item already ache');
+async function buyItem(name,price){if(extra.items.includes(name))return toast('Ei item already ache');
  if(!await spend(price))return;extra.items.push(name);saveExtra();openStore();toast(name+' kena hoyeche')}
 function openMyItems(){const cats=['Frame','Theme','Vehicle','Custom ID','Room Card','Chat Bubble','Mic Wave','Mic Skin'];
  openModal(`<h3>🎒 My Items</h3><div class="tabs">${cats.map(c=>`<button>${c}</button>`).join('')}</div>
@@ -1846,8 +1858,8 @@ function setLang(l){lang=l;localStorage.setItem('shg_lang',l);applyLang();openSe
 function accountPanel(){openModal(`<h3>👤 Account</h3><p><b>${esc(me.name)}</b></p><p class="muted">ID: ${100000+Number(me.id)}<br>${esc(me.email||me.mobile||'')}</p><p class="muted">Google/Facebook password app kokhono ney na.</p><button class="danger" onclick="logout()">Logout / Switch Account</button>`)}
 function blockedPanel(){openModal('<h3>🚫 Blocked List</h3>'+(extra.blocked.length?extra.blocked.map(n=>`<div class="menurow">${esc(n)}<em><button style="width:auto;padding:6px 10px;margin:0" onclick="extra.blocked=extra.blocked.filter(x=>x!=='${esc(n)}');saveExtra();blockedPanel()">Unblock</button></em></div>`).join(''):'<p class="muted">Keu block nai.</p>'))}
 function termsPanel(){openModal('<h3>📄 Terms</h3><p class="muted">Coin virtual, room e kharap bebohar korle kick/ban hote pare. Asol taka recharge merchant connect hole chalu hobe. Privacy: password app ney na.</p>')}
-function ownerPanel(){const pin=prompt('Owner PIN dao');if(pin===null)return;
- if(pin!==(localStorage.getItem('shg_owner_pin')||'123456'))return alert('PIN vul');
+async function ownerPanel(){const pin=await appPrompt('Owner PIN dao','password');if(pin===null)return;
+ if(pin!==(localStorage.getItem('shg_owner_pin')||'123456'))return toast('PIN vul');
  ownerHome()}
 function adminTiles(){return [['🪙','Coins / Users','ownerCoins()','#ff9800,#d81b60'],['🏠','Rooms','ownerRooms()','#00c896,#0077b6'],['📦','Packages','ownerPackages()','#7b2ff7,#f107a3'],['👑','SVIP','ownerSVIP()','#ffb300,#d84315'],['🎮','Games Editor','ownerGames()','#2979ff,#7b2ff7'],['🚩','Events','ownerEvents()','#ff2e7e,#7b2ff7'],['📢','Announcement','ownerAnnounce()','#00bfa5,#00695c'],['🎁','Event Gifts','ownerEventGifts()','#ff7043,#c62828'],['👛','Coin Sellers','ownerSellers()','#26a69a,#1565c0'],['🚀','Rocket','ownerRocket()','#64d8ff,#311b92'],['🔐','Login Connect','ownerLogin()','#5e35b1,#00838f'],['🛠️','Maintenance','ownerApp()','#fb8c00,#6d4c00'],['🔑','API Key','ownerApi()','#00897b,#1a237e'],['🧾','Admin Log','ownerLog()','#546e7a,#263238'],['🔄','Sync Now','syncAdminNow()','#00c853,#00695c']]}
 async function ownerHome(){let users='—',rooms=allRooms.length||'—';
@@ -1859,8 +1871,8 @@ async function ownerHome(){let users='—',rooms=allRooms.length||'—';
  <div class="adminStats"><div><b>${users}</b><small>Users</small></div><div><b>${rooms}</b><small>Rooms</small></div><div><b>${GAME_LIST.filter(g=>gameCfg(g[1]).on!==false).length}/${GAME_LIST.length}</b><small>Games On</small></div><div><b>${extra.maintenance?'ON':'OFF'}</b><small>Maintenance</small></div></div></div>
  <div class="adminGrid">${adminTiles().map(x=>`<div class="adminTile" style="background:linear-gradient(145deg,${x[3]})" onclick="${x[2]}"><span>${x[0]}</span>${x[1]}</div>`).join('')}</div>
  <div class="adminCard"><h4>🔐 Owner PIN Bodlao</h4><input id="newPin" placeholder="Notun PIN (kompokkhe 6 digit)" inputmode="numeric"><button class="alt" onclick="changePin()">PIN Bodlao</button></div>`)}
-function changePin(){const p=document.getElementById('newPin').value.trim();if(p.length<6)return alert('PIN kompokkhe 6 digit dao');
- localStorage.setItem('shg_owner_pin',p);alert('PIN bodle geche. Mone rekho, chat e likho na.');closeModal()}
+function changePin(){const p=document.getElementById('newPin').value.trim();if(p.length<6)return toast('PIN kompokkhe 6 digit dao');
+ localStorage.setItem('shg_owner_pin',p);toast('PIN bodle geche. Mone rekho, chat e likho na.');closeModal()}
 function bumpConfig(){extra.configVersion++;saveExtra();publishAdminConfig()}
 const ADMIN_KEYS=['events','announcement','gameCfg','eventGifts','sellers','sellerContact','loginConnect','turnCfg','maintenance','maintenanceMsg','updateNotice','coinRate','coinPackages','svipPrices','svipGrants','bannedUsers','rocketTiers','rocketReceivers','rocketBanner','adminLog'];
 function logAdmin(action){extra.adminLog=extra.adminLog||[];extra.adminLog.unshift({at:Date.now(),action});extra.adminLog=extra.adminLog.slice(0,60)}
@@ -1883,7 +1895,7 @@ function applyAdminConfig(cfg){if(!cfg||Number(cfg.v||0)<=Number(extra.configVer
  saveExtra();renderMe();renderRooms();renderRocket();
  if(extra.announcement)showBanner('📢 '+esc(extra.announcement),null);
  if(extra.updateNotice)toast(extra.updateNotice);
- if(me&&(extra.bannedUsers||[]).map(String).includes(String(me.id)))alert('Tumar account Admin theke bondho kora hoyeche.');
+ if(me&&(extra.bannedUsers||[]).map(String).includes(String(me.id)))toast('Tumar account Admin theke bondho kora hoyeche.');
  return true}
 async function pollAdminConfig(){if(!db)return false;
  try{const q=await db.from('app_config').select('config').eq('id',1).maybeSingle();
@@ -1919,17 +1931,17 @@ function renderOwnerCoins(){const q=(document.getElementById('admSearch')?.value
  const si=document.getElementById('admSearch');if(si&&q){si.focus();si.setSelectionRange(si.value.length,si.value.length)}}
 async function adminCoinChange(mode){const uid=adminUserId(document.getElementById('admUid').value)||Number(adminSelUser);
  const amt=Math.floor(Number(document.getElementById('admAmt').value));
- if(!uid||!amt||amt<0)return alert('User ar coin amount dao');
+ if(!uid||!amt||amt<0)return toast('User ar coin amount dao');
  let user=adminUsers.find(u=>String(u.id)===String(uid));
  if(!user&&db){const q=await db.from('profiles').select('id,name,coins').eq('id',uid).maybeSingle();user=q.data}
- if(!user)return alert('Ei ID-r user paoa jay ni');
+ if(!user)return toast('Ei ID-r user paoa jay ni');
  const next=mode==='add'?Number(user.coins)+amt:mode==='remove'?Math.max(0,Number(user.coins)-amt):amt;
- if(db){const r=await db.from('profiles').update({coins:next}).eq('id',uid);if(r.error)return alert(r.error.message)}
+ if(db){const r=await db.from('profiles').update({coins:next}).eq('id',uid);if(r.error)return toast(r.error.message)}
  user.coins=next;adminSelUser=uid;
  if(me&&String(me.id)===String(uid)){me.coins=next;saveMe()}
  logAdmin((mode==='add'?'Coin deya':mode==='remove'?'Coin kata':'Coin set')+': '+user.name+' ID '+(100000+uid)+' → '+fmt(next));
  bumpConfig();toast('🪙 '+user.name+' ekhon '+fmt(next)+' coins');renderOwnerCoins()}
-function adminBanToggle(){const uid=Number(adminSelUser);if(!uid)return alert('Age user select koro');
+function adminBanToggle(){const uid=Number(adminSelUser);if(!uid)return toast('Age user select koro');
  extra.bannedUsers=(extra.bannedUsers||[]).map(Number);
  const i=extra.bannedUsers.indexOf(uid);
  if(i>=0)extra.bannedUsers.splice(i,1);else extra.bannedUsers.push(uid);
@@ -1941,11 +1953,11 @@ async function ownerRooms(){openModal('<h3>🏠 Rooms</h3><p class="muted">Load 
  <div class="row"><button onclick="adminSaveRoom(${r.id})">Save</button><button class="alt" onclick="closeModal();enterRoom(${r.id})">Room-e Jao</button><button class="danger" onclick="adminDeleteRoom(${r.id})">Delete</button></div></div>`).join('')
  +'<button class="alt" onclick="ownerHome()">← Admin</button>')}
 async function adminSaveRoom(id){const name=document.getElementById('rmN'+id).value.trim(),ann=document.getElementById('rmA'+id).value.trim();
- if(db){const r=await db.from('rooms').update({name,announcement:ann}).eq('id',id);if(r.error)return alert(r.error.message)}
+ if(db){const r=await db.from('rooms').update({name,announcement:ann}).eq('id',id);if(r.error)return toast(r.error.message)}
  const room=allRooms.find(x=>x.id===id);if(room){room.name=name;room.announcement=ann}
  logAdmin('Room edit ID '+(1100000+id));bumpConfig();renderRooms();toast('Room save hoyeche');ownerRooms()}
-async function adminDeleteRoom(id){if(!confirm('Room delete korba? Eita firano jabe na.'))return;
- if(db){const r=await db.from('rooms').delete().eq('id',id);if(r.error)return alert(r.error.message)}
+async function adminDeleteRoom(id){if(!await appConfirm('Room delete korba? Eita firano jabe na.'))return;
+ if(db){const r=await db.from('rooms').delete().eq('id',id);if(r.error)return toast(r.error.message)}
  allRooms=allRooms.filter(x=>x.id!==id);logAdmin('Room delete ID '+(1100000+id));bumpConfig();renderRooms();ownerRooms()}
 function ownerPackages(){const packs=extra.coinPackages||[];
  openModal(`<h3>📦 Coin Packages</h3><label>Coin rate: koto coin = 1 BDT</label>
@@ -1965,7 +1977,7 @@ function ownerSVIP(){const prices=extra.svipPrices||[];
  <h4>SVIP Prices (coins)</h4>${prices.map((x,i)=>`<div class="row"><span style="align-self:center;font-weight:1000">SVIP${i+1}</span><input id="svP${i}" type="number" value="${x}"></div>`).join('')}
  <button onclick="saveOwnerSVIP()">Price Save & Publish</button><button class="alt" onclick="ownerHome()">← Admin</button>`)}
 function adminGrantSVIP(){const uid=adminUserId(document.getElementById('svUid').value),lv=Number(document.getElementById('svLv').value);
- if(!uid)return alert('User ID dao');extra.svipGrants=extra.svipGrants||{};extra.svipGrants[uid]=lv;
+ if(!uid)return toast('User ID dao');extra.svipGrants=extra.svipGrants||{};extra.svipGrants[uid]=lv;
  if(me&&String(me.id)===String(uid)){extra.svip=lv;renderMe()}
  logAdmin('SVIP'+lv+' grant user ID '+(100000+uid));bumpConfig();toast(lv?'👑 SVIP'+lv+' deya hoyeche':'SVIP sorano hoyeche');ownerSVIP()}
 function saveOwnerSVIP(){extra.svipPrices=[0,1,2,3,4,5,6,7,8].map(i=>Math.max(0,Number(document.getElementById('svP'+i).value)||0));
@@ -2016,7 +2028,7 @@ function saveSellers(){extra.sellerContact={name:document.getElementById('scName
  bumpConfig();saveExtra();logAdmin('Coin sellers update');toast('Seller save hoyeche');ownerHome()}
 function ownerApi(){openModal(`<h3>🔑 App Connect / API Key</h3><p class="muted">Content/settings auto update er jonno. Notun feature er jonno notun file upload lagbe.</p>
  <p>Config Version: <b>v${extra.configVersion}</b></p><p>API Key: <b>${extra.apiKey?esc(extra.apiKey.slice(0,12))+'••••••':'banano hoy ni'}</b></p>
- <button onclick="extra.apiKey='sh_live_'+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);bumpConfig();saveExtra();alert('Notun API key banano hoyeche. Kauke dio na.');ownerApi()">Generate / Regenerate Key</button>`)}
+ <button onclick="extra.apiKey='sh_live_'+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);bumpConfig();saveExtra();toast('Notun API key banano hoyeche. Kauke dio na.');ownerApi()">Generate / Regenerate Key</button>`)}
 function ownerLogin(){const c=extra.loginConnect||{};
  openModal(`<h3>🔐 Login Connect</h3><p class="muted">Google: Supabase Authentication > Providers > Google e Client ID/Secret bosiye Enable koro. Secret key/password chat e dio na, ekhaneo na.</p>
  <label><input type="checkbox" id="lcGoogleOn" ${c.googleOn!==false?'checked':''} style="width:auto"> Google / Gmail login on</label>
