@@ -430,6 +430,33 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 .micglass .micdot{fill:#87aebd}
 .seat.host.empty .micglass{width:37px;height:37px}
 .seat small{color:#f4fafc;text-shadow:0 1px 4px #000c}
+
+/* Original Ludo */
+.ludoBg{background:radial-gradient(circle at 50% 0,#fff59d66,transparent 38%),linear-gradient(170deg,#123a8c,#4a148c 55%,#12002f)}
+.ludoPlayers{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+.ludoPlayer{border:2px solid #ffffff66;border-radius:13px;padding:6px 3px;text-align:center;font-size:11px;font-weight:900;background:#0007;min-width:0}
+.ludoPlayer b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ludoPlayer small{opacity:.9}.ludoPlayer.turn{outline:3px solid #fff;box-shadow:0 0 18px #ffd600;transform:translateY(-2px)}
+.ludoPlayer.red{color:#ffcdd2}.ludoPlayer.green{color:#c8e6c9}.ludoPlayer.yellow{color:#fff9c4}.ludoPlayer.blue{color:#bbdefb}
+.ludoBoardWrap{position:relative;width:min(100%,58vh,440px);margin:7px auto;background:#fff;padding:5px;border-radius:14px;box-shadow:0 14px 34px #000a,inset 0 0 0 3px #263238}
+.ludoBoard{display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(15,1fr);aspect-ratio:1;background:#fff;border:2px solid #263238;overflow:hidden}
+.ludoCell{position:relative;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0;background:#fff;border:.5px solid #90a4ae;min-width:0;min-height:0;font-size:clamp(7px,2.4vw,12px);line-height:1;color:#37474f}
+.ludoCell.yardRed{background:#ef5350}.ludoCell.yardGreen{background:#66bb6a}.ludoCell.yardYellow{background:#ffee58}.ludoCell.yardBlue{background:#42a5f5}
+.ludoCell.yardInner{background:#fff}.ludoCell.homeRed,.ludoCell.startRed{background:#ef9a9a}.ludoCell.homeGreen,.ludoCell.startGreen{background:#a5d6a7}.ludoCell.homeYellow,.ludoCell.startYellow{background:#fff59d}.ludoCell.homeBlue,.ludoCell.startBlue{background:#90caf9}
+.ludoCell.centerRed{background:#ef5350}.ludoCell.centerGreen{background:#66bb6a}.ludoCell.centerYellow{background:#ffee58}.ludoCell.centerBlue{background:#42a5f5}
+.ludoHomeLabel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;background:#fff;color:#263238;border:2px solid #263238;border-radius:50%;width:13%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:clamp(8px,2.7vw,13px);font-weight:1000;pointer-events:none}
+.ludoToken{position:relative;z-index:4;width:72%;max-width:25px;aspect-ratio:1;border-radius:50% 50% 50% 8%;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 5px #0009,inset 0 -4px 6px #0005,inset 0 3px 4px #fff9;display:flex;align-items:center;justify-content:center;padding:0;margin:0;cursor:default}
+.ludoToken i{transform:rotate(45deg);font-style:normal;color:#fff;font-size:clamp(7px,2.3vw,11px);font-weight:1000;text-shadow:0 1px 2px #000}
+.ludoToken.red{background:radial-gradient(circle at 35% 28%,#ffcdd2,#e53935 58%,#8e0000)}.ludoToken.green{background:radial-gradient(circle at 35% 28%,#c8e6c9,#43a047 58%,#1b5e20)}.ludoToken.yellow{background:radial-gradient(circle at 35% 28%,#fffde7,#fdd835 58%,#f57f17)}.ludoToken.blue{background:radial-gradient(circle at 35% 28%,#bbdefb,#1e88e5 58%,#0d47a1)}
+.ludoToken.movable{cursor:pointer;animation:ludoPulse .55s ease-in-out infinite alternate;outline:3px solid #00ffcc;z-index:8}
+@keyframes ludoPulse{to{transform:rotate(-45deg) scale(1.28);box-shadow:0 0 0 5px #00ffcc66,0 0 20px #00ffcc}}
+.ludoCell.many .ludoToken{width:46%}
+.ludoControls{display:flex;align-items:center;justify-content:center;gap:12px;margin:9px 0 4px}
+.ludoDice{width:64px;height:64px;border-radius:16px;background:linear-gradient(145deg,#fff,#cfd8dc);color:#263238;display:flex;align-items:center;justify-content:center;font-size:52px;line-height:1;box-shadow:0 7px 0 #607d8b,0 12px 22px #0008;border:3px solid #fff}
+.ludoDice.rolling{animation:ludoShake .12s linear infinite}@keyframes ludoShake{25%{transform:rotate(7deg)}75%{transform:rotate(-7deg)}}
+.ludoMsg{text-align:center;font-weight:1000;color:#fff59d;text-shadow:0 2px 8px #000;min-height:42px;margin:5px 2px}
+.ludoRules{font-size:12px;text-align:center;color:#e1f5fe;margin:6px 0}
+@media(max-width:420px){.ludoPlayers{gap:4px}.ludoPlayer{font-size:10px;padding:5px 1px}.ludoDice{width:56px;height:56px;font-size:46px}}
 </style></head><body class="login-mode">
 <div id="globalBanner"><div style="flex:1" id="bannerText"></div><button onclick="bannerGo()">Go</button><button onclick="hideBanner()">×</button></div>
 <div id="toast"></div>
@@ -473,7 +500,7 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 <div class="short" onclick="openFamily()"><span>👨‍👩‍👧</span>Family<small>Your family</small></div>
 <div class="short" onclick="openCP()"><span>💞</span>CP / Friend<small>Make friends</small></div>
 </div>
-<div class="gamesbanner" onclick="openGamesPanel()"><span style="font-size:34px">🎮</span><div class="grow"><b>Lucky Games</b><br><small>Greedy Baby game khelo</small></div><button>Play ›</button></div>
+<div class="gamesbanner" onclick="openGamesPanel()"><span style="font-size:34px">🎮</span><div class="grow"><b>Lucky Games</b><br><small>Greedy Baby · Ludo game khelo</small></div><button>Play ›</button></div>
 <div class="cats" id="roomCats"></div>
 <input id="searchBox" placeholder="🔍 Room name / Room ID search" oninput="renderRooms()">
 <div id="mineBox" style="display:none"></div>
@@ -1030,7 +1057,7 @@ async function saveRoomSettings(){const name=document.getElementById('rsName').v
  document.getElementById('roomAnnounce2').textContent=ann;applyRoomTheme();renderSeats();closeModal();toast('Room settings save hoyeche')}
 async function muteAll(mute){await db.from('seats').update({muted:mute}).eq('room_id',room.id);closeModal();refreshSeats();toast(mute?'Sob seat mute':'Sob seat unmute')}
 function morePanel(){openModal(`<h3>▦ More</h3><div class="grid">
- ${[['🎮','Games','openGamesPanel()'],['🎁','Gift','openGifts()'],['🧧','Lucky Bag','openLuckyBag()'],['✨','Effects','effectsPreview()'],['🎵','Music','musicPanel()'],['🛍️','Shop','openStore()'],['👕','Outfit','openMyItems()'],['🏆','Contribution','openContribution()'],['🚀','Rocket','rocketPanel()'],['⚙️','Settings','roomSettings()'],['↗','Share','shareRoom()'],['🔊','Sound Test','soundTest()']].map(x=>`<div class="tile" onclick="${x[2]}"><span>${x[0]}</span>${x[1]}</div>`).join('')}
+ ${[['🎮','Games','openGamesPanel()'],['🎲','Ludo','openGame(\'ludo\',\'Ludo\')'],['🎁','Gift','openGifts()'],['🧧','Lucky Bag','openLuckyBag()'],['✨','Effects','effectsPreview()'],['🎵','Music','musicPanel()'],['🛍️','Shop','openStore()'],['👕','Outfit','openMyItems()'],['🏆','Contribution','openContribution()'],['🚀','Rocket','rocketPanel()'],['⚙️','Settings','roomSettings()'],['↗','Share','shareRoom()'],['🔊','Sound Test','soundTest()']].map(x=>`<div class="tile" onclick="${x[2]}"><span>${x[0]}</span>${x[1]}</div>`).join('')}
  </div>`)}
 function musicPanel(){openModal('<h3>🎵 Music</h3><p class="muted">Room music test system.</p>'+['🎹 Piano','🎸 Guitar','🥁 Beat','🎻 Violin'].map(m=>`<button class="alt" onclick="roomSay('🎵 ${m} bajche');closeModal()">${m}</button>`).join(''))}
 function effectsPreview(){openModal(`<h3>✨ Effects Preview</h3><p class="muted">Coin chara effect dekho.</p>
@@ -1125,16 +1152,17 @@ async function dropBag(a){if(!await spend(a))return;addContrib(a,'Lucky Bag');
    openModal(`<div class="profileSheet"><div style="font-size:70px">🧧</div><h3>You got</h3><h1 class="coin">🪙 ${fmt(win)}</h1><p>TOP1 ${esc(me.name)} · TOP2 —</p></div>`)}},900)}
 function bagRecord(){openModal('<h3>🧧 Lucky Bag Record</h3>'+(extra.bagRecord.slice().reverse().map(r=>`<div class="menurow">🧧 Lucky Bag<em>🪙 ${fmt(r.amount)}</em></div>`).join('')||'<p class="muted">Record nai.</p>'))}
 // ===== Games: main-app colorful systems =====
-const GAME_LIST=[['🍎','GreedyBaby','greedy'],['🍓','LuckyFruit','fruit'],['7️⃣','Lucky77 Pro','slot'],['🎡','GiftWheel','wheel'],['🚀','CrashRocket','crash'],['⭐','Greedy Star','greedy'],['💎','Super Gems','gems'],['🎰','Original 777','slot'],['🏆','MegaJackpot','slot'],['🐉','DragonVSTiger','dvt'],['🍀','Lucky777','slot'],['👑','SVIPGreedy','greedy'],['🃏','Teen Patti','cards'],['🌾','GreedyFarm','greedy'],['🍇','CrazyFruit','fruit'],['🎣','Fishing','fish'],['🔮','CrazyGems','gems'],['🏛️','GateOfOlympus','gems'],['🏮','FortuneLamp','wheel'],['🥇','LuckyWinnerPro','wheel'],['💰','GreedyTreasure','greedy'],['🍯','FortunePot','wheel'],['🚀','Rocket','crash'],['🎲','Dice','dice'],['🐲','Dragon Tiger','dvt'],['🎡','Party Wheel','wheel'],['🎲','Ludo PK','dice']];
-/* Ekhon sudhu Greedy Baby dekhabe. Baki game-er code niche lukano ache;
+const GAME_LIST=[['🍎','GreedyBaby','greedy'],['🍓','LuckyFruit','fruit'],['7️⃣','Lucky77 Pro','slot'],['🎡','GiftWheel','wheel'],['🚀','CrashRocket','crash'],['⭐','Greedy Star','greedy'],['💎','Super Gems','gems'],['🎰','Original 777','slot'],['🏆','MegaJackpot','slot'],['🐉','DragonVSTiger','dvt'],['🍀','Lucky777','slot'],['👑','SVIPGreedy','greedy'],['🃏','Teen Patti','cards'],['🌾','GreedyFarm','greedy'],['🍇','CrazyFruit','fruit'],['🎣','Fishing','fish'],['🔮','CrazyGems','gems'],['🏛️','GateOfOlympus','gems'],['🏮','FortuneLamp','wheel'],['🥇','LuckyWinnerPro','wheel'],['💰','GreedyTreasure','greedy'],['🍯','FortunePot','wheel'],['🚀','Rocket','crash'],['🎲','Dice','dice'],['🐲','Dragon Tiger','dvt'],['🎡','Party Wheel','wheel'],['🎲','Ludo','ludo']];
+/* Ekhon Greedy Baby + Ludo dekhabe. Baki game-er code niche lukano ache;
    pore user ekta ekta kore bolle sei game-er nam ei list-e add korlei panel-e ashbe. */
-const VISIBLE_GAMES=['GreedyBaby'];
+const VISIBLE_GAMES=['GreedyBaby','Ludo'];
+let ludoTimer=null,ludoRollTimer=null;
 let bet=10000,selectedFood=0,gameBusy=false,currentGame='greedy',currentGameName='GreedyBaby',gameHistory=[],gameTimer=null,crashState=null,autoOn=false,wheelRot=0;
 const FOODS=[['🍎','Apple',5],['🍋','Lemon',5],['🍓','Strawberry',5],['🥭','Mango',5],['🐟','Fish',10],['🍔','Burger',15],['🍕','Pizza',25],['🍗','Chicken',45]];
 const FRUITS=[['🍊','Orange',5],['🍋','Lemon',5],['🍇','Grapes',5],['🍒','Cherry',5],['🍓','Strawberry',45],['🥭','Mango',25],['🍉','Watermelon',15],['🍎','Apple',10]];
 const TILE_COLORS=['linear-gradient(150deg,#7b2ff7,#d81b60)','linear-gradient(150deg,#00897b,#00c853)','linear-gradient(150deg,#c2185b,#ff7a00)','linear-gradient(150deg,#1565c0,#00b0ff)','linear-gradient(150deg,#283593,#7b2ff7)','linear-gradient(150deg,#f9a825,#ef6c00)','linear-gradient(150deg,#00695c,#64d8ff)','linear-gradient(150deg,#880e4f,#f107a3)'];
 function gameCfg(name){return (extra.gameCfg&&extra.gameCfg[name])||{}}
-function clearGameTimer(){if(gameTimer){clearInterval(gameTimer);gameTimer=null}}
+function clearGameTimer(){if(gameTimer){clearInterval(gameTimer);gameTimer=null}if(typeof ludoTimer!=='undefined'&&ludoTimer){clearTimeout(ludoTimer);ludoTimer=null}if(typeof ludoRollTimer!=='undefined'&&ludoRollTimer){clearInterval(ludoRollTimer);ludoRollTimer=null}}
 function topWins(){return (extra.gameTop||[]).slice().sort((a,b)=>b.prize-a.prize).slice(0,3)}
 function podiumHtml(){const t=topWins();const medal=['🥇 Top1','🥈 Top2','🥉 Top3'];
  return `<div class="podium">${[0,1,2].map(i=>`<span>${medal[i]} ${t[i]?esc(t[i].name)+' · 🪙 '+fmt(t[i].prize):'—'}</span>`).join('')}</div>`}
@@ -1157,8 +1185,8 @@ function openGamesPanel(){clearGameTimer();gameBusy=false;
  openModal(`<div class="gameSheet gamesHome"><h3>🎮 Lucky Games</h3>
  <div class="gameTop"><span class="gamePill coinNow">🪙 ${fmt(me.coins)}</span><span class="gamePill">TODAY'S WIN 🪙 ${fmt(extra.todayWin||0)}</span><span class="gamePill">আজ খেলা ${extra.gamesToday||0}টি</span></div>
  ${podiumHtml()}
- <div class="gameTiles" ${visible.length===1?'style="grid-template-columns:minmax(150px,230px);justify-content:center"':''}>${visible.map(([g,i])=>{const c=gameCfg(g[1]);const isGreedy=g[1]==='GreedyBaby';const nm=isGreedy?'GreedyBaby':(c.name||g[1]);const off=!isGreedy&&c.on===false;
-  return `<div class="gameTile ${off?'off':''}" ${visible.length===1?'style="min-height:118px;font-size:16px;background:'+(c.color?esc(c.color):TILE_COLORS[i%TILE_COLORS.length])+'"':`style="background:${c.color?esc(c.color):TILE_COLORS[i%TILE_COLORS.length]}"`} onclick="${off?"alert('Game bondho ache')":'openGameByIndex('+i+')'}"><span>${g[0]}</span>${esc(nm)}</div>`}).join('')}</div></div>`)}
+ <div class="gameTiles" style="grid-template-columns:repeat(${Math.min(visible.length,2)},minmax(130px,1fr));justify-content:center">${visible.map(([g,i])=>{const c=gameCfg(g[1]);const isGreedy=g[1]==='GreedyBaby';const nm=isGreedy?'GreedyBaby':(c.name||g[1]);const off=!isGreedy&&c.on===false;
+  return `<div class="gameTile ${off?'off':''}" style="min-height:118px;font-size:16px;background:${c.color?esc(c.color):TILE_COLORS[i%TILE_COLORS.length]}"  onclick="${off?"alert('Game bondho ache')":'openGameByIndex('+i+')'}"><span>${g[0]}</span>${esc(nm)}</div>`}).join('')}</div></div>`)}
 function openGameByIndex(i){const g=GAME_LIST[i];if(!VISIBLE_GAMES.includes(g[1]))return;openGame(g[2],g[1]==='GreedyBaby'?'GreedyBaby':(gameCfg(g[1]).name||g[1]))}
 function roundPhase(){const t=Math.floor(Date.now()/1000)%45;
  if(t<30)return{label:'Bet Time',left:30-t};if(t<36)return{label:'Spin Time',left:36-t};return{label:'Show Time',left:45-t}}
@@ -1325,10 +1353,96 @@ function openGreedyInfo(){clearGameTimer();const info=greedyInfo();
  <button class="gold" onclick="openGame(currentGame,currentGameName)">← Greedy গেমে ফিরো</button></div>`)}
 function startGreedyClock(){clearGameTimer();greedyLastPhase='';settleStaleGreedy().finally(()=>{if(!document.getElementById('greedyBody'))return;greedyTick();gameTimer=setInterval(greedyTick,120)})}
 
+// ===== Original Ludo: 4 players, human + 3 computer =====
+const LUDO_COLORS=['red','green','yellow','blue'];
+const LUDO_NAMES=['Red','Green','Yellow','Blue'];
+const LUDO_START=[0,13,26,39];
+const LUDO_SAFE=[0,8,13,21,26,34,39,47];
+let ludoState=null;
+function ludoTrack(){const a=[];for(let c=1;c<=5;c++)a.push([6,c]);for(let r=5;r>=0;r--)a.push([r,6]);a.push([0,7]);for(let r=0;r<=5;r++)a.push([r,8]);for(let c=9;c<=14;c++)a.push([6,c]);a.push([7,14]);for(let c=14;c>=9;c--)a.push([8,c]);for(let r=9;r<=14;r++)a.push([r,8]);a.push([14,7]);for(let r=14;r>=9;r--)a.push([r,6]);for(let c=5;c>=0;c--)a.push([8,c]);a.push([7,0],[6,0]);return a}
+const LUDO_TRACK=ludoTrack();
+function newLudoState(){return{tokens:[[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1]],turn:0,dice:0,rolled:false,moving:false,winner:-1,rewarded:false,sixStreak:0,msg:'তোমার turn — Dice চাপো। 6 পেলে ঘর থেকে গুটি বের হবে।'}}
+function validLudoState(x){return x&&Array.isArray(x.tokens)&&x.tokens.length===4&&x.tokens.every(r=>Array.isArray(r)&&r.length===4&&r.every(v=>Number.isInteger(v)&&v>=-1&&v<=56))&&x.turn>=0&&x.turn<4}
+function loadLudo(){if(validLudoState(ludoState))return ludoState;if(validLudoState(extra.ludoState)){ludoState=extra.ludoState;ludoState.moving=false;return ludoState}ludoState=newLudoState();saveLudo();return ludoState}
+function saveLudo(){if(ludoState){extra.ludoState=ludoState;saveExtra()}}
+function resetLudo(){clearGameTimer();ludoState=newLudoState();extra.gamesToday=(extra.gamesToday||0)+1;saveLudo();renderLudo();toast('নতুন Ludo game শুরু')}
+function ludoPlayerName(p){return p===0?(me.name||'You'):LUDO_NAMES[p]+' Bot'}
+function ludoGlobal(p,progress){return progress>=0&&progress<=50?(LUDO_START[p]+progress)%52:-1}
+function ludoCoord(p,ti,progress){
+ if(progress<0){const base=[[1,1],[1,10],[10,10],[10,1]][p],off=[[0,0],[0,2],[2,0],[2,2]][ti];return[base[0]+off[0],base[1]+off[1]]}
+ if(progress<=50)return LUDO_TRACK[ludoGlobal(p,progress)];
+ if(progress<=55){const n=progress-51;return[[7,1+n],[1+n,7],[7,13-n],[13-n,7]][p]}
+ return[[7,6],[6,7],[7,8],[8,7]][p]}
+function ludoMovable(p,dice){const st=loadLudo();return st.tokens[p].map((v,i)=>({v,i})).filter(x=>(x.v<0&&dice===6)||(x.v>=0&&x.v<56&&x.v+dice<=56)).map(x=>x.i)}
+function ludoCellClass(r,c){
+ if(r>=6&&r<=8&&c>=6&&c<=8){if(r===6&&c===7)return'centerGreen';if(r===7&&c===8)return'centerYellow';if(r===8&&c===7)return'centerBlue';if(r===7&&c===6)return'centerRed';return r<7?(c<7?'centerRed':'centerGreen'):(c<7?'centerBlue':'centerYellow')}
+ const yard=r<6&&c<6?0:r<6&&c>8?1:r>8&&c>8?2:r>8&&c<6?3:-1;
+ if(yard>=0){const inner=(yard===0&&r>=1&&r<=4&&c>=1&&c<=4)||(yard===1&&r>=1&&r<=4&&c>=10&&c<=13)||(yard===2&&r>=10&&r<=13&&c>=10&&c<=13)||(yard===3&&r>=10&&r<=13&&c>=1&&c<=4);return inner?'yardInner':'yard'+LUDO_NAMES[yard]}
+ if(r===7&&c>=1&&c<=5)return'homeRed';if(c===7&&r>=1&&r<=5)return'homeGreen';if(r===7&&c>=9&&c<=13)return'homeYellow';if(c===7&&r>=9&&r<=13)return'homeBlue';
+ const gi=LUDO_TRACK.findIndex(x=>x[0]===r&&x[1]===c);const si=LUDO_START.indexOf(gi);if(si>=0)return'start'+LUDO_NAMES[si];return''}
+function ludoBoardHtml(){const st=loadLudo(),movable=st.turn===0&&st.rolled&&!st.moving&&st.winner<0?ludoMovable(0,st.dice):[];
+ const at={};st.tokens.forEach((row,p)=>row.forEach((v,ti)=>{const co=ludoCoord(p,ti,v),k=co[0]+','+co[1];(at[k]=at[k]||[]).push({p,ti,v})}));
+ let cells='';
+ for(let r=0;r<15;r++)for(let c=0;c<15;c++){const list=at[r+','+c]||[],gi=LUDO_TRACK.findIndex(x=>x[0]===r&&x[1]===c);
+  const mark=LUDO_SAFE.includes(gi)?'★':(r===7&&c===7?'':(r===6&&c===1?'➤':r===1&&c===8?'➤':r===8&&c===13?'➤':r===13&&c===6?'➤':''));
+  cells+=`<div class="ludoCell ${ludoCellClass(r,c)} ${list.length>1?'many':''}">${list.length?'':mark}${list.map(t=>`<button aria-label="${LUDO_NAMES[t.p]} token ${t.ti+1}" class="ludoToken ${LUDO_COLORS[t.p]} ${t.p===0&&movable.includes(t.ti)?'movable':''}" ${t.p===0&&movable.includes(t.ti)?`onclick="moveLudoToken(${t.ti})"`:''}><i>${t.ti+1}</i></button>`).join('')}</div>`}
+ return `<div class="ludoBoardWrap"><div class="ludoBoard">${cells}</div><div class="ludoHomeLabel">HOME</div></div>`}
+function ludoHtml(){const st=loadLudo(),faces=['⚀','⚁','⚂','⚃','⚄','⚅'];
+ return `<div class="ludoPlayers">${[0,1,2,3].map(p=>`<div class="ludoPlayer ${LUDO_COLORS[p]} ${st.turn===p&&st.winner<0?'turn':''}"><b>${p===0?'🔴':p===1?'🟢':p===2?'🟡':'🔵'} ${esc(ludoPlayerName(p))}</b><small>Home ${st.tokens[p].filter(v=>v===56).length}/4</small></div>`).join('')}</div>
+ ${ludoBoardHtml()}
+ <div class="ludoMsg" id="ludoMsg">${esc(st.msg||'')}</div>
+ <div class="ludoControls"><div class="ludoDice" id="ludoDice">${st.dice?faces[st.dice-1]:'🎲'}</div>
+ <button class="gold" id="ludoRollBtn" onclick="rollLudo()" ${st.turn!==0||st.rolled||st.moving||st.winner>=0?'disabled':''}>🎲 Dice চাপো</button>
+ <button class="alt" onclick="resetLudo()">↻ New Game</button></div>
+ <p class="ludoRules">6 পেলে গুটি বের হবে ও আবার turn · ★ safe ঘর · অন্য গুটি ধরলে সে ঘরে ফিরবে · ঠিক সংখ্যায় HOME</p>
+ <button class="alt" onclick="openGamesPanel()">← Games</button>`}
+function renderLudo(){const e=document.getElementById('ludoBody');if(e)e.innerHTML=ludoHtml()}
+function scheduleLudoAI(delay){clearTimeout(ludoTimer);ludoTimer=setTimeout(()=>{const st=loadLudo();if(!document.getElementById('ludoBody')||st.winner>=0||st.moving)return;if(st.turn!==0)rollLudo()},delay||650)}
+function ludoNextTurn(extraTurn,note){const st=loadLudo();st.rolled=false;st.dice=0;st.moving=false;
+ if(st.winner>=0){saveLudo();renderLudo();return}
+ if(!extraTurn){st.turn=(st.turn+1)%4;st.sixStreak=0}
+ st.msg=(note?note+' ':'')+(st.turn===0?'তোমার turn — Dice চাপো।':ludoPlayerName(st.turn)+'-এর turn…');
+ saveLudo();renderLudo();if(st.turn!==0)scheduleLudoAI(700)}
+function rollLudo(){const st=loadLudo();if(st.moving||st.rolled||st.winner>=0||!document.getElementById('ludoBody'))return;
+ st.moving=true;st.msg=ludoPlayerName(st.turn)+' dice ঘুরাচ্ছে…';renderLudo();
+ const faces=['⚀','⚁','⚂','⚃','⚄','⚅'];let n=0;clearInterval(ludoRollTimer);
+ ludoRollTimer=setInterval(()=>{const d=document.getElementById('ludoDice');if(d){d.textContent=faces[Math.floor(Math.random()*6)];d.classList.add('rolling')}
+  if(++n<8)return;clearInterval(ludoRollTimer);ludoRollTimer=null;
+  st.dice=1+Math.floor(Math.random()*6);st.rolled=true;st.moving=false;
+  st.sixStreak=st.dice===6?st.sixStreak+1:0;
+  const moves=ludoMovable(st.turn,st.dice);
+  if(st.sixStreak>=3){st.msg='পরপর তিনবার 6! এই turn বাতিল।';saveLudo();renderLudo();ludoTimer=setTimeout(()=>ludoNextTurn(false),900);return}
+  if(!moves.length){st.msg=ludoPlayerName(st.turn)+' '+st.dice+' পেলো, কিন্তু চাল দেওয়ার গুটি নেই।';saveLudo();renderLudo();ludoTimer=setTimeout(()=>ludoNextTurn(false),900);return}
+  st.msg=ludoPlayerName(st.turn)+' '+st.dice+' পেলো। '+(st.turn===0?'জ্বলজ্বলে গুটিতে touch করো।':'গুটি চালছে…');
+  saveLudo();renderLudo();
+  if(st.turn!==0)ludoTimer=setTimeout(()=>moveLudoToken(ludoChooseAI(st.turn,st.dice)),650)},75)}
+function ludoChooseAI(p,dice){const st=loadLudo(),moves=ludoMovable(p,dice);let best=moves[0],score=-999;
+ moves.forEach(ti=>{const from=st.tokens[p][ti],to=from<0?0:from+dice;let sc=to;
+  if(from<0)sc+=45;if(to===56)sc+=100;if(to>=51)sc+=35;
+  const g=ludoGlobal(p,to);if(g>=0&&LUDO_SAFE.includes(g))sc+=28;
+  if(g>=0&&!LUDO_SAFE.includes(g))st.tokens.forEach((row,op)=>{if(op!==p)row.forEach(v=>{if(ludoGlobal(op,v)===g)sc+=80})});
+  if(sc>score){score=sc;best=ti}});return best}
+async function moveLudoToken(ti){const st=loadLudo(),p=st.turn;
+ if(st.moving||!st.rolled||st.winner>=0||!ludoMovable(p,st.dice).includes(ti))return;
+ st.moving=true;const dice=st.dice,from=st.tokens[p][ti];let captured=0;
+ if(from<0){st.tokens[p][ti]=0;st.msg=ludoPlayerName(p)+'-এর গুটি বের হলো!';saveLudo();renderLudo();await new Promise(r=>setTimeout(r,380))}
+ else{for(let step=1;step<=dice;step++){st.tokens[p][ti]=from+step;saveLudo();renderLudo();await new Promise(r=>setTimeout(r,190));if(!document.getElementById('ludoBody')){st.moving=false;saveLudo();return}}}
+ const to=st.tokens[p][ti],g=ludoGlobal(p,to);
+ if(g>=0&&!LUDO_SAFE.includes(g)){st.tokens.forEach((row,op)=>{if(op!==p)row.forEach((v,oi)=>{if(ludoGlobal(op,v)===g){row[oi]=-1;captured++}})})}
+ const reachedHome=to===56;
+ if(st.tokens[p].every(v=>v===56)){st.winner=p;st.moving=false;st.rolled=false;
+  st.msg='🏆 '+ludoPlayerName(p)+' Ludo জিতেছে!';
+  if(p===0&&!st.rewarded){st.rewarded=true;extra.prevWinner='🎲 Ludo';extra.gameTop=extra.gameTop||[];extra.gameTop.push({name:me.name,prize:10000});extra.gameTop=extra.gameTop.slice(-30);saveLudo();await earn(10000);floatCoin(10000,true);if(room)roomSay('🎲 Ludo game jitechi! 🏆')}
+  saveLudo();renderLudo();return}
+ const extraTurn=dice===6||captured>0||reachedHome;
+ const note=captured?'⚔️ '+ludoPlayerName(p)+' '+captured+'টা গুটি ধরেছে!':reachedHome?'🏠 একটা গুটি HOME পৌঁছেছে!':dice===6?'🎲 6 পেয়েছে, আবার turn!':'';
+ ludoNextTurn(extraTurn,note)}
+
 function openGame(kind,name){clearGameTimer();currentGame=kind;currentGameName=name;
  if(!chipList().includes(bet))bet=chipList()[kind==='slot'?1:0]||10000;
  let cls='gemsBg',icon='🎮',body='';
- if(kind==='greedy'){cls='greedyBg';icon='🐱';if(!GREEDY_CHIPS.includes(bet))bet=100;body='<div id="greedyBody">'+greedyHtml()+'</div>'}
+ if(kind==='ludo'){cls='ludoBg';icon='🎲';loadLudo();body='<div id="ludoBody">'+ludoHtml()+'</div>'}
+ else if(kind==='greedy'){cls='greedyBg';icon='🐱';if(!GREEDY_CHIPS.includes(bet))bet=100;body='<div id="greedyBody">'+greedyHtml()+'</div>'}
  else if(kind==='fruit'){cls='fruitBg';icon='🍓';body=wheelHtml(kind)}
  else if(kind==='slot'){cls='slotBg';icon='7️⃣';body=slotHtml()}
  else if(kind==='crash'){cls='crashBg';icon='🚀';body=`${chipsHtml()}<div class="gameStage"><div class="stageBig" id="crashRocket">🚀</div><div class="stageMult" id="crashBox">1.00x</div><p class="gameNote">Rocket uthbe, crash howar age Collect koro</p></div><div class="resultBanner" id="resultBanner"></div><div class="row"><button class="gold" id="crashBtn" onclick="playCrash()">Place Bet & Fly</button><button class="purple" id="collectBtn" onclick="collectCrash()" disabled>Collect</button></div>`}
@@ -1337,8 +1451,8 @@ function openGame(kind,name){clearGameTimer();currentGame=kind;currentGameName=n
  else if(kind==='wheel'){cls='wheelGameBg';icon='🎡';body=`${chipsHtml()}<div class="gameStage"><div class="spinWheel" id="giftWheel" style="transform:rotate(${wheelRot}deg)">🎁</div></div><div class="resultBanner" id="resultBanner"></div><button class="gold" onclick="playGiftWheel()">🎡 Spin Wheel</button>`}
  else{const icons={gems:'💎',cards:'🃏',fish:'🐠'};icon=icons[kind]||'🎮';
   body=`${chipsHtml()}<div class="gameStage"><div class="stageBig" id="genBox">${icon}</div><p class="gameNote">${esc(name)} · Win hole bet er 2x-10x coin</p></div><div class="resultBanner" id="resultBanner"></div><button class="gold" onclick="playGeneric()">▶ Play · 🪙 ${fmt(bet)}</button>`}
- openModal(`<div class="gameSheet ${cls}" id="gameSheet">${gameHead(icon)}${body}${kind==='greedy'?'':gameFoot()}</div>`);
- if(kind==='greedy')startGreedyClock();else if(kind==='fruit')startRoundClock()}
+ openModal(`<div class="gameSheet ${cls}" id="gameSheet">${kind==='ludo'?'<h3>🎲 Ludo</h3><div class="gameTop"><span class="gamePill coinNow" id="gameCoins">🪙 '+fmt(me.coins)+'</span><span class="gamePill">4 Players</span></div>':gameHead(icon)}${body}${kind==='greedy'||kind==='ludo'?'':gameFoot()}</div>`);
+ if(kind==='greedy')startGreedyClock();else if(kind==='fruit')startRoundClock();else if(kind==='ludo'){const st=loadLudo();if(st.turn!==0&&st.winner<0)scheduleLudoAI(700)}}
 function floatCoin(amount,plus){const s=document.getElementById('gameSheet');if(!s)return;
  const e=document.createElement('div');e.className='floatCoin '+(plus?'plus':'minus');
  e.textContent=(plus?'+':'−')+'🪙 '+fmt(amount);s.appendChild(e);setTimeout(()=>e.remove(),1250);
