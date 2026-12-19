@@ -864,7 +864,7 @@ body.homeSwiping #page-home{cursor:grabbing;transition:none!important}
 body.homeSwiping #page-home,body.homeSwiping #homeHeader{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #homeHeader .headtabs button{transition:transform .18s ease,color .18s ease,opacity .18s ease}
 #homeHeader .headtabs button.swipeTarget{color:#fff;opacity:1;transform:scale(1.1);text-shadow:0 2px 10px #ffffff88}
-#audios{position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none;overflow:hidden;z-index:1}#audios audio{width:2px;height:2px;display:block}.speakerBtn.needtap{outline:3px solid #22c55e;outline-offset:2px}</style></head><body class="login-mode page-home">
+#audios{position:fixed;left:0;bottom:0;width:160px;height:40px;opacity:.01;pointer-events:none;overflow:hidden;z-index:1}#audios audio{width:160px;height:40px;display:block}.speakerBtn.needtap{outline:3px solid #22c55e;outline-offset:2px}</style></head><body class="login-mode page-home">
 <div id="globalBanner"><div style="flex:1" id="bannerText"></div><button onclick="bannerGo()">Go</button><button onclick="hideBanner()">×</button></div>
 <div id="grantBanner"><div class="gIcon" id="grantIcon">🎁</div><div style="flex:1" id="grantText"></div><button onclick="hideGrantBanner()">OK</button></div>
 <div id="toast"></div>
@@ -2554,20 +2554,25 @@ function newVoiceSession(){voiceSession=Math.random().toString(36).slice(2)+Date
 function ensureAudioCtx(){try{if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
  if(audioCtx.state==='suspended')audioCtx.resume()}catch(e){}return audioCtx}
 const remoteStreams={};
+let lastNativeSpeakerAt=0;
+function nativeLoudspeaker(on){try{const now=Date.now();if(on&&now-lastNativeSpeakerAt<1200)return;lastNativeSpeakerAt=now;
+ if(window.SHNative&&window.SHNative.setLoudspeaker)window.SHNative.setLoudspeaker(!!on)}catch(e){}}
 function playRemoteEl(a){if(!a||!a.isConnected)return;try{a.autoplay=true;a.playsInline=true;a.defaultMuted=false;a.volume=1;
+ if(a.setSinkId&&!a.dataset.sinkSet){a.dataset.sinkSet='1';a.setSinkId('').catch(()=>{})}
  if(!speakerOn){a.muted=true;return}
+ nativeLoudspeaker(true);
  a.muted=false;
- if(a.paused){const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{/* autoplay block: muted play diye chalu rakho, porer tap/interval e unmute hobe */
-   try{a.muted=true;const q=a.play();if(q&&q.catch)q.catch(()=>{})}catch(e){}
+ if(a.paused){const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{/* autoplay block: muted play diye decoder chalu rakho, porer tap/interval e unmute hobe */
+   try{a.muted=true;a.dataset.needUnmute='1';const q=a.play();if(q&&q.catch)q.catch(()=>{})}catch(e){}
    document.querySelectorAll('.speakerBtn').forEach(b=>b.classList.add('needtap'))})}
- else document.querySelectorAll('.speakerBtn').forEach(b=>b.classList.remove('needtap'))}catch(e){}}
+ else{a.dataset.needUnmute='';document.querySelectorAll('.speakerBtn').forEach(b=>b.classList.remove('needtap'))}}catch(e){}}
 function playAllRemote(){const els=[...document.querySelectorAll('#audios audio')];els.forEach(playRemoteEl);
  if(speakerOn&&els.every(a=>!a.paused&&!a.muted))
   document.querySelectorAll('.speakerBtn').forEach(b=>b.classList.remove('needtap'))}
 ['pointerdown','touchstart','touchend','mousedown','click','keydown'].forEach(ev=>document.addEventListener(ev,()=>{ensureAudioCtx();
  document.querySelectorAll('#audios audio').forEach(a=>{if(speakerOn){a.muted=false;a.volume=1;if(a.paused)a.play().catch(()=>{})}});
  playAllRemote()},{passive:true}));
-setInterval(()=>{if(room&&mySeat)playAllRemote()},1500);
+setInterval(()=>{if(room&&mySeat){nativeLoudspeaker(speakerOn);playAllRemote()}},1500);
 async function refreshPeerStats(){for(const [pid,pc] of Object.entries(peers)){try{const st=await pc.getStats();let bytes=0,path='',level=0;
  st.forEach(r=>{if(r.type==='inbound-rtp'&&(r.kind==='audio'||r.mediaType==='audio')){bytes+=Number(r.bytesReceived||0);if(typeof r.audioLevel==='number')level=Math.max(level,r.audioLevel)}
   if(r.type==='candidate-pair'&&(r.selected||r.nominated)&&r.state==='succeeded'){const lc=st.get(r.localCandidateId),rc=st.get(r.remoteCandidateId);
@@ -2635,7 +2640,7 @@ async function toggleMute(){ensureAudioCtx();
  muted=!muted;muteSyncUntil=Date.now()+4000;applyMuteState();
  try{await db.from('seats').update({muted}).eq('id',mySeat.id)}catch(e){}
 }
-function toggleSpeaker(){speakerOn=!speakerOn;ensureAudioCtx();updateVoiceButtons();playAllRemote();
+function toggleSpeaker(){speakerOn=!speakerOn;ensureAudioCtx();nativeLoudspeaker(speakerOn);updateVoiceButtons();playAllRemote();
  setVoiceNote()}
 function soundTest(){ensureAudioCtx();const vals=Object.entries(voiceStatus);
  openModal(`<h3>🔊 Sound Test</h3>
@@ -2660,14 +2665,14 @@ async function micTest(){const wasMuted=muted;muted=false;const ok=await startMi
  setTimeout(stopMicTest,8000)}
 function stopMicTest(){const a=document.getElementById('micTestAudio');if(a)a.srcObject=null;
  const el=document.getElementById('soundResult');if(el)el.textContent='Mic test bondho.'}
-async function remoteTest(){ensureAudioCtx();speakerOn=true;updateVoiceButtons();playAllRemote();let info=[];for(const [pid,pc] of Object.entries(peers)){let bytes=0;try{const st=await pc.getStats();st.forEach(r=>{if(r.type==='inbound-rtp'&&r.kind==='audio')bytes=r.bytesReceived||0})}catch(e){}peerBytes[pid]=bytes;info.push((profiles[pid]?.name||pid)+': '+pc.connectionState+'/'+pc.iceConnectionState+(peerPath[pid]?' · '+peerPath[pid]:'')+', bytesReceived '+bytes)}const el=document.getElementById('soundResult');if(el)el.textContent=info.length?info.join(' | '):'Ekhono peer nai — duijon seat e bosho.';syncPeers()}
+async function remoteTest(){ensureAudioCtx();speakerOn=true;nativeLoudspeaker(true);updateVoiceButtons();playAllRemote();try{const ctx=ensureAudioCtx();if(ctx){await ctx.resume();const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=880;g.gain.value=.12;o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.35)}}catch(e){}let info=[];for(const [pid,pc] of Object.entries(peers)){let bytes=0,level=0;try{const st=await pc.getStats();st.forEach(r=>{if(r.type==='inbound-rtp'&&(r.kind==='audio'||r.mediaType==='audio')){bytes=r.bytesReceived||0;level=r.audioLevel||0}})}catch(e){}peerBytes[pid]=bytes;const a=document.getElementById('audio-'+pid);info.push((profiles[pid]?.name||pid)+': '+pc.connectionState+'/'+pc.iceConnectionState+(peerPath[pid]?' · '+peerPath[pid]:'')+', bytesReceived '+bytes+', level '+Number(level).toFixed(3)+', playback '+(a?(a.paused?'paused':'playing')+'/'+(a.muted?'muted':'unmuted')+'/vol '+a.volume:'no audio element'))}const el=document.getElementById('soundResult');if(el)el.textContent=(info.length?info.join(' | '):'Ekhono peer nai — duijon seat e bosho.')+' · Beep shunle loudspeaker thik ache.';syncPeers()}
 function closePeer(pid){try{peers[pid]&&peers[pid].close()}catch(e){}
  delete peers[pid];delete peerMeta[pid];delete pendingIce[pid];delete remoteStreams[pid];delete voiceStatus[pid];delete peerBytes[pid];delete peerPath[pid];
  const a=document.getElementById('audio-'+pid);if(a){a.srcObject=null;a.remove()}}
 function stopVoice(){unsubscribeSeatRealtime();Object.keys(peers).forEach(closePeer);voiceStatus={};peerMeta={};pendingIce={};peerBytes={},peerCand={};peerPath={};
  levelTimers.forEach(clearInterval);levelTimers=[];speakingLevels={};if(typeof watchedLevels!=='undefined')watchedLevels.clear();document.querySelectorAll('.seat.speaking').forEach(e=>e.classList.remove('speaking'));
  if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null}
- stopMicTest();const box=document.getElementById('audios');if(box)box.innerHTML='';
+ stopMicTest();nativeLoudspeaker(false);const box=document.getElementById('audios');if(box)box.innerHTML='';
  updateVoiceButtons();setVoiceNote()}
 async function signal(to,type,data,session){if(!room||!me)return;
  try{const r=await db.from('voice_signals').insert({room_id:Number(room.id),sender_id:Number(me.id),receiver_id:Number(to),type,payload:{v:2,session:session||voiceSession,ts:Date.now(),data}});if(r.error){voiceStatus[to]='signal error: '+r.error.message;setVoiceNote()}}catch(e){voiceStatus[to]='signal error';setVoiceNote()}}
