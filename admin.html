@@ -390,7 +390,7 @@ function adminBanToggle(){const uid=Number(adminSelUser);if(!uid)return toast('A
  if(i>=0)extra.bannedUsers.splice(i,1);else extra.bannedUsers.push(uid);
  logAdmin((i>=0?'Unban':'Ban')+' user ID '+(100000+uid));bumpConfig();renderOwnerCoins()}
 async function ownerRooms(){openModal(adminHead('rooms')+'<h3>🏠 Room o Family</h3><p class="muted">Load hocche…</p>');await loadRooms();
- openModal(adminHead('rooms')+'<h3>🏠 Room o Family Control</h3>'+allRooms.map(r=>`<div class="adminCard"><b>🇧🇩 ${esc(r.name)}</b> <span class="badge">Room ID ${1100000+Number(r.id)}</span>
+ openModal(adminHead('rooms')+'<h3>🏠 Room o Family Control</h3>'+allRooms.map(r=>`<div class="adminCard"><b>🇧🇩 ${esc(r.name)}</b> <span class="badge">Room ID ${100000+Number(r.owner_id)}</span>
  <div class="muted">Host: ${esc(roomHosts[r.owner_id]||'SH User')} · Owner ID ${100000+Number(r.owner_id)} · 👤 ${roomCounts[r.id]||0}</div>
  <input id="rmN${r.id}" value="${esc(r.name)}"><input id="rmA${r.id}" value="${esc(r.announcement||'')}" placeholder="Announcement">
  <div class="row"><button onclick="adminSaveRoom(${r.id})">Save</button><button class="alt" onclick="window.open('./','_blank')">Room-e Jao</button><button class="danger" onclick="adminDeleteRoom(${r.id})">Delete</button></div></div>`).join('')
@@ -398,10 +398,10 @@ async function ownerRooms(){openModal(adminHead('rooms')+'<h3>🏠 Room o Family
 async function adminSaveRoom(id){const name=document.getElementById('rmN'+id).value.trim(),ann=document.getElementById('rmA'+id).value.trim();
  if(db){const r=await db.from('rooms').update({name,announcement:ann}).eq('id',id);if(r.error)return toast(r.error.message)}
  const room=allRooms.find(x=>x.id===id);if(room){room.name=name;room.announcement=ann}
- logAdmin('Room edit ID '+(1100000+id));bumpConfig();renderRooms();toast('Room save hoyeche');ownerRooms()}
+ logAdmin('Room edit ID '+(room?100000+Number(room.owner_id):id));bumpConfig();renderRooms();toast('Room save hoyeche');ownerRooms()}
 async function adminDeleteRoom(id){if(!await appConfirm('Room delete korba? Eita firano jabe na.'))return;
  if(db){const r=await db.from('rooms').delete().eq('id',id);if(r.error)return toast(r.error.message)}
- allRooms=allRooms.filter(x=>x.id!==id);logAdmin('Room delete ID '+(1100000+id));bumpConfig();renderRooms();ownerRooms()}
+ const delRoom=allRooms.find(x=>x.id===id);allRooms=allRooms.filter(x=>x.id!==id);logAdmin('Room delete ID '+(delRoom?100000+Number(delRoom.owner_id):id));bumpConfig();renderRooms();ownerRooms()}
 function ownerPackages(){const packs=extra.coinPackages||[];
  openModal(adminHead('packages')+`<h3>📦 Coin Packages</h3><label>Coin rate: koto coin = 1 BDT</label>
  <input id="pkRate" type="number" value="${extra.coinRate||1000}">
