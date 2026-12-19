@@ -2106,9 +2106,9 @@ function mergePayInto(cfg){if(!cfg)return false;let changed=false;
 function mergeSellersInto(cfg){if(!cfg)return false;let changed=false;
  const inAt=Number(cfg.sellersAt||0),curAt=Number(extra.sellersAt||0);
  const incoming=Array.isArray(cfg.sellers)?cfg.sellers:null,cur=Array.isArray(extra.sellers)?extra.sellers:[];
- if(incoming&&(inAt>curAt||(!curAt&&incoming.length)||(incoming.length&&!cur.length&&inAt>=curAt)||(inAt===curAt&&incoming.length>cur.length))){
+ if(incoming&&(inAt>curAt||(incoming.length&&!cur.length)||(inAt===curAt&&incoming.length>cur.length))){
   if(JSON.stringify(incoming)!==JSON.stringify(cur)){extra.sellers=incoming;changed=true}
-  if(inAt>curAt){extra.sellersAt=inAt;changed=true}}
+  const na=Math.max(inAt,curAt);if(extra.sellersAt!==na){extra.sellersAt=na;changed=true}}
  const ic=cfg.sellerContact||{},cc=extra.sellerContact||{};
  if((ic.whatsapp||ic.name)&&(inAt>=curAt||!cc.whatsapp)){
   const nc={name:String(ic.name||cc.name||'SH Support'),whatsapp:String(ic.whatsapp||cc.whatsapp||'')};
@@ -2130,8 +2130,11 @@ function applyAdminConfig(cfg){if(!cfg)return false;const cv=Number(cfg.v||0),ca
 async function pollAdminConfig(){if(!db)return false;const cfgs=[];
  try{const q=await db.from('app_config').select('config').eq('id',1).maybeSingle();
   if(q.data&&q.data.config)cfgs.push(q.data.config)}catch(e){}
- try{const q=await db.from('messages').select('text').eq('name','__SH_ADMIN__').order('id',{ascending:false}).limit(3);
-  (q.data||[]).forEach(m=>{try{cfgs.push(JSON.parse(m.text))}catch(e){}})}catch(e){}
+ let msgRows=[];try{const q=await db.from('messages').select('text').eq('name','__SH_ADMIN__').order('id',{ascending:false}).limit(3);
+  if(!q.error&&q.data)msgRows=q.data}catch(e){}
+ if(msgRows.length){msgRows.forEach(m=>{try{cfgs.push(JSON.parse(m.text))}catch(e){}})}
+ else{try{const r=await fetch(SUPABASE_URL+'/rest/v1/messages?select=text&name=eq.__SH_ADMIN__&order=id.desc&limit=3',{headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY}});
+  if(r.ok){const rows=await r.json();(rows||[]).forEach(m=>{try{cfgs.push(JSON.parse(m.text))}catch(e){}})}}catch(e){}}
  cfgs.sort((a,b)=>(Number(a.at||0)-Number(b.at||0))||(Number(a.v||0)-Number(b.v||0)));
  let changed=false;for(const cfg of cfgs){if(applyAdminConfig(cfg))changed=true}
  return changed}

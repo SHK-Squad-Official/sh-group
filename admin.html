@@ -125,10 +125,13 @@ async function refreshRechargeRequests(){const map={};
   (q.data||[]).forEach(m=>{try{const r=JSON.parse(m.text);if(r&&r.reqId)map[r.reqId]=Object.assign({},map[r.reqId]||{},r)}catch(e){}})}catch(e){}
  rechargeAll=Object.values(map).sort((a,b)=>(b.at||0)-(a.at||0));
  extra.rechargeRequests=rechargeAll.slice(0,100);saveExtra();return rechargeAll}
+async function restAdminCfgs(){try{const r=await fetch(SUPABASE_URL+'/rest/v1/messages?select=text&name=eq.__SH_ADMIN__&order=id.desc&limit=3',{headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY}});if(!r.ok)return[];const rows=await r.json();const out=[];(rows||[]).forEach(m=>{try{out.push(JSON.parse(m.text))}catch(e){}});return out}catch(e){return[]}}
 async function fetchAdminCfgs(){const cfgs=[];
  try{const q=await db.from('app_config').select('config').eq('id',1).maybeSingle();if(q.data&&q.data.config)cfgs.push(q.data.config)}catch(e){}
- try{const q=await db.from('messages').select('text').eq('name','__SH_ADMIN__').order('id',{ascending:false}).limit(3);
-  (q.data||[]).forEach(m=>{try{cfgs.push(JSON.parse(m.text))}catch(e){}})}catch(e){}
+ let msgRows=[];try{const q=await db.from('messages').select('text').eq('name','__SH_ADMIN__').order('id',{ascending:false}).limit(3);
+  if(!q.error&&q.data)msgRows=q.data}catch(e){}
+ if(msgRows.length){msgRows.forEach(m=>{try{cfgs.push(JSON.parse(m.text))}catch(e){}})}
+ else{(await restAdminCfgs()).forEach(c=>cfgs.push(c))}
  cfgs.sort((a,b)=>(Number(a.at||0)-Number(b.at||0))||(Number(a.v||0)-Number(b.v||0)));
  return cfgs}
 async function loadLatestConfig(){const cfgs=await fetchAdminCfgs();
@@ -138,11 +141,18 @@ async function loadLatestConfig(){const cfgs=await fetchAdminCfgs();
   extra.configVersion=Math.max(Number(extra.configVersion||1),Number(cfg.v||1));extra.configAt=Math.max(Number(extra.configAt||0),Number(cfg.at||0))});
  if(cfgs.length){extra.adminSync='Supabase live';saveExtra()}
  return cfgs[cfgs.length-1]||null}
-async function republishPayIfSaved(){const pn=extra.payNumbers||{};
- if(!(pn.bkash||pn.nagad))return false;
- if(!pn.at){pn.at=Date.now();extra.payNumbers=pn;extra.paySettings=Object.assign({},extra.paySettings||{},{bkash:pn.bkash||'',nagad:pn.nagad||'',bkashName:pn.bkashName||'',nagadName:pn.nagadName||'',payAt:pn.at});saveExtra()}
+async function republishPayIfSaved(){const pn=extra.payNumbers||{},sellers=Array.isArray(extra.sellers)?extra.sellers:[];
+ const hasPay=!!(pn.bkash||pn.nagad),hasSellers=sellers.length>0&&sellers.every(s=>s&&s.id);
+ if(!hasPay&&!hasSellers)return false;
+ if(hasPay&&!pn.at){pn.at=Date.now();extra.payNumbers=pn;extra.paySettings=Object.assign({},extra.paySettings||{},{bkash:pn.bkash||'',nagad:pn.nagad||'',bkashName:pn.bkashName||'',nagadName:pn.nagadName||'',payAt:pn.at});saveExtra()}
+ if(hasSellers&&!extra.sellersAt){extra.sellersAt=Date.now();saveExtra()}
+ let serverSellersAt=0,serverPayAt=0,serverHasCfg=false;
+ try{(await fetchAdminCfgs()).forEach(c=>{serverHasCfg=true;serverSellersAt=Math.max(serverSellersAt,Number(c.sellersAt||0));serverPayAt=Math.max(serverPayAt,Number((c.payNumbers||{}).at||(c.paySettings||{}).payAt||0))})}catch(e){}
+ const needSeller=hasSellers&&(!serverHasCfg||serverSellersAt<Number(extra.sellersAt||0));
+ const needPay=hasPay&&(!serverHasCfg||serverPayAt<Number(pn.at||0));
+ if(!needSeller&&!needPay)return true;
  const ok=await bumpConfig();
- toast(ok?'✅ Save kora bKash/Nagad number client app-e publish hoyeche':'⚠️ Number Supabase-e publish hoy ni — net check kore Payment Settings theke abar Save chap dao');
+ toast(ok?'✅ Save kora seller/number client app-e publish hoyeche — Wallet-e dekhabe':'⚠️ Seller/number Supabase-e publish hoy ni — net check kore Coin Sellers theke abar Save & Publish chap dao');
  return ok}
 async function ownerRecharge(){sessionStorage.setItem('shg_admin_unlocked','1');
  openModal(adminHead('recharge')+'<h3>💗🧡 bKash / Nagad Recharge</h3><p class="muted">Request load hocche…</p>');
@@ -249,21 +259,33 @@ function bumpConfig(){extra.configVersion=Math.max(Number(extra.configVersion||1
 const ADMIN_KEYS=['events','announcement','gameCfg','eventGifts','sellers','sellersAt','sellerContact','payNumbers','paySettings','loginConnect','turnCfg','maintenance','maintenanceMsg','updateNotice','coinRate','coinPackages','svipPrices','svipGrants','bannedUsers','rocketTiers','rocketReceivers','rocketBanner','adminLog'];
 function logAdmin(action){extra.adminLog=extra.adminLog||[];extra.adminLog.unshift({at:Date.now(),action});extra.adminLog=extra.adminLog.slice(0,60)}
 function adminPayload(){const cfg={v:extra.configVersion,at:Date.now()};ADMIN_KEYS.forEach(k=>cfg[k]=extra[k]);return cfg}
-let adminPublishing=false,adminPublishQueued=false,adminSyncTimer=null;
+let adminSyncTimer=null,adminPublishPromise=null;
+async function restInsertAdminConfig(text){try{const rid=await rechargeRoomId();if(!rid)return false;
+ const r=await fetch(SUPABASE_URL+'/rest/v1/messages',{method:'POST',headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({room_id:rid,profile_id:null,name:'__SH_ADMIN__',text})});
+ return r.ok}catch(e){return false}}
+async function verifyAdminPublished(payload){try{const cfgs=await fetchAdminCfgs();
+ return cfgs.some(c=>Number(c.at||0)>=Number(payload.at||0)&&Number(c.sellersAt||0)>=Number(payload.sellersAt||0))}catch(e){return false}}
 async function publishAdminConfig(){if(!db)return false;
- if(adminPublishing){adminPublishQueued=true;return false}
- adminPublishing=true;let ok=false;
+ if(adminPublishPromise){try{await adminPublishPromise}catch(e){}}
+ adminPublishPromise=doPublishAdminConfig();
+ try{return await adminPublishPromise}finally{adminPublishPromise=null}}
+async function doPublishAdminConfig(){let ok=false;
  try{
   try{(await fetchAdminCfgs()).forEach(c=>{mergePayInto(c);mergeSellersInto(c)})}catch(e){}
   const payload=adminPayload(),text=JSON.stringify(payload);
   try{const up=await db.from('app_config').upsert({id:1,config:payload,version:payload.v,updated_at:new Date().toISOString()});
    if(!up.error)ok=true}catch(e){}
+  let msgOk=false;
   try{const rid=await rechargeRoomId();
    if(rid){const r=await db.from('messages').insert({room_id:rid,profile_id:null,name:'__SH_ADMIN__',text});
-    if(!r.error)ok=true}}catch(e){}
+    if(!r.error)msgOk=true}}catch(e){}
+  if(!msgOk)msgOk=await restInsertAdminConfig(text);
+  ok=ok||msgOk;
+  if(ok&&!(await verifyAdminPublished(payload))){
+   if(await restInsertAdminConfig(text))ok=true;
+   await verifyAdminPublished(payload)}
   extra.adminSync=ok?'Supabase live':'local (Supabase save hoy ni)';saveExtra();
- }finally{adminPublishing=false;
-  if(adminPublishQueued){adminPublishQueued=false;publishAdminConfig()}}
+ }catch(e){extra.adminSync='local (Supabase save hoy ni)';saveExtra()}
  return ok}
 
 // payNumbers/paySettings merge: khali/stale config jeno save kora number muche na dey
@@ -286,9 +308,9 @@ function refreshPayUi(){}
 function mergeSellersInto(cfg){if(!cfg)return false;let changed=false;
  const inAt=Number(cfg.sellersAt||0),curAt=Number(extra.sellersAt||0);
  const incoming=Array.isArray(cfg.sellers)?cfg.sellers:null,cur=Array.isArray(extra.sellers)?extra.sellers:[];
- if(incoming&&(inAt>curAt||(!curAt&&incoming.length)||(incoming.length&&!cur.length&&inAt>=curAt)||(inAt===curAt&&incoming.length>cur.length))){
+ if(incoming&&(inAt>curAt||(incoming.length&&!cur.length)||(inAt===curAt&&incoming.length>cur.length))){
   if(JSON.stringify(incoming)!==JSON.stringify(cur)){extra.sellers=incoming;changed=true}
-  if(inAt>curAt){extra.sellersAt=inAt;changed=true}}
+  const na=Math.max(inAt,curAt);if(extra.sellersAt!==na){extra.sellersAt=na;changed=true}}
  const ic=cfg.sellerContact||{},cc=extra.sellerContact||{};
  if((ic.whatsapp||ic.name)&&(inAt>=curAt||!cc.whatsapp)){
   const nc={name:String(ic.name||cc.name||'SH Support'),whatsapp:String(ic.whatsapp||cc.whatsapp||'')};
@@ -440,8 +462,19 @@ function ownerEventGifts(){const list=extra.eventGifts||GIFT_TABS.Event.map(g=>(
 function saveEventGifts(){const list=extra.eventGifts||GIFT_TABS.Event.map(g=>({icon:g[0],name:g[1],price:g[2],on:true}));
  extra.eventGifts=list.map((g,i)=>({icon:document.getElementById('egI'+i).value,name:document.getElementById('egN'+i).value,price:Number(document.getElementById('egP'+i).value)||10000,on:document.getElementById('egOn'+i).checked}));
  bumpConfig();saveExtra();logAdmin('Event gifts update');toast('Event gift update hoyeche');ownerHome()}
+async function checkSellerSyncStatus(){const el=document.getElementById('sellerSyncStatus');if(!el)return;
+ const sellers=Array.isArray(extra.sellers)?extra.sellers:[];
+ if(!sellers.length){el.textContent='Seller nai — niche theke add kore ID/WhatsApp bosiye Save & Publish chap dao.';return}
+ if(sellers.some(s=>!s||!s.id)){el.textContent='⚠️ Protita seller er User ID bosiye Save & Publish chap dao, na hole Wallet-e jabe na.';return}
+ el.textContent='Server-e seller ache kina check hocche…';
+ let serverAt=0,hasCfg=false;try{(await fetchAdminCfgs()).forEach(c=>{hasCfg=true;serverAt=Math.max(serverAt,Number(c.sellersAt||0))})}catch(e){}
+ if(hasCfg&&serverAt>=Number(extra.sellersAt||0)){el.textContent='✅ Seller server-e publish ache — client Wallet-er niche dekhabe.';return}
+ el.textContent='Seller shudhu ei Admin-e save chilo, ekhon server-e publish hocche…';
+ const ok=await republishPayIfSaved().catch(()=>false);
+ const el2=document.getElementById('sellerSyncStatus');
+ if(el2)el2.textContent=ok?'✅ Seller ekhon server-e publish hoyeche — client Wallet bondho kore abar khulle niche dekhabe.':'⚠️ Publish hoy ni — net check kore Save & Publish abar chap dao.'}
 function ownerSellers(){const list=extra.sellers||[];
- openModal(adminHead('payment')+`<h3>👛 Coin Sellers</h3><p class="muted">Main Seller ar Sub Seller add koro. Seller er User ID (100001 type) ar nijer WhatsApp number dao. Save korle client Wallet-e ~20 second-e dekhabe. Chat chaple user seller er message box-e jabe.</p>
+ openModal(adminHead('payment')+`<h3>👛 Coin Sellers</h3><p class="muted">Main Seller ar Sub Seller add koro. Seller er User ID (100001 type) ar nijer WhatsApp number dao. Save korle client Wallet-e ~20 second-e dekhabe. Chat chaple user seller er message box-e jabe.</p><p class="muted" id="sellerSyncStatus" style="font-weight:800"></p>
  <label>Support name</label><input id="scName" placeholder="Support name" value="${esc(extra.sellerContact.name||'')}"><label>Support WhatsApp</label><input id="scWa" placeholder="01XXXXXXXXX" value="${esc(extra.sellerContact.whatsapp||'')}">
  ${list.map((s,i)=>`<div class="card"><b>${(s.type||'main')==='main'?'👑 Main Seller':'⭐ Sub Seller'} ${i+1}</b>
  <label>Seller type</label><select id="sT${i}"><option value="main" ${(s.type||'main')==='main'?'selected':''}>👑 Main Seller</option><option value="sub" ${s.type==='sub'?'selected':''}>⭐ Sub Seller</option></select>
@@ -454,7 +487,7 @@ function ownerSellers(){const list=extra.sellers||[];
  <button class="alt" onclick="removeSeller(${i})">🗑️ Delete Seller</button></div>`).join('')||'<p class="muted">Ekhono seller nai. Niche theke Main ba Sub Seller add koro.</p>'}
  <button class="alt" onclick="addSeller('main')">+ 👑 Main Seller Add</button>
  <button class="alt" onclick="addSeller('sub')">+ ⭐ Sub Seller Add</button>
- <button onclick="saveSellers()">✅ Save & Publish</button>`)}
+ <button onclick="saveSellers()">✅ Save & Publish</button>`);checkSellerSyncStatus()}
 function readSellers(){return (extra.sellers||[]).map((s,i)=>{const g=id=>document.getElementById(id+i);return g('sN')?{type:g('sT').value,name:g('sN').value.trim()||'Seller',id:g('sId').value.trim(),parentId:g('sP').value.trim(),whatsapp:g('sWa').value.trim(),orders:Number(g('sO').value)||0,on:g('sOn').checked}:s})}
 function addSeller(type){extra.sellers=readSellers();extra.sellers.push({type:type||'main',name:type==='sub'?'New Sub Seller':'New Main Seller',id:'',parentId:'',whatsapp:'',orders:0,on:true});extra.sellersAt=Date.now();saveExtra();ownerSellers();toast('Seller add hoyeche — ID/WhatsApp bosiye Save & Publish chap dao')}
 function removeSeller(i){extra.sellers=readSellers();extra.sellers.splice(i,1);extra.sellersAt=Date.now();saveExtra();ownerSellers();toast('Seller delete hoyeche, Save & Publish chap dao')}
