@@ -63,6 +63,21 @@ header{background:linear-gradient(135deg,#00e5b0,#00c2a8 55%,#00a8cc)}
 .comemic{display:inline-block;background:#ffffff2b;border:1px solid #ffffff55;border-radius:99px;padding:7px 14px;margin:2px 0 8px}
 .seat.empty .avatar{background:radial-gradient(circle at 35% 30%,#69f0ae,#00a152);border-color:#c8ffd9;color:#fff}
 #roomView main{position:relative}.toolbar .micbtn{background:#00c896;border-radius:50%;width:46px;height:46px}
+
+/* screenshot parity v2 */
+body{background:linear-gradient(180deg,#a9f5df,#eafff6 300px,#fbfffd)}
+.event{background:linear-gradient(110deg,#7c3aed,#9333ea 55%,#c026d3);border-radius:20px;padding:20px 18px;position:relative;overflow:hidden}
+.event:after{content:"👑🎁✨";position:absolute;right:14px;top:16px;font-size:30px;opacity:.9}
+.event h2{font-size:25px}.short{border-radius:20px;min-height:104px;font-size:18px}.short span{font-size:34px}
+.gamesbanner{border-radius:20px;padding:18px}.cats button{padding:10px 16px;font-size:15px}
+.room{border:3px solid #f2c94c;border-radius:20px;background:#fff;color:#123;box-shadow:0 8px 24px #0002}
+.roomcover{min-height:150px;background:radial-gradient(circle at 50% 18%,#ff8fab88,transparent 34%),linear-gradient(160deg,#2b1055,#7b2ff7 48%,#d81b60);overflow:hidden}
+.roomcover .party{font-size:43px;letter-spacing:2px;filter:drop-shadow(0 6px 8px #0009);z-index:2}
+.roomcover:before{content:"✦ 💖 🎧 💖 ✦";color:#ffe082}
+.roomcover:after{content:"";position:absolute;inset:auto -20% -42px;height:72px;background:radial-gradient(ellipse,#ffd76a66,transparent 70%)}
+.roombody{background:#fff}.roombody .muted{color:#789}.hostline{color:#567}
+.bottomnav{height:68px;align-items:end}.bottomnav button{position:relative;font-size:14px}.navbadge{position:absolute;top:-2px;right:calc(50% - 28px);background:#ff1744;color:#fff;border-radius:99px;padding:1px 7px;font-size:11px;font-weight:800}
+#loginCard{border:3px solid #00c896}
 </style></head><body>
 <div id="globalBanner"><div style="flex:1" id="bannerText"></div><button onclick="bannerGo()">Go</button><button onclick="hideBanner()">×</button></div>
 <div id="toast"></div>
@@ -84,7 +99,7 @@ header{background:linear-gradient(135deg,#00e5b0,#00c2a8 55%,#00a8cc)}
 
 <div id="appPages" style="display:none">
 <section id="page-home">
-<div class="event" id="eventBanner" onclick="openEvents()"><b>🔴 LIVE EVENT</b><h2 style="margin:6px 0" id="eventTitle">Family Honor Week</h2><div id="eventSub">Gift pathao, ranking e upore utho!</div><div class="dots" id="eventDots">●○○</div></div>
+<div class="event" id="eventBanner" onclick="openEvents()"><h2 style="margin:0" id="eventTitle">👑 Family Honor Week</h2><div id="eventSub">আপনার ফ্যামিলিকে Top 1-5 তুলুন<br><span class="badge">🎁 জয়ী ফ্যামিলি: 🪙 1,000,000 পুল + Honor পোস্টার</span><br><small>১৭/১২/২০২৬ — ২৪/১২/২০২৬ · বিস্তারিত দেখতে ট্যাপ করুন ›</small></div><div class="dots" id="eventDots">●○○</div></div>
 <div class="shortcuts">
 <div class="short" onclick="openRanking()"><span>🏆</span>Ranking<small>Top 1 · Top 2 · Top 3</small></div>
 <div class="short" onclick="openFamily()"><span>👨‍👩‍👧</span>Family<small>Your family</small></div>
@@ -112,7 +127,7 @@ header{background:linear-gradient(135deg,#00e5b0,#00c2a8 55%,#00a8cc)}
 </main>
 <nav class="bottomnav" id="bottomNav" style="display:none">
 <button id="nav-home" class="on" onclick="showPage('home')"><span>⌂</span>Home</button>
-<button id="nav-message" class="mid" onclick="showPage('message')"><span>✉</span>Message</button>
+<button id="nav-message" class="mid" onclick="showPage('message')"><span>✉</span>Message<em class="navbadge">30</em></button>
 <button id="nav-me" onclick="showPage('me')"><span>👤</span>Me</button>
 </nav></div>
 
@@ -148,7 +163,12 @@ let extra=Object.assign({},DEF,JSON.parse(localStorage.getItem('shg_extra')||'{}
 const T={en:{login:'Gmail diye Login',loginBtn:'Gmail diye Login (Test)',loginNote:'Google button asol Gmail login. Password ekhane diba na.',rooms:'Rooms'},bn:{login:'Gmail দিয়ে লগইন',loginBtn:'Gmail দিয়ে লগইন (Test)',loginNote:'Google বাটন আসল Gmail লগইন। পাসওয়ার্ড এখানে দিবা না।',rooms:'রুম'}};
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function fmt(n){return Number(n||0).toLocaleString()}
-function needDb(){if(!db){alert('Age index.html e Publishable key bosao');return false}return true}
+function needDb(){return true}
+let localMode=!configured;
+function seedLocal(){ownRoom={id:1,owner_id:me.id,name:me.name+"'s Room",announcement:"Welcome to my room, let's chat together!"};
+ allRooms=[ownRoom,{id:2,owner_id:2,name:'fsfs',announcement:'আড্ডা'},{id:3,owner_id:3,name:'dg',announcement:'আড্ডা'},{id:4,owner_id:4,name:'Music Room',announcement:'Gaan ar adda'},{id:5,owner_id:5,name:'Games Room',announcement:'Greedy khelbo'}];
+ roomHosts={[me.id]:me.name,2:'fsfsd',3:'Sakib Hasan',4:'Music Host',5:'Game Host'};roomCounts={1:1,2:1,3:1,4:8,5:6}}
+function localLogin(name,email){me={id:1,name:name||'Shakib',email:email,coins:500000};seedLocal();afterLogin();toast('Local test login: key bosale asol live hobe')}
 function saveExtra(){localStorage.setItem('shg_extra',JSON.stringify(extra))}
 function saveMe(){localStorage.setItem('shg_me',JSON.stringify(me));renderMe()}
 function toast(x){const t=document.getElementById('toast');t.textContent=x;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
@@ -167,20 +187,20 @@ async function profileForEmail(name,email){
  if(r.error)throw r.error;return r.data;
 }
 async function afterLogin(){saveMe();showApp();await ensureOwnRoom();loadRooms();if(extra.updateNotice)toast(extra.updateNotice)}
-async function login(){if(!needDb())return;const name=document.getElementById('name').value.trim(),gmail=document.getElementById('gmail').value.trim();
+async function login(){const name=document.getElementById('name').value.trim(),gmail=document.getElementById('gmail').value.trim();
  if(!name||!gmail)return alert('Nam ar Gmail dao. Mobile number lagbe na.');
- try{me=await profileForEmail(name,gmail);await afterLogin()}catch(e){alert(e.message+'\nSupabase SQL Editor e permission grant code Run koro.')}}
+ if(!db)return localLogin(name,gmail);try{me=await profileForEmail(name,gmail);await afterLogin()}catch(e){alert(e.message+'\nSupabase SQL Editor e permission grant code Run koro.')}}
 function toggleFb(){const b=document.getElementById('fbBox');b.style.display=b.style.display==='none'?'block':'none'}
-async function fbLogin(){if(!needDb())return;const name=document.getElementById('fbName').value.trim(),email=document.getElementById('fbEmail').value.trim();
+async function fbLogin(){const name=document.getElementById('fbName').value.trim(),email=document.getElementById('fbEmail').value.trim();
  if(!name||!email)return alert('Facebook nam ar email dao. Password diba na.');
- try{me=await profileForEmail(name,email);await afterLogin();toast('Facebook email test login hoyeche')}catch(e){alert(e.message)}}
-async function googleLogin(){if(!needDb())return;
+ if(!db)return localLogin(name,email);try{me=await profileForEmail(name,email);await afterLogin();toast('Facebook email test login hoyeche')}catch(e){alert(e.message)}}
+async function googleLogin(){if(!db)return alert('Publishable key bosano nai. Niche nam+Gmail diye local test login koro, key bosale asol Google login cholbe.');
  const {error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
  if(error)alert('Google login ekhono Supabase e on hoy ni (provider is not enabled).\nSupabase > Authentication > Providers > Google on koro.\nTotokkhon niche nam+Gmail diye test login koro.')}
 async function checkGoogleSession(){if(!db||me)return;
  try{const {data}=await db.auth.getSession();const u=data&&data.session&&data.session.user;
   if(u&&u.email){me=await profileForEmail(u.user_metadata?.full_name||u.user_metadata?.name||'',u.email);await afterLogin()}}catch(e){}}
-async function ensureOwnRoom(){if(!db||!me)return null;
+async function ensureOwnRoom(){if(!me)return null;if(!db){if(!ownRoom)seedLocal();return ownRoom}
  let {data}=await db.from('rooms').select('*').eq('owner_id',me.id).order('id').limit(1).maybeSingle();
  if(!data){const r=await db.from('rooms').insert({owner_id:me.id,name:me.name+"'s Room"}).select().single();if(!r.error)data=r.data}
  ownRoom=data;renderMe();return data}
@@ -208,7 +228,7 @@ function renderMe(){if(!me)return;
   ['🎒','My Items','›','openMyItems()','#e8f5e9'],
   ['⚙️','Settings','›','openSettings()','#eceff1']
  ].map(m=>`<div class="menurow" onclick="${m[3]}"><div class="ic" style="background:${m[4]}">${m[0]}</div>${m[1]}<em>${m[2]}</em></div>`).join('');
- document.getElementById('mineBox').innerHTML=`<div class="card room" onclick="enterOwnRoom()"><div class="roomcover">🏠🎙️</div><b>🇧🇩 ${esc(ownRoom?ownRoom.name:me.name+"'s Room")}</b><div class="muted">Room ID: ${ownRoom?1100000+Number(ownRoom.id):'—'} · Permanent</div><div>${esc(ownRoom?ownRoom.announcement:'')}</div></div>
+ document.getElementById('mineBox').innerHTML=`<div class="card room" onclick="enterOwnRoom()"><div class="roomcover"><span class="party">🧑‍🎤👩‍🎤🕺👩‍🎧</span><span class="livebadge">● LIVE</span><span class="badge" style="position:absolute;left:8px;top:8px">My room</span></div><div class="roombody"><b>🇧🇩 ${esc(ownRoom?ownRoom.name:me.name+"'s Room")}</b><div class="muted">Room ID: ${ownRoom?1100000+Number(ownRoom.id):'—'} · Permanent</div><div>${esc(ownRoom?ownRoom.announcement:'')}</div></div></div>
  <div class="tabs"><button class="on" onclick="homeList('recent',this)">Recent</button><button onclick="homeList('followedRooms',this)">Followed Rooms</button><button onclick="homeList('followedUsers',this)">Followed Users</button></div><div id="mineList"></div>`;
  homeList('recent');
 }
@@ -223,7 +243,7 @@ function showPage(p){['home','message','me'].forEach(x=>{document.getElementById
 function setHomeTab(t){const hm=document.getElementById('headMine'),hp=document.getElementById('headPopular');if(hm)hm.classList.toggle('on',t==='mine');if(hp)hp.classList.toggle('on',t==='popular');
  document.getElementById('mineBox').style.display=t==='mine'?'block':'none';document.getElementById('popularBox').style.display=t==='popular'?'block':'none'}
 function focusSearch(){showPage('home');setHomeTab('popular');document.getElementById('searchBox').focus()}
-async function loadRooms(){if(!db)return;const {data,error}=await db.from('rooms').select('*').order('id',{ascending:false}).limit(80);if(error)return;allRooms=data||[];
+async function loadRooms(){if(!db){if(me&&!allRooms.length)seedLocal();renderRooms();renderMe();return}const {data,error}=await db.from('rooms').select('*').order('id',{ascending:false}).limit(80);if(error)return;allRooms=data||[];
  try{const sr=await db.from('seats').select('room_id');roomCounts={};(sr.data||[]).forEach(x=>roomCounts[x.room_id]=(roomCounts[x.room_id]||0)+1);
  const ids=[...new Set(allRooms.map(r=>r.owner_id))];
  if(ids.length){const pr=await db.from('profiles').select('id,name').in('id',ids);(pr.data||[]).forEach(x=>roomHosts[x.id]=x.name)}}catch(e){}
@@ -233,22 +253,22 @@ function renderRooms(){const q=(document.getElementById('searchBox')?.value||'')
  const list=allRooms.filter(r=>(roomCat==='All'||cats[Number(r.id)%cats.length]===roomCat)&&(!q||r.name.toLowerCase().includes(q)||String(1100000+Number(r.id)).includes(q)||String(r.id)===q));
  const covers=[['🎉🎧💖','linear-gradient(150deg,#4a148c,#d81b60,#ff8a00)'],['🌙🎙️✨','linear-gradient(150deg,#0d47a1,#00838f,#00c896)'],['👑🎤💎','linear-gradient(150deg,#311b92,#7b2ff7,#f107a3)'],['🌸🎵🦋','linear-gradient(150deg,#00695c,#26a69a,#ab47bc)'],['🚀⭐🎮','linear-gradient(150deg,#1a237e,#3949ab,#00acc1)'],['🏰🌹👑','linear-gradient(150deg,#4e342e,#ad1457,#ffb300)']];
  document.getElementById('rooms').innerHTML=list.map(r=>{const c=covers[Number(r.id)%covers.length];const own=ownRoom&&ownRoom.id===r.id;
-  return `<div class="card room" onclick="enterRoom(${r.id})"><div class="roomcover" style="background:${c[1]}">${c[0]}<span class="livebadge">● LIVE</span><span class="listeners">👤 ${roomCounts[r.id]||0}</span></div><div class="roombody"><b>🇧🇩 ${esc(r.name)}</b> ${own?'<span class="badge">My room</span>':''} ${extra.roomPass[r.id]?'🔒':''}<div class="hostline">Host: ${esc(roomHosts[r.owner_id]||'SH User')} · ID: ${1100000+Number(r.id)}</div><div class="muted">${esc(r.announcement||'')}</div></div></div>`}).join('')||'<div class="card">Room paoa jay ni.</div>'}
+  return `<div class="card room" onclick="enterRoom(${r.id})"><div class="roomcover" style="background:${c[1]}"><span class="party">🧑‍🎤👩‍🎤🕺👩‍🎧</span><span class="livebadge">● LIVE</span><span class="listeners">👤 ${roomCounts[r.id]||0}</span></div><div class="roombody"><b>🇧🇩 ${esc(r.name)}</b> ${own?'<span class="badge">My room</span>':''} ${extra.roomPass[r.id]?'🔒':''}<div class="hostline">Host: ${esc(roomHosts[r.owner_id]||'SH User')} · ID: ${1100000+Number(r.id)}</div><div class="muted">${esc(r.announcement||'')}</div></div></div>`}).join('')||'<div class="card">Room paoa jay ni.</div>'}
 async function dailyCheckin(){const today=new Date().toDateString();
  if(localStorage.getItem('shg_checkin')===today)return alert('Ajker check-in already neya hoyeche');
  localStorage.setItem('shg_checkin',today);extra.checkinStreak++;saveExtra();await earn(100);alert('🎁 Daily Check-in 100 coins pele! Streak: '+extra.checkinStreak)}
 </script>
 <script>
 // ===== Room =====
-async function enterOwnRoom(){if(!me)return alert('Age Gmail diye login koro');if(!needDb())return;
+async function enterOwnRoom(){if(!me)return alert('Age Gmail diye login koro');
  const data=ownRoom||await ensureOwnRoom();if(!data)return alert('Room banano jay ni, abar try koro');enterRoom(data.id)}
 async function enterRoom(id){if(!me)return alert('Age login koro');
  if(extra.maintenance&&(!ownRoom||ownRoom.id!==id))return alert('App maintenance cholche, pore try koro.');
  const kickedUntil=extra.kicked[id];if(kickedUntil&&Date.now()<kickedUntil)return alert('Tumake ei room theke ber kore deya hoyeche. Pore abar dhukte parba.');
  if(extra.roomPass[id]&&(!ownRoom||ownRoom.id!==id)){const p=prompt('Room password dao (4 digit)');if(p!==extra.roomPass[id])return alert('Password vul, dhukte parba na.')}
- const {data,error}=await db.from('rooms').select('*').eq('id',id).single();if(error)return alert(error.message);
+ let data=allRooms.find(r=>r.id===id);if(db){const q=await db.from('rooms').select('*').eq('id',id).single();if(q.error)return alert(q.error.message);data=q.data}if(!data)return alert('Room paoa jay ni');
  stopVoice();muted=false;speakerOn=true;updateVoiceButtons();room=data;lastMsg=0;lastSignal=0;
- try{const q=await db.from('voice_signals').select('id').eq('room_id',room.id).eq('receiver_id',me.id).order('id',{ascending:false}).limit(1);if(q.data&&q.data[0])lastSignal=q.data[0].id}catch(e){}
+ try{if(db){const q=await db.from('voice_signals').select('id').eq('room_id',room.id).eq('receiver_id',me.id).order('id',{ascending:false}).limit(1);if(q.data&&q.data[0])lastSignal=q.data[0].id}}catch(e){}
  document.getElementById('roomView').style.display='block';
  document.getElementById('roomName').textContent=room.name;
  document.getElementById('roomMeta').textContent='ID: '+(1100000+Number(room.id));
@@ -263,7 +283,7 @@ function applyRoomTheme(){const t=extra.roomTheme[room?.id]||'aurora';
  const bg={aurora:'radial-gradient(circle at 20% 0,#00ffcc55,transparent 35%),linear-gradient(180deg,#0a2a4a,#0b6e6e 55%,#3d2b63)',palace:'linear-gradient(180deg,#2b1055,#7597de)',castle:'linear-gradient(180deg,#141e30,#35577d)',garden:'linear-gradient(180deg,#134e5e,#71b280)',gold:'linear-gradient(180deg,#3a2c00,#8a5a00)'};
  document.getElementById('roomView').style.background=bg[t]||bg.aurora}
 function seatTotal(){return Number(extra.seatCount[room?.id]||8)}
-async function refreshSeats(){if(!room)return;const {data}=await db.from('seats').select('*').eq('room_id',room.id);seats=data||[];
+async function refreshSeats(){if(!room)return;if(!db){profiles[me.id]=me;document.getElementById('roomMeta').textContent='ID: '+(1100000+Number(room.id))+' · 👤 '+seats.length;renderSeats();return}const {data}=await db.from('seats').select('*').eq('room_id',room.id);seats=data||[];
  const ids=[...new Set(seats.map(s=>s.profile_id))];
  if(ids.length){const p=await db.from('profiles').select('*').in('id',ids);(p.data||[]).forEach(x=>profiles[x.id]=x)}
  const prevSeat=mySeat;mySeat=seats.find(s=>s.profile_id===me.id)||null;
@@ -285,8 +305,8 @@ async function tapSeat(no){const s=seats.find(x=>x.seat_no===no);
  if(locked&&isRoomAdmin()&&confirm('Seat lock ache. Unlock korba?')){extra.lockedSeats[room.id]=extra.lockedSeats[room.id].filter(x=>x!==no);saveExtra();renderSeats();return}
  ensureAudioCtx();muted=false;updateVoiceButtons();
  const micOk=await startMic();
- await db.from('seats').delete().eq('room_id',room.id).eq('profile_id',me.id);
- const r=await db.from('seats').insert({room_id:room.id,profile_id:me.id,seat_no:no,muted:false});
+ if(db)await db.from('seats').delete().eq('room_id',room.id).eq('profile_id',me.id);
+ const r=db?await db.from('seats').insert({room_id:room.id,profile_id:me.id,seat_no:no,muted:false}).select().single():{data:{id:Date.now(),room_id:room.id,profile_id:me.id,seat_no:no,muted:false}};if(!db){seats=seats.filter(x=>x.profile_id!==me.id);seats.push(r.data);mySeat=r.data}
  if(r.error)return alert(r.error.message);
  newVoiceSession();await refreshSeats();
  toast(micOk?'🎙️ Seat e boshecho, mic on — ekhon kotha bolo':'Seat e boshecho, kintu mic Allow dao ni') }
@@ -302,7 +322,7 @@ function seatProfile(s){const p=profiles[s.profile_id]||{name:'ID '+s.profile_id
  <div class="row"><button onclick="closeModal();${mine?'openProfileDetail()':`followUser('${esc(p.name)}')`}">${mine?'Profile':'Follow'}</button>
  ${mine?'<button class="danger" onclick="leaveSeat()">Leave the seat</button>':`<button class="alt" onclick="privateChat('${esc(p.name)}')">Message</button>`}</div>
  ${adminBtns}</div>`)}
-async function leaveSeat(){if(mySeat)await db.from('seats').delete().eq('id',mySeat.id);mySeat=null;muted=false;stopVoice();closeModal();refreshSeats();toast('Seat cherecho, mic bondho')}
+async function leaveSeat(){if(mySeat&&db)await db.from('seats').delete().eq('id',mySeat.id);if(!db)seats=seats.filter(x=>x.profile_id!==me.id);mySeat=null;muted=false;stopVoice();closeModal();refreshSeats();toast('Seat cherecho, mic bondho')}
 function followUser(name){if(!extra.following.includes(name)){extra.following.push(name);saveExtra()}closeModal();toast(name+' ke follow korecho')}
 async function kickUser(pid){await db.from('seats').delete().eq('room_id',room.id).eq('profile_id',pid);
  extra.kicked[room.id]=extra.kicked[room.id]||{};closeModal();roomSay('🚫 Ekjon ke room theke ber kore deya hoyeche.');refreshSeats()}
@@ -311,11 +331,11 @@ function toggleRoomAdmin(pid){extra.roomAdmins[room.id]=extra.roomAdmins[room.id
 async function ownerMute(pid,mute){await db.from('seats').update({muted:mute}).eq('room_id',room.id).eq('profile_id',pid);closeModal();refreshSeats()}
 function lockSeat(no){extra.lockedSeats[room.id]=extra.lockedSeats[room.id]||[];
  const a=extra.lockedSeats[room.id];const i=a.indexOf(no);if(i>=0)a.splice(i,1);else a.push(no);saveExtra();closeModal();renderSeats()}
-async function loadChat(){if(!room)return;const {data}=await db.from('messages').select('*').eq('room_id',room.id).gt('id',lastMsg).order('id').limit(60);
+async function loadChat(){if(!room||!db)return;const {data}=await db.from('messages').select('*').eq('room_id',room.id).gt('id',lastMsg).order('id').limit(60);
  (data||[]).forEach(m=>{lastMsg=Math.max(lastMsg,m.id);const d=document.createElement('div');
  d.className='msg'+(/gift|Lucky Bag|🚀/.test(m.text)?' giftmsg':'');
  d.innerHTML=`<b>${esc(m.name)}:</b> ${esc(m.text)}`;const c=document.getElementById('chat');c.appendChild(d);c.scrollTop=c.scrollHeight})}
-async function roomSay(text){if(!room)return;await db.from('messages').insert({room_id:room.id,profile_id:me.id,name:me.name,text});loadChat()}
+async function roomSay(text){if(!room)return;if(!db){document.getElementById('chat').innerHTML+=`<div class="msg"><b>${esc(me.name)}:</b> ${esc(text)}</div>`;return}await db.from('messages').insert({room_id:room.id,profile_id:me.id,name:me.name,text});loadChat()}
 async function sendChat(){const i=document.getElementById('chatInput'),t=i.value.trim();if(!t)return;i.value='';roomSay(t)}
 function emojiPicker(){openModal('<h3>😊 Emoji</h3><div class="grid">'+['😀','😂','😍','🥰','😎','🤔','😴','🥳','❤️','🔥','👏','🎉','🌹','💎','👑','🚀'].map(e=>`<div class="tile" onclick="roomSay('${e}');closeModal()"><span>${e}</span></div>`).join('')+'</div>')}
 function shareRoom(){const t='SH-Group Room: '+room.name+'\nRoom ID: '+(1100000+Number(room.id))+'\n'+location.href;
@@ -906,6 +926,6 @@ setInterval(()=>{const ev=eventList().filter(e=>e.live!==false);if(!ev.length)re
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},4000);
 applyLang();showApp();checkGoogleSession();
-if(me){ensureOwnRoom();loadRooms()}
+if(me){if(!db)seedLocal();showApp();ensureOwnRoom();loadRooms()}
 setInterval(()=>{if(me&&!room)loadRooms()},20000);
 </script></body></html>
