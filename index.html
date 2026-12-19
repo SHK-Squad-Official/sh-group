@@ -555,6 +555,13 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 .sheet:has(.greedyBg)>button.alt:last-child{margin-top:6px;padding:7px;font-size:13.5px}
 @media(max-height:700px){.greedyWheel{width:min(100%,300px,40dvh)}.greedyChips button{flex-basis:48px;width:48px;height:48px}.catBet .catIcon{font-size:28px}.greedyMiles span b{font-size:20px}.greedyHistory span{font-size:16px;padding:5px 0}}
 
+
+.storeGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.storeCard{border-radius:20px;padding:10px;background:#fff;box-shadow:0 8px 24px #0002;text-align:center;overflow:hidden}.storePreview{height:112px;border-radius:16px;display:grid;place-items:center;font-size:58px;position:relative;overflow:hidden;color:#fff;text-shadow:0 4px 14px #0008}.storePreview:before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,#fff8,transparent,#fff5,transparent);animation:storeSpin 5s linear infinite}.storePreview span{position:relative;animation:storeFloat 2s ease-in-out infinite}.storeCard button{margin:6px 0 0;padding:10px}.storeCard .alt{background:#eef6ff;color:#075985}
+@keyframes storeSpin{to{transform:rotate(360deg)}}@keyframes storeFloat{50%{transform:translateY(-9px) scale(1.08) rotate(-3deg)}}
+.framePreview{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#dbeafe);font-size:38px;position:relative;z-index:1;box-shadow:0 0 0 7px #ffd700,0 0 28px #ffd700}
+.entryOverlay{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(circle at 50% 65%,#ffffff33,transparent 35%),linear-gradient(180deg,#0003,#0009);pointer-events:none;overflow:hidden}.entryVehicle{font-size:118px;animation:entryDrive 3.4s cubic-bezier(.2,.8,.25,1) forwards;filter:drop-shadow(0 18px 22px #000a)}.entryName{position:absolute;bottom:18%;background:linear-gradient(90deg,#7c3aed,#ec4899,#f59e0b);color:#fff;padding:12px 24px;border-radius:99px;font-weight:1000;font-size:20px;box-shadow:0 0 35px #ec4899;animation:pop .6s both}.entrySpark{position:absolute;font-size:28px;animation:entrySpark 2.6s ease-out forwards}
+@keyframes entryDrive{0%{transform:translateX(-75vw) translateY(18vh) scale(.55) rotate(-5deg)}55%{transform:translateX(0) translateY(0) scale(1.15)}78%{transform:translateX(8vw) translateY(-4vh) scale(1.05)}100%{transform:translateX(78vw) translateY(-16vh) scale(.7);opacity:0}}
+@keyframes entrySpark{to{transform:translateY(-180px) rotate(260deg) scale(1.6);opacity:0}}
 </style></head><body class="login-mode">
 <div id="globalBanner"><div style="flex:1" id="bannerText"></div><button onclick="bannerGo()">Go</button><button onclick="hideBanner()">×</button></div>
 <div id="toast"></div>
@@ -1064,13 +1071,13 @@ async function enterRoom(id){if(!me)return toast('Age login koro');
  profiles[me.id]=Object.assign({},profiles[me.id]||{},me,{avatar:extra.avatar});applyRoomTheme();renderRocket();updateContribLabel();
  await refreshSeats();loadChat();
  timers.forEach(clearInterval);timers=[setInterval(refreshSeats,1200),setInterval(loadChat,2500),setInterval(pollSignals,300),setInterval(syncPeers,1000),setInterval(seatHeartbeat,5000)];seatHeartbeat();
- await micPromise;await autoSeat();await sigPromise;pollSignals();syncPeers();
+ playRoomEntry();await micPromise;await autoSeat();await sigPromise;pollSignals();syncPeers();
 }
 function copyRoomId(){const id=String(1100000+Number(room.id));if(navigator.clipboard)navigator.clipboard.writeText(id);toast('Room ID copy hoyeche: '+id)}
 function editAnnouncement(){if(isOwner())roomSettings();else toast('Sudhu room owner announcement change korte parbe')}
 function applyRoomTheme(){const cv=roomCoverOf(room);const th=document.getElementById('roomCoverThumb');if(th){th.style.backgroundImage=cv?`url(${cv})`:'';th.textContent=cv?'':'🎙️'}const b=document.getElementById('roomCoverBanner');if(b){b.style.display=cv?'block':'none';if(cv)b.style.backgroundImage=`url(${cv})`}
  const t=extra.roomTheme[room?.id]||'aurora';
- const bg={aurora:'radial-gradient(circle at 20% 0,#00ffcc55,transparent 35%),linear-gradient(180deg,#0a2a4a,#0b6e6e 55%,#3d2b63)',palace:'linear-gradient(180deg,#2b1055,#7597de)',castle:'linear-gradient(180deg,#141e30,#35577d)',garden:'linear-gradient(180deg,#134e5e,#71b280)',gold:'linear-gradient(180deg,#3a2c00,#8a5a00)'};
+ const bg={'Aurora Theme':'linear-gradient(180deg,#082f49,#0f766e,#581c87)','Castle Theme':'linear-gradient(180deg,#111827,#334155,#7c3aed)','Garden Theme':'linear-gradient(180deg,#831843,#db2777,#86efac)','Royal Palace Theme':'linear-gradient(180deg,#2e1065,#7c3aed,#f59e0b)','Ocean Theme':'linear-gradient(180deg,#0c4a6e,#0284c7,#22d3ee)','Sunset Theme':'linear-gradient(180deg,#7c2d12,#ea580c,#facc15)','Snow Theme':'linear-gradient(180deg,#0f172a,#38bdf8,#f8fafc)','Neon Theme':'linear-gradient(180deg,#090014,#7c3aed,#ec4899)',aurora:'radial-gradient(circle at 20% 0,#00ffcc55,transparent 35%),linear-gradient(180deg,#0a2a4a,#0b6e6e 55%,#3d2b63)',palace:'linear-gradient(180deg,#2b1055,#7597de)',castle:'linear-gradient(180deg,#141e30,#35577d)',garden:'linear-gradient(180deg,#134e5e,#71b280)',gold:'linear-gradient(180deg,#3a2c00,#8a5a00)'};
  document.getElementById('roomView').style.background=bg[t]||bg.aurora}
 function seatTotal(){return Number(extra.seatCount[room?.id]||8)}
 let lastSeatBeat=0;
@@ -1769,20 +1776,35 @@ function openCP(){openModal(`<div class="event"><h3>💞 CP / Friend</h3><p>CP L
  <p class="muted">Friend 0/9 invite · Privileges level barle barbe.</p>`)}
 async function bindCP(){const v=document.getElementById('cpId').value.trim();if(!v)return toast('Friend ID dao');
  if(extra.cp!==v&&!await spend(600000))return;extra.cp=v;saveExtra();openCP();toast('CP bind hoyeche 💞')}
-const STORE={Frame:[['🖼️','Gold Frame',50000],['💖','Pink Frame',80000],['👑','King Frame',500000]],
- Theme:[['🌌','Aurora Theme',100000],['🏰','Castle Theme',200000],['🌸','Garden Theme',150000]],
- Vehicle:[['🚗','Sports Car',500000],['🦌','Golden Deer',800000],['🐎','Carriage',1000000]]};
+
+const STORE={
+Frame:[['👑','Royal Gold Frame',500000,'linear-gradient(145deg,#f59e0b,#fde68a,#b45309)'],['💖','Pink Love Frame',120000,'linear-gradient(145deg,#ec4899,#fbcfe8,#be185d)'],['💎','Diamond Frame',800000,'linear-gradient(145deg,#06b6d4,#e0f2fe,#2563eb)'],['🔥','Fire Frame',300000,'linear-gradient(145deg,#ef4444,#f97316,#facc15)'],['🌙','Moon Frame',200000,'linear-gradient(145deg,#312e81,#818cf8,#e0e7ff)'],['🦋','Butterfly Frame',250000,'linear-gradient(145deg,#a855f7,#ec4899,#67e8f9)']],
+Theme:[['🌌','Aurora Theme',100000,'linear-gradient(180deg,#082f49,#0f766e,#581c87)'],['🏰','Castle Theme',200000,'linear-gradient(180deg,#111827,#334155,#7c3aed)'],['🌸','Garden Theme',150000,'linear-gradient(180deg,#831843,#db2777,#86efac)'],['👑','Royal Palace Theme',400000,'linear-gradient(180deg,#2e1065,#7c3aed,#f59e0b)'],['🌊','Ocean Theme',180000,'linear-gradient(180deg,#0c4a6e,#0284c7,#22d3ee)'],['🌅','Sunset Theme',220000,'linear-gradient(180deg,#7c2d12,#ea580c,#facc15)'],['❄️','Snow Theme',160000,'linear-gradient(180deg,#0f172a,#38bdf8,#f8fafc)'],['💜','Neon Theme',350000,'linear-gradient(180deg,#090014,#7c3aed,#ec4899)']],
+Vehicle:[['🚗','Sports Car',500000,'linear-gradient(145deg,#dc2626,#f97316,#111827)'],['🏎️','Formula Racer',900000,'linear-gradient(145deg,#111827,#ef4444,#facc15)'],['🦌','Golden Deer',800000,'linear-gradient(145deg,#92400e,#f59e0b,#fef3c7)'],['🐎','Royal Carriage',1000000,'linear-gradient(145deg,#581c87,#db2777,#f59e0b)'],['🦄','Unicorn',1200000,'linear-gradient(145deg,#ec4899,#a855f7,#67e8f9)'],['🐉','Dragon',2000000,'linear-gradient(145deg,#052e16,#16a34a,#facc15)'],['🚀','Rocket Vehicle',1500000,'linear-gradient(145deg,#020617,#2563eb,#f97316)'],['🛸','UFO Vehicle',1800000,'linear-gradient(145deg,#111827,#22c55e,#a3e635)'],['🦁','Lion Vehicle',1100000,'linear-gradient(145deg,#78350f,#f59e0b,#ef4444)'],['🐘','Royal Elephant',700000,'linear-gradient(145deg,#334155,#94a3b8,#f59e0b)']],
+Entry:[['✨','Sparkle Entry',100000,'linear-gradient(145deg,#7c3aed,#ec4899)'],['🎆','Fireworks Entry',300000,'linear-gradient(145deg,#111827,#ef4444,#facc15)'],['👼','Angel Wings Entry',600000,'linear-gradient(145deg,#e0f2fe,#fff,#facc15)'],['⚡','Lightning Entry',400000,'linear-gradient(145deg,#111827,#facc15,#fff)']],
+'Chat Bubble':[['💬','Neon Bubble',80000,'linear-gradient(145deg,#06b6d4,#2563eb)'],['💗','Love Bubble',100000,'linear-gradient(145deg,#ec4899,#fda4af)']],
+'Mic Wave':[['🎙️','Rainbow Mic Wave',150000,'linear-gradient(90deg,#ef4444,#facc15,#22c55e,#3b82f6,#a855f7)'],['🔥','Fire Mic Wave',200000,'linear-gradient(145deg,#ef4444,#f97316,#facc15)']]};
 let storeTab='Frame';
+function storeItem(name){for(const c in STORE){const x=STORE[c].find(i=>i[1]===name);if(x)return{cat:c,icon:x[0],name:x[1],price:x[2],bg:x[3]}}return null}
+function usingItem(cat){return Object.keys(extra.using||{}).find(n=>extra.using[n]&&storeItem(n)?.cat===cat)}
 function openStore(tab){if(tab)storeTab=tab;
- openModal(`<h3>🛍️ Store</h3><div class="tabs">${Object.keys(STORE).map(t=>`<button class="${storeTab===t?'on':''}" onclick="openStore('${t}')">${t}</button>`).join('')}</div>
- <div class="grid">${STORE[storeTab].map(x=>`<div class="tile" onclick="buyItem('${x[1]}',${x[2]})"><span>${x[0]}</span>${x[1]}<br>🪙 ${fmt(x[2])}<br><small>3 Days · Preview</small></div>`).join('')}</div>
- <button class="alt" onclick="openMyItems()">My Items</button>`)}
-async function buyItem(name,price){if(extra.items.includes(name))return toast('Ei item already ache');
- if(!await spend(price))return;extra.items.push(name);saveExtra();openStore();toast(name+' kena hoyeche')}
-function openMyItems(){const cats=['Frame','Theme','Vehicle','Custom ID','Room Card','Chat Bubble','Mic Wave','Mic Skin'];
- openModal(`<h3>🎒 My Items</h3><div class="tabs">${cats.map(c=>`<button>${c}</button>`).join('')}</div>
- ${extra.items.length?extra.items.map(n=>`<div class="menurow">🎁 ${esc(n)}<em><button style="width:auto;padding:7px 12px;margin:0" onclick="useItem('${esc(n)}')">${extra.using[n]?'Using':'Use'}</button></em></div>`).join(''):'<p class="muted">Item nai. Store theke keno.</p>'}`)}
-function useItem(n){extra.using[n]=!extra.using[n];saveExtra();openMyItems();toast(n+(extra.using[n]?' use hocche':' bondho'))}
+ openModal(`<h3>🛍️ Store</h3><p class="muted">Animated Theme · Frame · Vehicle · Entry — preview dekhe keno, Use korlei live hobe.</p><div class="tabs">${Object.keys(STORE).map(t=>`<button class="${storeTab===t?'on':''}" onclick="openStore('${t}')">${t}</button>`).join('')}</div>
+ <div class="storeGrid">${STORE[storeTab].map(x=>{const owned=extra.items.includes(x[1]),using=extra.using[x[1]];return `<div class="storeCard"><div class="storePreview" style="background:${x[3]}">${storeTab==='Frame'?`<div class="framePreview">${extra.avatar?'👤':esc((me.name||'?')[0])}</div>`:`<span>${x[0]}</span>`}</div><b>${x[1]}</b><br>🪙 ${fmt(x[2])} · 30 Days<br><button class="alt" onclick="previewStoreItem('${x[1]}')">▶ Preview</button><button onclick="${owned?`useItem('${x[1]}',true)`:`buyItem('${x[1]}',${x[2]})`}">${using?'✅ Using':owned?'Use':'Buy'}</button></div>`}).join('')}</div>
+ <button class="alt" onclick="openMyItems()">🎒 My Items</button>`)}
+function previewStoreItem(name){const it=storeItem(name);if(!it)return;if(it.cat==='Vehicle'||it.cat==='Entry')return showEntryAnimation(it);openModal(`<h3>${it.icon} ${it.name}</h3><div class="storePreview" style="height:240px;background:${it.bg}">${it.cat==='Frame'?`<div class="framePreview" style="width:130px;height:130px;font-size:64px">👤</div>`:`<span style="font-size:110px">${it.icon}</span>`}</div><p>🪙 ${fmt(it.price)} · 30 Days</p><button onclick="buyItem('${it.name}',${it.price})">${extra.items.includes(it.name)?'Use':'Buy'}</button><button class="alt" onclick="openStore('${it.cat}')">Back</button>`)}
+async function buyItem(name,price){if(extra.items.includes(name))return useItem(name,true);
+ if(!await spend(price))return;extra.items.push(name);saveExtra();useItem(name,true);toast(name+' kena hoyeche ✅')}
+function openMyItems(){const cats=Object.keys(STORE);
+ openModal(`<h3>🎒 My Items</h3><div class="tabs">${cats.map(c=>`<button onclick="openStore('${c}')">${c}</button>`).join('')}</div>
+ ${extra.items.length?extra.items.map(n=>{const it=storeItem(n);return `<div class="menurow">${it?it.icon:'🎁'} ${esc(n)}<em><button style="width:auto;padding:7px 12px;margin:0" onclick="useItem('${esc(n)}')">${extra.using[n]?'Using':'Use'}</button></em></div>`}).join(''):'<p class="muted">Item nai. Store theke keno.</p>'}`)}
+function useItem(n,force){const it=storeItem(n);extra.using=extra.using||{};
+ if(it&&!force&&extra.using[n])extra.using[n]=false;else{if(it)Object.keys(extra.using).forEach(k=>{if(storeItem(k)?.cat===it.cat)extra.using[k]=false});extra.using[n]=true}
+ saveExtra();if(it?.cat==='Theme'&&room){extra.roomTheme[room.id]=n;saveExtra();applyRoomTheme()}
+ if(it&&(it.cat==='Vehicle'||it.cat==='Entry')&&extra.using[n])showEntryAnimation(it);
+ if(document.getElementById('modal').style.display!=='none')openStore(it?it.cat:storeTab);toast(n+(extra.using[n]?' use hocche ✅':' bondho'))}
+function showEntryAnimation(it){const old=document.getElementById('entryOverlay');if(old)old.remove();const d=document.createElement('div');d.id='entryOverlay';d.className='entryOverlay';d.innerHTML=`<div class="entryVehicle">${it.icon}</div><div class="entryName">${it.icon} ${esc(me.name)} room-e dhukeche</div>`+Array.from({length:22},(_,i)=>`<span class="entrySpark" style="left:${5+i*4.3}%;bottom:${8+(i%5)*7}%;animation-delay:${(i%7)*.18}s">${['✨','⭐','💎','🪙'][i%4]}</span>`).join('');document.body.appendChild(d);setTimeout(()=>d.remove(),3600)}
+function playRoomEntry(){const v=usingItem('Vehicle'),e=usingItem('Entry');const it=storeItem(v||e);if(it)setTimeout(()=>showEntryAnimation(it),350)}
+
 function openProfileDetail(){openModal(`
  <div class="cover" ${extra.cover?`style="background-image:url(${extra.cover})"`:''}></div>
  <div class="profileSheet" style="margin-top:-46px">${avatarHtml(me.name,extra.avatar,92)}
