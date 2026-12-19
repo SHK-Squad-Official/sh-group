@@ -52,7 +52,7 @@ button{background:#00c896;color:#fff;border:0;font-weight:700;cursor:pointer}but
 #setup{display:none;background:#fff3cd;color:#664d03;padding:12px;border-radius:12px;margin:12px}.coin{color:#e65100;font-weight:800}.progress{height:12px;background:#ffffff33;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#ffb300,#ff3355)}
 #globalBanner{display:none;position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:60;width:min(94vw,540px);background:linear-gradient(90deg,#ff7a00,#f107a3);color:#fff;border-radius:16px;padding:11px;box-shadow:0 10px 30px #0006;align-items:center;gap:9px}#globalBanner button{width:auto;margin:0;background:#fff;color:#d81b60}
 #effect{display:none;position:fixed;inset:0;z-index:70;background:radial-gradient(circle,#3d2b63,#050510);color:#fff;text-align:center;padding:12vh 18px;overflow:hidden}#effect .big{font-size:110px;animation:floaty 1.4s infinite}#effect h1{color:#ffd76a}.coinrain span{position:absolute;top:-40px;font-size:30px;animation:rain 2.6s linear infinite}
-#toast{display:none;position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:80;background:#123;color:#fff;padding:11px 16px;border-radius:99px;box-shadow:0 8px 24px #0005;font-weight:800;white-space:nowrap}
+#toast{display:none;position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:100;background:#123;color:#fff;padding:11px 16px;border-radius:99px;box-shadow:0 8px 24px #0005;font-weight:800;white-space:nowrap}
 .profileSheet{text-align:center}.profileSheet .avatar{margin:-8px auto 8px;width:92px;height:92px;font-size:38px}.pillrow{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.pillrow span{background:#fff3cd;border:1px solid #ffd76a;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:700}
 .diamond{color:#0091ea;font-size:28px}.sellerbtns{display:flex;gap:6px}.sellerbtns button{width:auto;padding:8px 10px;margin:0}
 @media(max-width:420px){.grid{grid-template-columns:repeat(4,1fr)}.tile span{font-size:24px}}
@@ -390,6 +390,17 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 #roomCoverBanner{display:none!important}
 .comemic{display:none}
 @media(max-width:420px){.seat .avatarwrap{width:58px;height:58px}.seat.host .avatarwrap{width:68px;height:68px}.welcomebox,.announcebox{font-size:13.5px}}
+
+/* Google first-login profile creation */
+#profileSetup{display:none;position:fixed;inset:0;z-index:90;overflow:auto;background:linear-gradient(180deg,#00c896,#00a8cc 38%,#eafff6 38.2%,#f7fffc);padding:22px 14px calc(26px + env(safe-area-inset-bottom))}
+#profileSetup.open{display:block}
+.profileSetupCard{max-width:520px;margin:0 auto;background:#fff;border-radius:26px;padding:22px 18px;box-shadow:0 18px 45px #003b2b33}
+.profileSetupCard h2{margin:4px 0 6px;text-align:center;font-size:27px}.profileSetupCard .sub{text-align:center;color:#678;margin:0 0 16px;line-height:1.45}
+.profileSetupCard label{display:block;font-weight:800;margin:13px 2px 2px;color:#234}
+.setupAvatarWrap{text-align:center;margin:8px 0 4px}.setupAvatar{width:118px;height:118px;margin:auto;border-radius:50%;border:4px solid #ffd76a;background:radial-gradient(circle at 35% 30%,#7dffcb,#009e6b);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;color:#fff;font-size:46px;font-weight:900;box-shadow:0 10px 25px #00a67e44}
+.setupId{text-align:center;background:#eafff6;border:1px solid #b8f7e3;border-radius:14px;padding:10px;margin:13px 0;color:#087;font-weight:800;word-break:break-word}
+#createProfileBtn{background:linear-gradient(135deg,#00c896,#00a8cc);font-size:18px;padding:15px;margin-top:16px;border-radius:99px;box-shadow:0 10px 24px #00a67e44}
+.profileSetupCard textarea{min-height:86px;resize:vertical}.setupLogout{background:#fff;color:#d92626;border:1px solid #ffcdd2}
 </style></head><body class="login-mode">
 <div id="globalBanner"><div style="flex:1" id="bannerText"></div><button onclick="bannerGo()">Go</button><button onclick="hideBanner()">×</button></div>
 <div id="toast"></div>
@@ -469,6 +480,31 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 <div class="glass" id="chat"></div>
 </main><div id="chatBar"><input id="chatInput" placeholder="Say hi..." onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">➤ Send</button></div><div class="toolbar"><button onclick="toggleSpeaker()" id="speakerBtn2" class="speakerBtn" title="Speaker">🔊</button><button onclick="toggleMute()" id="muteBtn2" class="micbtn" title="Mic mute/unmute">🎙️</button><button onclick="toggleChatBar()" title="Chat">💬</button><button onclick="emojiPicker()" title="Emoji">😊</button><div class="gap"></div><button onclick="showPage('message');leaveRoomSoft()" title="Message">✉️<span class="msgbadge">36</span></button><button class="giftbtn" onclick="openGifts()" title="Gift">🎁</button><button class="gridbtn" onclick="morePanel()" title="More">▦<span class="reddot"></span></button></div></div>
 
+
+<section id="profileSetup" aria-label="নতুন প্রোফাইল তৈরি">
+ <div class="profileSetupCard">
+  <h2>নতুন ID তৈরি করো</h2>
+  <p class="sub">Gmail login হয়ে গেছে ✅<br>এখন নিজের নাম আর তথ্য দিয়ে প্রোফাইল তৈরি করো।</p>
+  <div class="setupAvatarWrap">
+   <div class="setupAvatar" id="setupAvatarPreview">👤</div>
+   <label for="setupPhoto">প্রোফাইল ছবি</label>
+   <input id="setupPhoto" type="file" accept="image/*" onchange="setupPhotoChanged(this)">
+   <div class="muted">ছবি না দিলেও ID তৈরি হবে, পরে Edit Profile থেকে দেওয়া যাবে।</div>
+  </div>
+  <div class="setupId" id="setupIdPreview">ID তৈরি হচ্ছে…</div>
+  <label for="setupName">তোমার নাম *</label>
+  <input id="setupName" maxlength="40" autocomplete="name" placeholder="নিজের নাম লিখো">
+  <label for="setupGender">লিঙ্গ *</label>
+  <select id="setupGender"><option value="">সিলেক্ট করো</option><option value="male">পুরুষ / Male</option><option value="female">মহিলা / Female</option><option value="other">অন্যান্য / Other</option></select>
+  <label for="setupBirthday">জন্মতারিখ *</label>
+  <input id="setupBirthday" type="date">
+  <label for="setupBio">Bio / নিজের সম্পর্কে</label>
+  <textarea id="setupBio" maxlength="160" placeholder="নিজের সম্পর্কে ছোট করে লিখো"></textarea>
+  <button id="createProfileBtn" onclick="createProfileId()">✅ ID তৈরি করো</button>
+  <button class="setupLogout" onclick="logout()">Logout / অন্য Gmail</button>
+ </div>
+</section>
+
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet" id="sheet"></div></div>
 <div id="effect" onclick="this.style.display='none'"></div>
 <div id="audios"></div>
@@ -477,12 +513,14 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 const SUPABASE_URL = "https://wnruelckvdcwhreykmio.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_YXKlX3xSXK4fW3yMUilBuw_2jeF4ohE";
 // ================================================================
+const googleOAuthReturn=/access_token|refresh_token|provider_token|[?&]code=/.test(location.hash+location.search);
 const configured=!SUPABASE_ANON_KEY.includes("PASTE_");
 if(!configured)document.getElementById('setup').style.display='block';
 const db=configured?supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
 let me=JSON.parse(localStorage.getItem('shg_me')||'null');
 let lang=localStorage.getItem('shg_lang')||'en';
 let room=null,allRooms=[],seats=[],profiles={},roomCounts={},roomHosts={},roomCat='All',timers=[],lastMsg=0,lastSignal=0,localStream=null,micFallback=false,silentCtx=null,peers={},muted=false,speakerOn=true,mySeat=null,ownRoom=null;
+let lastProfileCreated=false,googleProfileMeta={},setupAvatarData='';
 const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',cp:'',items:[],using:{},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],visitors:[],blocked:[],contrib:[],giftRecord:[],bagRecord:[],rocket:0,rocketClaimed:[],lockedSeats:{},roomAdmins:[],kicked:{},roomPass:{},roomTheme:{},roomCover:{},seatCount:{},events:null,announcement:'',gameCfg:{},eventGifts:null,sellers:null,sellerContact:{name:'SH Support',whatsapp:''},apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance cholche, pore try koro.',updateNotice:'',coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:30,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},notifications:[],checkinStreak:0,inviteCount:0,medals:['🥇','🥈','🥉','🏆','⭐','💎']};
 let extra=Object.assign({},DEF,JSON.parse(localStorage.getItem('shg_extra')||'{}'));
 const T={en:{login:'Gmail diye Login',loginBtn:'Gmail diye Login (Test)',loginNote:'Google button asol Gmail login. Password ekhane diba na.',rooms:'Rooms'},bn:{login:'Gmail দিয়ে লগইন',loginBtn:'Gmail দিয়ে লগইন (Test)',loginNote:'Google বাটন আসল Gmail লগইন। পাসওয়ার্ড এখানে দিবা না।',rooms:'রুম'}};
@@ -508,12 +546,111 @@ async function profileForEmail(name,email){
  let q=await db.from('profiles').select('*').eq('email',email).maybeSingle();
  if(q.error&&/email/.test(q.error.message||''))q=await db.from('profiles').select('*').eq('mobile',email).maybeSingle();
  if(q.error)throw q.error;
- if(q.data)return q.data;
+ if(q.data){lastProfileCreated=false;return q.data}
  let r=await db.from('profiles').insert({name:name||email.split('@')[0],email:email,mobile:email}).select().single();
  if(r.error&&/email/.test(r.error.message||''))r=await db.from('profiles').insert({name:name||email.split('@')[0],mobile:email}).select().single();
- if(r.error)throw r.error;return r.data;
+ if(r.error)throw r.error;lastProfileCreated=true;return r.data;
 }
-async function afterLogin(){saveMe();showApp();await ensureOwnRoom();loadRooms();startAdminSync();if(extra.updateNotice)toast(extra.updateNotice)}
+function profileCompleteKey(){return me?('shg_profile_complete_'+me.id):''}
+function profileOwnerMatches(){if(!me)return false;if(!extra.profileOwnerId&&!extra.profileOwnerEmail)return !lastProfileCreated;return String(extra.profileOwnerId||'')===String(me.id)||String(extra.profileOwnerEmail||'').toLowerCase()===String(me.email||me.mobile||'').toLowerCase()}
+function hydrateProfileExtraFromMe(){
+ if(!me)return;
+ const own=profileOwnerMatches();
+ const dbAvatar=me.avatar||me.avatar_url||me.photo_url||me.photo||me.image||'';
+ const googleAvatar=googleProfileMeta.avatar||'';
+ if(dbAvatar||googleAvatar||!own)extra.avatar=dbAvatar||googleAvatar||'';
+ if(me.gender||!own)extra.gender=me.gender||'';
+ if(me.birthday||!own)extra.birthday=String(me.birthday||'').slice(0,10);
+ if(me.bio||!own)extra.bio=me.bio||'';
+ if(me.cover)extra.cover=me.cover;
+ extra.profileOwnerId=me.id;extra.profileOwnerEmail=me.email||me.mobile||'';saveExtra();
+}
+function profileIsComplete(){
+ if(!me)return false;
+ if(me.profile_complete===true||me.profileComplete===true)return true;
+ if(localStorage.getItem(profileCompleteKey())==='1')return true;
+ const hasName=!!String(me.name||'').trim();
+ const hasGender=!!(me.gender||(profileOwnerMatches()&&extra.gender));
+ const hasBirthday=!!(me.birthday||(profileOwnerMatches()&&extra.birthday));
+ return !lastProfileCreated&&hasName&&hasGender&&hasBirthday;
+}
+function showProfileSetup(){
+ if(!me)return;
+ hydrateProfileExtraFromMe();
+ setupAvatarData=extra.avatar||googleProfileMeta.avatar||'';
+ const preview=document.getElementById('setupAvatarPreview');
+ preview.style.backgroundImage=setupAvatarData?`url(${setupAvatarData})`:'';
+ preview.textContent=setupAvatarData?'':String(me.name||googleProfileMeta.name||'?').trim().charAt(0).toUpperCase()||'👤';
+ document.getElementById('setupIdPreview').textContent='তোমার ID: '+(100000+Number(me.id))+' · '+(me.email||me.mobile||'');
+ document.getElementById('setupName').value=me.name||googleProfileMeta.name||'';
+ document.getElementById('setupGender').value=extra.gender||me.gender||'';
+ const birth=document.getElementById('setupBirthday');
+ birth.value=String(extra.birthday||me.birthday||'').slice(0,10);
+ birth.max=new Date().toISOString().slice(0,10);
+ document.getElementById('setupBio').value=extra.bio||me.bio||'';
+ document.getElementById('profileSetup').classList.add('open');
+ document.body.style.overflow='hidden';
+ setTimeout(()=>document.getElementById('setupName').focus(),80);
+}
+function hideProfileSetup(){document.getElementById('profileSetup').classList.remove('open');document.body.style.overflow=''}
+function setupPhotoChanged(input){
+ const f=input.files&&input.files[0];if(!f)return;
+ shrinkImg(f,url=>{setupAvatarData=url;const preview=document.getElementById('setupAvatarPreview');preview.style.backgroundImage=`url(${url})`;preview.textContent='';toast('প্রোফাইল ছবি নেওয়া হয়েছে')});
+}
+async function updateProfileInSupabase(payload){
+ if(!db||!me)return {saved:[],error:null};
+ let data=Object.assign({},payload),lastError=null;
+ for(let attempt=0;attempt<10;attempt++){
+  const r=await db.from('profiles').update(data).eq('id',me.id).select().maybeSingle();
+  if(!r.error){if(r.data)me=Object.assign({},me,r.data);return {saved:Object.keys(data),error:null}}
+  lastError=r.error;
+  const msg=String(r.error.message||r.error.details||'');
+  const match=msg.match(/'([a-zA-Z_][a-zA-Z0-9_]*)'\s+column/)||msg.match(/column\s+\"?([a-zA-Z_][a-zA-Z0-9_]*)\"?/i);
+  const bad=match&&match[1];
+  if(!bad||!(bad in data)||bad==='name')break;
+  delete data[bad];
+ }
+ return {saved:[],error:lastError};
+}
+async function createProfileId(){
+ if(!me)return;
+ const name=document.getElementById('setupName').value.trim();
+ const gender=document.getElementById('setupGender').value;
+ const birthday=document.getElementById('setupBirthday').value;
+ const bio=document.getElementById('setupBio').value.trim();
+ if(!name)return alert('তোমার নাম লিখো।');
+ if(!gender)return alert('লিঙ্গ সিলেক্ট করো।');
+ if(!birthday)return alert('জন্মতারিখ দাও।');
+ if(birthday>new Date().toISOString().slice(0,10))return alert('জন্মতারিখ ঠিক করে দাও।');
+ const btn=document.getElementById('createProfileBtn');
+ btn.disabled=true;btn.textContent='ID তৈরি হচ্ছে…';
+ try{
+  me.name=name;me.gender=gender;me.birthday=birthday;me.bio=bio;me.avatar=setupAvatarData||'';
+  extra.avatar=setupAvatarData||'';extra.gender=gender;extra.birthday=birthday;extra.bio=bio;
+  extra.profileOwnerId=me.id;extra.profileOwnerEmail=me.email||me.mobile||'';
+  saveExtra();localStorage.setItem(profileCompleteKey(),'1');lastProfileCreated=false;
+  const payload={name:name,gender:gender,birthday:birthday,bio:bio,profile_complete:true};
+  if(setupAvatarData)payload.avatar=setupAvatarData;
+  const result=await updateProfileInSupabase(payload);
+  // Keep the just-entered values even if optional DB columns do not exist yet.
+  me.name=name;me.gender=gender;me.birthday=birthday;me.bio=bio;me.avatar=setupAvatarData||me.avatar||'';
+  profiles[me.id]=Object.assign({},profiles[me.id]||{},me,{avatar:extra.avatar});
+  hideProfileSetup();
+  await afterLogin();
+  toast(result.error?'ID তৈরি হয়েছে ✅':'ID তৈরি হয়েছে, profile save হয়েছে ✅');
+ }catch(e){
+  alert('ID তৈরি করতে সমস্যা হয়েছে: '+(e.message||e));
+ }finally{
+  btn.disabled=false;btn.textContent='✅ ID তৈরি করো';
+ }
+}
+async function afterLogin(options){
+ options=options||{};
+ saveMe();showApp();
+ if(options.google&&!profileIsComplete()){showProfileSetup();return}
+ hideProfileSetup();
+ await ensureOwnRoom();loadRooms();startAdminSync();if(extra.updateNotice)toast(extra.updateNotice)
+}
 async function login(){const name=document.getElementById('name').value.trim(),gmail=document.getElementById('gmail').value.trim();
  if(!name||!gmail)return alert('Nam ar Gmail dao. Mobile number lagbe na.');
  if(!db)return localLogin(name,gmail);try{me=await profileForEmail(name,gmail);await afterLogin()}catch(e){alert(e.message+'\nSupabase SQL Editor e permission grant code Run koro.')}}
@@ -526,9 +663,26 @@ async function fbLogin(){const name=document.getElementById('fbName').value.trim
 async function googleLogin(){if(!db){toggleTestLogin(true);return}
  const {error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
  if(error){toggleTestLogin(true);toast('Google login ekhono on hoy ni — Gmail diye dhuko')}}
-async function checkGoogleSession(){if(!db||me)return;
- try{const {data}=await db.auth.getSession();const u=data&&data.session&&data.session.user;
-  if(u&&u.email){me=await profileForEmail(u.user_metadata?.full_name||u.user_metadata?.name||'',u.email);await afterLogin()}}catch(e){}}
+async function checkGoogleSession(){if(!db)return;
+ try{
+  const {data}=await db.auth.getSession();
+  const u=data&&data.session&&data.session.user;
+  if(!u||!u.email)return;
+  const meta=u.user_metadata||{};
+  googleProfileMeta={name:meta.full_name||meta.name||'',avatar:meta.avatar_url||meta.picture||meta.photo_url||''};
+  const currentEmail=String(me&&(me.email||me.mobile)||'').trim().toLowerCase();
+  if(me&&currentEmail===String(u.email).trim().toLowerCase()){
+   // Refresh the cached profile so a newly-created/incomplete Google ID is detected.
+   try{me=await profileForEmail(googleProfileMeta.name,u.email)}catch(e){}
+   hydrateProfileExtraFromMe();saveMe();showApp();
+   if(!profileIsComplete())showProfileSetup();
+   return;
+  }
+  if(me&&!googleOAuthReturn)return;
+  me=await profileForEmail(googleProfileMeta.name,u.email);
+  hydrateProfileExtraFromMe();
+  await afterLogin({google:true});
+ }catch(e){}}
 async function ensureOwnRoom(){if(!me)return null;if(!db){if(!ownRoom)seedLocal();return ownRoom}
  let {data}=await db.from('rooms').select('*').eq('owner_id',me.id).order('id').limit(1).maybeSingle();
  if(!data){const r=await db.from('rooms').insert({owner_id:me.id,name:me.name+"'s Room"}).select().single();if(!r.error)data=r.data}
@@ -1241,7 +1395,7 @@ function readRoomCover(input){const f=input.files[0];if(!f||!room)return;shrinkI
 async function saveProfile(){me.name=document.getElementById('epName').value.trim()||me.name;
  extra.gender=document.getElementById('epGender').value;extra.birthday=document.getElementById('epBirth').value;
  extra.bio=document.getElementById('epBio').value.trim();saveExtra();saveMe();
- profiles[me.id]=Object.assign({},profiles[me.id]||{},me,{avatar:extra.avatar});if(room)renderSeats();if(db){try{await db.from('profiles').update({name:me.name,avatar:extra.avatar,cover:extra.cover}).eq('id',me.id)}catch(e){try{await db.from('profiles').update({name:me.name}).eq('id',me.id)}catch(e2){}}}
+ me.gender=extra.gender;me.birthday=extra.birthday;me.bio=extra.bio;me.avatar=extra.avatar;extra.profileOwnerId=me.id;extra.profileOwnerEmail=me.email||me.mobile||'';saveExtra();if(extra.gender&&extra.birthday)localStorage.setItem(profileCompleteKey(),'1');profiles[me.id]=Object.assign({},profiles[me.id]||{},me,{avatar:extra.avatar});if(room)renderSeats();if(db){await updateProfileInSupabase({name:me.name,avatar:extra.avatar,cover:extra.cover,gender:extra.gender,birthday:extra.birthday||null,bio:extra.bio,profile_complete:!!(extra.gender&&extra.birthday)})}
  openProfileDetail();toast('Profile save hoyeche')}
 function openPeople(kind){let list=extra[kind]||[];let note='';
  if(kind==='visitors'&&extra.svip<1&&list.length>5){list=list.slice(0,5);note='<div class="card">👑 SVIP1 hole sob visitor dekhte parba. <button class="gold" onclick="openSVIP()">SVIP Nao</button></div>'}
