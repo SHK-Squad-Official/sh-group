@@ -43,9 +43,19 @@ button{background:#00c896;color:#fff;border:0;font-weight:700;cursor:pointer}but
 <div class="pinLogo">S</div>
 <h2 style="margin:4px 0">SH-Group Admin</h2>
 <p class="muted">Maliker control panel · Devoloper By Shakib<br>Client app-e Admin Panel nai — sob control ekhan theke.</p>
-<input id="pinInput" type="password" inputmode="numeric" placeholder="Owner PIN dao" autocomplete="off">
+<input id="pinInput" type="password" inputmode="numeric" placeholder="Owner PIN dao" autocomplete="new-password" name="shg-owner-pin">
 <button onclick="unlockAdmin()">🔐 Admin Kholo</button>
-<p class="muted">PIN chat-e likho na. Default PIN thakle Dashboard theke bodle nao.</p>
+<button class="alt" type="button" onclick="togglePinShow()">👁️ PIN dekho / lukao</button>
+<p class="muted" id="pinHint">PIN chat-e likho na.</p>
+<div id="pinSetup" style="display:none;text-align:left;background:#e8fff6;border:1.5px solid #00c89666;border-radius:16px;padding:13px;margin-top:10px">
+<h4 style="margin:2px 0 6px">🔑 Nijer PIN setup / reset</h4>
+<p class="muted" id="pinSetupText" style="margin:0 0 8px">Age PIN setup na thakle, ba ager PIN mone na thakle, ekhane nijer notun PIN bosao. PIN chat-e likhba na.</p>
+<input id="setupPin" type="password" inputmode="numeric" placeholder="Notun PIN (kompokkhe 6 digit)" autocomplete="new-password">
+<input id="setupPin2" type="password" inputmode="numeric" placeholder="Notun PIN abar dao" autocomplete="new-password">
+<button type="button" onclick="setupOwnPin()">✅ Nijer PIN bosiye Admin Kholo</button>
+<p class="muted" style="margin:6px 0 0">Admin link shudhu nijer kache rakho, user-der dio na.</p>
+</div>
+<button class="alt" type="button" id="pinResetBtn" onclick="showPinSetup(true)">PIN mone nai / Notun PIN setup koro</button>
 </div></div>
 <main id="adminMain" style="display:none"></main>
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet" id="sheet"></div></div>
@@ -208,8 +218,12 @@ async function ownerHome(){let users='—',rooms=allRooms.length||'—';
  <p style="margin:4px 0">Save korlei Supabase-e jabe, sob user-er app ~20 second-e auto update hobe. Default PIN bodle nao, PIN chat-e likho na.</p>
  <div class="adminStats"><div><b>${users}</b><small>Users</small></div><div><b>${rooms}</b><small>Rooms</small></div><div><b>${GAME_LIST.filter(g=>gameCfg(g[1]).on!==false).length}/${GAME_LIST.length}</b><small>Games On</small></div><div><b>${pendN}</b><small>Pending Recharge</small></div><div><b>${eventList().filter(e=>e.live).length}</b><small>Live Event</small></div><div><b>${extra.maintenance?'ON':'OFF'}</b><small>Maintenance</small></div><div><b>v${extra.configVersion}</b><small>Config Sync</small></div></div></div>
  <div class="adminGrid">${adminTiles().map(x=>`<div class="adminTile" style="background:linear-gradient(145deg,${x[3]})" onclick="${x[2]}"><span>${x[0]}</span>${x[1]}</div>`).join('')}</div>
- <div class="adminCard"><h4>🔐 Owner PIN Bodlao</h4><input id="newPin" placeholder="Notun PIN (kompokkhe 6 digit)" inputmode="numeric"><button class="alt" onclick="changePin()">PIN Bodlao</button></div>`)}
-function changePin(){const p=document.getElementById('newPin').value.trim();if(p.length<6)return toast('PIN kompokkhe 6 digit dao');
+ <div class="adminCard"><h4>🔐 Owner PIN Bodlao</h4><input id="newPin" type="password" placeholder="Notun PIN (kompokkhe 6 digit)" inputmode="numeric" autocomplete="new-password"><input id="newPin2" type="password" placeholder="Notun PIN abar dao" inputmode="numeric" autocomplete="new-password"><button class="alt" onclick="changePin()">PIN Bodlao</button></div>`)}
+function validNewPin(p,p2){if(!/^\d{6,}$/.test(p))return toast('PIN kompokkhe 6 digit number dao'),false;
+ if(p==='123456')return toast('Ei PIN cholbe na, nijer alada PIN dao'),false;
+ if(p!==p2)return toast('Dui bar PIN ek rokom hoy ni, abar dao'),false;return true}
+function changePin(){const p=document.getElementById('newPin').value.trim(),p2=document.getElementById('newPin2').value.trim();
+ if(!validNewPin(p,p2))return;
  localStorage.setItem('shg_owner_pin',p);toast('PIN bodle geche. Mone rekho, chat e likho na.');ownerHome()}
 function bumpConfig(){extra.configVersion++;saveExtra();publishAdminConfig()}
 const ADMIN_KEYS=['events','announcement','gameCfg','eventGifts','sellers','sellerContact','payNumbers','paySettings','loginConnect','turnCfg','maintenance','maintenanceMsg','updateNotice','coinRate','coinPackages','svipPrices','svipGrants','bannedUsers','rocketTiers','rocketReceivers','rocketBanner','adminLog'];
@@ -408,17 +422,44 @@ function saveOwnerApp(){extra.maintenance=document.getElementById('oaMaint').che
  extra.maintenanceMsg=document.getElementById('oaMaintMsg').value.trim();
  extra.updateNotice=document.getElementById('oaNotice').value.trim();
  logAdmin('Maintenance '+(extra.maintenance?'ON':'OFF'));bumpConfig();toast('App settings save hoyeche');ownerHome()}
-async function unlockAdmin(){const pin=document.getElementById('pinInput').value.trim();
- if(pin!==(localStorage.getItem('shg_owner_pin')||'123456'))return toast('PIN vul');
- sessionStorage.setItem('shg_admin_unlocked','1');
+function savedPin(){return localStorage.getItem('shg_owner_pin')||''}
+function hasOwnPin(){const p=savedPin();return !!p&&p!=='123456'}
+function togglePinShow(){const i=document.getElementById('pinInput');i.type=i.type==='password'?'text':'password';i.focus()}
+function showPinSetup(focus){const s=document.getElementById('pinSetup');s.style.display='block';
+ document.getElementById('pinResetBtn').style.display='none';
+ if(focus)setTimeout(()=>document.getElementById('setupPin').focus(),60)}
+function initPinGate(){const hint=document.getElementById('pinHint'),inp=document.getElementById('pinInput');
+ inp.value='';
+ if(hasOwnPin()){hint.textContent='Ei browser-e age thekei nijer PIN setup ache. Sei PIN dao. PIN chat-e likho na.'}
+ else{hint.textContent='Ei browser-e ekhono nijer PIN setup kora nai. Niche nijer PIN bosiye Admin kholo. PIN chat-e likho na.';
+  document.getElementById('pinSetupText').textContent='Prothom setup: nijer pochonder PIN bosao. Porer bar ei browser-e ei PIN diyei dhukba. PIN chat-e likhba na.';
+  showPinSetup(false)}}
+async function enterAdmin(){sessionStorage.setItem('shg_admin_unlocked','1');
  document.getElementById('pinGate').style.display='none';
  document.getElementById('adminMain').style.display='block';
  openModal('<div class="card"><h3>👑 SH-Group Admin</h3><p class="muted">Supabase theke latest config load hocche…</p></div>');
  await loadLatestConfig();
  await refreshRechargeRequests().catch(()=>{});
- ownerHome();
- if((localStorage.getItem('shg_owner_pin')||'123456')==='123456')toast('Default PIN ache — Dashboard theke nijer PIN bosao')}
+ ownerHome()}
+async function setupOwnPin(){const p=document.getElementById('setupPin').value.trim(),p2=document.getElementById('setupPin2').value.trim();
+ if(!validNewPin(p,p2))return;
+ localStorage.setItem('shg_owner_pin',p);
+ toast('Nijer PIN setup hoyeche. Mone rekho, chat-e likho na.');
+ await enterAdmin()}
+async function unlockAdmin(){const pin=document.getElementById('pinInput').value.trim();
+ if(!pin)return toast('Age PIN dao, na thakle niche nijer PIN setup koro');
+ if(hasOwnPin()&&pin!==savedPin()){
+  document.getElementById('pinHint').textContent='PIN mile ni. Ei browser-e age setup kora PIN-tai lagbe. Onno phone/browser-e bosano PIN ekhane nao cholte pare. Mone na thakle niche notun PIN setup koro.';
+  document.getElementById('pinSetupText').textContent='Ager PIN mone na thakle ekhane nijer notun PIN bosao, sathe sathe Admin khulbe. PIN chat-e likhba na.';
+  showPinSetup(false);return toast('PIN mile ni — niche hint dekho')}
+ if(!hasOwnPin()&&pin!=='123456'){
+  document.getElementById('pinHint').textContent='Ei browser-e ekhono nijer PIN setup kora nai, tai onno jaygar PIN ekhane milche na. Niche nijer PIN bosiye Admin kholo.';
+  showPinSetup(false);return toast('Age niche nijer PIN setup koro')}
+ await enterAdmin();
+ if(!hasOwnPin())toast('Dashboard theke nijer PIN bosiye nao, chat-e likho na')}
 document.getElementById('pinInput').addEventListener('keydown',e=>{if(e.key==='Enter')unlockAdmin()});
+document.getElementById('setupPin2').addEventListener('keydown',e=>{if(e.key==='Enter')setupOwnPin()});
+initPinGate();
 if(sessionStorage.getItem('shg_admin_unlocked')==='1'){
  document.getElementById('pinGate').style.display='none';
  document.getElementById('adminMain').style.display='block';
