@@ -567,6 +567,26 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 .greedyInfoRow{background:linear-gradient(160deg,#37257f,#241463);border-color:#7e57c2}
 .sheet:has(.greedyBg)>button.alt:last-child{margin-top:6px;padding:7px;font-size:13.5px}
 @media(max-height:700px){.greedyWheel{width:min(100%,300px,40dvh)}.greedyChips button{flex-basis:48px;width:48px;height:48px}.catBet .catIcon{font-size:28px}.greedyMiles span b{font-size:20px}.greedyHistory span{font-size:16px;padding:5px 0}}
+/* Greedy: bet coin ON TOP of food + online players list on top */
+.greedyPlayers{background:linear-gradient(180deg,#2a1666e8,#1d1160e8);border:1.5px solid #8e6fe8;border-radius:16px;padding:5px 8px 6px;margin:2px 0 4px;box-shadow:inset 0 1px 0 #fff3,0 6px 16px #0007}
+.greedyPlayersHead{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px}
+.greedyPlayersHead b{font-size:12.5px;color:#b9f6ca;text-shadow:0 2px 4px #000}
+.greedyMyBet{background:linear-gradient(180deg,#ffe082,#ffb300);color:#5d2600;border:1.5px solid #fff;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:1000;box-shadow:0 3px 0 #b25f00,0 0 14px #ffd60088;white-space:nowrap}
+.greedyPlayerRow{display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 1px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.greedyPlayerRow::-webkit-scrollbar{display:none}
+.gPlayer{flex:0 0 58px;width:58px;text-align:center;position:relative}
+.gPlayer .avatar{margin:0 auto;border:2.5px solid #ffd76a;box-shadow:0 4px 10px #0009,0 0 12px #ffd60055;font-size:18px}
+.gPlayer.me .avatar{border-color:#00ffcc;box-shadow:0 4px 10px #0009,0 0 16px #00ffcc}
+.gPlayer .gOnlineDot{position:absolute;top:1px;left:calc(50% + 12px);width:12px;height:12px;border-radius:50%;background:#00e676;border:2px solid #fff;box-shadow:0 0 9px #00e676;z-index:3}
+.gPlayer .gName{display:block;margin-top:2px;font-size:11px;font-weight:1000;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 3px #000}
+.gPlayer .gSub{display:block;font-size:9.5px;font-weight:900;color:#ffe082;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px #000}
+.foodCard{overflow:visible}
+.foodCard.hasBet{border-color:#00ffcc;box-shadow:0 0 0 3px #00e676,0 0 24px #00e67699,0 6px 14px #0009,inset 0 -8px 14px #e6510066,inset 0 6px 10px #fff9}
+.betLabel{top:-17px;right:auto;left:50%;transform:translateX(-50%);z-index:30;background:linear-gradient(180deg,#69f0ae,#00b248);border:2px solid #fff;border-radius:99px;padding:2px 9px;font-size:12.5px;font-weight:1000;color:#fff;white-space:nowrap;box-shadow:0 5px 12px #000a,0 0 16px #00e676aa;animation:betPop .28s ease-out}
+@keyframes betPop{0%{transform:translateX(-50%) translateY(7px) scale(.7)}60%{transform:translateX(-50%) translateY(-3px) scale(1.14)}100%{transform:translateX(-50%) translateY(0) scale(1)}}
+.greedyStage{padding-top:12px}
+.greedyWheel{width:min(100%,322px,41dvh)}
+@media(max-height:700px){.greedyWheel{width:min(100%,286px,37dvh)}.gPlayer{flex-basis:52px;width:52px}.betLabel{top:-15px;font-size:11.5px;padding:1px 7px}}
 
 
 .storeGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.storeCard{border-radius:20px;padding:10px;background:#fff;box-shadow:0 8px 24px #0002;text-align:center;overflow:hidden}.storePreview{height:112px;border-radius:16px;display:grid;place-items:center;font-size:58px;position:relative;overflow:hidden;color:#fff;text-shadow:0 4px 14px #0008}.storePreview:before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,#fff8,transparent,#fff5,transparent);animation:storeSpin 5s linear infinite}.storePreview span{position:relative;animation:storeFloat 2s ease-in-out infinite}.storeCard button{margin:6px 0 0;padding:10px}.storeCard .alt{background:#eef6ff;color:#075985}
@@ -2143,6 +2163,24 @@ function greedyHistoryHtml(round){return `<div class="greedyHistory">${[1,2,3,4,
  const icon=w==='fruit'?'🍎':w==='pizza'?'🍕':FOODS[w][0];
  const label=w==='fruit'?'Fruit':w==='pizza'?'Pizza':FOODS[w][1];
  return `<span class="${n===1?'new':''}" title="${label}">${n===1?'<em>New</em>':''}${icon}</span>`}).join('')}</div>`}
+function greedyOnlinePlayers(){const seen=new Set(),out=[];
+ (seats||[]).slice().sort((a,b)=>Number(a.seat_no)-Number(b.seat_no)).forEach(x=>{const pid=x&&x.profile_id;if(pid==null||seen.has(String(pid)))return;seen.add(String(pid));out.push({id:pid,seatNo:Number(x.seat_no)})});
+ if(me&&me.id!=null&&!seen.has(String(me.id)))out.unshift({id:me.id,seatNo:null});
+ out.sort((a,b)=>((me&&String(b.id)===String(me.id))?1:0)-((me&&String(a.id)===String(me.id))?1:0)||((a.seatNo==null?99:a.seatNo)-(b.seatNo==null?99:b.seatNo)));
+ return out}
+function greedyPlayersHtml(g){const players=greedyOnlinePlayers(),myTotal=greedyBetTotal(g||{bets:{}});
+ const cards=players.map(pl=>{const isMe=me&&String(pl.id)===String(me.id);const p=isMe?me:profiles[pl.id];
+  const name=(p&&p.name)||(profileSnaps[pl.id]&&profileSnaps[pl.id].name)||('ID '+(100000+Number(pl.id)));
+  const sub=isMe?('You · 🪙 '+fmt(myTotal)):(pl.seatNo===0?'Host · Online':'Online');
+  return `<div class="gPlayer ${isMe?'me':''}"><span class="gOnlineDot"></span>${avatarHtml(name,avatarOf(pl.id,p),42)}<span class="gName">${svipName(name,pl.id)}</span><span class="gSub">${sub}</span></div>`}).join('');
+ return `<div class="greedyPlayers" id="greedyPlayers"><div class="greedyPlayersHead"><b>🟢 Online Players (${players.length})</b><span class="greedyMyBet">My Bet 🪙 ${fmt(myTotal)}</span></div><div class="greedyPlayerRow">${cards||'<div class="gPlayer"><span class="gName">Online</span></div>'}</div></div>`}
+let greedyPlayersSig='',greedyProfileFetchAt=0;
+function refreshGreedyPlayers(){const box=document.getElementById('greedyPlayers');if(!box)return;
+ const info=greedyInfo(),g=greedyBets(info.round);
+ const sig=greedyOnlinePlayers().map(pl=>{const p=profiles[pl.id];return pl.id+':'+((p&&p.name)||'')+':'+(avatarOf(pl.id,p)?1:0)}).join('|')+'#'+greedyBetTotal(g);
+ if(sig!==greedyPlayersSig){greedyPlayersSig=sig;box.outerHTML=greedyPlayersHtml(g)}
+ if(Date.now()-greedyProfileFetchAt>5000){greedyProfileFetchAt=Date.now();const ids=greedyOnlinePlayers().map(pl=>pl.id);
+  if(ids.length&&typeof fetchProfiles==='function')fetchProfiles(ids).then(ch=>{if(ch){greedyPlayersSig='';refreshGreedyPlayers()}}).catch(()=>{})}}
 function greedyHtml(){const info=greedyInfo(),g=greedyBets(info.round),win=greedyWinner(info.round);
  const pos=[[50,10],[80,20],[90,50],[80,80],[50,90],[20,80],[10,50],[20,20]];
  const label=info.phase==='bet'?'Bet Time':info.phase==='drawing'?'Drawing':'Show Time';
@@ -2156,8 +2194,8 @@ function greedyHtml(){const info=greedyInfo(),g=greedyBets(info.round),win=greed
   <p>${wlabel}${typeof win==='number'?' x'+FOODS[win][2]:''}</p>
   <p>${prize>0?'🪙 +'+fmt(prize):total>0?'Bet 🪙 '+fmt(total):'Bet in the next round'}</p>
   <p>👑 Top1 ${tops[0]?esc(tops[0].name)+' · 🪙 '+fmt(tops[0].prize):'—'}<br>👑 Top2 ${tops[1]?esc(tops[1].name)+' · 🪙 '+fmt(tops[1].prize):'—'}<br>👑 Top3 ${tops[2]?esc(tops[2].name)+' · 🪙 '+fmt(tops[2].prize):'—'}</p></div>`}
- return `<div class="greedyStage"><div class="greedyTrophy">🏆<small>99+</small></div><div class="greedyWheel" id="greedyWheel">
- ${FOODS.map((f,i)=>{const b=g.bets[i]||0;return `<div class="foodCard" id="gtile${i}" style="left:${pos[i][0]}%;top:${pos[i][1]}%" onclick="placeGreedyBet('${i}')">${b?`<em class="betLabel">🪙 ${fmt(b)}</em>`:''}<span>${f[0]}</span><small>x${f[2]}</small></div>`}).join('')}
+ greedyPlayersSig='';return `${greedyPlayersHtml(g)}<div class="greedyStage"><div class="greedyTrophy">🏆<small>99+</small></div><div class="greedyWheel" id="greedyWheel">
+ ${FOODS.map((f,i)=>{const b=g.bets[i]||0;return `<div class="foodCard ${b?'hasBet':''}" id="gtile${i}" style="left:${pos[i][0]}%;top:${pos[i][1]}%" onclick="placeGreedyBet('${i}')">${b?`<em class="betLabel">🪙 ${fmt(b)}</em>`:''}<span>${f[0]}</span><small>x${f[2]}</small></div>`}).join('')}
  <div class="greedyCenter"><div class="cat">🐘</div><b id="roundLabel">${label}</b><div class="count" id="roundCount">${info.left}s</div></div>
  ${overlay}</div>
  <div class="catBetRow"><div class="catBet catIndicator fruit ${info.phase==='show'&&win==='fruit'?'glow':''}" id="catFruit" aria-label="Fruit group indicator"><span class="catIcon">🥗</span><span class="catLabel">Fruit</span><small>x5 all hit</small></div>
@@ -2203,6 +2241,7 @@ async function settleStaleGreedy(){const g=extra.greedyRound;
  if(g&&g.round<greedyInfo().round&&!g.settled)await settleGreedy({round:g.round})}
 let greedyLastPhase='';
 function greedyTick(){const body=document.getElementById('greedyBody');if(!body){clearGameTimer();return}
+ refreshGreedyPlayers();
  const info=greedyInfo(),key=info.round+info.phase;
  if(key!==greedyLastPhase){greedyLastPhase=key;
   if(info.phase==='show')settleGreedy(info).then(()=>renderGreedyBody());
