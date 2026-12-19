@@ -584,6 +584,24 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 .foodCard.hasBet{border-color:#00ffcc;box-shadow:0 0 0 3px #00e676,0 0 24px #00e67699,0 6px 14px #0009,inset 0 -8px 14px #e6510066,inset 0 6px 10px #fff9}
 .betLabel{top:-17px;right:auto;left:50%;transform:translateX(-50%);z-index:30;background:linear-gradient(180deg,#69f0ae,#00b248);border:2px solid #fff;border-radius:99px;padding:2px 9px;font-size:12.5px;font-weight:1000;color:#fff;white-space:nowrap;box-shadow:0 5px 12px #000a,0 0 16px #00e676aa;animation:betPop .28s ease-out}
 @keyframes betPop{0%{transform:translateX(-50%) translateY(7px) scale(.7)}60%{transform:translateX(-50%) translateY(-3px) scale(1.14)}100%{transform:translateX(-50%) translateY(0) scale(1)}}
+.greedyTopList{width:min(100%,302px);margin:5px auto 0;background:#160a45cc;border:1.5px solid #ffd76a;border-radius:15px;padding:5px 7px 7px;box-shadow:0 8px 20px #0009,inset 0 1px 0 #fff4}
+.greedyTopList h4{margin:0 0 2px;font-size:12.5px;color:#ffe082;text-shadow:0 2px 4px #000;letter-spacing:.4px}
+.gTopRow{display:flex;align-items:center;gap:7px;padding:3px 5px;border-radius:11px;background:#ffffff1c;margin-top:4px;text-align:left}
+.gTopRow.r1{background:linear-gradient(90deg,#ffb30066,#ffffff1c)}
+.gTopRow.r2{background:linear-gradient(90deg,#b0bec566,#ffffff1c)}
+.gTopRow.r3{background:linear-gradient(90deg,#ff704355,#ffffff1c)}
+.gTopRow .avatar{flex:0 0 auto;border:2px solid #ffd76a;box-shadow:0 3px 8px #0009}
+.gTopRank{flex:0 0 30px;text-align:center;font-size:17px;line-height:1}
+.gTopRank small{display:block;font-size:9px;font-weight:1000;color:#ffe082}
+.gTopWho{flex:1;min-width:0}
+.gTopWho b{display:block;font-size:13px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 3px #000}
+.gTopWho small{display:block;font-size:10px;font-weight:900;color:#d1c4e9}
+.gTopPrize{flex:0 0 auto;text-align:right;font-weight:1000;color:#ffe082;white-space:nowrap;font-size:13px;text-shadow:0 2px 3px #000}
+.gTopPrize small{display:block;font-size:9.5px;color:#b9f6ca}
+.youWin.hasTops .bigFood{font-size:38px}
+.youWin.hasTops h2{font-size:23px}
+.youWin.hasTops p{font-size:13px;margin:1px}
+.podium .avatar{display:inline-grid;vertical-align:middle;margin-right:4px;border:1.5px solid #fff}
 .greedyStage{padding-top:12px}
 .greedyWheel{width:min(100%,322px,41dvh)}
 @media(max-height:700px){.greedyWheel{width:min(100%,286px,37dvh)}.gPlayer{flex-basis:52px;width:52px}.betLabel{top:-15px;font-size:11.5px;padding:1px 7px}}
@@ -2082,8 +2100,11 @@ const TILE_COLORS=['linear-gradient(150deg,#7b2ff7,#d81b60)','linear-gradient(15
 function gameCfg(name){return (extra.gameCfg&&extra.gameCfg[name])||{}}
 function clearGameTimer(){if(gameTimer){clearInterval(gameTimer);gameTimer=null}if(typeof ludoTimer!=='undefined'&&ludoTimer){clearTimeout(ludoTimer);ludoTimer=null}if(typeof ludoRollTimer!=='undefined'&&ludoRollTimer){clearInterval(ludoRollTimer);ludoRollTimer=null}}
 function topWins(){return (extra.gameTop||[]).slice().sort((a,b)=>b.prize-a.prize).slice(0,3)}
-function podiumHtml(){const t=topWins();const medal=['🥇 Top1','🥈 Top2','🥉 Top3'];
- return `<div class="podium">${[0,1,2].map(i=>`<span>${medal[i]} ${t[i]?esc(t[i].name)+' · 🪙 '+fmt(t[i].prize):'—'}</span>`).join('')}</div>`}
+function podiumHtml(){const info=greedyInfo();if(info.phase!=='show')return '';
+ const t=greedyTopBettors(info.round,greedyWinner(info.round));if(!t.length)return '';
+ const medal=['🥇 Top1','🥈 Top2','🥉 Top3'];
+ return `<div class="podium">${t.map((x,i)=>{const pp=profiles[x.id];const nm=(pp&&pp.name)||x.name||('ID '+(100000+Number(x.id)));
+  return `<span>${medal[i]} ${avatarHtml(nm,avatarOf(x.id,pp),22)}${esc(nm)} · ID ${100000+Number(x.id)} · 🪙 ${fmt(x.prize)}</span>`}).join('')}</div>`}
 function chipList(){const c=gameCfg(currentGameName);
  if(c.chips){const x=c.chips.split(',').map(v=>Number(v.trim())).filter(Boolean);if(x.length)return x}
  return currentGame==='slot'?[5000,10000,30000,100000,200000,300000,500000,1000000,2000000,5000000]:currentGame==='greedy'?[10000,50000,100000,500000,1000000,5000000]:[10000,50000,100000,500000,1000000,5000000]}
@@ -2181,6 +2202,41 @@ function refreshGreedyPlayers(){const box=document.getElementById('greedyPlayers
  if(sig!==greedyPlayersSig){greedyPlayersSig=sig;box.outerHTML=greedyPlayersHtml(g)}
  if(Date.now()-greedyProfileFetchAt>5000){greedyProfileFetchAt=Date.now();const ids=greedyOnlinePlayers().map(pl=>pl.id);
   if(ids.length&&typeof fetchProfiles==='function')fetchProfiles(ids).then(ch=>{if(ch){greedyPlayersSig='';refreshGreedyPlayers()}}).catch(()=>{})}}
+/* Greedy Top1-3: shudhu ei round-e jara shotti coin dhoreche ebong
+   sobcheye beshi peyeche. Keu na dhorle / keu na jitle list faka.
+   Purono history (extra.gameTop) ekhane kokhono dekhano hobe na. */
+let greedyBetEvents={round:-1,map:{},fetchAt:0,fetching:false};
+function greedyTopBettors(round,win){const by={};
+ const add=(uid,name,target,amount)=>{if(uid==null||!(amount>0))return;const k=String(uid);
+  if(!by[k])by[k]={id:uid,name:name||'',bets:{},total:0};
+  if(name)by[k].name=name;by[k].bets[target]=(by[k].bets[target]||0)+amount;by[k].total+=amount};
+ if(greedyBetEvents.round===round)Object.values(greedyBetEvents.map).forEach(ev=>{
+  if(ev&&Number(ev.round)===Number(round))add(ev.userId,ev.name,String(ev.target),Number(ev.amount)||0)});
+ const ownSynced=me&&greedyBetEvents.round===round&&Object.values(greedyBetEvents.map).some(ev=>ev&&String(ev.userId)===String(me.id));
+ if(me&&!ownSynced){const g=greedyBets(round);Object.entries(g.bets||{}).forEach(([k,v])=>add(me.id,me.name,k,Number(v)||0))}
+ return Object.values(by).map(u=>Object.assign({},u,{prize:greedyPrizeCalc({bets:u.bets},win)}))
+  .filter(u=>u.prize>0).sort((a,b)=>b.prize-a.prize||b.total-a.total).slice(0,3)}
+function greedyTopListHtml(round,win){const tops=greedyTopBettors(round,win);if(!tops.length)return '';
+ const medal=['🥇','🥈','🥉'];
+ return `<div class="greedyTopList"><h4>👑 Top Winners</h4>${tops.map((t,i)=>{
+  const pp=profiles[t.id];const nm=(pp&&pp.name)||t.name||('ID '+(100000+Number(t.id)));
+  return `<div class="gTopRow r${i+1}"><span class="gTopRank">${medal[i]}<small>Top${i+1}</small></span>${avatarHtml(nm,avatarOf(t.id,pp),34)}<span class="gTopWho"><b>${svipName(nm,t.id)}</b><small>ID: ${100000+Number(t.id)}</small></span><span class="gTopPrize">🪙 ${fmt(t.prize)}<small>Bet 🪙 ${fmt(t.total)}</small></span></div>`}).join('')}</div>`}
+async function publishGreedyBet(ev){if(!db||!me)return;
+ try{const rid=(room&&room.id)||(typeof rechargeRoomId==='function'?await rechargeRoomId():null);if(!rid)return;
+  await db.from('messages').insert({room_id:rid,profile_id:me.id,name:'__SH_GREEDY_BET__',text:JSON.stringify(ev)})}catch(e){}}
+async function fetchGreedyBets(round){if(!db||greedyBetEvents.fetching)return;
+ if(greedyBetEvents.round!==round)greedyBetEvents={round,map:{},fetchAt:0,fetching:false};
+ if(Date.now()-greedyBetEvents.fetchAt<1800)return;
+ greedyBetEvents.fetching=true;greedyBetEvents.fetchAt=Date.now();let changed=false;
+ try{const q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_GREEDY_BET__').order('id',{ascending:false}).limit(300);
+  (q.data||[]).forEach(m=>{try{const ev=JSON.parse(m.text);
+   if(ev&&ev.betId&&Number(ev.round)===Number(round)&&!greedyBetEvents.map[ev.betId]){
+    if(ev.userId==null)ev.userId=m.profile_id;greedyBetEvents.map[ev.betId]=ev;changed=true}}catch(e){}})}catch(e){}
+ greedyBetEvents.fetching=false;
+ if(changed&&document.getElementById('greedyBody')&&greedyInfo().round===round){
+  const ids=[...new Set(Object.values(greedyBetEvents.map).map(e=>e.userId).filter(x=>x!=null))];
+  if(ids.length&&typeof fetchProfiles==='function')fetchProfiles(ids).then(()=>{if(document.getElementById('greedyBody')&&greedyInfo().phase==='show')renderGreedyBody()}).catch(()=>{});
+  if(greedyInfo().phase==='show')renderGreedyBody()}}
 function greedyHtml(){const info=greedyInfo(),g=greedyBets(info.round),win=greedyWinner(info.round);
  const pos=[[50,10],[80,20],[90,50],[80,80],[50,90],[20,80],[10,50],[20,20]];
  const label=info.phase==='bet'?'Bet Time':info.phase==='drawing'?'Drawing':'Show Time';
@@ -2188,12 +2244,12 @@ function greedyHtml(){const info=greedyInfo(),g=greedyBets(info.round),win=greed
  if(info.phase==='bet'&&info.t<3)overlay='<div class="greedyBanner">🎉 Betting Started!</div>';
  if(info.phase==='show'){const prize=g.prize||0,total=greedyBetTotal(g);
   const wlabel=win==='fruit'?'🍎 Fruit':win==='pizza'?'🍕 Pizza':FOODS[win][0]+' '+FOODS[win][1];
-  const tops=topWins();
-  overlay=`<div class="youWin"><div class="bigFood">${win==='fruit'?'🍎':win==='pizza'?'🍕':FOODS[win][0]}</div>
+  const topHtml=greedyTopListHtml(info.round,win);
+  overlay=`<div class="youWin${topHtml?' hasTops':''}"><div class="bigFood">${win==='fruit'?'🍎':win==='pizza'?'🍕':FOODS[win][0]}</div>
   <h2>${prize>0?'YOU WIN':total>0?wlabel+' hit':'You did not bet'}</h2>
   <p>${wlabel}${typeof win==='number'?' x'+FOODS[win][2]:''}</p>
   <p>${prize>0?'🪙 +'+fmt(prize):total>0?'Bet 🪙 '+fmt(total):'Bet in the next round'}</p>
-  <p>👑 Top1 ${tops[0]?esc(tops[0].name)+' · 🪙 '+fmt(tops[0].prize):'—'}<br>👑 Top2 ${tops[1]?esc(tops[1].name)+' · 🪙 '+fmt(tops[1].prize):'—'}<br>👑 Top3 ${tops[2]?esc(tops[2].name)+' · 🪙 '+fmt(tops[2].prize):'—'}</p></div>`}
+  ${topHtml}</div>`}
  greedyPlayersSig='';return `${greedyPlayersHtml(g)}<div class="greedyStage"><div class="greedyTrophy">🏆<small>99+</small></div><div class="greedyWheel" id="greedyWheel">
  ${FOODS.map((f,i)=>{const b=g.bets[i]||0;return `<div class="foodCard ${b?'hasBet':''}" id="gtile${i}" style="left:${pos[i][0]}%;top:${pos[i][1]}%" onclick="placeGreedyBet('${i}')">${b?`<em class="betLabel">🪙 ${fmt(b)}</em>`:''}<span>${f[0]}</span><small>x${f[2]}</small></div>`}).join('')}
  <div class="greedyCenter"><div class="cat">🐘</div><b id="roundLabel">${label}</b><div class="count" id="roundCount">${info.left}s</div></div>
@@ -2210,6 +2266,9 @@ async function placeGreedyBet(target){if(target==='fruit'||target==='pizza')retu
  const amount=bet;if(!await spend(amount))return;
  let g=greedyBets(info.round);g.bets=g.bets||{};g.bets[target]=(g.bets[target]||0)+amount;
  extra.greedyRound=g;extra.gamesToday=(extra.gamesToday||0)+1;saveExtra();
+ const gev={betId:'gb'+Date.now().toString(36)+Math.random().toString(36).slice(2,9),round:info.round,userId:me.id,name:me.name,target:String(target),amount,at:Date.now()};
+ if(greedyBetEvents.round!==info.round)greedyBetEvents={round:info.round,map:{},fetchAt:0,fetching:false};
+ greedyBetEvents.map[gev.betId]=gev;publishGreedyBet(gev);
  if(room)addRocket(amount);floatCoin(amount,false);
  renderGreedyBody();greedyTick()}
 function greedyWinLabel(win){return win==='fruit'?'🍎 Fruit':win==='pizza'?'🍕 Pizza':FOODS[win][0]+' '+FOODS[win][1]}
@@ -2227,14 +2286,13 @@ function greedyPrizeCalc(g,win){
 function recordGreedyHistory(g,prize){extra.greedyHistory=extra.greedyHistory||[];
  if(extra.greedyHistory.some(r=>r.round===g.round))return;
  const win=greedyWinner(g.round),total=greedyBetTotal(g);
- extra.greedyHistory.push({round:g.round,at:g.round*45000,win:greedyWinLabel(win),bet:total,bets:Object.assign({},g.bets||{}),prize:prize||0,net:(prize||0)-total,tops:topWins().map(t=>({name:t.name,prize:t.prize}))});
+ extra.greedyHistory.push({round:g.round,at:g.round*45000,win:greedyWinLabel(win),bet:total,bets:Object.assign({},g.bets||{}),prize:prize||0,net:(prize||0)-total,tops:greedyTopBettors(g.round,win).map(t=>({id:t.id,name:t.name,prize:t.prize,bet:t.total}))});
  extra.greedyHistory=extra.greedyHistory.slice(-100)}
 async function settleGreedy(info){let g=greedyBets(info.round);
  if(g.settled){recordGreedyHistory(g,g.prize||0);saveExtra();return}
  const win=greedyWinner(info.round),prize=greedyPrizeCalc(g,win);
  g.settled=true;g.prize=prize;extra.greedyRound=g;
  extra.prevWinner=greedyWinLabel(win);
- if(prize>0){extra.gameTop=extra.gameTop||[];extra.gameTop.push({name:me.name,prize});extra.gameTop=extra.gameTop.slice(-30)}
  recordGreedyHistory(g,prize);
  saveExtra();if(prize>0){await earn(prize);floatCoin(prize,true)}}
 async function settleStaleGreedy(){const g=extra.greedyRound;
@@ -2242,7 +2300,7 @@ async function settleStaleGreedy(){const g=extra.greedyRound;
 let greedyLastPhase='';
 function greedyTick(){const body=document.getElementById('greedyBody');if(!body){clearGameTimer();return}
  refreshGreedyPlayers();
- const info=greedyInfo(),key=info.round+info.phase;
+ const info=greedyInfo(),key=info.round+info.phase;fetchGreedyBets(info.round);
  if(key!==greedyLastPhase){greedyLastPhase=key;
   if(info.phase==='show')settleGreedy(info).then(()=>renderGreedyBody());
   renderGreedyBody()}
@@ -2276,7 +2334,7 @@ function openGreedyInfo(){clearGameTimer();const info=greedyInfo();
   else if(!r||!r.bet)result='I did not bet · 🪙 0';
   else if(r.prize>0)result='<span class="won">✅ Won 🪙 +'+fmt(r.prize)+' (Profit +'+fmt(r.net)+')</span>';
   else result='<span class="lost">❌ Lost 🪙 −'+fmt(r.bet)+'</span>';
-  const tops=r&&r.tops&&r.tops.length?r.tops.map((t,i)=>['🥇','🥈','🥉'][i]+' '+esc(t.name)+' 🪙 '+fmt(t.prize)).join('<br>'):'—';
+  const tops=r&&r.tops&&r.tops.length?r.tops.map((t,i)=>['🥇','🥈','🥉'][i]+' '+esc(t.name)+(t.id!=null?' · ID '+(100000+Number(t.id)):'')+' 🪙 '+fmt(t.prize)).join('<br>'):'—';
   rows.push(`<div class="greedyInfoRow ${isCur?'current':''}">
    <div class="rhead"><span>${isCur?'▶ Current Round':'Round'} · ${greedyRoundTime(round)}</span><span>${isCur?'?':greedyWinLabel(win)}</span></div>
    <div class="rline">🏆 Winner: <b>${isCur?'Known after Drawing':greedyWinLabel(win)+(typeof win==='number'?' x'+FOODS[win][2]:'')}</b></div>
