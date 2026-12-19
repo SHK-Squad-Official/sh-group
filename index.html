@@ -126,9 +126,6 @@ body{background:linear-gradient(180deg,#a9f5df,#eafff6 300px,#fbfffd)}
 @keyframes giftwiggle{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-6px) rotate(5deg) scale(1.08)}}
 .toolbar .gridbtn{border-radius:14px}
 .toolbar .reddot{position:absolute;top:2px;right:2px;width:9px;height:9px;border-radius:50%;background:#ff2d55;border:2px solid #06283d}
-#chatBar{position:fixed;left:0;right:0;bottom:74px;max-width:560px;margin:auto;z-index:29;display:none;gap:8px;padding:8px 12px;background:#031826e6}
-#chatBar input{flex:1;margin:0;border-radius:99px}
-#chatBar button{width:auto;margin:0;border-radius:99px;padding:10px 16px}
 
 /* Beautiful gradient room seats + floating speaking wave */
 .seats{gap:18px 12px;margin:24px 0 18px;padding-top:12px}
@@ -917,7 +914,15 @@ body.homeSwiping #page-home{cursor:grabbing;transition:none!important}
 body.homeSwiping #page-home,body.homeSwiping #homeHeader{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #homeHeader .headtabs button{transition:transform .18s ease,color .18s ease,opacity .18s ease}
 #homeHeader .headtabs button.swipeTarget{color:#fff;opacity:1;transform:scale(1.1);text-shadow:0 2px 10px #ffffff88}
-#audios{position:fixed;left:0;bottom:0;width:160px;height:40px;opacity:.01;pointer-events:none;overflow:hidden;z-index:1}#audios audio{width:160px;height:40px;display:block}.speakerBtn.needtap{outline:3px solid #22c55e;outline-offset:2px}</style></head><body class="login-mode page-home">
+#audios{position:fixed;left:0;bottom:0;width:160px;height:40px;opacity:.01;pointer-events:none;overflow:hidden;z-index:1}#audios audio{width:160px;height:40px;display:block}.speakerBtn.needtap{outline:3px solid #22c55e;outline-offset:2px}/* Room comments: newest comment on top under Announcement */
+#chat{height:auto;max-height:154px;overflow-y:auto;overflow-x:hidden;background:transparent;border:0;width:calc(100% - 92px);margin:2px 0 78px;padding:0 2px;scrollbar-width:none}
+#chat::-webkit-scrollbar{display:none}
+#chat .msg{margin:5px 0;animation:chatUp .25s ease both;word-break:break-word}
+@keyframes chatUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.commentComposer{display:flex;gap:8px;align-items:center}
+.commentComposer input{flex:1;margin:0;border-radius:99px}
+.commentComposer button{width:auto;margin:0;border-radius:99px;padding:11px 16px;white-space:nowrap}
+</style></head><body class="login-mode page-home">
 <div id="globalBanner"><div style="flex:1" id="bannerText"></div><button onclick="bannerGo()">Go</button><button onclick="hideBanner()">×</button></div>
 <div id="grantBanner"><div class="gIcon" id="grantIcon">🎁</div><div style="flex:1" id="grantText"></div><button onclick="hideGrantBanner()">OK</button></div>
 <div id="toast"></div>
@@ -989,9 +994,9 @@ body.homeSwiping #page-home,body.homeSwiping #homeHeader{-webkit-user-select:non
 <p id="voiceNote"></p>
 <div class="roomside"><div class="sidebtn" onclick="openEvents()"><div class="evicon ev1" id="roomEventIcon">🎁</div>Event</div><div class="sidebtn" onclick="openLuckyBag()"><div class="evicon ev2">🧧</div>Lucky Bag</div><div class="sidebtn" onclick="rocketPanel()"><div class="evicon ev3">🚀</div>Rocket</div><div class="sidebtn" onclick="openContribution()"><div class="evicon ev4">🏆</div>Ranking</div></div><div id="roomCoverBanner"></div><div class="seats" id="seats"></div><div style="text-align:center"><span class="comemic">🎙️ Come on mic and chat together~</span></div>
 <div class="welcomebox">Welcome to SH-Group! Please respect each other and talk politely. Abusing, third-party advertising, fake official information and politically sensitive topics are strictly prohibited. Please report if you find these situations.</div><div class="getcoins" onclick="openWallet()"><div class="shield">🛡️</div><b>GET COINS!</b></div><div class="announcebox">Announcement: <span class="editpen" onclick="editAnnouncement()">✎</span><div id="roomAnnounce2"></div></div>
+<div id="chat"></div>
 <div class="glass" id="rocketBox"></div>
-<div class="glass" id="chat"></div>
-</main><div id="chatBar"><input id="chatInput" placeholder="Say hi..." onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">➤ Send</button></div><div class="toolbar"><button onclick="toggleSpeaker()" id="speakerBtn2" class="speakerBtn" title="Speaker">🔊</button><button onclick="toggleMute()" id="muteBtn2" class="micbtn" title="Mic mute/unmute">🎙️</button><button onclick="toggleChatBar()" title="Chat">💬</button><button onclick="emojiPicker()" title="Emoji">😊</button><div class="gap"></div><button onclick="keepRoom('message')" title="Message">✉️<span class="msgbadge">36</span></button><button class="giftbtn" onclick="openGifts()" title="Gift">🎁</button><button class="gridbtn" onclick="morePanel()" title="More">▦<span class="reddot"></span></button></div></div>
+</main><div class="toolbar"><button onclick="toggleSpeaker()" id="speakerBtn2" class="speakerBtn" title="Speaker">🔊</button><button onclick="toggleMute()" id="muteBtn2" class="micbtn" title="Mic mute/unmute">🎙️</button><button onclick="openCommentComposer()" title="Comment" aria-label="Comment">💬</button><button onclick="emojiPicker()" title="Emoji">😊</button><div class="gap"></div><button onclick="keepRoom('message')" title="Message">✉️<span class="msgbadge">36</span></button><button class="giftbtn" onclick="openGifts()" title="Gift">🎁</button><button class="gridbtn" onclick="morePanel()" title="More">▦<span class="reddot"></span></button></div></div>
 
 
 <section id="profileSetup" aria-label="নতুন প্রোফাইল তৈরি">
@@ -1701,7 +1706,7 @@ async function enterRoom(id){if(!me)return toast('Age login koro');
  document.getElementById('roomMeta').textContent='ID: '+(roomDisplayId(room));
  document.getElementById('announce').textContent='Announcement: '+(room.announcement||'');
  document.getElementById('roomAnnounce2').textContent=room.announcement||'';
- document.getElementById('chat').innerHTML='<div class="msg sys">👋 '+esc(me.name)+' room e dhukeche</div>';
+ document.getElementById('chat').innerHTML='<div class="msg sys">👋 '+esc(me.name)+' joined the room</div>';
  profiles[me.id]=Object.assign({},profiles[me.id]||{},me,{avatar:extra.avatar});applyRoomTheme();renderRocket();updateContribLabel();
  fetchRoomCovers([room],true).then(ch=>{if(ch&&room&&String(room.id)===String(data.id)){applyRoomTheme();renderRooms()}});fetchProfiles([room.owner_id],true).then(ch=>{if(ch&&room)renderSeats()});
  await refreshSeats();loadChat();if(typeof fetchRoomContrib==='function')fetchRoomContrib(room.id);
@@ -1809,10 +1814,10 @@ function lockSeat(no){extra.lockedSeats[room.id]=extra.lockedSeats[room.id]||[];
 async function loadChat(){if(!room||!db)return;const {data}=await db.from('messages').select('*').eq('room_id',room.id).gt('id',lastMsg).order('id').limit(60);await fetchProfiles((data||[]).map(m=>m.profile_id).filter(Boolean));
  (data||[]).forEach(m=>{lastMsg=Math.max(lastMsg,m.id);if(m.name==='__SH_GIFT__'){try{const gv=JSON.parse(m.text);if(typeof recordGiftEvent==='function')recordGiftEvent(gv,m);if(String(m.profile_id)!==String(me.id)&&Date.now()-(gv.at||0)<30000&&typeof showGiftAnimation==='function')showGiftAnimation([gv.icon,gv.name,gv.price],gv.qty||1,gv.to||'All',gv.sender||'SH User')}catch(e){}return}if(String(m.name||'').startsWith('__SH_'))return;const d=document.createElement('div');
  d.className='msg'+(/gift|Lucky Bag|🚀/.test(m.text)?' giftmsg':'');
- const cp=profiles[m.profile_id],cname=(cp&&cp.name)||m.name;const av=avatarOf(m.profile_id,cp);d.innerHTML=`<span class="chatava" ${av?`style="background-image:url(${av})"`:''}>${av?'':esc((cname||'?')[0].toUpperCase())}</span><b>${svipName(cname,m.profile_id)}</b>${svipBadge(m.profile_id)}<b>:</b> ${esc(m.text)}`;const c=document.getElementById('chat');c.appendChild(d);c.scrollTop=c.scrollHeight})}
-async function roomSay(text){if(!room)return;if(!db){document.getElementById('chat').innerHTML+=`<div class="msg"><span class="chatava" ${extra.avatar?`style="background-image:url(${extra.avatar})"`:''}>${extra.avatar?'':esc((me.name||'?')[0].toUpperCase())}</span><b>${svipName(me.name,me.id)}</b>${svipBadge(me.id)}<b>:</b> ${esc(text)}</div>`;return}await db.from('messages').insert({room_id:room.id,profile_id:me.id,name:me.name,text});loadChat()}
-async function sendChat(){const i=document.getElementById('chatInput'),t=i.value.trim();if(!t)return;i.value='';roomSay(t)}
-function toggleChatBar(){const b=document.getElementById('chatBar');const show=b.style.display!=='flex';b.style.display=show?'flex':'none';if(show)setTimeout(()=>document.getElementById('chatInput').focus(),50)}
+ const cp=profiles[m.profile_id],cname=(cp&&cp.name)||m.name;const av=avatarOf(m.profile_id,cp);d.innerHTML=`<span class="chatava" ${av?`style="background-image:url(${av})"`:''}>${av?'':esc((cname||'?')[0].toUpperCase())}</span><b>${svipName(cname,m.profile_id)}</b>${svipBadge(m.profile_id)}<b>:</b> ${esc(m.text)}`;const c=document.getElementById('chat');c.prepend(d);while(c.children.length>80)c.lastElementChild.remove();c.scrollTop=0})}
+async function roomSay(text){if(!room)return;if(!db){const c=document.getElementById('chat');const d=document.createElement('div');d.className='msg';d.innerHTML=`<span class="chatava" ${extra.avatar?`style="background-image:url(${extra.avatar})"`:''}>${extra.avatar?'':esc((me.name||'?')[0].toUpperCase())}</span><b>${svipName(me.name,me.id)}</b>${svipBadge(me.id)}<b>:</b> ${esc(text)}`;c.prepend(d);while(c.children.length>80)c.lastElementChild.remove();c.scrollTop=0;return}await db.from('messages').insert({room_id:room.id,profile_id:me.id,name:me.name,text});loadChat()}
+async function sendChat(){const i=document.getElementById('commentInput'),t=i?i.value.trim():'';if(!t)return;i.value='';closeModal();roomSay(t)}
+function openCommentComposer(){openModal('<h3>💬 Comment</h3><div class="commentComposer"><input id="commentInput" placeholder="Write a comment..." maxlength="300" onkeydown="if(event.key===\'Enter\')sendChat()"><button onclick="sendChat()">➤ Send</button></div>');setTimeout(()=>{const i=document.getElementById('commentInput');if(i)i.focus()},60)}
 function emojiPicker(){openModal('<h3>😊 Emoji</h3><div class="grid">'+['😀','😂','😍','🥰','😎','🤔','😴','🥳','❤️','🔥','👏','🎉','🌹','💎','👑','🚀'].map(e=>`<div class="tile" onclick="roomSay('${e}');closeModal()"><span>${e}</span></div>`).join('')+'</div>')}
 function shareRoom(){const t='SH-Group Room: '+room.name+'\nRoom ID: '+(roomDisplayId(room))+'\n'+location.href;
  if(navigator.share)navigator.share({title:'SH-Group',text:t,url:location.href}).catch(()=>{});
@@ -1863,7 +1868,7 @@ function effectsPreview(){openModal(`<h3>✨ Effects Preview</h3><p class="muted
  <button onclick="showEffect('gift')">🎁 Gift Show</button>
  <button class="alt" onclick="showEffect('bag')">🧧 Lucky Bag</button>`)}
 function showEffect(kind){closeModal();const e=document.getElementById('effect');
- const data={rocket:['🚀','ROCKET LAUNCH!','3,000,000 progress puron hole rocket urbe'],svip:['🦌👑','SVIP ENTRY',esc(me.name)+' room e dhukeche'],gift:['🚗💎','GIFT SHOW',esc(me.name)+' gift pathiyeche'],bag:['🧧','LUCKY BAG','Tap kore coin jito!']}[kind];
+ const data={rocket:['🚀','ROCKET LAUNCH!','3,000,000 progress puron hole rocket urbe'],svip:['🦌👑','SVIP ENTRY',esc(me.name)+' joined the room'],gift:['🚗💎','GIFT SHOW',esc(me.name)+' gift pathiyeche'],bag:['🧧','LUCKY BAG','Tap kore coin jito!']}[kind];
  e.innerHTML=`<div class="coinrain">${Array.from({length:24},(_,i)=>`<span style="left:${i*4.2}%;animation-delay:${(i%7)*.3}s">🪙</span>`).join('')}</div><div class="big">${data[0]}</div><h1>${data[1]}</h1><p>${data[2]}</p><p class="muted" style="color:#ccc">Bondho korte tap koro</p>`;
  e.style.display='block';setTimeout(()=>e.style.display='none',4500)}
 // Contribution + Rocket
@@ -3125,8 +3130,6 @@ window.__shHandleBack=function(){
   if(modal&&modal.style.display==='flex'){closeModal();return 'handled'}
   const setup=document.getElementById('profileSetup');
   if(setup&&setup.classList.contains('open'))return 'handled';
-  const chat=document.getElementById('chatBar');
-  if(chat&&chat.style.display==='flex'){chat.style.display='none';const ci=document.getElementById('chatInput');if(ci)ci.blur();return 'handled'}
   const sw=document.getElementById('searchWrap');
   if(sw&&sw.classList.contains('open')){closeSearchPanel();return 'handled'}
   const rv=document.getElementById('roomView');
