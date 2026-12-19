@@ -78,6 +78,19 @@ body{background:linear-gradient(180deg,#a9f5df,#eafff6 300px,#fbfffd)}
 .roombody{background:#fff}.roombody .muted{color:#789}.hostline{color:#567}
 .bottomnav{height:68px;align-items:end}.bottomnav button{position:relative;font-size:14px}.navbadge{position:absolute;top:-2px;right:calc(50% - 28px);background:#ff1744;color:#fff;border-radius:99px;padding:1px 7px;font-size:11px;font-weight:800}
 #loginCard{border:3px solid #00c896}
+.toolbar{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(180deg,#06283dd9,#031826f2);backdrop-filter:blur(8px);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;max-width:560px;margin:auto;z-index:30;align-items:center;box-shadow:0 -4px 24px #0008}
+.toolbar button{position:relative;flex:0 0 46px;width:46px;height:46px;margin:0;padding:0;border-radius:50%;background:#ffffff2b;border:1px solid #ffffff44;color:#fff;font-size:21px;display:flex;align-items:center;justify-content:center}
+.toolbar .micbtn{background:radial-gradient(circle at 35% 30%,#37e6b0,#00a67e);border-color:#b8ffe9;box-shadow:0 0 16px #00ffcc66}
+.toolbar .micbtn.muted{background:radial-gradient(circle at 35% 30%,#ff8a8a,#d92626);box-shadow:0 0 16px #ff444466}
+.toolbar .gap{flex:1}
+.toolbar .msgbadge{position:absolute;top:-4px;right:-4px;background:#ff2d55;color:#fff;font-size:10px;font-weight:800;min-width:18px;height:18px;border-radius:99px;display:flex;align-items:center;justify-content:center;padding:0 4px;border:2px solid #06283d}
+.toolbar .giftbtn{background:radial-gradient(circle at 35% 30%,#ff7eb6,#e91e63);border-color:#ffd1e3;animation:giftwiggle 1s ease-in-out infinite}
+@keyframes giftwiggle{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-6px) rotate(5deg) scale(1.08)}}
+.toolbar .gridbtn{border-radius:14px}
+.toolbar .reddot{position:absolute;top:2px;right:2px;width:9px;height:9px;border-radius:50%;background:#ff2d55;border:2px solid #06283d}
+#chatBar{position:fixed;left:0;right:0;bottom:74px;max-width:560px;margin:auto;z-index:29;display:none;gap:8px;padding:8px 12px;background:#031826e6}
+#chatBar input{flex:1;margin:0;border-radius:99px}
+#chatBar button{width:auto;margin:0;border-radius:99px;padding:10px 16px}
 </style></head><body>
 <div id="globalBanner"><div style="flex:1" id="bannerText"></div><button onclick="bannerGo()">Go</button><button onclick="hideBanner()">×</button></div>
 <div id="toast"></div>
@@ -142,7 +155,7 @@ body{background:linear-gradient(180deg,#a9f5df,#eafff6 300px,#fbfffd)}
 <div class="row"><button onclick="toggleSpeaker()" id="speakerBtn" class="speakerBtn">🔊 Speaker On</button><button onclick="toggleMute()" id="muteBtn">🎙️ Mic On</button><button onclick="emojiPicker()">😊 Emoji</button><button onclick="morePanel()">▦ More <span class="redbadge">●</span></button></div>
 <div class="row"><button onclick="openGifts()">🎁 Gift</button><button onclick="openGamesPanel()">🎮 Games</button><button class="gold" onclick="openLuckyBag()">🧧 Lucky Bag</button></div>
 <p class="muted" style="color:#eafff5" id="voiceNote">Seat e boslei mic on hobe. Mute korle awaz jabe na, unmute korle abar jabe.</p>
-</main><div class="toolbar"><button onclick="toggleSpeaker()" id="speakerBtn2" class="speakerBtn" title="Speaker">🔊</button><button onclick="toggleMute()" id="muteBtn2" class="micbtn" title="Mic">🎙️</button><input id="chatInput" placeholder="Say hi..." onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">➤</button><button onclick="showPage('message');leaveRoomSoft()">✉</button><button class="giftfloat" onclick="openGifts()">🎁</button><button onclick="morePanel()">▦</button></div></div>
+</main><div id="chatBar"><input id="chatInput" placeholder="Say hi..." onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">➤ Send</button></div><div class="toolbar"><button onclick="toggleSpeaker()" id="speakerBtn2" class="speakerBtn" title="Speaker">🔊</button><button onclick="toggleMute()" id="muteBtn2" class="micbtn" title="Mic mute/unmute">🎙️</button><button onclick="toggleChatBar()" title="Chat">💬</button><button onclick="emojiPicker()" title="Emoji">😊</button><div class="gap"></div><button onclick="showPage('message');leaveRoomSoft()" title="Message">✉️<span class="msgbadge">36</span></button><button class="giftbtn" onclick="openGifts()" title="Gift">🎁</button><button class="gridbtn" onclick="morePanel()" title="More">▦<span class="reddot"></span></button></div></div>
 
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet" id="sheet"></div></div>
 <div id="effect" onclick="this.style.display='none'"></div>
@@ -337,6 +350,7 @@ async function loadChat(){if(!room||!db)return;const {data}=await db.from('messa
  d.innerHTML=`<b>${esc(m.name)}:</b> ${esc(m.text)}`;const c=document.getElementById('chat');c.appendChild(d);c.scrollTop=c.scrollHeight})}
 async function roomSay(text){if(!room)return;if(!db){document.getElementById('chat').innerHTML+=`<div class="msg"><b>${esc(me.name)}:</b> ${esc(text)}</div>`;return}await db.from('messages').insert({room_id:room.id,profile_id:me.id,name:me.name,text});loadChat()}
 async function sendChat(){const i=document.getElementById('chatInput'),t=i.value.trim();if(!t)return;i.value='';roomSay(t)}
+function toggleChatBar(){const b=document.getElementById('chatBar');const show=b.style.display!=='flex';b.style.display=show?'flex':'none';if(show)setTimeout(()=>document.getElementById('chatInput').focus(),50)}
 function emojiPicker(){openModal('<h3>😊 Emoji</h3><div class="grid">'+['😀','😂','😍','🥰','😎','🤔','😴','🥳','❤️','🔥','👏','🎉','🌹','💎','👑','🚀'].map(e=>`<div class="tile" onclick="roomSay('${e}');closeModal()"><span>${e}</span></div>`).join('')+'</div>')}
 function shareRoom(){const t='SH-Group Room: '+room.name+'\nRoom ID: '+(1100000+Number(room.id))+'\n'+location.href;
  if(navigator.share)navigator.share({title:'SH-Group',text:t,url:location.href}).catch(()=>{});
@@ -763,7 +777,7 @@ document.addEventListener('click',()=>{ensureAudioCtx();playAllRemote()},{passiv
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){ensureAudioCtx();playAllRemote()}});
 function updateVoiceButtons(){const m=document.getElementById('muteBtn');
  if(m)m.textContent=!mySeat&&!localStream?'🎙️ Mic (Seat e bosho)':muted?'🔇 Mic Off (Mute)':'🎙️ Mic On';
- const m2=document.getElementById('muteBtn2');if(m2)m2.textContent=muted?'🔇':'🎙️';
+ const m2=document.getElementById('muteBtn2');if(m2){m2.textContent=muted?'🔇':'🎙️';m2.classList.toggle('muted',muted)}
  document.querySelectorAll('.speakerBtn').forEach((b,i)=>b.textContent=i===0?(speakerOn?'🔊 Speaker On':'🔇 Speaker Off'):(speakerOn?'🔊':'🔇'))}
 function applyMuteState(){if(localStream)localStream.getAudioTracks().forEach(t=>t.enabled=!muted);
  updateVoiceButtons();setVoiceNote()}
