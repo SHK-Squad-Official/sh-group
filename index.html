@@ -628,6 +628,43 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 .greedyWheel{width:min(100%,322px,41dvh)}
 @media(max-height:700px){.greedyWheel{width:min(100%,286px,37dvh)}.gPlayer{flex-basis:52px;width:52px}.betLabel{top:-15px;font-size:11.5px;padding:1px 7px}}
 
+/* Greedy compact window: history chips-er thik niche, 8 icon soman gol-e sajano */
+.modal:has(.greedyBg){padding:6px}.sheet:has(.greedyBg){max-width:430px;max-height:98dvh}
+.gameSheet.greedyBg{padding:5px 7px 6px;border-radius:16px}
+.greedyTopBar{margin:0}.greedyTopBar b{font-size:15px}.greedyTopBar .gamePill{padding:2px 8px;font-size:11px}
+.gameSheet.greedyBg .infoBtn{padding:4px 9px;font-size:11.5px}
+.greedyPlayers{padding:4px 7px 5px;margin:2px 0 3px;border-radius:14px}
+.greedyPlayersHead{margin-bottom:2px}.greedyPlayersHead b{font-size:11.5px}.greedyMyBet{padding:1px 8px;font-size:11px}
+.greedyPlayerRow{gap:7px;padding:1px}.gPlayer{flex-basis:48px;width:48px}
+.gPlayer .avatar{width:34px!important;height:34px!important;font-size:15px!important;border-width:2px}
+.gPlayer .gOnlineDot{left:calc(50% + 9px);width:10px;height:10px}
+.gPlayer .gName{margin-top:1px;font-size:10px}.gPlayer .gSub{font-size:8.5px}
+.greedyStage{padding-top:9px}.greedyTrophy{left:1px;top:2px;font-size:22px}.greedyTrophy small{font-size:10px}
+.greedyWheel{width:min(100%,292px,38dvh)}
+.foodCard{width:22.5%;border-width:3px}
+.foodCard>span:has(.foodImg){inset:5% 5% 15%}
+.foodCard small{bottom:3.5%;min-width:34px;text-align:center;font-size:12px;font-weight:1000;color:#b71c1c;background:rgba(255,255,255,.92);padding:1px 6px;line-height:1.2}
+.betLabel{top:-14px;font-size:11px;padding:1px 7px}
+.greedyCenter{width:36%;border-width:3.5px}.greedyCenter .cat{font-size:clamp(32px,9vw,42px)}
+.greedyCenter b{font-size:11px}.greedyCenter .count{font-size:20px}
+.catBetRow{margin:0}.catBet{width:21%}.catIcon .foodImg{width:34px;height:34px}
+.catBet .catLabel{font-size:12px;padding:2px 0;margin-top:1px}.catBet small{font-size:9.5px;margin-top:1px}
+.todayWin{padding:4px 3px;font-size:12px}
+.lightReadout{min-height:14px;font-size:10.5px;margin-top:1px}
+.chooseWager{font-size:11.5px;padding:3px 12px;margin:3px auto -8px}
+.chipScrollWrap{padding:11px 3px 6px;border-radius:14px}
+.greedyChips{gap:6px;padding:1px 4px}
+.greedyChips button{flex-basis:46px;width:46px;height:46px;font-size:12.5px}
+.greedyHistory{margin-top:6px;padding:6px 5px;border-radius:14px;gap:5px}
+.greedyHistory span{padding:3px 0;border-radius:8px}
+.greedyHistory .foodImg{width:26px;height:26px}
+.greedyHistory span em{top:-8px;left:1px;font-size:8.5px;padding:1px 4px;z-index:2}
+.greedyMiles{margin-top:5px;padding:5px 7px 4px;border-radius:14px}
+.greedyMiles span{font-size:10px}.greedyMiles span b{font-size:18px}
+.mileTrack{top:18px;height:5px;left:8px;right:8px}
+.sheet:has(.greedyBg)>button.alt:last-child{margin-top:4px;padding:5px;font-size:12.5px}
+@media(max-height:700px){.greedyWheel{width:min(100%,258px,35dvh)}.gPlayer{flex-basis:44px;width:44px}.gPlayer .avatar{width:30px!important;height:30px!important}.greedyChips button{flex-basis:42px;width:42px;height:42px}.greedyHistory .foodImg{width:23px;height:23px}.greedyMiles span b{font-size:16px}.catIcon .foodImg{width:30px;height:30px}}
+
 
 .storeGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.storeCard{border-radius:20px;padding:10px;background:#fff;box-shadow:0 8px 24px #0002;text-align:center;overflow:hidden}.storePreview{height:112px;border-radius:16px;display:grid;place-items:center;font-size:58px;position:relative;overflow:hidden;color:#fff;text-shadow:0 4px 14px #0008}.storePreview:before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,#fff8,transparent,#fff5,transparent);animation:storeSpin 5s linear infinite}.storePreview span{position:relative;animation:storeFloat 2s ease-in-out infinite}.storeCard button{margin:6px 0 0;padding:10px}.storeCard .alt{background:#eef6ff;color:#075985}
 @keyframes storeSpin{to{transform:rotate(360deg)}}@keyframes storeFloat{50%{transform:translateY(-9px) scale(1.08) rotate(-3deg)}}
@@ -2236,10 +2273,10 @@ function greedyChipDragMove(ev){const e=document.getElementById('greedyChips');i
 function greedyChipDragEnd(ev){const e=document.getElementById('greedyChips');if(chipDrag&&chipDrag.moved&&e){const block=clickEv=>{clickEv.stopPropagation();clickEv.preventDefault()};e.addEventListener('click',block,{capture:true,once:true})}chipDrag=null}
 function setGreedyBet(x){bet=x;document.querySelectorAll('#greedyChips button').forEach(b=>b.classList.toggle('on',Number(b.dataset.chip)===x))}
 function renderGreedyBody(){const old=document.getElementById('greedyChips');const sl=old?old.scrollLeft:0;const e=document.getElementById('greedyBody');if(!e)return;e.innerHTML=greedyHtml();const n=document.getElementById('greedyChips');if(n)n.scrollLeft=sl}
-function greedyHistoryHtml(round){return `<div class="greedyHistory">${[1,2,3,4,5,6,7,8].map(n=>{const w=greedyWinner(round-n);
+function greedyHistoryHtml(round){const start=greedyInfo().phase==='show'?0:1;return `<div class="greedyHistory">${[0,1,2,3,4,5,6,7].map(i=>{const n=start+i,w=greedyWinner(round-n);
  const icon=w==='fruit'?foodIcon(0):w==='pizza'?foodIcon(6):foodIcon(w);
  const label=w==='fruit'?'Fruit':w==='pizza'?'Pizza':FOODS[w][1];
- return `<span class="${n===1?'new':''}" title="${label}">${n===1?'<em>New</em>':''}${icon}</span>`}).join('')}</div>`}
+ return `<span class="${i===0?'new':''}" title="${label}">${i===0?'<em>New</em>':''}${icon}</span>`}).join('')}</div>`}
 function greedyOnlinePlayers(){const seen=new Set(),out=[];
  (seats||[]).slice().sort((a,b)=>Number(a.seat_no)-Number(b.seat_no)).forEach(x=>{const pid=x&&x.profile_id;if(pid==null||seen.has(String(pid)))return;seen.add(String(pid));out.push({id:pid,seatNo:Number(x.seat_no)})});
  if(me&&me.id!=null&&!seen.has(String(me.id)))out.unshift({id:me.id,seatNo:null});
@@ -2294,7 +2331,7 @@ async function fetchGreedyBets(round){if(!db||greedyBetEvents.fetching)return;
   if(ids.length&&typeof fetchProfiles==='function')fetchProfiles(ids).then(()=>{if(document.getElementById('greedyBody')&&greedyInfo().phase==='show')renderGreedyBody()}).catch(()=>{});
   if(greedyInfo().phase==='show')renderGreedyBody()}}
 function greedyHtml(){const info=greedyInfo(),g=greedyBets(info.round),win=greedyWinner(info.round);
- const pos=[[50,10],[80,20],[90,50],[80,80],[50,90],[20,80],[10,50],[20,20]];
+ const pos=[[50,13],[76.2,23.8],[87,50],[76.2,76.2],[50,87],[23.8,76.2],[13,50],[23.8,23.8]];
  const label=info.phase==='bet'?'Bet Time':info.phase==='drawing'?'Drawing':'Show Time';
  let overlay='';
  if(info.phase==='bet'&&info.t<3)overlay='<div class="greedyBanner">🎉 Betting Started!</div>';
@@ -2315,8 +2352,8 @@ function greedyHtml(){const info=greedyInfo(),g=greedyBets(info.round),win=greed
  <div class="catBet catIndicator pizza ${info.phase==='show'&&win==='pizza'?'glow':''}" id="catPizza" aria-label="Pizza group indicator"><span class="catIcon">${foodIcon(6)}</span><span class="catLabel">Pizza</span><small>all hit</small></div></div>
  <div class="lightReadout" id="lightReadout">${info.phase==='drawing'?'💡 Drawing...':'💡 Light now: —'}</div>
  ${greedyChipsHtml()}
- <div class="greedyMiles"><div class="mileTrack"><i></i></div>${[['🧰','5M'],['💚','50M'],['💙','250M'],['❤️','500M'],['💜','2.5B']].map(x=>`<span><b>${x[0]}</b>${x[1]}</span>`).join('')}</div>
- ${greedyHistoryHtml(info.round)}</div>`}
+ ${greedyHistoryHtml(info.round)}
+ <div class="greedyMiles"><div class="mileTrack"><i></i></div>${[['🧰','5M'],['💚','50M'],['💙','250M'],['❤️','500M'],['💜','2.5B']].map(x=>`<span><b>${x[0]}</b>${x[1]}</span>`).join('')}</div></div>`}
 async function placeGreedyBet(target){if(target==='fruit'||target==='pizza')return;const info=greedyInfo();
  if(info.phase!=='bet'){toast('Bet Time is over. Bet in the next round.');return}
  const amount=bet;if(!await spend(amount))return;
