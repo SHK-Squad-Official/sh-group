@@ -754,6 +754,15 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 .profCpName{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:13px;font-weight:700;text-shadow:0 1px 3px #0005}
 .profActions{display:flex;gap:10px;margin-top:20px}.profActions button{margin:0;border-radius:99px;padding:12px}
 @media(max-height:700px){.profCover{min-height:392px;padding-bottom:16px}.profHead{margin-top:20px}.profHead .avatar{width:74px;height:74px}.profMedal{flex-basis:42px;height:47px}.profStats{margin-top:13px}}
+
+#roomFloat{display:none;position:fixed;right:14px;bottom:92px;z-index:35;align-items:center;gap:9px;max-width:min(78vw,320px);padding:9px 11px 9px 10px;border:2px solid #ffffffcc;border-radius:999px;background:linear-gradient(135deg,#00a884,#0077b6);color:#fff;box-shadow:0 10px 28px #0007;cursor:pointer;user-select:none}
+#roomFloat .rfIcon{flex:0 0 auto;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#ffffff2b;font-size:22px;box-shadow:inset 0 0 0 2px #ffffff55}
+#roomFloat .rfText{min-width:0;line-height:1.15;text-align:left}
+#roomFloat .rfText b{display:block;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+#roomFloat .rfText small{display:block;font-size:11px;font-weight:800;opacity:.95}
+#roomFloat .rfLive{color:#b8ffd9}
+#roomFloat button{flex:0 0 auto;width:38px;height:38px;margin:0;padding:0;border-radius:50%;background:#ffffff;color:#00775f;font-size:18px;box-shadow:0 3px 10px #0004}
+#roomFloat button.rfExit{background:#ff4757;color:#fff}
 </style></head><body class="login-mode page-home">
 <div id="globalBanner"><div style="flex:1" id="bannerText"></div><button onclick="bannerGo()">Go</button><button onclick="hideBanner()">×</button></div>
 <div id="grantBanner"><div class="gIcon" id="grantIcon">🎁</div><div style="flex:1" id="grantText"></div><button onclick="hideGrantBanner()">OK</button></div>
@@ -832,7 +841,7 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 <div class="welcomebox">Welcome to SH-Group! Please respect each other and talk politely. Abusing, third-party advertising, fake official information and politically sensitive topics are strictly prohibited. Please report if you find these situations.</div><div class="getcoins" onclick="openWallet()"><div class="shield">🛡️</div><b>GET COINS!</b></div><div class="announcebox">Announcement: <span class="editpen" onclick="editAnnouncement()">✎</span><div id="roomAnnounce2"></div></div>
 <div class="glass" id="rocketBox"></div>
 <div class="glass" id="chat"></div>
-</main><div id="chatBar"><input id="chatInput" placeholder="Say hi..." onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">➤ Send</button></div><div class="toolbar"><button onclick="toggleSpeaker()" id="speakerBtn2" class="speakerBtn" title="Speaker">🔊</button><button onclick="toggleMute()" id="muteBtn2" class="micbtn" title="Mic mute/unmute">🎙️</button><button onclick="toggleChatBar()" title="Chat">💬</button><button onclick="emojiPicker()" title="Emoji">😊</button><div class="gap"></div><button onclick="showPage('message');leaveRoomSoft()" title="Message">✉️<span class="msgbadge">36</span></button><button class="giftbtn" onclick="openGifts()" title="Gift">🎁</button><button class="gridbtn" onclick="morePanel()" title="More">▦<span class="reddot"></span></button></div></div>
+</main><div id="chatBar"><input id="chatInput" placeholder="Say hi..." onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">➤ Send</button></div><div class="toolbar"><button onclick="toggleSpeaker()" id="speakerBtn2" class="speakerBtn" title="Speaker">🔊</button><button onclick="toggleMute()" id="muteBtn2" class="micbtn" title="Mic mute/unmute">🎙️</button><button onclick="toggleChatBar()" title="Chat">💬</button><button onclick="emojiPicker()" title="Emoji">😊</button><div class="gap"></div><button onclick="keepRoom('message')" title="Message">✉️<span class="msgbadge">36</span></button><button class="giftbtn" onclick="openGifts()" title="Gift">🎁</button><button class="gridbtn" onclick="morePanel()" title="More">▦<span class="reddot"></span></button></div></div>
 
 
 <section id="profileSetup" aria-label="নতুন প্রোফাইল তৈরি">
@@ -862,6 +871,7 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 <div id="restoringLogin" aria-live="polite"><div class="box"><div class="spin">🎙️</div><b>আগের Gmail দিয়ে ঢুকছো…</b><p>একটু অপেক্ষা করো, তোমার আগের ID আর profile ফিরিয়ে আনা হচ্ছে।</p></div></div>
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet" id="sheet"></div></div>
 <div id="effect" onclick="this.style.display='none'"></div>
+<div id="roomFloat" role="button" aria-label="Room-e fire jao" onclick="returnRoom()"><div class="rfIcon" id="roomFloatIcon">🎙️</div><div class="rfText"><b id="roomFloatName">Room</b><small><span class="rfLive">● LIVE</span> · <span id="roomFloatState">Voice cholche · Tap kore room-e jao</span></small></div><button type="button" id="roomFloatMute" title="Mic mute/unmute" onclick="event.stopPropagation();toggleMute()">🎙️</button><button type="button" class="rfExit" title="Exit room" onclick="event.stopPropagation();confirmLeave()">⏻</button></div>
 <div id="audios"></div>
 <script>
 // ===== CONFIG: Publishable key ekhane bosao (secret key na) =====
@@ -876,7 +886,7 @@ const db=configured?supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 let me=JSON.parse(localStorage.getItem('shg_me')||'null');
 let lang=localStorage.getItem('shg_lang')||'en';
-let room=null,allRooms=[],seats=[],profiles={},roomCounts={},roomHosts={},roomCat='All',timers=[],lastMsg=0,lastSignal=0,localStream=null,micFallback=false,silentCtx=null,peers={},muted=false,speakerOn=true,mySeat=null,ownRoom=null,wantSeatNo=null,lastAutoSeat=0,voiceChannel=null,seatChannel=null,micPromise=null;
+let room=null,allRooms=[],seats=[],profiles={},roomCounts={},roomHosts={},roomCat='All',timers=[],lastMsg=0,lastSignal=0,localStream=null,micFallback=false,silentCtx=null,peers={},muted=false,speakerOn=true,mySeat=null,ownRoom=null,wantSeatNo=null,lastAutoSeat=0,voiceChannel=null,seatChannel=null,micPromise=null,roomMinimized=false;
 let lastProfileCreated=false,googleProfileMeta={},setupAvatarData='';
 const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',cp:'',items:[],using:{},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],visitors:[],blocked:[],contrib:[],giftRecord:[],bagRecord:[],rocket:0,rocketClaimed:[],lockedSeats:{},roomAdmins:[],kicked:{},roomPass:{},roomTheme:{},roomCover:{},seatCount:{},events:null,announcement:'',gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},rechargeRequests:[],apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance cholche, pore try koro.',updateNotice:'',coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:30,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},notifications:[],checkinStreak:0,inviteCount:0,medals:['🥇','🥈','🥉','🏆','⭐','💎']};
 let extra=Object.assign({},DEF,JSON.parse(localStorage.getItem('shg_extra')||'{}'));
@@ -1291,7 +1301,7 @@ async function ensureOwnRoom(){if(!me)return null;if(!db){if(!ownRoom)seedLocal(
  let {data}=await db.from('rooms').select('*').eq('owner_id',me.id).order('id').limit(1).maybeSingle();
  if(!data){const r=await db.from('rooms').insert({owner_id:me.id,name:me.name+"'s Room"}).select().single();if(!r.error)data=r.data}
  ownRoom=data;renderMe();return data}
-async function logout(){explicitLogout=true;try{if(db)await db.auth.signOut()}catch(e){}me=null;localStorage.removeItem('shg_me');setLoginProvider('');location.reload()}
+async function logout(){explicitLogout=true;try{if(room)await leaveRoom()}catch(e){}try{if(db)await db.auth.signOut()}catch(e){}me=null;localStorage.removeItem('shg_me');setLoginProvider('');location.reload()}
 function showApp(){document.body.classList.toggle('login-mode',!me);const currentPage=['home','message','me'].find(x=>document.getElementById('page-'+x)?.style.display!=='none')||'home';['home','message','me'].forEach(x=>document.body.classList.toggle('page-'+x,x===currentPage));const homeHeader=document.getElementById('homeHeader');if(homeHeader)homeHeader.style.display=me&&currentPage==='home'?'':'none';document.getElementById('loginCard').style.display=me?'none':'block';
  document.getElementById('appPages').style.display=me?'block':'none';
  document.getElementById('bottomNav').style.display=me?'flex':'none';renderMe();renderMsgMenu();renderCats()}
@@ -1408,6 +1418,8 @@ async function dailyCheckin(){const today=new Date().toDateString();
 async function enterOwnRoom(){if(!me)return toast('Age Gmail diye login koro');
  const data=ownRoom||await ensureOwnRoom();if(!data)return toast('Room banano jay ni, abar try koro');enterRoom(data.id)}
 async function enterRoom(id){if(!me)return toast('Age login koro');
+ if(room&&String(room.id)===String(id)){returnRoom();return}
+ if(room)await leaveRoom();
  if((extra.bannedUsers||[]).map(String).includes(String(me.id)))return toast('Tumar account Admin theke bondho kora hoyeche.');
  if(extra.maintenance&&(!ownRoom||ownRoom.id!==id))return toast(extra.maintenanceMsg||'App maintenance cholche, pore try koro.');
  const kickedUntil=extra.kicked[id];if(kickedUntil&&Date.now()<kickedUntil)return toast('Tumake ei room theke ber kore deya hoyeche. Pore abar dhukte parba.');
@@ -1419,7 +1431,7 @@ async function enterRoom(id){if(!me)return toast('Age login koro');
  if(rq.error)return toast(rq.error.message);data=rq.data;if(!data)return toast('Room paoa jay ni');
  room=data;lastMsg=0;lastSignal=0;subscribeVoiceRealtime();subscribeSeatRealtime();
  const sigPromise=(async()=>{try{if(db){const q=await db.from('voice_signals').select('id').eq('room_id',room.id).eq('receiver_id',me.id).order('id',{ascending:false}).limit(1);if(q.data&&q.data[0])lastSignal=q.data[0].id}}catch(e){}})();
- document.getElementById('roomView').style.display='block';
+ roomMinimized=false;updateRoomFloat();document.getElementById('roomView').style.display='block';
  document.getElementById('roomName').textContent=room.name;
  document.getElementById('roomMeta').textContent='ID: '+(roomDisplayId(room));
  document.getElementById('announce').textContent='Announcement: '+(room.announcement||'');
@@ -1532,15 +1544,18 @@ function emojiPicker(){openModal('<h3>😊 Emoji</h3><div class="grid">'+['😀'
 function shareRoom(){const t='SH-Group Room: '+room.name+'\nRoom ID: '+(roomDisplayId(room))+'\n'+location.href;
  if(navigator.share)navigator.share({title:'SH-Group',text:t,url:location.href}).catch(()=>{});
  else{copyText(t)}}
-function confirmLeave(){openModal('<h3>Room theke ber hoba?</h3><div class="row"><button class="danger" onclick="closeModal();leaveRoom()">Exit</button><button class="alt" onclick="closeModal()">Keep / Thako</button></div>')}
+function confirmLeave(){openModal('<h3>Room theke ber hoba?</h3><p class="muted">Keep চাপলে homepage-এ যাবা, কিন্তু room-এর ভিতরেই থাকবা — voice শোনা আর কথা বলা চলতে থাকবে। Floating button চাপলেই room-এ ফিরতে পারবা।</p><div class="row"><button class="danger" onclick="closeModal();leaveRoom()">Exit</button><button class="alt" onclick="closeModal();keepRoom(\'home\')">Keep · Homepage</button></div>')}
+function updateRoomFloat(){const f=document.getElementById('roomFloat');if(!f)return;const show=!!(room&&roomMinimized&&me);f.style.display=show?'flex':'none';if(!show)return;document.getElementById('roomFloatName').textContent=room.name||'Room';document.getElementById('roomFloatIcon').textContent=muted?'🔇':'🎙️';document.getElementById('roomFloatMute').textContent=muted?'🔇':'🎙️';document.getElementById('roomFloatState').textContent=muted?'Mic mute · Voice shunchho · Tap kore room-e jao':'Voice cholche · Tap kore room-e jao'}
+function keepRoom(page){if(!room){showPage(page||'home');return}roomMinimized=true;document.getElementById('roomView').style.display='none';showPage(page||'home');updateRoomFloat();ensureAudioCtx();playAllRemote();toast('🎙️ Room Keep করা আছে — homepage-এ থাকলেও voice চলবে')}
+function returnRoom(){if(!room)return;roomMinimized=false;updateRoomFloat();document.getElementById('roomView').style.display='block';ensureAudioCtx();playAllRemote();refreshSeats();loadChat();pollSignals();syncPeers()}
 function leaveSeatOnClose(){if(!db||!room||!me||!mySeat)return;const seatId=mySeat.id,profileId=me.id;wantSeatNo=null;
  try{let token=SUPABASE_ANON_KEY;try{const raw=JSON.parse(localStorage.getItem(SUPABASE_AUTH_KEY)||'null');token=(raw&&(raw.access_token||(raw.currentSession&&raw.currentSession.access_token)))||token}catch(e){}
   fetch(SUPABASE_URL+'/rest/v1/seats?id=eq.'+encodeURIComponent(seatId)+'&profile_id=eq.'+encodeURIComponent(profileId),{method:'DELETE',keepalive:true,headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+token,Prefer:'return=minimal'}}).catch(()=>{})}catch(e){}
  try{db.from('seats').delete().eq('id',seatId).eq('profile_id',profileId).then(()=>{},()=>{})}catch(e){}}
-async function leaveRoom(){wantSeatNo=null;unsubscribeVoiceRealtime();timers.forEach(clearInterval);timers=[];
+async function leaveRoom(){wantSeatNo=null;roomMinimized=false;updateRoomFloat();unsubscribeVoiceRealtime();timers.forEach(clearInterval);timers=[];
  if(mySeat)await db.from('seats').delete().eq('id',mySeat.id);
- mySeat=null;muted=false;stopVoice();room=null;document.getElementById('roomView').style.display='none';renderMe();loadRooms()}
-function leaveRoomSoft(){/* message page room er upore na, tai room chere jao */leaveRoom()}
+ mySeat=null;muted=false;stopVoice();room=null;roomMinimized=false;updateRoomFloat();document.getElementById('roomView').style.display='none';showPage('home');renderMe();loadRooms()}
+function leaveRoomSoft(){keepRoom('message')}
 function roomSettings(){if(!isOwner()){openModal(`<h3>⚙️ Room Settings</h3><p><b>${esc(room.name)}</b></p><p class="muted">${esc(room.announcement||'')}</p><p>Theme: ${esc(extra.roomTheme[room.id]||'aurora')}</p>`);return}
  openModal(`<h3>⚙️ Room Settings</h3>
  <label>Room name</label><input id="rsName" value="${esc(room.name)}">
@@ -2434,7 +2449,7 @@ function updateVoiceButtons(){const m=document.getElementById('muteBtn');
  document.querySelectorAll('.speakerBtn').forEach(b=>b.textContent=speakerOn?'🔊':'🔇')}
 function applyMuteState(){if(localStream)localStream.getAudioTracks().forEach(t=>t.enabled=!muted);
  if(muted){setSpeaking(me.id,0);if(db&&room&&mySeat)seats.filter(x=>String(x.profile_id)!==String(me.id)).forEach(x=>signal(x.profile_id,'level',{level:0}))}
- updateVoiceButtons();setVoiceNote()}
+ updateVoiceButtons();setVoiceNote();if(typeof updateRoomFloat==='function')updateRoomFloat()}
 function setVoiceNote(){const el=document.getElementById('voiceNote');if(el){el.style.display='none';el.textContent=''}return;
  const vals=Object.values(voiceStatus),connected=vals.filter(v=>v.includes('connected')).length;
  if(!mySeat){el.textContent='🎙️ Kotha bolte khali seat e bosho. Seat e boslei mic on hobe, onnoder awaz shunba.';return}
