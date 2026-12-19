@@ -1787,8 +1787,8 @@ function openWallet(tab){if(tab)walletTab=tab;refreshRechargeRequests();refreshM
  <div class="menurow" onclick="openMyItems()"><div class="ic">🎒</div>Inventory<em>›</em></div>
  <h4>Recharge Methods · Bangladesh</h4>
  ${[['💗','bKash','bkash'],['🧡','Nagad','nagad'],['🎫','Google Play Card','googleplay'],['💳','Bank Card','card'],['👑','Official Seller','seller']].map(m=>`<button class="alt" onclick="rechargeMethod('${m[2]}')">${m[0]} ${m[1]}</button>`).join('')}
- <h4>Coin Sellers</h4>
- ${sellers.length?sellers.filter(s=>s.on!==false).map((s,i)=>`<div class="listrow">${avatarHtml(s.name)}<div class="grow"><b>${esc(s.name)}</b> <span class="badge">ID ${esc(s.id||'')}</span><div class="muted">🇧🇩 Bangladesh · 🟢 Online · 30 days orders ${esc(s.orders||0)}</div></div><div class="sellerbtns"><button onclick="sellerChat(${i})">Chat</button>${s.whatsapp?`<button class="gold" onclick="window.open('https://wa.me/${esc(s.whatsapp)}','_blank')">WhatsApp</button>`:''}</div></div>`).join(''):'<p class="muted">Ekhono seller add hoy ni. Admin seller add korbe.</p>'}
+ <h4>👑 Main Sellers</h4>${sellerListHtml('main')}
+ <h4>⭐ Sub Sellers</h4>${sellerListHtml('sub')}
  <p class="muted">Support: ${esc(extra.sellerContact.name||'SH Support')}${extra.sellerContact.whatsapp?' · WhatsApp ache':''}</p>
  <h4>Amar Recharge Request</h4>${myRechargeHtml()}`
  :`
@@ -1868,7 +1868,12 @@ async function confirmPay(coins,bdt){if(document.getElementById('payOtp').value.
 async function exchangeDiamonds(){if(extra.diamonds<1000)return toast('Diamond kom ache');
  extra.diamonds-=1000;saveExtra();await earn(330);openWallet('diamonds')}
 function walletHistory(){refreshRechargeRequests(true);openModal('<h3>🧾 History / Record</h3><h4>Recharge Request</h4>'+myRechargeHtml()+'<h4>Gift / Recharge</h4>'+(extra.giftRecord.slice().reverse().map(r=>`<div class="menurow">${esc(r.gift)}<em>🪙 ${fmt(r.total)} · Successful</em></div>`).join('')||'<p class="muted">Record nai.</p>')+'<button class="alt" onclick="openWallet()">← Wallet</button>')}
-function sellerChat(i){const s=(extra.sellers||[])[i];if(!s)return;privateChat(s.name)}
+function sellerWa(num){let d=String(num||'').replace(/\D/g,'');if(d.startsWith('01'))d='88'+d;return d}
+function sellerListHtml(type){const list=(extra.sellers||[]).map((s,i)=>({s,i})).filter(x=>x.s.on!==false&&((x.s.type||'main')===type));
+ if(!list.length)return '<p class="muted">Ekhono '+(type==='main'?'Main':'Sub')+' Seller add hoy ni.</p>';
+ return list.map(({s,i})=>`<div class="listrow">${avatarHtml(s.name)}<div class="grow"><b>${type==='main'?'👑':'⭐'} ${esc(s.name)}</b> <span class="badge">${type==='main'?'Main Seller':'Sub Seller'}</span><div class="muted">User ID: <b>${esc(s.id||'')}</b>${s.parentId?' · Main ID: '+esc(s.parentId):''}<br>🇧🇩 Bangladesh · 🟢 Online · Orders ${esc(s.orders||0)}</div></div><div class="sellerbtns"><button onclick="sellerChat(${i})">💬 Chat</button>${s.whatsapp?`<button class="gold" onclick="sellerWhatsApp(${i})">WhatsApp</button>`:''}</div></div>`).join('')}
+function sellerChat(i){const s=(extra.sellers||[])[i];if(!s)return;closeModal();showPage('message');privateChat(s.name+' (ID '+String(s.id||'')+')')}
+function sellerWhatsApp(i){const s=(extra.sellers||[])[i];if(!s)return;const d=sellerWa(s.whatsapp);if(!d)return toast('WhatsApp number nai');window.open('https://wa.me/'+d+'?text='+encodeURIComponent('Assalamu alaikum, ami SH-Group theke coin kinte chai. Amar User ID: '+(100000+Number(me.id||0))),'_blank')}
 function openSVIP(){const prices=(extra.svipPrices&&extra.svipPrices.length===9?extra.svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000]).map(Number);
  const animals=['🐺','🦅','🐆','🐘','🦁','🐉','🦄','👑','💎'];
  openModal(`<div style="background:#111;color:#ffd76a;border-radius:16px;padding:14px"><h3>👑 SVIP 1–9</h3><p>🪙 ${fmt(me.coins)} · Ekhon: ${extra.svip?'SVIP'+extra.svip:'SVIP nai'}</p>
@@ -1966,7 +1971,7 @@ function openPeople(kind){let list=extra[kind]||[];let note='';
  if(kind==='visitors'&&extra.svip<1&&list.length>5){list=list.slice(0,5);note='<div class="card">👑 SVIP1 hole sob visitor dekhte parba. <button class="gold" onclick="openSVIP()">SVIP Nao</button></div>'}
  openModal(`<h3>${kind[0].toUpperCase()+kind.slice(1)}</h3>${note}`+
  (list.length?list.map(n=>`<div class="listrow">${avatarHtml(n)}<div class="grow"><b>${esc(n)}</b></div><button onclick="privateChat('${esc(n)}')">Chat</button></div>`).join(''):'<p class="muted">Ekhono keu nai.</p>'))}
-function renderMsgMenu(){const el=document.getElementById('msgMenu');if(!el||!me)return;
+function renderMsgMenu(){const el=document.getElementById('msgMenu');if(!el||!me)return;fetchPrivateMessages();
  el.innerHTML=[['🔔','Notifications','Room, gift ar system khobor','#2196f3','openNotifications()',extra.notifications.length],['🚩','Event <span class="badge">LIVE</span>','Family Honor Week cholche','#ff7a00','openEvents()',1],['👨‍👩‍👧','Family',extra.family||'Family te join koro','#ffb300','openFamily()',0],['💬','Feedback','Problem janaw, help paba','#00a67e','feedbackPanel()',0],['👋','Say Hi','Notun bondhu ke hi bolo','#7b2ff7','sayHiPanel()',0]]
  .map(m=>`<div class="msgrow" onclick="${m[4]}"><div class="ic" style="background:${m[3]}">${m[0]}</div><div class="grow"><b>${m[1]}</b><small>${esc(m[2])}</small></div>${m[5]?`<span class="redbadge">${m[5]}</span>`:''}<time>›</time></div>`).join('');
  const chats=Object.keys(extra.privateChats);
@@ -1981,8 +1986,24 @@ function privateChat(name){extra.privateChats[name]=extra.privateChats[name]||[]
  <div class="card">🎙️ I'm having fun in this room</div>
  <div style="max-height:300px;overflow:auto">${ms.map(m=>`<div class="msg" style="background:${m.me?'#d9fbe9':'#f1f5f3'};color:#123"><b>${m.me?esc(me.name):esc(name)}:</b> ${esc(m.text)}</div>`).join('')||'<p class="muted">Message nai.</p>'}</div>
  <div class="row"><input id="pcInput" placeholder="Message..." onkeydown="if(event.key==='Enter')sendPrivate('${esc(name)}')"><button style="flex:0 0 76px" onclick="sendPrivate('${esc(name)}')">Send</button></div>`)}
-function sendPrivate(name){const i=document.getElementById('pcInput'),t=i.value.trim();if(!t)return;
- extra.privateChats[name].push({me:true,text:t,at:Date.now()});saveExtra();privateChat(name);
+let pmFetching=false,pmLastFetch=0;
+async function fetchPrivateMessages(force){if(!db||!me||pmFetching||(!force&&Date.now()-pmLastFetch<8000))return;pmFetching=true;pmLastFetch=Date.now();let added=false;
+ try{const q=await db.from('messages').select('id,text').eq('name','__SH_PM__').order('id',{ascending:true}).limit(500);
+  const myDisplay=String(100000+Number(me.id||0));
+  (q.data||[]).forEach(m=>{try{const r=JSON.parse(m.text);if(!r||!r.pmId)return;
+   const mine=String(r.fromDisplay)===myDisplay,toMe=String(r.toId)===myDisplay;if(!mine&&!toMe)return;
+   const key=mine?r.toName+' (ID '+r.toId+')':r.fromName+' (ID '+r.fromDisplay+')';
+   extra.privateChats[key]=extra.privateChats[key]||[];
+   if(!extra.privateChats[key].some(x=>x.pmId===r.pmId)){extra.privateChats[key].push({me:mine,text:r.text,at:r.at,pmId:r.pmId});extra.privateChats[key].sort((a,b)=>(a.at||0)-(b.at||0));added=true}
+  }catch(e){}})}catch(e){}
+ pmFetching=false;if(added){saveExtra();renderMsgMenu();const sheet=document.getElementById('sheet');if(sheet&&document.getElementById('modal').style.display==='flex'&&document.getElementById('pcInput')){const h=sheet.querySelector('h3');/* keep open chat; user reopen/refresh sees new */}}}
+async function sendPrivate(name){const i=document.getElementById('pcInput'),t=i.value.trim();if(!t)return;
+ const pmId='pm'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+ extra.privateChats[name].push({me:true,text:t,at:Date.now(),pmId});saveExtra();privateChat(name);
+ const m=name.match(/\(ID ([^)]+)\)$/);
+ if(m&&db){const toId=m[1].trim(),toName=name.replace(/\s*\(ID [^)]+\)$/,'');
+  try{const rid=await rechargeRoomId();if(rid)await db.from('messages').insert({room_id:rid,profile_id:me.id,name:'__SH_PM__',text:JSON.stringify({pmId,toId,toName,fromDisplay:String(100000+Number(me.id||0)),fromName:me.name,text:t,at:Date.now()})})}catch(e){}
+  return}
  setTimeout(()=>{extra.privateChats[name].push({me:false,text:'👋 Hello! Room e asho, kotha boli.',at:Date.now()});saveExtra();renderMsgMenu()},1200)}
 </script>
 <script>

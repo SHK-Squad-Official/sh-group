@@ -356,14 +356,27 @@ function saveEventGifts(){const list=extra.eventGifts||GIFT_TABS.Event.map(g=>({
  extra.eventGifts=list.map((g,i)=>({icon:document.getElementById('egI'+i).value,name:document.getElementById('egN'+i).value,price:Number(document.getElementById('egP'+i).value)||10000,on:document.getElementById('egOn'+i).checked}));
  bumpConfig();saveExtra();logAdmin('Event gifts update');toast('Event gift update hoyeche');ownerHome()}
 function ownerSellers(){const list=extra.sellers||[];
- openModal(adminHead('payment')+`<h3>👛 Coin Sellers</h3><p class="muted">Seller er nijer WhatsApp number dao, onner ta na.</p>
- <input id="scName" placeholder="Support name" value="${esc(extra.sellerContact.name||'')}"><input id="scWa" placeholder="Support WhatsApp" value="${esc(extra.sellerContact.whatsapp||'')}">
- ${list.map((s,i)=>`<div class="card"><input id="sN${i}" value="${esc(s.name)}"><input id="sId${i}" placeholder="Seller ID" value="${esc(s.id||'')}"><input id="sWa${i}" placeholder="WhatsApp" value="${esc(s.whatsapp||'')}"><label><input type="checkbox" id="sOn${i}" ${s.on!==false?'checked':''} style="width:auto"> On</label></div>`).join('')}
- <button class="alt" onclick="addSeller()">+ Seller Add</button><button onclick="saveSellers()">Save</button>`)}
-function addSeller(){extra.sellers=extra.sellers||[];extra.sellers.push({name:'New Seller',id:'',whatsapp:'',orders:0,on:true});saveExtra();ownerSellers()}
+ openModal(adminHead('payment')+`<h3>👛 Coin Sellers</h3><p class="muted">Main Seller ar Sub Seller add koro. Seller er User ID (100001 type) ar nijer WhatsApp number dao. Save korle client Wallet-e ~20 second-e dekhabe. Chat chaple user seller er message box-e jabe.</p>
+ <label>Support name</label><input id="scName" placeholder="Support name" value="${esc(extra.sellerContact.name||'')}"><label>Support WhatsApp</label><input id="scWa" placeholder="01XXXXXXXXX" value="${esc(extra.sellerContact.whatsapp||'')}">
+ ${list.map((s,i)=>`<div class="card"><b>${(s.type||'main')==='main'?'👑 Main Seller':'⭐ Sub Seller'} ${i+1}</b>
+ <label>Seller type</label><select id="sT${i}"><option value="main" ${(s.type||'main')==='main'?'selected':''}>👑 Main Seller</option><option value="sub" ${s.type==='sub'?'selected':''}>⭐ Sub Seller</option></select>
+ <label>Seller name</label><input id="sN${i}" value="${esc(s.name)}">
+ <label>Seller User ID</label><input id="sId${i}" placeholder="Jemon: 100001" inputmode="numeric" value="${esc(s.id||'')}">
+ <label>Main Seller ID (Sub Seller hole)</label><input id="sP${i}" placeholder="Main Seller er User ID" inputmode="numeric" value="${esc(s.parentId||'')}">
+ <label>WhatsApp number</label><input id="sWa${i}" placeholder="01XXXXXXXXX" inputmode="tel" value="${esc(s.whatsapp||'')}">
+ <label>Orders</label><input id="sO${i}" type="number" value="${esc(s.orders||0)}">
+ <label><input type="checkbox" id="sOn${i}" ${s.on!==false?'checked':''} style="width:auto"> On (Wallet-e dekhabe)</label>
+ <button class="alt" onclick="removeSeller(${i})">🗑️ Delete Seller</button></div>`).join('')||'<p class="muted">Ekhono seller nai. Niche theke Main ba Sub Seller add koro.</p>'}
+ <button class="alt" onclick="addSeller('main')">+ 👑 Main Seller Add</button>
+ <button class="alt" onclick="addSeller('sub')">+ ⭐ Sub Seller Add</button>
+ <button onclick="saveSellers()">✅ Save & Publish</button>`)}
+function readSellers(){return (extra.sellers||[]).map((s,i)=>{const g=id=>document.getElementById(id+i);return g('sN')?{type:g('sT').value,name:g('sN').value.trim()||'Seller',id:g('sId').value.trim(),parentId:g('sP').value.trim(),whatsapp:g('sWa').value.trim(),orders:Number(g('sO').value)||0,on:g('sOn').checked}:s})}
+function addSeller(type){extra.sellers=readSellers();extra.sellers.push({type:type||'main',name:type==='sub'?'New Sub Seller':'New Main Seller',id:'',parentId:'',whatsapp:'',orders:0,on:true});saveExtra();ownerSellers()}
+function removeSeller(i){extra.sellers=readSellers();extra.sellers.splice(i,1);saveExtra();ownerSellers();toast('Seller delete hoyeche, Save & Publish chap dao')}
 function saveSellers(){extra.sellerContact={name:document.getElementById('scName').value,whatsapp:document.getElementById('scWa').value.trim()};
- extra.sellers=(extra.sellers||[]).map((s,i)=>({name:document.getElementById('sN'+i).value,id:document.getElementById('sId'+i).value,whatsapp:document.getElementById('sWa'+i).value.trim(),orders:s.orders||0,on:document.getElementById('sOn'+i).checked}));
- bumpConfig();saveExtra();logAdmin('Coin sellers update');toast('Seller save hoyeche');ownerHome()}
+ extra.sellers=readSellers();
+ const bad=extra.sellers.find(s=>!s.id);if(bad)return toast('Protita seller er User ID dao');
+ bumpConfig();saveExtra();logAdmin('Coin sellers update');toast('Seller save hoyeche, client Wallet-e jabe');ownerHome()}
 function ownerApi(){openModal(adminHead('app')+`<h3>🔑 App Connect / API Key</h3><p class="muted">Content/settings auto update er jonno. Notun feature er jonno notun file upload lagbe.</p>
  <p>Config Version: <b>v${extra.configVersion}</b></p><p>API Key: <b>${extra.apiKey?esc(extra.apiKey.slice(0,12))+'••••••':'banano hoy ni'}</b></p>
  <button onclick="extra.apiKey='sh_live_'+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);bumpConfig();saveExtra();toast('Notun API key banano hoyeche. Kauke dio na.');ownerApi()">Generate / Regenerate Key</button>`)}
