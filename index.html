@@ -681,6 +681,48 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 .sellerCard .sbtns button.wa{background:#00bfa5}
 .walletSmall{display:flex;gap:8px;margin-top:9px}.walletSmall button{margin:0;padding:8px;font-size:12.5px}
 @media(max-height:700px){.coinCard{min-height:88px;padding:10px 13px}.coinCard h2{font-size:25px}.sellerCard{padding:8px}.sellerCard .avatar{width:46px;height:46px}}
+
+/* Profile popup screenshot style */
+.modal:has(.profPop){padding:8px}.sheet:has(.profPop){padding:0;max-width:430px;width:100%;height:min(97dvh,920px);max-height:97dvh;border-radius:16px;overflow:auto;background:#f6f6f6;scrollbar-width:none}.sheet:has(.profPop)::-webkit-scrollbar{display:none}.sheet:has(.profPop)>button.alt:last-child{display:none}
+.profPop{color:#222;background:#f6f6f6;min-height:100%}
+.profCover{position:relative;color:#fff;padding:14px 18px 20px;min-height:430px;background:linear-gradient(160deg,#0d6b5c 0%,#12806d 45%,#2a9d84 100%);background-size:cover;background-position:center;overflow:hidden}
+.profCover:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-35px;top:38px;background:radial-gradient(circle at 40% 35%,#ffffff38,#ffffff12 60%,transparent 72%);box-shadow:0 0 0 22px #ffffff10}
+.profCover:after{content:"✦  ✦";position:absolute;right:105px;top:105px;color:#ffffff55;font-size:15px;letter-spacing:24px}
+.profCover.hasCover:before{background:linear-gradient(180deg,#0003,#00000055);width:auto;height:auto;inset:0;border-radius:0;box-shadow:none}
+.profTop{position:relative;z-index:2;display:flex;align-items:center;gap:8px}
+.profBack{width:auto;margin:0;background:none;color:#fff;font-size:34px;font-weight:300;line-height:1;padding:0 6px 4px 0}
+.profTop .sp{flex:1}.profPill{width:auto;margin:0;background:#063f35cc;color:#fff;border-radius:99px;padding:8px 15px;font-size:13.5px;font-weight:600;backdrop-filter:blur(4px)}
+.profRoom{position:absolute;z-index:2;right:0;top:118px;width:auto;margin:0;background:linear-gradient(90deg,#00d68f,#00c853);color:#fff;border-radius:99px 0 0 99px;padding:10px 16px 10px 14px;font-size:15px;font-weight:800;box-shadow:0 4px 14px #0003}
+.profHead{position:relative;z-index:2;margin-top:34px}
+.profHead .avatar{width:86px;height:86px;font-size:36px;border:2px solid #ffffffd9;box-shadow:0 5px 18px #0004}
+.profName{margin-top:14px;font-size:21px;font-weight:800;display:flex;align-items:center;gap:7px;text-shadow:0 1px 4px #0005}
+.profGender{width:19px;height:19px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;color:#fff;background:#2196f3}.profGender.f{background:#ff5c8a}
+.profId{margin-top:6px;font-size:13.5px;color:#eafff7}.profId .idcopy{cursor:pointer}.profId .copyic{cursor:pointer;opacity:.85;margin-left:3px}
+.profLvRow{margin-top:10px;display:flex;align-items:center;gap:7px}
+.profLv{background:linear-gradient(90deg,#7cb342,#c0ca33);color:#fff;border-radius:7px;padding:3px 9px;font-size:12.5px;font-weight:800;display:inline-flex;gap:4px;align-items:center}
+.profLvDot{width:8px;height:8px;border-radius:50%;background:#ff1744;border:1.5px solid #fff}
+.profMedals{margin-top:16px;display:flex;gap:7px;overflow:hidden}
+.profMedal{flex:0 0 46px;height:52px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:21px;color:#fff;text-shadow:0 1px 3px #0008;box-shadow:inset 0 0 0 2px #ffd76a99,0 3px 8px #0003}
+.profMedal small{font-size:9px;font-weight:900;line-height:1}
+.profStats{position:relative;z-index:2;margin-top:18px;display:grid;grid-template-columns:86px 86px 86px}
+.profStats div{cursor:pointer;position:relative;padding-left:2px}.profStats div+div{border-left:1px solid #ffffff55;padding-left:16px}
+.profStats b{display:block;font-size:17px}.profStats span{font-size:12.5px;color:#dff7ee}
+.profBody{background:#fff;border-radius:18px 18px 0 0;margin-top:-4px;padding:16px 18px 22px;position:relative;z-index:3}
+.profTab{font-size:17px;font-weight:800;padding-bottom:13px;border-bottom:1px solid #eee;position:relative}.profTab:after{content:"";position:absolute;left:16px;bottom:-1px;width:18px;height:3px;border-radius:9px;background:#00c896}
+.profSec{margin-top:20px}.profSec h4{margin:0 0 10px;font-size:16px}.profSec p{margin:0;font-size:14.5px;color:#333;line-height:1.45}
+.profEditPill{width:100%;margin:14px 0 0;background:#f2f7f5;color:#555;border-radius:99px;padding:11px;font-size:14px}
+.profFamCard{position:relative;background:#f6f8f7;border-radius:12px;min-height:88px;display:flex;align-items:center;justify-content:center;text-align:center;color:#777;font-size:13.5px;padding:14px 74px 14px 14px}
+.profFamCard .avatar{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:56px;height:56px;font-size:23px;border:2px solid #00d68f}
+.profFamCard .liveTag{position:absolute;right:24px;bottom:8px;background:#00d68f;color:#fff;border-radius:6px;font-size:10px;font-weight:800;padding:1px 7px}
+.profCpHead{display:flex;align-items:center;justify-content:space-between}.profCpHead button{width:auto;margin:0;background:none;color:#999;font-size:13px;padding:4px}
+.profCpCard{margin-top:10px;border-radius:14px;min-height:104px;background:linear-gradient(120deg,#ff8fab,#ff5c8a 55%,#f06292);color:#fff;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:22px;padding:18px 14px 14px}
+.profCpCard:before{content:"CP";position:absolute;top:0;left:50%;transform:translateX(-50%);background:#fff;color:#ff5c8a;font-weight:900;font-size:12px;border-radius:0 0 12px 12px;padding:3px 20px}
+.profCpCard .avatar{width:64px;height:64px;font-size:27px;border:2px solid #fff}
+.profCpHeart{font-size:34px;filter:drop-shadow(0 3px 6px #0004)}
+.profCpEmpty{width:64px;height:64px;border-radius:50%;border:2px dashed #ffffffcc;display:flex;align-items:center;justify-content:center;font-size:28px}
+.profCpName{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:13px;font-weight:700;text-shadow:0 1px 3px #0005}
+.profActions{display:flex;gap:10px;margin-top:20px}.profActions button{margin:0;border-radius:99px;padding:12px}
+@media(max-height:700px){.profCover{min-height:392px;padding-bottom:16px}.profHead{margin-top:20px}.profHead .avatar{width:74px;height:74px}.profMedal{flex-basis:42px;height:47px}.profStats{margin-top:13px}}
 </style></head><body class="login-mode page-home">
 <div id="globalBanner"><div style="flex:1" id="bannerText"></div><button onclick="bannerGo()">Go</button><button onclick="hideBanner()">×</button></div>
 <div id="grantBanner"><div class="gIcon" id="grantIcon">🎁</div><div style="flex:1" id="grantText"></div><button onclick="hideGrantBanner()">OK</button></div>
@@ -934,20 +976,56 @@ async function syncMyProfileFromServer(){if(!db||!me)return;const changed=await 
 async function refreshSellerProfiles(force){if(!db)return;const ids=(extra.sellers||[]).filter(x=>x&&x.on!==false).map(x=>sellerInternalId(x)).filter(Boolean);if(!ids.length)return;
  if(!force&&Date.now()-sellerProfileFetchAt<15000)return;sellerProfileFetchAt=Date.now();
  const changed=await fetchProfiles(ids,force);if(changed)refreshWalletUi()}
+function profilePopupHtml(u,opts){opts=opts||{};const pid=Number(u.id),isMe=!!opts.isMe,rm=opts.room||null;
+ const level=isMe?extra.level:(Number(u.level)||1);
+ const cnt=v=>Array.isArray(v)?v.length:(Number(v)||0);
+ const followers=isMe?extra.followers.length:cnt(u.followers_count??u.followers);
+ const following=isMe?extra.following.length:cnt(u.following_count??u.following);
+ const visitors=isMe?extra.visitors.length:cnt(u.visitors_count??u.visitors);
+ const bio=isMe?(extra.bio||''):(u.bio||'');
+ const family=isMe?extra.family:(u.family||'');
+ const cp=isMe?extra.cp:(u.cp||'');
+ const cover=isMe?(extra.cover||u.cover||''):(u.cover||'');
+ const gender=isMe?(extra.gender||u.gender||''):(u.gender||'');
+ const medalIcons=['🏆','👑','🎖️','💖','🦅','🌟','🍀','🔥'];
+ const medalBgs=['linear-gradient(160deg,#00897b,#ffd54f)','linear-gradient(160deg,#6a1b9a,#ffb300)','linear-gradient(160deg,#c62828,#ffd54f)','linear-gradient(160deg,#1565c0,#ffca28)','linear-gradient(160deg,#ad1457,#ff8a65)','linear-gradient(160deg,#283593,#4fc3f7)','linear-gradient(160deg,#2e7d32,#aed581)','linear-gradient(160deg,#ef6c00,#ffee58)'];
+ const medals=medalIcons.map((m,i)=>`<div class="profMedal" style="background:${medalBgs[i]}">${m}<small>${i===0?'Lv.'+level:svipOf(pid)&&i===1?'SVIP'+svipOf(pid):''}</small></div>`).join('');
+ const roomBtn=rm?`<button class="profRoom" onclick="closeModal();enterRoom(${rm.id})">▥ Room</button>`:(isMe?`<button class="profRoom" onclick="closeModal();enterOwnRoom()">▥ Room</button>`:'');
+ const actions=isMe?`<div class="profActions"><button onclick="editProfile()">✏️ Edit Profile</button><button class="alt" onclick="closeModal();enterOwnRoom()">🎙️ My Room</button></div>`
+  :`<div class="profActions"><button onclick="privateChat('${esc(u.name)} (ID ${100000+pid})')">💬 Chat</button><button class="alt" onclick="followUser('${esc(u.name)}')">Follow</button>${rm?`<button class="alt" onclick="closeModal();enterRoom(${rm.id})">${opts.live?'Enter Room':'View Room'}</button>`:''}</div>`;
+ return `<div class="profPop">
+ <div class="profCover ${cover?'hasCover':''}" ${cover?`style="background-image:url(${cover})"`:''}>
+  <div class="profTop"><button class="profBack" onclick="closeModal()" title="Back">‹</button><span class="sp"></span>
+  ${isMe?`<button class="profPill" onclick="editProfile()">🖼 Picture</button><button class="profPill" onclick="editProfile()">✎ Edit</button>`:''}</div>
+  ${roomBtn}
+  <div class="profHead">${avatarHtml(u.name,avatarOf(pid,u),86)}
+   <div class="profName">${svipName(u.name,pid)}${gender?`<span class="profGender ${gender==='female'?'f':''}">${gender==='female'?'♀':'♂'}</span>`:''}</div>
+   <div class="profId">Id: <span class="idcopy" title="Select kore Ctrl+C, ba copy icon chap dao" onclick="copyText('${100000+pid}')">${100000+pid}</span><span class="copyic" title="Copy ID" onclick="copyText('${100000+pid}')">⧉</span>${rm?` · Room Id: <span class="idcopy" onclick="copyText('${roomDisplayId(rm)}')">${roomDisplayId(rm)}</span>`:''}</div>
+   <div class="profLvRow"><span class="profLv">⬡ Lv.${level}</span><span class="profLvDot"></span>${svipBadge(pid)}${opts.live?'<span class="badge">● LIVE</span>':''}</div>
+   <div class="profMedals">${medals}</div>
+   <div class="profStats">
+    <div ${isMe?`onclick="openPeople('followers')"`:''}><b>${followers}</b><span>Followers</span></div>
+    <div ${isMe?`onclick="openPeople('following')"`:''}><b>${following}</b><span>Following</span></div>
+    <div ${isMe?`onclick="openPeople('visitors')"`:''}><b>${visitors}</b><span>Visitors</span></div>
+   </div>
+  </div>
+ </div>
+ <div class="profBody">
+  <div class="profTab">Profile</div>
+  <div class="profSec"><h4>About Me</h4><p>${esc(bio||(isMe?'Bio nai. Edit theke dao.':'He/she hasn’t written anything yet.'))}</p>
+  ${isMe?`<button class="profEditPill" onclick="editProfile()">✎&nbsp; Edit</button>`:''}</div>
+  <div class="profSec"><h4>Family</h4>
+   <div class="profFamCard">${family?`👨‍👩‍👧 <b>${esc(family)}</b>`:'He/she hasn’t joined a family yet.'}${avatarHtml(u.name,avatarOf(pid,u),56)}<span class="liveTag">▥</span></div></div>
+  <div class="profSec"><div class="profCpHead"><h4 style="margin:0">CP</h4><button onclick="openCP()">CP Center &gt;</button></div>
+   <div class="profCpCard">${avatarHtml(u.name,avatarOf(pid,u),64)}<span class="profCpHeart">💚</span>${cp?avatarHtml(cp,'',64):'<div class="profCpEmpty">+</div>'}<div class="profCpName">${cp?'💞 CP: '+esc(cp):'CP nai — CP Center theke bind koro'}</div></div></div>
+  ${actions}
+ </div></div>`}
 async function openUserProfile(pid){pid=Number(pid);await fetchProfiles([pid],true);const u=profiles[pid]||{id:pid,name:'SH User'};
  let rm=null,live=false;try{if(db){const r=await db.from('rooms').select('*').eq('owner_id',pid).limit(1).maybeSingle();rm=r.data||null;
   const sr=await db.from('seats').select('room_id,updated_at').eq('profile_id',pid).order('updated_at',{ascending:false}).limit(1);
   const seat=(sr.data||[])[0];if(seat&&Date.now()-Date.parse(seat.updated_at||0)<=30000){live=true;if(!rm||String(rm.id)!==String(seat.room_id)){const rr=await db.from('rooms').select('*').eq('id',seat.room_id).maybeSingle();if(rr.data)rm=rr.data}}}}catch(e){}
  const isMe=me&&String(pid)===String(me.id);
- openModal(`<div class="cover" ${u.cover?`style="background-image:url(${u.cover})"`:''}></div>
- <div class="profileSheet" style="margin-top:-46px">${avatarHtml(u.name,avatarOf(pid,u),92)}
- <h3 style="letter-spacing:1px">${svipName(u.name,pid)} ${u.gender==='female'?'♀':u.gender==='male'?'♂':''}</h3>
- <div class="pillrow">${svipBadge(pid)}${live?'<span>● LIVE room-e ache</span>':''}</div>
- <p class="muted">User ID: <span class="idcopy">${100000+pid}</span><button class="alt copybtn" onclick="copyText('${100000+pid}')">Copy</button></p>
- ${u.bio?'<p>'+esc(u.bio)+'</p>':''}
- ${rm?'<p>🎙️ '+esc(rm.name)+'<br><span class="muted">Room ID: <span class="idcopy">'+roomDisplayId(rm)+'</span></span><button class="alt copybtn" onclick="copyText(\''+roomDisplayId(rm)+'\')">Copy</button></p>':'<p class="muted">Room paoa jay ni</p>'}
- <div class="row">${rm?`<button onclick="closeModal();enterRoom(${rm.id})">${live?'Enter Room ›':'View Room ›'}</button>`:''}
- ${isMe?'<button class="alt" onclick="closeModal();showPage(\'me\')">My Profile</button>':`<button class="alt" onclick="privateChat('${esc(u.name)} (ID ${100000+pid})')">💬 Chat</button>`}</div></div>`)}
+ openModal(profilePopupHtml(u,{isMe,room:rm,live}))}
 
 async function profileForEmail(name,email){
  email=String(email||'').trim().toLowerCase();
@@ -1357,7 +1435,7 @@ function seatProfile(s){const p=profiles[s.profile_id]||{name:'ID '+s.profile_id
  <div class="pillrow"><span>Lv.${mine?extra.level:1}</span>${isOwner()&&mine?'<span>👑 Owner</span>':''}${mine&&extra.family?'<span>👨‍👩‍👧 '+esc(extra.family)+'</span>':''}</div>
  <p>${extra.medals.join(' ')}</p><p class="muted">ID: <span class="idcopy">${100000+Number(s.profile_id)}</span><button class="alt copybtn" onclick="copyText('${100000+Number(s.profile_id)}')">Copy</button> · Followers: ${mine?extra.followers.length:0}</p>
  <p>${esc(mine?extra.bio||'':(p.bio||''))}</p>
- <div class="row"><button onclick="closeModal();${mine?'openProfileDetail()':`followUser('${esc(p.name)}')`}">${mine?'Profile':'Follow'}</button>
+ <div class="row"><button onclick="closeModal();${mine?'openProfileDetail()':`openUserProfile(${s.profile_id})`}">Profile</button>
  ${mine?'<button class="danger" onclick="leaveSeat()">Leave the seat</button>':`<button class="alt" onclick="privateChat('${esc(p.name)}')">Message</button>`}</div>
  ${adminBtns}</div>`)}
 async function leaveSeat(){wantSeatNo=null;if(mySeat&&db)await db.from('seats').delete().eq('id',mySeat.id);if(!db)seats=seats.filter(x=>x.profile_id!==me.id);mySeat=null;muted=false;stopVoice();closeModal();refreshSeats();toast('Seat cherecho, mic bondho')}
@@ -2082,19 +2160,7 @@ function useItem(n,force){const it=storeItem(n);extra.using=extra.using||{};
 function showEntryAnimation(it){const old=document.getElementById('entryOverlay');if(old)old.remove();const d=document.createElement('div');d.id='entryOverlay';d.className='entryOverlay';d.innerHTML=`<div class="entryVehicle">${it.icon}</div><div class="entryName">${it.icon} ${esc(me.name)} room-e dhukeche</div>`+Array.from({length:22},(_,i)=>`<span class="entrySpark" style="left:${5+i*4.3}%;bottom:${8+(i%5)*7}%;animation-delay:${(i%7)*.18}s">${['✨','⭐','💎','🪙'][i%4]}</span>`).join('');document.body.appendChild(d);setTimeout(()=>d.remove(),3600)}
 function playRoomEntry(){const v=usingItem('Vehicle'),e=usingItem('Entry');const it=storeItem(v||e);if(it)setTimeout(()=>showEntryAnimation(it),350)}
 
-function openProfileDetail(){openModal(`
- <div class="cover" ${extra.cover?`style="background-image:url(${extra.cover})"`:''}></div>
- <div class="profileSheet" style="margin-top:-46px">${avatarHtml(me.name,extra.avatar,92)}
- <h3 style="letter-spacing:2px">${svipName(me.name,me.id)} ${extra.gender==='female'?'♀':extra.gender==='male'?'♂':''}</h3>
- <p class="muted">Id: ${100000+Number(me.id)} <button class="alt" style="width:auto;padding:2px 8px;margin:0" onclick="copyText('${100000+Number(me.id)}')">Copy</button></p>
- <div class="pillrow">${svipBadge(me.id)}<span>Lv.${extra.level}</span>${extra.family?`<span>👨‍👩‍👧 ${esc(extra.family)}</span>`:''}</div>
- <p>${extra.medals.join(' ')}</p>
- <div class="stats"><div onclick="openPeople('followers')"><b>${extra.followers.length}</b>Followers <span class="statbadge">+</span></div><div onclick="openPeople('following')"><b>${extra.following.length}</b>Following <span class="statbadge">+</span></div><div onclick="openPeople('visitors')"><b>${extra.visitors.length}</b>Visitors</div></div>
- </div>
- <div class="card"><b>About Me</b><p>${esc(extra.bio||'Bio nai. Edit theke dao.')}</p>
- ${extra.cp?`<p>💞 CP: <b>${esc(extra.cp)}</b></p>`:''}${extra.family?`<p>👨‍👩‍👧 Family: <b>${esc(extra.family)}</b></p>`:''}
- <p class="muted">Photos · Vehicle · Frame · Medal showcase · Gift Wall: ${extra.giftRecord.length} gifts</p></div>
- <button onclick="editProfile()">✏️ Edit Profile</button>`)}
+function openProfileDetail(){const u=Object.assign({},me,{avatar:extra.avatar,cover:extra.cover,bio:extra.bio,gender:extra.gender});openModal(profilePopupHtml(u,{isMe:true,room:ownRoom||null}))}
 function editProfile(){openModal(`<h3>✏️ Edit Profile</h3>
  <label>Profile photo</label><input type="file" accept="image/*" onchange="readImg(this,'avatar')">
  <label>Cover photo</label><input type="file" accept="image/*" onchange="readImg(this,'cover')">
