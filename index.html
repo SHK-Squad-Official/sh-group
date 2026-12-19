@@ -1394,7 +1394,7 @@ function setVoiceNote(){const el=document.getElementById('voiceNote');if(!el)ret
  if(!localStream){el.textContent='⚠️ Mic on hoy ni. Mic button e tap kore Allow dao, MuMu hole MuMu mic on koro.';return}
  el.textContent=(muted?'🔇 Mic mute — tumar awaz keu shunbe na. Unmute korte Mic button dao. ':'🎙️ Mic on — kotha bolo, seat er sobai shunbe. ')
   +(speakerOn?'':'🔇 Speaker off — onner awaz shunba na. ')
-  +(Object.entries(voiceStatus).length?Object.entries(voiceStatus).map(x=>' ['+(profiles[x[0]]?.name||('ID '+x[0]))+': '+x[1]+(peerPath[x[0]]?' · '+peerPath[x[0]]:'')+' · bytesReceived '+(peerBytes[x[0]]||0)+']').join(''):' Arekjon seat e boslei awaz connect hobe.')}
+  +(Object.entries(voiceStatus).length?Object.entries(voiceStatus).map(x=>{const pc=peers[x[0]],mt=peerMeta[x[0]]||{};return ' ['+(profiles[x[0]]?.name||('ID '+x[0]))+': '+x[1]+(pc?' ice:'+pc.iceConnectionState+' sig:'+pc.signalingState+' conn:'+pc.connectionState:'')+(mt.mode?' '+mt.mode:'')+(peerPath[x[0]]?' · '+peerPath[x[0]]:'')+' · bytesReceived '+(peerBytes[x[0]]||0)+']'}).join(''):' Arekjon seat e boslei awaz connect hobe.')}
 async function startMic(){ensureAudioCtx();
  if(localStream&&localStream.getAudioTracks().some(t=>t.readyState==='live')){applyMuteState();return true}
  try{localStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
@@ -1465,8 +1465,8 @@ function stopVoice(){Object.keys(peers).forEach(closePeer);voiceStatus={};peerMe
  if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null}
  stopMicTest();const box=document.getElementById('audios');if(box)box.innerHTML='';
  updateVoiceButtons();setVoiceNote()}
-async function signal(to,type,data){if(!room||!me)return;
- try{const r=await db.from('voice_signals').insert({room_id:Number(room.id),sender_id:Number(me.id),receiver_id:Number(to),type,payload:{v:2,session:voiceSession,ts:Date.now(),data}});if(r.error){voiceStatus[to]='signal error: '+r.error.message;setVoiceNote()}}catch(e){voiceStatus[to]='signal error';setVoiceNote()}}
+async function signal(to,type,data,session){if(!room||!me)return;
+ try{const r=await db.from('voice_signals').insert({room_id:Number(room.id),sender_id:Number(me.id),receiver_id:Number(to),type,payload:{v:2,session:session||voiceSession,ts:Date.now(),data}});if(r.error){voiceStatus[to]='signal error: '+r.error.message;setVoiceNote()}}catch(e){voiceStatus[to]='signal error';setVoiceNote()}}
 const ICE_SERVERS=[
  {urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},
  {urls:'stun:stun2.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'},
@@ -1475,22 +1475,29 @@ const ICE_SERVERS=[
  {urls:'turn:openrelay.metered.ca:443',username:'openrelayproject',credential:'openrelayproject'},
  {urls:'turn:openrelay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'},
  {urls:'turns:openrelay.metered.ca:443',username:'openrelayproject',credential:'openrelayproject'}];
-function makePeer(pid){const old=peers[pid];
- if(old&&old.connectionState!=='closed'&&old.connectionState!=='failed')return old;
+function makePeer(pid,relayOnly){const old=peers[pid];
+ if(old&&!relayOnly&&old.connectionState!=='closed'&&old.connectionState!=='failed')return old;
+ if(old&&relayOnly&&peerMeta[pid]&&peerMeta[pid].mode==='relay'&&old.connectionState!=='closed'&&old.connectionState!=='failed'&&!peerMeta[pid].forceRecreate)return old;
+ const keep=peerMeta[pid]||{lastOffer:0,attempts:0,session:'',makingOffer:false,ignoreOffer:false};
  if(old)closePeer(pid);
- const pc=new RTCPeerConnection({iceServers:ICE_SERVERS,iceTransportPolicy:'all',iceCandidatePoolSize:8,bundlePolicy:'max-bundle',rtcpMuxPolicy:'require'});peers[pid]=pc;
- peerMeta[pid]=peerMeta[pid]||{lastOffer:0,attempts:0,session:'',makingOffer:false,ignoreOffer:false};
+ const pc=new RTCPeerConnection({iceServers:ICE_SERVERS,iceTransportPolicy:relayOnly?'relay':'all',iceCandidatePoolSize:8,bundlePolicy:'max-bundle',rtcpMuxPolicy:'require'});peers[pid]=pc;
+ peerMeta[pid]=Object.assign(keep,{mode:relayOnly?'relay':'all',connectSince:Date.now(),disconnectedSince:0,makingOffer:false,ignoreOffer:false,forceRecreate:false});
+ pendingIce[pid]=[];peerBytes[pid]=0;delete peerPath[pid];
  if(localStream)localStream.getTracks().forEach(t=>pc.addTrack(t,localStream));
- pc.onicecandidate=e=>{if(e.candidate)signal(pid,'ice',e.candidate.toJSON())};
+ pc.onicecandidate=e=>{if(e.candidate)signal(pid,'ice',e.candidate.toJSON(),peerMeta[pid]&&peerMeta[pid].outSession)};
  pc.onconnectionstatechange=()=>{const st=pc.connectionState;
   voiceStatus[pid]=st==='connected'?'awaz connected ✅':st==='connecting'||st==='new'?'connect hocche…':st;
-  if(st==='connected'&&peerMeta[pid])peerMeta[pid].attempts=0;
-  if(st==='failed'){voiceStatus[pid]='connect hoy ni, abar try hocche…';
-   setTimeout(()=>{if(peers[pid]===pc){closePeer(pid);syncPeers()}},1200)}
-  if(st==='disconnected')setTimeout(()=>{if(peers[pid]===pc&&pc.connectionState==='disconnected')sendOffer(pid,true)},2500);
+  if(st==='connected'&&peerMeta[pid]){peerMeta[pid].attempts=0;peerMeta[pid].disconnectedSince=0}
+  if(st==='failed'){voiceStatus[pid]='connect hoy ni, relay diye abar try hocche…';
+   if(peerMeta[pid])peerMeta[pid].connectSince=Date.now()-7000;setTimeout(syncPeers,300)}
+  if(st==='disconnected'&&peerMeta[pid]&&!peerMeta[pid].disconnectedSince)peerMeta[pid].disconnectedSince=Date.now();
   setVoiceNote()};
- pc.oniceconnectionstatechange=()=>{if(['connected','completed'].includes(pc.iceConnectionState)){
-   voiceStatus[pid]='awaz connected ✅';playAllRemote();setVoiceNote()}};
+ pc.oniceconnectionstatechange=()=>{const ist=pc.iceConnectionState;
+  if(['connected','completed'].includes(ist)){voiceStatus[pid]='awaz connected ✅';if(peerMeta[pid])peerMeta[pid].disconnectedSince=0;playAllRemote()}
+  else if(ist==='disconnected'){if(peerMeta[pid]&&!peerMeta[pid].disconnectedSince)peerMeta[pid].disconnectedSince=Date.now();voiceStatus[pid]='connect hocche…'}
+  else if(ist==='failed'){voiceStatus[pid]='connect hoy ni, relay diye abar try hocche…';if(peerMeta[pid])peerMeta[pid].connectSince=Date.now()-7000;setTimeout(syncPeers,300)}
+  else if(ist==='checking'||ist==='new')voiceStatus[pid]='connect hocche…';
+  setVoiceNote()};
  pc.ontrack=e=>{if(String(pid)===String(me.id))return;ensureAudioCtx();const stream=(e.streams&&e.streams[0])||new MediaStream([e.track]);
   let a=document.getElementById('audio-'+pid);
   if(!a){a=document.createElement('audio');a.id='audio-'+pid;a.autoplay=true;a.playsInline=true;a.preload='auto';
@@ -1509,19 +1516,35 @@ async function sendOffer(pid,force){if(!room||!mySeat||!localStream)return;
   if(meta.attempts>1){try{pc.restartIce()}catch(e){}}
   const offer=await pc.createOffer({offerToReceiveAudio:true});
   if(pc.signalingState!=='stable'&&pc.signalingState!=='have-local-offer')return;
-  await pc.setLocalDescription(offer);await signal(pid,'offer',pc.localDescription);
+  await pc.setLocalDescription(offer);
+  if(!meta.outSession)meta.outSession=voiceSession+'-'+pid;
+  await signal(pid,'offer',{desc:{type:pc.localDescription.type,sdp:pc.localDescription.sdp},mode:meta.mode||'all'},meta.outSession);
   voiceStatus[pid]='connect hocche…';setVoiceNote()}
  catch(e){voiceStatus[pid]='abar try hocche…';setVoiceNote()}
  finally{meta.makingOffer=false}}
-async function syncPeers(){if(!room||!mySeat)return;
+let syncingPeers=false;
+async function syncPeers(){if(!room||!mySeat||syncingPeers)return;syncingPeers=true;
+ try{
  if(!localStream){const ok=await startMic();if(!ok)return}
  const others=seats.filter(s=>String(s.profile_id)!==String(me.id));
- for(const s of others){makePeer(s.profile_id);const pc=peers[s.profile_id],meta=peerMeta[s.profile_id];
-  const iOffer=Number(me.id)<Number(s.profile_id);
-  if(pc.connectionState!=='connected'&&(iOffer||Date.now()-(meta.waitSince||(meta.waitSince=Date.now()))>8000))sendOffer(s.profile_id,false)}
+ for(const s of others){makePeer(s.profile_id);let pc=peers[s.profile_id],meta=peerMeta[s.profile_id];
+  const iOffer=Number(me.id)<Number(s.profile_id),now=Date.now();
+  const stuckSince=meta.disconnectedSince||meta.connectSince||now;
+  const stuck=pc.connectionState!=='connected'&&pc.iceConnectionState!=='connected'&&pc.iceConnectionState!=='completed'&&now-stuckSince>6000;
+  if(stuck&&(meta.mode!=='relay'||now-stuckSince>14000)){
+   // 6s connect/disconnected stuck -> relay-only recreate, notun session, purono signal bad.
+   // Boro ID 2s pore fallback ney jeno duijon ek sathe recreate kore glare na hoy; choto ID-r relay offer ele se emnitei recreate hobe.
+   if(iOffer||now-stuckSince>8000){
+    const prevSession=meta.session;meta.forceRecreate=true;meta.outSession=voiceSession+'-r'+now.toString(36)+'-'+s.profile_id;
+    meta.session=prevSession;meta.ignoreBefore=now;meta.waitSince=now;
+    pc=makePeer(s.profile_id,true);meta=peerMeta[s.profile_id];meta.lastOffer=0;
+    voiceStatus[s.profile_id]='relay diye connect hocche…';sendOffer(s.profile_id,true);continue}}
+  if(pc.connectionState!=='connected'&&(iOffer||now-(meta.waitSince||(meta.waitSince=now))>8000))sendOffer(s.profile_id,false)}
  for(const pid of Object.keys(peers))if(!others.some(s=>String(s.profile_id)===String(pid)))closePeer(pid);
- updateVoiceButtons();setVoiceNote()}
-async function pollSignals(){if(!room||!me)return;
+ updateVoiceButtons();setVoiceNote()}finally{syncingPeers=false}}
+let pollingSignals=false;
+async function pollSignals(){if(!room||!me||pollingSignals)return;pollingSignals=true;try{await pollSignalsInner()}finally{pollingSignals=false}}
+async function pollSignalsInner(){if(!room||!me)return;
  let data;try{const r=await db.from('voice_signals').select('*').eq('room_id',room.id)
   .eq('receiver_id',me.id).gt('id',lastSignal).order('id').limit(80);data=r.data}catch(e){return}
  for(const m of data||[]){lastSignal=Math.max(lastSignal,m.id);
@@ -1532,10 +1555,15 @@ async function pollSignals(){if(!room||!me)return;
   const wrapped=m.payload&&m.payload.v===2,payload=wrapped?m.payload.data:m.payload;
   const session=wrapped?m.payload.session:'';
   if(wrapped&&Date.now()-Number(m.payload.ts||0)>120000)continue; // purono signal bad
-  let pc=makePeer(m.sender_id),meta=peerMeta[m.sender_id];
-  if(session&&meta.session&&meta.session!==session&&m.type==='offer'){closePeer(m.sender_id);pc=makePeer(m.sender_id);meta=peerMeta[m.sender_id]}
-  if(session)meta.session=session;
   if(m.type==='level'){setSpeaking(m.sender_id,payload&&payload.level);continue}
+  let pc=makePeer(m.sender_id),meta=peerMeta[m.sender_id];
+  const desc=payload&&payload.desc?payload.desc:payload,offerMode=payload&&payload.mode;
+  if(session&&meta.session&&meta.session!==session){
+   if(m.type==='answer'&&pc.signalingState==='have-local-offer'){/* amader offer-er answer, notun session grohon */}
+   else if(m.type!=='offer')continue; // purono session-er ice/answer bad
+   const keepOut=meta.outSession;meta.forceRecreate=true;
+   pc=makePeer(m.sender_id,offerMode==='relay');meta=peerMeta[m.sender_id];meta.outSession=keepOut;meta.ignoreBefore=Date.now()}
+  if(session)meta.session=session;
   const polite=Number(me.id)>Number(m.sender_id);
   try{
    if(m.type==='offer'){
@@ -1543,15 +1571,16 @@ async function pollSignals(){if(!room||!me)return;
     meta.ignoreOffer=!polite&&collision;
     if(meta.ignoreOffer)continue;
     if(collision)await pc.setLocalDescription({type:'rollback'});
-    await pc.setRemoteDescription(payload);
+    await pc.setRemoteDescription(desc);
     if(localStream)localStream.getTracks().forEach(t=>{if(!pc.getSenders().some(x=>x.track===t))pc.addTrack(t,localStream)});
     for(const c of pendingIce[m.sender_id]||[]){try{await pc.addIceCandidate(c)}catch(e){}}
     pendingIce[m.sender_id]=[];
     const ans=await pc.createAnswer();await pc.setLocalDescription(ans);
-    await signal(m.sender_id,'answer',pc.localDescription);
+    if(!meta.outSession)meta.outSession=voiceSession+'-'+m.sender_id;
+    await signal(m.sender_id,'answer',{desc:{type:pc.localDescription.type,sdp:pc.localDescription.sdp},mode:meta.mode||'all'},meta.outSession);
     voiceStatus[m.sender_id]='connect hocche…'}
    else if(m.type==='answer'){
-    if(pc.signalingState==='have-local-offer')await pc.setRemoteDescription(payload);
+    if(pc.signalingState==='have-local-offer')await pc.setRemoteDescription(desc);
     for(const c of pendingIce[m.sender_id]||[]){try{await pc.addIceCandidate(c)}catch(e){}}
     pendingIce[m.sender_id]=[]}
    else if(m.type==='ice'){
