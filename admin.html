@@ -344,6 +344,20 @@ async function ownerCoins(){openModal(adminHead('users')+'<h3>🪙 Coins / Users
  renderOwnerCoins()}
 
 const GRANT_ITEMS=[["Frame", "👑", "Royal Gold Frame"], ["Frame", "💖", "Pink Love Frame"], ["Frame", "💎", "Diamond Frame"], ["Frame", "🔥", "Fire Frame"], ["Frame", "🌙", "Moon Frame"], ["Frame", "🦋", "Butterfly Frame"], ["Theme", "🌌", "Aurora Theme"], ["Theme", "🏰", "Castle Theme"], ["Theme", "🌸", "Garden Theme"], ["Theme", "👑", "Royal Palace Theme"], ["Theme", "🌊", "Ocean Theme"], ["Theme", "🌅", "Sunset Theme"], ["Theme", "❄️", "Snow Theme"], ["Theme", "💜", "Neon Theme"], ["Vehicle", "🚗", "Sports Car"], ["Vehicle", "🏎️", "Formula Racer"], ["Vehicle", "🦌", "Golden Deer"], ["Vehicle", "🐎", "Royal Carriage"], ["Vehicle", "🦄", "Unicorn"], ["Vehicle", "🐉", "Dragon"], ["Vehicle", "🚀", "Rocket Vehicle"], ["Vehicle", "🛸", "UFO Vehicle"], ["Vehicle", "🦁", "Lion Vehicle"], ["Vehicle", "🐘", "Royal Elephant"], ["Entry", "✨", "Sparkle Entry"], ["Entry", "🎆", "Fireworks Entry"], ["Entry", "👼", "Angel Wings Entry"], ["Entry", "⚡", "Lightning Entry"], ["Chat Bubble", "💬", "Neon Bubble"], ["Chat Bubble", "💗", "Love Bubble"]];
+
+const SVIP_BUNDLES=[null,
+ {coins:100000,items:[['Frame','👑','Royal Gold Frame'],['Theme','🌌','Aurora Theme'],['Entry','✨','Sparkle Entry']]},
+ {coins:250000,items:[['Frame','💖','Pink Love Frame'],['Theme','🌸','Garden Theme'],['Chat Bubble','💗','Love Bubble']]},
+ {coins:500000,items:[['Frame','🔥','Fire Frame'],['Theme','🌅','Sunset Theme'],['Entry','🎆','Fireworks Entry']]},
+ {coins:1000000,items:[['Frame','🌈','Rainbow Frame'],['Theme','🌊','Ocean Theme'],['Vehicle','🚗','Sports Car']]},
+ {coins:2000000,items:[['Frame','⚡','Lightning Frame'],['Theme','❄️','Snow Theme'],['Entry','⚡','Lightning Entry'],['Mic Wave','🎙️','Rainbow Mic Wave']]},
+ {coins:4000000,items:[['Frame','💎','Diamond Frame'],['Theme','💜','Neon Theme'],['Vehicle','🦌','Golden Deer'],['Entry','👼','Angel Wings Entry']]},
+ {coins:8000000,items:[['Frame','🦚','Peacock Frame'],['Theme','🏰','Castle Theme'],['Vehicle','🦄','Unicorn'],['Entry','🌈','Rainbow Entry']]},
+ {coins:15000000,items:[['Frame','🏰','Castle Frame'],['Theme','👑','Royal Palace Theme'],['Vehicle','🐎','Royal Carriage'],['Entry','💎','Diamond Entry']]},
+ {coins:30000000,items:[['Frame','💫','Galaxy Frame'],['Theme','👑','Royal Palace Theme'],['Vehicle','🐉','Dragon'],['Entry','🐉','Dragon Entry'],['Chat Bubble','💬','Neon Bubble'],['Mic Wave','🔥','Fire Mic Wave']]}];
+function svipBundleText(lv){const b=SVIP_BUNDLES[lv];if(!b)return 'SVIP sorale bundle jabe na.';
+ return '🎁 SVIP'+lv+' bundle: 🪙 '+fmt(b.coins)+' Coins + '+b.items.map(i=>i[1]+' '+i[2]).join(' + ')+' + namer rongin design — sob ek sathe user er app-e notification soho jabe.'}
+function renderSvipBundle(){const el=document.getElementById('svBundle');const lv=Number(document.getElementById('svLv')?.value||0);if(el)el.textContent=svipBundleText(lv)}
 async function sendGrant(toId,type,data){if(!db||!toId)return false;try{const rid=await rechargeRoomId();if(!rid)return false;
  const g=Object.assign({grantId:'gr'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),toId:Number(toId),type,at:Date.now(),from:'Admin'},data||{});
  const r=await db.from('messages').insert({room_id:rid,profile_id:Number(toId),name:'__SH_GRANT__',text:JSON.stringify(g)});return !r.error}catch(e){return false}}
@@ -415,16 +429,22 @@ function saveOwnerPackages(){extra.coinRate=Math.max(1,Number(document.getElemen
 function ownerSVIP(){const prices=extra.svipPrices||[];
  openModal(adminHead('svip')+`<h3>👑 SVIP Control</h3><div class="adminCard"><h4>SVIP Grant / Remove</h4>
  <input id="svUid" placeholder="User ID (jemon 100001)" inputmode="numeric" value="${adminSelUser?100000+Number(adminSelUser):''}">
- <select id="svLv">${[0,1,2,3,4,5,6,7,8,9].map(n=>`<option value="${n}">${n?'SVIP'+n+' dao':'SVIP soraw (0)'}</option>`).join('')}</select>
+ <select id="svLv" onchange="renderSvipBundle()">${[0,1,2,3,4,5,6,7,8,9].map(n=>`<option value="${n}">${n?'SVIP'+n+' dao':'SVIP soraw (0)'}</option>`).join('')}</select><p class="muted" id="svBundle"></p>
  <button class="gold" onclick="adminGrantSVIP()">Grant / Remove</button><p class="muted">Save kora SVIP: ${Object.entries(extra.svipGrants||{}).filter(([k,v])=>Number(v)>0).map(([k,v])=>'ID '+(100000+Number(k))+' = SVIP'+v).join(' · ')||'ekhono keu nai'}</p></div>
  <h4>SVIP Prices (coins)</h4>${prices.map((x,i)=>`<div class="row"><span style="align-self:center;font-weight:1000">SVIP${i+1}</span><input id="svP${i}" type="number" value="${x}"></div>`).join('')}
- <button onclick="saveOwnerSVIP()">Price Save & Publish</button><button class="alt" onclick="ownerHome()">← Admin</button>`)}
+ <button onclick="saveOwnerSVIP()">Price Save & Publish</button><button class="alt" onclick="ownerHome()">← Admin</button>`);renderSvipBundle()}
 async function adminGrantSVIP(){const uid=adminUserId(document.getElementById('svUid').value),lv=Math.max(0,Math.min(9,Number(document.getElementById('svLv').value)||0));
  if(!uid)return toast('User ID dao');await loadLatestConfig().catch(()=>{});
+ const bundle=lv?SVIP_BUNDLES[lv]:null;let balance=null,coinOk=false;
+ if(bundle&&db){try{const q=await db.from('profiles').select('id,name,coins').eq('id',uid).maybeSingle();
+  if(q.data){balance=Number(q.data.coins||0)+bundle.coins;
+   const r=await db.from('profiles').update({coins:balance}).eq('id',uid);coinOk=!r.error;
+   if(coinOk){const u=adminUsers.find(x=>String(x.id)===String(uid));if(u)u.coins=balance;
+    if(me&&String(me.id)===String(uid)){me.coins=balance;saveMe()}}}}catch(e){}}
  extra.svipGrants=extra.svipGrants||{};extra.svipGrants[uid]=lv;saveExtra();
- const sent=await sendGrant(uid,'svip',{svip:lv});
- logAdmin('SVIP'+lv+' grant user ID '+(100000+uid));bumpConfig();
- toast(lv?('👑 SVIP'+lv+' deya hoyeche — client profile/room/chat-e badge dekhabe'+(sent?'':' (notification jay ni, config sync-e badge asbe)')):'SVIP sorano hoyeche');ownerSVIP()}
+ const sent=await sendGrant(uid,'svip',{svip:lv,bundle:bundle?{coins:bundle.coins,balance,items:bundle.items.map(i=>({cat:i[0],icon:i[1],item:i[2]}))}:null});
+ logAdmin('SVIP'+lv+(bundle?' bundle (🪙'+fmt(bundle.coins)+' + '+bundle.items.map(i=>i[2]).join(', ')+')':'')+' grant user ID '+(100000+uid));bumpConfig();
+ toast(lv?('👑 SVIP'+lv+' bundle deya hoyeche — 🪙 '+fmt(bundle.coins)+' coins + premium frame/theme + namer design user er app-e notification soho jabe'+(coinOk?'':' ⚠️ coin jog hoy ni, net check kore abar grant dao')+(sent?'':' ⚠️ notification jay ni, config sync-e badge asbe')):'SVIP sorano hoyeche');ownerSVIP()}
 function saveOwnerSVIP(){extra.svipPrices=[0,1,2,3,4,5,6,7,8].map(i=>Math.max(0,Number(document.getElementById('svP'+i).value)||0));
  logAdmin('SVIP prices update');bumpConfig();toast('SVIP price publish hoyeche');ownerHome()}
 function ownerRocket(){const tiers=rocketTiers();

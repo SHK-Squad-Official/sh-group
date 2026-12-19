@@ -2414,12 +2414,24 @@ function showNextGrant(){if(grantShowing||!grantQueue.length)return;const g=gran
  setTimeout(()=>{if(grantShowing)hideGrantBanner()},6500)}
 function queueGrant(icon,title,sub){grantQueue.push({icon,title,sub});
  extra.notifications=extra.notifications||[];extra.notifications.unshift(title+(sub?' — '+sub:''));extra.notifications=extra.notifications.slice(0,50);saveExtra();showNextGrant()}
+
+function applyBundleItems(items){let anim=null;(items||[]).forEach(g=>{if(!g||!g.item)return;
+  extra.items=extra.items||[];if(!extra.items.includes(g.item))extra.items.push(g.item);
+  const it=typeof storeItem==='function'?storeItem(g.item):null;extra.using=extra.using||{};
+  if(it)Object.keys(extra.using).forEach(k=>{if(storeItem(k)&&storeItem(k).cat===it.cat)extra.using[k]=false});
+  extra.using[g.item]=true;
+  if(it&&it.cat==='Theme'&&room){extra.roomTheme=extra.roomTheme||{};extra.roomTheme[room.id]=g.item;applyRoomTheme()}
+  if(it&&(it.cat==='Vehicle'||it.cat==='Entry'||it.cat==='Frame'))anim=it});
+ saveExtra();if(anim&&typeof showEntryAnimation==='function')showEntryAnimation(anim)}
 async function applyGrant(g){if(!g||!me||String(g.toId)!==String(me.id))return;
  if(g.type==='coin'){await refreshMyCoins();const amt=fmt(g.amount||0);
   if(g.mode==='remove')queueGrant('🪙','Admin '+amt+' coin kete niyeche','Ekhon balance: 🪙 '+fmt(me.coins));
   else queueGrant('🪙','Admin theke 🪙 '+amt+' Coins pele! 🎉','Ekhon balance: 🪙 '+fmt(me.coins));renderMe()}
- else if(g.type==='svip'){extra.svip=Math.max(0,Math.min(9,Number(g.svip)||0));extra.svipGrants=extra.svipGrants||{};extra.svipGrants[me.id]=extra.svip;extra.svipGrantAt=Math.max(Number(extra.svipGrantAt||0),Number(g.at||Date.now()));saveExtra();renderMe();if(room)renderSeats();
-  queueGrant('👑',extra.svip?('Admin theke SVIP'+extra.svip+' pele! 👑🎉'):'Admin SVIP soriye diyeche',extra.svip?'Profile, room ar chat-e SVIP badge dekhabe':'')}
+ else if(g.type==='svip'){extra.svip=Math.max(0,Math.min(9,Number(g.svip)||0));extra.svipGrants=extra.svipGrants||{};extra.svipGrants[me.id]=extra.svip;extra.svipGrantAt=Math.max(Number(extra.svipGrantAt||0),Number(g.at||Date.now()));saveExtra();
+  const b=g.bundle||null;if(b&&extra.svip){applyBundleItems(b.items);await refreshMyCoins()}
+  renderMe();if(room)renderSeats();
+  queueGrant('👑',extra.svip?('Admin theke SVIP'+extra.svip+' bundle pele! 👑🎉'):'Admin SVIP soriye diyeche',
+   extra.svip?(b?('🪙 '+fmt(b.coins||0)+' Coins + '+(b.items||[]).map(i=>i.icon+' '+i.item).join(' + ')+' · namer rongin design on · balance 🪙 '+fmt(me.coins)):'Profile, room ar chat-e SVIP badge o namer design dekhabe'):'')}
  else if(g.type==='item'&&g.item){extra.items=extra.items||[];if(!extra.items.includes(g.item))extra.items.push(g.item);
   const it=typeof storeItem==='function'?storeItem(g.item):null;extra.using=extra.using||{};
   if(it)Object.keys(extra.using).forEach(k=>{if(storeItem(k)&&storeItem(k).cat===it.cat)extra.using[k]=false});
@@ -2435,7 +2447,7 @@ async function pollGrants(){if(!db||!me)return;try{
  q.data.slice().reverse().forEach(m=>{try{const g=JSON.parse(m.text);
   if(g&&String(g.toId)===String(me.id)&&g.type==='svip'&&Number(g.at||0)>Number(extra.svipGrantAt||0))latestSvip=g;
   if(g&&g.grantId&&String(g.toId)===String(me.id)&&!seen.includes(g.grantId)){seen.push(g.grantId);fresh.push(g)}}catch(e){}});
- if(latestSvip&&!fresh.includes(latestSvip)){extra.svip=Math.max(0,Math.min(9,Number(latestSvip.svip)||0));extra.svipGrants=extra.svipGrants||{};extra.svipGrants[me.id]=extra.svip;extra.svipGrantAt=Number(latestSvip.at||Date.now());saveExtra();renderMe();if(room)renderSeats()}
+ if(latestSvip&&!fresh.includes(latestSvip)){extra.svip=Math.max(0,Math.min(9,Number(latestSvip.svip)||0));extra.svipGrants=extra.svipGrants||{};extra.svipGrants[me.id]=extra.svip;extra.svipGrantAt=Number(latestSvip.at||Date.now());saveExtra();if(latestSvip.bundle&&extra.svip)applyBundleItems(latestSvip.bundle.items);renderMe();if(room)renderSeats()}
  if(fresh.length){localStorage.setItem('shg_seen_grants',JSON.stringify(seen.slice(-300)));
   for(const g of fresh)await applyGrant(g)}}catch(e){}}
 function startAdminSync(){pollAdminConfig();refreshRechargeRequests();refreshMyCoins();pollGrants();if(grantTimer)clearInterval(grantTimer);grantTimer=setInterval(pollGrants,3000);if(adminSyncTimer)clearInterval(adminSyncTimer);
