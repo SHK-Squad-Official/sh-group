@@ -389,7 +389,7 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 .getcoins{position:absolute;right:8px;width:72px;text-align:center;cursor:pointer;z-index:4;transform:translateY(-118px)}
 .getcoins .shield{font-size:52px;filter:drop-shadow(0 6px 10px #0009);animation:floaty 2s infinite}
 .getcoins b{display:block;background:linear-gradient(90deg,#5e35b1,#8e24aa);border:2px solid #ffd76a;border-radius:8px;padding:3px 0;font-size:12px;color:#ffe082}
-#rocketBox{position:absolute;right:6px;width:86px;background:transparent;border:0;box-shadow:none;backdrop-filter:none;text-align:center;font-size:11px;padding:4px;transform:translateY(-6px)}
+#rocketBox{position:absolute;right:10px;width:78px;max-width:78px;overflow:hidden;box-sizing:border-box;background:transparent;border:0;box-shadow:none;backdrop-filter:none;text-align:center;font-size:11px;padding:4px;transform:translateY(-6px)}
 #chat{height:150px;background:#03182688;border:0;width:calc(100% - 92px)}
 #roomCoverBanner{display:none!important}
 .comemic{display:none}
@@ -506,8 +506,6 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 <div class="welcomebox">Welcome to SH-Group! Please respect each other and talk politely. Abusing, third-party advertising, fake official information and politically sensitive topics are strictly prohibited. Please report if you find these situations.</div><div class="getcoins" onclick="openWallet()"><div class="shield">🛡️</div><b>GET COINS!</b></div><div class="announcebox">Announcement: <span class="editpen" onclick="editAnnouncement()">✎</span><div id="roomAnnounce2"></div></div>
 <div class="glass" id="rocketBox"></div>
 <div class="glass" id="chat"></div>
-<div class="row"><button onclick="toggleSpeaker()" id="speakerBtn" class="speakerBtn">🔊 Speaker On</button><button onclick="toggleMute()" id="muteBtn">🎙️ Mic On</button><button onclick="emojiPicker()">😊 Emoji</button><button onclick="morePanel()">▦ More <span class="redbadge">●</span></button></div>
-<div class="row"><button onclick="openGifts()">🎁 Gift</button><button onclick="openGamesPanel()">🎮 Games</button><button class="gold" onclick="openLuckyBag()">🧧 Lucky Bag</button></div>
 </main><div id="chatBar"><input id="chatInput" placeholder="Say hi..." onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">➤ Send</button></div><div class="toolbar"><button onclick="toggleSpeaker()" id="speakerBtn2" class="speakerBtn" title="Speaker">🔊</button><button onclick="toggleMute()" id="muteBtn2" class="micbtn" title="Mic mute/unmute">🎙️</button><button onclick="toggleChatBar()" title="Chat">💬</button><button onclick="emojiPicker()" title="Emoji">😊</button><div class="gap"></div><button onclick="showPage('message');leaveRoomSoft()" title="Message">✉️<span class="msgbadge">36</span></button><button class="giftbtn" onclick="openGifts()" title="Gift">🎁</button><button class="gridbtn" onclick="morePanel()" title="More">▦<span class="reddot"></span></button></div></div>
 
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet" id="sheet"></div></div>
@@ -790,7 +788,7 @@ function rocketTiers(){const t=(extra.rocketTiers||[]).map(Number).filter(x=>x>0
 function rocketTier(){let t=0;rocketTiers().forEach((x,i)=>{if(extra.rocket>=x)t=i+1});return t}
 function renderRocket(){const el=document.getElementById('rocketBox');if(!el)return;
  const tiers=rocketTiers(),next=tiers.find(x=>extra.rocket<x)||tiers[tiers.length-1];
- el.innerHTML=`<div style="display:flex;gap:10px;align-items:center"><span style="font-size:38px">🚀</span><div style="flex:1"><b>Rocket Lv.${rocketTier()+1}</b><div class="progress"><i style="width:${Math.min(100,extra.rocket/next*100)}%"></i></div><small>${fmt(extra.rocket)} / ${fmt(next)} coins</small></div><button style="width:auto;margin:0" onclick="rocketPanel()">Rocket</button></div>`}
+ el.innerHTML=`<div onclick="rocketPanel()" style="cursor:pointer"><div style="font-size:40px;line-height:1">🚀</div><b>Rocket Lv.${rocketTier()+1}</b><div class="progress" style="margin:4px 0"><i style="width:${Math.min(100,extra.rocket/next*100)}%"></i></div><small>${fmt(extra.rocket)} / ${fmt(next)}</small></div>`}
 function addRocket(amount){const before=rocketTier();extra.rocket+=amount;saveExtra();renderRocket();
  if(rocketTier()>before)launchRocket(rocketTier())}
 function launchRocket(tier){showEffect('rocket');if(extra.rocketBanner!==false)showBanner(`🚀 Rocket Lv.${tier} launch! Room: ${room?room.name:''} ID ${room?1100000+Number(room.id):''}`,room?room.id:null);
@@ -1540,7 +1538,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){ensureAud
 function updateVoiceButtons(){const m=document.getElementById('muteBtn');
  if(m)m.textContent=!mySeat&&!localStream?'🎙️ Mic (Seat e bosho)':muted?'🔇 Mic Off (Mute)':'🎙️ Mic On';
  const m2=document.getElementById('muteBtn2');if(m2){m2.textContent=muted?'🔇':'🎙️';m2.classList.toggle('muted',muted)}
- document.querySelectorAll('.speakerBtn').forEach((b,i)=>b.textContent=i===0?(speakerOn?'🔊 Speaker On':'🔇 Speaker Off'):(speakerOn?'🔊':'🔇'))}
+ document.querySelectorAll('.speakerBtn').forEach(b=>b.textContent=speakerOn?'🔊':'🔇')}
 function applyMuteState(){if(localStream)localStream.getAudioTracks().forEach(t=>t.enabled=!muted);
  if(muted){setSpeaking(me.id,0);if(db&&room&&mySeat)seats.filter(x=>String(x.profile_id)!==String(me.id)).forEach(x=>signal(x.profile_id,'level',{level:0}))}
  updateVoiceButtons();setVoiceNote()}
