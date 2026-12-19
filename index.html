@@ -416,6 +416,20 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 #restoringLogin.open{display:flex}
 #restoringLogin .box{max-width:340px}#restoringLogin .spin{font-size:46px;animation:floaty 1.2s infinite}
 #restoringLogin b{font-size:21px}#restoringLogin p{color:#b9f6e4;line-height:1.5}
+
+/* Water-grey glass mic seats: owner + No.1-8 */
+.seat .avatarwrap:before{display:block!important;background:conic-gradient(from 210deg,#f2f9fb,#a9c8d3,#5f8796,#dcecf1,#7fa8b7,#f2f9fb);opacity:.92;box-shadow:0 0 15px #bfe3ee59,inset 0 0 12px #ffffff99}
+.seat .avatarwrap:after{background:radial-gradient(ellipse,#cfeaf266,transparent 70%)}
+.seat.empty .avatar{background:radial-gradient(circle at 32% 23%,#ffffffd9 0 7%,transparent 29%),radial-gradient(circle at 50% 118%,#e3f4f9a6,transparent 56%),linear-gradient(150deg,#d9eaf0b3,#8fb4c28c 46%,#4e6875a6);border:1.5px solid #eaf5f8c9;box-shadow:inset 0 11px 19px #ffffff66,inset 0 -15px 23px #2f4c5a73,0 11px 23px #00000073;backdrop-filter:blur(5px) saturate(1.3);-webkit-backdrop-filter:blur(5px) saturate(1.3);color:#f4fafc}
+.seat.occupied .avatar{border-color:#e2f0f4}
+.seat.occupied .avatar:not(.hasphoto){background:radial-gradient(circle at 32% 23%,#ffffffcc 0 7%,transparent 29%),linear-gradient(150deg,#b9d2dc,#6f97a6 52%,#405c69);color:#fff}
+.seat.lockedseat .avatar{background:radial-gradient(circle at 32% 23%,#ffffff99 0 7%,transparent 29%),linear-gradient(150deg,#aebec4b3,#6479838c 48%,#33454fa6);border-color:#d7e4e9a6;filter:saturate(.55) brightness(.9)}
+.micglass{width:31px;height:31px;display:block;filter:drop-shadow(0 3px 5px #17333fa6) drop-shadow(0 0 8px #d8f1f866)}
+.micglass .micbody{fill:#e1eef2;stroke:#7fa3b1;stroke-width:1.35}
+.micglass .micline{fill:none;stroke:#c3d9e1;stroke-width:2;stroke-linecap:round}
+.micglass .micdot{fill:#87aebd}
+.seat.host.empty .micglass{width:37px;height:37px}
+.seat small{color:#f4fafc;text-shadow:0 1px 4px #000c}
 </style></head><body class="login-mode">
 <div id="globalBanner"><div style="flex:1" id="bannerText"></div><button onclick="bannerGo()">Go</button><button onclick="hideBanner()">×</button></div>
 <div id="toast"></div>
@@ -538,7 +552,7 @@ const db=configured?supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 let me=JSON.parse(localStorage.getItem('shg_me')||'null');
 let lang=localStorage.getItem('shg_lang')||'en';
-let room=null,allRooms=[],seats=[],profiles={},roomCounts={},roomHosts={},roomCat='All',timers=[],lastMsg=0,lastSignal=0,localStream=null,micFallback=false,silentCtx=null,peers={},muted=false,speakerOn=true,mySeat=null,ownRoom=null;
+let room=null,allRooms=[],seats=[],profiles={},roomCounts={},roomHosts={},roomCat='All',timers=[],lastMsg=0,lastSignal=0,localStream=null,micFallback=false,silentCtx=null,peers={},muted=false,speakerOn=true,mySeat=null,ownRoom=null,wantSeatNo=null,lastAutoSeat=0,voiceChannel=null;
 let lastProfileCreated=false,googleProfileMeta={},setupAvatarData='';
 const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',cp:'',items:[],using:{},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],visitors:[],blocked:[],contrib:[],giftRecord:[],bagRecord:[],rocket:0,rocketClaimed:[],lockedSeats:{},roomAdmins:[],kicked:{},roomPass:{},roomTheme:{},roomCover:{},seatCount:{},events:null,announcement:'',gameCfg:{},eventGifts:null,sellers:null,sellerContact:{name:'SH Support',whatsapp:''},apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance cholche, pore try koro.',updateNotice:'',coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:30,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},notifications:[],checkinStreak:0,inviteCount:0,medals:['🥇','🥈','🥉','🏆','⭐','💎']};
 let extra=Object.assign({},DEF,JSON.parse(localStorage.getItem('shg_extra')||'{}'));
@@ -837,7 +851,7 @@ function setHomeTab(t){const hm=document.getElementById('headMine'),hp=document.
  document.getElementById('mineBox').style.display=t==='mine'?'block':'none';document.getElementById('popularBox').style.display=t==='popular'?'block':'none'}
 function focusSearch(){showPage('home');setHomeTab('popular');document.getElementById('searchBox').focus()}
 async function loadRooms(){if(!db){if(me&&!allRooms.length)seedLocal();renderRooms();renderMe();return}const {data,error}=await db.from('rooms').select('*').order('id',{ascending:false}).limit(80);if(error)return;allRooms=data||[];
- try{const sr=await db.from('seats').select('room_id,updated_at');roomCounts={};(sr.data||[]).filter(x=>Date.now()-Date.parse(x.updated_at||0)<25000).forEach(x=>roomCounts[x.room_id]=(roomCounts[x.room_id]||0)+1);
+ try{const sr=await db.from('seats').select('room_id,updated_at');roomCounts={};(sr.data||[]).filter(x=>Date.now()-Date.parse(x.updated_at||0)<45000).forEach(x=>roomCounts[x.room_id]=(roomCounts[x.room_id]||0)+1);
  const ids=[...new Set(allRooms.map(r=>r.owner_id))];
  if(ids.length){const pr=await db.from('profiles').select('id,name').in('id',ids);(pr.data||[]).forEach(x=>roomHosts[x.id]=x.name)}}catch(e){}
  renderRooms();renderMe()}
@@ -871,7 +885,7 @@ async function enterRoom(id){if(!me)return alert('Age login koro');
  document.getElementById('chat').innerHTML='<div class="msg sys">👋 '+esc(me.name)+' room e dhukeche</div>';
  profiles[me.id]=Object.assign({},profiles[me.id]||{},me,{avatar:extra.avatar});applyRoomTheme();renderRocket();updateContribLabel();
  await refreshSeats();await loadChat();
- timers.forEach(clearInterval);timers=[setInterval(refreshSeats,2500),setInterval(loadChat,2500),setInterval(pollSignals,700),setInterval(syncPeers,3000),setInterval(seatHeartbeat,5000)];seatHeartbeat();
+ timers.forEach(clearInterval);timers=[setInterval(refreshSeats,2500),setInterval(loadChat,2500),setInterval(pollSignals,700),setInterval(syncPeers,3000),setInterval(seatHeartbeat,5000)];seatHeartbeat();subscribeVoiceRealtime();loadTurnCredentials();await autoSeat();pollSignals();
 }
 function copyRoomId(){const id=String(1100000+Number(room.id));if(navigator.clipboard)navigator.clipboard.writeText(id);toast('Room ID copy hoyeche: '+id)}
 function editAnnouncement(){if(isOwner())roomSettings();else toast('Sudhu room owner announcement change korte parbe')}
@@ -884,10 +898,10 @@ let lastSeatBeat=0;
 async function seatHeartbeat(){if(!db||!room||!me||!mySeat)return;const now=Date.now();if(now-lastSeatBeat<4000)return;lastSeatBeat=now;
  try{await db.from('seats').update({updated_at:new Date().toISOString()}).eq('id',mySeat.id).eq('profile_id',me.id)}catch(e){}}
 function freshSeats(rows){const now=Date.now(),seenP=new Set(),seenNo=new Set(),out=[],stale=[];
- // newest first for dedupe; heartbeat every 5s, 25s grace. Old/stale clients (no heartbeat) are cleaned.
+ // newest first for dedupe; heartbeat every 5s, 45s grace (background tab timer slow holeo seat thakbe).
  [...(rows||[])].sort((a,b)=>Date.parse(b.updated_at||0)-Date.parse(a.updated_at||0)).forEach(x=>{
   const age=now-Date.parse(x.updated_at||0),mine=String(x.profile_id)===String(me?.id);
-  if(!mine&&(!isFinite(age)||age>25000)){stale.push(x);return}
+  if(!mine&&(!isFinite(age)||age>45000)){stale.push(x);return}
   if(seenP.has(String(x.profile_id))||seenNo.has(Number(x.seat_no))){stale.push(x);return}
   seenP.add(String(x.profile_id));seenNo.add(Number(x.seat_no));out.push(x)});
  if(db&&stale.length)stale.forEach(x=>{try{db.from('seats').delete().eq('id',x.id).then(()=>{},()=>{})}catch(e){}});
@@ -897,7 +911,7 @@ async function refreshSeats(){if(!room)return;if(!db){profiles[me.id]=me;documen
  if(ids.length){const p=await db.from('profiles').select('*').in('id',ids);(p.data||[]).forEach(x=>profiles[x.id]=x)}
  profiles[me.id]=Object.assign({},profiles[me.id]||{},me,{avatar:extra.avatar});const prevSeat=mySeat;mySeat=seats.find(s=>String(s.profile_id)===String(me.id))||null;
  if(mySeat&&Date.now()>muteSyncUntil&&!!mySeat.muted!==muted){muted=!!mySeat.muted;applyMuteState();toast(muted?'🔇 Tumar mic mute kora hoyeche':'🎙️ Tumar mic unmute hoyeche')}
- if(prevSeat&&!mySeat&&localStream){stopVoice();toast('Seat theke sorano hoyeche, mic bondho')}
+ if(prevSeat&&!mySeat){if(wantSeatNo!==null&&room){toast('Seat abar bosano hocche…');setTimeout(()=>autoSeat(true),600)}else if(localStream){stopVoice();toast('Seat theke sorano hoyeche, mic bondho')}}
  document.getElementById('roomMeta').textContent='ID: '+(1100000+Number(room.id))+' · 👤 '+seats.length;
  renderSeats();syncPeers()}
 function isOwner(){return room&&me&&room.owner_id===me.id}
@@ -909,20 +923,35 @@ function renderSeats(){let h='';const total=seatTotal();
  const lvl=s?Number(speakingLevels[s.profile_id]||0):0;
  const speaking=!!s&&lvl>0.08&&!s.muted&&!(String(s.profile_id)===String(me.id)&&muted);
  const seatStyle=`--seat-a:${c[0]};--seat-b:${c[1]};--seat-c:${c[2]};--seat-glow:${c[3]};--lvl:${speaking?lvl.toFixed(2):0}`;
- h+=`<div class="seat ${i===0?'host':''} ${s?'occupied':'empty'} ${locked?'lockedseat':''} ${s&&s.muted?'mutedseat':''} ${speaking?'speaking':''}" style="${seatStyle}" id="seat-${s?s.profile_id:''}" onclick="tapSeat(${i})">${locked?'<span class="locktag">🔒</span>':''}<div class="avatarwrap"><span class="soundwaves"><i></i><i></i><i></i></span><span class="soundbars"><b></b><b></b><b></b><b></b><b></b></span><span class="soundfloat">♪</span><div class="avatar ${s&&avatarOf(s.profile_id,p)?'hasphoto':''}" ${s&&avatarOf(s.profile_id,p)?`style="background-image:url(${avatarOf(s.profile_id,p)})"`:''}>${s?(avatarOf(s.profile_id,p)?'':esc((p?.name||'?')[0].toUpperCase())):(locked?'🔒':'🎙️')}</div></div><small>${s?esc(p?.name||('ID '+s.profile_id))+(s.muted?' 🔇':'')+(i===0?' 👑':''):(i===0?'Host':'No.'+i)}</small></div>`}
+ h+=`<div class="seat ${i===0?'host':''} ${s?'occupied':'empty'} ${locked?'lockedseat':''} ${s&&s.muted?'mutedseat':''} ${speaking?'speaking':''}" style="${seatStyle}" id="seat-${s?s.profile_id:''}" onclick="tapSeat(${i})">${locked?'<span class="locktag">🔒</span>':''}<div class="avatarwrap"><span class="soundwaves"><i></i><i></i><i></i></span><span class="soundbars"><b></b><b></b><b></b><b></b><b></b></span><span class="soundfloat">♪</span><div class="avatar ${s&&avatarOf(s.profile_id,p)?'hasphoto':''}" ${s&&avatarOf(s.profile_id,p)?`style="background-image:url(${avatarOf(s.profile_id,p)})"`:''}>${s?(avatarOf(s.profile_id,p)?'':esc((p?.name||'?')[0].toUpperCase())):(locked?'🔒':'<svg class="micglass" viewBox="0 0 24 24" aria-hidden="true"><path class="micbody" d="M12 2.8a3.2 3.2 0 0 1 3.2 3.2v5a3.2 3.2 0 0 1-6.4 0V6A3.2 3.2 0 0 1 12 2.8z"/><circle class="micdot" cx="12" cy="7" r="1"/><circle class="micdot" cx="12" cy="10" r="1"/><path class="micline" d="M5.4 11.2a6.6 6.6 0 0 0 13.2 0M12 17.8V21M8.6 21h6.8"/></svg>')}</div></div><small>${s?esc(p?.name||('ID '+s.profile_id))+(s.muted?' 🔇':'')+(i===0?' 👑':''):(i===0?'Host':'No.'+i)}</small></div>`}
  document.getElementById('seats').innerHTML=h}
 async function tapSeat(no){const s=seats.find(x=>x.seat_no===no);
  if(s){seatProfile(s);return}
  const locked=(extra.lockedSeats[room.id]||[]).includes(no);
  if(locked&&!isRoomAdmin())return alert('Ei seat lock kora ache.');
  if(locked&&isRoomAdmin()&&confirm('Seat lock ache. Unlock korba?')){extra.lockedSeats[room.id]=extra.lockedSeats[room.id].filter(x=>x!==no);saveExtra();renderSeats();return}
- ensureAudioCtx();muted=false;updateVoiceButtons();
+ ensureAudioCtx();muted=false;wantSeatNo=no;updateVoiceButtons();
  const micOk=await startMic();
  if(db)await db.from('seats').delete().eq('room_id',room.id).eq('profile_id',me.id);
  const r=db?await db.from('seats').insert({room_id:room.id,profile_id:me.id,seat_no:no,muted:false,updated_at:new Date().toISOString()}).select().single():{data:{id:Date.now(),room_id:room.id,profile_id:me.id,seat_no:no,muted:false}};if(!db){seats=seats.filter(x=>x.profile_id!==me.id);seats.push(r.data);mySeat=r.data}
  if(r.error)return alert(r.error.message);
  newVoiceSession();await refreshSeats();
  toast(micOk?'🎙️ Seat e boshecho, mic on — ekhon kotha bolo':'Seat e boshecho, kintu mic Allow dao ni') }
+async function autoSeat(reseat){if(!room||!me||mySeat)return false;const now=Date.now();if(now-lastAutoSeat<2500)return false;lastAutoSeat=now;
+ const total=seatTotal(),locked=extra.lockedSeats[room.id]||[];
+ let no=null;
+ if(wantSeatNo!==null&&!seats.some(x=>x.seat_no===wantSeatNo)&&!locked.includes(wantSeatNo))no=wantSeatNo;
+ else if(isOwner()&&!seats.some(x=>x.seat_no===0))no=0;
+ else for(let i=1;i<=total;i++){if(!seats.some(x=>x.seat_no===i)&&!locked.includes(i)){no=i;break}}
+ if(no===null){setVoiceNote();return false}
+ wantSeatNo=no;muted=false;ensureAudioCtx();updateVoiceButtons();
+ await startMic();
+ if(db){await db.from('seats').delete().eq('room_id',room.id).eq('profile_id',me.id);
+  const r=await db.from('seats').insert({room_id:room.id,profile_id:me.id,seat_no:no,muted:false,updated_at:new Date().toISOString()}).select().single();
+  if(r.error){/* onno keu seat niye nile abar refresh kore onno seat */await refreshSeats();return false}}
+ else{seats=seats.filter(x=>x.profile_id!==me.id);seats.push({id:Date.now(),room_id:room.id,profile_id:me.id,seat_no:no,muted:false});mySeat=seats[seats.length-1]}
+ newVoiceSession();await refreshSeats();syncPeers();
+ toast(reseat?'🎙️ Seat e abar boshecho, mic on':'🎙️ Room e dhuke seat e boshecho, mic on — ekhon kotha bolo');return true}
 function seatProfile(s){const p=profiles[s.profile_id]||{name:'ID '+s.profile_id};const mine=s.profile_id===me.id;
  const adminBtns=isOwner()&&!mine?`<div class="row"><button class="alt" onclick="toggleRoomAdmin(${s.profile_id})">Room Admin ${((extra.roomAdmins[room.id]||[]).includes(s.profile_id))?'Soraw':'Dao'}</button><button class="danger" onclick="kickUser(${s.profile_id})">Kick</button></div>
  <div class="row"><button class="alt" onclick="ownerMute(${s.profile_id},${s.muted?'false':'true'})">${s.muted?'Unmute':'Mute'} Seat</button><button class="alt" onclick="lockSeat(${s.seat_no})">Lock Seat</button></div>`:
@@ -935,7 +964,7 @@ function seatProfile(s){const p=profiles[s.profile_id]||{name:'ID '+s.profile_id
  <div class="row"><button onclick="closeModal();${mine?'openProfileDetail()':`followUser('${esc(p.name)}')`}">${mine?'Profile':'Follow'}</button>
  ${mine?'<button class="danger" onclick="leaveSeat()">Leave the seat</button>':`<button class="alt" onclick="privateChat('${esc(p.name)}')">Message</button>`}</div>
  ${adminBtns}</div>`)}
-async function leaveSeat(){if(mySeat&&db)await db.from('seats').delete().eq('id',mySeat.id);if(!db)seats=seats.filter(x=>x.profile_id!==me.id);mySeat=null;muted=false;stopVoice();closeModal();refreshSeats();toast('Seat cherecho, mic bondho')}
+async function leaveSeat(){wantSeatNo=null;if(mySeat&&db)await db.from('seats').delete().eq('id',mySeat.id);if(!db)seats=seats.filter(x=>x.profile_id!==me.id);mySeat=null;muted=false;stopVoice();closeModal();refreshSeats();toast('Seat cherecho, mic bondho')}
 function followUser(name){if(!extra.following.includes(name)){extra.following.push(name);saveExtra()}closeModal();toast(name+' ke follow korecho')}
 async function kickUser(pid){await db.from('seats').delete().eq('room_id',room.id).eq('profile_id',pid);
  extra.kicked[room.id]=extra.kicked[room.id]||{};closeModal();roomSay('🚫 Ekjon ke room theke ber kore deya hoyeche.');refreshSeats()}
@@ -956,7 +985,7 @@ function shareRoom(){const t='SH-Group Room: '+room.name+'\nRoom ID: '+(1100000+
  if(navigator.share)navigator.share({title:'SH-Group',text:t,url:location.href}).catch(()=>{});
  else{navigator.clipboard&&navigator.clipboard.writeText(t);alert('Room link copy hoyeche')}}
 function confirmLeave(){openModal('<h3>Room theke ber hoba?</h3><div class="row"><button class="danger" onclick="closeModal();leaveRoom()">Exit</button><button class="alt" onclick="closeModal()">Keep / Thako</button></div>')}
-async function leaveRoom(){timers.forEach(clearInterval);timers=[];
+async function leaveRoom(){wantSeatNo=null;unsubscribeVoiceRealtime();timers.forEach(clearInterval);timers=[];
  if(mySeat)await db.from('seats').delete().eq('id',mySeat.id);
  mySeat=null;muted=false;stopVoice();room=null;document.getElementById('roomView').style.display='none';renderMe();loadRooms()}
 function leaveRoomSoft(){/* message page room er upore na, tai room chere jao */leaveRoom()}
@@ -1567,7 +1596,7 @@ async function ownerHome(){let users='—',rooms=allRooms.length||'—';
 function changePin(){const p=document.getElementById('newPin').value.trim();if(p.length<6)return alert('PIN kompokkhe 6 digit dao');
  localStorage.setItem('shg_owner_pin',p);alert('PIN bodle geche. Mone rekho, chat e likho na.');closeModal()}
 function bumpConfig(){extra.configVersion++;saveExtra();publishAdminConfig()}
-const ADMIN_KEYS=['events','announcement','gameCfg','eventGifts','sellers','sellerContact','loginConnect','maintenance','maintenanceMsg','updateNotice','coinRate','coinPackages','svipPrices','svipGrants','bannedUsers','rocketTiers','rocketReceivers','rocketBanner','adminLog'];
+const ADMIN_KEYS=['events','announcement','gameCfg','eventGifts','sellers','sellerContact','loginConnect','turnCfg','maintenance','maintenanceMsg','updateNotice','coinRate','coinPackages','svipPrices','svipGrants','bannedUsers','rocketTiers','rocketReceivers','rocketBanner','adminLog'];
 function logAdmin(action){extra.adminLog=extra.adminLog||[];extra.adminLog.unshift({at:Date.now(),action});extra.adminLog=extra.adminLog.slice(0,60)}
 function adminPayload(){const cfg={v:extra.configVersion,at:Date.now()};ADMIN_KEYS.forEach(k=>cfg[k]=extra[k]);return cfg}
 let adminPublishing=false,adminSyncTimer=null;
@@ -1730,8 +1759,15 @@ function ownerLogin(){const c=extra.loginConnect||{};
  <input id="lcFb" placeholder="Facebook App ID" value="${esc(c.facebook||'')}">
  <label><input type="checkbox" id="lcSmsOn" ${c.smsOn?'checked':''} style="width:auto"> Mobile OTP on</label>
  <input id="lcSms" placeholder="SMS gateway sender name" value="${esc(c.sms||'')}">
+ <h4>🎙️ Voice Server (TURN) — awaz na gele</h4>
+ <p class="muted">Metered.ca te free account khule TURN credentials bosao, sob user er app e auto update hobe. Na bosale free public TURN try hobe.</p>
+ <input id="lcTurnUrl" placeholder="TURN url: turn:a.relay.metered.ca:443" value="${esc((extra.turnCfg||{}).url||'')}">
+ <input id="lcTurnUser" placeholder="TURN username" value="${esc((extra.turnCfg||{}).username||'')}">
+ <input id="lcTurnCred" placeholder="TURN credential" value="${esc((extra.turnCfg||{}).credential||'')}">
+ <input id="lcMeteredApp" placeholder="Metered app name (optional)" value="${esc((extra.turnCfg||{}).meteredApp||'')}">
+ <input id="lcMeteredKey" placeholder="Metered TURN API key (optional)" value="${esc((extra.turnCfg||{}).meteredKey||'')}">
  <button onclick="saveOwnerLogin()">Save & Publish</button><button class="alt" onclick="ownerHome()">← Admin</button>`)}
-function saveOwnerLogin(){extra.loginConnect={google:document.getElementById('lcGoogle').value.trim(),googleOn:document.getElementById('lcGoogleOn').checked,facebook:document.getElementById('lcFb').value.trim(),facebookOn:document.getElementById('lcFbOn').checked,sms:document.getElementById('lcSms').value.trim(),smsOn:document.getElementById('lcSmsOn').checked};
+function saveOwnerLogin(){extra.turnCfg={url:document.getElementById('lcTurnUrl').value.trim(),username:document.getElementById('lcTurnUser').value.trim(),credential:document.getElementById('lcTurnCred').value.trim(),meteredApp:document.getElementById('lcMeteredApp').value.trim(),meteredKey:document.getElementById('lcMeteredKey').value.trim()};extra.loginConnect={google:document.getElementById('lcGoogle').value.trim(),googleOn:document.getElementById('lcGoogleOn').checked,facebook:document.getElementById('lcFb').value.trim(),facebookOn:document.getElementById('lcFbOn').checked,sms:document.getElementById('lcSms').value.trim(),smsOn:document.getElementById('lcSmsOn').checked};
  logAdmin('Login connect update');bumpConfig();toast('Login connect save hoyeche');ownerHome()}
 function ownerApp(){openModal(`<h3>🛠️ Maintenance / App Settings</h3>
  <label><input type="checkbox" id="oaMaint" ${extra.maintenance?'checked':''} style="width:auto"> Maintenance mode ON</label>
@@ -1757,9 +1793,9 @@ async function refreshPeerStats(){for(const [pid,pc] of Object.entries(peers)){t
  st.forEach(r=>{if(r.type==='inbound-rtp'&&(r.kind==='audio'||r.mediaType==='audio'))bytes+=Number(r.bytesReceived||0);
   if(r.type==='candidate-pair'&&(r.selected||r.nominated)&&r.state==='succeeded'){const lc=st.get(r.localCandidateId),rc=st.get(r.remoteCandidateId);
    path=((lc&&lc.candidateType)||'')+((rc&&rc.candidateType)?'→'+rc.candidateType:'')}});
- peerBytes[pid]=bytes;if(path)peerPath[pid]=path}catch(e){}}setVoiceNote()}
+ peerBytes[pid]=bytes;const mt=peerMeta[pid];if(mt&&bytes>(mt.lastBytes||0)){mt.lastBytes=bytes;mt.lastBytesAt=Date.now();if(bytes>0)voiceStatus[pid]='awaz connected ✅'}if(path)peerPath[pid]=path}catch(e){}}setVoiceNote()}
 setInterval(()=>{if(room&&mySeat&&Object.keys(peers).length)refreshPeerStats()},2000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){ensureAudioCtx();playAllRemote()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){ensureAudioCtx();playAllRemote();if(room){lastSeatBeat=0;seatHeartbeat();refreshSeats();pollSignals();syncPeers()}}});
 function updateVoiceButtons(){const m=document.getElementById('muteBtn');
  if(m)m.textContent=!mySeat&&!localStream?'🎙️ Mic (Seat e bosho)':muted?'🔇 Mic Off (Mute)':'🎙️ Mic On';
  const m2=document.getElementById('muteBtn2');if(m2){m2.textContent=muted?'🔇':'🎙️';m2.classList.toggle('muted',muted)}
@@ -1801,7 +1837,8 @@ function broadcastLevel(level){if(!db||!room||!mySeat||muted)return;
  if(now-lastLevelSent<4000&&on===lastLevelState)return;
  lastLevelSent=now;lastLevelState=on;
  seats.filter(x=>String(x.profile_id)!==String(me.id)).forEach(x=>signal(x.profile_id,'level',{level:on?Number(level.toFixed(2)):0}))}
-function watchLevel(stream,pid){try{const ctx=ensureAudioCtx();if(!ctx||!stream)return;
+const watchedLevels=new Set();
+function watchLevel(stream,pid){const key=String(pid);if(watchedLevels.has(key))return;watchedLevels.add(key);try{const ctx=ensureAudioCtx();if(!ctx||!stream){watchedLevels.delete(key);return}
  const src=ctx.createMediaStreamSource(stream),an=ctx.createAnalyser();an.fftSize=512;src.connect(an);/* analyser only: no ctx.destination, so own voice never plays locally */
  const buf=new Uint8Array(an.frequencyBinCount);
  const timer=setInterval(()=>{an.getByteTimeDomainData(buf);let sum=0;
@@ -1848,7 +1885,7 @@ function closePeer(pid){try{peers[pid]&&peers[pid].close()}catch(e){}
  delete peers[pid];delete peerMeta[pid];delete pendingIce[pid];delete voiceStatus[pid];delete peerBytes[pid];delete peerPath[pid];
  const a=document.getElementById('audio-'+pid);if(a){a.srcObject=null;a.remove()}}
 function stopVoice(){Object.keys(peers).forEach(closePeer);voiceStatus={};peerMeta={};pendingIce={};peerBytes={},peerCand={};peerPath={};
- levelTimers.forEach(clearInterval);levelTimers=[];speakingLevels={};document.querySelectorAll('.seat.speaking').forEach(e=>e.classList.remove('speaking'));
+ levelTimers.forEach(clearInterval);levelTimers=[];speakingLevels={};if(typeof watchedLevels!=='undefined')watchedLevels.clear();document.querySelectorAll('.seat.speaking').forEach(e=>e.classList.remove('speaking'));
  if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null}
  stopMicTest();const box=document.getElementById('audios');if(box)box.innerHTML='';
  updateVoiceButtons();setVoiceNote()}
@@ -1866,39 +1903,51 @@ const ICE_SERVERS=[
  {urls:'turn:b.relay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'},
  {urls:'turn:turn.anyfirewall.com:443?transport=tcp',username:'webrtc',credential:'webrtc'},
  {urls:'turn:numb.viagenie.ca:3478',username:'webrtc@live.com',credential:'muazkh'}];
+let dynamicIce=[],turnLoadAt=0;
+function iceServers(){const out=[...ICE_SERVERS];const c=extra.turnCfg||{};
+ if(c.url&&c.username&&c.credential){out.unshift({urls:c.url,username:c.username,credential:c.credential});
+  const host=c.url.replace(/^turns?:/,'').split(/[:/?]/)[0];
+  if(host){out.unshift({urls:'turn:'+host+':80',username:c.username,credential:c.credential},
+   {urls:'turn:'+host+':443?transport=tcp',username:c.username,credential:c.credential},
+   {urls:'turns:'+host+':443',username:c.username,credential:c.credential})}}
+ return [...dynamicIce,...out]}
+async function loadTurnCredentials(){const c=extra.turnCfg||{};if(!c.meteredApp||!c.meteredKey)return;
+ if(Date.now()-turnLoadAt<10*60*1000)return;turnLoadAt=Date.now();
+ try{const r=await fetch('https://'+encodeURIComponent(c.meteredApp)+'.metered.live/api/v1/turn/credentials?apiKey='+encodeURIComponent(c.meteredKey));
+  const j=await r.json();const arr=Array.isArray(j)?j:(j.iceServers||[]);
+  if(arr.length){dynamicIce=arr;Object.keys(peers).forEach(pid=>{if(peerMeta[pid]&&peers[pid].connectionState!=='connected')peerMeta[pid].forceRecreate=true});syncPeers()}}catch(e){}}
+function subscribeVoiceRealtime(){unsubscribeVoiceRealtime();if(!db||!db.channel||!room||!me)return;
+ try{voiceChannel=db.channel('sh-voice-'+room.id+'-'+me.id)
+  .on('postgres_changes',{event:'INSERT',schema:'public',table:'voice_signals',filter:'receiver_id=eq.'+me.id},()=>pollSignals())
+  .subscribe()}catch(e){voiceChannel=null}}
+function unsubscribeVoiceRealtime(){try{if(voiceChannel&&db)db.removeChannel(voiceChannel)}catch(e){}voiceChannel=null}
 function ensureTracks(pc){if(!pc)return 0;let added=0;
  if(localStream)localStream.getTracks().forEach(t=>{if(t.readyState==='live'&&!pc.getSenders().some(x=>x.track===t)){pc.addTrack(t,localStream);added++}});
- if(!pc.getSenders().some(x=>x.track)){try{pc.createDataChannel('sh-voice');added++}catch(e){}}
  return added}
-function makePeer(pid,relayOnly){const old=peers[pid];
- if(old&&!relayOnly&&old.connectionState!=='closed'&&old.connectionState!=='failed')return old;
- if(old&&relayOnly&&peerMeta[pid]&&peerMeta[pid].mode==='relay'&&old.connectionState!=='closed'&&old.connectionState!=='failed'&&!peerMeta[pid].forceRecreate)return old;
- const keep=peerMeta[pid]||{lastOffer:0,attempts:0,session:'',makingOffer:false,ignoreOffer:false};
+function makePeer(pid,mode){const old=peers[pid],oldMeta=peerMeta[pid];
+ const wantMode=mode||(oldMeta&&oldMeta.mode)||'all';
+ if(old&&old.connectionState!=='closed'&&old.connectionState!=='failed'&&!(oldMeta&&oldMeta.forceRecreate)&&wantMode===((oldMeta&&oldMeta.mode)||'all'))return old;
+ const keep=oldMeta||{lastOffer:0,attempts:0,session:'',makingOffer:false,ignoreOffer:false,cycle:0};
  if(old)closePeer(pid);
- const pc=new RTCPeerConnection({iceServers:ICE_SERVERS,iceTransportPolicy:'all',iceCandidatePoolSize:8,bundlePolicy:'max-bundle',rtcpMuxPolicy:'require'});peers[pid]=pc;
- peerMeta[pid]=Object.assign(keep,{mode:'all',connectSince:Date.now(),disconnectedSince:0,makingOffer:false,ignoreOffer:false,forceRecreate:false});
- pendingIce[pid]=[];peerBytes[pid]=0;peerCand[pid]={local:0,remote:0,gather:'new'};delete peerPath[pid];
+ const pc=new RTCPeerConnection({iceServers:iceServers(),iceTransportPolicy:wantMode==='relay'?'relay':'all',iceCandidatePoolSize:4,bundlePolicy:'max-bundle',rtcpMuxPolicy:'require'});peers[pid]=pc;
+ peerMeta[pid]=Object.assign(keep,{mode:wantMode,connectSince:Date.now(),disconnectedSince:0,connectedSince:0,makingOffer:false,ignoreOffer:false,forceRecreate:false,lastBytes:0,lastBytesAt:Date.now()});
+ pendingIce[pid]=pendingIce[pid]||[];peerBytes[pid]=0;peerCand[pid]={local:0,remote:0,gather:'new'};delete peerPath[pid];
  pc.onnegotiationneeded=()=>{const m=peerMeta[pid];
-  // addTrack-er pore offer na gele (ice:new sig:stable) ekhanei offer pathao.
   if(m&&!m.makingOffer&&pc.signalingState==='stable'&&!pc.localDescription)setTimeout(()=>sendOffer(pid,true),0)};
- try{pc.createDataChannel('sh-voice')}catch(e){}
  ensureTracks(pc);
- // Watchdog: relay/all peer bananor 3s poreo ice:new + sig:stable + localDescription nai mane offer jay ni -> duijon-i offer pathabe.
  setTimeout(()=>{if(peers[pid]===pc&&pc.iceConnectionState==='new'&&pc.signalingState==='stable'&&!pc.localDescription)sendOffer(pid,true)},3200);
- pc.onicecandidate=e=>{if(e.candidate){peerCand[pid]=(peerCand[pid]||{local:0,remote:0});peerCand[pid].local++;signal(pid,'ice',e.candidate.toJSON(),peerMeta[pid]&&peerMeta[pid].outSession);setVoiceNote()}};pc.onicegatheringstatechange=()=>{peerCand[pid]=(peerCand[pid]||{local:0,remote:0});peerCand[pid].gather=pc.iceGatheringState;setVoiceNote()};
- pc.onconnectionstatechange=()=>{const st=pc.connectionState;
-  voiceStatus[pid]=st==='connected'?'awaz connected ✅':st==='connecting'||st==='new'?'connect hocche…':st;
-  if(st==='connected'&&peerMeta[pid]){peerMeta[pid].attempts=0;peerMeta[pid].disconnectedSince=0}
-  if(st==='failed'){voiceStatus[pid]='connect hoy ni, abar try hocche…';
-   if(peerMeta[pid])peerMeta[pid].connectSince=Date.now()-7000;setTimeout(syncPeers,300)}
-  if(st==='disconnected'&&peerMeta[pid]&&!peerMeta[pid].disconnectedSince)peerMeta[pid].disconnectedSince=Date.now();
+ pc.onicecandidate=e=>{if(e.candidate){peerCand[pid]=(peerCand[pid]||{local:0,remote:0});peerCand[pid].local++;signal(pid,'ice',e.candidate.toJSON(),peerMeta[pid]&&peerMeta[pid].outSession);setVoiceNote()}};
+ pc.onicegatheringstatechange=()=>{peerCand[pid]=(peerCand[pid]||{local:0,remote:0});peerCand[pid].gather=pc.iceGatheringState;setVoiceNote()};
+ const onConn=()=>{const st=pc.connectionState,ist=pc.iceConnectionState,meta=peerMeta[pid];
+  if(st==='connected'||ist==='connected'||ist==='completed'){voiceStatus[pid]='awaz connected ✅';
+   if(meta&&!meta.connectedSince){meta.connectedSince=Date.now();meta.lastBytesAt=Date.now()}
+   if(meta){meta.attempts=0;meta.disconnectedSince=0}playAllRemote()}
+  else if(st==='failed'||ist==='failed'){voiceStatus[pid]='connect hoy ni, abar try hocche…';
+   if(meta)meta.connectSince=Date.now()-10000;setTimeout(syncPeers,300)}
+  else if(st==='disconnected'||ist==='disconnected'){if(meta&&!meta.disconnectedSince)meta.disconnectedSince=Date.now();voiceStatus[pid]='connect hocche…'}
+  else voiceStatus[pid]='connect hocche…';
   setVoiceNote()};
- pc.oniceconnectionstatechange=()=>{const ist=pc.iceConnectionState;
-  if(['connected','completed'].includes(ist)){voiceStatus[pid]='awaz connected ✅';if(peerMeta[pid])peerMeta[pid].disconnectedSince=0;playAllRemote()}
-  else if(ist==='disconnected'){if(peerMeta[pid]&&!peerMeta[pid].disconnectedSince)peerMeta[pid].disconnectedSince=Date.now();voiceStatus[pid]='connect hocche…'}
-  else if(ist==='failed'){voiceStatus[pid]='connect hoy ni, abar try hocche…';if(peerMeta[pid])peerMeta[pid].connectSince=Date.now()-7000;setTimeout(syncPeers,300)}
-  else if(ist==='checking'||ist==='new')voiceStatus[pid]='connect hocche…';
-  setVoiceNote()};
+ pc.onconnectionstatechange=onConn;pc.oniceconnectionstatechange=onConn;
  pc.ontrack=e=>{if(String(pid)===String(me.id))return;ensureAudioCtx();const stream=(e.streams&&e.streams[0])||new MediaStream([e.track]);
   let a=document.getElementById('audio-'+pid);
   if(!a){a=document.createElement('audio');a.id='audio-'+pid;a.autoplay=true;a.playsInline=true;a.preload='auto';
@@ -1913,64 +1962,76 @@ async function sendOffer(pid,force){if(!room||!mySeat)return;if(!localStream)awa
  const pc=makePeer(pid),meta=peerMeta[pid];if(!pc||!meta||meta.makingOffer)return;
  if(pc.connectionState==='connected'||pc.iceConnectionState==='connected'||pc.iceConnectionState==='completed')return;
  if(pc.signalingState!=='stable'&&pc.signalingState!=='have-local-offer')return;
- if(!force&&Date.now()-meta.lastOffer<6000)return;
- try{meta.makingOffer=true;
-  ensureTracks(pc); // offer-er age obosshoi mic track
+ const now=Date.now();
+ // Offer flood bondho: force holeo 3 second er age notun offer na (signal table vore jay, ICE reset hoy).
+ if(now-(meta.lastOffer||0)<3000)return;
+ if(!force&&now-(meta.lastOffer||0)<7000)return;
+ // Ager offer pathano ache, ICE checking: notun offer na baniye eki SDP abar pathao (signal hariye gele kaj korbe).
+ if(pc.signalingState==='have-local-offer'&&pc.localDescription&&pc.iceConnectionState!=='new'){
+  meta.lastOffer=now;await signal(pid,'offer',{desc:{type:pc.localDescription.type,sdp:pc.localDescription.sdp},mode:meta.mode||'all'},meta.outSession);return}
+ try{meta.makingOffer=true;meta.lastOffer=now;
+  ensureTracks(pc);
+  // Session ICE gathering shurur AGE bosao, na hole candidate gulo purono session e giye bad pore.
+  meta.outSession=voiceSession+'-'+pid+'-'+now.toString(36);
   if(meta.attempts>0&&pc.localDescription){try{pc.restartIce()}catch(e){}}
   const offer=await pc.createOffer({offerToReceiveAudio:true});
   if(peers[pid]!==pc)return;
-  await pc.setLocalDescription(offer); // ekhanei ICE gathering shuru
-  meta.lastOffer=Date.now();meta.attempts++;meta.offerSentAt=Date.now();
-  if(!meta.outSession)meta.outSession=voiceSession+'-'+pid;
+  await pc.setLocalDescription(offer);
+  meta.attempts++;meta.offerSentAt=Date.now();
   await signal(pid,'offer',{desc:{type:pc.localDescription.type,sdp:pc.localDescription.sdp},mode:meta.mode||'all'},meta.outSession);
-  voiceStatus[pid]='connect hocche…';setVoiceNote();setTimeout(()=>{if(peers[pid]===pc&&pc.iceConnectionState==='new'){if(!(peerCand[pid]&&peerCand[pid].local))sendOffer(pid,true);else signal(pid,'offer',{desc:{type:pc.localDescription.type,sdp:pc.localDescription.sdp},mode:'all'},meta.outSession)}},4000)}
+  voiceStatus[pid]='connect hocche…';setVoiceNote()}
  catch(e){voiceStatus[pid]='offer error, abar try hocche…';setVoiceNote();
-  setTimeout(()=>{if(peers[pid]===pc&&pc.iceConnectionState==='new')sendOffer(pid,true)},2500)}
+  setTimeout(()=>{if(peers[pid]===pc&&pc.iceConnectionState==='new')sendOffer(pid,true)},3500)}
  finally{meta.makingOffer=false}}
 let syncingPeers=false;
 async function syncPeers(){if(!room||!mySeat){Object.keys(peers).forEach(closePeer);return}if(syncingPeers)return;syncingPeers=true;
  try{
  if(!localStream)await startMic();
+ loadTurnCredentials();
  const others=seats.filter(s=>String(s.profile_id)!==String(me.id));
  for(const s of others){makePeer(s.profile_id);let pc=peers[s.profile_id],meta=peerMeta[s.profile_id];
   const iOffer=Number(me.id)<Number(s.profile_id),now=Date.now();
-  // ice:new sig:stable = peer ache kintu offer/ICE gathering shuru hoy ni. 3s hole iOffer hok ba na hok, offer pathao.
+  const connected=pc.connectionState==='connected'||pc.iceConnectionState==='connected'||pc.iceConnectionState==='completed';
+  // Connected kintu 9s dhore bytesReceived barche na = awaz asche na, notun kore connect.
+  if(connected&&meta.connectedSince&&now-meta.connectedSince>9000&&now-(meta.lastBytesAt||now)>9000){
+   meta.cycle=(meta.cycle||0)+1;meta.forceRecreate=true;meta.lastOffer=0;
+   pc=makePeer(s.profile_id,meta.cycle%2?'relay':'all');meta=peerMeta[s.profile_id];
+   voiceStatus[s.profile_id]='awaz asche na, abar connect hocche…';sendOffer(s.profile_id,true);continue}
+  if(connected)continue;
   if(pc.iceConnectionState==='new'&&pc.signalingState==='stable'&&!pc.localDescription&&now-(meta.connectSince||now)>3000){
    voiceStatus[s.profile_id]='connect hocche…';sendOffer(s.profile_id,true);continue}
   const stuckSince=meta.disconnectedSince||meta.connectSince||now;
-  const stuck=pc.connectionState!=='connected'&&pc.iceConnectionState!=='connected'&&pc.iceConnectionState!=='completed'&&now-stuckSince>6000;
-  if(stuck&&(meta.mode!=='relay'||now-stuckSince>14000)){
-   // 6s connect/disconnected stuck -> relay-only recreate, notun session, purono signal bad.
-   // Boro ID 2s pore fallback ney jeno duijon ek sathe recreate kore glare na hoy; choto ID-r relay offer ele se emnitei recreate hobe.
-   if(iOffer||now-stuckSince>8000){
-    const prevSession=meta.session;meta.forceRecreate=true;meta.outSession=voiceSession+'-r'+now.toString(36)+'-'+s.profile_id;
-    meta.session=prevSession;meta.ignoreBefore=now;meta.waitSince=now;
-    pc=makePeer(s.profile_id,false);meta=peerMeta[s.profile_id];meta.lastOffer=0;
-    voiceStatus[s.profile_id]='abar connect hocche…';sendOffer(s.profile_id,true);continue}}
-  if(pc.connectionState!=='connected'&&(iOffer||now-(meta.waitSince||(meta.waitSince=now))>8000))sendOffer(s.profile_id,false)}
+  const stuck=now-stuckSince>9000;
+  if(stuck&&(iOffer||now-stuckSince>12000)){
+   // 9s stuck -> peer sotti sotti recreate, ekbar relay-only, ekbar all path.
+   meta.cycle=(meta.cycle||0)+1;meta.forceRecreate=true;meta.lastOffer=0;meta.waitSince=now;
+   pc=makePeer(s.profile_id,meta.cycle%2?'relay':'all');meta=peerMeta[s.profile_id];
+   voiceStatus[s.profile_id]='abar connect hocche…';sendOffer(s.profile_id,true);continue}
+  if(iOffer||now-(meta.waitSince||(meta.waitSince=now))>8000)sendOffer(s.profile_id,false)}
  for(const pid of Object.keys(peers))if(!others.some(s=>String(s.profile_id)===String(pid)))closePeer(pid);
  updateVoiceButtons();setVoiceNote()}finally{syncingPeers=false}}
 let pollingSignals=false;
 async function pollSignals(){if(!room||!me||pollingSignals)return;pollingSignals=true;try{await pollSignalsInner()}finally{pollingSignals=false}}
 async function pollSignalsInner(){if(!room||!me)return;
  let data;try{const r=await db.from('voice_signals').select('*').eq('room_id',room.id)
-  .eq('receiver_id',me.id).gt('id',lastSignal).order('id').limit(80);data=r.data}catch(e){return}
+  .eq('receiver_id',me.id).gt('id',lastSignal).order('id').limit(120);data=r.data}catch(e){return}
+ let refreshed=false;
  for(const m of data||[]){lastSignal=Math.max(lastSignal,m.id);
-  if(!mySeat)continue; // seat e na bosle mic/awaz na
-  if(!seats.some(s=>String(s.profile_id)===String(m.sender_id)))await refreshSeats();
-  if(!mySeat||!seats.some(s=>String(s.profile_id)===String(m.sender_id)))continue;
-  if(!localStream)await startMic();
   const wrapped=m.payload&&m.payload.v===2,payload=wrapped?m.payload.data:m.payload;
   const session=wrapped?m.payload.session:'';
-  if(wrapped&&Date.now()-Number(m.payload.ts||0)>120000)continue; // purono signal bad
   if(m.type==='level'){setSpeaking(m.sender_id,payload&&payload.level);continue}
+  if(!mySeat)continue; // seat e na bosle mic/awaz na
+  if(wrapped&&Date.now()-Number(m.payload.ts||0)>120000)continue; // purono signal bad
+  if(!seats.some(s=>String(s.profile_id)===String(m.sender_id))&&!refreshed){refreshed=true;await refreshSeats()}
+  if(!mySeat||!seats.some(s=>String(s.profile_id)===String(m.sender_id)))continue;
+  if(!localStream)await startMic();
   let pc=makePeer(m.sender_id),meta=peerMeta[m.sender_id];
   const desc=payload&&payload.desc?payload.desc:payload,offerMode=payload&&payload.mode;
   if(session&&meta.session&&meta.session!==session){
    if(m.type==='answer'&&pc.signalingState==='have-local-offer'){/* amader offer-er answer: peer recreate na korei grohon */}
    else if(m.type!=='offer')continue; // purono session-er ice/answer bad
    else{const keepOut=meta.outSession;meta.forceRecreate=true;
-    pc=makePeer(m.sender_id,false);meta=peerMeta[m.sender_id];meta.outSession=keepOut;meta.ignoreBefore=Date.now()}}
+    pc=makePeer(m.sender_id,offerMode==='relay'?'relay':'all');meta=peerMeta[m.sender_id];meta.outSession=keepOut;meta.ignoreBefore=Date.now()}}
   if(session)meta.session=session;
   const polite=Number(me.id)>Number(m.sender_id);
   try{
@@ -1984,8 +2045,8 @@ async function pollSignalsInner(){if(!room||!me)return;
     ensureTracks(pc);
     for(const c of pendingIce[m.sender_id]||[]){try{await pc.addIceCandidate(c);(peerCand[m.sender_id]=peerCand[m.sender_id]||{local:0,remote:0}).remote++}catch(e){}}
     pendingIce[m.sender_id]=[];
+    meta.outSession=voiceSession+'-'+m.sender_id+'-'+Date.now().toString(36);
     const ans=await pc.createAnswer();await pc.setLocalDescription(ans);
-    if(!meta.outSession)meta.outSession=voiceSession+'-'+m.sender_id;
     await signal(m.sender_id,'answer',{desc:{type:pc.localDescription.type,sdp:pc.localDescription.sdp},mode:meta.mode||'all'},meta.outSession);
     voiceStatus[m.sender_id]='connect hocche…'}
    else if(m.type==='answer'){
@@ -1997,7 +2058,8 @@ async function pollSignalsInner(){if(!room||!me)return;
     else{(pendingIce[m.sender_id]=pendingIce[m.sender_id]||[]).push(payload)}}
   }catch(e){if(!meta.ignoreOffer){voiceStatus[m.sender_id]='abar try hocche…';
     setTimeout(()=>sendOffer(m.sender_id,true),1500)}}
-  setVoiceNote()}}
+  setVoiceNote()}
+ if(data&&data.length>=120)setTimeout(pollSignals,50)}
 // Event carousel + init
 let evi=0;
 setInterval(()=>{const ev=eventList().filter(e=>e.live!==false);if(!ev.length)return;
