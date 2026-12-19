@@ -755,7 +755,7 @@ let me=JSON.parse(localStorage.getItem('shg_me')||'null');
 let lang=localStorage.getItem('shg_lang')||'en';
 let room=null,allRooms=[],seats=[],profiles={},roomCounts={},roomHosts={},roomCat='All',timers=[],lastMsg=0,lastSignal=0,localStream=null,micFallback=false,silentCtx=null,peers={},muted=false,speakerOn=true,mySeat=null,ownRoom=null,wantSeatNo=null,lastAutoSeat=0,voiceChannel=null;
 let lastProfileCreated=false,googleProfileMeta={},setupAvatarData='';
-const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',cp:'',items:[],using:{},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],visitors:[],blocked:[],contrib:[],giftRecord:[],bagRecord:[],rocket:0,rocketClaimed:[],lockedSeats:{},roomAdmins:[],kicked:{},roomPass:{},roomTheme:{},roomCover:{},seatCount:{},events:null,announcement:'',gameCfg:{},eventGifts:null,sellers:null,sellerContact:{name:'SH Support',whatsapp:''},apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance cholche, pore try koro.',updateNotice:'',coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:30,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},notifications:[],checkinStreak:0,inviteCount:0,medals:['🥇','🥈','🥉','🏆','⭐','💎']};
+const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',cp:'',items:[],using:{},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],visitors:[],blocked:[],contrib:[],giftRecord:[],bagRecord:[],rocket:0,rocketClaimed:[],lockedSeats:{},roomAdmins:[],kicked:{},roomPass:{},roomTheme:{},roomCover:{},seatCount:{},events:null,announcement:'',gameCfg:{},eventGifts:null,sellers:null,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},rechargeRequests:[],apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance cholche, pore try koro.',updateNotice:'',coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:30,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},notifications:[],checkinStreak:0,inviteCount:0,medals:['🥇','🥈','🥉','🏆','⭐','💎']};
 let extra=Object.assign({},DEF,JSON.parse(localStorage.getItem('shg_extra')||'{}'));
 const T={en:{login:'Gmail diye Login',loginBtn:'Gmail diye Login (Test)',loginNote:'Google button asol Gmail login. Password ekhane diba na.',rooms:'Rooms'},bn:{login:'Gmail দিয়ে লগইন',loginBtn:'Gmail দিয়ে লগইন (Test)',loginNote:'Google বাটন আসল Gmail লগইন। পাসওয়ার্ড এখানে দিবা না।',rooms:'রুম'}};
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -1248,7 +1248,7 @@ async function ownerMute(pid,mute){await db.from('seats').update({muted:mute}).e
 function lockSeat(no){extra.lockedSeats[room.id]=extra.lockedSeats[room.id]||[];
  const a=extra.lockedSeats[room.id];const i=a.indexOf(no);if(i>=0)a.splice(i,1);else a.push(no);saveExtra();closeModal();renderSeats()}
 async function loadChat(){if(!room||!db)return;const {data}=await db.from('messages').select('*').eq('room_id',room.id).gt('id',lastMsg).order('id').limit(60);
- (data||[]).forEach(m=>{lastMsg=Math.max(lastMsg,m.id);if(m.name==='__SH_ADMIN__')return;const d=document.createElement('div');
+ (data||[]).forEach(m=>{lastMsg=Math.max(lastMsg,m.id);if(String(m.name||'').startsWith('__SH_'))return;const d=document.createElement('div');
  d.className='msg'+(/gift|Lucky Bag|🚀/.test(m.text)?' giftmsg':'');
  const av=avatarOf(m.profile_id,profiles[m.profile_id]);d.innerHTML=`<span class="chatava" ${av?`style="background-image:url(${av})"`:''}>${av?'':esc((m.name||'?')[0].toUpperCase())}</span><b>${esc(m.name)}:</b> ${esc(m.text)}`;const c=document.getElementById('chat');c.appendChild(d);c.scrollTop=c.scrollHeight})}
 async function roomSay(text){if(!room)return;if(!db){document.getElementById('chat').innerHTML+=`<div class="msg"><span class="chatava" ${extra.avatar?`style="background-image:url(${extra.avatar})"`:''}>${extra.avatar?'':esc((me.name||'?')[0].toUpperCase())}</span><b>${esc(me.name)}:</b> ${esc(text)}</div>`;return}await db.from('messages').insert({room_id:room.id,profile_id:me.id,name:me.name,text});loadChat()}
@@ -1792,7 +1792,7 @@ async function playGeneric(){if(!await gameSpend())return;
 <script>
 // ===== Wallet / SVIP / Profile / Social =====
 let walletTab='coins';
-function openWallet(tab){if(tab)walletTab=tab;
+function openWallet(tab){if(tab)walletTab=tab;refreshRechargeRequests();refreshMyCoins();
  const sellers=extra.sellers||[];
  openModal(`<h3>👛 Wallet</h3>
  <div class="tabs"><button class="${walletTab==='coins'?'on':''}" onclick="openWallet('coins')">Coins</button><button class="${walletTab==='diamonds'?'on':''}" onclick="openWallet('diamonds')">Diamonds</button></div>
@@ -1803,7 +1803,8 @@ function openWallet(tab){if(tab)walletTab=tab;
  ${[['💗','bKash','bkash'],['🧡','Nagad','nagad'],['🎫','Google Play Card','googleplay'],['💳','Bank Card','card'],['👑','Official Seller','seller']].map(m=>`<button class="alt" onclick="rechargeMethod('${m[2]}')">${m[0]} ${m[1]}</button>`).join('')}
  <h4>Coin Sellers</h4>
  ${sellers.length?sellers.filter(s=>s.on!==false).map((s,i)=>`<div class="listrow">${avatarHtml(s.name)}<div class="grow"><b>${esc(s.name)}</b> <span class="badge">ID ${esc(s.id||'')}</span><div class="muted">🇧🇩 Bangladesh · 🟢 Online · 30 days orders ${esc(s.orders||0)}</div></div><div class="sellerbtns"><button onclick="sellerChat(${i})">Chat</button>${s.whatsapp?`<button class="gold" onclick="window.open('https://wa.me/${esc(s.whatsapp)}','_blank')">WhatsApp</button>`:''}</div></div>`).join(''):'<p class="muted">Ekhono seller add hoy ni. Owner Panel theke seller add hobe.</p>'}
- <p class="muted">Support: ${esc(extra.sellerContact.name||'SH Support')}${extra.sellerContact.whatsapp?' · WhatsApp ache':''}</p>`
+ <p class="muted">Support: ${esc(extra.sellerContact.name||'SH Support')}${extra.sellerContact.whatsapp?' · WhatsApp ache':''}</p>
+ <h4>Amar Recharge Request</h4>${myRechargeHtml()}`
  :`
  <div class="card" style="background:linear-gradient(135deg,#29b6f6,#1565c0);color:#fff"><b>My Diamonds</b><h2><span class="diamond">💎</span> ${fmt(extra.diamonds)}</h2></div>
  <div class="card" style="background:#fff8d6"><b>Exchange diamonds to coins</b><p class="muted">1000 diamonds = 330 coins</p>
@@ -1812,21 +1813,123 @@ function openWallet(tab){if(tab)walletTab=tab;
 function rechargeMethod(method){if(method==='seller'){toast('Niche seller list theke Chat koro');return}
  const packs=(extra.coinPackages||[]).filter(x=>x[2]!==false).map(x=>[Number(x[0]),Number(x[1])]);
  openModal(`<h3>${method==='bkash'?'💗 bKash':method==='nagad'?'🧡 Nagad':method==='googleplay'?'🎫 Google Play Card':'💳 Bank Card'}</h3>
- <p class="muted">Merchant: SH-Group Voice Chat Rooms · Test system, asol taka ekhono connect hoy ni.</p>
+ <p class="muted">${method==='bkash'||method==='nagad'?'Manual system: number-e Send Money kore TrxID dao, Admin check kore Approve dile coin jog hobe.':'Merchant: SH-Group Voice Chat Rooms · Test system.'}</p>
  ${packs.map(p=>`<button class="alt" onclick="checkout('${method}',${p[0]},${p[1]})">🪙 ${fmt(p[0])} — ৳${fmt(p[1])}</button>`).join('')}
  <button class="alt" onclick="openWallet()">← Wallet</button>`)}
 function checkout(method,coins,bdt){
- const field=method==='googleplay'?'<input id="payField" placeholder="Google Play Card code">':method==='card'?'<input id="payField" placeholder="Card number"><div class="row"><input placeholder="MM/YY"><input placeholder="CVV"></div>':'<input id="payField" placeholder="Tumar nijer number" inputmode="tel">';
+ if(method==='bkash'||method==='nagad')return manualCheckout(method,coins,bdt);
+ const field=method==='googleplay'?'<input id="payField" placeholder="Google Play Card code">':'<input id="payField" placeholder="Card number"><div class="row"><input placeholder="MM/YY"><input placeholder="CVV"></div>';
  openModal(`<h3>Checkout</h3><p><b>🪙 ${fmt(coins)} coins · ৳${fmt(bdt)}</b></p>${field}
  <input id="payOtp" placeholder="OTP (test: 123456)" inputmode="numeric">
- <button onclick="confirmPay(${coins},${bdt})">Confirm</button><button class="alt" onclick="openWallet()">Cancel</button>
- <p class="muted">Owner er number ekhane dekhano hoy na.</p>`)}
+ <button onclick="confirmPay(${coins},${bdt})">Confirm</button><button class="alt" onclick="openWallet()">Cancel</button>`)}
+function payNumber(method){return String((extra.payNumbers||{})[method]||'').trim()}
+function manualCheckout(method,coins,bdt){const num=payNumber(method),label=method==='bkash'?'💗 bKash':'🧡 Nagad',accName=String((extra.payNumbers||{})[method+'Name']||'').trim();
+ openModal(`<h3>${label} Manual Recharge</h3>
+ <div class="card" style="text-align:center;background:${method==='bkash'?'#ffe3ef':'#fff0e0'}">
+ <div class="muted">Ei number-e <b>Send Money</b> koro</div>
+ ${num?`<h2 style="letter-spacing:1px;margin:8px 0">${esc(num)}</h2>${accName?`<div class="muted">${esc(accName)}</div>`:''}<button class="alt" onclick="copyText('${esc(num)}')">📋 Number Copy</button>`:'<p><b>Admin ekhono number add kore ni.</b><br>Admin Panel theke number bosale ekhane dekhabe.</p>'}
+ </div>
+ <p><b>Package: 🪙 ${fmt(coins)} coins · ৳${fmt(bdt)}</b></p>
+ <label>Koto taka pathaila (BDT)</label><input id="payAmount" type="number" value="${bdt}" min="1" oninput="document.getElementById('payCoinPrev').textContent='🪙 '+fmt(Math.floor((Number(this.value)||0)*(extra.coinRate||1000)))+' coins paba (Admin Approve dile)'">
+ <div id="payCoinPrev" class="muted">🪙 ${fmt(coins)} coins paba (Admin Approve dile)</div>
+ <label>Je number theke taka pathaila</label><input id="paySender" placeholder="01XXXXXXXXX" inputmode="tel" maxlength="14">
+ <label>Transaction ID (TrxID)</label><input id="payTrx" placeholder="Jemon: 9HX7K2M4P1" autocapitalize="characters">
+ <p class="muted">Taka pathanor por SMS/app-e TrxID paba. Seta ekhane dao. Admin nijer phone-e taka esheche kina miliye Approve dile coin auto jog hobe. PIN/OTP karo kache dio na.</p>
+ <button ${num?'':'disabled style="opacity:.5"'} onclick="submitManualRecharge('${method}')">✅ TrxID Submit Koro</button>
+ <button class="alt" onclick="rechargeMethod('${method}')">← Package</button><button class="alt" onclick="openWallet()">Wallet</button>`)}
+let rechargeAll=[],rechargeFetching=false,rechargeLastFetch=0;
+function rechargeKey(r){return String(r.method||'')+':'+String(r.trx||'').trim().toUpperCase()}
+async function rechargeRoomId(){if(ownRoom&&ownRoom.id)return ownRoom.id;
+ try{const r=await ensureOwnRoom();if(r&&r.id)return r.id}catch(e){}
+ if(db){try{const q=await db.from('rooms').select('id').order('id').limit(1);if(q.data&&q.data[0])return q.data[0].id}catch(e){}}
+ return null}
+async function insertRechargeEvent(req){if(!db)return false;const rid=await rechargeRoomId();if(!rid)return false;
+ const r=await db.from('messages').insert({room_id:rid,profile_id:me.id,name:'__SH_RECHARGE__',text:JSON.stringify(req)});
+ return !r.error}
+async function refreshRechargeRequests(force){const now=Date.now();
+ if(rechargeFetching||(!force&&now-rechargeLastFetch<8000))return rechargeAll;
+ rechargeFetching=true;rechargeLastFetch=now;
+ const map={};(extra.rechargeRequests||[]).forEach(r=>{if(r&&r.reqId)map[r.reqId]=r});
+ if(db){try{const q=await db.from('messages').select('id,text').eq('name','__SH_RECHARGE__').order('id',{ascending:true}).limit(500);
+  (q.data||[]).forEach(m=>{try{const r=JSON.parse(m.text);if(r&&r.reqId)map[r.reqId]=Object.assign({},map[r.reqId]||{},r)}catch(e){}})}catch(e){}}
+ rechargeAll=Object.values(map).sort((a,b)=>(b.at||0)-(a.at||0));
+ const admin=sessionStorage.getItem('shg_admin_unlocked')==='1';
+ extra.rechargeRequests=(admin?rechargeAll:rechargeAll.filter(r=>me&&String(r.userId)===String(me.id))).slice(0,100);
+ saveExtra();rechargeFetching=false;
+ const sheet=document.getElementById('sheet');
+ if(sheet&&document.getElementById('modal').style.display==='flex'&&sheet.innerHTML.includes('Amar Recharge Request'))setTimeout(()=>openWallet(walletTab),50);
+ return rechargeAll}
+async function refreshMyCoins(){if(!db||!me)return;try{const q=await db.from('profiles').select('coins').eq('id',me.id).maybeSingle();
+ if(q.data&&Number(q.data.coins)!==Number(me.coins)){me.coins=Number(q.data.coins)||0;saveMe()}}catch(e){}}
+function myRechargeHtml(){const mine=(extra.rechargeRequests||[]).filter(r=>me&&String(r.userId)===String(me.id)).slice(0,5);
+ if(!mine.length)return '<p class="muted">Request nai. bKash/Nagad-e taka pathiye TrxID submit koro.</p>';
+ return mine.map(r=>`<div class="menurow">${r.method==='bkash'?'💗 bKash':'🧡 Nagad'} ৳${fmt(r.amount)}<em>${r.status==='approved'?'✅ Approved · 🪙 '+fmt(r.coins):r.status==='rejected'?'❌ Rejected':'⏳ Pending'}<br><small>TrxID: ${esc(r.trx)}</small></em></div>`).join('')}
+async function submitManualRecharge(method){const amount=Math.floor(Number(document.getElementById('payAmount').value));
+ const sender=document.getElementById('paySender').value.replace(/\D/g,'');
+ const trx=document.getElementById('payTrx').value.trim().toUpperCase();
+ if(!payNumber(method))return toast('Admin number ekhono add hoy ni');
+ if(!amount||amount<1)return toast('Takar amount dao');
+ if(sender.length<11)return toast('Je number theke pathaila seta thik kore dao');
+ if(trx.length<6)return toast('Sothik TrxID dao');
+ await refreshRechargeRequests(true);
+ if(rechargeAll.some(r=>rechargeKey(r)===method+':'+trx))return toast('Ei TrxID agei submit hoyeche');
+ const req={reqId:'rq'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),method,amount,coins:amount*(extra.coinRate||1000),sender,trx,userId:me.id,userName:me.name,status:'pending',at:Date.now()};
+ const sent=await insertRechargeEvent(req);
+ extra.rechargeRequests=[req,...(extra.rechargeRequests||[])].slice(0,100);saveExtra();
+ openWallet('coins');toast(sent?'✅ Request geche. Admin Approve dile coin jog hobe.':'Request save hoyeche, net ele Admin dekhbe.')}
+async function ownerRecharge(){sessionStorage.setItem('shg_admin_unlocked','1');
+ openModal('<h3>💗🧡 bKash / Nagad Recharge</h3><p class="muted">Request load hocche…</p>');
+ await refreshRechargeRequests(true);renderOwnerRecharge()}
+function renderOwnerRecharge(){const pn=extra.payNumbers||{};
+ const pending=rechargeAll.filter(r=>r.status==='pending'),done=rechargeAll.filter(r=>r.status!=='pending').slice(0,10);
+ const row=(r,actions)=>`<div class="adminCard"><b>${r.method==='bkash'?'💗 bKash':'🧡 Nagad'} · ৳${fmt(r.amount)} → 🪙 ${fmt(r.coins)}</b>
+ <div class="muted">${esc(r.userName||'User')} · ID ${100000+Number(r.userId)}<br>Sender: <b>${esc(r.sender)}</b><br>TrxID: <b>${esc(r.trx)}</b> <button class="alt" style="width:auto;padding:2px 8px;margin:0" onclick="copyText('${esc(r.trx)}')">Copy</button><br>${new Date(r.at).toLocaleString()} · ${r.status==='approved'?'✅ Approved':r.status==='rejected'?'❌ Rejected':'⏳ Pending'}</div>
+ ${actions?`<div class="row"><button class="gold" onclick="approveRecharge('${r.reqId}')">✅ Approve — Coin Dao</button><button class="danger" onclick="rejectRecharge('${r.reqId}')">❌ Reject</button></div>`:''}</div>`;
+ openModal(`<h3>💗🧡 bKash / Nagad Recharge</h3>
+ <div class="adminCard"><h4>Amar Number (user taka pathabe)</h4>
+ <label>💗 bKash number</label><input id="pnBkash" placeholder="01XXXXXXXXX" inputmode="tel" value="${esc(pn.bkash||'')}">
+ <input id="pnBkashName" placeholder="bKash account name (optional)" value="${esc(pn.bkashName||'')}">
+ <label>🧡 Nagad number</label><input id="pnNagad" placeholder="01XXXXXXXXX" inputmode="tel" value="${esc(pn.nagad||'')}">
+ <input id="pnNagadName" placeholder="Nagad account name (optional)" value="${esc(pn.nagadName||'')}">
+ <button onclick="savePayNumbers()">Save & Publish — Sob User Dekhbe</button>
+ <p class="muted">Number user-ke dekhano hobe jate taka pathate pare. PIN/OTP ekhane bosaba na.</p></div>
+ <h4>⏳ Pending Request (${pending.length})</h4>
+ <p class="muted">Nijer bKash/Nagad app-e taka ar TrxID miliye tarpor Approve chap dao.</p>
+ ${pending.map(r=>row(r,true)).join('')||'<p class="muted">Pending request nai.</p>'}
+ <h4>Shesh Request</h4>${done.map(r=>row(r,false)).join('')||'<p class="muted">Request nai.</p>'}
+ <button class="alt" onclick="ownerRecharge()">🔄 Refresh</button><button class="alt" onclick="ownerHome()">← Admin</button>`)}
+function savePayNumbers(){extra.payNumbers={bkash:document.getElementById('pnBkash').value.replace(/\D/g,''),bkashName:document.getElementById('pnBkashName').value.trim(),nagad:document.getElementById('pnNagad').value.replace(/\D/g,''),nagadName:document.getElementById('pnNagadName').value.trim()};
+ logAdmin('bKash/Nagad number update');bumpConfig();toast('Number publish hoyeche, sob user dekhbe');renderOwnerRecharge()}
+async function approveRecharge(reqId){await refreshRechargeRequests(true);
+ const r=rechargeAll.find(x=>x.reqId===reqId);if(!r)return toast('Request paoa jay ni');
+ if(r.status!=='pending')return toast('Ei request agei '+r.status+' hoyeche');
+ if(rechargeAll.some(x=>x.reqId!==reqId&&rechargeKey(x)===rechargeKey(r)&&x.status==='approved'))return toast('Ei TrxID diye agei coin deya hoyeche');
+ let next=null;
+ if(db){const q=await db.from('profiles').select('id,name,coins').eq('id',r.userId).maybeSingle();
+  if(!q.data)return toast('User paoa jay ni');
+  next=(Number(q.data.coins)||0)+Number(r.coins);
+  const up=await db.from('profiles').update({coins:next}).eq('id',r.userId);
+  if(up.error)return toast(up.error.message)}
+ const done=Object.assign({},r,{status:'approved',doneAt:Date.now()});
+ const sent=await insertRechargeEvent(done);
+ extra.rechargeRequests=[done,...(extra.rechargeRequests||[]).filter(x=>x.reqId!==reqId)].slice(0,100);saveExtra();
+ if(me&&String(me.id)===String(r.userId)&&next!=null){me.coins=next;saveMe()}
+ logAdmin('Recharge approve: '+r.method+' ৳'+r.amount+' TrxID '+r.trx+' → ID '+(100000+Number(r.userId))+' 🪙 '+fmt(r.coins));
+ bumpConfig();toast('✅ Approve hoyeche, 🪙 '+fmt(r.coins)+' coin geche'+(sent?'':' (status sync pore hobe)'));
+ await refreshRechargeRequests(true);renderOwnerRecharge()}
+async function rejectRecharge(reqId){await refreshRechargeRequests(true);
+ const r=rechargeAll.find(x=>x.reqId===reqId);if(!r||r.status!=='pending')return toast('Request pending nai');
+ const done=Object.assign({},r,{status:'rejected',doneAt:Date.now()});
+ await insertRechargeEvent(done);
+ extra.rechargeRequests=[done,...(extra.rechargeRequests||[]).filter(x=>x.reqId!==reqId)].slice(0,100);saveExtra();
+ logAdmin('Recharge reject: '+r.method+' TrxID '+r.trx);bumpConfig();toast('Request reject hoyeche');
+ await refreshRechargeRequests(true);renderOwnerRecharge()}
 async function confirmPay(coins,bdt){if(document.getElementById('payOtp').value.trim()!=='123456')return toast('OTP vul. Test OTP: 123456');
  await earn(coins);extra.giftRecord.push({gift:'Recharge ৳'+bdt,to:'Wallet',qty:1,total:coins,at:Date.now()});saveExtra();
  openWallet();toast('🪙 '+fmt(coins)+' coins jog hoyeche (test).')}
 async function exchangeDiamonds(){if(extra.diamonds<1000)return toast('Diamond kom ache');
  extra.diamonds-=1000;saveExtra();await earn(330);openWallet('diamonds')}
-function walletHistory(){openModal('<h3>🧾 History / Record</h3>'+(extra.giftRecord.slice().reverse().map(r=>`<div class="menurow">${esc(r.gift)}<em>🪙 ${fmt(r.total)} · Successful</em></div>`).join('')||'<p class="muted">Record nai.</p>')+'<button class="alt" onclick="openWallet()">← Wallet</button>')}
+function walletHistory(){refreshRechargeRequests(true);openModal('<h3>🧾 History / Record</h3><h4>Recharge Request</h4>'+myRechargeHtml()+'<h4>Gift / Recharge</h4>'+(extra.giftRecord.slice().reverse().map(r=>`<div class="menurow">${esc(r.gift)}<em>🪙 ${fmt(r.total)} · Successful</em></div>`).join('')||'<p class="muted">Record nai.</p>')+'<button class="alt" onclick="openWallet()">← Wallet</button>')}
 function sellerChat(i){const s=(extra.sellers||[])[i];if(!s)return;privateChat(s.name)}
 function openSVIP(){const prices=(extra.svipPrices&&extra.svipPrices.length===9?extra.svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000]).map(Number);
  const animals=['🐺','🦅','🐆','🐘','🦁','🐉','🦄','👑','💎'];
@@ -1967,8 +2070,8 @@ function blockedPanel(){openModal('<h3>🚫 Blocked List</h3>'+(extra.blocked.le
 function termsPanel(){openModal('<h3>📄 Terms</h3><p class="muted">Coin virtual, room e kharap bebohar korle kick/ban hote pare. Asol taka recharge merchant connect hole chalu hobe. Privacy: password app ney na.</p>')}
 async function ownerPanel(){const pin=await appPrompt('Owner PIN dao','password');if(pin===null)return;
  if(pin!==(localStorage.getItem('shg_owner_pin')||'123456'))return toast('PIN vul');
- ownerHome()}
-function adminTiles(){return [['🪙','Coins / Users','ownerCoins()','#ff9800,#d81b60'],['🏠','Rooms','ownerRooms()','#00c896,#0077b6'],['📦','Packages','ownerPackages()','#7b2ff7,#f107a3'],['👑','SVIP','ownerSVIP()','#ffb300,#d84315'],['🎮','Games Editor','ownerGames()','#2979ff,#7b2ff7'],['🚩','Events','ownerEvents()','#ff2e7e,#7b2ff7'],['📢','Announcement','ownerAnnounce()','#00bfa5,#00695c'],['🎁','Event Gifts','ownerEventGifts()','#ff7043,#c62828'],['👛','Coin Sellers','ownerSellers()','#26a69a,#1565c0'],['🚀','Rocket','ownerRocket()','#64d8ff,#311b92'],['🔐','Login Connect','ownerLogin()','#5e35b1,#00838f'],['🛠️','Maintenance','ownerApp()','#fb8c00,#6d4c00'],['🔑','API Key','ownerApi()','#00897b,#1a237e'],['🧾','Admin Log','ownerLog()','#546e7a,#263238'],['🔄','Sync Now','syncAdminNow()','#00c853,#00695c']]}
+ sessionStorage.setItem('shg_admin_unlocked','1');ownerHome()}
+function adminTiles(){return [['🪙','Coins / Users','ownerCoins()','#ff9800,#d81b60'],['🏠','Rooms','ownerRooms()','#00c896,#0077b6'],['💗','bKash/Nagad','ownerRecharge()','#e2136e,#f6921e'],['📦','Packages','ownerPackages()','#7b2ff7,#f107a3'],['👑','SVIP','ownerSVIP()','#ffb300,#d84315'],['🎮','Games Editor','ownerGames()','#2979ff,#7b2ff7'],['🚩','Events','ownerEvents()','#ff2e7e,#7b2ff7'],['📢','Announcement','ownerAnnounce()','#00bfa5,#00695c'],['🎁','Event Gifts','ownerEventGifts()','#ff7043,#c62828'],['👛','Coin Sellers','ownerSellers()','#26a69a,#1565c0'],['🚀','Rocket','ownerRocket()','#64d8ff,#311b92'],['🔐','Login Connect','ownerLogin()','#5e35b1,#00838f'],['🛠️','Maintenance','ownerApp()','#fb8c00,#6d4c00'],['🔑','API Key','ownerApi()','#00897b,#1a237e'],['🧾','Admin Log','ownerLog()','#546e7a,#263238'],['🔄','Sync Now','syncAdminNow()','#00c853,#00695c']]}
 async function ownerHome(){let users='—',rooms=allRooms.length||'—';
  if(db){try{const u=await db.from('profiles').select('id',{count:'exact',head:true});if(u.count!=null)users=u.count;
   const r=await db.from('rooms').select('id',{count:'exact',head:true});if(r.count!=null)rooms=r.count}catch(e){}}
@@ -1981,7 +2084,7 @@ async function ownerHome(){let users='—',rooms=allRooms.length||'—';
 function changePin(){const p=document.getElementById('newPin').value.trim();if(p.length<6)return toast('PIN kompokkhe 6 digit dao');
  localStorage.setItem('shg_owner_pin',p);toast('PIN bodle geche. Mone rekho, chat e likho na.');closeModal()}
 function bumpConfig(){extra.configVersion++;saveExtra();publishAdminConfig()}
-const ADMIN_KEYS=['events','announcement','gameCfg','eventGifts','sellers','sellerContact','loginConnect','turnCfg','maintenance','maintenanceMsg','updateNotice','coinRate','coinPackages','svipPrices','svipGrants','bannedUsers','rocketTiers','rocketReceivers','rocketBanner','adminLog'];
+const ADMIN_KEYS=['events','announcement','gameCfg','eventGifts','sellers','sellerContact','payNumbers','loginConnect','turnCfg','maintenance','maintenanceMsg','updateNotice','coinRate','coinPackages','svipPrices','svipGrants','bannedUsers','rocketTiers','rocketReceivers','rocketBanner','adminLog'];
 function logAdmin(action){extra.adminLog=extra.adminLog||[];extra.adminLog.unshift({at:Date.now(),action});extra.adminLog=extra.adminLog.slice(0,60)}
 function adminPayload(){const cfg={v:extra.configVersion,at:Date.now()};ADMIN_KEYS.forEach(k=>cfg[k]=extra[k]);return cfg}
 let adminPublishing=false,adminSyncTimer=null;
@@ -2010,8 +2113,8 @@ async function pollAdminConfig(){if(!db)return false;
  try{const q=await db.from('messages').select('text').eq('name','__SH_ADMIN__').order('id',{ascending:false}).limit(1);
   if(q.data&&q.data[0])return applyAdminConfig(JSON.parse(q.data[0].text))}catch(e){}
  return false}
-function startAdminSync(){pollAdminConfig();if(adminSyncTimer)clearInterval(adminSyncTimer);
- adminSyncTimer=setInterval(pollAdminConfig,20000)}
+function startAdminSync(){pollAdminConfig();refreshRechargeRequests();refreshMyCoins();if(adminSyncTimer)clearInterval(adminSyncTimer);
+ adminSyncTimer=setInterval(()=>{pollAdminConfig();refreshRechargeRequests();refreshMyCoins()},20000)}
 async function syncAdminNow(){const changed=await pollAdminConfig();toast(changed?'Admin update esheche ✅':'App already latest ache');ownerHome()}
 function adminUserId(v){v=Number(String(v||'').replace(/\D/g,''));if(v>100000)v-=100000;return v}
 let adminUsers=[],adminSelUser=null;
