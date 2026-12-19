@@ -291,6 +291,19 @@ body{background:linear-gradient(180deg,#a9f5df,#eafff6 300px,#fbfffd)}
 .adminQuick{display:flex;gap:6px;flex-wrap:wrap}.adminQuick button{width:auto;margin:0;padding:8px 11px;border-radius:99px}
 .adminLog{max-height:46vh;overflow:auto}.adminLog div{padding:8px 4px;border-bottom:1px solid #e0e0e0;font-size:13px}
 @media(max-width:420px){.adminStats{grid-template-columns:repeat(2,1fr)}.adminGrid{gap:7px}.adminTile{font-size:11px;min-height:80px}}
+
+/* Room layout fix: voice status visible, side icons no overlap, toolbar fits */
+#voiceNote{display:block!important;margin:8px 0 2px;padding:9px 11px;border-radius:13px;background:#031826cc;border:1.5px solid #00ffcc88;color:#eafff5!important;font-size:12.5px;font-weight:700;line-height:1.45;word-break:break-word;box-shadow:0 6px 18px #0006}
+.seats{padding-right:58px}
+.roomside{right:6px;top:210px;gap:7px;width:46px;z-index:6}
+.roomside .sidebtn{font-size:8.5px;line-height:1.15}
+.roomside .evicon{width:40px;height:40px;border-radius:13px;font-size:20px;margin:0 auto 2px}
+.toolbar{width:100%;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:4px}
+.toolbar button{flex:1 1 0;min-width:0;width:auto;max-width:46px;height:44px;font-size:19px}
+.toolbar .gap{flex:.55 1 8px;min-width:4px}
+.roomtop button{flex:0 0 38px;width:38px;height:38px}
+#announce{word-break:break-word}
+@media(max-width:420px){.seats{padding-right:52px;gap:16px 6px}.roomside{top:218px;width:42px}.roomside .evicon{width:37px;height:37px;font-size:18px}.toolbar button{height:42px;font-size:17px}}
 </style></head><body>
 <div id="globalBanner"><div style="flex:1" id="bannerText"></div><button onclick="bannerGo()">Go</button><button onclick="hideBanner()">×</button></div>
 <div id="toast"></div>
@@ -348,13 +361,13 @@ body{background:linear-gradient(180deg,#a9f5df,#eafff6 300px,#fbfffd)}
 <div class="glass roomtop"><div class="grow"><b id="roomName"></b> <span class="badge" id="roomMeta"></span>
 <div id="announce"></div><button class="alt" style="width:auto;padding:6px 10px" onclick="openContribution()">🏆 <span id="contrib">0</span></button></div>
 <button onclick="roomSettings()" title="Settings">⚙️</button><button onclick="shareRoom()" title="Share">↗</button><button onclick="confirmLeave()" title="Exit">⏻</button></div>
+<p id="voiceNote">🎙️ Voice status: seat e boslei mic on hobe.</p>
 <div class="roomside"><div class="sidebtn" onclick="openEvents()"><div class="evicon ev1" id="roomEventIcon">🎁</div>Event</div><div class="sidebtn" onclick="openLuckyBag()"><div class="evicon ev2">🧧</div>Lucky Bag</div><div class="sidebtn" onclick="rocketPanel()"><div class="evicon ev3">🚀</div>Rocket</div><div class="sidebtn" onclick="openContribution()"><div class="evicon ev4">🏆</div>Ranking</div></div><div id="roomCoverBanner"></div><div class="seats" id="seats"></div><div style="text-align:center"><span class="comemic">🎙️ Come on mic and chat together~</span></div>
 <div class="glass">Welcome to SH-Group! Respect each other and talk politely.<div id="roomAnnounce2" class="muted" style="color:#dff"></div></div>
 <div class="glass" id="rocketBox"></div>
 <div class="glass" id="chat"></div>
 <div class="row"><button onclick="toggleSpeaker()" id="speakerBtn" class="speakerBtn">🔊 Speaker On</button><button onclick="toggleMute()" id="muteBtn">🎙️ Mic On</button><button onclick="emojiPicker()">😊 Emoji</button><button onclick="morePanel()">▦ More <span class="redbadge">●</span></button></div>
 <div class="row"><button onclick="openGifts()">🎁 Gift</button><button onclick="openGamesPanel()">🎮 Games</button><button class="gold" onclick="openLuckyBag()">🧧 Lucky Bag</button></div>
-<p class="muted" style="color:#eafff5" id="voiceNote">Seat e boslei mic on hobe. Mute korle awaz jabe na, unmute korle abar jabe.</p>
 </main><div id="chatBar"><input id="chatInput" placeholder="Say hi..." onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">➤ Send</button></div><div class="toolbar"><button onclick="toggleSpeaker()" id="speakerBtn2" class="speakerBtn" title="Speaker">🔊</button><button onclick="toggleMute()" id="muteBtn2" class="micbtn" title="Mic mute/unmute">🎙️</button><button onclick="toggleChatBar()" title="Chat">💬</button><button onclick="emojiPicker()" title="Emoji">😊</button><div class="gap"></div><button onclick="showPage('message');leaveRoomSoft()" title="Message">✉️<span class="msgbadge">36</span></button><button class="giftbtn" onclick="openGifts()" title="Gift">🎁</button><button class="gridbtn" onclick="morePanel()" title="More">▦<span class="reddot"></span></button></div></div>
 
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet" id="sheet"></div></div>
