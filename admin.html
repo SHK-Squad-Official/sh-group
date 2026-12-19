@@ -66,7 +66,7 @@ const SUPABASE_URL = "https://wnruelckvdcwhreykmio.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_YXKlX3xSXK4fW3yMUilBuw_2jeF4ohE"; // publishable key, secret na
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let me = {id:null,name:'Owner',coins:0};
-const DEF={events:null,announcement:'',gameCfg:{},eventGifts:null,sellers:null,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},loginConnect:{},turnCfg:{},maintenance:false,maintenanceMsg:'App maintenance cholche, pore try koro.',updateNotice:'',coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:30,rocketBanner:true,adminLog:[],adminSync:'local',apiKey:'',configVersion:1,rechargeRequests:[]};
+const DEF={events:null,announcement:'',gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},loginConnect:{},turnCfg:{},maintenance:false,maintenanceMsg:'App maintenance cholche, pore try koro.',updateNotice:'',coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:30,rocketBanner:true,adminLog:[],adminSync:'local',apiKey:'',configVersion:1,rechargeRequests:[]};
 let extra = Object.assign({}, DEF, JSON.parse(localStorage.getItem('shg_admin_extra')||'{}'));
 function saveExtra(){try{localStorage.setItem('shg_admin_extra',JSON.stringify(extra))}catch(e){}}
 function saveMe(){}
@@ -133,8 +133,8 @@ async function fetchAdminCfgs(){const cfgs=[];
  return cfgs}
 async function loadLatestConfig(){const cfgs=await fetchAdminCfgs();
  const localV=Number(extra.configVersion||1),localAt=Number(extra.configAt||0);
- cfgs.forEach(cfg=>{mergePayInto(cfg);
-  if(Number(cfg.v||0)>=localV||Number(cfg.at||0)>=localAt){ADMIN_KEYS.forEach(k=>{if(k==='payNumbers'||k==='paySettings')return;if(cfg[k]!==undefined)extra[k]=cfg[k]})}
+ cfgs.forEach(cfg=>{mergePayInto(cfg);mergeSellersInto(cfg);
+  if(Number(cfg.v||0)>=localV||Number(cfg.at||0)>=localAt){ADMIN_KEYS.forEach(k=>{if(k==='payNumbers'||k==='paySettings'||k==='sellers'||k==='sellersAt'||k==='sellerContact')return;if(cfg[k]!==undefined)extra[k]=cfg[k]})}
   extra.configVersion=Math.max(Number(extra.configVersion||1),Number(cfg.v||1));extra.configAt=Math.max(Number(extra.configAt||0),Number(cfg.at||0))});
  if(cfgs.length){extra.adminSync='Supabase live';saveExtra()}
  return cfgs[cfgs.length-1]||null}
@@ -246,7 +246,7 @@ function changePin(){const p=document.getElementById('newPin').value.trim(),p2=d
  if(!validNewPin(p,p2))return;
  localStorage.setItem('shg_owner_pin',p);toast('PIN bodle geche. Mone rekho, chat e likho na.');ownerHome()}
 function bumpConfig(){extra.configVersion=Math.max(Number(extra.configVersion||1)+1,Date.now());extra.configAt=Date.now();saveExtra();return publishAdminConfig()}
-const ADMIN_KEYS=['events','announcement','gameCfg','eventGifts','sellers','sellerContact','payNumbers','paySettings','loginConnect','turnCfg','maintenance','maintenanceMsg','updateNotice','coinRate','coinPackages','svipPrices','svipGrants','bannedUsers','rocketTiers','rocketReceivers','rocketBanner','adminLog'];
+const ADMIN_KEYS=['events','announcement','gameCfg','eventGifts','sellers','sellersAt','sellerContact','payNumbers','paySettings','loginConnect','turnCfg','maintenance','maintenanceMsg','updateNotice','coinRate','coinPackages','svipPrices','svipGrants','bannedUsers','rocketTiers','rocketReceivers','rocketBanner','adminLog'];
 function logAdmin(action){extra.adminLog=extra.adminLog||[];extra.adminLog.unshift({at:Date.now(),action});extra.adminLog=extra.adminLog.slice(0,60)}
 function adminPayload(){const cfg={v:extra.configVersion,at:Date.now()};ADMIN_KEYS.forEach(k=>cfg[k]=extra[k]);return cfg}
 let adminPublishing=false,adminPublishQueued=false,adminSyncTimer=null;
@@ -254,7 +254,7 @@ async function publishAdminConfig(){if(!db)return false;
  if(adminPublishing){adminPublishQueued=true;return false}
  adminPublishing=true;let ok=false;
  try{
-  try{(await fetchAdminCfgs()).forEach(c=>mergePayInto(c))}catch(e){}
+  try{(await fetchAdminCfgs()).forEach(c=>{mergePayInto(c);mergeSellersInto(c)})}catch(e){}
   const payload=adminPayload(),text=JSON.stringify(payload);
   try{const up=await db.from('app_config').upsert({id:1,config:payload,version:payload.v,updated_at:new Date().toISOString()});
    if(!up.error)ok=true}catch(e){}
@@ -283,11 +283,23 @@ function mergePayInto(cfg){if(!cfg)return false;let changed=false;
  return changed}
 
 function refreshPayUi(){}
+function mergeSellersInto(cfg){if(!cfg)return false;let changed=false;
+ const inAt=Number(cfg.sellersAt||0),curAt=Number(extra.sellersAt||0);
+ const incoming=Array.isArray(cfg.sellers)?cfg.sellers:null,cur=Array.isArray(extra.sellers)?extra.sellers:[];
+ if(incoming&&(inAt>curAt||(!curAt&&incoming.length)||(incoming.length&&!cur.length&&inAt>=curAt)||(inAt===curAt&&incoming.length>cur.length))){
+  if(JSON.stringify(incoming)!==JSON.stringify(cur)){extra.sellers=incoming;changed=true}
+  if(inAt>curAt){extra.sellersAt=inAt;changed=true}}
+ const ic=cfg.sellerContact||{},cc=extra.sellerContact||{};
+ if((ic.whatsapp||ic.name)&&(inAt>=curAt||!cc.whatsapp)){
+  const nc={name:String(ic.name||cc.name||'SH Support'),whatsapp:String(ic.whatsapp||cc.whatsapp||'')};
+  if(JSON.stringify(nc)!==JSON.stringify(cc)){extra.sellerContact=nc;changed=true}}
+ return changed}
+
 function applyAdminConfig(cfg){if(!cfg)return false;const cv=Number(cfg.v||0),cat=Number(cfg.at||0);
  const isNewer=cv>Number(extra.configVersion||1)||cat>Number(extra.configAt||0);
- const payChanged=mergePayInto(cfg);
- if(!isNewer){if(payChanged)saveExtra();return payChanged}
- ADMIN_KEYS.forEach(k=>{if(k==='payNumbers'||k==='paySettings')return;if(cfg[k]!==undefined)extra[k]=cfg[k]});
+ const payChanged=mergePayInto(cfg),sellerChanged=mergeSellersInto(cfg);
+ if(!isNewer){if(payChanged||sellerChanged)saveExtra();return payChanged||sellerChanged}
+ ADMIN_KEYS.forEach(k=>{if(k==='payNumbers'||k==='paySettings'||k==='sellers'||k==='sellersAt'||k==='sellerContact')return;if(cfg[k]!==undefined)extra[k]=cfg[k]});
  extra.configVersion=Math.max(Number(extra.configVersion||1),cv);if(cat)extra.configAt=Math.max(Number(extra.configAt||0),cat);extra.adminSync='Supabase live';
  saveExtra();renderMe();renderRooms();renderRocket();
  if(extra.announcement)showBanner('📢 '+esc(extra.announcement),null);
@@ -444,12 +456,16 @@ function ownerSellers(){const list=extra.sellers||[];
  <button class="alt" onclick="addSeller('sub')">+ ⭐ Sub Seller Add</button>
  <button onclick="saveSellers()">✅ Save & Publish</button>`)}
 function readSellers(){return (extra.sellers||[]).map((s,i)=>{const g=id=>document.getElementById(id+i);return g('sN')?{type:g('sT').value,name:g('sN').value.trim()||'Seller',id:g('sId').value.trim(),parentId:g('sP').value.trim(),whatsapp:g('sWa').value.trim(),orders:Number(g('sO').value)||0,on:g('sOn').checked}:s})}
-function addSeller(type){extra.sellers=readSellers();extra.sellers.push({type:type||'main',name:type==='sub'?'New Sub Seller':'New Main Seller',id:'',parentId:'',whatsapp:'',orders:0,on:true});saveExtra();ownerSellers()}
-function removeSeller(i){extra.sellers=readSellers();extra.sellers.splice(i,1);saveExtra();ownerSellers();toast('Seller delete hoyeche, Save & Publish chap dao')}
-function saveSellers(){extra.sellerContact={name:document.getElementById('scName').value,whatsapp:document.getElementById('scWa').value.trim()};
+function addSeller(type){extra.sellers=readSellers();extra.sellers.push({type:type||'main',name:type==='sub'?'New Sub Seller':'New Main Seller',id:'',parentId:'',whatsapp:'',orders:0,on:true});extra.sellersAt=Date.now();saveExtra();ownerSellers();toast('Seller add hoyeche — ID/WhatsApp bosiye Save & Publish chap dao')}
+function removeSeller(i){extra.sellers=readSellers();extra.sellers.splice(i,1);extra.sellersAt=Date.now();saveExtra();ownerSellers();toast('Seller delete hoyeche, Save & Publish chap dao')}
+async function saveSellers(){extra.sellerContact={name:document.getElementById('scName').value.trim()||'SH Support',whatsapp:document.getElementById('scWa').value.trim()};
  extra.sellers=readSellers();
  const bad=extra.sellers.find(s=>!s.id);if(bad)return toast('Protita seller er User ID dao');
- bumpConfig();saveExtra();logAdmin('Coin sellers update');toast('Seller save hoyeche, client Wallet-e jabe');ownerHome()}
+ extra.sellersAt=Date.now();saveExtra();logAdmin('Coin sellers update');
+ toast('Seller publish hocche…');
+ const ok=await bumpConfig();
+ toast(ok?'✅ Seller publish hoyeche — client Wallet-e ekhon dekhabe':'⚠️ Seller Supabase-e publish hoy ni — net check kore abar Save & Publish chap dao');
+ if(ok)ownerHome()}
 function ownerApi(){openModal(adminHead('app')+`<h3>🔑 App Connect / API Key</h3><p class="muted">Content/settings auto update er jonno. Notun feature er jonno notun file upload lagbe.</p>
  <p>Config Version: <b>v${extra.configVersion}</b></p><p>API Key: <b>${extra.apiKey?esc(extra.apiKey.slice(0,12))+'••••••':'banano hoy ni'}</b></p>
  <button onclick="extra.apiKey='sh_live_'+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);bumpConfig();saveExtra();toast('Notun API key banano hoyeche. Kauke dio na.');ownerApi()">Generate / Regenerate Key</button>`)}

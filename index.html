@@ -625,6 +625,42 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 #meMenu .earn{background:#fff3d6;color:#8a5a00;border-radius:99px;padding:3px 9px;font-size:12px;font-weight:600}
 #meMenu .lvbadge{background:linear-gradient(90deg,#8bc34a,#c0ca33);color:#fff;border-radius:7px;padding:2px 7px;font-size:12px;font-weight:700}
 @media(max-height:700px){#meInfo{padding:12px 14px 9px}#meInfo .avatar{width:50px;height:50px}#meMenu .menurow{height:42px;font-size:14px}}
+
+/* Wallet screenshot compact */
+.sheet:has(.walletPage){padding:10px 12px;border-radius:18px;max-height:96dvh}
+.walletPage{font-size:14px;color:#222}
+.walletSupport{text-align:center;padding:2px 0 6px}
+.walletSupport b{display:block;color:#00c853;font-size:21px;letter-spacing:.4px;line-height:1.1}
+.walletSupport span{font-size:12.5px;font-weight:700;color:#333}
+.walletHead{display:flex;align-items:center;justify-content:space-between;padding:5px 0 2px}
+.walletHead button{width:auto;margin:0;background:none;color:#222;padding:4px 6px;font-size:15px}
+.walletHead b{font-size:16px}.walletHead .rec{font-size:13px;font-weight:600}
+.walletTabs{display:flex;border-bottom:1px solid #eee;margin:2px 0 10px}
+.walletTabs button{margin:0;background:none;color:#777;padding:8px;border-radius:0;font-size:14px;position:relative}
+.walletTabs button.on{color:#111}.walletTabs button.on:after{content:'';position:absolute;left:38%;right:38%;bottom:-1px;height:3px;border-radius:9px;background:#00c896}
+.coinCard{position:relative;overflow:hidden;background:linear-gradient(120deg,#ffb74d,#ff9800 55%,#ff7a00);color:#fff;border-radius:14px;padding:13px 15px;min-height:104px}
+.coinCard small{opacity:.95}.coinCard h2{margin:5px 0 2px;font-size:30px}
+.coinCard .hist{position:absolute;right:10px;top:10px;width:auto;margin:0;background:#ffffff55;color:#fff;border-radius:99px;padding:4px 10px;font-size:12px}
+.coinCard .bigcoin{position:absolute;right:22px;bottom:-26px;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff59d,#ffc107 55%,#ff8f00);display:flex;align-items:center;justify-content:center;font-size:52px;color:#b26a00;box-shadow:inset 0 0 0 6px #ffe08288,0 8px 20px #0003}
+.walletPromo{margin:9px 0;border-radius:10px;padding:8px 10px;text-align:center;color:#fff;font-weight:900;background:linear-gradient(90deg,#7b1fa2,#d81b60 55%,#ff9800);font-size:15px}
+.walletPromo span{background:#fff;color:#d81b60;border-radius:6px;padding:1px 6px;margin-left:5px;font-size:12px}
+.rechHead{display:flex;justify-content:space-between;align-items:center;margin:9px 0 7px}.rechHead b{font-size:14px}.rechHead span{color:#666;font-size:12.5px}
+.rechChips{display:flex;gap:7px;overflow-x:auto;padding:7px 1px 3px;scrollbar-width:none}
+.rechChips button{width:auto;flex:0 0 auto;margin:0;background:#fff;color:#333;border:1px solid #ddd;border-radius:9px;padding:9px 13px;font-size:13px;position:relative}
+.rechChips button.official{border-color:#00c896;color:#009e73;background:#eafff6}
+.rechChips .cheap{position:absolute;top:-8px;right:6px;background:#ff5252;color:#fff;font-size:9px;border-radius:4px;padding:1px 5px}
+.walletPage h4{margin:12px 0 6px;font-size:14px}
+.sellerCard{display:flex;gap:10px;align-items:center;background:#f4f7f5;border-radius:14px;padding:10px;margin:7px 0}
+.sellerCard .avwrap{position:relative;flex:0 0 auto}.sellerCard .avatar{width:52px;height:52px;font-size:21px;border-width:2px}
+.sellerCard .online{position:absolute;left:50%;bottom:-5px;transform:translateX(-50%);background:#00c853;color:#fff;font-size:9px;font-weight:800;border-radius:99px;padding:1px 7px}
+.sellerCard .grow{flex:1;min-width:0}.sellerCard .sname{font-weight:900;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sellerCard .sid{display:inline-block;background:#fff3e0;color:#ef6c00;border-radius:6px;padding:1px 7px;font-size:11.5px;font-weight:800;margin:3px 0}
+.sellerCard .smeta{color:#777;font-size:11.5px;line-height:1.35}
+.sellerCard .sbtns{display:flex;flex-direction:column;gap:6px;flex:0 0 82px}
+.sellerCard .sbtns button{margin:0;padding:7px 4px;border-radius:99px;font-size:12.5px;background:#00d68f}
+.sellerCard .sbtns button.wa{background:#00bfa5}
+.walletSmall{display:flex;gap:8px;margin-top:9px}.walletSmall button{margin:0;padding:8px;font-size:12.5px}
+@media(max-height:700px){.coinCard{min-height:88px;padding:10px 13px}.coinCard h2{font-size:25px}.sellerCard{padding:8px}.sellerCard .avatar{width:46px;height:46px}}
 </style></head><body class="login-mode page-home">
 <div id="globalBanner"><div style="flex:1" id="bannerText"></div><button onclick="bannerGo()">Go</button><button onclick="hideBanner()">×</button></div>
 <div id="grantBanner"><div class="gIcon" id="grantIcon">🎁</div><div style="flex:1" id="grantText"></div><button onclick="hideGrantBanner()">OK</button></div>
@@ -749,7 +785,7 @@ let me=JSON.parse(localStorage.getItem('shg_me')||'null');
 let lang=localStorage.getItem('shg_lang')||'en';
 let room=null,allRooms=[],seats=[],profiles={},roomCounts={},roomHosts={},roomCat='All',timers=[],lastMsg=0,lastSignal=0,localStream=null,micFallback=false,silentCtx=null,peers={},muted=false,speakerOn=true,mySeat=null,ownRoom=null,wantSeatNo=null,lastAutoSeat=0,voiceChannel=null;
 let lastProfileCreated=false,googleProfileMeta={},setupAvatarData='';
-const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',cp:'',items:[],using:{},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],visitors:[],blocked:[],contrib:[],giftRecord:[],bagRecord:[],rocket:0,rocketClaimed:[],lockedSeats:{},roomAdmins:[],kicked:{},roomPass:{},roomTheme:{},roomCover:{},seatCount:{},events:null,announcement:'',gameCfg:{},eventGifts:null,sellers:null,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},rechargeRequests:[],apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance cholche, pore try koro.',updateNotice:'',coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:30,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},notifications:[],checkinStreak:0,inviteCount:0,medals:['🥇','🥈','🥉','🏆','⭐','💎']};
+const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',cp:'',items:[],using:{},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],visitors:[],blocked:[],contrib:[],giftRecord:[],bagRecord:[],rocket:0,rocketClaimed:[],lockedSeats:{},roomAdmins:[],kicked:{},roomPass:{},roomTheme:{},roomCover:{},seatCount:{},events:null,announcement:'',gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},rechargeRequests:[],apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance cholche, pore try koro.',updateNotice:'',coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:30,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},notifications:[],checkinStreak:0,inviteCount:0,medals:['🥇','🥈','🥉','🏆','⭐','💎']};
 let extra=Object.assign({},DEF,JSON.parse(localStorage.getItem('shg_extra')||'{}'));
 const T={en:{login:'Gmail diye Login',loginBtn:'Gmail diye Login (Test)',loginNote:'Google button asol Gmail login. Password ekhane diba na.',rooms:'Rooms'},bn:{login:'Gmail দিয়ে লগইন',loginBtn:'Gmail দিয়ে লগইন (Test)',loginNote:'Google বাটন আসল Gmail লগইন। পাসওয়ার্ড এখানে দিবা না।',rooms:'রুম'}};
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -1788,25 +1824,34 @@ async function playGeneric(){if(!await gameSpend())return;
 </script>
 <script>
 // ===== Wallet / SVIP / Profile / Social =====
-let walletTab='coins';
-function openWallet(tab){if(tab)walletTab=tab;refreshRechargeRequests();refreshMyCoins();
- const sellers=extra.sellers||[];
- openModal(`<h3>👛 Wallet</h3>
- <div class="tabs"><button class="${walletTab==='coins'?'on':''}" onclick="openWallet('coins')">Coins</button><button class="${walletTab==='diamonds'?'on':''}" onclick="openWallet('diamonds')">Diamonds</button></div>
+let walletTab='coins',walletOpen=false;
+function refreshWalletUi(){const sheet=document.getElementById('sheet');if(walletOpen&&sheet&&document.getElementById('modal').style.display==='flex'&&sheet.innerHTML.includes('walletPage'))openWallet(walletTab,true)}
+function openWallet(tab,skipPoll){if(tab)walletTab=tab;walletOpen=true;refreshRechargeRequests();refreshMyCoins();
+ if(!skipPoll&&typeof pollAdminConfig==='function')pollAdminConfig().then(c=>{if(c)refreshWalletUi()}).catch(()=>{});
+ const sc=extra.sellerContact||{},supName=String(sc.name||'SH DEVELOPER').trim()||'SH DEVELOPER',supWa=String(sc.whatsapp||'').trim();
+ const mainSellers=sellerListHtml('main'),subSellers=sellerListHtml('sub');
+ openModal(`<div class="walletPage">
+ <div class="walletSupport"><b>${esc(supName.toUpperCase())}</b>${supWa?`<span>💬 WhatsApp: ${esc(supWa)}</span>`:'<span>Devoloper By Shakib</span>'}</div>
+ <div class="walletHead"><button onclick="walletOpen=false;closeModal()">‹</button><b>Wallet</b><button class="rec" onclick="walletHistory()">Record</button></div>
+ <div class="walletTabs"><button class="${walletTab==='coins'?'on':''}" onclick="openWallet('coins',true)">Coins</button><button class="${walletTab==='diamonds'?'on':''}" onclick="openWallet('diamonds',true)">Diamonds</button></div>
  ${walletTab==='coins'?`
- <div class="card" style="background:linear-gradient(135deg,#ff9800,#ff5722);color:#fff"><b>My Coins</b><h2>🪙 ${fmt(me.coins)}</h2><small>${fmt(extra.coinRate||1000)} coins = 1 BDT</small></div>
- <div class="menurow" onclick="openMyItems()"><div class="ic">🎒</div>Inventory<em>›</em></div>
- <h4>Recharge Methods · Bangladesh</h4>
- ${[['💗','bKash','bkash'],['🧡','Nagad','nagad'],['🎫','Google Play Card','googleplay'],['💳','Bank Card','card'],['👑','Official Seller','seller']].map(m=>`<button class="alt" onclick="rechargeMethod('${m[2]}')">${m[0]} ${m[1]}</button>`).join('')}
- <h4>👑 Main Sellers</h4>${sellerListHtml('main')}
- <h4>⭐ Sub Sellers</h4>${sellerListHtml('sub')}
- <p class="muted">Support: ${esc(extra.sellerContact.name||'SH Support')}${extra.sellerContact.whatsapp?' · WhatsApp ache':''}</p>
- <h4>Amar Recharge Request</h4>${myRechargeHtml()}`
+ <div class="coinCard"><small>My Coins</small><button class="hist" onclick="walletHistory()">History ›</button><h2>${fmt(me.coins)}</h2><small>${fmt(extra.coinRate||1000)} coins = 1 BDT</small><div class="bigcoin">🪙</div></div>
+ <div class="walletPromo">🪙 ${fmt(extra.coinRate||1000)} Coins = ৳1 <span>Recharge</span></div>
+ <div class="rechHead"><b>Recharge Methods</b><span>Bangladesh ⌄</span></div>
+ <div class="rechChips">
+  <button class="official" onclick="rechargeMethod('seller')"><span class="cheap">Cheaper</span>👤 Official Seller</button>
+  <button onclick="rechargeMethod('bkash')">💗 bKash</button>
+  <button onclick="rechargeMethod('nagad')">🧡 Nagad</button>
+  <button onclick="rechargeMethod('googleplay')">🎫 Google Play</button>
+  <button onclick="rechargeMethod('card')">💳 Bank Card</button>
+ </div>
+ <h4>Coins Sellers list</h4>
+ ${mainSellers}${subSellers}
+ <div class="walletSmall"><button class="alt" onclick="openMyItems()">🎒 Inventory</button><button class="alt" onclick="walletHistory()">🧾 Amar Recharge Request</button></div>`
  :`
- <div class="card" style="background:linear-gradient(135deg,#29b6f6,#1565c0);color:#fff"><b>My Diamonds</b><h2><span class="diamond">💎</span> ${fmt(extra.diamonds)}</h2></div>
- <div class="card" style="background:#fff8d6"><b>Exchange diamonds to coins</b><p class="muted">1000 diamonds = 330 coins</p>
- <button class="gold" onclick="exchangeDiamonds()">Exchange</button></div>`}
- <button class="alt" onclick="walletHistory()">History / Record</button>`)}
+ <div class="coinCard" style="background:linear-gradient(120deg,#29b6f6,#1565c0)"><small>My Diamonds</small><h2>💎 ${fmt(extra.diamonds)}</h2><small>1000 diamonds = 330 coins</small><div class="bigcoin">💎</div></div>
+ <div class="walletSmall"><button class="gold" onclick="exchangeDiamonds()">Exchange Diamonds</button><button class="alt" onclick="openMyItems()">🎒 Inventory</button></div>`}
+ </div>`)}
 function rechargeMethod(method){if(method==='seller'){toast('Niche seller list theke Chat koro');return}
  const packs=(extra.coinPackages||[]).filter(x=>x[2]!==false).map(x=>[Number(x[0]),Number(x[1])]);
  openModal(`<h3>${method==='bkash'?'💗 bKash':method==='nagad'?'🧡 Nagad':method==='googleplay'?'🎫 Google Play Card':'💳 Bank Card'}</h3>
@@ -1882,10 +1927,10 @@ async function exchangeDiamonds(){if(extra.diamonds<1000)return toast('Diamond k
  extra.diamonds-=1000;saveExtra();await earn(330);openWallet('diamonds')}
 function walletHistory(){refreshRechargeRequests(true);openModal('<h3>🧾 History / Record</h3><h4>Recharge Request</h4>'+myRechargeHtml()+'<h4>Gift / Recharge</h4>'+(extra.giftRecord.slice().reverse().map(r=>`<div class="menurow">${esc(r.gift)}<em>🪙 ${fmt(r.total)} · Successful</em></div>`).join('')||'<p class="muted">Record nai.</p>')+'<button class="alt" onclick="openWallet()">← Wallet</button>')}
 function sellerWa(num){let d=String(num||'').replace(/\D/g,'');if(d.startsWith('01'))d='88'+d;return d}
-function sellerListHtml(type){const list=(extra.sellers||[]).map((s,i)=>({s,i})).filter(x=>x.s.on!==false&&((x.s.type||'main')===type));
- if(!list.length)return '<p class="muted">Ekhono '+(type==='main'?'Main':'Sub')+' Seller add hoy ni.</p>';
- return list.map(({s,i})=>`<div class="listrow">${avatarHtml(s.name)}<div class="grow"><b>${type==='main'?'👑':'⭐'} ${esc(s.name)}</b> <span class="badge">${type==='main'?'Main Seller':'Sub Seller'}</span><div class="muted">User ID: <b>${esc(s.id||'')}</b>${s.parentId?' · Main ID: '+esc(s.parentId):''}<br>🇧🇩 Bangladesh · 🟢 Online · Orders ${esc(s.orders||0)}</div></div><div class="sellerbtns"><button onclick="sellerChat(${i})">💬 Chat</button>${s.whatsapp?`<button class="gold" onclick="sellerWhatsApp(${i})">WhatsApp</button>`:''}</div></div>`).join('')}
-function sellerChat(i){const s=(extra.sellers||[])[i];if(!s)return;closeModal();showPage('message');privateChat(s.name+' (ID '+String(s.id||'')+')')}
+function sellerListHtml(type){const list=(extra.sellers||[]).map((s,i)=>({s,i})).filter(x=>x.s&&x.s.on!==false&&((x.s.type||'main')===type));
+ if(!list.length)return type==='main'?'<p class="muted">Ekhono seller add hoy ni. Admin theke seller add korle ekhane dekhabe.</p>':'';
+ return list.map(({s,i})=>`<div class="sellerCard"><div class="avwrap">${avatarHtml(s.name,s.avatar||'',52)}<span class="online">Online</span></div><div class="grow"><div class="sname">🇧🇩 ${esc(s.name)} ${type==='main'?'👑':'⭐'}</div><span class="sid">🆔 ${esc(s.id||'')}</span><div class="smeta">📍 Bangladesh${s.parentId?' · Main ID: '+esc(s.parentId):''}<br>Past 30 days' order: ${esc(s.orders||0)}</div></div><div class="sbtns"><button onclick="sellerChat(${i})">Chat</button>${s.whatsapp?`<button class="wa" onclick="sellerWhatsApp(${i})">WhatsApp</button>`:''}</div></div>`).join('')}
+function sellerChat(i){const s=(extra.sellers||[])[i];if(!s)return;walletOpen=false;closeModal();showPage('message');privateChat(s.name+' (ID '+String(s.id||'')+')')}
 function sellerWhatsApp(i){const s=(extra.sellers||[])[i];if(!s)return;const d=sellerWa(s.whatsapp);if(!d)return toast('WhatsApp number nai');window.open('https://wa.me/'+d+'?text='+encodeURIComponent('Assalamu alaikum, ami SH-Group theke coin kinte chai. Amar User ID: '+(100000+Number(me.id||0))),'_blank')}
 function openSVIP(){const prices=(extra.svipPrices&&extra.svipPrices.length===9?extra.svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000]).map(Number);
  const animals=['🐺','🦅','🐆','🐘','🦁','🐉','🦄','👑','💎'];
@@ -2039,7 +2084,7 @@ function accountPanel(){openModal(`<h3>👤 Account</h3><p><b>${esc(me.name)}</b
 function blockedPanel(){openModal('<h3>🚫 Blocked List</h3>'+(extra.blocked.length?extra.blocked.map(n=>`<div class="menurow">${esc(n)}<em><button style="width:auto;padding:6px 10px;margin:0" onclick="extra.blocked=extra.blocked.filter(x=>x!=='${esc(n)}');saveExtra();blockedPanel()">Unblock</button></em></div>`).join(''):'<p class="muted">Keu block nai.</p>'))}
 function termsPanel(){openModal('<h3>📄 Terms</h3><p class="muted">Coin virtual, room e kharap bebohar korle kick/ban hote pare. Asol taka recharge merchant connect hole chalu hobe. Privacy: password app ney na.</p>')}
 // ===== Admin config sync (read-only): alada Admin app theke update ashe, client-e admin nai =====
-const ADMIN_KEYS=['events','announcement','gameCfg','eventGifts','sellers','sellerContact','payNumbers','paySettings','loginConnect','turnCfg','maintenance','maintenanceMsg','updateNotice','coinRate','coinPackages','svipPrices','svipGrants','bannedUsers','rocketTiers','rocketReceivers','rocketBanner','adminLog'];
+const ADMIN_KEYS=['events','announcement','gameCfg','eventGifts','sellers','sellersAt','sellerContact','payNumbers','paySettings','loginConnect','turnCfg','maintenance','maintenanceMsg','updateNotice','coinRate','coinPackages','svipPrices','svipGrants','bannedUsers','rocketTiers','rocketReceivers','rocketBanner','adminLog'];
 let adminSyncTimer=null;
 
 // payNumbers/paySettings merge: khali/stale config jeno save kora number muche na dey
@@ -2058,14 +2103,26 @@ function mergePayInto(cfg){if(!cfg)return false;let changed=false;
  if(changed){extra.payNumbers=pn;extra.paySettings=ps}
  return changed}
 
+function mergeSellersInto(cfg){if(!cfg)return false;let changed=false;
+ const inAt=Number(cfg.sellersAt||0),curAt=Number(extra.sellersAt||0);
+ const incoming=Array.isArray(cfg.sellers)?cfg.sellers:null,cur=Array.isArray(extra.sellers)?extra.sellers:[];
+ if(incoming&&(inAt>curAt||(!curAt&&incoming.length)||(incoming.length&&!cur.length&&inAt>=curAt)||(inAt===curAt&&incoming.length>cur.length))){
+  if(JSON.stringify(incoming)!==JSON.stringify(cur)){extra.sellers=incoming;changed=true}
+  if(inAt>curAt){extra.sellersAt=inAt;changed=true}}
+ const ic=cfg.sellerContact||{},cc=extra.sellerContact||{};
+ if((ic.whatsapp||ic.name)&&(inAt>=curAt||!cc.whatsapp)){
+  const nc={name:String(ic.name||cc.name||'SH Support'),whatsapp:String(ic.whatsapp||cc.whatsapp||'')};
+  if(JSON.stringify(nc)!==JSON.stringify(cc)){extra.sellerContact=nc;changed=true}}
+ return changed}
+
 function applyAdminConfig(cfg){if(!cfg)return false;const cv=Number(cfg.v||0),cat=Number(cfg.at||0);
  const isNewer=cv>Number(extra.configVersion||1)||cat>Number(extra.configAt||0);
- const payChanged=mergePayInto(cfg);
- if(!isNewer){if(payChanged){saveExtra();refreshPayUi()}return payChanged}
- ADMIN_KEYS.forEach(k=>{if(k==='payNumbers'||k==='paySettings')return;if(cfg[k]!==undefined)extra[k]=cfg[k]});
+ const payChanged=mergePayInto(cfg),sellerChanged=mergeSellersInto(cfg);
+ if(!isNewer){if(payChanged||sellerChanged){saveExtra();refreshPayUi();refreshWalletUi()}return payChanged||sellerChanged}
+ ADMIN_KEYS.forEach(k=>{if(k==='payNumbers'||k==='paySettings'||k==='sellers'||k==='sellersAt'||k==='sellerContact')return;if(cfg[k]!==undefined)extra[k]=cfg[k]});
  extra.configVersion=Math.max(Number(extra.configVersion||1),cv);if(cat)extra.configAt=Math.max(Number(extra.configAt||0),cat);extra.adminSync='Supabase live';
  if(me&&extra.svipGrants&&Object.prototype.hasOwnProperty.call(extra.svipGrants,me.id)){extra.svip=Math.max(0,Math.min(9,Number(extra.svipGrants[me.id])||0));if(cat)extra.svipGrantAt=Math.max(Number(extra.svipGrantAt||0),cat)}
- saveExtra();renderMe();renderRooms();renderRocket();if(room)renderSeats();if(payChanged)refreshPayUi();
+ saveExtra();renderMe();renderRooms();renderRocket();if(room)renderSeats();if(payChanged)refreshPayUi();if(sellerChanged)refreshWalletUi();
  if(extra.announcement)showBanner('📢 '+esc(extra.announcement),null);
  if(extra.updateNotice)toast(extra.updateNotice);
  if(me&&(extra.bannedUsers||[]).map(String).includes(String(me.id)))toast('Tumar account Admin theke bondho kora hoyeche.');
