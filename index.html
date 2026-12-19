@@ -472,7 +472,7 @@ function setHomeTab(t){const hm=document.getElementById('headMine'),hp=document.
  document.getElementById('mineBox').style.display=t==='mine'?'block':'none';document.getElementById('popularBox').style.display=t==='popular'?'block':'none'}
 function focusSearch(){showPage('home');setHomeTab('popular');document.getElementById('searchBox').focus()}
 async function loadRooms(){if(!db){if(me&&!allRooms.length)seedLocal();renderRooms();renderMe();return}const {data,error}=await db.from('rooms').select('*').order('id',{ascending:false}).limit(80);if(error)return;allRooms=data||[];
- try{const sr=await db.from('seats').select('room_id');roomCounts={};(sr.data||[]).forEach(x=>roomCounts[x.room_id]=(roomCounts[x.room_id]||0)+1);
+ try{const sr=await db.from('seats').select('room_id,updated_at');roomCounts={};(sr.data||[]).filter(x=>Date.now()-Date.parse(x.updated_at||0)<25000).forEach(x=>roomCounts[x.room_id]=(roomCounts[x.room_id]||0)+1);
  const ids=[...new Set(allRooms.map(r=>r.owner_id))];
  if(ids.length){const pr=await db.from('profiles').select('id,name').in('id',ids);(pr.data||[]).forEach(x=>roomHosts[x.id]=x.name)}}catch(e){}
  renderRooms();renderMe()}
@@ -506,14 +506,26 @@ async function enterRoom(id){if(!me)return alert('Age login koro');
  document.getElementById('chat').innerHTML='<div class="msg sys">👋 '+esc(me.name)+' room e dhukeche</div>';
  profiles[me.id]=Object.assign({},profiles[me.id]||{},me,{avatar:extra.avatar});applyRoomTheme();renderRocket();updateContribLabel();
  await refreshSeats();await loadChat();
- timers.forEach(clearInterval);timers=[setInterval(refreshSeats,2500),setInterval(loadChat,2500),setInterval(pollSignals,700),setInterval(syncPeers,3000)];
+ timers.forEach(clearInterval);timers=[setInterval(refreshSeats,2500),setInterval(loadChat,2500),setInterval(pollSignals,700),setInterval(syncPeers,3000),setInterval(seatHeartbeat,5000)];seatHeartbeat();
 }
 function applyRoomTheme(){const cv=roomCoverOf(room);const b=document.getElementById('roomCoverBanner');if(b){b.style.display=cv?'block':'none';if(cv)b.style.backgroundImage=`url(${cv})`}
  const t=extra.roomTheme[room?.id]||'aurora';
  const bg={aurora:'radial-gradient(circle at 20% 0,#00ffcc55,transparent 35%),linear-gradient(180deg,#0a2a4a,#0b6e6e 55%,#3d2b63)',palace:'linear-gradient(180deg,#2b1055,#7597de)',castle:'linear-gradient(180deg,#141e30,#35577d)',garden:'linear-gradient(180deg,#134e5e,#71b280)',gold:'linear-gradient(180deg,#3a2c00,#8a5a00)'};
  document.getElementById('roomView').style.background=bg[t]||bg.aurora}
 function seatTotal(){return Number(extra.seatCount[room?.id]||8)}
-async function refreshSeats(){if(!room)return;if(!db){profiles[me.id]=me;document.getElementById('roomMeta').textContent='ID: '+(1100000+Number(room.id))+' · 👤 '+seats.length;renderSeats();return}const {data}=await db.from('seats').select('*').eq('room_id',room.id);seats=data||[];
+let lastSeatBeat=0;
+async function seatHeartbeat(){if(!db||!room||!me||!mySeat)return;const now=Date.now();if(now-lastSeatBeat<4000)return;lastSeatBeat=now;
+ try{await db.from('seats').update({updated_at:new Date().toISOString()}).eq('id',mySeat.id).eq('profile_id',me.id)}catch(e){}}
+function freshSeats(rows){const now=Date.now(),seenP=new Set(),seenNo=new Set(),out=[],stale=[];
+ // newest first for dedupe; heartbeat every 5s, 25s grace. Old/stale clients (no heartbeat) are cleaned.
+ [...(rows||[])].sort((a,b)=>Date.parse(b.updated_at||0)-Date.parse(a.updated_at||0)).forEach(x=>{
+  const age=now-Date.parse(x.updated_at||0),mine=String(x.profile_id)===String(me?.id);
+  if(!mine&&(!isFinite(age)||age>25000)){stale.push(x);return}
+  if(seenP.has(String(x.profile_id))||seenNo.has(Number(x.seat_no))){stale.push(x);return}
+  seenP.add(String(x.profile_id));seenNo.add(Number(x.seat_no));out.push(x)});
+ if(db&&stale.length)stale.forEach(x=>{try{db.from('seats').delete().eq('id',x.id).then(()=>{},()=>{})}catch(e){}});
+ return out.sort((a,b)=>a.seat_no-b.seat_no)}
+async function refreshSeats(){if(!room)return;if(!db){profiles[me.id]=me;document.getElementById('roomMeta').textContent='ID: '+(1100000+Number(room.id))+' · 👤 '+seats.length;renderSeats();return}const {data}=await db.from('seats').select('*').eq('room_id',room.id);seats=freshSeats(data||[]);seatHeartbeat();
  const ids=[...new Set(seats.map(s=>s.profile_id))];
  if(ids.length){const p=await db.from('profiles').select('*').in('id',ids);(p.data||[]).forEach(x=>profiles[x.id]=x)}
  profiles[me.id]=Object.assign({},profiles[me.id]||{},me,{avatar:extra.avatar});const prevSeat=mySeat;mySeat=seats.find(s=>String(s.profile_id)===String(me.id))||null;
@@ -540,7 +552,7 @@ async function tapSeat(no){const s=seats.find(x=>x.seat_no===no);
  ensureAudioCtx();muted=false;updateVoiceButtons();
  const micOk=await startMic();
  if(db)await db.from('seats').delete().eq('room_id',room.id).eq('profile_id',me.id);
- const r=db?await db.from('seats').insert({room_id:room.id,profile_id:me.id,seat_no:no,muted:false}).select().single():{data:{id:Date.now(),room_id:room.id,profile_id:me.id,seat_no:no,muted:false}};if(!db){seats=seats.filter(x=>x.profile_id!==me.id);seats.push(r.data);mySeat=r.data}
+ const r=db?await db.from('seats').insert({room_id:room.id,profile_id:me.id,seat_no:no,muted:false,updated_at:new Date().toISOString()}).select().single():{data:{id:Date.now(),room_id:room.id,profile_id:me.id,seat_no:no,muted:false}};if(!db){seats=seats.filter(x=>x.profile_id!==me.id);seats.push(r.data);mySeat=r.data}
  if(r.error)return alert(r.error.message);
  newVoiceSession();await refreshSeats();
  toast(micOk?'🎙️ Seat e boshecho, mic on — ekhon kotha bolo':'Seat e boshecho, kintu mic Allow dao ni') }
@@ -1549,7 +1561,7 @@ async function sendOffer(pid,force){if(!room||!mySeat)return;if(!localStream)awa
   setTimeout(()=>{if(peers[pid]===pc&&pc.iceConnectionState==='new')sendOffer(pid,true)},2500)}
  finally{meta.makingOffer=false}}
 let syncingPeers=false;
-async function syncPeers(){if(!room||!mySeat||syncingPeers)return;syncingPeers=true;
+async function syncPeers(){if(!room||!mySeat){Object.keys(peers).forEach(closePeer);return}if(syncingPeers)return;syncingPeers=true;
  try{
  if(!localStream)await startMic();
  const others=seats.filter(s=>String(s.profile_id)!==String(me.id));
