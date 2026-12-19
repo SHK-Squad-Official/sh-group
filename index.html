@@ -572,6 +572,37 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 @keyframes entryDrive{0%{transform:translateX(-75vw) translateY(18vh) scale(.55) rotate(-5deg)}55%{transform:translateX(0) translateY(0) scale(1.15)}78%{transform:translateX(8vw) translateY(-4vh) scale(1.05)}100%{transform:translateX(78vw) translateY(-16vh) scale(.7);opacity:0}}
 @keyframes entrySpark{to{transform:translateY(-180px) rotate(260deg) scale(1.6);opacity:0}}
 
+
+/* Animated gifts + frames + big entry */
+.giftGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;max-height:46dvh;overflow:auto;padding:4px 2px}
+.giftTile{border-radius:17px;padding:10px 3px 8px;text-align:center;color:#fff;font-weight:900;font-size:12px;cursor:pointer;position:relative;overflow:hidden;box-shadow:0 8px 18px #0003,inset 0 1px 0 #fff9}
+.giftTile:before{content:"";position:absolute;inset:-55%;background:conic-gradient(from 0deg,transparent,#fff7,transparent,#fff4,transparent);animation:storeSpin 4.5s linear infinite}
+.giftTile span{display:block;font-size:39px;line-height:1.15;position:relative;animation:giftTileFloat 1.7s ease-in-out infinite;filter:drop-shadow(0 7px 8px #0007)}
+.giftTile b,.giftTile small{position:relative;text-shadow:0 2px 7px #0009}.giftTile small{color:#fff7cc}
+.giftTile:nth-child(6n+1){background:linear-gradient(150deg,#ff2d78,#ff8a00)}.giftTile:nth-child(6n+2){background:linear-gradient(150deg,#7c3aed,#ec4899)}.giftTile:nth-child(6n+3){background:linear-gradient(150deg,#0284c7,#22d3ee)}.giftTile:nth-child(6n+4){background:linear-gradient(150deg,#059669,#a3e635)}.giftTile:nth-child(6n+5){background:linear-gradient(150deg,#b45309,#facc15)}.giftTile:nth-child(6n){background:linear-gradient(150deg,#111827,#7c3aed,#f59e0b)}
+@keyframes giftTileFloat{0%,100%{transform:translateY(0) scale(1) rotate(-3deg)}50%{transform:translateY(-7px) scale(1.13) rotate(4deg)}}
+.giftOverlay{position:fixed;inset:0;z-index:10020;display:grid;place-items:center;pointer-events:none;overflow:hidden;background:radial-gradient(circle at 50% 42%,#ffffff30,transparent 34%),linear-gradient(180deg,#0002,#0008)}
+.giftRays{position:absolute;width:150vmax;height:150vmax;border-radius:50%;background:repeating-conic-gradient(from 0deg,#ffd60038 0 7deg,transparent 7deg 17deg);animation:storeSpin 9s linear infinite}
+.giftBig{font-size:min(42vw,210px);line-height:1;position:relative;filter:drop-shadow(0 24px 28px #000c) drop-shadow(0 0 34px #ffd600);animation:giftBigIn 3.8s cubic-bezier(.18,.9,.22,1) forwards}
+.giftBig.drive{animation:giftDrive 4.2s cubic-bezier(.2,.85,.25,1) forwards}.giftBig.fly{animation:giftFly 4.2s ease-in-out forwards}
+@keyframes giftBigIn{0%{transform:translateY(45vh) scale(.25) rotate(-18deg);opacity:0}35%{transform:translateY(0) scale(1.18) rotate(5deg);opacity:1}55%{transform:scale(.96) rotate(-3deg)}72%{transform:scale(1.08)}100%{transform:translateY(-8vh) scale(1.02);opacity:0}}
+@keyframes giftDrive{0%{transform:translateX(-85vw) translateY(24vh) scale(.45) rotate(-7deg);opacity:0}38%{transform:translateX(0) translateY(0) scale(1.18);opacity:1}68%{transform:translateX(7vw) translateY(-4vh) scale(1.05)}100%{transform:translateX(88vw) translateY(-18vh) scale(.65);opacity:0}}
+@keyframes giftFly{0%{transform:translate(-70vw,38vh) scale(.4) rotate(-22deg);opacity:0}40%{transform:translate(0,0) scale(1.16) rotate(5deg);opacity:1}70%{transform:translate(18vw,-10vh) scale(1.02) rotate(-5deg)}100%{transform:translate(78vw,-42vh) scale(.55) rotate(18deg);opacity:0}}
+.giftBanner{position:absolute;bottom:15%;left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;text-align:center;background:linear-gradient(90deg,#7c3aed,#ec4899,#f59e0b);color:#fff;border:2px solid #fff;border-radius:24px;padding:13px 24px;font-weight:1000;font-size:clamp(17px,5vw,25px);box-shadow:0 0 42px #ec4899;animation:pop .55s both}
+.giftBanner small{display:block;font-size:14px;color:#fff7cc;margin-top:3px}
+.giftParticle{position:absolute;font-size:30px;animation:giftParticle 3.4s ease-out forwards;filter:drop-shadow(0 5px 7px #0008)}
+@keyframes giftParticle{0%{transform:translateY(22vh) scale(.5) rotate(0);opacity:0}25%{opacity:1}100%{transform:translateY(-58vh) scale(1.45) rotate(300deg);opacity:0}}
+.framePreview{overflow:visible;background-size:cover;background-position:center}
+.framePreview:before{content:"";position:absolute;inset:-13px;border-radius:50%;background:conic-gradient(from 0deg,#ffd700,#fff,#ff2d78,#7c3aed,#22d3ee,#ffd700);animation:storeSpin 2.8s linear infinite;z-index:-1;box-shadow:0 0 30px #ffd700}
+.framePreview:after{content:"✨👑✨";position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-size:20px;animation:giftTileFloat 1.5s ease-in-out infinite;white-space:nowrap}
+.avatar.framed{position:relative;overflow:visible;box-shadow:0 0 0 4px #ffd700,0 0 0 7px #ff2d78,0 0 24px #ffd700}
+.avatar.framed:after{content:"✨";position:absolute;top:-13px;right:-9px;font-size:17px;animation:giftTileFloat 1.3s ease-in-out infinite}
+.entryOverlay{background:radial-gradient(circle at 50% 58%,#ffffff3d,transparent 34%),linear-gradient(180deg,#0003,#000a)}
+.entryVehicle{font-size:min(44vw,220px);animation-duration:4.4s;filter:drop-shadow(0 24px 28px #000c) drop-shadow(0 0 36px #ffd600)}
+.entryName{bottom:13%;font-size:clamp(18px,5.4vw,27px);border:2px solid #fff}
+.entryRing{position:absolute;width:min(82vw,430px);aspect-ratio:1;border-radius:50%;border:5px solid #ffd60088;box-shadow:0 0 45px #ec489988,inset 0 0 45px #7c3aed66;animation:entryRing 2.2s ease-out infinite}
+@keyframes entryRing{from{transform:scale(.55);opacity:1}to{transform:scale(1.25);opacity:0}}
+
 /* Search bar at top, results directly under it */
 .searchWrap{position:sticky;top:70px;z-index:7;margin:0 0 10px;padding:7px 0 5px;background:linear-gradient(180deg,#c9f8e8f5,#eafff6e8);backdrop-filter:blur(10px);border-radius:0 0 22px 22px}
 #searchBox{margin:0;padding:14px 48px 14px 18px;border:2px solid #a9ecd4;border-radius:99px;background:#fffffff5;box-shadow:0 10px 28px #00a67e33;font-weight:700;outline:none}
@@ -935,7 +966,7 @@ async function syncCoins(){if(db&&me)try{await db.from('profiles').update({coins
 function applyLang(){document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[lang][e.dataset.t]||e.textContent);document.documentElement.lang=lang==='bn'?'bn':'en'}
 function avatarOf(pid,p){if(me&&String(pid)===String(me.id)&&extra.avatar)return extra.avatar;return (p&&(p.avatar||p.avatar_url||p.photo_url||p.photo||p.image))||(profileSnaps[pid]&&profileSnaps[pid].avatar)||''}
 function roomCoverOf(r){return r?((extra.roomCover&&extra.roomCover[r.id])||r.cover||r.cover_url||''):''}
-function avatarHtml(name,img,size){const st=[size?`width:${size}px;height:${size}px`:'',img?`background-image:url(${img})`:''].filter(Boolean).join(';');return `<div class="avatar" ${st?`style="${st}"`:''}>${img?'':esc((name||'?')[0].toUpperCase())}</div>`}
+function avatarHtml(name,img,size){const st=[size?`width:${size}px;height:${size}px`:'',img?`background-image:url(${img})`:''].filter(Boolean).join(';');return `<div class="avatar ${img&&extra.avatar&&img===extra.avatar&&typeof usingItem==='function'&&usingItem('Frame')?'framed':''}" ${st?`style="${st}"`:''}>${img?'':esc((name||'?')[0].toUpperCase())}</div>`}
 
 // ===== Profile live sync: name/DP/bio sob jaygay (seller, seat, chat, search) =====
 let profileSnaps={},profileFetchAt={},sellerProfileFetchAt=0;
@@ -1448,7 +1479,7 @@ async function ownerMute(pid,mute){await db.from('seats').update({muted:mute}).e
 function lockSeat(no){extra.lockedSeats[room.id]=extra.lockedSeats[room.id]||[];
  const a=extra.lockedSeats[room.id];const i=a.indexOf(no);if(i>=0)a.splice(i,1);else a.push(no);saveExtra();closeModal();renderSeats()}
 async function loadChat(){if(!room||!db)return;const {data}=await db.from('messages').select('*').eq('room_id',room.id).gt('id',lastMsg).order('id').limit(60);await fetchProfiles((data||[]).map(m=>m.profile_id).filter(Boolean));
- (data||[]).forEach(m=>{lastMsg=Math.max(lastMsg,m.id);if(String(m.name||'').startsWith('__SH_'))return;const d=document.createElement('div');
+ (data||[]).forEach(m=>{lastMsg=Math.max(lastMsg,m.id);if(m.name==='__SH_GIFT__'){if(String(m.profile_id)!==String(me.id)){try{const gv=JSON.parse(m.text);if(Date.now()-(gv.at||0)<30000&&typeof showGiftAnimation==='function')showGiftAnimation([gv.icon,gv.name,gv.price],gv.qty||1,gv.to||'All',gv.sender||'SH User')}catch(e){}}return}if(String(m.name||'').startsWith('__SH_'))return;const d=document.createElement('div');
  d.className='msg'+(/gift|Lucky Bag|🚀/.test(m.text)?' giftmsg':'');
  const cp=profiles[m.profile_id],cname=(cp&&cp.name)||m.name;const av=avatarOf(m.profile_id,cp);d.innerHTML=`<span class="chatava" ${av?`style="background-image:url(${av})"`:''}>${av?'':esc((cname||'?')[0].toUpperCase())}</span><b>${svipName(cname,m.profile_id)}</b>${svipBadge(m.profile_id)}<b>:</b> ${esc(m.text)}`;const c=document.getElementById('chat');c.appendChild(d);c.scrollTop=c.scrollHeight})}
 async function roomSay(text){if(!room)return;if(!db){document.getElementById('chat').innerHTML+=`<div class="msg"><span class="chatava" ${extra.avatar?`style="background-image:url(${extra.avatar})"`:''}>${extra.avatar?'':esc((me.name||'?')[0].toUpperCase())}</span><b>${svipName(me.name,me.id)}</b>${svipBadge(me.id)}<b>:</b> ${esc(text)}</div>`;return}await db.from('messages').insert({room_id:room.id,profile_id:me.id,name:me.name,text});loadChat()}
@@ -1548,14 +1579,14 @@ async function spend(amount){if(me.coins<amount){toast('Coin kom ache. Wallet th
  me.coins-=amount;saveMe();syncCoins();toast('−🪙 '+fmt(amount));return true}
 async function earn(amount){me.coins+=amount;extra.todayWin+=amount;saveMe();saveExtra();syncCoins();toast('+🪙 '+fmt(amount))}
 const GIFT_TABS={
- Gifts:[['🌹','Rose',500],['🍦','Ice Cream',1000],['🎂','Cake',5000],['🚗','Car',50000],['🦌','Golden Deer',100000],['👑','Crown',500000],['🏰','Castle',1000000],['💎','Diamond',2500000]],
- Customized:[['⭐','Gift Star',600000],['💖','Love Star',600000],['🔥','Fire Star',600000],['🌈','Rainbow',300000]],
- Lucky:[['🍀','Four-leaf Clover',500],['🎁','Rare Box',5000],['🔮','Magic Box',50000],['🐉','Legendary',500000],['👑','Supreme',2000000]],
- CP:[['💞','CP Heart',10000],['💍','CP Ring',100000],['🕊️','Love Birds',50000],['🌹','CP Rose',5000]],
- SVIP:[['🦁','SVIP Lion',1000000],['🦅','SVIP Eagle',800000],['🐆','SVIP Leopard',600000],['🐘','SVIP Elephant',500000]],
- Country:[['🇧🇩','Bangladesh Heart',10000],['🐅','Bengal Tiger',50000],['🎉','Victory Day',25000],['💚','Flag Heart',5000]],
- Baggage:[['🎒','Bag Gift',1000],['🧳','Travel Bag',10000],['👛','Purse',5000],['🎁','Surprise Bag',25000]],
- Event:[['🎊','Event Star',10000],['🏆','Event Trophy',100000]]
+ Gifts:[['🌹','Rose',500],['🍦','Ice Cream',1000],['🧸','Teddy Bear',3000],['🎂','Cake',5000],['💐','Flower Bouquet',8000],['🎈','Balloon Party',10000],['🍫','Chocolate Box',15000],['🎸','Guitar',30000],['🚗','Sports Car',50000],['🏍️','Super Bike',80000],['🦌','Golden Deer',100000],['🦄','Unicorn',150000],['🐎','Royal Horse',200000],['🛥️','Luxury Yacht',300000],['👑','Golden Crown',500000],['🏰','Dream Castle',1000000],['💎','Diamond',1500000],['🚀','Rocket',2000000],['🐉','Golden Dragon',3000000],['🌌','Galaxy',5000000]],
+ Customized:[['⭐','Gift Star',600000],['💖','Love Star',600000],['🔥','Fire Star',600000],['🌈','Rainbow',300000],['🦋','Butterfly',100000],['🌙','Moonlight',200000],['☀️','Sunshine',250000],['🎆','Fireworks',400000],['💫','Shooting Star',700000],['🪐','Planet',900000]],
+ Lucky:[['🍀','Four-leaf Clover',500],['🎁','Rare Box',5000],['🔮','Magic Box',50000],['🧧','Lucky Packet',100000],['🐉','Legendary',500000],['👑','Supreme',2000000],['💰','Money Bag',300000],['🎰','Jackpot',1000000],['🏆','Champion Cup',800000],['💎','Lucky Diamond',2500000]],
+ CP:[['💞','CP Heart',10000],['💍','CP Ring',100000],['🕊️','Love Birds',50000],['🌹','CP Rose',5000],['💘','Love Arrow',30000],['👩‍❤️‍👨','CP Couple',200000],['🏠','Love Home',500000],['🌉','Love Bridge',800000]],
+ SVIP:[['🦁','SVIP Lion',1000000],['🦅','SVIP Eagle',800000],['🐆','SVIP Leopard',600000],['🐘','SVIP Elephant',500000],['🐅','SVIP Tiger',900000],['🦚','SVIP Peacock',700000],['🐺','SVIP Wolf',1100000],['🦄','SVIP Unicorn',1500000],['🐉','SVIP Dragon',2500000],['👑','SVIP King',5000000]],
+ Country:[['🇧🇩','Bangladesh Heart',10000],['🐅','Bengal Tiger',50000],['🎉','Victory Day',25000],['💚','Flag Heart',5000],['🌾','Golden Bengal',30000],['🛶','River Boat',60000],['🌺','Shapla Flower',20000],['🏏','Cricket Trophy',100000]],
+ Baggage:[['🎒','Bag Gift',1000],['🧳','Travel Bag',10000],['👛','Purse',5000],['🎁','Surprise Bag',25000],['👜','Luxury Bag',100000],['👠','Crystal Shoes',200000],['⌚','Golden Watch',500000],['📱','Smart Phone',800000]],
+ Event:[['🎊','Event Star',10000],['🏆','Event Trophy',100000],['🎆','Event Fireworks',200000],['👑','Event Crown',500000]]
 };
 let giftTab='Gifts',giftQty=1,giftTo='All';
 function giftItems(){if(giftTab==='Event'&&extra.eventGifts)return extra.eventGifts.filter(g=>g.on!==false).map(g=>[g.icon||'🎁',g.name,Number(g.price)||10000]);return GIFT_TABS[giftTab]}
@@ -1566,12 +1597,20 @@ function openGifts(tab){if(tab)giftTab=tab;
  <p class="muted">Send a gift and win the jackpot 🎰</p>
  <div class="row"><select id="giftTo" onchange="giftTo=this.value">${people.map(p=>`<option ${giftTo===p?'selected':''}>${esc(p)}</option>`).join('')}</select>
  <select id="giftQty" onchange="giftQty=Number(this.value)">${[1,5,10,50,100].map(q=>`<option ${giftQty===q?'selected':''}>${q}</option>`).join('')}</select></div>
- <div class="grid">${giftItems().map((g,i)=>`<div class="tile" onclick="sendGift(${i})"><span>${g[0]}</span>${esc(g[1])}<br><small>🪙 ${fmt(g[2])}</small></div>`).join('')||'<p class="muted">Ei tab e gift nai.</p>'}</div>
+ <div class="giftGrid">${giftItems().map((g,i)=>`<div class="giftTile" onclick="sendGift(${i})"><span>${g[0]}</span><b>${esc(g[1])}</b><br><small>🪙 ${fmt(g[2])}</small></div>`).join('')||'<p class="muted">Ei tab e gift nai.</p>'}</div>
  <button class="alt" onclick="giftRecord()">Gift Record</button>`)}
+let giftAnimQueue=[],giftAnimBusy=false;
+function showGiftAnimation(g,qty,to,sender){giftAnimQueue.push({g,qty,to,sender:sender||me.name});if(giftAnimBusy)return;giftAnimBusy=true;
+ const next=()=>{const x=giftAnimQueue.shift();if(!x){giftAnimBusy=false;return}
+  const price=Number(x.g[2])||0,cls=/Car|Bike|Horse|Yacht|Deer|Unicorn|Lion|Tiger|Elephant|Leopard|Wolf/.test(x.g[1])?'drive':/Rocket|Dragon|Eagle|Bird|Butterfly|Galaxy|Planet|Star|Fireworks/.test(x.g[1])?'fly':'';
+  const d=document.createElement('div');d.className='giftOverlay';
+  d.innerHTML='<div class="giftRays"></div>'+Array.from({length:34},(_,i)=>`<span class="giftParticle" style="left:${2+(i*2.9)%96}%;bottom:${4+(i%6)*5}%;animation-delay:${(i%9)*.22}s">${['✨','💖','⭐','🪙','💎','🎉'][i%6]}</span>`).join('')+`<div class="giftBig ${cls}">${x.g[0]}</div><div class="giftBanner">${esc(x.sender)} ➜ ${esc(x.to)}<small>${x.g[0]} ${esc(x.g[1])} x${x.qty} · 🪙 ${fmt(price*x.qty)} coins</small></div>`;
+  document.body.appendChild(d);try{navigator.vibrate&&navigator.vibrate([90,50,90])}catch(e){}
+  setTimeout(()=>{d.remove();next()},price>=500000?4600:3900)};next()}
 async function sendGift(i){const g=giftItems()[i];const total=g[2]*giftQty;
  if(!await spend(total))return;addContrib(total,g[1]);
  extra.giftRecord.push({gift:g[1],to:giftTo,qty:giftQty,total,at:Date.now()});saveExtra();
- closeModal();if(g[2]>=50000)showEffect('gift');
+ closeModal();showGiftAnimation(g,giftQty,giftTo,me.name);if(db&&room)db.from('messages').insert({room_id:room.id,profile_id:me.id,name:'__SH_GIFT__',text:JSON.stringify({icon:g[0],name:g[1],price:g[2],qty:giftQty,to:giftTo,sender:me.name,at:Date.now()})}).then(()=>{},()=>{});
  roomSay(`🎁 ${g[0]} ${g[1]} x${giftQty} gift pathiyeche ${giftTo} ke · ${fmt(total)} coins`)}
 function giftRecord(){openModal('<h3>🎁 Gift Record</h3>'+(extra.giftRecord.slice().reverse().map(r=>`<div class="menurow">${esc(r.gift)} x${r.qty} → ${esc(r.to)}<em>🪙 ${fmt(r.total)}</em></div>`).join('')||'<p class="muted">Record nai.</p>'))}
 function openLuckyBag(){openModal(`<h3>🧧 Lucky Bag</h3><p>Bag dile room er sobai tap kore coin pete parbe. Prothom jon beshi pabe.</p>
@@ -2133,10 +2172,10 @@ async function bindCP(){const v=document.getElementById('cpId').value.trim();if(
  if(extra.cp!==v&&!await spend(600000))return;extra.cp=v;saveExtra();openCP();toast('CP bind hoyeche 💞')}
 
 const STORE={
-Frame:[['👑','Royal Gold Frame',500000,'linear-gradient(145deg,#f59e0b,#fde68a,#b45309)'],['💖','Pink Love Frame',120000,'linear-gradient(145deg,#ec4899,#fbcfe8,#be185d)'],['💎','Diamond Frame',800000,'linear-gradient(145deg,#06b6d4,#e0f2fe,#2563eb)'],['🔥','Fire Frame',300000,'linear-gradient(145deg,#ef4444,#f97316,#facc15)'],['🌙','Moon Frame',200000,'linear-gradient(145deg,#312e81,#818cf8,#e0e7ff)'],['🦋','Butterfly Frame',250000,'linear-gradient(145deg,#a855f7,#ec4899,#67e8f9)']],
+Frame:[['👑','Royal Gold Frame',500000,'linear-gradient(145deg,#f59e0b,#fde68a,#b45309)'],['💖','Pink Love Frame',120000,'linear-gradient(145deg,#ec4899,#fbcfe8,#be185d)'],['💎','Diamond Frame',800000,'linear-gradient(145deg,#06b6d4,#e0f2fe,#2563eb)'],['🔥','Fire Frame',300000,'linear-gradient(145deg,#ef4444,#f97316,#facc15)'],['🌙','Moon Frame',200000,'linear-gradient(145deg,#312e81,#818cf8,#e0e7ff)'],['🦋','Butterfly Frame',250000,'linear-gradient(145deg,#a855f7,#ec4899,#67e8f9)'],['🐉','Dragon Frame',1500000,'linear-gradient(145deg,#052e16,#16a34a,#facc15)'],['🌈','Rainbow Frame',600000,'linear-gradient(145deg,#ef4444,#facc15,#22c55e,#3b82f6,#a855f7)'],['🦁','Lion King Frame',1000000,'linear-gradient(145deg,#78350f,#f59e0b,#ef4444)'],['🌸','Sakura Frame',350000,'linear-gradient(145deg,#f9a8d4,#fff1f2,#f472b6)'],['⚡','Lightning Frame',700000,'linear-gradient(145deg,#111827,#facc15,#fff)'],['🦚','Peacock Frame',900000,'linear-gradient(145deg,#064e3b,#06b6d4,#a855f7)'],['🏰','Castle Frame',1200000,'linear-gradient(145deg,#1e1b4b,#7c3aed,#f59e0b)'],['💫','Galaxy Frame',2000000,'linear-gradient(145deg,#020617,#7c3aed,#ec4899,#22d3ee)']],
 Theme:[['🌌','Aurora Theme',100000,'linear-gradient(180deg,#082f49,#0f766e,#581c87)'],['🏰','Castle Theme',200000,'linear-gradient(180deg,#111827,#334155,#7c3aed)'],['🌸','Garden Theme',150000,'linear-gradient(180deg,#831843,#db2777,#86efac)'],['👑','Royal Palace Theme',400000,'linear-gradient(180deg,#2e1065,#7c3aed,#f59e0b)'],['🌊','Ocean Theme',180000,'linear-gradient(180deg,#0c4a6e,#0284c7,#22d3ee)'],['🌅','Sunset Theme',220000,'linear-gradient(180deg,#7c2d12,#ea580c,#facc15)'],['❄️','Snow Theme',160000,'linear-gradient(180deg,#0f172a,#38bdf8,#f8fafc)'],['💜','Neon Theme',350000,'linear-gradient(180deg,#090014,#7c3aed,#ec4899)']],
 Vehicle:[['🚗','Sports Car',500000,'linear-gradient(145deg,#dc2626,#f97316,#111827)'],['🏎️','Formula Racer',900000,'linear-gradient(145deg,#111827,#ef4444,#facc15)'],['🦌','Golden Deer',800000,'linear-gradient(145deg,#92400e,#f59e0b,#fef3c7)'],['🐎','Royal Carriage',1000000,'linear-gradient(145deg,#581c87,#db2777,#f59e0b)'],['🦄','Unicorn',1200000,'linear-gradient(145deg,#ec4899,#a855f7,#67e8f9)'],['🐉','Dragon',2000000,'linear-gradient(145deg,#052e16,#16a34a,#facc15)'],['🚀','Rocket Vehicle',1500000,'linear-gradient(145deg,#020617,#2563eb,#f97316)'],['🛸','UFO Vehicle',1800000,'linear-gradient(145deg,#111827,#22c55e,#a3e635)'],['🦁','Lion Vehicle',1100000,'linear-gradient(145deg,#78350f,#f59e0b,#ef4444)'],['🐘','Royal Elephant',700000,'linear-gradient(145deg,#334155,#94a3b8,#f59e0b)']],
-Entry:[['✨','Sparkle Entry',100000,'linear-gradient(145deg,#7c3aed,#ec4899)'],['🎆','Fireworks Entry',300000,'linear-gradient(145deg,#111827,#ef4444,#facc15)'],['👼','Angel Wings Entry',600000,'linear-gradient(145deg,#e0f2fe,#fff,#facc15)'],['⚡','Lightning Entry',400000,'linear-gradient(145deg,#111827,#facc15,#fff)']],
+Entry:[['✨','Sparkle Entry',100000,'linear-gradient(145deg,#7c3aed,#ec4899)'],['🎆','Fireworks Entry',300000,'linear-gradient(145deg,#111827,#ef4444,#facc15)'],['👼','Angel Wings Entry',600000,'linear-gradient(145deg,#e0f2fe,#fff,#facc15)'],['⚡','Lightning Entry',400000,'linear-gradient(145deg,#111827,#facc15,#fff)'],['🐉','Dragon Entry',2000000,'linear-gradient(145deg,#052e16,#16a34a,#facc15)'],['👑','King Entry',1500000,'linear-gradient(145deg,#78350f,#f59e0b,#fff7cc)'],['🦄','Unicorn Entry',1200000,'linear-gradient(145deg,#ec4899,#a855f7,#67e8f9)'],['🌈','Rainbow Entry',800000,'linear-gradient(145deg,#ef4444,#facc15,#22c55e,#3b82f6)'],['💎','Diamond Entry',1000000,'linear-gradient(145deg,#06b6d4,#e0f2fe,#2563eb)'],['🎆','Grand Fireworks Entry',600000,'linear-gradient(145deg,#111827,#ec4899,#facc15)']],
 'Chat Bubble':[['💬','Neon Bubble',80000,'linear-gradient(145deg,#06b6d4,#2563eb)'],['💗','Love Bubble',100000,'linear-gradient(145deg,#ec4899,#fda4af)']],
 'Mic Wave':[['🎙️','Rainbow Mic Wave',150000,'linear-gradient(90deg,#ef4444,#facc15,#22c55e,#3b82f6,#a855f7)'],['🔥','Fire Mic Wave',200000,'linear-gradient(145deg,#ef4444,#f97316,#facc15)']]};
 let storeTab='Frame';
@@ -2144,9 +2183,9 @@ function storeItem(name){for(const c in STORE){const x=STORE[c].find(i=>i[1]===n
 function usingItem(cat){return Object.keys(extra.using||{}).find(n=>extra.using[n]&&storeItem(n)?.cat===cat)}
 function openStore(tab){if(tab)storeTab=tab;
  openModal(`<h3>🛍️ Store</h3><p class="muted">Animated Theme · Frame · Vehicle · Entry — preview dekhe keno, Use korlei live hobe.</p><div class="tabs">${Object.keys(STORE).map(t=>`<button class="${storeTab===t?'on':''}" onclick="openStore('${t}')">${t}</button>`).join('')}</div>
- <div class="storeGrid">${STORE[storeTab].map(x=>{const owned=extra.items.includes(x[1]),using=extra.using[x[1]];return `<div class="storeCard"><div class="storePreview" style="background:${x[3]}">${storeTab==='Frame'?`<div class="framePreview">${extra.avatar?'👤':esc((me.name||'?')[0])}</div>`:`<span>${x[0]}</span>`}</div><b>${x[1]}</b><br>🪙 ${fmt(x[2])} · 30 Days<br><button class="alt" onclick="previewStoreItem('${x[1]}')">▶ Preview</button><button onclick="${owned?`useItem('${x[1]}',true)`:`buyItem('${x[1]}',${x[2]})`}">${using?'✅ Using':owned?'Use':'Buy'}</button></div>`}).join('')}</div>
+ <div class="storeGrid">${STORE[storeTab].map(x=>{const owned=extra.items.includes(x[1]),using=extra.using[x[1]];return `<div class="storeCard"><div class="storePreview" style="background:${x[3]}">${storeTab==='Frame'?`<div class="framePreview">${extra.avatar?`<img src="${extra.avatar}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`:esc((me.name||'?')[0])}</div>`:`<span>${x[0]}</span>`}</div><b>${x[1]}</b><br>🪙 ${fmt(x[2])} · 30 Days<br><button class="alt" onclick="previewStoreItem('${x[1]}')">▶ Preview</button><button onclick="${owned?`useItem('${x[1]}',true)`:`buyItem('${x[1]}',${x[2]})`}">${using?'✅ Using':owned?'Use':'Buy'}</button></div>`}).join('')}</div>
  <button class="alt" onclick="openMyItems()">🎒 My Items</button>`)}
-function previewStoreItem(name){const it=storeItem(name);if(!it)return;if(it.cat==='Vehicle'||it.cat==='Entry')return showEntryAnimation(it);openModal(`<h3>${it.icon} ${it.name}</h3><div class="storePreview" style="height:240px;background:${it.bg}">${it.cat==='Frame'?`<div class="framePreview" style="width:130px;height:130px;font-size:64px">👤</div>`:`<span style="font-size:110px">${it.icon}</span>`}</div><p>🪙 ${fmt(it.price)} · 30 Days</p><button onclick="buyItem('${it.name}',${it.price})">${extra.items.includes(it.name)?'Use':'Buy'}</button><button class="alt" onclick="openStore('${it.cat}')">Back</button>`)}
+function previewStoreItem(name){const it=storeItem(name);if(!it)return;if(it.cat==='Vehicle'||it.cat==='Entry'||it.cat==='Frame')return showEntryAnimation(it);openModal(`<h3>${it.icon} ${it.name}</h3><div class="storePreview" style="height:240px;background:${it.bg}">${it.cat==='Frame'?`<div class="framePreview" style="width:130px;height:130px;font-size:64px">👤</div>`:`<span style="font-size:110px">${it.icon}</span>`}</div><p>🪙 ${fmt(it.price)} · 30 Days</p><button onclick="buyItem('${it.name}',${it.price})">${extra.items.includes(it.name)?'Use':'Buy'}</button><button class="alt" onclick="openStore('${it.cat}')">Back</button>`)}
 async function buyItem(name,price){if(extra.items.includes(name))return useItem(name,true);
  if(!await spend(price))return;extra.items.push(name);saveExtra();useItem(name,true);toast(name+' kena hoyeche ✅')}
 function openMyItems(){const cats=Object.keys(STORE);
@@ -2155,9 +2194,9 @@ function openMyItems(){const cats=Object.keys(STORE);
 function useItem(n,force){const it=storeItem(n);extra.using=extra.using||{};
  if(it&&!force&&extra.using[n])extra.using[n]=false;else{if(it)Object.keys(extra.using).forEach(k=>{if(storeItem(k)?.cat===it.cat)extra.using[k]=false});extra.using[n]=true}
  saveExtra();if(it?.cat==='Theme'&&room){extra.roomTheme[room.id]=n;saveExtra();applyRoomTheme()}
- if(it&&(it.cat==='Vehicle'||it.cat==='Entry')&&extra.using[n])showEntryAnimation(it);
+ if(it&&(it.cat==='Vehicle'||it.cat==='Entry'||it.cat==='Frame')&&extra.using[n])showEntryAnimation(it);renderMe();if(room)renderSeats();
  if(document.getElementById('modal').style.display!=='none')openStore(it?it.cat:storeTab);toast(n+(extra.using[n]?' use hocche ✅':' bondho'))}
-function showEntryAnimation(it){const old=document.getElementById('entryOverlay');if(old)old.remove();const d=document.createElement('div');d.id='entryOverlay';d.className='entryOverlay';d.innerHTML=`<div class="entryVehicle">${it.icon}</div><div class="entryName">${it.icon} ${esc(me.name)} room-e dhukeche</div>`+Array.from({length:22},(_,i)=>`<span class="entrySpark" style="left:${5+i*4.3}%;bottom:${8+(i%5)*7}%;animation-delay:${(i%7)*.18}s">${['✨','⭐','💎','🪙'][i%4]}</span>`).join('');document.body.appendChild(d);setTimeout(()=>d.remove(),3600)}
+function showEntryAnimation(it){const old=document.getElementById('entryOverlay');if(old)old.remove();const d=document.createElement('div');d.id='entryOverlay';d.className='entryOverlay';d.innerHTML=`<div class="giftRays"></div><div class="entryRing"></div><div class="entryRing" style="animation-delay:.7s"></div><div class="entryVehicle">${it.icon}</div><div class="entryName">${it.icon} ${esc(me.name)} room-e dhukeche</div>`+Array.from({length:38},(_,i)=>`<span class="entrySpark" style="left:${5+i*4.3}%;bottom:${8+(i%5)*7}%;animation-delay:${(i%7)*.18}s">${['✨','⭐','💎','🪙'][i%4]}</span>`).join('');document.body.appendChild(d);setTimeout(()=>d.remove(),4600)}
 function playRoomEntry(){const v=usingItem('Vehicle'),e=usingItem('Entry');const it=storeItem(v||e);if(it)setTimeout(()=>showEntryAnimation(it),350)}
 
 function openProfileDetail(){const u=Object.assign({},me,{avatar:extra.avatar,cover:extra.cover,bio:extra.bio,gender:extra.gender});openModal(profilePopupHtml(u,{isMe:true,room:ownRoom||null}))}
@@ -2314,7 +2353,7 @@ async function applyGrant(g){if(!g||!me||String(g.toId)!==String(me.id))return;
   if(it)Object.keys(extra.using).forEach(k=>{if(storeItem(k)&&storeItem(k).cat===it.cat)extra.using[k]=false});
   extra.using[g.item]=true;saveExtra();
   if(it&&it.cat==='Theme'&&room){extra.roomTheme=extra.roomTheme||{};extra.roomTheme[room.id]=g.item;saveExtra();applyRoomTheme()}
-  if(it&&(it.cat==='Vehicle'||it.cat==='Entry')&&typeof showEntryAnimation==='function')showEntryAnimation(it);
+  if(it&&(it.cat==='Vehicle'||it.cat==='Entry'||it.cat==='Frame')&&typeof showEntryAnimation==='function')showEntryAnimation(it);
   renderMe();queueGrant(g.icon||(it&&it.icon)||'🎁','Admin theke '+(g.item)+' pele! 🎁🎉',(g.cat||(it&&it.cat)||'Gift')+' · My Items-e ache, auto Use hoye geche')}}
 async function pollGrants(){if(!db||!me)return;try{
  const q=await db.from('messages').select('id,text').eq('name','__SH_GRANT__').order('id',{ascending:false}).limit(60);
