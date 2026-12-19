@@ -562,6 +562,18 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 .entryOverlay{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(circle at 50% 65%,#ffffff33,transparent 35%),linear-gradient(180deg,#0003,#0009);pointer-events:none;overflow:hidden}.entryVehicle{font-size:118px;animation:entryDrive 3.4s cubic-bezier(.2,.8,.25,1) forwards;filter:drop-shadow(0 18px 22px #000a)}.entryName{position:absolute;bottom:18%;background:linear-gradient(90deg,#7c3aed,#ec4899,#f59e0b);color:#fff;padding:12px 24px;border-radius:99px;font-weight:1000;font-size:20px;box-shadow:0 0 35px #ec4899;animation:pop .6s both}.entrySpark{position:absolute;font-size:28px;animation:entrySpark 2.6s ease-out forwards}
 @keyframes entryDrive{0%{transform:translateX(-75vw) translateY(18vh) scale(.55) rotate(-5deg)}55%{transform:translateX(0) translateY(0) scale(1.15)}78%{transform:translateX(8vw) translateY(-4vh) scale(1.05)}100%{transform:translateX(78vw) translateY(-16vh) scale(.7);opacity:0}}
 @keyframes entrySpark{to{transform:translateY(-180px) rotate(260deg) scale(1.6);opacity:0}}
+
+/* Search bar at top, results directly under it */
+.searchWrap{position:sticky;top:70px;z-index:7;margin:0 0 10px;padding:7px 0 5px;background:linear-gradient(180deg,#c9f8e8f5,#eafff6e8);backdrop-filter:blur(10px);border-radius:0 0 22px 22px}
+#searchBox{margin:0;padding:14px 48px 14px 18px;border:2px solid #a9ecd4;border-radius:99px;background:#fffffff5;box-shadow:0 10px 28px #00a67e33;font-weight:700;outline:none}
+#searchBox:focus{border-color:#00c896;box-shadow:0 0 0 4px #00c89633,0 12px 30px #00a67e40;background:#fff}
+#searchClear{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:36px;height:36px;margin:0;padding:0;border-radius:50%;background:#e6fff5;color:#008f73;font-size:20px;line-height:1;display:none;align-items:center;justify-content:center;z-index:2}
+.searchWrap.hasText #searchClear{display:flex}
+#searchResults{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;max-height:min(58dvh,520px);overflow:auto;background:#fffffffc;border:1.5px solid #a9ecd4;border-radius:20px;box-shadow:0 22px 50px #063b2e4d;padding:8px;backdrop-filter:blur(10px)}
+#searchResults:empty{display:none}
+#searchResults h3{margin:8px 8px 4px;color:#00775f}
+#searchResults .card{margin:7px 0;box-shadow:0 4px 16px #0001}
+#searchResults .card button{width:auto;margin:0;white-space:nowrap}
 </style></head><body class="login-mode">
 <div id="globalBanner"><div style="flex:1" id="bannerText"></div><button onclick="bannerGo()">Go</button><button onclick="hideBanner()">×</button></div>
 <div id="toast"></div>
@@ -599,6 +611,7 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 
 <div id="appPages" style="display:none">
 <section id="page-home">
+<div class="searchWrap" id="searchWrap"><input id="searchBox" placeholder="🔍 Room ID / User ID / Name search" inputmode="search" autocomplete="off" oninput="searchAll()" onkeydown="if(event.key==='Escape')clearSearch()"><button id="searchClear" type="button" onclick="clearSearch()" title="Clear search" aria-label="Clear search">×</button><div id="searchResults"></div></div>
 <div class="event" id="eventBanner" onclick="openEvents()"><h2 style="margin:0" id="eventTitle">👑 Family Honor Week</h2><div id="eventSub">আপনার ফ্যামিলিকে Top 1-5 তুলুন<br><span class="badge">🎁 জয়ী ফ্যামিলি: 🪙 1,000,000 পুল + Honor পোস্টার</span><br><small>১৭/১২/২০২৬ — ২৪/১২/২০২৬ · বিস্তারিত দেখতে ট্যাপ করুন ›</small></div><div class="dots" id="eventDots">●○○</div></div>
 <div class="shortcuts">
 <div class="short" onclick="openRanking()"><span>🏆</span>Ranking<small>Top 1 · Top 2 · Top 3</small></div>
@@ -607,7 +620,6 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 </div>
 <div class="gamesbanner" onclick="openGamesPanel()"><span style="font-size:34px">🎮</span><div class="grow"><b>Lucky Games</b><br><small>Greedy Baby · Ludo game khelo</small></div><button>Play ›</button></div>
 <div class="cats" id="roomCats"></div>
-<input id="searchBox" placeholder="🔍 Room ID / User ID / Name search" inputmode="search" oninput="searchAll()"><div id="searchResults"></div>
 <div id="mineBox" style="display:none"></div>
 <div id="popularBox"><h3 data-t="rooms">Rooms</h3><div class="rooms" id="rooms"></div></div>
 <button class="alt" onclick="loadRooms()">↻ Refresh Rooms</button>
@@ -1000,7 +1012,8 @@ function roomRow(r){const cv=roomCoverOf(r);return `<div class="listrow" onclick
 function showPage(p){['home','message','me'].forEach(x=>{document.getElementById('page-'+x).style.display=x===p?'block':'none';document.getElementById('nav-'+x).classList.toggle('on',x===p)});window.scrollTo(0,0);if(p==='message')renderMsgMenu()}
 function setHomeTab(t){const hm=document.getElementById('headMine'),hp=document.getElementById('headPopular');if(hm)hm.classList.toggle('on',t==='mine');if(hp)hp.classList.toggle('on',t==='popular');
  document.getElementById('mineBox').style.display=t==='mine'?'block':'none';document.getElementById('popularBox').style.display=t==='popular'?'block':'none'}
-function focusSearch(){showPage('home');setHomeTab('popular');document.getElementById('searchBox').focus()}
+function focusSearch(){showPage('home');setHomeTab('popular');window.scrollTo(0,0);setTimeout(()=>document.getElementById('searchBox')?.focus({preventScroll:true}),50)}
+function clearSearch(){const b=document.getElementById('searchBox');if(b)b.value='';document.getElementById('searchWrap')?.classList.remove('hasText');const r=document.getElementById('searchResults');if(r)r.innerHTML='';searchSeq++;clearTimeout(searchTimer);renderRooms();b?.focus({preventScroll:true})}
 async function loadRooms(){if(!db){if(me&&!allRooms.length)seedLocal();renderRooms();renderMe();return}const {data,error}=await db.from('rooms').select('*').order('id',{ascending:false}).limit(80);if(error)return;allRooms=data||[];
  try{const sr=await db.from('seats').select('id,room_id,profile_id,seat_no,updated_at');roomCounts={};const seenSeat=new Set(),staleSeatIds=[];(sr.data||[]).forEach(x=>{const age=Date.now()-Date.parse(x.updated_at||0);if(!isFinite(age)||age>30000){if(x.id)staleSeatIds.push(x.id);return}const k=x.room_id+':'+x.profile_id;if(seenSeat.has(k))return;seenSeat.add(k);roomCounts[x.room_id]=(roomCounts[x.room_id]||0)+1});staleSeatIds.slice(0,100).forEach(id=>{try{db.from('seats').delete().eq('id',id).then(()=>{},()=>{})}catch(e){}});
  const ids=[...new Set(allRooms.map(r=>r.owner_id))];
@@ -1008,7 +1021,7 @@ async function loadRooms(){if(!db){if(me&&!allRooms.length)seedLocal();renderRoo
  renderRooms();renderMe()}
 
 let searchTimer=null,searchSeq=0;
-function searchAll(){renderRooms();clearTimeout(searchTimer);searchTimer=setTimeout(runSearch,350)}
+function searchAll(){const b=document.getElementById('searchBox');document.getElementById('searchWrap')?.classList.toggle('hasText',!!b?.value);renderRooms();clearTimeout(searchTimer);searchTimer=setTimeout(runSearch,350)}
 async function runSearch(){const box=document.getElementById('searchResults');if(!box)return;const q=(document.getElementById('searchBox')?.value||'').trim();const seq=++searchSeq;
  if(!q){box.innerHTML='';return}
  box.innerHTML='<div class="card muted">🔍 Search hocche…</div>';
