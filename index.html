@@ -606,6 +606,31 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 .seat small{margin-top:6px!important;font-size:12px!important;color:#e8edf1!important;font-weight:500!important;text-shadow:0 1px 3px rgba(0,0,0,.8)!important}
 .seat.speaking .avatar{box-shadow:0 0 0 3px rgba(120,220,200,.55),0 0 16px rgba(120,220,200,.55)!important;animation:none!important}
 @media(max-width:420px){.seat .avatarwrap{width:50px!important;height:50px!important}.seat.host .avatarwrap{width:60px!important;height:60px!important}.seats{gap:14px 6px!important}}
+
+/* Me page compact screenshot style */
+#page-me{margin:-4px -2px 0}
+#meInfo{background:linear-gradient(160deg,#00dcb4 0%,#35e0c0 38%,#b9f4e4 78%,#eafff6 100%);border-radius:20px;padding:16px 16px 12px;margin:0 0 10px;box-shadow:none;color:#123}
+#meInfo .mehead{display:flex;gap:13px;align-items:center;cursor:pointer}
+#meInfo .avatar{width:58px;height:58px;font-size:24px;border:2px solid #ffffffcc;box-shadow:0 3px 10px #009e7a33}
+#meInfo .mename{font-size:19px;font-weight:700;letter-spacing:.2px;color:#10231e}
+#meInfo .meid{font-size:12.5px;color:#33524a;margin-top:3px}
+#meInfo .meid .copyic{cursor:pointer;opacity:.75;font-size:12px}
+#meInfo .mearrow{margin-left:auto;font-size:22px;color:#173b33;font-weight:300}
+#meInfo .megem{position:relative}
+#meInfo .megem:after{content:"";position:absolute;left:50%;bottom:-5px;transform:translateX(-50%);width:20px;height:11px;border-radius:99px;background:linear-gradient(90deg,#00c896,#00e5ff);border:1.5px solid #fff}
+#meInfo .stats{display:grid;grid-template-columns:92px 92px 92px;text-align:left;margin-top:14px}
+#meInfo .stats div{padding:0;cursor:pointer;position:relative}
+#meInfo .stats b{font-size:16px;display:inline-block;color:#10231e}
+#meInfo .stats span.lbl{display:block;font-size:12px;color:#5b7269;margin-top:1px}
+#meInfo .statbadge{position:absolute;top:-6px;margin-left:3px;background:#ff3355;color:#fff;border-radius:99px;padding:0 5px;font-size:10px;font-weight:700}
+#meMenu{background:#fff;border-radius:20px;padding:5px 16px;margin:0;box-shadow:0 4px 18px #0000000d}
+#meMenu .menurow{display:flex;align-items:center;gap:13px;padding:0;height:47px;border-bottom:none;cursor:pointer;font-weight:500;font-size:15px;color:#1c2b27}
+#meMenu .menurow .ic{width:27px;height:27px;flex:0 0 27px;background:transparent!important;border-radius:0;display:flex;align-items:center;justify-content:center}
+#meMenu .menurow .ic svg{width:25px;height:25px;display:block}
+#meMenu .menurow em{margin-left:auto;color:#a7b5b0;font-style:normal;font-size:13px;display:flex;align-items:center;gap:5px}
+#meMenu .earn{background:#fff3d6;color:#8a5a00;border-radius:99px;padding:3px 9px;font-size:12px;font-weight:600}
+#meMenu .lvbadge{background:linear-gradient(90deg,#8bc34a,#c0ca33);color:#fff;border-radius:7px;padding:2px 7px;font-size:12px;font-weight:700}
+@media(max-height:700px){#meInfo{padding:12px 14px 9px}#meInfo .avatar{width:50px;height:50px}#meMenu .menurow{height:42px;font-size:14px}}
 </style></head><body class="login-mode">
 <div id="globalBanner"><div style="flex:1" id="bannerText"></div><button onclick="bannerGo()">Go</button><button onclick="hideBanner()">×</button></div>
 <div id="toast"></div>
@@ -665,7 +690,6 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 <section id="page-me" style="display:none">
 <div class="card" id="meInfo"></div>
 <div class="card" id="meMenu"></div>
-<button class="danger" onclick="logout()">Logout</button>
 </section>
 </div>
 </main>
@@ -1015,21 +1039,29 @@ function renderCats(){const el=document.getElementById('roomCats');if(!el)return
  el.innerHTML=cats.map(c=>`<button class="${roomCat===c[0]?'on':''}" onclick="roomCat='${c[0]}';renderCats();renderRooms()">${c[1]} ${c[0]}</button>`).join('')}
 function renderMe(){if(!me)return;
  const vis=extra.visitors.length;
- document.getElementById('meInfo').innerHTML=`<div style="display:flex;gap:13px;align-items:center;cursor:pointer" onclick="openProfileDetail()">${avatarHtml(me.name,extra.avatar)}<div style="flex:1"><b style="font-size:21px;letter-spacing:1px">${esc(me.name)}</b> ${extra.svip?'<span class="badge">SVIP'+extra.svip+'</span>':''}<div class="muted">Id: ${100000+Number(me.id)} <button class="alt" style="width:auto;padding:2px 8px;margin:0" onclick="event.stopPropagation();copyText('${100000+Number(me.id)}')">Copy</button> · Lv.${extra.level}</div></div><span style="font-size:24px">›</span></div>
- <div class="stats"><div onclick="openPeople('followers')"><b>${extra.followers.length}</b>Followers <span class="statbadge">+</span></div><div onclick="openPeople('following')"><b>${extra.following.length}</b>Following <span class="statbadge">+</span></div><div onclick="openPeople('visitors')"><b>${vis}</b>Visitors <span class="statbadge">${vis}</span></div></div>
- <div class="row"><button onclick="enterOwnRoom()">⌂ My Room</button><button class="alt" onclick="openProfileDetail()">Profile</button></div>`;
+ document.getElementById('meInfo').innerHTML=`<div class="mehead" onclick="openProfileDetail()"><div class="megem">${avatarHtml(me.name,extra.avatar)}</div><div style="flex:1;min-width:0"><div class="mename">${esc(me.name)} ${extra.svip?'<span class="badge">SVIP'+extra.svip+'</span>':''}</div><div class="meid">Id: ${100000+Number(me.id)} <span class="copyic" title="Copy ID" onclick="event.stopPropagation();copyText('${100000+Number(me.id)}')">⧉</span></div></div><span class="mearrow" onclick="event.stopPropagation();openSettings()" title="Settings" style="font-size:18px;margin-right:2px">⚙</span><span class="mearrow">›</span></div>
+ <div class="stats"><div onclick="openPeople('followers')"><b>${extra.followers.length}</b>${extra.followers.length?'<span class="statbadge">+'+extra.followers.length+'</span>':''}<span class="lbl">Followers</span></div><div onclick="openPeople('following')"><b>${extra.following.length}</b><span class="lbl">Following</span></div><div onclick="openPeople('visitors')"><b>${vis}</b><span class="lbl">Visitors</span></div></div>`;
+ const ic={
+ wallet:'<svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="13" rx="3" fill="#00c9a7"/><path d="M2.5 9.5h19" stroke="#009e7a" stroke-width="1.6"/><circle cx="17.5" cy="14.5" r="1.7" fill="#fff"/></svg>',
+ invite:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffb300"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="sans-serif">H</text></svg>',
+ svip:'<svg viewBox="0 0 24 24"><path d="M3 8l5 2L12 5l4 5 5-2-2.5 8h-13z" fill="#263238"/><path d="M5.5 16h13l-1 3h-11z" fill="#ffb300"/></svg>',
+ medal:'<svg viewBox="0 0 24 24"><path d="M8 2h3l1 7H9zM13 2h3l-1 7h-3z" fill="#5e35b1"/><circle cx="12" cy="15.5" r="6" fill="#2979ff"/><path d="M12 11.8l1.1 2.3 2.5.3-1.8 1.7.4 2.5-2.2-1.2-2.2 1.2.4-2.5-1.8-1.7 2.5-.3z" fill="#fff"/></svg>',
+ level:'<svg viewBox="0 0 24 24"><path d="M3 17l1.8-8L9 12l3-6 3 6 4.2-3L21 17z" fill="#ff7a00"/><rect x="4" y="18.2" width="16" height="2.6" rx="1.3" fill="#e65100"/></svg>',
+ cp:'<svg viewBox="0 0 24 24"><path d="M12 20.5S3.5 15 3.5 9.3C3.5 6.4 5.7 4.5 8.2 4.5c1.6 0 3 .8 3.8 2 .8-1.2 2.2-2 3.8-2 2.5 0 4.7 1.9 4.7 4.8 0 5.7-8.5 11.2-8.5 11.2z" fill="#ff2e7e"/></svg>',
+ family:'<svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3.4" fill="#ff9800"/><circle cx="16.5" cy="9" r="3.4" fill="#ffb300"/><path d="M2.5 20c.6-3.4 2.8-5 5.5-5s4.9 1.6 5.5 5z" fill="#ff9800"/><path d="M13.8 15.4c2.9-.4 5.8 1.2 6.4 4.6h-5.4c-.2-1.9-.6-3.4-1-4.6z" fill="#ffb300"/></svg>',
+ store:'<svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z" fill="#8e24aa"/><path d="M8.5 10V6.5a3.5 3.5 0 017 0V10" fill="none" stroke="#6a1b9a" stroke-width="2"/></svg>',
+ items:'<svg viewBox="0 0 24 24"><path d="M8.5 4L3 7.5l2 3.5 2-1.2V20h10V9.8l2 1.2 2-3.5L15.5 4a3.5 3.5 0 01-7 0z" fill="#29b6f6"/></svg>'};
  document.getElementById('meMenu').innerHTML=[
-  ['👛','Wallet','🪙 '+fmt(me.coins),'openWallet()','#e8fff1'],
-  ['✉️','Invite Friends <span class="badge">Earn Coins</span>','›','openInvite()','#fff8d6'],
-  ['👑','SVIP',extra.svip?'SVIP'+extra.svip:'›','openSVIP()','#fff3cd'],
-  ['🏅','Medal','›','openMedal()','#e3f2fd'],
-  ['📈','Level','Lv.'+extra.level,'openLevel()','#e3f2fd'],
-  ['💞','CP/Friend','›','openCP()','#ffe4f1'],
-  ['👨‍👩‍👧','Family','›','openFamily()','#fff8d6'],
-  ['🛍️','Store','›','openStore()','#f3e5f5'],
-  ['🎒','My Items','›','openMyItems()','#e8f5e9'],
-  ['⚙️','Settings','›','openSettings()','#eceff1']
- ].map(m=>`<div class="menurow" onclick="${m[3]}"><div class="ic" style="background:${m[4]}">${m[0]}</div>${m[1]}<em>${m[2]}</em></div>`).join('');
+  [ic.wallet,'Wallet','›','openWallet()'],
+  [ic.invite,'Invite Friends','<span class="earn">🎁 Earn Coins</span> ›','openInvite()'],
+  [ic.svip,'SVIP',(extra.svip?'SVIP'+extra.svip+' ›':'Join Now ›'),'openSVIP()'],
+  [ic.medal,'Medal','›','openMedal()'],
+  [ic.level,'Level','<span class="lvbadge">Lv.'+extra.level+'</span> ›','openLevel()'],
+  [ic.cp,'CP/Friend','›','openCP()'],
+  [ic.family,'Family',(extra.family?esc(extra.family)+' ›':'Join Now ›'),'openFamily()'],
+  [ic.store,'Store','›','openStore()'],
+  [ic.items,'My Items','›','openMyItems()']
+ ].map(m=>`<div class="menurow" onclick="${m[3]}"><div class="ic">${m[0]}</div>${m[1]}<em>${m[2]}</em></div>`).join('');
  document.getElementById('mineBox').innerHTML=`<div class="card room" onclick="enterOwnRoom()"><div class="roomcover" ${ownRoom&&roomCoverOf(ownRoom)?`style="background-image:url(${roomCoverOf(ownRoom)});background-size:cover;background-position:center"`:''}><span class="party">🧑‍🎤👩‍🎤🕺👩‍🎧</span><span class="livebadge">● LIVE</span><span class="badge" style="position:absolute;left:8px;top:8px">My room</span></div><div class="roombody"><b>🇧🇩 ${esc(ownRoom?ownRoom.name:me.name+"'s Room")}</b><div class="muted">Room ID: ${ownRoom?1100000+Number(ownRoom.id):'—'} · Permanent</div><div>${esc(ownRoom?ownRoom.announcement:'')}</div></div></div>
  <div class="tabs"><button class="on" onclick="homeList('recent',this)">Recent</button><button onclick="homeList('followedRooms',this)">Followed Rooms</button><button onclick="homeList('followedUsers',this)">Followed Users</button></div><div id="mineList"></div>`;
  homeList('recent');
