@@ -574,6 +574,16 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 #searchResults h3{margin:8px 8px 4px;color:#00775f}
 #searchResults .card{margin:7px 0;box-shadow:0 4px 16px #0001}
 #searchResults .card button{width:auto;margin:0;white-space:nowrap}
+.searchSplit{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}
+.searchCol{min-width:0}.searchCol>h3{margin:2px 2px 6px;text-align:center;font-size:15px}
+.searchPreview{margin:0 0 8px!important;padding:10px 7px;text-align:center;overflow:hidden}
+.searchPreview .avatar{margin:0 auto 6px}
+.searchRoomCover{height:76px;border-radius:14px;margin-bottom:7px;display:flex;align-items:center;justify-content:center;font-size:34px;color:#fff;background:linear-gradient(150deg,#311b92,#7b2ff7,#f107a3);background-size:cover;background-position:center;position:relative}
+.searchPreview b{display:block;overflow-wrap:anywhere;line-height:1.25}
+.searchPreview .muted{font-size:12px;overflow-wrap:anywhere;margin-top:3px}
+.searchPreview .badge{display:inline-block;margin-top:5px}
+.searchPreview button{width:100%!important;margin:8px 0 0!important;padding:9px 4px}
+.searchEmpty{padding:18px 6px;text-align:center;color:#789}
 
 /* small dark translucent grey mic seats like reference */
 .seats{gap:16px 10px!important;margin:10px 0 6px!important;padding-top:4px!important}
@@ -1048,32 +1058,39 @@ async function runSearch(){const box=document.getElementById('searchResults');if
  if(!q){box.innerHTML='';return}
  box.innerHTML='<div class="card muted">🔍 Search hocche…</div>';
  const digits=q.replace(/\D/g,'');let rooms=[],users=[];
+ const ownMatch=!!(me&&((digits&&(Number(digits)===100000+Number(me.id)||Number(digits)===Number(me.id)))||q.toLowerCase()===String(me.name||'').toLowerCase()||q.toLowerCase()===String(me.email||'').toLowerCase()));
  try{
   if(db){
    if(digits&&Number(digits)>=1100000){const r=await db.from('rooms').select('*').eq('id',Number(digits)-1100000);rooms=r.data||[]}
-   else if(digits&&Number(digits)>=100000){const u=await db.from('profiles').select('*').eq('id',Number(digits)-100000);users=u.data||[];
-     if(users.length){const r=await db.from('rooms').select('*').eq('owner_id',users[0].id);rooms=r.data||[]}}
+   else if(digits&&Number(digits)>=100000){const u=await db.from('profiles').select('*').eq('id',Number(digits)-100000);users=u.data||[]}
    else if(digits){const r=await db.from('rooms').select('*').eq('id',Number(digits));rooms=r.data||[];const u=await db.from('profiles').select('*').eq('id',Number(digits));users=u.data||[]}
    else{const r=await db.from('rooms').select('*').ilike('name','%'+q+'%').limit(10);rooms=r.data||[];
         const u=await db.from('profiles').select('*').ilike('name','%'+q+'%').limit(10);users=u.data||[]}
+   if(users.length){const ids=[...new Set(users.map(u=>u.id))];const r=await db.from('rooms').select('*').in('owner_id',ids);rooms=rooms.concat(r.data||[])}
+   if(rooms.length){const ids=[...new Set(rooms.map(r=>r.owner_id))];const u=await db.from('profiles').select('*').in('id',ids);users=users.concat(u.data||[])}
   }else{rooms=allRooms.filter(r=>r.name.toLowerCase().includes(q.toLowerCase())||String(1100000+Number(r.id))===digits)}
  }catch(e){}
  if(seq!==searchSeq)return;
- // live seat check
+ if(ownMatch){if(!ownRoom){try{await ensureOwnRoom()}catch(e){}}
+  users.unshift(Object.assign({},me,{avatar:extra.avatar||me.avatar||''}));
+  if(ownRoom)rooms.unshift(ownRoom)}
+ const seenU=new Set();users=users.filter(u=>{const k=String(u.id);if(seenU.has(k))return false;seenU.add(k);return true});
+ const seenR=new Set();rooms=rooms.filter(r=>{const k=String(r.id);if(seenR.has(k))return false;seenR.add(k);return true});
+ if(me)users=users.map(u=>String(u.id)===String(me.id)?Object.assign({},u,me,{avatar:extra.avatar||me.avatar||u.avatar||''}):u);
+ if(ownRoom)rooms=rooms.map(r=>String(r.id)===String(ownRoom.id)?Object.assign({},r,ownRoom):r);
  let liveCounts={},userRoom={};
  try{if(db){const sr=await db.from('seats').select('room_id,profile_id,updated_at');const seen=new Set();
   (sr.data||[]).forEach(x=>{const age=Date.now()-Date.parse(x.updated_at||0);if(!isFinite(age)||age>30000)return;const k=x.room_id+':'+x.profile_id;if(seen.has(k))return;seen.add(k);liveCounts[x.room_id]=(liveCounts[x.room_id]||0)+1;userRoom[x.profile_id]=x.room_id});
-  // user seated room not in rooms list -> fetch it
   const extraRoomIds=[...new Set(users.map(u=>userRoom[u.id]).filter(id=>id&&!rooms.some(r=>String(r.id)===String(id))))];
   if(extraRoomIds.length){const r=await db.from('rooms').select('*').in('id',extraRoomIds);rooms=rooms.concat(r.data||[])}}}catch(e){}
  if(seq!==searchSeq)return;
  rooms.forEach(r=>{if(!allRooms.some(x=>String(x.id)===String(r.id)))allRooms.push(r);roomCounts[r.id]=liveCounts[r.id]||0});
- let h='';
- if(users.length)h+='<h3>👤 User</h3>'+users.map(u=>{const rid=userRoom[u.id];const rm=rid?rooms.find(r=>String(r.id)===String(rid)):null;
-  return `<div class="card"><div style="display:flex;gap:10px;align-items:center">${avatarHtml(u.name,u.avatar||'',48)}<div class="grow"><b>${esc(u.name)}</b><div class="muted">User ID: ${100000+Number(u.id)}</div><div>${rid?'<span class="badge">● LIVE room-e ache</span> '+(rm?esc(rm.name)+' · Room ID '+(1100000+Number(rm.id)):''):'<span class="muted">Ekhon kono room-e nai</span>'}</div></div>${rid?`<button onclick="enterRoom(${rid})">Enter ›</button>`:''}</div></div>`}).join('');
- if(rooms.length)h+='<h3>🎙️ Room</h3>'+rooms.map(r=>{const c=liveCounts[r.id]||0;const own=me&&String(r.owner_id)===String(me.id);const open=c>0||own;
-  return `<div class="card"><div style="display:flex;gap:10px;align-items:center"><div class="avatar">🎙️</div><div class="grow"><b>🇧🇩 ${esc(r.name)}</b><div class="muted">Room ID: ${1100000+Number(r.id)} · Host ID: ${100000+Number(r.owner_id)}</div><div>${open?'<span class="badge">● LIVE · 👤 '+c+' jon ache</span>':'<span class="muted">Room ekhon khola nai (keu nai)</span>'}</div></div>${open?`<button onclick="enterRoom(${r.id})">Enter ›</button>`:''}</div></div>`}).join('');
- box.innerHTML=h||'<div class="card">Kichu paoa jay ni. Room ID (1100001…) ba User ID (100001…) thik kore dao.</div>'}
+ if(!rooms.length&&!users.length){box.innerHTML='<div class="card">Kichu paoa jay ni. Room ID (1100001…) ba User ID (100001…) thik kore dao.</div>';return}
+ const roomHtml=rooms.length?rooms.map(r=>{const c=liveCounts[r.id]||0;const own=me&&String(r.owner_id)===String(me.id);const open=c>0||own;const cv=roomCoverOf(r);const host=users.find(u=>String(u.id)===String(r.owner_id));
+  return `<div class="card searchPreview"><div class="searchRoomCover" ${cv?`style="background-image:url(${cv})"`:''}>${cv?'':'🎙️'}${open?'<span class="livebadge">● LIVE</span>':''}</div><b>🇧🇩 ${esc(r.name)}</b>${own?'<span class="badge">★ My Room</span>':''}<div class="muted">Room ID: ${1100000+Number(r.id)}</div><div class="muted">Host: ${esc(host?host.name:(roomHosts[r.owner_id]||'SH User'))} · ID: ${100000+Number(r.owner_id)}</div><div>${open?'<span class="badge">● LIVE · 👤 '+c+' jon ache</span>':'<span class="muted">Room ekhon khola nai</span>'}</div>${open?`<button onclick="enterRoom(${r.id})">Enter Room ›</button>`:'<button disabled>Room Khola Nai</button>'}</div>`}).join(''):'<div class="card searchEmpty">🎙️<br>Room paoa jay ni</div>';
+ const userHtml=users.length?users.map(u=>{const rid=userRoom[u.id];const rm=rid?rooms.find(r=>String(r.id)===String(rid)):null;const ownRoomOfUser=rooms.find(r=>String(r.owner_id)===String(u.id));const isMe=me&&String(u.id)===String(me.id);const goRoom=rid||(ownRoomOfUser?ownRoomOfUser.id:null);
+  return `<div class="card searchPreview">${avatarHtml(u.name,u.avatar||'',64)}<b>${esc(u.name)}</b>${isMe?'<span class="badge">★ Nijer ID</span>':''}<div class="muted">User ID: ${100000+Number(u.id)}</div><div>${rid?'<span class="badge">● LIVE room-e ache</span><div class="muted">'+(rm?esc(rm.name)+' · Room ID '+(1100000+Number(rm.id)):'')+'</div>':ownRoomOfUser?'<div class="muted">Nijer Room ID: '+(1100000+Number(ownRoomOfUser.id))+'</div>':'<span class="muted">Ekhon kono room-e nai</span>'}</div>${goRoom?`<button onclick="enterRoom(${goRoom})">${rid?'Enter Room ›':'View Room ›'}</button>`:''}${isMe?'<button onclick="clearSearch();showPage(\'me\')">My Profile ›</button>':''}</div>`}).join(''):'<div class="card searchEmpty">👤<br>User paoa jay ni</div>';
+ box.innerHTML=`<div class="searchSplit"><div class="searchCol"><h3>🎙️ Room</h3>${roomHtml}</div><div class="searchCol"><h3>👤 User</h3>${userHtml}</div></div>`}
 function renderRooms(){const q=(document.getElementById('searchBox')?.value||'').toLowerCase();
  const cats=['Chat','Music','Games','Comedy','Education','Others'];
  const list=allRooms.filter(r=>(roomCounts[r.id]||0)>0&&(roomCat==='All'||cats[Number(r.id)%cats.length]===roomCat)&&(!q||r.name.toLowerCase().includes(q)||String(1100000+Number(r.id)).includes(q)||String(r.id)===q)).sort((a,b)=>(roomCounts[b.id]||0)-(roomCounts[a.id]||0));
