@@ -585,15 +585,28 @@ function renderRememberedAccounts(){
 async function useRemembered(email){
  const acc=rememberedAccounts().find(x=>String(x.email).toLowerCase()===String(email).toLowerCase());
  if(!acc)return;
- if(db){try{const {data}=await db.auth.getSession();const u=data&&data.session&&data.session.user;
-  if(u&&String(u.email||'').toLowerCase()===String(email).toLowerCase()){showRestoring(true);await checkGoogleSession(true);return}}catch(e){}}
- if(acc.provider==='google'){googleLogin(acc.email);return}
- if(!db)return localLogin(acc.name,acc.email);
- try{setLoginProvider(acc.provider||'gmail');me=await profileForEmail(acc.name,acc.email);await afterLogin()}catch(e){alert(e.message)}
+ showRestoring(true);
+ try{
+  const cached=cachedProfileFor(acc.email);
+  if(cached&&cached.id){setLoginProvider(acc.provider||'google');me=cached;hydrateProfileExtraFromMe();await afterLogin({google:acc.provider==='google'});showRestoring(false);
+   // background server sync, app e dhoka atkabena
+   if(db)profileForEmail(acc.name,acc.email).then(fresh=>{if(fresh&&String(fresh.email||fresh.mobile||'').toLowerCase()===String(acc.email).toLowerCase()){const keep={name:me.name,gender:me.gender,birthday:me.birthday,bio:me.bio,avatar:me.avatar};me=Object.assign({},fresh,keep.name?keep:{});hydrateProfileExtraFromMe();saveMe();showApp()}}).catch(()=>{});
+   return}
+  if(db){try{const {data}=await withTimeout(db.auth.getSession(),6000,'Gmail session');const u=data&&data.session&&data.session.user;
+   if(u&&String(u.email||'').toLowerCase()===String(email).toLowerCase()){await checkGoogleSession(true);return}}catch(e){}}
+  if(acc.provider==='google'&&acc.id){setLoginProvider('google');me={id:acc.id,name:acc.name||acc.email.split('@')[0],email:acc.email,mobile:acc.email,coins:500000,avatar:acc.avatar||''};hydrateProfileExtraFromMe();await afterLogin({google:true});showRestoring(false);return}
+  if(acc.provider==='google'){showRestoring(false);googleLogin(acc.email);return}
+  if(!db)return localLogin(acc.name,acc.email);
+  setLoginProvider(acc.provider||'gmail');me=await profileForEmail(acc.name,acc.email);await afterLogin();
+ }catch(e){showRestoring(false);alert('Gmail diye dhukte problem: '+(e.message||e)+'\nGoogle button diye abar try koro.')}
+ showRestoring(false);
 }
 function showRestoring(on){const el=document.getElementById('restoringLogin');if(el)el.classList.toggle('open',!!on)}
-function saveMe(){if(me)localStorage.setItem('shg_me',JSON.stringify(me));rememberAccount();renderMe()}
-function toast(x){const t=document.getElementById('toast');t.textContent=x;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
+function saveMe(){if(me)localStorage.setItem('shg_me',JSON.stringify(me));cacheProfile();rememberAccount();renderMe()}
+function toast(x){const t=document.getElementById('toast');t.textContent=x;t.style.display='block';setTimeout(()=>t.style.display='none',3200)}
+function withTimeout(promise,ms,label){return Promise.race([Promise.resolve(promise),new Promise((_,rej)=>setTimeout(()=>rej(new Error((label||'Server')+' timeout — internet slow, abar try koro')),ms||10000))])}
+function cachedProfileFor(email){try{const all=JSON.parse(localStorage.getItem('shg_cached_profiles')||'{}');return all[String(email||'').toLowerCase()]||null}catch(e){return null}}
+function cacheProfile(){if(!me||!(me.email||me.mobile))return;try{const all=JSON.parse(localStorage.getItem('shg_cached_profiles')||'{}');all[String(me.email||me.mobile).toLowerCase()]=me;localStorage.setItem('shg_cached_profiles',JSON.stringify(all))}catch(e){}}
 async function syncCoins(){if(db&&me)try{await db.from('profiles').update({coins:me.coins}).eq('id',me.id)}catch(e){}}
 function applyLang(){document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[lang][e.dataset.t]||e.textContent);document.documentElement.lang=lang==='bn'?'bn':'en'}
 function avatarOf(pid,p){if(me&&String(pid)===String(me.id)&&extra.avatar)return extra.avatar;return (p&&(p.avatar||p.avatar_url||p.photo_url||p.photo||p.image))||''}
@@ -602,13 +615,24 @@ function avatarHtml(name,img,size){const st=[size?`width:${size}px;height:${size
 async function profileForEmail(name,email){
  email=String(email||'').trim().toLowerCase();
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))throw new Error('Thik email/Gmail dao');
- let q=await db.from('profiles').select('*').eq('email',email).maybeSingle();
- if(q.error&&/email/.test(q.error.message||''))q=await db.from('profiles').select('*').eq('mobile',email).maybeSingle();
- if(q.error)throw q.error;
- if(q.data){lastProfileCreated=false;return q.data}
- let r=await db.from('profiles').insert({name:name||email.split('@')[0],email:email,mobile:email}).select().single();
- if(r.error&&/email/.test(r.error.message||''))r=await db.from('profiles').insert({name:name||email.split('@')[0],mobile:email}).select().single();
- if(r.error)throw r.error;lastProfileCreated=true;return r.data;
+ if(!db)throw new Error('Database connect hoy ni');
+ const find=async()=>{
+  for(const col of ['email','mobile']){
+   try{const q=await withTimeout(db.from('profiles').select('*').eq(col,email).maybeSingle(),9000,'Profile khujche');
+    if(q.data)return q.data;if(q.error&&!/column|email|mobile/i.test(q.error.message||''))throw q.error}catch(e){if(/timeout/i.test(e.message||''))throw e}
+  }return null};
+ let found=await find();if(found){lastProfileCreated=false;return found}
+ const base=name||email.split('@')[0];
+ const variants=[{name:base,email:email,mobile:email},{name:base,mobile:email},{name:base,email:email},{name:base}];
+ let lastErr=null;
+ for(const v of variants){
+  try{const r=await withTimeout(db.from('profiles').insert(v).select().single(),9000,'Profile banacche');
+   if(r.data){lastProfileCreated=true;return r.data}
+   lastErr=r.error;
+   if(r.error&&/duplicate|unique/i.test(r.error.message||'')){found=await find();if(found){lastProfileCreated=false;return found}}
+  }catch(e){lastErr=e;if(/timeout/i.test(e.message||''))break}
+ }
+ throw lastErr||new Error('Profile banano jay ni');
 }
 function profileCompleteKey(){return me?('shg_profile_complete_'+me.id):''}
 function profileOwnerMatches(){if(!me)return false;if(!extra.profileOwnerId&&!extra.profileOwnerEmail)return !lastProfileCreated;return String(extra.profileOwnerId||'')===String(me.id)||String(extra.profileOwnerEmail||'').toLowerCase()===String(me.email||me.mobile||'').toLowerCase()}
@@ -690,13 +714,16 @@ async function createProfileId(){
   saveExtra();localStorage.setItem(profileCompleteKey(),'1');lastProfileCreated=false;
   const payload={name:name,gender:gender,birthday:birthday,bio:bio,profile_complete:true};
   if(setupAvatarData)payload.avatar=setupAvatarData;
-  const result=await updateProfileInSupabase(payload);
-  // Keep the just-entered values even if optional DB columns do not exist yet.
-  me.name=name;me.gender=gender;me.birthday=birthday;me.bio=bio;me.avatar=setupAvatarData||me.avatar||'';
+  me.profile_complete=true;
   profiles[me.id]=Object.assign({},profiles[me.id]||{},me,{avatar:extra.avatar});
-  hideProfileSetup();
+  hideProfileSetup();showRestoring(false);
   await afterLogin();
-  toast(result.error?'ID তৈরি হয়েছে ✅':'ID তৈরি হয়েছে, profile save হয়েছে ✅');
+  toast('ID তৈরি হয়েছে ✅ App-এ ঢুকে গেছো');
+  // Server save background-e, app e dhoka atkabena
+  withTimeout(updateProfileInSupabase(payload),12000,'Profile save').then(result=>{
+   me.name=name;me.gender=gender;me.birthday=birthday;me.bio=bio;me.avatar=setupAvatarData||me.avatar||'';me.profile_complete=true;saveMe();showApp();
+   if(result&&result.error)toast('Profile phone-e save ache, server-e pore sync hobe');
+  }).catch(()=>toast('Profile phone-e save ache, server-e pore sync hobe'));
  }catch(e){
   alert('ID তৈরি করতে সমস্যা হয়েছে: '+(e.message||e));
  }finally{
@@ -705,10 +732,13 @@ async function createProfileId(){
 }
 async function afterLogin(options){
  options=options||{};
- saveMe();showApp();
+ saveMe();showApp();showRestoring(false);
  if(options.google&&!profileIsComplete()){showProfileSetup();return}
  hideProfileSetup();
- await ensureOwnRoom();loadRooms();startAdminSync();if(extra.updateNotice)toast(extra.updateNotice)
+ try{await withTimeout(ensureOwnRoom(),9000,'Room')}catch(e){ownRoom=ownRoom||{id:me.id,owner_id:me.id,name:me.name+"'s Room",announcement:'Welcome to my room!'};renderMe()}
+ try{loadRooms()}catch(e){}
+ try{startAdminSync()}catch(e){}
+ if(extra.updateNotice)toast(extra.updateNotice)
 }
 async function login(){const name=document.getElementById('name').value.trim(),gmail=document.getElementById('gmail').value.trim();
  if(!name||!gmail)return alert('Nam ar Gmail dao. Mobile number lagbe na.');
@@ -722,15 +752,16 @@ async function fbLogin(){const name=document.getElementById('fbName').value.trim
 async function googleLogin(emailHint){if(!db){toggleTestLogin(true);return}
  setLoginProvider('google');
  const qp={prompt:'select_account'};if(emailHint)qp.login_hint=emailHint;
- const {error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:qp}});
- if(error){toggleTestLogin(true);toast('Google login ekhono on hoy ni — Gmail diye dhuko')}}
+ toast('Google page khulche… nijer Gmail select koro');
+ try{const {error}=await withTimeout(db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:qp}}),12000,'Google login');
+ if(error)throw error}catch(e){toggleTestLogin(true);alert('Google login khulte problem: '+(e.message||e)+'\nNiche Gmail diye dhuke ID banate paro.')}}
 let restoringSession=null,explicitLogout=false;
 async function checkGoogleSession(force){
  if(!db){showRestoring(false);return}
  if(restoringSession)return restoringSession;
  restoringSession=(async()=>{
   try{
-   const {data}=await db.auth.getSession();
+   const {data}=await withTimeout(db.auth.getSession(),9000,'Gmail session');
    const u=data&&data.session&&data.session.user;
    if(!u||!u.email){showRestoring(false);return} // cached profile thakle login screen e ferot pathabo na
    const meta=u.user_metadata||{};
@@ -747,12 +778,18 @@ async function checkGoogleSession(force){
    }
    if(me&&!sameUser&&!googleOAuthReturn&&!force){showRestoring(false);return}
    showRestoring(true);
-   me=await profileForEmail(googleProfileMeta.name,u.email);
+   try{me=await profileForEmail(googleProfileMeta.name,u.email)}
+   catch(e){
+    const cached=cachedProfileFor(u.email);const acc=rememberedAccounts().find(x=>String(x.email).toLowerCase()===String(u.email).toLowerCase());
+    me=cached||{id:(acc&&acc.id)||Math.abs([...String(u.email)].reduce((a,c)=>a*31+c.charCodeAt(0),7)%900000)+1,name:googleProfileMeta.name||String(u.email).split('@')[0],email:u.email,mobile:u.email,coins:500000,avatar:googleProfileMeta.avatar||''};
+    lastProfileCreated=!cached&&!(acc&&acc.id);
+    toast('Server slow — app-e dhukiye dilam, profile pore sync hobe');
+   }
    hydrateProfileExtraFromMe();
    try{history.replaceState(null,'',location.pathname)}catch(e){}
    await afterLogin({google:true});
    showRestoring(false);
-  }catch(e){showRestoring(false)}
+  }catch(e){showRestoring(false);if(googleOAuthReturn){toggleTestLogin(true);alert('Gmail login-e problem: '+(e.message||e)+'\nNiche nijer Gmail likhe dhuko, ID create page asbe.')}}
  })();
  try{return await restoringSession}finally{restoringSession=null}
 }
