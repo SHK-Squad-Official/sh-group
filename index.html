@@ -2752,4 +2752,48 @@ window.addEventListener('pagehide',leaveSeatOnClose);
 window.addEventListener('beforeunload',()=>{leaveSeatOnClose();if(me){try{localStorage.setItem('shg_me',JSON.stringify(me))}catch(e){}}});
 if(me){if(!db)seedLocal();showApp();ensureOwnRoom();loadRooms();startAdminSync()}
 setInterval(()=>{if(me&&!room)loadRooms()},10000);
+
+// Android / browser Back button: step by step, never cut the app at once.
+// 1 dialog/overlay/banner -> 2 modal -> 3 chat/search -> 4 room Keep to homepage
+// -> 5 Message/Me to homepage -> 6 homepage double-back to exit.
+let shLastHomeBack=0,shBackExiting=false;
+function shVisible(el){return !!(el&&el.style.display!=='none'&&getComputedStyle(el).display!=='none'&&getComputedStyle(el).visibility!=='hidden')}
+window.__shHandleBack=function(){
+ try{
+  const dlg=document.getElementById('appDialog');
+  if(dlg){const c=dlg.querySelector('#appDialogCancel');if(c)c.click();else dlg.remove();return 'handled'}
+  const gift=document.querySelector('.giftOverlay');
+  if(gift){gift.remove();try{giftAnimQueue.length=0}catch(e){}return 'handled'}
+  const entry=document.getElementById('entryOverlay');
+  if(entry){entry.remove();return 'handled'}
+  const grant=document.getElementById('grantBanner');
+  if(shVisible(grant)){hideGrantBanner();return 'handled'}
+  const banner=document.getElementById('globalBanner');
+  if(shVisible(banner)){hideBanner();return 'handled'}
+  const modal=document.getElementById('modal');
+  if(modal&&modal.style.display==='flex'){closeModal();return 'handled'}
+  const setup=document.getElementById('profileSetup');
+  if(setup&&setup.classList.contains('open'))return 'handled';
+  const chat=document.getElementById('chatBar');
+  if(chat&&chat.style.display==='flex'){chat.style.display='none';const ci=document.getElementById('chatInput');if(ci)ci.blur();return 'handled'}
+  const sr=document.getElementById('searchResults'),sb=document.getElementById('searchBox');
+  if(sr&&sr.innerHTML.trim()){sr.innerHTML='';if(sb){sb.value='';sb.blur()}document.getElementById('searchWrap')?.classList.remove('hasText');try{searchSeq++;clearTimeout(searchTimer);renderRooms()}catch(e){}return 'handled'}
+  const rv=document.getElementById('roomView');
+  if(room&&!roomMinimized&&rv&&rv.style.display==='block'){keepRoom('home');return 'handled'}
+  if(!document.body.classList.contains('page-home')){showPage('home');return 'handled'}
+  const now=Date.now();
+  if(now-shLastHomeBack<2200)return 'exit';
+  shLastHomeBack=now;toast('Press back again to exit');return 'handled';
+ }catch(e){return 'handled'}
+};
+// Browser / MuMu back: keep one guard entry so Back runs the steps above.
+try{
+ history.pushState({shBackGuard:1},'',location.href);
+ window.addEventListener('popstate',()=>{
+  if(shBackExiting)return;
+  const r=window.__shHandleBack();
+  if(r==='exit'){shBackExiting=true;history.back()}
+  else{try{history.pushState({shBackGuard:1},'',location.href)}catch(e){}}
+ });
+}catch(e){}
 </script></body></html>
