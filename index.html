@@ -584,24 +584,29 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 .foodCard.hasBet{border-color:#00ffcc;box-shadow:0 0 0 3px #00e676,0 0 24px #00e67699,0 6px 14px #0009,inset 0 -8px 14px #e6510066,inset 0 6px 10px #fff9}
 .betLabel{top:-17px;right:auto;left:50%;transform:translateX(-50%);z-index:30;background:linear-gradient(180deg,#69f0ae,#00b248);border:2px solid #fff;border-radius:99px;padding:2px 9px;font-size:12.5px;font-weight:1000;color:#fff;white-space:nowrap;box-shadow:0 5px 12px #000a,0 0 16px #00e676aa;animation:betPop .28s ease-out}
 @keyframes betPop{0%{transform:translateX(-50%) translateY(7px) scale(.7)}60%{transform:translateX(-50%) translateY(-3px) scale(1.14)}100%{transform:translateX(-50%) translateY(0) scale(1)}}
-.greedyTopList{width:min(100%,302px);margin:5px auto 0;background:#160a45cc;border:1.5px solid #ffd76a;border-radius:15px;padding:5px 7px 7px;box-shadow:0 8px 20px #0009,inset 0 1px 0 #fff4}
-.greedyTopList h4{margin:0 0 2px;font-size:12.5px;color:#ffe082;text-shadow:0 2px 4px #000;letter-spacing:.4px}
-.gTopRow{display:flex;align-items:center;gap:7px;padding:3px 5px;border-radius:11px;background:#ffffff1c;margin-top:4px;text-align:left}
-.gTopRow.r1{background:linear-gradient(90deg,#ffb30066,#ffffff1c)}
-.gTopRow.r2{background:linear-gradient(90deg,#b0bec566,#ffffff1c)}
-.gTopRow.r3{background:linear-gradient(90deg,#ff704355,#ffffff1c)}
-.gTopRow .avatar{flex:0 0 auto;border:2px solid #ffd76a;box-shadow:0 3px 8px #0009}
-.gTopRank{flex:0 0 30px;text-align:center;font-size:17px;line-height:1}
-.gTopRank small{display:block;font-size:9px;font-weight:1000;color:#ffe082}
+/* Greedy Top list: boro, colorful, coin pashe boro kore */
+.greedyTopList{width:min(100%,342px);margin:6px auto 0;background:radial-gradient(circle at 50% 0,#ffd60055,transparent 46%),linear-gradient(160deg,#4a148c 0,#241463 52%,#6a0dad 100%);border:2.5px solid #ffd600;border-radius:19px;padding:7px 9px 9px;box-shadow:0 12px 28px #000b,0 0 26px #ffd60077,inset 0 1px 0 #fff8,inset 0 0 24px #ff2d7844}
+.greedyTopList h4{margin:0 0 3px;font-size:16px;font-weight:1000;color:#ffe082;text-shadow:0 2px 0 #b25f00,0 4px 10px #000;letter-spacing:.6px}
+.gTopRow{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:15px;background:#ffffff22;border:1.5px solid #ffffff55;margin-top:6px;text-align:left;box-shadow:0 7px 16px #0008,inset 0 1px 0 #fff7}
+.gTopRow.r1{background:linear-gradient(92deg,#ff8f00,#ffb300 42%,#7b1fa2);border-color:#ffe082;box-shadow:0 8px 20px #0009,0 0 22px #ffd600aa,inset 0 1px 0 #fff}
+.gTopRow.r2{background:linear-gradient(92deg,#546e7a,#90caf9 45%,#283593);border-color:#e3f2fd;box-shadow:0 8px 18px #0009,0 0 16px #64b5f688,inset 0 1px 0 #fff}
+.gTopRow.r3{background:linear-gradient(92deg,#bf360c,#ff7043 45%,#880e4f);border-color:#ffccbc;box-shadow:0 8px 18px #0009,0 0 16px #ff704388,inset 0 1px 0 #fff}
+.gTopRow .avatar{flex:0 0 auto;border:3px solid #fff;box-shadow:0 5px 12px #000a,0 0 16px #ffd60099}
+.gTopRank{flex:0 0 38px;text-align:center;font-size:24px;line-height:1;filter:drop-shadow(0 3px 4px #0009)}
+.gTopRank small{display:block;margin-top:2px;font-size:10.5px;font-weight:1000;color:#fff;text-shadow:0 2px 3px #000}
 .gTopWho{flex:1;min-width:0}
-.gTopWho b{display:block;font-size:13px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 3px #000}
-.gTopWho small{display:block;font-size:10px;font-weight:900;color:#d1c4e9}
-.gTopPrize{flex:0 0 auto;text-align:right;font-weight:1000;color:#ffe082;white-space:nowrap;font-size:13px;text-shadow:0 2px 3px #000}
-.gTopPrize small{display:block;font-size:9.5px;color:#b9f6ca}
-.youWin.hasTops .bigFood{font-size:38px}
-.youWin.hasTops h2{font-size:23px}
+.gTopWho b{display:block;font-size:15.5px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 4px #000}
+.gTopWho small{display:block;margin-top:1px;font-size:11px;font-weight:900;color:#fff3e0;text-shadow:0 1px 3px #000}
+.gTopPrize{flex:0 0 auto;text-align:center;font-weight:1000;color:#5d2600;white-space:nowrap;font-size:16px;background:linear-gradient(180deg,#fff59d,#ffd600 55%,#ffb300);border:2px solid #fff;border-radius:99px;padding:5px 11px 4px;box-shadow:0 5px 0 #b25f00,0 9px 18px #0009,0 0 18px #ffd600aa;text-shadow:0 1px 0 #fff8}
+.gTopPrize .gCoin{font-size:19px;vertical-align:-2px;filter:drop-shadow(0 2px 3px #0007)}
+.gTopPrize small{display:block;font-size:9.5px;font-weight:1000;color:#6d3b00;margin-top:1px}
+.youWin.hasTops{inset:3% 2.5%;padding:8px}
+.youWin.hasTops .bigFood{font-size:34px}
+.youWin.hasTops h2{font-size:22px}
 .youWin.hasTops p{font-size:13px;margin:1px}
-.podium .avatar{display:inline-grid;vertical-align:middle;margin-right:4px;border:1.5px solid #fff}
+.podium .avatar{display:inline-grid;vertical-align:middle;margin-right:4px;border:2px solid #fff;box-shadow:0 3px 8px #0007}
+.podiumCoin{display:inline-block;background:linear-gradient(180deg,#fff59d,#ffb300);color:#5d2600;border:1.5px solid #fff;border-radius:99px;padding:1px 8px;margin-left:3px;box-shadow:0 3px 0 #b25f00,0 0 12px #ffd60088;font-size:12.5px}
+@media(max-height:700px){.greedyTopList{padding:5px 7px 7px}.greedyTopList h4{font-size:14px}.gTopRow{padding:4px 6px;margin-top:4px;gap:7px}.gTopRank{flex-basis:32px;font-size:20px}.gTopWho b{font-size:13.5px}.gTopPrize{font-size:14px;padding:4px 9px 3px}.gTopPrize .gCoin{font-size:16px}}
 .greedyStage{padding-top:12px}
 .greedyWheel{width:min(100%,322px,41dvh)}
 @media(max-height:700px){.greedyWheel{width:min(100%,286px,37dvh)}.gPlayer{flex-basis:52px;width:52px}.betLabel{top:-15px;font-size:11.5px;padding:1px 7px}}
@@ -2136,7 +2141,7 @@ function podiumHtml(){const info=greedyInfo();if(info.phase!=='show')return '';
  const t=greedyTopBettors(info.round,greedyWinner(info.round));if(!t.length)return '';
  const medal=['🥇 Top1','🥈 Top2','🥉 Top3'];
  return `<div class="podium">${t.map((x,i)=>{const pp=profiles[x.id];const nm=(pp&&pp.name)||x.name||('ID '+(100000+Number(x.id)));
-  return `<span>${medal[i]} ${avatarHtml(nm,avatarOf(x.id,pp),22)}${esc(nm)} · ID ${100000+Number(x.id)} · 🪙 ${fmt(x.prize)}</span>`}).join('')}</div>`}
+  return `<span>${medal[i]} ${avatarHtml(nm,avatarOf(x.id,pp),28)}${esc(nm)} · ID ${100000+Number(x.id)} <b class="podiumCoin">🪙 ${fmt(x.prize)}</b></span>`}).join('')}</div>`}
 function chipList(){const c=gameCfg(currentGameName);
  if(c.chips){const x=c.chips.split(',').map(v=>Number(v.trim())).filter(Boolean);if(x.length)return x}
  return currentGame==='slot'?[5000,10000,30000,100000,200000,300000,500000,1000000,2000000,5000000]:currentGame==='greedy'?[10000,50000,100000,500000,1000000,5000000]:[10000,50000,100000,500000,1000000,5000000]}
@@ -2252,7 +2257,7 @@ function greedyTopListHtml(round,win){const tops=greedyTopBettors(round,win);if(
  const medal=['🥇','🥈','🥉'];
  return `<div class="greedyTopList"><h4>👑 Top Winners</h4>${tops.map((t,i)=>{
   const pp=profiles[t.id];const nm=(pp&&pp.name)||t.name||('ID '+(100000+Number(t.id)));
-  return `<div class="gTopRow r${i+1}"><span class="gTopRank">${medal[i]}<small>Top${i+1}</small></span>${avatarHtml(nm,avatarOf(t.id,pp),34)}<span class="gTopWho"><b>${svipName(nm,t.id)}</b><small>ID: ${100000+Number(t.id)}</small></span><span class="gTopPrize">🪙 ${fmt(t.prize)}<small>Bet 🪙 ${fmt(t.total)}</small></span></div>`}).join('')}</div>`}
+  return `<div class="gTopRow r${i+1}"><span class="gTopRank">${medal[i]}<small>Top${i+1}</small></span>${avatarHtml(nm,avatarOf(t.id,pp),44)}<span class="gTopWho"><b>${svipName(nm,t.id)}</b><small>ID: ${100000+Number(t.id)}</small></span><span class="gTopPrize"><span class="gCoin">🪙</span> ${fmt(t.prize)}<small>Bet 🪙 ${fmt(t.total)}</small></span></div>`}).join('')}</div>`}
 async function publishGreedyBet(ev){if(!db||!me)return;
  try{const rid=(room&&room.id)||(typeof rechargeRoomId==='function'?await rechargeRoomId():null);if(!rid)return;
   await db.from('messages').insert({room_id:rid,profile_id:me.id,name:'__SH_GREEDY_BET__',text:JSON.stringify(ev)})}catch(e){}}
