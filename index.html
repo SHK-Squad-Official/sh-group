@@ -383,7 +383,7 @@ if(!configured)document.getElementById('setup').style.display='block';
 const db=configured?supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
 let me=JSON.parse(localStorage.getItem('shg_me')||'null');
 let lang=localStorage.getItem('shg_lang')||'en';
-let room=null,allRooms=[],seats=[],profiles={},roomCounts={},roomHosts={},roomCat='All',timers=[],lastMsg=0,lastSignal=0,localStream=null,peers={},muted=false,speakerOn=true,mySeat=null,ownRoom=null;
+let room=null,allRooms=[],seats=[],profiles={},roomCounts={},roomHosts={},roomCat='All',timers=[],lastMsg=0,lastSignal=0,localStream=null,micFallback=false,silentCtx=null,peers={},muted=false,speakerOn=true,mySeat=null,ownRoom=null;
 const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',cp:'',items:[],using:{},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],visitors:[],blocked:[],contrib:[],giftRecord:[],bagRecord:[],rocket:0,rocketClaimed:[],lockedSeats:{},roomAdmins:[],kicked:{},roomPass:{},roomTheme:{},roomCover:{},seatCount:{},events:null,announcement:'',gameCfg:{},eventGifts:null,sellers:null,sellerContact:{name:'SH Support',whatsapp:''},apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance cholche, pore try koro.',updateNotice:'',coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:30,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},notifications:[],checkinStreak:0,inviteCount:0,medals:['🥇','🥈','🥉','🏆','⭐','💎']};
 let extra=Object.assign({},DEF,JSON.parse(localStorage.getItem('shg_extra')||'{}'));
 const T={en:{login:'Gmail diye Login',loginBtn:'Gmail diye Login (Test)',loginNote:'Google button asol Gmail login. Password ekhane diba na.',rooms:'Rooms'},bn:{login:'Gmail দিয়ে লগইন',loginBtn:'Gmail দিয়ে লগইন (Test)',loginNote:'Google বাটন আসল Gmail লগইন। পাসওয়ার্ড এখানে দিবা না।',rooms:'রুম'}};
@@ -1391,18 +1391,26 @@ function applyMuteState(){if(localStream)localStream.getAudioTracks().forEach(t=
 function setVoiceNote(){const el=document.getElementById('voiceNote');if(!el)return;
  const vals=Object.values(voiceStatus),connected=vals.filter(v=>v.includes('connected')).length;
  if(!mySeat){el.textContent='🎙️ Kotha bolte khali seat e bosho. Seat e boslei mic on hobe, onnoder awaz shunba.';return}
- if(!localStream){el.textContent='⚠️ Mic on hoy ni. Mic button e tap kore Allow dao, MuMu hole MuMu mic on koro.';return}
- el.textContent=(muted?'🔇 Mic mute — tumar awaz keu shunbe na. Unmute korte Mic button dao. ':'🎙️ Mic on — kotha bolo, seat er sobai shunbe. ')
+ const micState=localStream?localStream.getAudioTracks().map(t=>(micFallback?'silent-fallback':'mic')+':'+t.readyState+(t.enabled?':on':':off')).join(','):'mic:none';
+ el.textContent='['+micState+'] '+(muted?'🔇 Mic mute — tumar awaz keu shunbe na. Unmute korte Mic button dao. ':'🎙️ Mic on — kotha bolo, seat er sobai shunbe. ')
   +(speakerOn?'':'🔇 Speaker off — onner awaz shunba na. ')
   +(Object.entries(voiceStatus).length?Object.entries(voiceStatus).map(x=>{const pc=peers[x[0]],mt=peerMeta[x[0]]||{};return ' ['+(profiles[x[0]]?.name||('ID '+x[0]))+': '+x[1]+(pc?' ice:'+pc.iceConnectionState+' sig:'+pc.signalingState+' conn:'+pc.connectionState:'')+(mt.mode?' '+mt.mode:'')+(peerPath[x[0]]?' · '+peerPath[x[0]]:'')+' · bytesReceived '+(peerBytes[x[0]]||0)+']'}).join(''):' Arekjon seat e boslei awaz connect hobe.')}
 async function startMic(){ensureAudioCtx();
- if(localStream&&localStream.getAudioTracks().some(t=>t.readyState==='live')){applyMuteState();return true}
- try{localStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+ if(localStream&&!micFallback&&localStream.getAudioTracks().some(t=>t.readyState==='live')){applyMuteState();return true}
+ try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('no mic');
+  localStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+  micFallback=false;const _nt=localStream.getAudioTracks()[0];Object.values(peers).forEach(pc=>{const snd=pc.getSenders().find(x=>x.track&&x.track.kind==='audio');if(snd&&_nt)snd.replaceTrack(_nt).catch(()=>{})});
   localStream.getAudioTracks().forEach(t=>{t.enabled=!muted;t.onended=()=>{voiceStatus={};setVoiceNote()}});
   watchLevel(localStream,me.id);
   Object.values(peers).forEach(pc=>{try{ensureTracks(pc)}catch(e){}});
   applyMuteState();return true}
- catch(e){localStream=null;updateVoiceButtons();setVoiceNote();return false}}
+ catch(e){if(localStream&&micFallback){applyMuteState();return true}try{const ctx=ensureAudioCtx()||new (window.AudioContext||window.webkitAudioContext)();silentCtx=ctx;
+   const dest=ctx.createMediaStreamDestination(),osc=ctx.createOscillator(),g=ctx.createGain();
+   osc.frequency.value=440;g.gain.value=0;osc.connect(g);g.connect(dest);osc.start();
+   localStream=dest.stream;micFallback=true;
+   localStream.getAudioTracks().forEach(t=>{t.enabled=!muted});
+   Object.values(peers).forEach(pc=>{try{ensureTracks(pc)}catch(_){}});
+   applyMuteState();return true}catch(_){localStream=null;updateVoiceButtons();setVoiceNote();return false}}}
 
 function setSpeaking(pid,level){const lvl=Math.max(0,Math.min(1,Number(level)||0));speakingLevels[pid]=lvl;
  const el=document.getElementById('seat-'+pid);if(!el)return;
@@ -1475,8 +1483,9 @@ const ICE_SERVERS=[
  {urls:'turn:openrelay.metered.ca:443',username:'openrelayproject',credential:'openrelayproject'},
  {urls:'turn:openrelay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'},
  {urls:'turns:openrelay.metered.ca:443',username:'openrelayproject',credential:'openrelayproject'}];
-function ensureTracks(pc){if(!pc||!localStream)return 0;let added=0;
- localStream.getTracks().forEach(t=>{if(t.readyState==='live'&&!pc.getSenders().some(x=>x.track===t)){pc.addTrack(t,localStream);added++}});
+function ensureTracks(pc){if(!pc)return 0;let added=0;
+ if(localStream)localStream.getTracks().forEach(t=>{if(t.readyState==='live'&&!pc.getSenders().some(x=>x.track===t)){pc.addTrack(t,localStream);added++}});
+ if(!pc.getSenders().some(x=>x.track)){try{pc.createDataChannel('sh-voice');added++}catch(e){}}
  return added}
 function makePeer(pid,relayOnly){const old=peers[pid];
  if(old&&!relayOnly&&old.connectionState!=='closed'&&old.connectionState!=='failed')return old;
@@ -1489,6 +1498,7 @@ function makePeer(pid,relayOnly){const old=peers[pid];
  pc.onnegotiationneeded=()=>{const m=peerMeta[pid];
   // addTrack-er pore offer na gele (ice:new sig:stable) ekhanei offer pathao.
   if(m&&!m.makingOffer&&pc.signalingState==='stable'&&!pc.localDescription)setTimeout(()=>sendOffer(pid,true),0)};
+ try{pc.createDataChannel('sh-voice')}catch(e){}
  ensureTracks(pc);
  // Watchdog: relay/all peer bananor 3s poreo ice:new + sig:stable + localDescription nai mane offer jay ni -> duijon-i offer pathabe.
  setTimeout(()=>{if(peers[pid]===pc&&pc.iceConnectionState==='new'&&pc.signalingState==='stable'&&!pc.localDescription)sendOffer(pid,true)},3200);
@@ -1516,7 +1526,7 @@ function makePeer(pid,relayOnly){const old=peers[pid];
   const play=()=>{a.muted=!speakerOn;a.volume=1;if(speakerOn)a.play().catch(()=>{voiceStatus[pid]='screen e tap korle awaz chalu hobe';setVoiceNote()})};
   play();setTimeout(play,300);setTimeout(play,1000);setTimeout(play,2500);refreshPeerStats()};
  return pc}
-async function sendOffer(pid,force){if(!room||!mySeat||!localStream)return;
+async function sendOffer(pid,force){if(!room||!mySeat)return;if(!localStream)await startMic();
  const pc=makePeer(pid),meta=peerMeta[pid];if(!pc||!meta||meta.makingOffer)return;
  if(pc.connectionState==='connected'||pc.iceConnectionState==='connected'||pc.iceConnectionState==='completed')return;
  if(pc.signalingState!=='stable'&&pc.signalingState!=='have-local-offer')return;
@@ -1537,7 +1547,7 @@ async function sendOffer(pid,force){if(!room||!mySeat||!localStream)return;
 let syncingPeers=false;
 async function syncPeers(){if(!room||!mySeat||syncingPeers)return;syncingPeers=true;
  try{
- if(!localStream){const ok=await startMic();if(!ok)return}
+ if(!localStream)await startMic();
  const others=seats.filter(s=>String(s.profile_id)!==String(me.id));
  for(const s of others){makePeer(s.profile_id);let pc=peers[s.profile_id],meta=peerMeta[s.profile_id];
   const iOffer=Number(me.id)<Number(s.profile_id),now=Date.now();
@@ -1566,7 +1576,7 @@ async function pollSignalsInner(){if(!room||!me)return;
   if(!mySeat)continue; // seat e na bosle mic/awaz na
   if(!seats.some(s=>String(s.profile_id)===String(m.sender_id)))await refreshSeats();
   if(!mySeat||!seats.some(s=>String(s.profile_id)===String(m.sender_id)))continue;
-  if(!localStream){const ok=await startMic();if(!ok)continue}
+  if(!localStream)await startMic();
   const wrapped=m.payload&&m.payload.v===2,payload=wrapped?m.payload.data:m.payload;
   const session=wrapped?m.payload.session:'';
   if(wrapped&&Date.now()-Number(m.payload.ts||0)>120000)continue; // purono signal bad
