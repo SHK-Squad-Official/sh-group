@@ -520,6 +520,10 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 .catBet .catIcon{display:block;font-size:34px;line-height:1;filter:drop-shadow(0 4px 4px #0009)}
 .catBet .catLabel{display:block;background:linear-gradient(180deg,#ffe082,#ffb300);color:#5d2600;border-radius:99px;font-weight:1000;font-size:13.5px;padding:3px 0;margin-top:2px;box-shadow:0 3px 0 #b25f00}
 .catBet small{display:block;font-size:10.5px;font-weight:900;color:#ffe082;margin-top:2px;text-shadow:0 1px 3px #000}
+.catIndicator{cursor:default;pointer-events:none;opacity:.92;transition:filter .15s,transform .15s}
+.catIndicator.glow{filter:brightness(1.35) drop-shadow(0 0 14px #ffd600) drop-shadow(0 0 28px #ff7a00);transform:scale(1.12);animation:catGlow .45s ease-in-out infinite alternate}
+.catIndicator.glow .catLabel{background:linear-gradient(180deg,#fff59d,#ffd600);box-shadow:0 0 18px #ffd600,0 3px 0 #b25f00}
+@keyframes catGlow{to{transform:scale(1.2)}}
 .todayWin{flex:1;background:#1d1160cc;border:1.5px solid #7e57c2;border-radius:99px;padding:6px 4px;font-size:13px;color:#fff}
 .todayWin b{color:#ffd600}
 .lightReadout{min-height:16px;font-size:11.5px;margin-top:2px}
@@ -1353,7 +1357,7 @@ function greedyWinner(round){let x=(round*2654435761)>>>0;x^=x>>13;x=(x*12741261
  const r=x%100;if(r<3)return'fruit';if(r<6)return'pizza';return Math.floor((x/100)%8)}
 function greedyBets(round){const g=extra.greedyRound;
  if(!g||g.round!==round)return{round,bets:{},settled:false};return g}
-function greedyBetTotal(g){return Object.values(g.bets||{}).reduce((a,b)=>a+b,0)}
+function greedyBetTotal(g){return Object.entries(g.bets||{}).filter(([k])=>k!=='fruit'&&k!=='pizza').reduce((a,[,v])=>a+(v||0),0)}
 function chipLabel(x){return x>=1000000?(x/1000000)+'M':x>=1000?(x/1000)+'K':''+x}
 function greedyChipsHtml(){return `<div class="chooseWager">Choose the amount wager → Choose food</div>
 <div class="chipScrollWrap"><button class="chipArrow left" onclick="scrollGreedyChips(-1)" title="Previous chips">◀</button><div class="chipFade left"></div>
@@ -1389,14 +1393,14 @@ function greedyHtml(){const info=greedyInfo(),g=greedyBets(info.round),win=greed
  ${FOODS.map((f,i)=>{const b=g.bets[i]||0;return `<div class="foodCard" id="gtile${i}" style="left:${pos[i][0]}%;top:${pos[i][1]}%" onclick="placeGreedyBet('${i}')">${b?`<em class="betLabel">🪙 ${fmt(b)}</em>`:''}<span>${f[0]}</span><small>x${f[2]}</small></div>`}).join('')}
  <div class="greedyCenter"><div class="cat">🐘</div><b id="roundLabel">${label}</b><div class="count" id="roundCount">${info.left}s</div></div>
  ${overlay}</div>
- <div class="catBetRow"><button class="catBet fruit" onclick="placeGreedyBet('fruit')"><span class="catIcon">🥗</span><span class="catLabel">Fruit</span><small>${g.bets.fruit?'🪙 '+fmt(g.bets.fruit):'x5 all'}</small></button>
+ <div class="catBetRow"><div class="catBet catIndicator fruit ${info.phase==='show'&&win==='fruit'?'glow':''}" id="catFruit" aria-label="Fruit group indicator"><span class="catIcon">🥗</span><span class="catLabel">Fruit</span><small>x5 all hit</small></div>
  <div class="todayWin">TODAY'S WIN <b>${fmt(extra.todayWin||0)}</b></div>
- <button class="catBet pizza" onclick="placeGreedyBet('pizza')"><span class="catIcon">🍕</span><span class="catLabel">Pizza</span><small>${g.bets.pizza?'🪙 '+fmt(g.bets.pizza):'all hit'}</small></button></div>
+ <div class="catBet catIndicator pizza ${info.phase==='show'&&win==='pizza'?'glow':''}" id="catPizza" aria-label="Pizza group indicator"><span class="catIcon">🍕</span><span class="catLabel">Pizza</span><small>all hit</small></div></div>
  <div class="lightReadout" id="lightReadout">${info.phase==='drawing'?'💡 Drawing...':'💡 Light now: —'}</div>
  ${greedyChipsHtml()}
  <div class="greedyMiles"><div class="mileTrack"><i></i></div>${[['🧰','5M'],['💚','50M'],['💙','250M'],['❤️','500M'],['💜','2.5B']].map(x=>`<span><b>${x[0]}</b>${x[1]}</span>`).join('')}</div>
  ${greedyHistoryHtml(info.round)}</div>`}
-async function placeGreedyBet(target){const info=greedyInfo();
+async function placeGreedyBet(target){if(target==='fruit'||target==='pizza')return;const info=greedyInfo();
  if(info.phase!=='bet'){toast('Bet Time is over. Bet in the next round.');return}
  const amount=bet;if(!await spend(amount))return;
  let g=greedyBets(info.round);g.bets=g.bets||{};g.bets[target]=(g.bets[target]||0)+amount;
@@ -1412,8 +1416,8 @@ function greedyLightState(round,elapsed){const win=greedyWinner(round),target=ty
  const step=elapsed>=lockAt?totalSteps:Math.min(totalSteps-1,Math.floor(eased*totalSteps)),idx=step%8,locked=elapsed>=lockAt;
  return{win,target,step,totalSteps,idx:locked?target:idx,locked,finalCards:greedyFinalCards(win)}}
 function greedyPrizeCalc(g,win){
- if(win==='fruit')return (g.bets.fruit||0)*5+[0,1,2,3].reduce((a,i)=>a+(g.bets[i]||0)*5,0);
- if(win==='pizza')return (g.bets.pizza||0)*10+[4,5,6,7].reduce((a,i)=>a+(g.bets[i]||0)*FOODS[i][2],0);
+ if(win==='fruit')return [0,1,2,3].reduce((a,i)=>a+(g.bets[i]||0)*5,0);
+ if(win==='pizza')return [4,5,6,7].reduce((a,i)=>a+(g.bets[i]||0)*FOODS[i][2],0);
  return (g.bets[win]||0)*FOODS[win][2]}
 function recordGreedyHistory(g,prize){extra.greedyHistory=extra.greedyHistory||[];
  if(extra.greedyHistory.some(r=>r.round===g.round))return;
@@ -1442,14 +1446,15 @@ function greedyTick(){const body=document.getElementById('greedyBody');if(!body)
   document.querySelectorAll('.foodCard').forEach((e,j)=>{const on=st.locked?st.finalCards.includes(j):j===st.idx;
    e.classList.toggle('lit',on);e.classList.toggle('winner',st.locked&&on);e.classList.toggle('dim',!on)});
   const r=document.getElementById('lightReadout');
+  const cf=document.getElementById('catFruit'),cp=document.getElementById('catPizza');if(cf)cf.classList.toggle('glow',st.locked&&st.win==='fruit');if(cp)cp.classList.toggle('glow',st.locked&&st.win==='pizza');
   if(r)r.textContent=st.locked?'💡 Light stopped on: '+greedyWinLabel(st.win):'💡 Light now: '+FOODS[st.idx][0]+' x'+FOODS[st.idx][2]}
  if(info.phase==='show'){const win=greedyWinner(info.round),shown=greedyFinalCards(win);
   document.querySelectorAll('.foodCard').forEach((e,j)=>{e.classList.toggle('lit',shown.includes(j));e.classList.toggle('winner',shown.includes(j));e.classList.toggle('dim',!shown.includes(j))});
-  const r=document.getElementById('lightReadout');if(r)r.textContent='💡 Light stopped on: '+greedyWinLabel(win)}}
+  const cf=document.getElementById('catFruit'),cp=document.getElementById('catPizza');if(cf)cf.classList.toggle('glow',win==='fruit');if(cp)cp.classList.toggle('glow',win==='pizza');const r=document.getElementById('lightReadout');if(r)r.textContent='💡 Light stopped on: '+greedyWinLabel(win)}}
 
 function greedyRoundTime(round){const d=new Date(round*45000);
  return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'})+' · '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}
-function greedyBetDetail(bets){const parts=Object.entries(bets||{}).filter(([,v])=>v>0).map(([k,v])=>{
+function greedyBetDetail(bets){const parts=Object.entries(bets||{}).filter(([k,v])=>v>0&&k!=='fruit'&&k!=='pizza').map(([k,v])=>{
  const label=k==='fruit'?'🍎 Fruit':k==='pizza'?'🍕 Pizza':FOODS[Number(k)][0]+' '+FOODS[Number(k)][1];
  return label+' 🪙 '+fmt(v)});return parts.length?parts.join(' · '):'No bet'}
 function openGreedyInfo(){clearGameTimer();const info=greedyInfo();
@@ -1476,7 +1481,7 @@ function openGreedyInfo(){clearGameTimer();const info=greedyInfo();
  <p class="gameNote"><b>Round:</b> Bet Time 30s → Drawing 5s → Show 10s, round after round.<br>
  <b>Chips:</b> 10K · 50K · 100K · 500K · 1M · 5M — drag the chip row left for 5M. Select a chip, then touch a food circle to bet.</p>
  <div class="paytable">${FOODS.map(f=>`<div>${f[0]} ${f[1]} = <b>x${f[2]}</b></div>`).join('')}
- <div>🍎 Fruit = <b>All 4 fruits together x5</b></div><div>🍕 Pizza = <b>Fish/Burger/Pizza/Chicken together</b></div></div>
+ <div>🍎 Fruit = <b>Apple/Lemon/Strawberry/Mango all hit x5 — indicator only, no side bet</b></div><div>🍕 Pizza = <b>Fish/Burger/Pizza/Chicken all hit — indicator only, no side bet</b></div></div>
  <h4 style="text-align:center;color:#ffe082;margin:12px 0 7px">📜 Full History — winner, my bet, and win or loss for each round</h4>
  <div class="greedyInfoList">${rows.join('')}</div>
  <button class="gold" onclick="openGame(currentGame,currentGameName)">← Back to Greedy</button></div>`)}
