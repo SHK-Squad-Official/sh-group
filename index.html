@@ -3200,7 +3200,7 @@ function applyMuteState(){if(localStream)localStream.getAudioTracks().forEach(t=
  updateVoiceButtons();setVoiceNote()}
 function setVoiceNote(){const el=document.getElementById('voiceNote');if(el){el.style.display='none';el.textContent=''}return}
 async function startMic(){ensureAudioCtx();
- if(localStream&&!micFallback&&localStream.getAudioTracks().some(t=>t.readyState==='live')){applyMuteState();return true}
+ if(localStream&&!micFallback&&localStream.getAudioTracks().some(t=>t.readyState==='live')){applyMuteState();try{startRelayCapture();ensureRelayChannel()}catch(e){}return true}
  try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('no mic');
   localStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
   micFallback=false;const _nt=localStream.getAudioTracks()[0];Object.values(peers).forEach(pc=>{const snd=pc.getSenders().find(x=>x.track&&x.track.kind==='audio');if(snd&&_nt)snd.replaceTrack(_nt).catch(()=>{})});
@@ -3380,7 +3380,7 @@ async function sendOffer(pid,force){if(!room||!mySeat)return;if(!localStream)awa
   setTimeout(()=>{if(peers[pid]===pc&&pc.iceConnectionState==='new')sendOffer(pid,true)},1200)}
  finally{meta.makingOffer=false}}
 let syncingPeers=false;
-async function syncPeers(){if(room)ensureRelayChannel();
+async function syncPeers(){if(room){ensureRelayChannel();if(localStream&&!micFallback)startRelayCapture()}
  if(!room||!mySeat){Object.keys(peers).forEach(closePeer);return}if(syncingPeers)return;syncingPeers=true;
  try{
  if(!localStream)await startMic();
@@ -3491,7 +3491,7 @@ function ensureRelayChannel(){if(!db||!room||!me)return;
  try{relayRoomId=room.id;relayJoinAt=Date.now();
   relayChannel=db.channel('sh-audio-'+room.id,{config:{broadcast:{self:false}}})
    .on('broadcast',{event:'a'},msg=>playRelayChunk(msg&&msg.payload))
-   .subscribe(st=>{relayJoined=(st==='SUBSCRIBED')});
+   .subscribe(st=>{relayJoined=(st==='SUBSCRIBED');if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'||st==='CLOSED'){relayJoined=false;relayJoinAt=Date.now()-8000}});
  }catch(e){relayChannel=null;relayJoined=false}}
 function stopRelayChannel(){try{if(relayChannel&&db)db.removeChannel(relayChannel)}catch(e){}
  relayChannel=null;relayRoomId=null;relayJoined=false}
@@ -3509,7 +3509,7 @@ function startRelayCapture(){try{
  const ratio=ctx.sampleRate/16000;let acc=[],accSum=0,accN=0,frac=0;
  node.onaudioprocess=e=>{try{
    if(!room||!mySeat||muted||!relayChannel||!relayJoined)return;
-   if(!seats.some(x=>String(x.profile_id)!==String(me.id))){acc=[];return}
+   if(!seats.some(x=>String(x.profile_id)!==String(me.id))&&!Object.keys(peers).length){acc=[];return}
    const inp=e.inputBuffer.getChannelData(0);
    for(let i=0;i<inp.length;i++){accSum+=inp[i];accN++;frac+=1;
     if(frac>=ratio){acc.push(accSum/Math.max(1,accN));accSum=0;accN=0;frac-=ratio}}
@@ -3528,8 +3528,8 @@ function startRelayCapture(){try{
  relayCapture={src,node,stream:localStream}}catch(e){}}
 function playRelayChunk(p){try{
  if(!p||!room||!mySeat||String(p.f)===String(me.id)||!p.d)return;
- const sender=seats.find(x=>String(x.profile_id)===String(p.f));
- if(!sender||sender.muted)return;
+ /* sender muted hole capture dik thekei chunk ashe na; stale seats
+    list diye ekhane awaz atkano jabe na */
  relayReceivedAt[p.f]=Date.now();relayCount[p.f]=(relayCount[p.f]||0)+1;
  setSpeaking(p.f,Math.min(1,(Number(p.l)||0)/70));
  const meta=peerMeta[p.f],pc=peers[p.f];
@@ -3559,10 +3559,19 @@ setInterval(()=>{const ev=eventList().filter(e=>e.live!==false);if(!ev.length)re
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},4000);
+const SH_BUILD='2026-12-19-2145-voice-relay';
 try{const _qs=new URLSearchParams(location.search);
- if(!_qs.has('v')&&!_qs.has('code')&&!location.hash.includes('access_token')&&!sessionStorage.getItem('shg_fresh')){
-  sessionStorage.setItem('shg_fresh','1');
-  location.replace(location.pathname+'?v='+Date.now()+location.hash)}}catch(e){}
+ if(!_qs.has('code')&&!location.hash.includes('access_token')){
+  // GitHub Pages 10 minute cache rakhe: app bondho kore khulleo purono
+  // version aste pare (voice relay purono version-e chilo na bole shona
+  // jacchilo na). Tai kholar somoy-i server-e notun build ache kina
+  // no-store diye check kore, thakle cache-bust kore reload.
+  fetch(location.pathname+'?buildcheck='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{
+   const m=t.match(/SH_BUILD='([^']+)'/);
+   if(m&&m[1]!==SH_BUILD&&sessionStorage.getItem('shg_upd')!==m[1]){
+    sessionStorage.setItem('shg_upd',m[1]);
+    location.replace(location.pathname+'?v='+Date.now()+location.hash)}
+  }).catch(()=>{})}}catch(e){}
 applyLang();renderRememberedAccounts();
 if(!me&&(googleOAuthReturn||localStorage.getItem(SUPABASE_AUTH_KEY))){showRestoring(true);setTimeout(()=>showRestoring(false),9000)}
 showApp();checkGoogleSession();
