@@ -569,13 +569,16 @@ function saveExtra(){localStorage.setItem('shg_extra',JSON.stringify(extra))}
 let loginProvider=localStorage.getItem('shg_login_provider')||'';
 function setLoginProvider(p){loginProvider=p||'';if(p)localStorage.setItem('shg_login_provider',p);else localStorage.removeItem('shg_login_provider')}
 function rememberedAccounts(){try{const a=JSON.parse(localStorage.getItem('shg_remembered_accounts')||'[]');return Array.isArray(a)?a.filter(x=>x&&x.email):[]}catch(e){return[]}}
+function profileCompleteEmailKey(email){return 'shg_profile_complete_email_'+String(email||'').trim().toLowerCase()}
+function profileCompleteLocal(email,id){try{return localStorage.getItem(profileCompleteEmailKey(email))==='1'||(id&&localStorage.getItem('shg_profile_complete_'+id)==='1')}catch(e){return false}}
+function markProfileComplete(){if(!me)return;me.profile_complete=true;try{localStorage.setItem(profileCompleteKey(),'1');const em=String(me.email||me.mobile||'').trim().toLowerCase();if(em)localStorage.setItem(profileCompleteEmailKey(em),'1')}catch(e){}}
 function rememberAccount(provider){
  if(!me||!(me.email||me.mobile))return;
  const email=String(me.email||me.mobile).trim().toLowerCase();if(!email.includes('@'))return;
  const old=rememberedAccounts().find(x=>String(x.email).toLowerCase()===email);
  let avatar=(extra&&extra.profileOwnerEmail&&String(extra.profileOwnerEmail).toLowerCase()===email&&extra.avatar)||me.avatar||googleProfileMeta.avatar||(old&&old.avatar)||'';
  if(avatar&&avatar.length>30000&&!avatar.startsWith('http'))avatar='';
- const rec={id:me.id,name:me.name||email.split('@')[0],email:email,avatar:avatar,provider:provider||loginProvider||(old&&old.provider)||'gmail',lastUsed:Date.now()};
+ const rec={id:me.id,name:me.name||email.split('@')[0],email:email,avatar:avatar,provider:provider||loginProvider||(old&&old.provider)||'gmail',profileComplete:!!(me.profile_complete||me.profileComplete||(old&&old.profileComplete)||profileCompleteLocal(email,me.id)),lastUsed:Date.now()};
  const list=[rec,...rememberedAccounts().filter(x=>String(x.email).toLowerCase()!==email)].slice(0,5);
  try{localStorage.setItem('shg_remembered_accounts',JSON.stringify(list))}catch(e){}
  renderRememberedAccounts();
@@ -604,7 +607,7 @@ async function useRemembered(email){
   const cached=cachedProfileFor(acc.email);
   if(cached&&cached.id){setLoginProvider(acc.provider||'google');me=cached;hydrateProfileExtraFromMe();await afterLogin({google:acc.provider==='google'});showRestoring(false);
    // background server sync, app e dhoka atkabena
-   if(db)profileForEmail(acc.name,acc.email).then(fresh=>{if(fresh&&String(fresh.email||fresh.mobile||'').toLowerCase()===String(acc.email).toLowerCase()){const keep={name:me.name,gender:me.gender,birthday:me.birthday,bio:me.bio,avatar:me.avatar};me=Object.assign({},fresh,keep.name?keep:{});hydrateProfileExtraFromMe();saveMe();showApp()}}).catch(()=>{});
+   if(db)profileForEmail(acc.name,acc.email).then(fresh=>{if(fresh&&String(fresh.email||fresh.mobile||'').toLowerCase()===String(acc.email).toLowerCase()){const keep={name:me.name||fresh.name,gender:me.gender||fresh.gender,birthday:me.birthday||fresh.birthday,bio:me.bio||fresh.bio,avatar:me.avatar||fresh.avatar,profile_complete:!!(me.profile_complete||fresh.profile_complete||profileCompleteLocal(acc.email,fresh.id))};me=Object.assign({},fresh,keep);if(me.profile_complete)markProfileComplete();hydrateProfileExtraFromMe();saveMe();showApp()}}).catch(()=>{});
    return}
   if(db){try{const {data}=await withTimeout(db.auth.getSession(),6000,'Gmail session');const u=data&&data.session&&data.session.user;
    if(u&&String(u.email||'').toLowerCase()===String(email).toLowerCase()){await checkGoogleSession(true);return}}catch(e){}}
@@ -635,7 +638,7 @@ async function profileForEmail(name,email){
    try{const q=await withTimeout(db.from('profiles').select('*').eq(col,email).maybeSingle(),9000,'Profile khujche');
     if(q.data)return q.data;if(q.error&&!/column|email|mobile/i.test(q.error.message||''))throw q.error}catch(e){if(/timeout/i.test(e.message||''))throw e}
   }return null};
- let found=await find();if(found){lastProfileCreated=false;return found}
+ let found=await find();if(found){lastProfileCreated=false;if(found.profile_complete||found.profileComplete||(found.gender&&found.birthday)){found.profile_complete=true;try{localStorage.setItem(profileCompleteEmailKey(email),'1');if(found.id)localStorage.setItem('shg_profile_complete_'+found.id,'1')}catch(e){}}return found}
  const base=name||email.split('@')[0];
  const variants=[{name:base,email:email,mobile:email},{name:base,mobile:email},{name:base,email:email},{name:base}];
  let lastErr=null;
@@ -664,15 +667,19 @@ function hydrateProfileExtraFromMe(){
 }
 function profileIsComplete(){
  if(!me)return false;
- if(me.profile_complete===true||me.profileComplete===true)return true;
- if(localStorage.getItem(profileCompleteKey())==='1')return true;
+ const email=String(me.email||me.mobile||'').trim().toLowerCase();
+ const cached=email?cachedProfileFor(email):null;
+ const remembered=email?rememberedAccounts().find(x=>String(x.email).toLowerCase()===email):null;
+ if(me.profile_complete===true||me.profileComplete===true||profileCompleteLocal(email,me.id)||(cached&&(cached.profile_complete||cached.profileComplete))||(remembered&&remembered.profileComplete)){markProfileComplete();return true}
  const hasName=!!String(me.name||'').trim();
  const hasGender=!!(me.gender||(profileOwnerMatches()&&extra.gender));
  const hasBirthday=!!(me.birthday||(profileOwnerMatches()&&extra.birthday));
- return !lastProfileCreated&&hasName&&hasGender&&hasBirthday;
+ if(hasName&&hasGender&&hasBirthday){markProfileComplete();return true}
+ return false;
 }
 function showProfileSetup(){
  if(!me)return;
+ if(profileIsComplete()){hideProfileSetup();return}
  hydrateProfileExtraFromMe();
  setupAvatarData=extra.avatar||googleProfileMeta.avatar||'';
  const preview=document.getElementById('setupAvatarPreview');
@@ -725,17 +732,17 @@ async function createProfileId(){
   me.name=name;me.gender=gender;me.birthday=birthday;me.bio=bio;me.avatar=setupAvatarData||'';
   extra.avatar=setupAvatarData||'';extra.gender=gender;extra.birthday=birthday;extra.bio=bio;
   extra.profileOwnerId=me.id;extra.profileOwnerEmail=me.email||me.mobile||'';
-  saveExtra();localStorage.setItem(profileCompleteKey(),'1');lastProfileCreated=false;
+  saveExtra();markProfileComplete();lastProfileCreated=false;
   const payload={name:name,gender:gender,birthday:birthday,bio:bio,profile_complete:true};
   if(setupAvatarData)payload.avatar=setupAvatarData;
-  me.profile_complete=true;
+  markProfileComplete();saveMe();
   profiles[me.id]=Object.assign({},profiles[me.id]||{},me,{avatar:extra.avatar});
   hideProfileSetup();showRestoring(false);
   await afterLogin();
   toast('ID তৈরি হয়েছে ✅ App-এ ঢুকে গেছো');
   // Server save background-e, app e dhoka atkabena
   withTimeout(updateProfileInSupabase(payload),12000,'Profile save').then(result=>{
-   me.name=name;me.gender=gender;me.birthday=birthday;me.bio=bio;me.avatar=setupAvatarData||me.avatar||'';me.profile_complete=true;saveMe();showApp();
+   me.name=name;me.gender=gender;me.birthday=birthday;me.bio=bio;me.avatar=setupAvatarData||me.avatar||'';markProfileComplete();saveMe();showApp();
    if(result&&result.error)toast('Profile phone-e save ache, server-e pore sync hobe');
   }).catch(()=>toast('Profile phone-e save ache, server-e pore sync hobe'));
  }catch(e){
@@ -785,7 +792,7 @@ async function checkGoogleSession(force){
    const sameUser=me&&currentEmail===String(u.email).trim().toLowerCase();
    if(sameUser&&!force&&!googleOAuthReturn){
     // App khullei cached profile diye dhuke geche; server theke fresh profile nao, login chaibo na.
-    try{me=await profileForEmail(googleProfileMeta.name,u.email)}catch(e){}
+    try{const prev=me;const fresh=await profileForEmail(googleProfileMeta.name,u.email);me=Object.assign({},fresh,{name:prev.name||fresh.name,gender:prev.gender||fresh.gender,birthday:prev.birthday||fresh.birthday,bio:prev.bio||fresh.bio,avatar:prev.avatar||fresh.avatar,profile_complete:!!(prev.profile_complete||fresh.profile_complete||profileCompleteLocal(u.email,fresh.id))});if(me.profile_complete)markProfileComplete()}catch(e){}
     hydrateProfileExtraFromMe();saveMe();showApp();
     if(!profileIsComplete())showProfileSetup();
     showRestoring(false);return;
@@ -851,16 +858,16 @@ function setHomeTab(t){const hm=document.getElementById('headMine'),hp=document.
  document.getElementById('mineBox').style.display=t==='mine'?'block':'none';document.getElementById('popularBox').style.display=t==='popular'?'block':'none'}
 function focusSearch(){showPage('home');setHomeTab('popular');document.getElementById('searchBox').focus()}
 async function loadRooms(){if(!db){if(me&&!allRooms.length)seedLocal();renderRooms();renderMe();return}const {data,error}=await db.from('rooms').select('*').order('id',{ascending:false}).limit(80);if(error)return;allRooms=data||[];
- try{const sr=await db.from('seats').select('room_id,updated_at');roomCounts={};(sr.data||[]).filter(x=>Date.now()-Date.parse(x.updated_at||0)<45000).forEach(x=>roomCounts[x.room_id]=(roomCounts[x.room_id]||0)+1);
+ try{const sr=await db.from('seats').select('id,room_id,profile_id,seat_no,updated_at');roomCounts={};const seenSeat=new Set(),staleSeatIds=[];(sr.data||[]).forEach(x=>{const age=Date.now()-Date.parse(x.updated_at||0);if(!isFinite(age)||age>30000){if(x.id)staleSeatIds.push(x.id);return}const k=x.room_id+':'+x.profile_id;if(seenSeat.has(k))return;seenSeat.add(k);roomCounts[x.room_id]=(roomCounts[x.room_id]||0)+1});staleSeatIds.slice(0,100).forEach(id=>{try{db.from('seats').delete().eq('id',id).then(()=>{},()=>{})}catch(e){}});
  const ids=[...new Set(allRooms.map(r=>r.owner_id))];
  if(ids.length){const pr=await db.from('profiles').select('id,name').in('id',ids);(pr.data||[]).forEach(x=>roomHosts[x.id]=x.name)}}catch(e){}
  renderRooms();renderMe()}
 function renderRooms(){const q=(document.getElementById('searchBox')?.value||'').toLowerCase();
  const cats=['Chat','Music','Games','Comedy','Education','Others'];
- const list=allRooms.filter(r=>(roomCat==='All'||cats[Number(r.id)%cats.length]===roomCat)&&(!q||r.name.toLowerCase().includes(q)||String(1100000+Number(r.id)).includes(q)||String(r.id)===q));
+ const list=allRooms.filter(r=>(roomCounts[r.id]||0)>0&&(roomCat==='All'||cats[Number(r.id)%cats.length]===roomCat)&&(!q||r.name.toLowerCase().includes(q)||String(1100000+Number(r.id)).includes(q)||String(r.id)===q)).sort((a,b)=>(roomCounts[b.id]||0)-(roomCounts[a.id]||0));
  const covers=[['🎉🎧💖','linear-gradient(150deg,#4a148c,#d81b60,#ff8a00)'],['🌙🎙️✨','linear-gradient(150deg,#0d47a1,#00838f,#00c896)'],['👑🎤💎','linear-gradient(150deg,#311b92,#7b2ff7,#f107a3)'],['🌸🎵🦋','linear-gradient(150deg,#00695c,#26a69a,#ab47bc)'],['🚀⭐🎮','linear-gradient(150deg,#1a237e,#3949ab,#00acc1)'],['🏰🌹👑','linear-gradient(150deg,#4e342e,#ad1457,#ffb300)']];
  document.getElementById('rooms').innerHTML=list.map(r=>{const c=covers[Number(r.id)%covers.length];const own=ownRoom&&ownRoom.id===r.id;
-  const cv=roomCoverOf(r);return `<div class="card room" onclick="enterRoom(${r.id})"><div class="roomcover" style="${cv?`background-image:url(${cv});background-size:cover;background-position:center`:`background:${c[1]}`}"><span class="party">🧑‍🎤👩‍🎤🕺👩‍🎧</span><span class="livebadge">● LIVE</span><span class="listeners">👤 ${roomCounts[r.id]||0}</span></div><div class="roombody"><b>🇧🇩 ${esc(r.name)}</b> ${own?'<span class="badge">My room</span>':''} ${extra.roomPass[r.id]?'🔒':''}<div class="hostline">Host: ${esc(roomHosts[r.owner_id]||'SH User')} · ID: ${1100000+Number(r.id)}</div><div class="muted">${esc(r.announcement||'')}</div></div></div>`}).join('')||'<div class="card">Room paoa jay ni.</div>'}
+  const cv=roomCoverOf(r);return `<div class="card room" onclick="enterRoom(${r.id})"><div class="roomcover" style="${cv?`background-image:url(${cv});background-size:cover;background-position:center`:`background:${c[1]}`}"><span class="party">🧑‍🎤👩‍🎤🕺👩‍🎧</span><span class="livebadge">● LIVE</span><span class="listeners">👤 ${roomCounts[r.id]||0}</span></div><div class="roombody"><b>🇧🇩 ${esc(r.name)}</b> ${own?'<span class="badge">My room</span>':''} ${extra.roomPass[r.id]?'🔒':''}<div class="hostline">Host: ${esc(roomHosts[r.owner_id]||'SH User')} · ID: ${1100000+Number(r.id)}</div><div class="muted">${esc(r.announcement||'')}</div></div></div>`}).join('')||'<div class="card">এখন কোনো room-এ কেউ seat-এ নেই। কেউ room-এ বসলে Popular-এ show করবে।</div>'}
 async function dailyCheckin(){const today=new Date().toDateString();
  if(localStorage.getItem('shg_checkin')===today)return alert('Ajker check-in already neya hoyeche');
  localStorage.setItem('shg_checkin',today);extra.checkinStreak++;saveExtra();await earn(100);alert('🎁 Daily Check-in 100 coins pele! Streak: '+extra.checkinStreak)}
@@ -875,8 +882,9 @@ async function enterRoom(id){if(!me)return alert('Age login koro');
  const kickedUntil=extra.kicked[id];if(kickedUntil&&Date.now()<kickedUntil)return alert('Tumake ei room theke ber kore deya hoyeche. Pore abar dhukte parba.');
  if(extra.roomPass[id]&&(!ownRoom||ownRoom.id!==id)){const p=prompt('Room password dao (4 digit)');if(p!==extra.roomPass[id])return alert('Password vul, dhukte parba na.')}
  let data=allRooms.find(r=>r.id===id);if(db){const q=await db.from('rooms').select('*').eq('id',id).single();if(q.error)return alert(q.error.message);data=q.data}if(!data)return alert('Room paoa jay ni');
- stopVoice();muted=false;speakerOn=true;updateVoiceButtons();room=data;lastMsg=0;lastSignal=0;
- try{if(db){const q=await db.from('voice_signals').select('id').eq('room_id',room.id).eq('receiver_id',me.id).order('id',{ascending:false}).limit(1);if(q.data&&q.data[0])lastSignal=q.data[0].id}}catch(e){}
+ stopVoice();muted=false;speakerOn=true;updateVoiceButtons();room=data;lastMsg=0;lastSignal=0;wantSeatNo=null;
+ const micPromise=startMic();subscribeVoiceRealtime();loadTurnCredentials();
+ const sigPromise=(async()=>{try{if(db){const q=await db.from('voice_signals').select('id').eq('room_id',room.id).eq('receiver_id',me.id).order('id',{ascending:false}).limit(1);if(q.data&&q.data[0])lastSignal=q.data[0].id}}catch(e){}})();
  document.getElementById('roomView').style.display='block';
  document.getElementById('roomName').textContent=room.name;
  document.getElementById('roomMeta').textContent='ID: '+(1100000+Number(room.id));
@@ -884,8 +892,9 @@ async function enterRoom(id){if(!me)return alert('Age login koro');
  document.getElementById('roomAnnounce2').textContent=room.announcement||'';
  document.getElementById('chat').innerHTML='<div class="msg sys">👋 '+esc(me.name)+' room e dhukeche</div>';
  profiles[me.id]=Object.assign({},profiles[me.id]||{},me,{avatar:extra.avatar});applyRoomTheme();renderRocket();updateContribLabel();
- await refreshSeats();await loadChat();
- timers.forEach(clearInterval);timers=[setInterval(refreshSeats,2500),setInterval(loadChat,2500),setInterval(pollSignals,700),setInterval(syncPeers,3000),setInterval(seatHeartbeat,5000)];seatHeartbeat();subscribeVoiceRealtime();loadTurnCredentials();await autoSeat();pollSignals();
+ await refreshSeats();loadChat();
+ timers.forEach(clearInterval);timers=[setInterval(refreshSeats,1200),setInterval(loadChat,2500),setInterval(pollSignals,300),setInterval(syncPeers,1000),setInterval(seatHeartbeat,5000)];seatHeartbeat();
+ await micPromise;await autoSeat();await sigPromise;pollSignals();syncPeers();
 }
 function copyRoomId(){const id=String(1100000+Number(room.id));if(navigator.clipboard)navigator.clipboard.writeText(id);toast('Room ID copy hoyeche: '+id)}
 function editAnnouncement(){if(isOwner())roomSettings();else toast('Sudhu room owner announcement change korte parbe')}
@@ -898,10 +907,11 @@ let lastSeatBeat=0;
 async function seatHeartbeat(){if(!db||!room||!me||!mySeat)return;const now=Date.now();if(now-lastSeatBeat<4000)return;lastSeatBeat=now;
  try{await db.from('seats').update({updated_at:new Date().toISOString()}).eq('id',mySeat.id).eq('profile_id',me.id)}catch(e){}}
 function freshSeats(rows){const now=Date.now(),seenP=new Set(),seenNo=new Set(),out=[],stale=[];
- // newest first for dedupe; heartbeat every 5s, 45s grace (background tab timer slow holeo seat thakbe).
+ // newest first; heartbeat 5s, 30s stale grace. Host seat (0) sudhu room owner.
  [...(rows||[])].sort((a,b)=>Date.parse(b.updated_at||0)-Date.parse(a.updated_at||0)).forEach(x=>{
   const age=now-Date.parse(x.updated_at||0),mine=String(x.profile_id)===String(me?.id);
-  if(!mine&&(!isFinite(age)||age>45000)){stale.push(x);return}
+  if(Number(x.seat_no)===0&&room&&String(x.profile_id)!==String(room.owner_id)){stale.push(x);return}
+  if(!mine&&(!isFinite(age)||age>30000)){stale.push(x);return}
   if(seenP.has(String(x.profile_id))||seenNo.has(Number(x.seat_no))){stale.push(x);return}
   seenP.add(String(x.profile_id));seenNo.add(Number(x.seat_no));out.push(x)});
  if(db&&stale.length)stale.forEach(x=>{try{db.from('seats').delete().eq('id',x.id).then(()=>{},()=>{})}catch(e){}});
@@ -911,10 +921,10 @@ async function refreshSeats(){if(!room)return;if(!db){profiles[me.id]=me;documen
  if(ids.length){const p=await db.from('profiles').select('*').in('id',ids);(p.data||[]).forEach(x=>profiles[x.id]=x)}
  profiles[me.id]=Object.assign({},profiles[me.id]||{},me,{avatar:extra.avatar});const prevSeat=mySeat;mySeat=seats.find(s=>String(s.profile_id)===String(me.id))||null;
  if(mySeat&&Date.now()>muteSyncUntil&&!!mySeat.muted!==muted){muted=!!mySeat.muted;applyMuteState();toast(muted?'🔇 Tumar mic mute kora hoyeche':'🎙️ Tumar mic unmute hoyeche')}
- if(prevSeat&&!mySeat){if(wantSeatNo!==null&&room){toast('Seat abar bosano hocche…');setTimeout(()=>autoSeat(true),600)}else if(localStream){stopVoice();toast('Seat theke sorano hoyeche, mic bondho')}}
+ if(prevSeat&&!mySeat){if(wantSeatNo!==null&&room){toast('Seat abar bosano hocche…');setTimeout(()=>autoSeat(true),100)}else if(localStream){stopVoice();toast('Seat theke sorano hoyeche, mic bondho')}}
  document.getElementById('roomMeta').textContent='ID: '+(1100000+Number(room.id))+' · 👤 '+seats.length;
  renderSeats();syncPeers()}
-function isOwner(){return room&&me&&room.owner_id===me.id}
+function isOwner(){return !!(room&&me&&String(room.owner_id)===String(me.id))}
 function isRoomAdmin(){return isOwner()||(extra.roomAdmins[room?.id]||[]).includes(me.id)}
 function renderSeats(){let h='';const total=seatTotal();
  const palettes=[['#ffe082','#ff7eb6','#7b2ff7','#ffb30099'],['#69f0ae','#00c896','#0077b6','#00ffcc88'],['#64d8ff','#2979ff','#7b2ff7','#64d8ff88'],['#ff9e80','#ff4081','#8e24aa','#ff408188'],['#ffd54f','#ff8f00','#d84315','#ffb30088'],['#80cbc4','#00897b','#283593','#00ffcc77'],['#ea80fc','#7b2ff7','#303f9f','#ea80fc88'],['#a7ffeb','#00bfa5','#00695c','#00ffcc88'],['#90caf9','#1976d2','#6a1b9a','#64d8ff88'],['#f48fb1','#d81b60','#6a1b9a','#ff7eb688']];
@@ -927,30 +937,32 @@ function renderSeats(){let h='';const total=seatTotal();
  document.getElementById('seats').innerHTML=h}
 async function tapSeat(no){const s=seats.find(x=>x.seat_no===no);
  if(s){seatProfile(s);return}
+ if(Number(no)===0&&!isOwner())return alert('Host seat-e sudhu room owner boshte parbe.');
  const locked=(extra.lockedSeats[room.id]||[]).includes(no);
  if(locked&&!isRoomAdmin())return alert('Ei seat lock kora ache.');
  if(locked&&isRoomAdmin()&&confirm('Seat lock ache. Unlock korba?')){extra.lockedSeats[room.id]=extra.lockedSeats[room.id].filter(x=>x!==no);saveExtra();renderSeats();return}
  ensureAudioCtx();muted=false;wantSeatNo=no;updateVoiceButtons();
- const micOk=await startMic();
+ const micPromise=startMic();
  if(db)await db.from('seats').delete().eq('room_id',room.id).eq('profile_id',me.id);
  const r=db?await db.from('seats').insert({room_id:room.id,profile_id:me.id,seat_no:no,muted:false,updated_at:new Date().toISOString()}).select().single():{data:{id:Date.now(),room_id:room.id,profile_id:me.id,seat_no:no,muted:false}};if(!db){seats=seats.filter(x=>x.profile_id!==me.id);seats.push(r.data);mySeat=r.data}
  if(r.error)return alert(r.error.message);
- newVoiceSession();await refreshSeats();
+ const micOk=await micPromise;
+ newVoiceSession();await refreshSeats();syncPeers();pollSignals();
  toast(micOk?'🎙️ Seat e boshecho, mic on — ekhon kotha bolo':'Seat e boshecho, kintu mic Allow dao ni') }
-async function autoSeat(reseat){if(!room||!me||mySeat)return false;const now=Date.now();if(now-lastAutoSeat<2500)return false;lastAutoSeat=now;
+async function autoSeat(reseat){if(!room||!me||mySeat)return false;const now=Date.now();if(now-lastAutoSeat<300)return false;lastAutoSeat=now;
  const total=seatTotal(),locked=extra.lockedSeats[room.id]||[];
  let no=null;
- if(wantSeatNo!==null&&!seats.some(x=>x.seat_no===wantSeatNo)&&!locked.includes(wantSeatNo))no=wantSeatNo;
+ if(wantSeatNo!==null&&!(Number(wantSeatNo)===0&&!isOwner())&&!seats.some(x=>x.seat_no===wantSeatNo)&&!locked.includes(wantSeatNo))no=wantSeatNo;
  else if(isOwner()&&!seats.some(x=>x.seat_no===0))no=0;
  else for(let i=1;i<=total;i++){if(!seats.some(x=>x.seat_no===i)&&!locked.includes(i)){no=i;break}}
  if(no===null){setVoiceNote();return false}
  wantSeatNo=no;muted=false;ensureAudioCtx();updateVoiceButtons();
- await startMic();
+ const micPromise=startMic();
  if(db){await db.from('seats').delete().eq('room_id',room.id).eq('profile_id',me.id);
   const r=await db.from('seats').insert({room_id:room.id,profile_id:me.id,seat_no:no,muted:false,updated_at:new Date().toISOString()}).select().single();
   if(r.error){/* onno keu seat niye nile abar refresh kore onno seat */await refreshSeats();return false}}
  else{seats=seats.filter(x=>x.profile_id!==me.id);seats.push({id:Date.now(),room_id:room.id,profile_id:me.id,seat_no:no,muted:false});mySeat=seats[seats.length-1]}
- newVoiceSession();await refreshSeats();syncPeers();
+ await micPromise;newVoiceSession();await refreshSeats();syncPeers();pollSignals();
  toast(reseat?'🎙️ Seat e abar boshecho, mic on':'🎙️ Room e dhuke seat e boshecho, mic on — ekhon kotha bolo');return true}
 function seatProfile(s){const p=profiles[s.profile_id]||{name:'ID '+s.profile_id};const mine=s.profile_id===me.id;
  const adminBtns=isOwner()&&!mine?`<div class="row"><button class="alt" onclick="toggleRoomAdmin(${s.profile_id})">Room Admin ${((extra.roomAdmins[room.id]||[]).includes(s.profile_id))?'Soraw':'Dao'}</button><button class="danger" onclick="kickUser(${s.profile_id})">Kick</button></div>
@@ -985,6 +997,10 @@ function shareRoom(){const t='SH-Group Room: '+room.name+'\nRoom ID: '+(1100000+
  if(navigator.share)navigator.share({title:'SH-Group',text:t,url:location.href}).catch(()=>{});
  else{navigator.clipboard&&navigator.clipboard.writeText(t);alert('Room link copy hoyeche')}}
 function confirmLeave(){openModal('<h3>Room theke ber hoba?</h3><div class="row"><button class="danger" onclick="closeModal();leaveRoom()">Exit</button><button class="alt" onclick="closeModal()">Keep / Thako</button></div>')}
+function leaveSeatOnClose(){if(!db||!room||!me||!mySeat)return;const seatId=mySeat.id,profileId=me.id;wantSeatNo=null;
+ try{let token=SUPABASE_ANON_KEY;try{const raw=JSON.parse(localStorage.getItem(SUPABASE_AUTH_KEY)||'null');token=(raw&&(raw.access_token||(raw.currentSession&&raw.currentSession.access_token)))||token}catch(e){}
+  fetch(SUPABASE_URL+'/rest/v1/seats?id=eq.'+encodeURIComponent(seatId)+'&profile_id=eq.'+encodeURIComponent(profileId),{method:'DELETE',keepalive:true,headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+token,Prefer:'return=minimal'}}).catch(()=>{})}catch(e){}
+ try{db.from('seats').delete().eq('id',seatId).eq('profile_id',profileId).then(()=>{},()=>{})}catch(e){}}
 async function leaveRoom(){wantSeatNo=null;unsubscribeVoiceRealtime();timers.forEach(clearInterval);timers=[];
  if(mySeat)await db.from('seats').delete().eq('id',mySeat.id);
  mySeat=null;muted=false;stopVoice();room=null;document.getElementById('roomView').style.display='none';renderMe();loadRooms()}
@@ -1534,7 +1550,7 @@ function readRoomCover(input){const f=input.files[0];if(!f||!room)return;shrinkI
 async function saveProfile(){me.name=document.getElementById('epName').value.trim()||me.name;
  extra.gender=document.getElementById('epGender').value;extra.birthday=document.getElementById('epBirth').value;
  extra.bio=document.getElementById('epBio').value.trim();saveExtra();saveMe();
- me.gender=extra.gender;me.birthday=extra.birthday;me.bio=extra.bio;me.avatar=extra.avatar;extra.profileOwnerId=me.id;extra.profileOwnerEmail=me.email||me.mobile||'';saveExtra();if(extra.gender&&extra.birthday)localStorage.setItem(profileCompleteKey(),'1');profiles[me.id]=Object.assign({},profiles[me.id]||{},me,{avatar:extra.avatar});if(room)renderSeats();if(db){await updateProfileInSupabase({name:me.name,avatar:extra.avatar,cover:extra.cover,gender:extra.gender,birthday:extra.birthday||null,bio:extra.bio,profile_complete:!!(extra.gender&&extra.birthday)})}
+ me.gender=extra.gender;me.birthday=extra.birthday;me.bio=extra.bio;me.avatar=extra.avatar;extra.profileOwnerId=me.id;extra.profileOwnerEmail=me.email||me.mobile||'';saveExtra();if(extra.gender&&extra.birthday)markProfileComplete();profiles[me.id]=Object.assign({},profiles[me.id]||{},me,{avatar:extra.avatar});if(room)renderSeats();if(db){await updateProfileInSupabase({name:me.name,avatar:extra.avatar,cover:extra.cover,gender:extra.gender,birthday:extra.birthday||null,bio:extra.bio,profile_complete:!!(extra.gender&&extra.birthday)})}
  openProfileDetail();toast('Profile save hoyeche')}
 function openPeople(kind){let list=extra[kind]||[];let note='';
  if(kind==='visitors'&&extra.svip<1&&list.length>5){list=list.slice(0,5);note='<div class="card">👑 SVIP1 hole sob visitor dekhte parba. <button class="gold" onclick="openSVIP()">SVIP Nao</button></div>'}
@@ -1929,13 +1945,13 @@ function makePeer(pid,mode){const old=peers[pid],oldMeta=peerMeta[pid];
  if(old&&old.connectionState!=='closed'&&old.connectionState!=='failed'&&!(oldMeta&&oldMeta.forceRecreate)&&wantMode===((oldMeta&&oldMeta.mode)||'all'))return old;
  const keep=oldMeta||{lastOffer:0,attempts:0,session:'',makingOffer:false,ignoreOffer:false,cycle:0};
  if(old)closePeer(pid);
- const pc=new RTCPeerConnection({iceServers:iceServers(),iceTransportPolicy:wantMode==='relay'?'relay':'all',iceCandidatePoolSize:4,bundlePolicy:'max-bundle',rtcpMuxPolicy:'require'});peers[pid]=pc;
+ const pc=new RTCPeerConnection({iceServers:iceServers(),iceTransportPolicy:wantMode==='relay'?'relay':'all',iceCandidatePoolSize:8,bundlePolicy:'max-bundle',rtcpMuxPolicy:'require'});peers[pid]=pc;
  peerMeta[pid]=Object.assign(keep,{mode:wantMode,connectSince:Date.now(),disconnectedSince:0,connectedSince:0,makingOffer:false,ignoreOffer:false,forceRecreate:false,lastBytes:0,lastBytesAt:Date.now()});
  pendingIce[pid]=pendingIce[pid]||[];peerBytes[pid]=0;peerCand[pid]={local:0,remote:0,gather:'new'};delete peerPath[pid];
  pc.onnegotiationneeded=()=>{const m=peerMeta[pid];
   if(m&&!m.makingOffer&&pc.signalingState==='stable'&&!pc.localDescription)setTimeout(()=>sendOffer(pid,true),0)};
  ensureTracks(pc);
- setTimeout(()=>{if(peers[pid]===pc&&pc.iceConnectionState==='new'&&pc.signalingState==='stable'&&!pc.localDescription)sendOffer(pid,true)},3200);
+ setTimeout(()=>{if(peers[pid]===pc&&pc.iceConnectionState==='new'&&pc.signalingState==='stable'&&!pc.localDescription)sendOffer(pid,true)},1200);
  pc.onicecandidate=e=>{if(e.candidate){peerCand[pid]=(peerCand[pid]||{local:0,remote:0});peerCand[pid].local++;signal(pid,'ice',e.candidate.toJSON(),peerMeta[pid]&&peerMeta[pid].outSession);setVoiceNote()}};
  pc.onicegatheringstatechange=()=>{peerCand[pid]=(peerCand[pid]||{local:0,remote:0});peerCand[pid].gather=pc.iceGatheringState;setVoiceNote()};
  const onConn=()=>{const st=pc.connectionState,ist=pc.iceConnectionState,meta=peerMeta[pid];
@@ -1964,8 +1980,8 @@ async function sendOffer(pid,force){if(!room||!mySeat)return;if(!localStream)awa
  if(pc.signalingState!=='stable'&&pc.signalingState!=='have-local-offer')return;
  const now=Date.now();
  // Offer flood bondho: force holeo 3 second er age notun offer na (signal table vore jay, ICE reset hoy).
- if(now-(meta.lastOffer||0)<3000)return;
- if(!force&&now-(meta.lastOffer||0)<7000)return;
+ if(now-(meta.lastOffer||0)<1200)return;
+ if(!force&&now-(meta.lastOffer||0)<2500)return;
  // Ager offer pathano ache, ICE checking: notun offer na baniye eki SDP abar pathao (signal hariye gele kaj korbe).
  if(pc.signalingState==='have-local-offer'&&pc.localDescription&&pc.iceConnectionState!=='new'){
   meta.lastOffer=now;await signal(pid,'offer',{desc:{type:pc.localDescription.type,sdp:pc.localDescription.sdp},mode:meta.mode||'all'},meta.outSession);return}
@@ -1981,7 +1997,7 @@ async function sendOffer(pid,force){if(!room||!mySeat)return;if(!localStream)awa
   await signal(pid,'offer',{desc:{type:pc.localDescription.type,sdp:pc.localDescription.sdp},mode:meta.mode||'all'},meta.outSession);
   voiceStatus[pid]='connect hocche…';setVoiceNote()}
  catch(e){voiceStatus[pid]='offer error, abar try hocche…';setVoiceNote();
-  setTimeout(()=>{if(peers[pid]===pc&&pc.iceConnectionState==='new')sendOffer(pid,true)},3500)}
+  setTimeout(()=>{if(peers[pid]===pc&&pc.iceConnectionState==='new')sendOffer(pid,true)},1200)}
  finally{meta.makingOffer=false}}
 let syncingPeers=false;
 async function syncPeers(){if(!room||!mySeat){Object.keys(peers).forEach(closePeer);return}if(syncingPeers)return;syncingPeers=true;
@@ -1993,21 +2009,21 @@ async function syncPeers(){if(!room||!mySeat){Object.keys(peers).forEach(closePe
   const iOffer=Number(me.id)<Number(s.profile_id),now=Date.now();
   const connected=pc.connectionState==='connected'||pc.iceConnectionState==='connected'||pc.iceConnectionState==='completed';
   // Connected kintu 9s dhore bytesReceived barche na = awaz asche na, notun kore connect.
-  if(connected&&meta.connectedSince&&now-meta.connectedSince>9000&&now-(meta.lastBytesAt||now)>9000){
+  if(connected&&meta.connectedSince&&now-meta.connectedSince>6000&&now-(meta.lastBytesAt||now)>6000){
    meta.cycle=(meta.cycle||0)+1;meta.forceRecreate=true;meta.lastOffer=0;
    pc=makePeer(s.profile_id,meta.cycle%2?'relay':'all');meta=peerMeta[s.profile_id];
    voiceStatus[s.profile_id]='awaz asche na, abar connect hocche…';sendOffer(s.profile_id,true);continue}
   if(connected)continue;
-  if(pc.iceConnectionState==='new'&&pc.signalingState==='stable'&&!pc.localDescription&&now-(meta.connectSince||now)>3000){
+  if(pc.iceConnectionState==='new'&&pc.signalingState==='stable'&&!pc.localDescription){
    voiceStatus[s.profile_id]='connect hocche…';sendOffer(s.profile_id,true);continue}
   const stuckSince=meta.disconnectedSince||meta.connectSince||now;
-  const stuck=now-stuckSince>9000;
-  if(stuck&&(iOffer||now-stuckSince>12000)){
+  const stuck=now-stuckSince>5000;
+  if(stuck){
    // 9s stuck -> peer sotti sotti recreate, ekbar relay-only, ekbar all path.
    meta.cycle=(meta.cycle||0)+1;meta.forceRecreate=true;meta.lastOffer=0;meta.waitSince=now;
    pc=makePeer(s.profile_id,meta.cycle%2?'relay':'all');meta=peerMeta[s.profile_id];
    voiceStatus[s.profile_id]='abar connect hocche…';sendOffer(s.profile_id,true);continue}
-  if(iOffer||now-(meta.waitSince||(meta.waitSince=now))>8000)sendOffer(s.profile_id,false)}
+  sendOffer(s.profile_id,true)}
  for(const pid of Object.keys(peers))if(!others.some(s=>String(s.profile_id)===String(pid)))closePeer(pid);
  updateVoiceButtons();setVoiceNote()}finally{syncingPeers=false}}
 let pollingSignals=false;
@@ -2057,7 +2073,7 @@ async function pollSignalsInner(){if(!room||!me)return;
     if(pc.remoteDescription){try{await pc.addIceCandidate(payload);(peerCand[m.sender_id]=peerCand[m.sender_id]||{local:0,remote:0}).remote++}catch(e){}}
     else{(pendingIce[m.sender_id]=pendingIce[m.sender_id]||[]).push(payload)}}
   }catch(e){if(!meta.ignoreOffer){voiceStatus[m.sender_id]='abar try hocche…';
-    setTimeout(()=>sendOffer(m.sender_id,true),1500)}}
+    setTimeout(()=>sendOffer(m.sender_id,true),500)}}
   setVoiceNote()}
  if(data&&data.length>=120)setTimeout(pollSignals,50)}
 // Event carousel + init
@@ -2081,7 +2097,8 @@ document.addEventListener('visibilitychange',()=>{
  else if(document.visibilityState==='visible'&&!me)checkGoogleSession();
 });
 window.addEventListener('focus',()=>{if(!me)checkGoogleSession()});
-window.addEventListener('beforeunload',()=>{if(me){try{localStorage.setItem('shg_me',JSON.stringify(me))}catch(e){}}});
+window.addEventListener('pagehide',leaveSeatOnClose);
+window.addEventListener('beforeunload',()=>{leaveSeatOnClose();if(me){try{localStorage.setItem('shg_me',JSON.stringify(me))}catch(e){}}});
 if(me){if(!db)seedLocal();showApp();ensureOwnRoom();loadRooms();startAdminSync()}
-setInterval(()=>{if(me&&!room)loadRooms()},20000);
+setInterval(()=>{if(me&&!room)loadRooms()},10000);
 </script></body></html>
