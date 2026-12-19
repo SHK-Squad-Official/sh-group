@@ -329,6 +329,12 @@ body{background:linear-gradient(180deg,#a9f5df,#eafff6 300px,#fbfffd)}
 .adminQuick{display:flex;gap:6px;flex-wrap:wrap}.adminQuick button{width:auto;margin:0;padding:8px 11px;border-radius:99px}
 .adminLog{max-height:46vh;overflow:auto}.adminLog div{padding:8px 4px;border-bottom:1px solid #e0e0e0;font-size:13px}
 @media(max-width:420px){.adminStats{grid-template-columns:repeat(2,1fr)}.adminGrid{gap:7px}.adminTile{font-size:11px;min-height:80px}}
+.admHead{background:linear-gradient(180deg,#00d9a5,#00b894 55%,#009e7e);border-radius:18px;padding:12px 12px 10px;margin:-4px -4px 12px;color:#fff;box-shadow:0 10px 24px #009e7e55}
+.admHeadTop{display:flex;align-items:center;gap:9px}.admLogo{width:38px;height:38px;border-radius:50%;background:#fff;color:#00a67e;display:flex;align-items:center;justify-content:center;font-weight:1000;font-size:19px;flex:0 0 38px}
+.admHeadTop b{font-size:18px}.admBadge{background:#fff;color:#009e7e;border-radius:99px;padding:2px 9px;font-size:11px;font-weight:1000;margin-left:4px}.admHeadTop small{display:block;opacity:.92;font-weight:700}
+.admTabs{display:flex;gap:7px;overflow-x:auto;padding:11px 1px 3px;scrollbar-width:none}.admTabs::-webkit-scrollbar{display:none}
+.admTab{flex:0 0 auto;background:#ffffff2b;border:1.5px solid #ffffff55;color:#fff;border-radius:99px;padding:7px 13px;font-size:13px;font-weight:900;cursor:pointer;position:relative}
+.admTab.on{background:#fff;color:#009e7e}.admTab i{position:absolute;top:-6px;right:-3px;background:#ff2e4d;color:#fff;font-style:normal;font-size:10px;border-radius:99px;padding:1px 6px}
 
 /* Room layout fix: voice status visible, side icons no overlap, toolbar fits */
 #voiceNote{display:block!important;margin:8px 0 2px;padding:9px 11px;border-radius:13px;background:#031826cc;border:1.5px solid #00ffcc88;color:#eafff5!important;font-size:12.5px;font-weight:700;line-height:1.45;word-break:break-word;box-shadow:0 6px 18px #0006}
@@ -755,7 +761,7 @@ let me=JSON.parse(localStorage.getItem('shg_me')||'null');
 let lang=localStorage.getItem('shg_lang')||'en';
 let room=null,allRooms=[],seats=[],profiles={},roomCounts={},roomHosts={},roomCat='All',timers=[],lastMsg=0,lastSignal=0,localStream=null,micFallback=false,silentCtx=null,peers={},muted=false,speakerOn=true,mySeat=null,ownRoom=null,wantSeatNo=null,lastAutoSeat=0,voiceChannel=null;
 let lastProfileCreated=false,googleProfileMeta={},setupAvatarData='';
-const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',cp:'',items:[],using:{},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],visitors:[],blocked:[],contrib:[],giftRecord:[],bagRecord:[],rocket:0,rocketClaimed:[],lockedSeats:{},roomAdmins:[],kicked:{},roomPass:{},roomTheme:{},roomCover:{},seatCount:{},events:null,announcement:'',gameCfg:{},eventGifts:null,sellers:null,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},rechargeRequests:[],apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance cholche, pore try koro.',updateNotice:'',coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:30,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},notifications:[],checkinStreak:0,inviteCount:0,medals:['🥇','🥈','🥉','🏆','⭐','💎']};
+const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',cp:'',items:[],using:{},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],visitors:[],blocked:[],contrib:[],giftRecord:[],bagRecord:[],rocket:0,rocketClaimed:[],lockedSeats:{},roomAdmins:[],kicked:{},roomPass:{},roomTheme:{},roomCover:{},seatCount:{},events:null,announcement:'',gameCfg:{},eventGifts:null,sellers:null,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},rechargeRequests:[],apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance cholche, pore try koro.',updateNotice:'',coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:30,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},notifications:[],checkinStreak:0,inviteCount:0,medals:['🥇','🥈','🥉','🏆','⭐','💎']};
 let extra=Object.assign({},DEF,JSON.parse(localStorage.getItem('shg_extra')||'{}'));
 const T={en:{login:'Gmail diye Login',loginBtn:'Gmail diye Login (Test)',loginNote:'Google button asol Gmail login. Password ekhane diba na.',rooms:'Rooms'},bn:{login:'Gmail দিয়ে লগইন',loginBtn:'Gmail দিয়ে লগইন (Test)',loginNote:'Google বাটন আসল Gmail লগইন। পাসওয়ার্ড এখানে দিবা না।',rooms:'রুম'}};
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -1878,14 +1884,14 @@ async function submitManualRecharge(method){const amount=Math.floor(Number(docum
  extra.rechargeRequests=[req,...(extra.rechargeRequests||[])].slice(0,100);saveExtra();
  openWallet('coins');toast(sent?'✅ Request geche. Admin Approve dile coin jog hobe.':'Request save hoyeche, net ele Admin dekhbe.')}
 async function ownerRecharge(){sessionStorage.setItem('shg_admin_unlocked','1');
- openModal('<h3>💗🧡 bKash / Nagad Recharge</h3><p class="muted">Request load hocche…</p>');
+ openModal(adminHead('recharge')+'<h3>💗🧡 bKash / Nagad Recharge</h3><p class="muted">Request load hocche…</p>');
  await refreshRechargeRequests(true);renderOwnerRecharge()}
 function renderOwnerRecharge(){const pn=extra.payNumbers||{};
  const pending=rechargeAll.filter(r=>r.status==='pending'),done=rechargeAll.filter(r=>r.status!=='pending').slice(0,10);
  const row=(r,actions)=>`<div class="adminCard"><b>${r.method==='bkash'?'💗 bKash':'🧡 Nagad'} · ৳${fmt(r.amount)} → 🪙 ${fmt(r.coins)}</b>
  <div class="muted">${esc(r.userName||'User')} · ID ${100000+Number(r.userId)}<br>Sender: <b>${esc(r.sender)}</b><br>TrxID: <b>${esc(r.trx)}</b> <button class="alt" style="width:auto;padding:2px 8px;margin:0" onclick="copyText('${esc(r.trx)}')">Copy</button><br>${new Date(r.at).toLocaleString()} · ${r.status==='approved'?'✅ Approved':r.status==='rejected'?'❌ Rejected':'⏳ Pending'}</div>
  ${actions?`<div class="row"><button class="gold" onclick="approveRecharge('${r.reqId}')">✅ Approve — Coin Dao</button><button class="danger" onclick="rejectRecharge('${r.reqId}')">❌ Reject</button></div>`:''}</div>`;
- openModal(`<h3>💗🧡 bKash / Nagad Recharge</h3>
+ openModal(adminHead('recharge')+`<h3>💗🧡 bKash / Nagad Recharge</h3>
  <div class="adminCard"><h4>Amar Number (user taka pathabe)</h4>
  <label>💗 bKash number</label><input id="pnBkash" placeholder="01XXXXXXXXX" inputmode="tel" value="${esc(pn.bkash||'')}">
  <input id="pnBkashName" placeholder="bKash account name (optional)" value="${esc(pn.bkashName||'')}">
@@ -2071,20 +2077,49 @@ function termsPanel(){openModal('<h3>📄 Terms</h3><p class="muted">Coin virtua
 async function ownerPanel(){const pin=await appPrompt('Owner PIN dao','password');if(pin===null)return;
  if(pin!==(localStorage.getItem('shg_owner_pin')||'123456'))return toast('PIN vul');
  sessionStorage.setItem('shg_admin_unlocked','1');ownerHome()}
-function adminTiles(){return [['🪙','Coins / Users','ownerCoins()','#ff9800,#d81b60'],['🏠','Rooms','ownerRooms()','#00c896,#0077b6'],['💗','bKash/Nagad','ownerRecharge()','#e2136e,#f6921e'],['📦','Packages','ownerPackages()','#7b2ff7,#f107a3'],['👑','SVIP','ownerSVIP()','#ffb300,#d84315'],['🎮','Games Editor','ownerGames()','#2979ff,#7b2ff7'],['🚩','Events','ownerEvents()','#ff2e7e,#7b2ff7'],['📢','Announcement','ownerAnnounce()','#00bfa5,#00695c'],['🎁','Event Gifts','ownerEventGifts()','#ff7043,#c62828'],['👛','Coin Sellers','ownerSellers()','#26a69a,#1565c0'],['🚀','Rocket','ownerRocket()','#64d8ff,#311b92'],['🔐','Login Connect','ownerLogin()','#5e35b1,#00838f'],['🛠️','Maintenance','ownerApp()','#fb8c00,#6d4c00'],['🔑','API Key','ownerApi()','#00897b,#1a237e'],['🧾','Admin Log','ownerLog()','#546e7a,#263238'],['🔄','Sync Now','syncAdminNow()','#00c853,#00695c']]}
+const ADMIN_TABS=[['dashboard','Dashboard','ownerHome()'],['events','Event o Banner','ownerEvents()'],['recharge','Recharge','ownerRecharge()'],['users','User','ownerCoins()'],['packages','Package','ownerPackages()'],['svip','SVIP','ownerSVIP()'],['rocket','Rocket','ownerRocket()'],['payment','Payment Settings','ownerPayment()'],['login','Login Connect','ownerLogin()'],['games','Game','ownerGames()'],['rooms','Room o Family','ownerRooms()'],['app','App / API','ownerApp()'],['log','Admin Log','ownerLog()']];
+function adminHead(active){const pend=(typeof rechargeAll!=='undefined'?rechargeAll.filter(r=>r.status==='pending').length:0);
+ return `<div class="admHead"><div class="admHeadTop"><div class="admLogo">S</div><div><b>SH-Group</b><span class="admBadge">ADMIN</span><small>Maliker control panel · Config v${extra.configVersion} · Sync: ${esc(extra.adminSync||'local')}</small></div></div>
+ <div class="admTabs">${ADMIN_TABS.map(t=>`<button class="admTab ${t[0]===active?'on':''}" onclick="${t[2]}">${t[1]}${t[0]==='recharge'&&pend?`<i>${pend}</i>`:''}</button>`).join('')}</div></div>`}
+function ownerPayment(){const pn=extra.payNumbers||{},ps=extra.paySettings||{};
+ openModal(adminHead('payment')+`<h3>💳 Payment Settings</h3>
+ <p class="muted">Ekhane save korle number sob user-er Wallet-e jabe (~20 second). App Secret / Password / API Key ekhane save hoy na — merchant server connect hole segulo server-e bosbe, chat-e dio na.</p>
+ <div class="adminCard"><h4><span style="background:#e2136e;color:#fff;border-radius:6px;padding:1px 7px">bKash</span> Merchant Settings</h4>
+ <label>bKash number (user taka pathabe)</label><input id="psBkash" placeholder="01XXXXXXXXX" inputmode="tel" value="${esc(pn.bkash||'')}">
+ <label>Merchant / account name</label><input id="psBkashName" value="${esc(pn.bkashName||'')}">
+ <label>bKash App Key</label><input id="psBkashKey" value="${esc(ps.bkashAppKey||'')}">
+ <label>bKash App Secret (save hobe na)</label><input id="psBkashSecret" type="password" placeholder="Server-e bosbe">
+ <label>bKash Username</label><input id="psBkashUser" value="${esc(ps.bkashUsername||'')}">
+ <label>bKash Password (save hobe na)</label><input type="password" placeholder="Server-e bosbe"></div>
+ <div class="adminCard"><h4><span style="background:#f6921e;color:#fff;border-radius:6px;padding:1px 7px">Nagad</span> Merchant Settings</h4>
+ <label>Nagad number</label><input id="psNagad" placeholder="01XXXXXXXXX" inputmode="tel" value="${esc(pn.nagad||'')}">
+ <label>Merchant / account name</label><input id="psNagadName" value="${esc(pn.nagadName||'')}">
+ <label>Nagad Merchant ID</label><input id="psNagadMid" value="${esc(ps.nagadMerchantId||'')}">
+ <label>Nagad API Key (save hobe na)</label><input type="password" placeholder="Server-e bosbe"></div>
+ <div class="adminCard"><h4>💳 Card / Bank Gateway</h4>
+ <label><input type="checkbox" id="psCardOn" ${ps.cardOn?'checked':''} style="width:auto"> Card payment chalu</label>
+ <input id="psGateway" placeholder="Gateway nam (jemon SSLCommerz, ShurjoPay)" value="${esc(ps.gateway||'')}">
+ <input id="psStoreId" placeholder="Store ID / Merchant ID" value="${esc(ps.storeId||'')}"></div>
+ <button onclick="saveOwnerPayment()">Save & Publish — Sob User-e Jabe</button>
+ <button class="alt" onclick="ownerRecharge()">⏳ Pending Recharge Dekho</button>`)}
+function saveOwnerPayment(){extra.payNumbers={bkash:document.getElementById('psBkash').value.replace(/\D/g,''),bkashName:document.getElementById('psBkashName').value.trim(),nagad:document.getElementById('psNagad').value.replace(/\D/g,''),nagadName:document.getElementById('psNagadName').value.trim()};
+ extra.paySettings={cardOn:document.getElementById('psCardOn').checked,gateway:document.getElementById('psGateway').value.trim(),storeId:document.getElementById('psStoreId').value.trim(),bkashAppKey:document.getElementById('psBkashKey').value.trim(),bkashUsername:document.getElementById('psBkashUser').value.trim(),nagadMerchantId:document.getElementById('psNagadMid').value.trim()};
+ logAdmin('Payment settings update');bumpConfig();toast('Payment settings publish hoyeche, sob user pabe');ownerPayment()}
+function adminTiles(){return [['🪙','Coins / Users','ownerCoins()','#ff9800,#d81b60'],['🏠','Rooms','ownerRooms()','#00c896,#0077b6'],['💗','Recharge','ownerRecharge()','#e2136e,#f6921e'],['📦','Packages','ownerPackages()','#7b2ff7,#f107a3'],['👑','SVIP','ownerSVIP()','#ffb300,#d84315'],['🎮','Games Editor','ownerGames()','#2979ff,#7b2ff7'],['🚩','Events','ownerEvents()','#ff2e7e,#7b2ff7'],['📢','Announcement','ownerAnnounce()','#00bfa5,#00695c'],['🎁','Event Gifts','ownerEventGifts()','#ff7043,#c62828'],['👛','Coin Sellers','ownerSellers()','#26a69a,#1565c0'],['🚀','Rocket','ownerRocket()','#64d8ff,#311b92'],['💳','Payment Settings','ownerPayment()','#e2136e,#f6921e'],['🔐','Login Connect','ownerLogin()','#5e35b1,#00838f'],['🛠️','Maintenance','ownerApp()','#fb8c00,#6d4c00'],['🔑','API Key','ownerApi()','#00897b,#1a237e'],['🧾','Admin Log','ownerLog()','#546e7a,#263238'],['🔄','Sync Now','syncAdminNow()','#00c853,#00695c']]}
 async function ownerHome(){let users='—',rooms=allRooms.length||'—';
  if(db){try{const u=await db.from('profiles').select('id',{count:'exact',head:true});if(u.count!=null)users=u.count;
   const r=await db.from('rooms').select('id',{count:'exact',head:true});if(r.count!=null)rooms=r.count}catch(e){}}
- openModal(`<div class="adminHero"><h3>👑 SH Admin Panel</h3>
+ await refreshRechargeRequests(true).catch(()=>{});const pendN=rechargeAll.filter(r=>r.status==='pending').length;
+ openModal(adminHead('dashboard')+`<div class="adminHero"><h3>👑 Dashboard</h3>
  <p class="muted">Devoloper By Shakib · Config v${extra.configVersion} · Sync: ${esc(extra.adminSync||'local')}</p>
  <p style="margin:4px 0">Save korlei Supabase-e jabe, sob user-er app ~20 second-e auto update hobe. Default PIN bodle nao, PIN chat-e likho na.</p>
- <div class="adminStats"><div><b>${users}</b><small>Users</small></div><div><b>${rooms}</b><small>Rooms</small></div><div><b>${GAME_LIST.filter(g=>gameCfg(g[1]).on!==false).length}/${GAME_LIST.length}</b><small>Games On</small></div><div><b>${extra.maintenance?'ON':'OFF'}</b><small>Maintenance</small></div></div></div>
+ <div class="adminStats"><div><b>${users}</b><small>Users</small></div><div><b>${rooms}</b><small>Rooms</small></div><div><b>${GAME_LIST.filter(g=>gameCfg(g[1]).on!==false).length}/${GAME_LIST.length}</b><small>Games On</small></div><div><b>${pendN}</b><small>Pending Recharge</small></div><div><b>${eventList().filter(e=>e.live).length}</b><small>Live Event</small></div><div><b>${extra.maintenance?'ON':'OFF'}</b><small>Maintenance</small></div><div><b>v${extra.configVersion}</b><small>Config Sync</small></div></div></div>
  <div class="adminGrid">${adminTiles().map(x=>`<div class="adminTile" style="background:linear-gradient(145deg,${x[3]})" onclick="${x[2]}"><span>${x[0]}</span>${x[1]}</div>`).join('')}</div>
  <div class="adminCard"><h4>🔐 Owner PIN Bodlao</h4><input id="newPin" placeholder="Notun PIN (kompokkhe 6 digit)" inputmode="numeric"><button class="alt" onclick="changePin()">PIN Bodlao</button></div>`)}
 function changePin(){const p=document.getElementById('newPin').value.trim();if(p.length<6)return toast('PIN kompokkhe 6 digit dao');
  localStorage.setItem('shg_owner_pin',p);toast('PIN bodle geche. Mone rekho, chat e likho na.');closeModal()}
 function bumpConfig(){extra.configVersion++;saveExtra();publishAdminConfig()}
-const ADMIN_KEYS=['events','announcement','gameCfg','eventGifts','sellers','sellerContact','payNumbers','loginConnect','turnCfg','maintenance','maintenanceMsg','updateNotice','coinRate','coinPackages','svipPrices','svipGrants','bannedUsers','rocketTiers','rocketReceivers','rocketBanner','adminLog'];
+const ADMIN_KEYS=['events','announcement','gameCfg','eventGifts','sellers','sellerContact','payNumbers','paySettings','loginConnect','turnCfg','maintenance','maintenanceMsg','updateNotice','coinRate','coinPackages','svipPrices','svipGrants','bannedUsers','rocketTiers','rocketReceivers','rocketBanner','adminLog'];
 function logAdmin(action){extra.adminLog=extra.adminLog||[];extra.adminLog.unshift({at:Date.now(),action});extra.adminLog=extra.adminLog.slice(0,60)}
 function adminPayload(){const cfg={v:extra.configVersion,at:Date.now()};ADMIN_KEYS.forEach(k=>cfg[k]=extra[k]);return cfg}
 let adminPublishing=false,adminSyncTimer=null;
@@ -2118,7 +2153,7 @@ function startAdminSync(){pollAdminConfig();refreshRechargeRequests();refreshMyC
 async function syncAdminNow(){const changed=await pollAdminConfig();toast(changed?'Admin update esheche ✅':'App already latest ache');ownerHome()}
 function adminUserId(v){v=Number(String(v||'').replace(/\D/g,''));if(v>100000)v-=100000;return v}
 let adminUsers=[],adminSelUser=null;
-async function ownerCoins(){openModal('<h3>🪙 Coins / Users</h3><p class="muted">User load hocche…</p>');
+async function ownerCoins(){openModal(adminHead('users')+'<h3>🪙 Coins / Users</h3><p class="muted">User load hocche…</p>');
  if(db){const q=await db.from('profiles').select('id,name,email,mobile,coins').order('id').limit(100);
   adminUsers=q.data||[];if(q.error)adminUsers=[]}
  else adminUsers=[{id:me.id,name:me.name,email:me.email,coins:me.coins}];
@@ -2127,7 +2162,7 @@ async function ownerCoins(){openModal('<h3>🪙 Coins / Users</h3><p class="mute
 function renderOwnerCoins(){const q=(document.getElementById('admSearch')?.value||'').toLowerCase();
  const list=adminUsers.filter(u=>!q||String(u.name).toLowerCase().includes(q)||String(100000+Number(u.id)).includes(q)||String(u.email||'').toLowerCase().includes(q));
  const sel=adminUsers.find(u=>String(u.id)===String(adminSelUser));
- openModal(`<h3>🪙 Coins / Users — Unlimited</h3>
+ openModal(adminHead('users')+`<h3>🪙 Coins / Users — Unlimited</h3>
  <input id="admSearch" placeholder="🔎 Nam / ID / Gmail khujo" value="${esc(q)}" oninput="renderOwnerCoins()">
  <div style="max-height:34vh;overflow:auto">${list.map(u=>`<div class="adminUser ${String(u.id)===String(adminSelUser)?'sel':''}" onclick="adminSelUser=${u.id};renderOwnerCoins()">${avatarHtml(u.name,'',44)}<div class="grow"><b>${esc(u.name)}</b> ${(extra.bannedUsers||[]).map(String).includes(String(u.id))?'🚫':''} ${extra.svipGrants&&extra.svipGrants[u.id]?'👑SVIP'+extra.svipGrants[u.id]:''}<div class="muted">ID ${100000+Number(u.id)} · ${esc(u.email||u.mobile||'')}</div></div><b>🪙 ${fmt(u.coins)}</b></div>`).join('')||'<p class="muted">User paoa jay ni.</p>'}</div>
  <div class="adminCard"><h4>${sel?'Select: '+esc(sel.name)+' · ID '+(100000+Number(sel.id)):'User select koro'}</h4>
@@ -2156,8 +2191,8 @@ function adminBanToggle(){const uid=Number(adminSelUser);if(!uid)return toast('A
  const i=extra.bannedUsers.indexOf(uid);
  if(i>=0)extra.bannedUsers.splice(i,1);else extra.bannedUsers.push(uid);
  logAdmin((i>=0?'Unban':'Ban')+' user ID '+(100000+uid));bumpConfig();renderOwnerCoins()}
-async function ownerRooms(){openModal('<h3>🏠 Rooms</h3><p class="muted">Load hocche…</p>');await loadRooms();
- openModal('<h3>🏠 Rooms Control</h3>'+allRooms.map(r=>`<div class="adminCard"><b>🇧🇩 ${esc(r.name)}</b> <span class="badge">Room ID ${1100000+Number(r.id)}</span>
+async function ownerRooms(){openModal(adminHead('rooms')+'<h3>🏠 Room o Family</h3><p class="muted">Load hocche…</p>');await loadRooms();
+ openModal(adminHead('rooms')+'<h3>🏠 Room o Family Control</h3>'+allRooms.map(r=>`<div class="adminCard"><b>🇧🇩 ${esc(r.name)}</b> <span class="badge">Room ID ${1100000+Number(r.id)}</span>
  <div class="muted">Host: ${esc(roomHosts[r.owner_id]||'SH User')} · Owner ID ${100000+Number(r.owner_id)} · 👤 ${roomCounts[r.id]||0}</div>
  <input id="rmN${r.id}" value="${esc(r.name)}"><input id="rmA${r.id}" value="${esc(r.announcement||'')}" placeholder="Announcement">
  <div class="row"><button onclick="adminSaveRoom(${r.id})">Save</button><button class="alt" onclick="closeModal();enterRoom(${r.id})">Room-e Jao</button><button class="danger" onclick="adminDeleteRoom(${r.id})">Delete</button></div></div>`).join('')
@@ -2170,7 +2205,7 @@ async function adminDeleteRoom(id){if(!await appConfirm('Room delete korba? Eita
  if(db){const r=await db.from('rooms').delete().eq('id',id);if(r.error)return toast(r.error.message)}
  allRooms=allRooms.filter(x=>x.id!==id);logAdmin('Room delete ID '+(1100000+id));bumpConfig();renderRooms();ownerRooms()}
 function ownerPackages(){const packs=extra.coinPackages||[];
- openModal(`<h3>📦 Coin Packages</h3><label>Coin rate: koto coin = 1 BDT</label>
+ openModal(adminHead('packages')+`<h3>📦 Coin Packages</h3><label>Coin rate: koto coin = 1 BDT</label>
  <input id="pkRate" type="number" value="${extra.coinRate||1000}">
  ${packs.map((x,i)=>`<div class="adminCard"><b>Package ${i+1}</b><div class="row"><input id="pkC${i}" type="number" value="${x[0]}" placeholder="Coins"><input id="pkB${i}" type="number" value="${x[1]}" placeholder="BDT"></div>
  <label><input type="checkbox" id="pkOn${i}" ${x[2]!==false?'checked':''} style="width:auto"> On</label></div>`).join('')}
@@ -2180,7 +2215,7 @@ function saveOwnerPackages(){extra.coinRate=Math.max(1,Number(document.getElemen
  extra.coinPackages=(extra.coinPackages||[]).map((x,i)=>[Number(document.getElementById('pkC'+i).value)||0,Number(document.getElementById('pkB'+i).value)||0,document.getElementById('pkOn'+i).checked]).filter(x=>x[0]>0);
  logAdmin('Coin packages/rate update');bumpConfig();toast('Package publish hoyeche');ownerHome()}
 function ownerSVIP(){const prices=extra.svipPrices||[];
- openModal(`<h3>👑 SVIP Control</h3><div class="adminCard"><h4>SVIP Grant / Remove</h4>
+ openModal(adminHead('svip')+`<h3>👑 SVIP Control</h3><div class="adminCard"><h4>SVIP Grant / Remove</h4>
  <input id="svUid" placeholder="User ID (jemon 100001)" inputmode="numeric" value="${adminSelUser?100000+Number(adminSelUser):''}">
  <select id="svLv">${[0,1,2,3,4,5,6,7,8,9].map(n=>`<option value="${n}">${n?'SVIP'+n+' dao':'SVIP soraw (0)'}</option>`).join('')}</select>
  <button class="gold" onclick="adminGrantSVIP()">Grant / Remove</button></div>
@@ -2193,7 +2228,7 @@ function adminGrantSVIP(){const uid=adminUserId(document.getElementById('svUid')
 function saveOwnerSVIP(){extra.svipPrices=[0,1,2,3,4,5,6,7,8].map(i=>Math.max(0,Number(document.getElementById('svP'+i).value)||0));
  logAdmin('SVIP prices update');bumpConfig();toast('SVIP price publish hoyeche');ownerHome()}
 function ownerRocket(){const tiers=rocketTiers();
- openModal(`<h3>🚀 Rocket Control</h3>${tiers.map((x,i)=>`<div class="row"><span style="align-self:center;font-weight:1000">Lv.${i+1}</span><input id="rkT${i}" type="number" value="${x}"></div>`).join('')}
+ openModal(adminHead('rocket')+`<h3>🚀 Rocket Control</h3>${tiers.map((x,i)=>`<div class="row"><span style="align-self:center;font-weight:1000">Lv.${i+1}</span><input id="rkT${i}" type="number" value="${x}"></div>`).join('')}
  <label>Coin share pabe prothom koto jon</label><input id="rkR" type="number" value="${extra.rocketReceivers||30}">
  <label><input type="checkbox" id="rkB" ${extra.rocketBanner!==false?'checked':''} style="width:auto"> Global banner Go button on</label>
  <button onclick="saveOwnerRocket()">Save & Publish</button><button class="alt" onclick="ownerHome()">← Admin</button>`)}
@@ -2201,17 +2236,17 @@ function saveOwnerRocket(){extra.rocketTiers=[0,1,2,3,4].map(i=>Math.max(1,Numbe
  extra.rocketReceivers=Math.max(1,Number(document.getElementById('rkR').value)||30);
  extra.rocketBanner=document.getElementById('rkB').checked;
  logAdmin('Rocket tiers update');bumpConfig();renderRocket();toast('Rocket publish hoyeche');ownerHome()}
-function ownerLog(){openModal('<h3>🧾 Admin Log</h3><div class="adminLog">'
+function ownerLog(){openModal(adminHead('log')+'<h3>🧾 Admin Log</h3><div class="adminLog">'
  +((extra.adminLog||[]).map(x=>`<div>🕐 ${new Date(x.at).toLocaleString()}<br><b>${esc(x.action)}</b></div>`).join('')||'<p class="muted">Log nai.</p>')
  +'</div><button class="alt" onclick="ownerHome()">← Admin</button>')}
 function ownerEvents(){const ev=eventList();
- openModal('<h3>🚩 Events Edit</h3>'+ev.map((e,i)=>`<div class="card"><input id="evT${i}" value="${esc(e.title)}"><input id="evS${i}" value="${esc(e.sub||'')}"><label><input type="checkbox" id="evL${i}" ${e.live?'checked':''} style="width:auto"> LIVE / On</label></div>`).join('')+
+ openModal(adminHead('events')+'<h3>🚩 Event o Banner Edit</h3>'+ev.map((e,i)=>`<div class="card"><input id="evT${i}" value="${esc(e.title)}"><input id="evS${i}" value="${esc(e.sub||'')}"><label><input type="checkbox" id="evL${i}" ${e.live?'checked':''} style="width:auto"> LIVE / On</label></div>`).join('')+
  '<button onclick="saveOwnerEvents()">Save & Publish</button><button class="alt" onclick="ownerHome()">← Owner</button>')}
 function saveOwnerEvents(){extra.events=eventList().map((e,i)=>({title:document.getElementById('evT'+i).value,sub:document.getElementById('evS'+i).value,live:document.getElementById('evL'+i).checked}));
  bumpConfig();saveExtra();logAdmin('Events update');toast('Event publish hoyeche');ownerHome()}
-function ownerAnnounce(){openModal(`<h3>📢 Announcement</h3><textarea id="oaText">${esc(extra.announcement)}</textarea>
+function ownerAnnounce(){openModal(adminHead('events')+`<h3>📢 Announcement</h3><textarea id="oaText">${esc(extra.announcement)}</textarea>
  <button onclick="extra.announcement=document.getElementById('oaText').value;bumpConfig();saveExtra();showBanner('📢 '+esc(extra.announcement),null);ownerHome()">Publish</button>`)}
-function ownerGames(){openModal('<h3>🎮 Games Editor</h3><p class="muted">Protita game on/off, nam, bet chips, multiplier note, rong.</p>'+
+function ownerGames(){openModal(adminHead('games')+'<h3>🎮 Games Editor</h3><p class="muted">Protita game on/off, nam, bet chips, multiplier note, rong.</p>'+
  GAME_LIST.map((g,i)=>{const c=gameCfg(g[1]);return `<div class="card"><b>${g[0]} ${esc(g[1])}</b>
  <label><input type="checkbox" id="gOn${i}" ${c.on!==false?'checked':''} style="width:auto"> On</label>
  <input id="gName${i}" placeholder="Display name" value="${esc(c.name||'')}">
@@ -2222,13 +2257,13 @@ function ownerGames(){openModal('<h3>🎮 Games Editor</h3><p class="muted">Prot
 function saveOwnerGames(){GAME_LIST.forEach((g,i)=>{extra.gameCfg[g[1]]={on:document.getElementById('gOn'+i).checked,name:document.getElementById('gName'+i).value.trim(),chips:document.getElementById('gChips'+i).value.trim(),note:document.getElementById('gNote'+i).value.trim(),color:document.getElementById('gColor'+i).value.trim()}});
  bumpConfig();saveExtra();logAdmin('Games editor update');toast('Game update publish hoyeche');ownerHome()}
 function ownerEventGifts(){const list=extra.eventGifts||GIFT_TABS.Event.map(g=>({icon:g[0],name:g[1],price:g[2],on:true}));
- openModal('<h3>🎁 Event Gifts (Weekly)</h3>'+list.map((g,i)=>`<div class="card"><input id="egI${i}" value="${esc(g.icon||'🎁')}"><input id="egN${i}" value="${esc(g.name)}"><input id="egP${i}" type="number" value="${g.price}"><label><input type="checkbox" id="egOn${i}" ${g.on!==false?'checked':''} style="width:auto"> On</label></div>`).join('')+
+ openModal(adminHead('events')+'<h3>🎁 Event Gifts (Weekly)</h3>'+list.map((g,i)=>`<div class="card"><input id="egI${i}" value="${esc(g.icon||'🎁')}"><input id="egN${i}" value="${esc(g.name)}"><input id="egP${i}" type="number" value="${g.price}"><label><input type="checkbox" id="egOn${i}" ${g.on!==false?'checked':''} style="width:auto"> On</label></div>`).join('')+
  '<button onclick="saveEventGifts()">Save</button>')}
 function saveEventGifts(){const list=extra.eventGifts||GIFT_TABS.Event.map(g=>({icon:g[0],name:g[1],price:g[2],on:true}));
  extra.eventGifts=list.map((g,i)=>({icon:document.getElementById('egI'+i).value,name:document.getElementById('egN'+i).value,price:Number(document.getElementById('egP'+i).value)||10000,on:document.getElementById('egOn'+i).checked}));
  bumpConfig();saveExtra();logAdmin('Event gifts update');toast('Event gift update hoyeche');ownerHome()}
 function ownerSellers(){const list=extra.sellers||[];
- openModal(`<h3>👛 Coin Sellers</h3><p class="muted">Seller er nijer WhatsApp number dao, onner ta na.</p>
+ openModal(adminHead('payment')+`<h3>👛 Coin Sellers</h3><p class="muted">Seller er nijer WhatsApp number dao, onner ta na.</p>
  <input id="scName" placeholder="Support name" value="${esc(extra.sellerContact.name||'')}"><input id="scWa" placeholder="Support WhatsApp" value="${esc(extra.sellerContact.whatsapp||'')}">
  ${list.map((s,i)=>`<div class="card"><input id="sN${i}" value="${esc(s.name)}"><input id="sId${i}" placeholder="Seller ID" value="${esc(s.id||'')}"><input id="sWa${i}" placeholder="WhatsApp" value="${esc(s.whatsapp||'')}"><label><input type="checkbox" id="sOn${i}" ${s.on!==false?'checked':''} style="width:auto"> On</label></div>`).join('')}
  <button class="alt" onclick="addSeller()">+ Seller Add</button><button onclick="saveSellers()">Save</button>`)}
@@ -2236,11 +2271,11 @@ function addSeller(){extra.sellers=extra.sellers||[];extra.sellers.push({name:'N
 function saveSellers(){extra.sellerContact={name:document.getElementById('scName').value,whatsapp:document.getElementById('scWa').value.trim()};
  extra.sellers=(extra.sellers||[]).map((s,i)=>({name:document.getElementById('sN'+i).value,id:document.getElementById('sId'+i).value,whatsapp:document.getElementById('sWa'+i).value.trim(),orders:s.orders||0,on:document.getElementById('sOn'+i).checked}));
  bumpConfig();saveExtra();logAdmin('Coin sellers update');toast('Seller save hoyeche');ownerHome()}
-function ownerApi(){openModal(`<h3>🔑 App Connect / API Key</h3><p class="muted">Content/settings auto update er jonno. Notun feature er jonno notun file upload lagbe.</p>
+function ownerApi(){openModal(adminHead('app')+`<h3>🔑 App Connect / API Key</h3><p class="muted">Content/settings auto update er jonno. Notun feature er jonno notun file upload lagbe.</p>
  <p>Config Version: <b>v${extra.configVersion}</b></p><p>API Key: <b>${extra.apiKey?esc(extra.apiKey.slice(0,12))+'••••••':'banano hoy ni'}</b></p>
  <button onclick="extra.apiKey='sh_live_'+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);bumpConfig();saveExtra();toast('Notun API key banano hoyeche. Kauke dio na.');ownerApi()">Generate / Regenerate Key</button>`)}
 function ownerLogin(){const c=extra.loginConnect||{};
- openModal(`<h3>🔐 Login Connect</h3><p class="muted">Google: Supabase Authentication > Providers > Google e Client ID/Secret bosiye Enable koro. Secret key/password chat e dio na, ekhaneo na.</p>
+ openModal(adminHead('login')+`<h3>🔐 Login Connect</h3><p class="muted">Google: Supabase Authentication > Providers > Google e Client ID/Secret bosiye Enable koro. Secret key/password chat e dio na, ekhaneo na.</p>
  <label><input type="checkbox" id="lcGoogleOn" ${c.googleOn!==false?'checked':''} style="width:auto"> Google / Gmail login on</label>
  <input id="lcGoogle" placeholder="Google Client ID" value="${esc(c.google||'')}">
  <label><input type="checkbox" id="lcFbOn" ${c.facebookOn?'checked':''} style="width:auto"> Facebook login on</label>
@@ -2257,7 +2292,7 @@ function ownerLogin(){const c=extra.loginConnect||{};
  <button onclick="saveOwnerLogin()">Save & Publish</button><button class="alt" onclick="ownerHome()">← Admin</button>`)}
 function saveOwnerLogin(){extra.turnCfg={url:document.getElementById('lcTurnUrl').value.trim(),username:document.getElementById('lcTurnUser').value.trim(),credential:document.getElementById('lcTurnCred').value.trim(),meteredApp:document.getElementById('lcMeteredApp').value.trim(),meteredKey:document.getElementById('lcMeteredKey').value.trim()};extra.loginConnect={google:document.getElementById('lcGoogle').value.trim(),googleOn:document.getElementById('lcGoogleOn').checked,facebook:document.getElementById('lcFb').value.trim(),facebookOn:document.getElementById('lcFbOn').checked,sms:document.getElementById('lcSms').value.trim(),smsOn:document.getElementById('lcSmsOn').checked};
  logAdmin('Login connect update');bumpConfig();toast('Login connect save hoyeche');ownerHome()}
-function ownerApp(){openModal(`<h3>🛠️ Maintenance / App Settings</h3>
+function ownerApp(){openModal(adminHead('app')+`<h3>🛠️ Maintenance / App Settings</h3>
  <label><input type="checkbox" id="oaMaint" ${extra.maintenance?'checked':''} style="width:auto"> Maintenance mode ON</label>
  <input id="oaMaintMsg" placeholder="Maintenance message" value="${esc(extra.maintenanceMsg||'')}">
  <input id="oaNotice" placeholder="Update notice (sob user dekhbe)" value="${esc(extra.updateNotice)}">
