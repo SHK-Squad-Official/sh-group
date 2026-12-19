@@ -346,6 +346,7 @@ body{background:linear-gradient(180deg,#a9f5df,#eafff6 300px,#fbfffd)}
 /* ===== Reference-style full-screen login ===== */
 body.login-mode{padding:0;overflow:hidden;background:#1b2a3a}
 body.login-mode header,body.login-mode #bottomNav{display:none!important}
+body:not(.page-home) #homeHeader{display:none!important}
 body.login-mode main{max-width:none;margin:0;padding:0}
 body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;margin:0}
 #loginCard{position:fixed;inset:0;z-index:40;margin:0;padding:0;border:0!important;border-radius:0;overflow:hidden;background:#243447;color:#fff;box-shadow:none}
@@ -631,11 +632,11 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 #meMenu .earn{background:#fff3d6;color:#8a5a00;border-radius:99px;padding:3px 9px;font-size:12px;font-weight:600}
 #meMenu .lvbadge{background:linear-gradient(90deg,#8bc34a,#c0ca33);color:#fff;border-radius:7px;padding:2px 7px;font-size:12px;font-weight:700}
 @media(max-height:700px){#meInfo{padding:12px 14px 9px}#meInfo .avatar{width:50px;height:50px}#meMenu .menurow{height:42px;font-size:14px}}
-</style></head><body class="login-mode">
+</style></head><body class="login-mode page-home">
 <div id="globalBanner"><div style="flex:1" id="bannerText"></div><button onclick="bannerGo()">Go</button><button onclick="hideBanner()">×</button></div>
 <div id="toast"></div>
 <div id="homeView">
-<header><div class="headrow"><button class="iconbtn" onclick="enterOwnRoom()" title="My Room">⌂</button><div class="headtabs"><button id="headMine" onclick="showPage('home');setHomeTab('mine')">Mine</button><button id="headPopular" class="on" onclick="showPage('home');setHomeTab('popular')">Popular</button></div><button class="iconbtn" onclick="focusSearch()" title="Search">⌕</button></div></header>
+<header id="homeHeader"><div class="headrow"><button class="iconbtn" onclick="enterOwnRoom()" title="My Room">⌂</button><div class="headtabs"><button id="headMine" onclick="showPage('home');setHomeTab('mine')">Mine</button><button id="headPopular" class="on" onclick="showPage('home');setHomeTab('popular')">Popular</button></div><button class="iconbtn" onclick="focusSearch()" title="Search">⌕</button></div></header>
 <div id="setup">⚠️ Age index.html e Publishable key bosao, na hole login hobe na.</div>
 <main>
 <section id="loginCard" aria-label="SH-Group login">
@@ -1031,7 +1032,7 @@ async function ensureOwnRoom(){if(!me)return null;if(!db){if(!ownRoom)seedLocal(
  if(!data){const r=await db.from('rooms').insert({owner_id:me.id,name:me.name+"'s Room"}).select().single();if(!r.error)data=r.data}
  ownRoom=data;renderMe();return data}
 async function logout(){explicitLogout=true;try{if(db)await db.auth.signOut()}catch(e){}me=null;localStorage.removeItem('shg_me');setLoginProvider('');location.reload()}
-function showApp(){document.body.classList.toggle('login-mode',!me);document.getElementById('loginCard').style.display=me?'none':'block';
+function showApp(){document.body.classList.toggle('login-mode',!me);const currentPage=['home','message','me'].find(x=>document.getElementById('page-'+x)?.style.display!=='none')||'home';['home','message','me'].forEach(x=>document.body.classList.toggle('page-'+x,x===currentPage));const homeHeader=document.getElementById('homeHeader');if(homeHeader)homeHeader.style.display=me&&currentPage==='home'?'':'none';document.getElementById('loginCard').style.display=me?'none':'block';
  document.getElementById('appPages').style.display=me?'block':'none';
  document.getElementById('bottomNav').style.display=me?'flex':'none';renderMe();renderMsgMenu();renderCats()}
 function renderCats(){const el=document.getElementById('roomCats');if(!el)return;
@@ -1073,7 +1074,7 @@ function homeList(kind,btn){if(btn){btn.parentElement.querySelectorAll('button')
  const list=kind==='recent'?allRooms.slice(0,5):allRooms.filter(r=>extra.following.includes('room:'+r.id));
  el.innerHTML=list.length?list.map(r=>roomRow(r)).join(''):'<div class="card muted">Ekhono kichu nai.</div>'}
 function roomRow(r){const cv=roomCoverOf(r);return `<div class="listrow" onclick="enterRoom(${r.id})"><div class="avatar" ${cv?`style="background-image:url(${cv})"`:''}>${cv?'':'🎙️'}</div><div class="grow"><b>🇧🇩 ${esc(r.name)}</b><div class="muted">ID: ${1100000+Number(r.id)} · ${esc(r.announcement||'')}</div></div><span>›</span></div>`}
-function showPage(p){['home','message','me'].forEach(x=>{document.getElementById('page-'+x).style.display=x===p?'block':'none';document.getElementById('nav-'+x).classList.toggle('on',x===p)});window.scrollTo(0,0);if(p==='message')renderMsgMenu()}
+function showPage(p){['home','message','me'].forEach(x=>{document.getElementById('page-'+x).style.display=x===p?'block':'none';document.getElementById('nav-'+x).classList.toggle('on',x===p);document.body.classList.toggle('page-'+x,x===p)});const homeHeader=document.getElementById('homeHeader');if(homeHeader)homeHeader.style.display=p==='home'?'':'none';window.scrollTo(0,0);if(p==='message')renderMsgMenu()}
 function setHomeTab(t){const hm=document.getElementById('headMine'),hp=document.getElementById('headPopular');if(hm)hm.classList.toggle('on',t==='mine');if(hp)hp.classList.toggle('on',t==='popular');
  document.getElementById('mineBox').style.display=t==='mine'?'block':'none';document.getElementById('popularBox').style.display=t==='popular'?'block':'none'}
 function focusSearch(){showPage('home');setHomeTab('popular');window.scrollTo(0,0);setTimeout(()=>document.getElementById('searchBox')?.focus({preventScroll:true}),50)}
@@ -1341,8 +1342,8 @@ function bannerGo(){hideBanner();if(bannerRoom)enterRoom(bannerRoom)}
 </script>
 <script>
 // ===== Coins / Gifts / Lucky Bag =====
-function openModal(html){document.getElementById('sheet').innerHTML=html+'<button class="alt" onclick="closeModal()">Close</button>';document.getElementById('modal').style.display='flex'}
-function closeModal(){if(typeof clearGameTimer==='function')clearGameTimer();document.getElementById('modal').style.display='none'}
+function openModal(html){document.getElementById('sheet').innerHTML=html+'<button class="alt" onclick="closeModal()">Close</button>';document.getElementById('modal').style.display='flex';const homeHeader=document.getElementById('homeHeader');if(homeHeader)homeHeader.style.display='none'}
+function closeModal(){if(typeof clearGameTimer==='function')clearGameTimer();document.getElementById('modal').style.display='none';const homeHeader=document.getElementById('homeHeader');if(homeHeader)homeHeader.style.display=document.body.classList.contains('page-home')&&!document.body.classList.contains('login-mode')?'':'none'}
 async function spend(amount){if(me.coins<amount){toast('Coin kom ache. Wallet theke recharge koro.');if(typeof openWallet==='function')openWallet('coins');return false}
  me.coins-=amount;saveMe();syncCoins();toast('−🪙 '+fmt(amount));return true}
 async function earn(amount){me.coins+=amount;extra.todayWin+=amount;saveMe();saveExtra();syncCoins();toast('+🪙 '+fmt(amount))}
