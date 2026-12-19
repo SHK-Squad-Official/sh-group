@@ -25,7 +25,23 @@ button{background:#00c896;color:#fff;border:0;font-weight:700;cursor:pointer}but
 #roomView{display:none;position:fixed;inset:0;overflow:auto;background:radial-gradient(circle at 20% 0,#00ffcc55,transparent 35%),radial-gradient(circle at 85% 15%,#ff00aa44,transparent 32%),linear-gradient(180deg,#0a2a4a,#0b6e6e 55%,#3d2b63);color:#fff;z-index:20;padding-bottom:92px}
 .glass{background:#ffffff22;border:1px solid #ffffff33;border-radius:16px;padding:12px;margin:10px 0;backdrop-filter:blur(6px)}
 .roomtop{display:flex;gap:8px;align-items:flex-start}.roomtop .grow{flex:1}.roomtop button{width:42px;height:42px;border-radius:50%;padding:0;margin:0;background:#ffffff2b}
-.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;text-align:center;margin:16px 0}.seat{cursor:pointer;position:relative}.seat .avatar{margin:auto;width:60px;height:60px}.seat.empty .avatar{background:#ffffff2b;border-color:#ffffff66}.seat.speaking .avatar{box-shadow:0 0 0 6px #00ffcc88,0 0 26px #00ffcc;animation:pulse 1s infinite}.seat small{display:block;margin-top:5px;text-shadow:0 1px 3px #000;word-break:break-word}.host{grid-column:2/4}.host .avatar{width:78px;height:78px}.locktag{position:absolute;right:8px;top:0}
+.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;text-align:center;margin:16px 0}.seat{cursor:pointer;position:relative}.seat .avatar{margin:auto;width:60px;height:60px}.seat.empty .avatar{background:#ffffff2b;border-color:#ffffff66}
+.seat .avatarwrap{position:relative;width:60px;height:60px;margin:auto}.seat.host .avatarwrap{width:78px;height:78px}
+.seat .avatarwrap .avatar{margin:0;width:100%;height:100%}
+.soundwaves{position:absolute;inset:-14px;pointer-events:none;opacity:0;transition:opacity .15s;z-index:3}
+.soundwaves i{position:absolute;left:50%;top:50%;border:3px solid #00ffcc;border-radius:50%;transform:translate(-50%,-50%) scale(.55);opacity:0}
+.soundwaves i:nth-child(1){width:72px;height:72px}.soundwaves i:nth-child(2){width:88px;height:88px;border-color:#7CFCFF}.soundwaves i:nth-child(3){width:104px;height:104px;border-color:#00c896}
+.seat.host .soundwaves i:nth-child(1){width:90px;height:90px}.seat.host .soundwaves i:nth-child(2){width:108px;height:108px}.seat.host .soundwaves i:nth-child(3){width:126px;height:126px}
+.seat.speaking .soundwaves{opacity:calc(.35 + var(--lvl,0)*.65)}
+.seat.speaking .soundwaves i{animation:soundring 1.05s ease-out infinite}
+.seat.speaking .soundwaves i:nth-child(2){animation-delay:.22s}.seat.speaking .soundwaves i:nth-child(3){animation-delay:.44s}
+@keyframes soundring{0%{transform:translate(-50%,-50%) scale(.62);opacity:.95}100%{transform:translate(-50%,-50%) scale(calc(.95 + var(--lvl,0)*.35));opacity:0}}
+.soundbars{position:absolute;left:50%;top:-17px;transform:translateX(-50%);display:flex;gap:2px;align-items:flex-end;height:16px;opacity:0;z-index:4;pointer-events:none}
+.soundbars b{width:4px;border-radius:3px;background:#00ffcc;box-shadow:0 0 8px #00ffcc;height:5px}
+.seat.speaking .soundbars{opacity:1}.seat.speaking .soundbars b{animation:soundbar .45s ease-in-out infinite alternate}
+.seat.speaking .soundbars b:nth-child(2){animation-delay:.12s}.seat.speaking .soundbars b:nth-child(3){animation-delay:.24s}.seat.speaking .soundbars b:nth-child(4){animation-delay:.06s}
+@keyframes soundbar{from{height:4px}to{height:calc(7px + var(--lvl,0)*9px)}}
+.seat.speaking .avatar{box-shadow:0 0 0 6px #00ffcc88,0 0 26px #00ffcc;animation:pulse 1s infinite}.seat small{display:block;margin-top:5px;text-shadow:0 1px 3px #000;word-break:break-word}.host{grid-column:2/4}.host .avatar{width:78px;height:78px}.locktag{position:absolute;right:8px;top:0}
 @keyframes pulse{50%{transform:scale(1.06)}}@keyframes floaty{50%{transform:translateY(-7px) rotate(-4deg)}}@keyframes rain{to{transform:translateY(110vh) rotate(360deg)}}@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1)}}
 #chat{height:220px;overflow:auto}.msg{background:#0007;border-radius:12px;padding:8px 10px;margin:6px 0;font-size:14px}.msg.sys{text-align:center;background:#ffffff2b}.giftmsg{background:linear-gradient(90deg,#8a5a00,#d4af37);color:#fff}
 .toolbar{position:fixed;left:0;right:0;bottom:0;background:#000c;padding:8px;display:flex;gap:6px;max-width:560px;margin:auto;z-index:21;align-items:center}.toolbar input{margin:0;flex:1}.toolbar button{width:auto;margin:0;padding:11px 10px}.giftfloat{animation:floaty 1.2s infinite;font-size:20px}
@@ -91,6 +107,46 @@ body{background:linear-gradient(180deg,#a9f5df,#eafff6 300px,#fbfffd)}
 #chatBar{position:fixed;left:0;right:0;bottom:74px;max-width:560px;margin:auto;z-index:29;display:none;gap:8px;padding:8px 12px;background:#031826e6}
 #chatBar input{flex:1;margin:0;border-radius:99px}
 #chatBar button{width:auto;margin:0;border-radius:99px;padding:10px 16px}
+
+/* Beautiful gradient room seats + floating speaking wave */
+.seats{gap:18px 12px;margin:24px 0 18px;padding-top:12px}
+.seat{--lvl:0;--seat-a:#20e3b2;--seat-b:#00a8cc;--seat-c:#7b2ff7;--seat-glow:#00ffcc88;padding-top:8px;isolation:isolate}
+.seat .avatarwrap{width:64px;height:64px;filter:drop-shadow(0 10px 14px #0007)}
+.seat.host .avatarwrap{width:84px;height:84px}
+.seat .avatarwrap:before{content:"";position:absolute;inset:-6px;border-radius:50%;z-index:-2;background:conic-gradient(from 210deg,var(--seat-a),var(--seat-b),var(--seat-c),#ffd76a,var(--seat-a));opacity:.95;box-shadow:0 0 18px var(--seat-glow),inset 0 0 12px #fff8}
+.seat .avatarwrap:after{content:"";position:absolute;left:8%;right:8%;bottom:-11px;height:15px;border-radius:50%;z-index:-3;background:radial-gradient(ellipse,var(--seat-glow),transparent 70%);filter:blur(2px)}
+.seat .avatar{position:relative;overflow:hidden;background:radial-gradient(circle at 30% 22%,#ffffffd9 0 8%,transparent 25%),linear-gradient(145deg,var(--seat-a),var(--seat-b) 52%,var(--seat-c));border:3px solid #ffffffd9;box-shadow:inset 0 -12px 20px #0005,inset 0 8px 14px #fff5,0 8px 20px #0007;color:#fff;font-weight:900;text-shadow:0 2px 5px #0008;transition:transform .16s ease,box-shadow .16s ease,filter .16s ease}
+.seat .avatar:after{content:"";position:absolute;left:13%;top:7%;width:34%;height:20%;border-radius:50%;background:#fff9;filter:blur(4px);transform:rotate(-24deg)}
+.seat.empty .avatar{color:#fff}
+.seat.occupied .avatar{border-color:#ffe9a8}
+.seat.host{--seat-a:#ffe082;--seat-b:#ff7eb6;--seat-c:#7b2ff7;--seat-glow:#ffb30099}
+.seat.host .avatar{font-size:32px;border-color:#fff3c4}
+.seat.lockedseat{--seat-a:#90a4ae;--seat-b:#546e7a;--seat-c:#263238;--seat-glow:#90a4ae66}
+.seat.lockedseat .avatar{filter:saturate(.45) brightness(.82)}
+.seat.mutedseat .avatar{filter:saturate(.55) brightness(.78)}
+.seat small{display:inline-block;max-width:100%;margin-top:13px;padding:3px 8px;border-radius:99px;background:linear-gradient(90deg,#06283dcc,#123a5ccc);border:1px solid #ffffff33;color:#fff;font-weight:700;box-shadow:0 4px 12px #0006}
+.seat .locktag{z-index:6;right:2px;top:2px;background:#263238dd;border:1px solid #fff8;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:12px;box-shadow:0 4px 10px #0008}
+.soundwaves{inset:-22px;z-index:5;mix-blend-mode:screen}
+.soundwaves i{border-width:3px;box-shadow:0 0 14px currentColor,inset 0 0 12px currentColor}
+.soundwaves i:nth-child(1){color:#00ffcc;border-color:#00ffcc}
+.soundwaves i:nth-child(2){color:#64d8ff;border-color:#64d8ff}
+.soundwaves i:nth-child(3){color:#ff7eb6;border-color:#ff7eb6}
+.seat.host .soundwaves{inset:-24px}
+.soundbars{top:-27px;height:22px;gap:3px;z-index:7;filter:drop-shadow(0 0 7px #00ffcc)}
+.soundbars b{width:5px;background:linear-gradient(180deg,#fff,#00ffcc 42%,#00a8cc);box-shadow:0 0 10px #00ffcc}
+.soundbars b:nth-child(2){background:linear-gradient(180deg,#fff,#64d8ff 42%,#7b2ff7)}
+.soundbars b:nth-child(3){background:linear-gradient(180deg,#fff,#ff7eb6 42%,#d81b60)}
+.soundbars b:nth-child(4){background:linear-gradient(180deg,#fff,#ffd76a 42%,#ff7a00)}
+.soundbars b:nth-child(5){background:linear-gradient(180deg,#fff,#69f0ae 42%,#00a152)}
+.seat.speaking .soundbars b{animation:soundbar .38s ease-in-out infinite alternate}
+.seat.speaking .soundbars b:nth-child(5){animation-delay:.18s}
+.soundfloat{position:absolute;left:50%;top:-34px;z-index:8;transform:translateX(-50%);font-size:18px;color:#d9fff4;text-shadow:0 0 10px #00ffcc,0 0 20px #7b2ff7;opacity:0;pointer-events:none}
+.seat.speaking .soundfloat{animation:soundfloat 1.25s ease-out infinite}
+@keyframes soundfloat{0%{opacity:0;transform:translate(-50%,8px) scale(.75) rotate(-8deg)}35%{opacity:1}100%{opacity:0;transform:translate(-18%,-24px) scale(1.18) rotate(12deg)}}
+.seat.speaking .avatar{transform:scale(calc(1.03 + var(--lvl,0)*.09));box-shadow:0 0 0 calc(4px + var(--lvl,0)*5px) #00ffcc66,0 0 calc(24px + var(--lvl,0)*26px) #00ffcc,inset 0 -12px 20px #0005,inset 0 8px 14px #fff7;animation:none}
+.seat.speaking .avatarwrap:before{animation:seatHaloSpin 2.6s linear infinite}
+@keyframes seatHaloSpin{to{transform:rotate(360deg)}}
+@media(max-width:420px){.seats{gap:16px 8px}.seat .avatarwrap{width:58px;height:58px}.seat.host .avatarwrap{width:76px;height:76px}.seat small{font-size:11px;padding:3px 6px}}
 </style></head><body>
 <div id="globalBanner"><div style="flex:1" id="bannerText"></div><button onclick="bannerGo()">Go</button><button onclick="hideBanner()">×</button></div>
 <div id="toast"></div>
@@ -307,9 +363,13 @@ async function refreshSeats(){if(!room)return;if(!db){profiles[me.id]=me;documen
 function isOwner(){return room&&me&&room.owner_id===me.id}
 function isRoomAdmin(){return isOwner()||(extra.roomAdmins[room?.id]||[]).includes(me.id)}
 function renderSeats(){let h='';const total=seatTotal();
+ const palettes=[['#ffe082','#ff7eb6','#7b2ff7','#ffb30099'],['#69f0ae','#00c896','#0077b6','#00ffcc88'],['#64d8ff','#2979ff','#7b2ff7','#64d8ff88'],['#ff9e80','#ff4081','#8e24aa','#ff408188'],['#ffd54f','#ff8f00','#d84315','#ffb30088'],['#80cbc4','#00897b','#283593','#00ffcc77'],['#ea80fc','#7b2ff7','#303f9f','#ea80fc88'],['#a7ffeb','#00bfa5','#00695c','#00ffcc88'],['#90caf9','#1976d2','#6a1b9a','#64d8ff88'],['#f48fb1','#d81b60','#6a1b9a','#ff7eb688']];
  for(let i=0;i<=total;i++){const s=seats.find(x=>x.seat_no===i),p=s?profiles[s.profile_id]:null;
- const locked=(extra.lockedSeats[room.id]||[]).includes(i);
- h+=`<div class="seat ${i===0?'host':''} ${s?'':'empty'}" id="seat-${s?s.profile_id:''}" onclick="tapSeat(${i})">${locked?'<span class="locktag">🔒</span>':''}<div class="avatar">${s?esc((p?.name||'?')[0].toUpperCase()):(locked?'🔒':'🎙️')}</div><small>${s?esc(p?.name||('ID '+s.profile_id))+(s.muted?' 🔇':'')+(i===0?' 👑':''):(i===0?'Host':'No.'+i)}</small></div>`}
+ const locked=(extra.lockedSeats[room.id]||[]).includes(i),c=palettes[i%palettes.length];
+ const lvl=s?Number(speakingLevels[s.profile_id]||0):0;
+ const speaking=!!s&&lvl>0.08&&!s.muted&&!(String(s.profile_id)===String(me.id)&&muted);
+ const seatStyle=`--seat-a:${c[0]};--seat-b:${c[1]};--seat-c:${c[2]};--seat-glow:${c[3]};--lvl:${speaking?lvl.toFixed(2):0}`;
+ h+=`<div class="seat ${i===0?'host':''} ${s?'occupied':'empty'} ${locked?'lockedseat':''} ${s&&s.muted?'mutedseat':''} ${speaking?'speaking':''}" style="${seatStyle}" id="seat-${s?s.profile_id:''}" onclick="tapSeat(${i})">${locked?'<span class="locktag">🔒</span>':''}<div class="avatarwrap"><span class="soundwaves"><i></i><i></i><i></i></span><span class="soundbars"><b></b><b></b><b></b><b></b><b></b></span><span class="soundfloat">♪</span><div class="avatar">${s?esc((p?.name||'?')[0].toUpperCase()):(locked?'🔒':'🎙️')}</div></div><small>${s?esc(p?.name||('ID '+s.profile_id))+(s.muted?' 🔇':'')+(i===0?' 👑':''):(i===0?'Host':'No.'+i)}</small></div>`}
  document.getElementById('seats').innerHTML=h}
 async function tapSeat(no){const s=seats.find(x=>x.seat_no===no);
  if(s){seatProfile(s);return}
@@ -766,7 +826,7 @@ function ownerApp(){openModal(`<h3>⚙️ App Settings</h3>
  <input id="oaNotice" placeholder="Update notice" value="${esc(extra.updateNotice)}">
  <button onclick="extra.maintenance=document.getElementById('oaMaint').checked;extra.updateNotice=document.getElementById('oaNotice').value;bumpConfig();saveExtra();toast('App settings save hoyeche');ownerHome()">Save</button>`)}
 // ===== Free WebRTC voice: seat = mic on, mute = no audio sent =====
-let audioCtx=null,voiceStatus={},peerMeta={},pendingIce={},levelTimers=[],muteSyncUntil=0;
+let audioCtx=null,voiceStatus={},peerMeta={},pendingIce={},levelTimers=[],muteSyncUntil=0,speakingLevels={},lastLevelSent=0,lastLevelState=false;
 let voiceSession=Math.random().toString(36).slice(2)+Date.now().toString(36);
 function newVoiceSession(){voiceSession=Math.random().toString(36).slice(2)+Date.now().toString(36)}
 function ensureAudioCtx(){try{if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
@@ -780,6 +840,7 @@ function updateVoiceButtons(){const m=document.getElementById('muteBtn');
  const m2=document.getElementById('muteBtn2');if(m2){m2.textContent=muted?'🔇':'🎙️';m2.classList.toggle('muted',muted)}
  document.querySelectorAll('.speakerBtn').forEach((b,i)=>b.textContent=i===0?(speakerOn?'🔊 Speaker On':'🔇 Speaker Off'):(speakerOn?'🔊':'🔇'))}
 function applyMuteState(){if(localStream)localStream.getAudioTracks().forEach(t=>t.enabled=!muted);
+ if(muted){setSpeaking(me.id,0);if(db&&room&&mySeat)seats.filter(x=>x.profile_id!==me.id).forEach(x=>signal(x.profile_id,'level',{level:0}))}
  updateVoiceButtons();setVoiceNote()}
 function setVoiceNote(){const el=document.getElementById('voiceNote');if(!el)return;
  const vals=Object.values(voiceStatus),connected=vals.filter(v=>v.includes('connected')).length;
@@ -796,12 +857,25 @@ async function startMic(){ensureAudioCtx();
   Object.values(peers).forEach(pc=>{try{localStream.getTracks().forEach(t=>{if(!pc.getSenders().some(x=>x.track===t))pc.addTrack(t,localStream)})}catch(e){}});
   applyMuteState();return true}
  catch(e){localStream=null;updateVoiceButtons();setVoiceNote();return false}}
+
+function setSpeaking(pid,level){const lvl=Math.max(0,Math.min(1,Number(level)||0));speakingLevels[pid]=lvl;
+ const el=document.getElementById('seat-'+pid);if(!el)return;
+ const seat=seats.find(x=>String(x.profile_id)===String(pid));
+ const on=lvl>0.08&&!(seat&&seat.muted)&&!(String(pid)===String(me.id)&&muted);
+ el.classList.toggle('speaking',on);el.style.setProperty('--lvl',on?lvl.toFixed(2):'0')}
+function broadcastLevel(level){if(!db||!room||!mySeat||muted)return;
+ const on=level>0.08,now=Date.now();
+ if(now-lastLevelSent<650&&on===lastLevelState)return;
+ lastLevelSent=now;lastLevelState=on;
+ seats.filter(x=>x.profile_id!==me.id).forEach(x=>signal(x.profile_id,'level',{level:on?Number(level.toFixed(2)):0}))}
 function watchLevel(stream,pid){try{const ctx=ensureAudioCtx();if(!ctx||!stream)return;
- const src=ctx.createMediaStreamSource(stream),an=ctx.createAnalyser();an.fftSize=512;src.connect(an);
+ const src=ctx.createMediaStreamSource(stream),an=ctx.createAnalyser();an.fftSize=512;src.connect(an);/* analyser only: no ctx.destination, so own voice never plays locally */
  const buf=new Uint8Array(an.frequencyBinCount);
- const timer=setInterval(()=>{an.getByteFrequencyData(buf);const v=buf.reduce((a,b)=>a+b,0)/buf.length;
-  const el=document.getElementById('seat-'+pid);
-  if(el)el.classList.toggle('speaking',v>14&&!(pid===me.id&&muted))},180);
+ const timer=setInterval(()=>{an.getByteTimeDomainData(buf);let sum=0;
+  for(let i=0;i<buf.length;i++){const d=(buf[i]-128)/128;sum+=d*d}
+  const rms=Math.sqrt(sum/buf.length),level=Math.min(1,rms*5);
+  setSpeaking(pid,level);
+  if(String(pid)===String(me.id))broadcastLevel(muted?0:level)},140);
  levelTimers.push(timer)}catch(e){}}
 async function toggleMute(){ensureAudioCtx();
  if(!mySeat){toast('Age khali seat e bosho, tarpor mic on hobe');return}
@@ -817,7 +891,7 @@ function soundTest(){ensureAudioCtx();const vals=Object.entries(voiceStatus);
  openModal(`<h3>🔊 Sound Test</h3>
  <p class="muted">Mic: <b>${localStream?(muted?'Mute 🔇':'On 🎙️'):'On hoy ni'}</b> · Speaker: <b>${speakerOn?'On 🔊':'Off 🔇'}</b><br>
  Awaz connection: <b>${vals.length?vals.map(x=>'ID '+x[0]+' '+esc(x[1])).join(', '):'ekhono keu seat e nai'}</b></p>
- <p class="muted">1. Speaker Test e beep shunle speaker thik.<br>2. Mic Test e kotha bolle nijer awaz shunba (headphone bhalo, na hole echo hobe).<br>3. MuMu hole MuMu Settings e Microphone/Speaker on, PC volume baraw.</p>
+ <p class="muted">1. Speaker Test e beep shunle speaker thik.<br>2. Mic Test e kotha bolle seat er upor sound wave uthbe, nijer awaz speaker e shunba na.<br>3. MuMu hole MuMu Settings e Microphone/Speaker on, PC volume baraw.</p>
  <button onclick="beepTest()">🔊 Speaker Test (Beep)</button>
  <button class="alt" onclick="micTest()">🎙️ Mic Test</button>
  <button class="alt" onclick="stopMicTest()">⏹ Mic Test Bondho</button>
@@ -831,10 +905,8 @@ function beepTest(){const ctx=ensureAudioCtx();if(!ctx)return;
 async function micTest(){const wasMuted=muted;muted=false;const ok=await startMic();muted=wasMuted;applyMuteState();
  const el=document.getElementById('soundResult');if(!el)return;
  if(!ok){el.textContent='Mic paoa jay ni. Browser/MuMu te mic Allow koro.';return}
- let a=document.getElementById('micTestAudio');
- if(!a){a=document.createElement('audio');a.id='micTestAudio';a.autoplay=true;a.playsInline=true;document.body.appendChild(a)}
- a.srcObject=localStream;a.muted=false;a.play().catch(()=>{});
- el.textContent='🎙️ Mic test cholche, kotha bolo. 8 second por bondho hobe.';
+ stopMicTest();
+ el.textContent='🎙️ Mic test cholche, kotha bolo — seat er upor sound wave uthbe, nijer awaz speaker e asbe na.';
  setTimeout(stopMicTest,8000)}
 function stopMicTest(){const a=document.getElementById('micTestAudio');if(a)a.srcObject=null;
  const el=document.getElementById('soundResult');if(el)el.textContent='Mic test bondho.'}
@@ -842,7 +914,7 @@ function closePeer(pid){try{peers[pid]&&peers[pid].close()}catch(e){}
  delete peers[pid];delete peerMeta[pid];delete pendingIce[pid];delete voiceStatus[pid];
  const a=document.getElementById('audio-'+pid);if(a){a.srcObject=null;a.remove()}}
 function stopVoice(){Object.keys(peers).forEach(closePeer);voiceStatus={};peerMeta={};pendingIce={};
- levelTimers.forEach(clearInterval);levelTimers=[];
+ levelTimers.forEach(clearInterval);levelTimers=[];speakingLevels={};document.querySelectorAll('.seat.speaking').forEach(e=>e.classList.remove('speaking'));
  if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null}
  stopMicTest();const box=document.getElementById('audios');if(box)box.innerHTML='';
  updateVoiceButtons();setVoiceNote()}
@@ -867,7 +939,7 @@ function makePeer(pid){const old=peers[pid];
   setVoiceNote()};
  pc.oniceconnectionstatechange=()=>{if(['connected','completed'].includes(pc.iceConnectionState)){
    voiceStatus[pid]='awaz connected ✅';playAllRemote();setVoiceNote()}};
- pc.ontrack=e=>{ensureAudioCtx();const stream=(e.streams&&e.streams[0])||new MediaStream([e.track]);
+ pc.ontrack=e=>{if(String(pid)===String(me.id))return;ensureAudioCtx();const stream=(e.streams&&e.streams[0])||new MediaStream([e.track]);
   let a=document.getElementById('audio-'+pid);
   if(!a){a=document.createElement('audio');a.id='audio-'+pid;a.autoplay=true;a.playsInline=true;
    a.setAttribute('playsinline','');document.getElementById('audios').appendChild(a)}
@@ -909,6 +981,7 @@ async function pollSignals(){if(!room||!me)return;
   let pc=makePeer(m.sender_id),meta=peerMeta[m.sender_id];
   if(session&&meta.session&&meta.session!==session&&m.type==='offer'){closePeer(m.sender_id);pc=makePeer(m.sender_id);meta=peerMeta[m.sender_id]}
   if(session)meta.session=session;
+  if(m.type==='level'){setSpeaking(m.sender_id,payload&&payload.level);continue}
   const polite=Number(me.id)>Number(m.sender_id);
   try{
    if(m.type==='offer'){
