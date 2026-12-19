@@ -125,16 +125,25 @@ async function refreshRechargeRequests(){const map={};
   (q.data||[]).forEach(m=>{try{const r=JSON.parse(m.text);if(r&&r.reqId)map[r.reqId]=Object.assign({},map[r.reqId]||{},r)}catch(e){}})}catch(e){}
  rechargeAll=Object.values(map).sort((a,b)=>(b.at||0)-(a.at||0));
  extra.rechargeRequests=rechargeAll.slice(0,100);saveExtra();return rechargeAll}
-async function loadLatestConfig(){const cfgs=[];
+async function fetchAdminCfgs(){const cfgs=[];
  try{const q=await db.from('app_config').select('config').eq('id',1).maybeSingle();if(q.data&&q.data.config)cfgs.push(q.data.config)}catch(e){}
- try{const q=await db.from('messages').select('text').eq('name','__SH_ADMIN__').order('id',{ascending:false}).limit(1);
-  if(q.data&&q.data[0])cfgs.push(JSON.parse(q.data[0].text))}catch(e){}
- cfgs.sort((a,b)=>(Number(b.at||0)-Number(a.at||0))||(Number(b.v||0)-Number(a.v||0)));
- const cfg=cfgs[0]||null;
- if(cfg){ADMIN_KEYS.forEach(k=>{if(cfg[k]!==undefined)extra[k]=cfg[k]});
-  extra.configVersion=Math.max(Number(extra.configVersion||1),Number(cfg.v||1));extra.configAt=Math.max(Number(extra.configAt||0),Number(cfg.at||0));
-  extra.adminSync='Supabase live';saveExtra()}
- return cfg}
+ try{const q=await db.from('messages').select('text').eq('name','__SH_ADMIN__').order('id',{ascending:false}).limit(3);
+  (q.data||[]).forEach(m=>{try{cfgs.push(JSON.parse(m.text))}catch(e){}})}catch(e){}
+ cfgs.sort((a,b)=>(Number(a.at||0)-Number(b.at||0))||(Number(a.v||0)-Number(b.v||0)));
+ return cfgs}
+async function loadLatestConfig(){const cfgs=await fetchAdminCfgs();
+ const localV=Number(extra.configVersion||1),localAt=Number(extra.configAt||0);
+ cfgs.forEach(cfg=>{mergePayInto(cfg);
+  if(Number(cfg.v||0)>=localV||Number(cfg.at||0)>=localAt){ADMIN_KEYS.forEach(k=>{if(k==='payNumbers'||k==='paySettings')return;if(cfg[k]!==undefined)extra[k]=cfg[k]})}
+  extra.configVersion=Math.max(Number(extra.configVersion||1),Number(cfg.v||1));extra.configAt=Math.max(Number(extra.configAt||0),Number(cfg.at||0))});
+ if(cfgs.length){extra.adminSync='Supabase live';saveExtra()}
+ return cfgs[cfgs.length-1]||null}
+async function republishPayIfSaved(){const pn=extra.payNumbers||{};
+ if(!(pn.bkash||pn.nagad))return false;
+ if(!pn.at){pn.at=Date.now();extra.payNumbers=pn;extra.paySettings=Object.assign({},extra.paySettings||{},{bkash:pn.bkash||'',nagad:pn.nagad||'',bkashName:pn.bkashName||'',nagadName:pn.nagadName||'',payAt:pn.at});saveExtra()}
+ const ok=await bumpConfig();
+ toast(ok?'✅ Save kora bKash/Nagad number client app-e publish hoyeche':'⚠️ Number Supabase-e publish hoy ni — net check kore Payment Settings theke abar Save chap dao');
+ return ok}
 async function ownerRecharge(){sessionStorage.setItem('shg_admin_unlocked','1');
  openModal(adminHead('recharge')+'<h3>💗🧡 bKash / Nagad Recharge</h3><p class="muted">Request load hocche…</p>');
  await refreshRechargeRequests(true);renderOwnerRecharge()}
@@ -156,8 +165,13 @@ function renderOwnerRecharge(){const pn=extra.payNumbers||{};
  ${pending.map(r=>row(r,true)).join('')||'<p class="muted">Pending request nai.</p>'}
  <h4>Shesh Request</h4>${done.map(r=>row(r,false)).join('')||'<p class="muted">Request nai.</p>'}
  <button class="alt" onclick="ownerRecharge()">🔄 Refresh</button><button class="alt" onclick="ownerHome()">← Admin</button>`)}
-function savePayNumbers(){extra.payNumbers={bkash:document.getElementById('pnBkash').value.replace(/\D/g,''),bkashName:document.getElementById('pnBkashName').value.trim(),nagad:document.getElementById('pnNagad').value.replace(/\D/g,''),nagadName:document.getElementById('pnNagadName').value.trim()};
- logAdmin('bKash/Nagad number update');bumpConfig();toast('Number publish hoyeche, sob user dekhbe');renderOwnerRecharge()}
+function normPayNum(v){let n=String(v||'').replace(/\D/g,'');if(n.length===13&&n.startsWith('880'))n='0'+n.slice(3);return n}
+async function savePayNumbers(){const at=Date.now(),bkash=normPayNum(document.getElementById('pnBkash').value),nagad=normPayNum(document.getElementById('pnNagad').value),bkashName=document.getElementById('pnBkashName').value.trim(),nagadName=document.getElementById('pnNagadName').value.trim();
+ if((bkash&&bkash.length<11)||(nagad&&nagad.length<11))return toast('Number thik moto dao (11 digit)');
+ extra.payNumbers={bkash,bkashName,nagad,nagadName,at};
+ extra.paySettings=Object.assign({},extra.paySettings||{},{bkash,bkashName,nagad,nagadName,payAt:at});
+ logAdmin('bKash/Nagad number update');const ok=await bumpConfig();
+ toast(ok?'✅ Number publish hoyeche, sob user Wallet-e dekhbe':'⚠️ Supabase-e save hoy ni — net check kore abar Save chap dao');renderOwnerRecharge()}
 async function approveRecharge(reqId){await refreshRechargeRequests(true);
  const r=rechargeAll.find(x=>x.reqId===reqId);if(!r)return toast('Request paoa jay ni');
  if(r.status!=='pending')return toast('Ei request agei '+r.status+' hoyeche');
@@ -208,9 +222,12 @@ function ownerPayment(){const pn=extra.payNumbers||{},ps=extra.paySettings||{};
  <input id="psStoreId" placeholder="Store ID / Merchant ID" value="${esc(ps.storeId||'')}"></div>
  <button onclick="saveOwnerPayment()">Save & Publish — Sob User-e Jabe</button>
  <button class="alt" onclick="ownerRecharge()">⏳ Pending Recharge Dekho</button>`)}
-function saveOwnerPayment(){extra.payNumbers={bkash:document.getElementById('psBkash').value.replace(/\D/g,''),bkashName:document.getElementById('psBkashName').value.trim(),nagad:document.getElementById('psNagad').value.replace(/\D/g,''),nagadName:document.getElementById('psNagadName').value.trim()};
- extra.paySettings={cardOn:document.getElementById('psCardOn').checked,gateway:document.getElementById('psGateway').value.trim(),storeId:document.getElementById('psStoreId').value.trim(),bkashAppKey:document.getElementById('psBkashKey').value.trim(),bkashUsername:document.getElementById('psBkashUser').value.trim(),nagadMerchantId:document.getElementById('psNagadMid').value.trim()};
- logAdmin('Payment settings update');bumpConfig();toast('Payment settings publish hoyeche, sob user pabe');ownerPayment()}
+async function saveOwnerPayment(){const at=Date.now(),bkash=normPayNum(document.getElementById('psBkash').value),nagad=normPayNum(document.getElementById('psNagad').value),bkashName=document.getElementById('psBkashName').value.trim(),nagadName=document.getElementById('psNagadName').value.trim();
+ if((bkash&&bkash.length<11)||(nagad&&nagad.length<11))return toast('Number thik moto dao (11 digit)');
+ extra.payNumbers={bkash,bkashName,nagad,nagadName,at};
+ extra.paySettings={cardOn:document.getElementById('psCardOn').checked,gateway:document.getElementById('psGateway').value.trim(),storeId:document.getElementById('psStoreId').value.trim(),bkashAppKey:document.getElementById('psBkashKey').value.trim(),bkashUsername:document.getElementById('psBkashUser').value.trim(),nagadMerchantId:document.getElementById('psNagadMid').value.trim(),bkash,bkashName,nagad,nagadName,payAt:at};
+ logAdmin('Payment settings update');const ok=await bumpConfig();
+ toast(ok?'✅ Payment settings publish hoyeche, sob user Wallet-e number dekhbe':'⚠️ Supabase-e save hoy ni — net check kore abar Save chap dao');ownerPayment()}
 function adminTiles(){return [['🪙','Coins / Users','ownerCoins()','#ff9800,#d81b60'],['🏠','Rooms','ownerRooms()','#00c896,#0077b6'],['💗','Recharge','ownerRecharge()','#e2136e,#f6921e'],['📦','Packages','ownerPackages()','#7b2ff7,#f107a3'],['👑','SVIP','ownerSVIP()','#ffb300,#d84315'],['🎮','Games Editor','ownerGames()','#2979ff,#7b2ff7'],['🚩','Events','ownerEvents()','#ff2e7e,#7b2ff7'],['📢','Announcement','ownerAnnounce()','#00bfa5,#00695c'],['🎁','Event Gifts','ownerEventGifts()','#ff7043,#c62828'],['👛','Coin Sellers','ownerSellers()','#26a69a,#1565c0'],['🚀','Rocket','ownerRocket()','#64d8ff,#311b92'],['💳','Payment Settings','ownerPayment()','#e2136e,#f6921e'],['🔐','Login Connect','ownerLogin()','#5e35b1,#00838f'],['🛠️','Maintenance','ownerApp()','#fb8c00,#6d4c00'],['🔑','API Key','ownerApi()','#00897b,#1a237e'],['🧾','Admin Log','ownerLog()','#546e7a,#263238'],['🔄','Sync Now','syncAdminNow()','#00c853,#00695c']]}
 async function ownerHome(){let users='—',rooms=allRooms.length||'—';
  if(db){try{const u=await db.from('profiles').select('id',{count:'exact',head:true});if(u.count!=null)users=u.count;
@@ -228,38 +245,58 @@ function validNewPin(p,p2){if(!/^\d{6,}$/.test(p))return toast('PIN kompokkhe 6 
 function changePin(){const p=document.getElementById('newPin').value.trim(),p2=document.getElementById('newPin2').value.trim();
  if(!validNewPin(p,p2))return;
  localStorage.setItem('shg_owner_pin',p);toast('PIN bodle geche. Mone rekho, chat e likho na.');ownerHome()}
-function bumpConfig(){extra.configVersion=Math.max(Number(extra.configVersion||1)+1,Date.now());extra.configAt=Date.now();saveExtra();publishAdminConfig()}
+function bumpConfig(){extra.configVersion=Math.max(Number(extra.configVersion||1)+1,Date.now());extra.configAt=Date.now();saveExtra();return publishAdminConfig()}
 const ADMIN_KEYS=['events','announcement','gameCfg','eventGifts','sellers','sellerContact','payNumbers','paySettings','loginConnect','turnCfg','maintenance','maintenanceMsg','updateNotice','coinRate','coinPackages','svipPrices','svipGrants','bannedUsers','rocketTiers','rocketReceivers','rocketBanner','adminLog'];
 function logAdmin(action){extra.adminLog=extra.adminLog||[];extra.adminLog.unshift({at:Date.now(),action});extra.adminLog=extra.adminLog.slice(0,60)}
 function adminPayload(){const cfg={v:extra.configVersion,at:Date.now()};ADMIN_KEYS.forEach(k=>cfg[k]=extra[k]);return cfg}
-let adminPublishing=false,adminSyncTimer=null;
-async function publishAdminConfig(){if(!db||adminPublishing)return;adminPublishing=true;
- const payload=adminPayload(),text=JSON.stringify(payload);
- try{const up=await db.from('app_config').upsert({id:1,config:payload,version:payload.v,updated_at:new Date().toISOString()});
-  if(!up.error){extra.adminSync='Supabase app_config';saveExtra();adminPublishing=false;return}}catch(e){}
- try{let rid=ownRoom&&ownRoom.id;
-  if(!rid){const q=await db.from('rooms').select('id').order('id').limit(1);rid=q.data&&q.data[0]&&q.data[0].id}
-  if(rid){const r=await db.from('messages').insert({room_id:rid,profile_id:null,name:'__SH_ADMIN__',text});
-   extra.adminSync=r.error?'local (Supabase save hoy ni)':'Supabase live';}
- }catch(e){extra.adminSync='local (Supabase save hoy ni)'}
- saveExtra();adminPublishing=false}
+let adminPublishing=false,adminPublishQueued=false,adminSyncTimer=null;
+async function publishAdminConfig(){if(!db)return false;
+ if(adminPublishing){adminPublishQueued=true;return false}
+ adminPublishing=true;let ok=false;
+ try{
+  try{(await fetchAdminCfgs()).forEach(c=>mergePayInto(c))}catch(e){}
+  const payload=adminPayload(),text=JSON.stringify(payload);
+  try{const up=await db.from('app_config').upsert({id:1,config:payload,version:payload.v,updated_at:new Date().toISOString()});
+   if(!up.error)ok=true}catch(e){}
+  try{const rid=await rechargeRoomId();
+   if(rid){const r=await db.from('messages').insert({room_id:rid,profile_id:null,name:'__SH_ADMIN__',text});
+    if(!r.error)ok=true}}catch(e){}
+  extra.adminSync=ok?'Supabase live':'local (Supabase save hoy ni)';saveExtra();
+ }finally{adminPublishing=false;
+  if(adminPublishQueued){adminPublishQueued=false;publishAdminConfig()}}
+ return ok}
+
+// payNumbers/paySettings merge: khali/stale config jeno save kora number muche na dey
+function mergePayInto(cfg){if(!cfg)return false;let changed=false;
+ const pnIn=cfg.payNumbers||{},psIn=cfg.paySettings||{};
+ const pn=Object.assign({},extra.payNumbers||{}),ps=Object.assign({},extra.paySettings||{});
+ const inNum={bkash:String(pnIn.bkash||psIn.bkash||psIn.bkashNumber||'').trim(),nagad:String(pnIn.nagad||psIn.nagad||psIn.nagadNumber||'').trim(),bkashName:String(pnIn.bkashName||psIn.bkashName||'').trim(),nagadName:String(pnIn.nagadName||psIn.nagadName||'').trim()};
+ const inAt=Number(pnIn.at||psIn.payAt||0),curAt=Number(pn.at||ps.payAt||0);
+ if(inAt&&curAt&&inAt<curAt){/* stale config: number rakho */}
+ else if(inAt&&inAt>curAt){['bkash','nagad','bkashName','nagadName'].forEach(k=>{if((pn[k]||'')!==inNum[k]){pn[k]=inNum[k];changed=true}});pn.at=inAt}
+ else{['bkash','nagad','bkashName','nagadName'].forEach(k=>{if(inNum[k]&&(pn[k]||'')!==inNum[k]){pn[k]=inNum[k];changed=true}});if(inAt&&!pn.at)pn.at=inAt}
+ Object.keys(psIn).forEach(k=>{if(['bkash','nagad','bkashName','nagadName','bkashNumber','nagadNumber','payAt','cardOn'].indexOf(k)>=0)return;const v=psIn[k];if(v!==''&&v!=null&&ps[k]!==v){ps[k]=v;changed=true}});
+ if(typeof psIn.cardOn==='boolean'&&(inAt>curAt||(!inAt&&!curAt))&&ps.cardOn!==psIn.cardOn){ps.cardOn=psIn.cardOn;changed=true}
+ ['bkash','nagad','bkashName','nagadName'].forEach(k=>{const v=pn[k]||'';if((ps[k]||'')!==v&&(v||pn.at)){ps[k]=v;changed=true}});
+ if(pn.at&&ps.payAt!==pn.at){ps.payAt=pn.at;changed=true}
+ if(changed){extra.payNumbers=pn;extra.paySettings=ps}
+ return changed}
+
+function refreshPayUi(){}
 function applyAdminConfig(cfg){if(!cfg)return false;const cv=Number(cfg.v||0),cat=Number(cfg.at||0);
- if(cv<=Number(extra.configVersion||1)&&cat<=Number(extra.configAt||0))return false;
- ADMIN_KEYS.forEach(k=>{if(cfg[k]!==undefined)extra[k]=cfg[k]});
+ const isNewer=cv>Number(extra.configVersion||1)||cat>Number(extra.configAt||0);
+ const payChanged=mergePayInto(cfg);
+ if(!isNewer){if(payChanged)saveExtra();return payChanged}
+ ADMIN_KEYS.forEach(k=>{if(k==='payNumbers'||k==='paySettings')return;if(cfg[k]!==undefined)extra[k]=cfg[k]});
  extra.configVersion=Math.max(Number(extra.configVersion||1),cv);if(cat)extra.configAt=Math.max(Number(extra.configAt||0),cat);extra.adminSync='Supabase live';
  saveExtra();renderMe();renderRooms();renderRocket();
  if(extra.announcement)showBanner('📢 '+esc(extra.announcement),null);
  if(extra.updateNotice)toast(extra.updateNotice);
- if(me&&(extra.bannedUsers||[]).map(String).includes(String(me.id)))toast('Tumar account Admin theke bondho kora hoyeche.');
  return true}
-async function pollAdminConfig(){if(!db)return false;const cfgs=[];
- try{const q=await db.from('app_config').select('config').eq('id',1).maybeSingle();
-  if(q.data&&q.data.config)cfgs.push(q.data.config)}catch(e){}
- try{const q=await db.from('messages').select('text').eq('name','__SH_ADMIN__').order('id',{ascending:false}).limit(1);
-  if(q.data&&q.data[0])cfgs.push(JSON.parse(q.data[0].text))}catch(e){}
- cfgs.sort((a,b)=>(Number(b.at||0)-Number(a.at||0))||(Number(b.v||0)-Number(a.v||0)));
- for(const cfg of cfgs){if(applyAdminConfig(cfg))return true}
- return false}
+async function pollAdminConfig(){if(!db)return false;
+ const cfgs=await fetchAdminCfgs();
+ let changed=false;for(const cfg of cfgs){if(applyAdminConfig(cfg))changed=true}
+ return changed}
 function startAdminSync(){pollAdminConfig();refreshRechargeRequests();refreshMyCoins();if(adminSyncTimer)clearInterval(adminSyncTimer);
  adminSyncTimer=setInterval(()=>{pollAdminConfig();refreshRechargeRequests();refreshMyCoins()},20000)}
 async function syncAdminNow(){const changed=await pollAdminConfig();toast(changed?'Admin update esheche ✅':'App already latest ache');ownerHome()}
@@ -461,6 +498,7 @@ async function enterAdmin(){sessionStorage.setItem('shg_admin_unlocked','1');
  document.getElementById('adminMain').style.display='block';
  openModal('<div class="card"><h3>👑 SH-Group Admin</h3><p class="muted">Supabase theke latest config load hocche…</p></div>');
  await loadLatestConfig();
+ await republishPayIfSaved().catch(()=>{});
  await refreshRechargeRequests().catch(()=>{});
  ownerHome()}
 async function setupOwnPin(){const p=document.getElementById('setupPin').value.trim(),p2=document.getElementById('setupPin2').value.trim();
@@ -485,7 +523,7 @@ initPinGate();
 if(sessionStorage.getItem('shg_admin_unlocked')==='1'){
  document.getElementById('pinGate').style.display='none';
  document.getElementById('adminMain').style.display='block';
- loadLatestConfig().then(()=>refreshRechargeRequests()).then(()=>ownerHome()).catch(()=>ownerHome());
+ loadLatestConfig().then(()=>republishPayIfSaved()).then(()=>refreshRechargeRequests()).then(()=>ownerHome()).catch(()=>ownerHome());
 }
 setInterval(()=>{if(sessionStorage.getItem('shg_admin_unlocked')==='1')refreshRechargeRequests()},20000);
 </script></body></html>

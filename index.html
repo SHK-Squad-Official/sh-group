@@ -1819,8 +1819,10 @@ function checkout(method,coins,bdt){
  openModal(`<h3>Checkout</h3><p><b>🪙 ${fmt(coins)} coins · ৳${fmt(bdt)}</b></p>${field}
  <input id="payOtp" placeholder="OTP (test: 123456)" inputmode="numeric">
  <button onclick="confirmPay(${coins},${bdt})">Confirm</button><button class="alt" onclick="openWallet()">Cancel</button>`)}
-function payNumber(method){return String((extra.payNumbers||{})[method]||'').trim()}
-function manualCheckout(method,coins,bdt){const num=payNumber(method),label=method==='bkash'?'💗 bKash':'🧡 Nagad',accName=String((extra.payNumbers||{})[method+'Name']||'').trim();
+function payNumber(method){const pn=extra.payNumbers||{},ps=extra.paySettings||{};return String(pn[method]||ps[method]||ps[method+'Number']||'').trim()}
+let manualState=null;
+function refreshPayUi(){const sheet=document.getElementById('sheet');if(!sheet||!manualState||!sheet.innerHTML.includes('Manual Recharge'))return;const keep={};['payAmount','paySender','payTrx'].forEach(id=>{const e=document.getElementById(id);if(e)keep[id]=e.value});manualCheckout(manualState.method,manualState.coins,manualState.bdt,true);Object.keys(keep).forEach(id=>{const e=document.getElementById(id);if(e&&keep[id])e.value=keep[id]})}
+function manualCheckout(method,coins,bdt,skipPoll){manualState={method,coins,bdt};if(!skipPoll&&typeof pollAdminConfig==='function')pollAdminConfig().then(c=>{if(c)refreshPayUi()}).catch(()=>{});const num=payNumber(method),label=method==='bkash'?'💗 bKash':'🧡 Nagad',accName=String((extra.payNumbers||{})[method+'Name']||'').trim();
  openModal(`<h3>${label} Manual Recharge</h3>
  <div class="card" style="text-align:center;background:${method==='bkash'?'#ffe3ef':'#fff0e0'}">
  <div class="muted">Ei number-e <b>Send Money</b> koro</div>
@@ -2039,12 +2041,31 @@ function termsPanel(){openModal('<h3>📄 Terms</h3><p class="muted">Coin virtua
 // ===== Admin config sync (read-only): alada Admin app theke update ashe, client-e admin nai =====
 const ADMIN_KEYS=['events','announcement','gameCfg','eventGifts','sellers','sellerContact','payNumbers','paySettings','loginConnect','turnCfg','maintenance','maintenanceMsg','updateNotice','coinRate','coinPackages','svipPrices','svipGrants','bannedUsers','rocketTiers','rocketReceivers','rocketBanner','adminLog'];
 let adminSyncTimer=null;
+
+// payNumbers/paySettings merge: khali/stale config jeno save kora number muche na dey
+function mergePayInto(cfg){if(!cfg)return false;let changed=false;
+ const pnIn=cfg.payNumbers||{},psIn=cfg.paySettings||{};
+ const pn=Object.assign({},extra.payNumbers||{}),ps=Object.assign({},extra.paySettings||{});
+ const inNum={bkash:String(pnIn.bkash||psIn.bkash||psIn.bkashNumber||'').trim(),nagad:String(pnIn.nagad||psIn.nagad||psIn.nagadNumber||'').trim(),bkashName:String(pnIn.bkashName||psIn.bkashName||'').trim(),nagadName:String(pnIn.nagadName||psIn.nagadName||'').trim()};
+ const inAt=Number(pnIn.at||psIn.payAt||0),curAt=Number(pn.at||ps.payAt||0);
+ if(inAt&&curAt&&inAt<curAt){/* stale config: number rakho */}
+ else if(inAt&&inAt>curAt){['bkash','nagad','bkashName','nagadName'].forEach(k=>{if((pn[k]||'')!==inNum[k]){pn[k]=inNum[k];changed=true}});pn.at=inAt}
+ else{['bkash','nagad','bkashName','nagadName'].forEach(k=>{if(inNum[k]&&(pn[k]||'')!==inNum[k]){pn[k]=inNum[k];changed=true}});if(inAt&&!pn.at)pn.at=inAt}
+ Object.keys(psIn).forEach(k=>{if(['bkash','nagad','bkashName','nagadName','bkashNumber','nagadNumber','payAt','cardOn'].indexOf(k)>=0)return;const v=psIn[k];if(v!==''&&v!=null&&ps[k]!==v){ps[k]=v;changed=true}});
+ if(typeof psIn.cardOn==='boolean'&&(inAt>curAt||(!inAt&&!curAt))&&ps.cardOn!==psIn.cardOn){ps.cardOn=psIn.cardOn;changed=true}
+ ['bkash','nagad','bkashName','nagadName'].forEach(k=>{const v=pn[k]||'';if((ps[k]||'')!==v&&(v||pn.at)){ps[k]=v;changed=true}});
+ if(pn.at&&ps.payAt!==pn.at){ps.payAt=pn.at;changed=true}
+ if(changed){extra.payNumbers=pn;extra.paySettings=ps}
+ return changed}
+
 function applyAdminConfig(cfg){if(!cfg)return false;const cv=Number(cfg.v||0),cat=Number(cfg.at||0);
- if(cv<=Number(extra.configVersion||1)&&cat<=Number(extra.configAt||0))return false;
- ADMIN_KEYS.forEach(k=>{if(cfg[k]!==undefined)extra[k]=cfg[k]});
+ const isNewer=cv>Number(extra.configVersion||1)||cat>Number(extra.configAt||0);
+ const payChanged=mergePayInto(cfg);
+ if(!isNewer){if(payChanged){saveExtra();refreshPayUi()}return payChanged}
+ ADMIN_KEYS.forEach(k=>{if(k==='payNumbers'||k==='paySettings')return;if(cfg[k]!==undefined)extra[k]=cfg[k]});
  extra.configVersion=Math.max(Number(extra.configVersion||1),cv);if(cat)extra.configAt=Math.max(Number(extra.configAt||0),cat);extra.adminSync='Supabase live';
  if(me&&extra.svipGrants&&Object.prototype.hasOwnProperty.call(extra.svipGrants,me.id)){extra.svip=Math.max(0,Math.min(9,Number(extra.svipGrants[me.id])||0));if(cat)extra.svipGrantAt=Math.max(Number(extra.svipGrantAt||0),cat)}
- saveExtra();renderMe();renderRooms();renderRocket();if(room)renderSeats();
+ saveExtra();renderMe();renderRooms();renderRocket();if(room)renderSeats();if(payChanged)refreshPayUi();
  if(extra.announcement)showBanner('📢 '+esc(extra.announcement),null);
  if(extra.updateNotice)toast(extra.updateNotice);
  if(me&&(extra.bannedUsers||[]).map(String).includes(String(me.id)))toast('Tumar account Admin theke bondho kora hoyeche.');
@@ -2052,11 +2073,11 @@ function applyAdminConfig(cfg){if(!cfg)return false;const cv=Number(cfg.v||0),ca
 async function pollAdminConfig(){if(!db)return false;const cfgs=[];
  try{const q=await db.from('app_config').select('config').eq('id',1).maybeSingle();
   if(q.data&&q.data.config)cfgs.push(q.data.config)}catch(e){}
- try{const q=await db.from('messages').select('text').eq('name','__SH_ADMIN__').order('id',{ascending:false}).limit(1);
-  if(q.data&&q.data[0])cfgs.push(JSON.parse(q.data[0].text))}catch(e){}
- cfgs.sort((a,b)=>(Number(b.at||0)-Number(a.at||0))||(Number(b.v||0)-Number(a.v||0)));
- for(const cfg of cfgs){if(applyAdminConfig(cfg))return true}
- return false}
+ try{const q=await db.from('messages').select('text').eq('name','__SH_ADMIN__').order('id',{ascending:false}).limit(3);
+  (q.data||[]).forEach(m=>{try{cfgs.push(JSON.parse(m.text))}catch(e){}})}catch(e){}
+ cfgs.sort((a,b)=>(Number(a.at||0)-Number(b.at||0))||(Number(a.v||0)-Number(b.v||0)));
+ let changed=false;for(const cfg of cfgs){if(applyAdminConfig(cfg))changed=true}
+ return changed}
 
 let grantQueue=[],grantShowing=false,grantTimer=null;
 function hideGrantBanner(){document.getElementById('grantBanner').style.display='none';grantShowing=false;setTimeout(showNextGrant,250)}
