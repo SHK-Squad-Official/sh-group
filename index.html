@@ -779,6 +779,13 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 #roomFloat .rfLive{color:#b8ffd9}
 #roomFloat button{flex:0 0 auto;width:38px;height:38px;margin:0;padding:0;border-radius:50%;background:#ffffff;color:#00775f;font-size:18px;box-shadow:0 3px 10px #0004}
 #roomFloat button.rfExit{background:#ff4757;color:#fff}
+</style><style id="ptrStyle">
+#ptrIndicator{position:fixed;top:8px;left:50%;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px #0003;display:flex;align-items:center;justify-content:center;z-index:9998;transform:translateY(-64px);opacity:0;pointer-events:none;transition:transform .18s ease,opacity .18s ease}
+#ptrIndicator .ptrIcon{width:24px;height:24px;color:#00a67e;display:block}
+#ptrIndicator.ready{box-shadow:0 4px 18px #00a67e66}
+#ptrIndicator.spinning .ptrIcon{animation:ptrSpin .7s linear infinite}
+@keyframes ptrSpin{to{transform:rotate(360deg)}}
+body.ptrPulling{overscroll-behavior-y:none}
 </style></head><body class="login-mode page-home">
 <div id="globalBanner"><div style="flex:1" id="bannerText"></div><button onclick="bannerGo()">Go</button><button onclick="hideBanner()">×</button></div>
 <div id="grantBanner"><div class="gIcon" id="grantIcon">🎁</div><div style="flex:1" id="grantText"></div><button onclick="hideGrantBanner()">OK</button></div>
@@ -2808,4 +2815,81 @@ try{
   else{try{history.pushState({shBackGuard:1},'',location.href)}catch(e){}}
  });
 }catch(e){}
+</script><div id="ptrIndicator" aria-hidden="true"><svg class="ptrIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></div><script id="ptrScript">
+(function(){
+ const ind=document.getElementById('ptrIndicator'),icon=ind.querySelector('.ptrIcon');
+ let startY=0,startX=0,pulling=false,dist=0,refreshing=false;
+ function blocked(){
+  if(refreshing||typeof me==='undefined'||!me)return true;
+  const modal=document.getElementById('modal');
+  if(modal&&modal.style.display==='flex')return true;
+  const setup=document.getElementById('profileSetup');
+  if(setup&&setup.classList.contains('open'))return true;
+  const login=document.getElementById('loginCard');
+  if(login&&login.offsetParent!==null&&getComputedStyle(login).display!=='none'&&!document.getElementById('homeView')?.offsetParent)return true;
+  return false;
+ }
+ function atTop(){
+  const rv=document.getElementById('roomView');
+  if(typeof room!=='undefined'&&room&&!roomMinimized&&rv&&rv.style.display==='block')return (window.scrollY||document.documentElement.scrollTop||0)<=2;
+  return (window.scrollY||document.documentElement.scrollTop||0)<=2;
+ }
+ function setPull(d){
+  dist=Math.max(0,Math.min(110,d));
+  const y=-64+Math.min(72,dist*.75);
+  ind.style.transform='translateY('+y+'px)';
+  ind.style.opacity=dist>8?'1':'0';
+  ind.classList.toggle('ready',dist>=70);
+  icon.style.transform='rotate('+Math.min(300,dist*3)+'deg)';
+ }
+ function reset(){
+  pulling=false;dist=0;document.body.classList.remove('ptrPulling');
+  ind.classList.remove('ready','spinning');
+  ind.style.transform='translateY(-64px)';ind.style.opacity='0';icon.style.transform='';
+ }
+ async function doRefresh(){
+  refreshing=true;ind.classList.add('spinning','ready');
+  ind.style.transform='translateY(10px)';ind.style.opacity='1';icon.style.transform='';
+  const started=Date.now(),jobs=[];
+  try{
+   const rv=document.getElementById('roomView');
+   if(typeof room!=='undefined'&&room&&!roomMinimized&&rv&&rv.style.display==='block'){
+    if(typeof refreshSeats==='function')jobs.push(refreshSeats());
+    if(typeof loadChat==='function')jobs.push(loadChat());
+    if(typeof pollSignals==='function')jobs.push(pollSignals());
+    if(typeof syncPeers==='function')jobs.push(syncPeers());
+   }else{
+    if(typeof loadRooms==='function')jobs.push(loadRooms());
+    if(typeof pollAdminConfig==='function')jobs.push(pollAdminConfig());
+    if(typeof refreshMyCoins==='function')jobs.push(refreshMyCoins());
+    if(document.body.classList.contains('page-message')&&typeof renderMsgMenu==='function')renderMsgMenu();
+    if(document.body.classList.contains('page-me')&&typeof renderMe==='function')renderMe();
+   }
+   await Promise.race([Promise.allSettled(jobs),new Promise(r=>setTimeout(r,6000))]);
+  }catch(e){}
+  const wait=Math.max(0,700-(Date.now()-started));
+  setTimeout(()=>{refreshing=false;reset()},wait);
+ }
+ document.addEventListener('touchstart',e=>{
+  if(blocked()||!atTop()||e.touches.length!==1)return;
+  startY=e.touches[0].clientY;startX=e.touches[0].clientX;pulling=false;dist=0;
+ },{passive:true});
+ document.addEventListener('touchmove',e=>{
+  if(refreshing||e.touches.length!==1)return;
+  const dy=e.touches[0].clientY-startY,dx=Math.abs(e.touches[0].clientX-startX);
+  if(!pulling){
+   if(dy>12&&dy>dx*1.4&&atTop()&&!blocked()){pulling=true;document.body.classList.add('ptrPulling')}
+   else return;
+  }
+  if(pulling){e.preventDefault();setPull(dy*.55)}
+ },{passive:false});
+ function end(){
+  if(!pulling)return;
+  const go=dist>=70;pulling=false;document.body.classList.remove('ptrPulling');
+  if(go)doRefresh();else reset();
+ }
+ document.addEventListener('touchend',end,{passive:true});
+ document.addEventListener('touchcancel',()=>{if(pulling)reset()},{passive:true});
+ window.__shPullRefresh=doRefresh;
+})();
 </script></body></html>
