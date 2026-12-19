@@ -170,6 +170,7 @@ async function approveRecharge(reqId){await refreshRechargeRequests(true);
  const sent=await insertRechargeEvent(done);
  extra.rechargeRequests=[done,...(extra.rechargeRequests||[]).filter(x=>x.reqId!==reqId)].slice(0,100);saveExtra();
  if(me&&String(me.id)===String(r.userId)&&next!=null){me.coins=next;saveMe()}
+ await sendGrant(r.userId,'coin',{amount:Number(r.coins),mode:'add',balance:next,recharge:true});
  logAdmin('Recharge approve: '+r.method+' ৳'+r.amount+' TrxID '+r.trx+' → ID '+(100000+Number(r.userId))+' 🪙 '+fmt(r.coins));
  bumpConfig();toast('✅ Approve hoyeche, 🪙 '+fmt(r.coins)+' coin geche'+(sent?'':' (status sync pore hobe)'));
  await refreshRechargeRequests(true);renderOwnerRecharge()}
@@ -266,6 +267,17 @@ async function ownerCoins(){openModal(adminHead('users')+'<h3>🪙 Coins / Users
  else adminUsers=[{id:me.id,name:me.name,email:me.email,coins:me.coins}];
  if(!adminSelUser&&adminUsers.length)adminSelUser=adminUsers[0].id;
  renderOwnerCoins()}
+
+const GRANT_ITEMS=[["Frame", "👑", "Royal Gold Frame"], ["Frame", "💖", "Pink Love Frame"], ["Frame", "💎", "Diamond Frame"], ["Frame", "🔥", "Fire Frame"], ["Frame", "🌙", "Moon Frame"], ["Frame", "🦋", "Butterfly Frame"], ["Theme", "🌌", "Aurora Theme"], ["Theme", "🏰", "Castle Theme"], ["Theme", "🌸", "Garden Theme"], ["Theme", "👑", "Royal Palace Theme"], ["Theme", "🌊", "Ocean Theme"], ["Theme", "🌅", "Sunset Theme"], ["Theme", "❄️", "Snow Theme"], ["Theme", "💜", "Neon Theme"], ["Vehicle", "🚗", "Sports Car"], ["Vehicle", "🏎️", "Formula Racer"], ["Vehicle", "🦌", "Golden Deer"], ["Vehicle", "🐎", "Royal Carriage"], ["Vehicle", "🦄", "Unicorn"], ["Vehicle", "🐉", "Dragon"], ["Vehicle", "🚀", "Rocket Vehicle"], ["Vehicle", "🛸", "UFO Vehicle"], ["Vehicle", "🦁", "Lion Vehicle"], ["Vehicle", "🐘", "Royal Elephant"], ["Entry", "✨", "Sparkle Entry"], ["Entry", "🎆", "Fireworks Entry"], ["Entry", "👼", "Angel Wings Entry"], ["Entry", "⚡", "Lightning Entry"], ["Chat Bubble", "💬", "Neon Bubble"], ["Chat Bubble", "💗", "Love Bubble"]];
+async function sendGrant(toId,type,data){if(!db||!toId)return false;try{const rid=await rechargeRoomId();if(!rid)return false;
+ const g=Object.assign({grantId:'gr'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),toId:Number(toId),type,at:Date.now(),from:'Admin'},data||{});
+ const r=await db.from('messages').insert({room_id:rid,profile_id:Number(toId),name:'__SH_GRANT__',text:JSON.stringify(g)});return !r.error}catch(e){return false}}
+async function adminGrantItem(){const uid=adminUserId(document.getElementById('admUid').value)||Number(adminSelUser);
+ const sel=document.getElementById('admGift');const it=GRANT_ITEMS[Number(sel&&sel.value)];
+ if(!uid)return toast('Age user select koro ba User ID dao');if(!it)return toast('Gift / Theme select koro');
+ const ok=await sendGrant(uid,'item',{cat:it[0],icon:it[1],item:it[2]});
+ logAdmin('Gift deya: '+it[1]+' '+it[2]+' → user ID '+(100000+uid));bumpConfig();
+ toast(ok?('🎁 '+it[2]+' pathano hoyeche, user er app-e upore notification jabe'):'Gift save hoy ni, net check koro')}
 function renderOwnerCoins(){const q=(document.getElementById('admSearch')?.value||'').toLowerCase();
  const list=adminUsers.filter(u=>!q||String(u.name).toLowerCase().includes(q)||String(100000+Number(u.id)).includes(q)||String(u.email||'').toLowerCase().includes(q));
  const sel=adminUsers.find(u=>String(u.id)===String(adminSelUser));
@@ -278,6 +290,9 @@ function renderOwnerCoins(){const q=(document.getElementById('admSearch')?.value
  <div class="adminQuick">${[10000,100000,500000,1000000,5000000,10000000].map(a=>`<button class="alt" onclick="document.getElementById('admAmt').value=${a}">${fmt(a)}</button>`).join('')}</div>
  <div class="row"><button class="gold" onclick="adminCoinChange('add')">➕ Coin Dao</button><button class="danger" onclick="adminCoinChange('remove')">➖ Coin Katao</button></div>
  <button class="alt" onclick="adminCoinChange('set')">Coin Set Koro (exact amount)</button>
+ <div class="adminCard"><h4>🎁 Gift / Theme / Frame / Vehicle Dao</h4>
+ <select id="admGift">${GRANT_ITEMS.map((g,i)=>`<option value="${i}">${g[1]} ${g[2]} (${g[0]})</option>`).join('')}</select>
+ <button class="purple" onclick="adminGrantItem()">🎁 Gift Pathao — User er app-e upore notification jabe</button></div>
  <div class="row"><button class="purple" onclick="ownerSVIP()">👑 SVIP Grant</button><button class="danger" onclick="adminBanToggle()">${sel&&(extra.bannedUsers||[]).map(String).includes(String(sel.id))?'✅ Unban':'🚫 Ban'} User</button></div></div>
  <button class="alt" onclick="ownerHome()">← Admin</button>`);
  const si=document.getElementById('admSearch');if(si&&q){si.focus();si.setSelectionRange(si.value.length,si.value.length)}}
@@ -291,6 +306,7 @@ async function adminCoinChange(mode){const uid=adminUserId(document.getElementBy
  if(db){const r=await db.from('profiles').update({coins:next}).eq('id',uid);if(r.error)return toast(r.error.message)}
  user.coins=next;adminSelUser=uid;
  if(me&&String(me.id)===String(uid)){me.coins=next;saveMe()}
+ await sendGrant(uid,'coin',{amount:amt,mode,balance:next});
  logAdmin((mode==='add'?'Coin deya':mode==='remove'?'Coin kata':'Coin set')+': '+user.name+' ID '+(100000+uid)+' → '+fmt(next));
  bumpConfig();toast('🪙 '+user.name+' ekhon '+fmt(next)+' coins');renderOwnerCoins()}
 function adminBanToggle(){const uid=Number(adminSelUser);if(!uid)return toast('Age user select koro');
@@ -328,9 +344,10 @@ function ownerSVIP(){const prices=extra.svipPrices||[];
  <button class="gold" onclick="adminGrantSVIP()">Grant / Remove</button></div>
  <h4>SVIP Prices (coins)</h4>${prices.map((x,i)=>`<div class="row"><span style="align-self:center;font-weight:1000">SVIP${i+1}</span><input id="svP${i}" type="number" value="${x}"></div>`).join('')}
  <button onclick="saveOwnerSVIP()">Price Save & Publish</button><button class="alt" onclick="ownerHome()">← Admin</button>`)}
-function adminGrantSVIP(){const uid=adminUserId(document.getElementById('svUid').value),lv=Number(document.getElementById('svLv').value);
+async function adminGrantSVIP(){const uid=adminUserId(document.getElementById('svUid').value),lv=Number(document.getElementById('svLv').value);
  if(!uid)return toast('User ID dao');extra.svipGrants=extra.svipGrants||{};extra.svipGrants[uid]=lv;
  if(me&&String(me.id)===String(uid)){extra.svip=lv;renderMe()}
+ await sendGrant(uid,'svip',{svip:lv});
  logAdmin('SVIP'+lv+' grant user ID '+(100000+uid));bumpConfig();toast(lv?'👑 SVIP'+lv+' deya hoyeche':'SVIP sorano hoyeche');ownerSVIP()}
 function saveOwnerSVIP(){extra.svipPrices=[0,1,2,3,4,5,6,7,8].map(i=>Math.max(0,Number(document.getElementById('svP'+i).value)||0));
  logAdmin('SVIP prices update');bumpConfig();toast('SVIP price publish hoyeche');ownerHome()}
