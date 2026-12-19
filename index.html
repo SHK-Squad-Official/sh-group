@@ -652,9 +652,6 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 /* Wallet screenshot compact */
 .sheet:has(.walletPage){padding:10px 12px;border-radius:18px;max-height:96dvh}
 .walletPage{font-size:14px;color:#222}
-.walletSupport{text-align:center;padding:2px 0 6px}
-.walletSupport b{display:block;color:#00c853;font-size:21px;letter-spacing:.4px;line-height:1.1}
-.walletSupport span{font-size:12.5px;font-weight:700;color:#333}
 .walletHead{display:flex;align-items:center;justify-content:space-between;padding:5px 0 2px}
 .walletHead button{width:auto;margin:0;background:none;color:#222;padding:4px 6px;font-size:15px}
 .walletHead b{font-size:16px}.walletHead .rec{font-size:13px;font-weight:600}
@@ -1920,10 +1917,8 @@ let walletTab='coins',walletOpen=false;
 function refreshWalletUi(){const sheet=document.getElementById('sheet');if(walletOpen&&sheet&&document.getElementById('modal').style.display==='flex'&&sheet.innerHTML.includes('walletPage'))openWallet(walletTab,true)}
 function openWallet(tab,skipPoll){if(tab)walletTab=tab;walletOpen=true;refreshRechargeRequests();refreshMyCoins();
  if(!skipPoll&&typeof pollAdminConfig==='function')pollAdminConfig().then(c=>{if(c)refreshWalletUi();refreshSellerProfiles()}).catch(()=>{});else refreshSellerProfiles();
- const sc=extra.sellerContact||{},supName=String(sc.name||'SH DEVELOPER').trim()||'SH DEVELOPER',supWa=String(sc.whatsapp||'').trim();
  const mainSellers=sellerListHtml('main'),subSellers=sellerListHtml('sub');
  openModal(`<div class="walletPage">
- <div class="walletSupport"><b>${esc(supName.toUpperCase())}</b>${supWa?`<span>💬 WhatsApp: ${esc(supWa)}</span>`:'<span>Devoloper By Shakib</span>'}</div>
  <div class="walletHead"><button onclick="walletOpen=false;closeModal()">‹</button><b>Wallet</b><button class="rec" onclick="walletHistory()">Record</button></div>
  <div class="walletTabs"><button class="${walletTab==='coins'?'on':''}" onclick="openWallet('coins',true)">Coins</button><button class="${walletTab==='diamonds'?'on':''}" onclick="openWallet('diamonds',true)">Diamonds</button></div>
  ${walletTab==='coins'?`
