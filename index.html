@@ -260,6 +260,44 @@ body{background:linear-gradient(180deg,#a9f5df,#eafff6 300px,#fbfffd)}
 .greedyHistory span.new{background:#ffd600;color:#5d2600;outline:2px solid #fff}
 .youWin{position:absolute;inset:8% 5%;z-index:22;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:28px;color:#fff;background:radial-gradient(circle at 50% 42%,#fff59d99,transparent 34%),repeating-conic-gradient(from 0deg,#ffd60055 0 7deg,transparent 7deg 16deg),linear-gradient(180deg,#1565c0e8,#0a1f6ef2);border:4px solid #ffd600;box-shadow:0 0 64px #ffd600;animation:pop .35s;padding:14px}
 .youWin .bigFood{font-size:76px;line-height:1}.youWin h2{font-size:34px;margin:2px;color:#ffe082;text-shadow:0 3px 0 #b25f00}.youWin p{margin:3px;font-weight:1000}
+/* Greedy compact phone fit */
+.modal:has(.greedyBg){padding:8px}.sheet:has(.greedyBg){max-height:97dvh}
+.sheet:has(.greedyBg)>button.alt:last-child{margin-top:5px;padding:7px;font-size:14px}
+.gameSheet.greedyBg{padding:9px 10px 8px;border-radius:20px}
+.gameSheet.greedyBg:before{top:3px;font-size:11px;letter-spacing:9px}
+.gameSheet.greedyBg h3{font-size:20px;margin:1px 0 4px}
+.gameSheet.greedyBg .infoBtn{padding:6px 11px;font-size:13px}
+.gameSheet.greedyBg .gameTop{gap:4px;flex-wrap:nowrap}
+.gameSheet.greedyBg .gamePill{padding:3px 6px;font-size:10.5px;white-space:nowrap}
+.gameSheet.greedyBg .podium{gap:4px;margin:4px 0 2px;flex-wrap:nowrap}
+.gameSheet.greedyBg .podium span{padding:3px 5px;font-size:10px;border-radius:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gameSheet.greedyBg .gameNote{font-size:12px;margin:3px 0 2px}
+.greedyWheel{width:min(100%,292px,40dvh)}
+.foodCard{border-radius:15px}
+.foodCard span{font-size:clamp(29px,8.5vw,42px)}
+.foodCard small{font-size:13px}
+.betLabel{top:-9px;right:-6px;padding:1px 6px;font-size:10px}
+.greedyCenter .cat{font-size:clamp(34px,10vw,50px)}
+.greedyCenter b{font-size:12.5px}.greedyCenter .count{font-size:22px}
+.greedyBanner{font-size:18px;padding:8px 18px}
+.catBetRow{margin:-5px 2px 1px}
+.catBet{padding:6px 4px;border-radius:14px;font-size:14px;line-height:1.2}
+.todayWin{font-size:13px;line-height:1.25}
+.lightReadout{min-height:19px;font-size:13.5px}
+.chooseWager{font-size:13px;margin:4px 0 1px}
+.chipArrow{width:30px;height:44px;font-size:18px;border-radius:11px}
+.greedyChips{gap:7px;padding:6px 36px 7px}
+.greedyChips button{flex-basis:46px;width:46px;height:46px;font-size:13px}
+.chipHint{font-size:11px;margin:0 0 3px}
+.greedyMiles{gap:5px;margin:1px 0 5px}
+.greedyMiles span{padding:4px 1px;font-size:10px;border-radius:10px}
+.greedyHistory{gap:5px;padding:5px;border-radius:12px}
+.greedyHistory span{padding:4px 6px;font-size:11px;border-radius:9px}
+.youWin{inset:5% 4%;padding:10px;border-radius:22px}
+.youWin .bigFood{font-size:54px}.youWin h2{font-size:26px}.youWin p{font-size:14px;margin:2px}
+.greedyInfoList{max-height:42dvh}
+@media(max-height:700px){.greedyWheel{width:min(100%,262px,36dvh)}.gameSheet.greedyBg .podium span{font-size:10.5px}.greedyChips button{flex-basis:42px;width:42px;height:42px}}
+
 
 
 .seat .avatar.hasphoto{background-size:cover!important;background-position:center!important}
@@ -1208,18 +1246,18 @@ function setBet(x){bet=x;document.querySelectorAll('.gameChips button').forEach(
 function gameHead(icon){const c=gameCfg(currentGameName);
  return `<div class="gameTitleRow"><h3>${icon||'🎮'} ${esc(currentGameName)}</h3>${currentGame==='greedy'?'<button class="infoBtn" onclick="openGreedyInfo()" title="Greedy Info / History list">ℹ️ Info</button>':''}</div>
  <div class="gameTop"><span class="gamePill coinNow" id="gameCoins">🪙 ${fmt(me.coins)}</span>
- <span class="gamePill">TODAY'S WIN 🪙 ${fmt(extra.todayWin||0)}</span><span class="gamePill">আজ খেলা ${extra.gamesToday||0}টি</span></div>
+ <span class="gamePill">TODAY'S WIN 🪙 ${fmt(extra.todayWin||0)}</span><span class="gamePill">Games Today: ${extra.gamesToday||0}</span></div>
  ${podiumHtml()}
- <p class="gameNote">আগের রাউন্ডে জিতেছিল: <b>${esc(extra.prevWinner||'—')}</b>${c.note?' · '+esc(c.note):''}</p>`}
+ <p class="gameNote">Last round winner: <b>${esc(extra.prevWinner||'—')}</b>${currentGame!=='greedy'&&c.note?' · '+esc(c.note):''}</p>`}
 function gameFoot(){return `<div class="gameHistory">History: ${gameHistory.slice(-8).join(' · ')||'—'}<div class="milestones">${['🧰 5M','🧰 50M','🧰 250M','🧰 500M','🧰 2.5B'].map(x=>`<span>${x}</span>`).join('')}</div></div>
  <button class="alt" onclick="openGamesPanel()">← Games</button>`}
 function openGamesPanel(){clearGameTimer();gameBusy=false;
  const visible=GAME_LIST.map((g,i)=>[g,i]).filter(([g])=>VISIBLE_GAMES.includes(g[1]));
  openModal(`<div class="gameSheet gamesHome"><h3>🎮 Lucky Games</h3>
- <div class="gameTop"><span class="gamePill coinNow">🪙 ${fmt(me.coins)}</span><span class="gamePill">TODAY'S WIN 🪙 ${fmt(extra.todayWin||0)}</span><span class="gamePill">আজ খেলা ${extra.gamesToday||0}টি</span></div>
+ <div class="gameTop"><span class="gamePill coinNow">🪙 ${fmt(me.coins)}</span><span class="gamePill">TODAY'S WIN 🪙 ${fmt(extra.todayWin||0)}</span><span class="gamePill">Games Today: ${extra.gamesToday||0}</span></div>
  ${podiumHtml()}
  <div class="gameTiles" style="grid-template-columns:repeat(${Math.min(visible.length,2)},minmax(130px,1fr));justify-content:center">${visible.map(([g,i])=>{const c=gameCfg(g[1]);const isGreedy=g[1]==='GreedyBaby';const nm=isGreedy?'GreedyBaby':(c.name||g[1]);const off=!isGreedy&&c.on===false;
-  return `<div class="gameTile ${off?'off':''}" style="min-height:118px;font-size:16px;background:${c.color?esc(c.color):TILE_COLORS[i%TILE_COLORS.length]}"  onclick="${off?"alert('Game bondho ache')":'openGameByIndex('+i+')'}"><span>${g[0]}</span>${esc(nm)}</div>`}).join('')}</div></div>`)}
+  return `<div class="gameTile ${off?'off':''}" style="min-height:118px;font-size:16px;background:${c.color?esc(c.color):TILE_COLORS[i%TILE_COLORS.length]}"  onclick="${off?"alert('This game is off')":'openGameByIndex('+i+')'}"><span>${g[0]}</span>${esc(nm)}</div>`}).join('')}</div></div>`)}
 function openGameByIndex(i){const g=GAME_LIST[i];if(!VISIBLE_GAMES.includes(g[1]))return;openGame(g[2],g[1]==='GreedyBaby'?'GreedyBaby':(gameCfg(g[1]).name||g[1]))}
 function roundPhase(){const t=Math.floor(Date.now()/1000)%45;
  if(t<30)return{label:'Bet Time',left:30-t};if(t<36)return{label:'Spin Time',left:36-t};return{label:'Show Time',left:45-t}}
@@ -1231,14 +1269,14 @@ function wheelHtml(kind){const items=kind==='fruit'?FRUITS:FOODS;
  const pos=[[50,7],[81,19],[93,50],[81,81],[50,93],[19,81],[7,50],[19,19]];
  const p=roundPhase();
  return `<p class="gameNote"><b>Bet 30s → Spin 6s → Show 9s</b> · Choose the amount wager → Choose food</p>${chipsHtml()}
- <div class="wheelRow"><button class="sideBet left" onclick="playCategory('${kind}','fruit')">🍎<br><b>Fruit</b><br><small>x5 sob</small></button>
+ <div class="wheelRow"><button class="sideBet left" onclick="playCategory('${kind}','fruit')">🍎<br><b>Fruit</b><br><small>x5 all</small></button>
  <div class="wheelWrap" id="wheelWrap"><div class="wheelRing"></div>
  ${items.map((f,i)=>`<div class="foodCircle ${selectedFood===i?'sel':''}" id="tile${i}" style="left:${pos[i][0]}%;top:${pos[i][1]}%" onclick="selectFood(${i})"><span>${f[0]}</span><b>${f[1]}</b><small>x${f[2]}</small></div>`).join('')}
  <div class="wheelCenter"><div class="elephant">${kind==='fruit'?'🍓':'🐘'}</div><b id="roundLabel">${p.label}</b><div class="count" id="roundCount">${p.left}</div><small>${kind==='fruit'?'Lucky · Super Lucky':'Bet Time countdown'}</small></div>
  <div id="winnerSlot"></div></div>
- <button class="sideBet right" onclick="playCategory('${kind}','pizza')">🍕<br><b>${kind==='fruit'?'Outside':'Pizza'}</b><br><small>sob hit</small></button></div>
+ <button class="sideBet right" onclick="playCategory('${kind}','pizza')">🍕<br><b>${kind==='fruit'?'Outside':'Pizza'}</b><br><small>all hit</small></button></div>
  <div class="progress" style="background:#0008"><i id="roundBar"></i></div>
- <div class="lightReadout" id="lightReadout">💡 আলো এখন: —</div>
+ <div class="lightReadout" id="lightReadout">💡 Light now: —</div>
  <button class="gold" onclick="playWheel('${kind}')">▶ Bet & Play · 🪙 ${fmt(bet)}</button>`}
 function selectFood(i){selectedFood=i;document.querySelectorAll('.foodCircle').forEach((e,j)=>e.classList.toggle('sel',j===i))}
 function slotHtml(){const sym=['🍒','🍋','7️⃣','🍇','💎','🔔','🍉','🥭','🍓'];
@@ -1261,10 +1299,10 @@ function greedyBets(round){const g=extra.greedyRound;
 function greedyBetTotal(g){return Object.values(g.bets||{}).reduce((a,b)=>a+b,0)}
 function chipLabel(x){return x>=1000000?(x/1000000)+'M':x>=1000?(x/1000)+'K':''+x}
 function greedyChipsHtml(){return `<div class="chooseWager">Choose the amount wager → Choose food</div>
-<div class="chipScrollWrap"><button class="chipArrow left" onclick="scrollGreedyChips(-1)" title="Ager chips">◀</button><div class="chipFade left"></div>
+<div class="chipScrollWrap"><button class="chipArrow left" onclick="scrollGreedyChips(-1)" title="Previous chips">◀</button><div class="chipFade left"></div>
 <div class="greedyChips" id="greedyChips" onwheel="greedyChipWheel(event)" onpointerdown="greedyChipDragStart(event)" onpointermove="greedyChipDragMove(event)" onpointerup="greedyChipDragEnd(event)" onpointercancel="greedyChipDragEnd(event)">${GREEDY_CHIPS.map((x,i)=>`<button data-chip="${x}" class="${bet===x?'on':''}" style="background:${TILE_COLORS[i%TILE_COLORS.length]}" onclick="setGreedyBet(${x})">${chipLabel(x)}</button>`).join('')}</div>
-<div class="chipFade right"></div><button class="chipArrow right" onclick="scrollGreedyChips(1)" title="Baki chips: 500K, 1M, 5M">▶</button></div>
-<div class="chipHint">👈 বাম দিকে টানো / ▶ চাপো — 500K · 1M · 5M ডান দিকে আছে</div>`}
+<div class="chipFade right"></div><button class="chipArrow right" onclick="scrollGreedyChips(1)" title="More chips: 500K, 1M, 5M">▶</button></div>
+<div class="chipHint">👈 Drag left / tap ▶ — 500K · 1M · 5M are on the right</div>`}
 function scrollGreedyChips(d){const e=document.getElementById('greedyChips');if(e)e.scrollBy({left:d*230,behavior:'smooth'})}
 function greedyChipWheel(ev){const e=document.getElementById('greedyChips');if(!e||e.scrollWidth<=e.clientWidth)return;if(Math.abs(ev.deltaY)>Math.abs(ev.deltaX)){ev.preventDefault();e.scrollLeft+=ev.deltaY}}
 let chipDrag=null;
@@ -1287,21 +1325,21 @@ function greedyHtml(){const info=greedyInfo(),g=greedyBets(info.round),win=greed
   overlay=`<div class="youWin"><div class="bigFood">${win==='fruit'?'🍎':win==='pizza'?'🍕':FOODS[win][0]}</div>
   <h2>${prize>0?'YOU WIN':total>0?wlabel+' hit':'You did not bet'}</h2>
   <p>${wlabel}${typeof win==='number'?' x'+FOODS[win][2]:''}</p>
-  <p>${prize>0?'🪙 +'+fmt(prize):total>0?'Bet 🪙 '+fmt(total):'Next round e bet dao'}</p>
+  <p>${prize>0?'🪙 +'+fmt(prize):total>0?'Bet 🪙 '+fmt(total):'Bet in the next round'}</p>
   <p>👑 Top1 ${tops[0]?esc(tops[0].name)+' · 🪙 '+fmt(tops[0].prize):'—'}<br>👑 Top2 ${tops[1]?esc(tops[1].name)+' · 🪙 '+fmt(tops[1].prize):'—'}<br>👑 Top3 ${tops[2]?esc(tops[2].name)+' · 🪙 '+fmt(tops[2].prize):'—'}</p></div>`}
  return `<div class="greedyStage"><div class="greedyWheel" id="greedyWheel">
  ${FOODS.map((f,i)=>{const b=g.bets[i]||0;return `<div class="foodCard" id="gtile${i}" style="left:${pos[i][0]}%;top:${pos[i][1]}%" onclick="placeGreedyBet('${i}')">${b?`<em class="betLabel">🪙 ${fmt(b)}</em>`:''}<span>${f[0]}</span><small>x${f[2]}</small></div>`}).join('')}
  <div class="greedyCenter"><div class="cat">🐱</div><b id="roundLabel">${label}</b><div class="count" id="roundCount">${info.left}</div></div>
  ${overlay}</div>
- <div class="catBetRow"><button class="catBet fruit" onclick="placeGreedyBet('fruit')">🍎 Fruit<small>${g.bets.fruit?'🪙 '+fmt(g.bets.fruit):'x5 sob'}</small></button>
+ <div class="catBetRow"><button class="catBet fruit" onclick="placeGreedyBet('fruit')">🍎 Fruit<small>${g.bets.fruit?'🪙 '+fmt(g.bets.fruit):'x5 all'}</small></button>
  <div class="todayWin">TODAY'S WIN<br>🪙 ${fmt(extra.todayWin||0)}</div>
- <button class="catBet pizza" onclick="placeGreedyBet('pizza')">🍕 Pizza<small>${g.bets.pizza?'🪙 '+fmt(g.bets.pizza):'sob hit'}</small></button></div>
- <div class="lightReadout" id="lightReadout">${info.phase==='drawing'?'💡 Drawing...':'💡 আলো এখন: —'}</div>
+ <button class="catBet pizza" onclick="placeGreedyBet('pizza')">🍕 Pizza<small>${g.bets.pizza?'🪙 '+fmt(g.bets.pizza):'all hit'}</small></button></div>
+ <div class="lightReadout" id="lightReadout">${info.phase==='drawing'?'💡 Drawing...':'💡 Light now: —'}</div>
  ${greedyChipsHtml()}
  <div class="greedyMiles">${['🧰 1M','🧰 10M','🧰 50M','🧰 100M','🧰 500M'].map(x=>`<span>${x}</span>`).join('')}</div>
  ${greedyHistoryHtml(info.round)}</div>`}
 async function placeGreedyBet(target){const info=greedyInfo();
- if(info.phase!=='bet'){toast('Bet Time sesh, next round e bet dao');return}
+ if(info.phase!=='bet'){toast('Bet Time is over. Bet in the next round.');return}
  const amount=bet;if(!await spend(amount))return;
  let g=greedyBets(info.round);g.bets=g.bets||{};g.bets[target]=(g.bets[target]||0)+amount;
  extra.greedyRound=g;extra.gamesToday=(extra.gamesToday||0)+1;saveExtra();
@@ -1346,16 +1384,16 @@ function greedyTick(){const body=document.getElementById('greedyBody');if(!body)
   document.querySelectorAll('.foodCard').forEach((e,j)=>{const on=st.locked?st.finalCards.includes(j):j===st.idx;
    e.classList.toggle('lit',on);e.classList.toggle('winner',st.locked&&on);e.classList.toggle('dim',!on)});
   const r=document.getElementById('lightReadout');
-  if(r)r.textContent=st.locked?'💡 আলো থামলো: '+greedyWinLabel(st.win):'💡 আলো এখন: '+FOODS[st.idx][0]+' x'+FOODS[st.idx][2]}
+  if(r)r.textContent=st.locked?'💡 Light stopped on: '+greedyWinLabel(st.win):'💡 Light now: '+FOODS[st.idx][0]+' x'+FOODS[st.idx][2]}
  if(info.phase==='show'){const win=greedyWinner(info.round),shown=greedyFinalCards(win);
   document.querySelectorAll('.foodCard').forEach((e,j)=>{e.classList.toggle('lit',shown.includes(j));e.classList.toggle('winner',shown.includes(j));e.classList.toggle('dim',!shown.includes(j))});
-  const r=document.getElementById('lightReadout');if(r)r.textContent='💡 আলো থামলো: '+greedyWinLabel(win)}}
+  const r=document.getElementById('lightReadout');if(r)r.textContent='💡 Light stopped on: '+greedyWinLabel(win)}}
 
 function greedyRoundTime(round){const d=new Date(round*45000);
  return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'})+' · '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}
 function greedyBetDetail(bets){const parts=Object.entries(bets||{}).filter(([,v])=>v>0).map(([k,v])=>{
  const label=k==='fruit'?'🍎 Fruit':k==='pizza'?'🍕 Pizza':FOODS[Number(k)][0]+' '+FOODS[Number(k)][1];
- return label+' 🪙 '+fmt(v)});return parts.length?parts.join(' · '):'Bet dao ni'}
+ return label+' 🪙 '+fmt(v)});return parts.length?parts.join(' · '):'No bet'}
 function openGreedyInfo(){clearGameTimer();const info=greedyInfo();
  const rec={};(extra.greedyHistory||[]).forEach(r=>rec[r.round]=r);
  const cur=greedyBets(info.round);
@@ -1363,27 +1401,27 @@ function openGreedyInfo(){clearGameTimer();const info=greedyInfo();
  for(let n=0;n<30;n++){const round=info.round-n,win=greedyWinner(round),r=rec[round];
   const isCur=n===0&&info.phase!=='show';
   const myBet=isCur?greedyBetTotal(cur):(r?r.bet:0);
-  const detail=isCur?greedyBetDetail(cur.bets):(r?greedyBetDetail(r.bets):'Bet dao ni');
+  const detail=isCur?greedyBetDetail(cur.bets):(r?greedyBetDetail(r.bets):'No bet');
   let result;
-  if(isCur)result='<span class="won">⏳ Round চলছে — result বাকি</span>';
-  else if(!r||!r.bet)result='আমি bet দিইনি · 🪙 0';
-  else if(r.prize>0)result='<span class="won">✅ পাইছি 🪙 +'+fmt(r.prize)+' (লাভ +'+fmt(r.net)+')</span>';
-  else result='<span class="lost">❌ পাইনি · হারছি 🪙 −'+fmt(r.bet)+'</span>';
+  if(isCur)result='<span class="won">⏳ Round in progress — result pending</span>';
+  else if(!r||!r.bet)result='I did not bet · 🪙 0';
+  else if(r.prize>0)result='<span class="won">✅ Won 🪙 +'+fmt(r.prize)+' (Profit +'+fmt(r.net)+')</span>';
+  else result='<span class="lost">❌ Lost 🪙 −'+fmt(r.bet)+'</span>';
   const tops=r&&r.tops&&r.tops.length?r.tops.map((t,i)=>['🥇','🥈','🥉'][i]+' '+esc(t.name)+' 🪙 '+fmt(t.prize)).join('<br>'):'—';
   rows.push(`<div class="greedyInfoRow ${isCur?'current':''}">
-   <div class="rhead"><span>${isCur?'▶ এখনকার Round':'Round'} · ${greedyRoundTime(round)}</span><span>${isCur?'?':greedyWinLabel(win)}</span></div>
-   <div class="rline">🏆 জিতলো: <b>${isCur?'Drawing-এর পর জানা যাবে':greedyWinLabel(win)+(typeof win==='number'?' x'+FOODS[win][2]:'')}</b></div>
-   <div class="rline">🎯 আমার bet: <b>🪙 ${fmt(myBet)}</b> — ${detail}</div>
+   <div class="rhead"><span>${isCur?'▶ Current Round':'Round'} · ${greedyRoundTime(round)}</span><span>${isCur?'?':greedyWinLabel(win)}</span></div>
+   <div class="rline">🏆 Winner: <b>${isCur?'Known after Drawing':greedyWinLabel(win)+(typeof win==='number'?' x'+FOODS[win][2]:'')}</b></div>
+   <div class="rline">🎯 My bet: <b>🪙 ${fmt(myBet)}</b> — ${detail}</div>
    <div class="rline">${result}</div>
    <div class="rline">👑 Top winners:<br>${tops}</div></div>`)}
  openModal(`<div class="gameSheet greedyBg"><div class="gameTitleRow"><h3>ℹ️ Greedy Info</h3><button class="infoBtn" onclick="openGame(currentGame,currentGameName)">← Greedy</button></div>
- <p class="gameNote"><b>Round:</b> Bet Time 30s → Drawing 5s → Show 10s, একটার পর একটা চলতেই থাকে।<br>
- <b>Chips:</b> 100 · 1K · 5K · 10K · 50K · 100K · 500K · 1M · 5M — chip row বাম দিকে টানলে / ▶ চাপলে 500K, 1M, 5M আসবে। Chip select করে food-এ touch করলেই bet বসবে।</p>
+ <p class="gameNote"><b>Round:</b> Bet Time 30s → Drawing 5s → Show 10s, round after round.<br>
+ <b>Chips:</b> 100 · 1K · 5K · 10K · 50K · 100K · 500K · 1M · 5M — drag the chip row left / tap ▶ for 500K, 1M, 5M. Select a chip, then touch a food card to bet.</p>
  <div class="paytable">${FOODS.map(f=>`<div>${f[0]} ${f[1]} = <b>x${f[2]}</b></div>`).join('')}
- <div>🍎 Fruit = <b>4 fruit একসাথে x5</b></div><div>🍕 Pizza = <b>Fish/Burger/Pizza/Chicken একসাথে</b></div></div>
- <h4 style="text-align:center;color:#ffe082;margin:12px 0 7px">📜 পুরা History List — কোন round-এ কোনটা জিতলো, কত ধরছি, পাইছি না পাইনি</h4>
+ <div>🍎 Fruit = <b>All 4 fruits together x5</b></div><div>🍕 Pizza = <b>Fish/Burger/Pizza/Chicken together</b></div></div>
+ <h4 style="text-align:center;color:#ffe082;margin:12px 0 7px">📜 Full History — winner, my bet, and win or loss for each round</h4>
  <div class="greedyInfoList">${rows.join('')}</div>
- <button class="gold" onclick="openGame(currentGame,currentGameName)">← Greedy গেমে ফিরো</button></div>`)}
+ <button class="gold" onclick="openGame(currentGame,currentGameName)">← Back to Greedy</button></div>`)}
 function startGreedyClock(){clearGameTimer();greedyLastPhase='';settleStaleGreedy().finally(()=>{if(!document.getElementById('greedyBody'))return;greedyTick();gameTimer=setInterval(greedyTick,120)})}
 
 // ===== Original Ludo: 4 players, human + 3 computer =====
@@ -1503,7 +1541,7 @@ async function gameWin(prize,label,delay){gameBusy=false;extra.prevWinner=label;
 function lightTiles(indexes,items){document.querySelectorAll('.foodCircle').forEach((e,j)=>{
   e.classList.toggle('lit',indexes.includes(j));e.classList.toggle('dim',!indexes.includes(j))});
  const r=document.getElementById('lightReadout');
- if(r&&indexes.length===1)r.textContent='💡 আলো এখন: '+items[indexes[0]][0]+' '+items[indexes[0]][1]}
+ if(r&&indexes.length===1)r.textContent='💡 Light now: '+items[indexes[0]][0]+' '+items[indexes[0]][1]}
 async function playWheel(kind){if(!await gameSpend())return;const items=kind==='fruit'?FRUITS:FOODS;
  const win=Math.floor(Math.random()*8);const totalSteps=28+win;let step=0,delay=55;
  const move=()=>{lightTiles([step%8],items);step++;
