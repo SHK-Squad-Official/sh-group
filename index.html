@@ -985,7 +985,7 @@ let me=JSON.parse(localStorage.getItem('shg_me')||'null');
 let lang=localStorage.getItem('shg_lang')||'en';
 let room=null,allRooms=[],seats=[],profiles={},roomCounts={},roomHosts={},roomCat='All',timers=[],lastMsg=0,lastSignal=0,localStream=null,micFallback=false,silentCtx=null,peers={},muted=false,speakerOn=true,mySeat=null,ownRoom=null,wantSeatNo=null,lastAutoSeat=0,voiceChannel=null,seatChannel=null,micPromise=null,roomMinimized=false;
 let lastProfileCreated=false,googleProfileMeta={},setupAvatarData='';
-const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',cp:'',items:[],using:{},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],followingIds:[],followerIds:[],followNames:{},followPending:[],visitors:[],blocked:[],contrib:[],giftRecord:[],bagRecord:[],rocket:0,rocketClaimed:[],lockedSeats:{},roomAdmins:[],kicked:{},roomPass:{},roomTheme:{},roomCover:{},seatCount:{},events:null,announcement:'',gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},rechargeRequests:[],apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance cholche, pore try koro.',updateNotice:'',coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:30,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},notifications:[],checkinStreak:0,inviteCount:0,medals:['🥇','🥈','🥉','🏆','⭐','💎']};
+const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',cp:'',items:[],using:{},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],followingIds:[],followerIds:[],followNames:{},followPending:[],visitors:[],blocked:[],contrib:[],giftRecord:[],giftReceived:[],giftSeen:[],diamondWallets:{},bagRecord:[],rocket:0,rocketClaimed:[],lockedSeats:{},roomAdmins:[],kicked:{},roomPass:{},roomTheme:{},roomCover:{},seatCount:{},events:null,announcement:'',gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},rechargeRequests:[],apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance cholche, pore try koro.',updateNotice:'',coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:30,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},notifications:[],checkinStreak:0,inviteCount:0,medals:['🥇','🥈','🥉','🏆','⭐','💎']};
 let extra=Object.assign({},DEF,JSON.parse(localStorage.getItem('shg_extra')||'{}'));
 const T={en:{login:'Gmail diye Login',loginBtn:'Gmail diye Login (Test)',loginNote:'Google button asol Gmail login. Password ekhane diba na.',rooms:'Rooms'},bn:{login:'Gmail দিয়ে লগইন',loginBtn:'Gmail দিয়ে লগইন (Test)',loginNote:'Google বাটন আসল Gmail লগইন। পাসওয়ার্ড এখানে দিবা না।',rooms:'রুম'}};
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -1647,7 +1647,7 @@ async function enterRoom(id){if(!me)return toast('Age login koro');
  document.getElementById('chat').innerHTML='<div class="msg sys">👋 '+esc(me.name)+' room e dhukeche</div>';
  profiles[me.id]=Object.assign({},profiles[me.id]||{},me,{avatar:extra.avatar});applyRoomTheme();renderRocket();updateContribLabel();
  fetchRoomCovers([room],true).then(ch=>{if(ch&&room&&String(room.id)===String(data.id)){applyRoomTheme();renderRooms()}});fetchProfiles([room.owner_id],true).then(ch=>{if(ch&&room)renderSeats()});
- await refreshSeats();loadChat();
+ await refreshSeats();loadChat();if(typeof fetchRoomContrib==='function')fetchRoomContrib(room.id);
  timers.forEach(clearInterval);timers=[setInterval(refreshSeats,1200),setInterval(loadChat,2500),setInterval(pollSignals,300),setInterval(syncPeers,1000),setInterval(seatHeartbeat,5000)];seatHeartbeat();
  playRoomEntry();await roomMic;await autoSeat();await sigPromise;pollSignals();syncPeers();
 }
@@ -1750,7 +1750,7 @@ async function ownerMute(pid,mute){await db.from('seats').update({muted:mute}).e
 function lockSeat(no){extra.lockedSeats[room.id]=extra.lockedSeats[room.id]||[];
  const a=extra.lockedSeats[room.id];const i=a.indexOf(no);if(i>=0)a.splice(i,1);else a.push(no);saveExtra();closeModal();renderSeats()}
 async function loadChat(){if(!room||!db)return;const {data}=await db.from('messages').select('*').eq('room_id',room.id).gt('id',lastMsg).order('id').limit(60);await fetchProfiles((data||[]).map(m=>m.profile_id).filter(Boolean));
- (data||[]).forEach(m=>{lastMsg=Math.max(lastMsg,m.id);if(m.name==='__SH_GIFT__'){if(String(m.profile_id)!==String(me.id)){try{const gv=JSON.parse(m.text);if(Date.now()-(gv.at||0)<30000&&typeof showGiftAnimation==='function')showGiftAnimation([gv.icon,gv.name,gv.price],gv.qty||1,gv.to||'All',gv.sender||'SH User')}catch(e){}}return}if(String(m.name||'').startsWith('__SH_'))return;const d=document.createElement('div');
+ (data||[]).forEach(m=>{lastMsg=Math.max(lastMsg,m.id);if(m.name==='__SH_GIFT__'){try{const gv=JSON.parse(m.text);if(typeof recordGiftEvent==='function')recordGiftEvent(gv,m);if(String(m.profile_id)!==String(me.id)&&Date.now()-(gv.at||0)<30000&&typeof showGiftAnimation==='function')showGiftAnimation([gv.icon,gv.name,gv.price],gv.qty||1,gv.to||'All',gv.sender||'SH User')}catch(e){}return}if(String(m.name||'').startsWith('__SH_'))return;const d=document.createElement('div');
  d.className='msg'+(/gift|Lucky Bag|🚀/.test(m.text)?' giftmsg':'');
  const cp=profiles[m.profile_id],cname=(cp&&cp.name)||m.name;const av=avatarOf(m.profile_id,cp);d.innerHTML=`<span class="chatava" ${av?`style="background-image:url(${av})"`:''}>${av?'':esc((cname||'?')[0].toUpperCase())}</span><b>${svipName(cname,m.profile_id)}</b>${svipBadge(m.profile_id)}<b>:</b> ${esc(m.text)}`;const c=document.getElementById('chat');c.appendChild(d);c.scrollTop=c.scrollHeight})}
 async function roomSay(text){if(!room)return;if(!db){document.getElementById('chat').innerHTML+=`<div class="msg"><span class="chatava" ${extra.avatar?`style="background-image:url(${extra.avatar})"`:''}>${extra.avatar?'':esc((me.name||'?')[0].toUpperCase())}</span><b>${svipName(me.name,me.id)}</b>${svipBadge(me.id)}<b>:</b> ${esc(text)}</div>`;return}await db.from('messages').insert({room_id:room.id,profile_id:me.id,name:me.name,text});loadChat()}
@@ -1810,10 +1810,10 @@ function showEffect(kind){closeModal();const e=document.getElementById('effect')
  e.innerHTML=`<div class="coinrain">${Array.from({length:24},(_,i)=>`<span style="left:${i*4.2}%;animation-delay:${(i%7)*.3}s">🪙</span>`).join('')}</div><div class="big">${data[0]}</div><h1>${data[1]}</h1><p>${data[2]}</p><p class="muted" style="color:#ccc">Bondho korte tap koro</p>`;
  e.style.display='block';setTimeout(()=>e.style.display='none',4500)}
 // Contribution + Rocket
-function addContrib(amount,label){extra.contrib.push({room:room?room.id:0,name:me.name,amount,at:Date.now(),label});saveExtra();updateContribLabel();addRocket(amount)}
+function addContrib(amount,label,meta){meta=meta||{};extra.contrib=extra.contrib||[];if(meta.giftId&&extra.contrib.some(c=>c.giftId===meta.giftId)){updateContribLabel();return false}extra.contrib.push({room:meta.roomId||(room?room.id:0),name:meta.name||me.name,senderId:meta.senderId||me.id,toId:meta.toId||null,amount,at:meta.at||Date.now(),label,giftId:meta.giftId||null});extra.contrib=extra.contrib.slice(-1000);saveExtra();updateContribLabel();if(!meta.noRocket)addRocket(amount);return true}
 function roomContribTotal(){const today=new Date().toDateString();return extra.contrib.filter(c=>c.room===(room?room.id:0)&&new Date(c.at).toDateString()===today).reduce((a,c)=>a+c.amount,0)}
 function updateContribLabel(){const el=document.getElementById('contrib');if(el)el.textContent=fmt(roomContribTotal())}
-function openContribution(tab='daily'){const now=Date.now();const span=tab==='daily'?864e5:tab==='weekly'?7*864e5:30*864e5;
+function openContribution(tab='daily',skipFetch){if(!skipFetch&&typeof fetchRoomContrib==='function'&&room)fetchRoomContrib(room.id).then(ch=>{if(ch)openContribution(tab,true)});const now=Date.now();const span=tab==='daily'?864e5:tab==='weekly'?7*864e5:30*864e5;
  const rows=extra.contrib.filter(c=>c.room===(room?room.id:0)&&now-c.at<span);
  const by={};rows.forEach(c=>by[c.name]=(by[c.name]||0)+c.amount);
  const list=Object.entries(by).sort((a,b)=>b[1]-a[1]);
@@ -1862,14 +1862,26 @@ const GIFT_TABS={
  Baggage:[['🎒','Bag Gift',1000],['🧳','Travel Bag',10000],['👛','Purse',5000],['🎁','Surprise Bag',25000],['👜','Luxury Bag',100000],['👠','Crystal Shoes',200000],['⌚','Golden Watch',500000],['📱','Smart Phone',800000]],
  Event:[['🎊','Event Star',10000],['🏆','Event Trophy',100000],['🎆','Event Fireworks',200000],['👑','Event Crown',500000]]
 };
-let giftTab='Gifts',giftQty=1,giftTo='All';
+let giftTab='Gifts',giftQty=1,giftTo='All',giftToId=null;
 function giftItems(){if(giftTab==='Event'&&extra.eventGifts)return extra.eventGifts.filter(g=>g.on!==false).map(g=>[g.icon||'🎁',g.name,Number(g.price)||10000]);return GIFT_TABS[giftTab]}
+function giftRecipients(){const out=[],seen=new Set();
+ const add=(id,label)=>{if(id==null||seen.has(String(id)))return;seen.add(String(id));out.push({id,name:label})};
+ if(room){const hn=(profiles[room.owner_id]&&profiles[room.owner_id].name)||roomHosts[room.owner_id]||'Host';
+  add(room.owner_id,'All · Host: '+hn+' (ID '+(100000+Number(room.owner_id))+')')}
+ seats.forEach(x=>{const nm=(profiles[x.profile_id]&&profiles[x.profile_id].name)||('ID '+(100000+Number(x.profile_id)));
+  add(x.profile_id,nm+' (ID '+(100000+Number(x.profile_id))+')')});
+ return out}
+function setGiftRecipient(v){giftToId=v===''||v==null?null:Number(v);
+ const r=giftRecipients().find(x=>String(x.id)===String(v));giftTo=r?r.name:'All'}
 function openGifts(tab){if(tab)giftTab=tab;
- const people=['All',...seats.map(s=>profiles[s.profile_id]?.name||('ID '+s.profile_id))];
- openModal(`<h3>🎁 Gift</h3><p class="coin">🪙 ${fmt(me.coins)}</p>
+ const people=giftRecipients();
+ if(!people.some(x=>String(x.id)===String(giftToId))){
+  const first=people.find(x=>String(x.id)!==String(me.id))||people[0];
+  giftToId=first?first.id:null;giftTo=first?first.name:'All'}
+ openModal(`<h3>🎁 Gift</h3><p class="coin">🪙 ${fmt(me.coins)} · 💎 ${fmt(myDiamonds())}</p>
  <div class="tabs">${Object.keys(GIFT_TABS).map(t=>`<button class="${giftTab===t?'on':''}" onclick="openGifts('${t}')">${t}</button>`).join('')}</div>
- <p class="muted">Send a gift and win the jackpot 🎰</p>
- <div class="row"><select id="giftTo" onchange="giftTo=this.value">${people.map(p=>`<option ${giftTo===p?'selected':''}>${esc(p)}</option>`).join('')}</select>
+ <p class="muted">Jake gift diba, tar Wallet-e 💎 Diamond jog hobe. All dile room Host pabe.</p>
+ <div class="row"><select id="giftTo" onchange="setGiftRecipient(this.value)">${people.map(p=>`<option value="${p.id}" ${String(giftToId)===String(p.id)?'selected':''}>${esc(p.name)}</option>`).join('')||'<option value="">Room-e keu nai</option>'}</select>
  <select id="giftQty" onchange="giftQty=Number(this.value)">${[1,5,10,50,100].map(q=>`<option ${giftQty===q?'selected':''}>${q}</option>`).join('')}</select></div>
  <div class="giftGrid">${giftItems().map((g,i)=>`<div class="giftTile" onclick="sendGift(${i})"><span>${g[0]}</span><b>${esc(g[1])}</b><br><small>🪙 ${fmt(g[2])}</small></div>`).join('')||'<p class="muted">Ei tab e gift nai.</p>'}</div>
  <button class="alt" onclick="giftRecord()">Gift Record</button>`)}
@@ -1878,15 +1890,76 @@ function showGiftAnimation(g,qty,to,sender){giftAnimQueue.push({g,qty,to,sender:
  const next=()=>{const x=giftAnimQueue.shift();if(!x){giftAnimBusy=false;return}
   const price=Number(x.g[2])||0,cls=/Car|Bike|Horse|Yacht|Deer|Unicorn|Lion|Tiger|Elephant|Leopard|Wolf/.test(x.g[1])?'drive':/Rocket|Dragon|Eagle|Bird|Butterfly|Galaxy|Planet|Star|Fireworks/.test(x.g[1])?'fly':'';
   const d=document.createElement('div');d.className='giftOverlay';
-  d.innerHTML='<div class="giftRays"></div>'+Array.from({length:34},(_,i)=>`<span class="giftParticle" style="left:${2+(i*2.9)%96}%;bottom:${4+(i%6)*5}%;animation-delay:${(i%9)*.22}s">${['✨','💖','⭐','🪙','💎','🎉'][i%6]}</span>`).join('')+`<div class="giftBig ${cls}">${x.g[0]}</div><div class="giftBanner">${esc(x.sender)} ➜ ${esc(x.to)}<small>${x.g[0]} ${esc(x.g[1])} x${x.qty} · 🪙 ${fmt(price*x.qty)} coins</small></div>`;
+  d.innerHTML='<div class="giftRays"></div>'+Array.from({length:34},(_,i)=>`<span class="giftParticle" style="left:${2+(i*2.9)%96}%;bottom:${4+(i%6)*5}%;animation-delay:${(i%9)*.22}s">${['✨','💖','⭐','🪙','💎','🎉'][i%6]}</span>`).join('')+`<div class="giftBig ${cls}">${x.g[0]}</div><div class="giftBanner">${esc(x.sender)} ➜ ${esc(x.to)}<small>${x.g[0]} ${esc(x.g[1])} x${x.qty} · 🪙 ${fmt(price*x.qty)} coins · 💎 ${fmt(price*x.qty)} diamonds</small></div>`;
   document.body.appendChild(d);try{navigator.vibrate&&navigator.vibrate([90,50,90])}catch(e){}
   setTimeout(()=>{d.remove();next()},price>=500000?4600:3900)};next()}
+/* ===== Gift wallet: recipient diamond ledger (server event diye sync) ===== */
+function myDiamondWallet(){extra.diamondWallets=extra.diamondWallets||{};
+ const k=String(me?me.id:'0');
+ if(!extra.diamondWallets[k])extra.diamondWallets[k]={balance:Number(extra.diamonds)||0,seen:[],received:[]};
+ const w=extra.diamondWallets[k];w.seen=w.seen||[];w.received=w.received||[];
+ extra.diamonds=Number(w.balance)||0;return w}
+function myDiamonds(){return Number(myDiamondWallet().balance)||0}
+function saveDiamondWallet(){const w=myDiamondWallet();extra.diamonds=Number(w.balance)||0;
+ extra.giftReceived=w.received;saveExtra()}
+function giftTotalOf(gv){return Number(gv.total)||(Number(gv.price)||0)*(Number(gv.qty)||1)}
+function recordGiftEvent(gv,m){if(!gv||!me)return false;
+ const total=giftTotalOf(gv);if(!total)return false;
+ const giftId=gv.giftId||('msg'+(m&&m.id));
+ const senderId=gv.senderId||(m&&m.profile_id);
+ const roomId=gv.roomId||(m&&m.room_id);
+ let changed=false;
+ if(roomId&&typeof addContrib==='function')
+  changed=addContrib(total,gv.name||'Gift',{giftId,roomId,name:gv.sender||'SH User',senderId,toId:gv.toId||null,at:gv.at||Date.now(),noRocket:!(room&&String(room.id)===String(roomId)&&Date.now()-(gv.at||0)<120000)})||changed;
+ const mine=gv.toId!=null?String(gv.toId)===String(me.id)
+   :(gv.to&&String(gv.to)===String(me.name)&&String(senderId)!==String(me.id));
+ if(mine){const w=myDiamondWallet();
+  if(!w.seen.includes(giftId)){w.seen.push(giftId);w.seen=w.seen.slice(-2000);
+   w.balance=(Number(w.balance)||0)+total;
+   w.received.unshift({giftId,gift:gv.name||'Gift',icon:gv.icon||'🎁',from:gv.sender||'SH User',fromId:senderId,qty:gv.qty||1,total,diamonds:total,roomId,at:gv.at||Date.now()});
+   w.received=w.received.slice(0,200);saveDiamondWallet();changed=true;
+   if(Date.now()-(gv.at||0)<120000&&typeof queueGrant==='function')
+    queueGrant(gv.icon||'🎁',(gv.sender||'SH User')+' tomake gift diyeche! 🎉',
+     (gv.icon||'🎁')+' '+(gv.name||'Gift')+' x'+(gv.qty||1)+' · Wallet-e 💎 '+fmt(total)+' Diamonds jog hoyeche · Ekhon 💎 '+fmt(w.balance));
+   if(typeof refreshWalletUi==='function')refreshWalletUi();renderMe()}}
+ return changed}
+async function fetchRoomContrib(rid){if(!db||!rid)return false;let changed=false;
+ try{const q=await db.from('messages').select('id,room_id,profile_id,text').eq('name','__SH_GIFT__').eq('room_id',rid).order('id',{ascending:false}).limit(500);
+  (q.data||[]).slice().reverse().forEach(m=>{try{if(recordGiftEvent(JSON.parse(m.text),m))changed=true}catch(e){}})}catch(e){}
+ if(changed)updateContribLabel();return changed}
+let giftPolling=false;
+async function pollGiftWallet(){if(!db||!me||giftPolling)return;giftPolling=true;
+ try{const q=await db.from('messages').select('id,room_id,profile_id,text').in('name',['__SH_GIFT__','__SH_DIAMOND__']).order('id',{ascending:false}).limit(300);
+  (q.data||[]).slice().reverse().forEach(m=>{try{const gv=JSON.parse(m.text);
+   if(m.name==='__SH_GIFT__')recordGiftEvent(gv,m);
+   else if(gv&&String(gv.userId)===String(me.id)&&gv.eventId){const w=myDiamondWallet();
+    if(!w.seen.includes(gv.eventId)){w.seen.push(gv.eventId);
+     w.balance=Math.max(0,(Number(w.balance)||0)+(Number(gv.amount)||0));saveDiamondWallet();
+     if(typeof refreshWalletUi==='function')refreshWalletUi()}}}catch(e){}})}catch(e){}
+ giftPolling=false}
 async function sendGift(i){const g=giftItems()[i];const total=g[2]*giftQty;
- if(!await spend(total))return;addContrib(total,g[1]);
- extra.giftRecord.push({gift:g[1],to:giftTo,qty:giftQty,total,at:Date.now()});saveExtra();
- closeModal();showGiftAnimation(g,giftQty,giftTo,me.name);if(db&&room)db.from('messages').insert({room_id:room.id,profile_id:me.id,name:'__SH_GIFT__',text:JSON.stringify({icon:g[0],name:g[1],price:g[2],qty:giftQty,to:giftTo,sender:me.name,at:Date.now()})}).then(()=>{},()=>{});
- roomSay(`🎁 ${g[0]} ${g[1]} x${giftQty} gift pathiyeche ${giftTo} ke · ${fmt(total)} coins`)}
-function giftRecord(){openModal('<h3>🎁 Gift Record</h3>'+(extra.giftRecord.slice().reverse().map(r=>`<div class="menurow">${esc(r.gift)} x${r.qty} → ${esc(r.to)}<em>🪙 ${fmt(r.total)}</em></div>`).join('')||'<p class="muted">Record nai.</p>'))}
+ const people=giftRecipients();
+ const rec=people.find(x=>String(x.id)===String(giftToId));
+ if(!rec)return toast('Age jake gift diba take select koro');
+ if(String(rec.id)===String(me.id))return toast('Nijeke gift deya jabe na. Onno kauke select koro, All dile Host pabe.');
+ if(!await spend(total))return;
+ const giftId='gift'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+ const gv={giftId,icon:g[0],name:g[1],price:g[2],qty:giftQty,total,diamonds:total,
+  to:rec.name,toId:rec.id,sender:me.name,senderId:me.id,roomId:room?room.id:null,at:Date.now()};
+ addContrib(total,g[1],{giftId,roomId:gv.roomId,name:me.name,senderId:me.id,toId:rec.id,at:gv.at});
+ extra.giftRecord.push({gift:g[1],icon:g[0],to:rec.name,toId:rec.id,qty:giftQty,total,at:gv.at});saveExtra();
+ closeModal();showGiftAnimation(g,giftQty,rec.name,me.name);
+ let sent=true;
+ if(db&&room){try{const r=await db.from('messages').insert({room_id:room.id,profile_id:me.id,name:'__SH_GIFT__',text:JSON.stringify(gv)});
+   if(r.error)sent=false}catch(e){sent=false}}
+ if(!sent){me.coins+=total;saveMe();syncCoins();toast('Gift jay ni, coin ferot deya hoyeche. Net check kore abar try koro.');return}
+ toast('🎁 Gift geche · '+rec.name+' er Wallet-e 💎 '+fmt(total)+' Diamonds jog hobe');
+ roomSay(`🎁 ${g[0]} ${g[1]} x${giftQty} gift pathiyeche ${rec.name} ke · ${fmt(total)} coins · 💎 ${fmt(total)} diamonds`)}
+function giftRecord(){const w=myDiamondWallet();
+ openModal('<h3>🎁 Gift Record</h3><p class="coin">💎 My Diamonds: '+fmt(w.balance)+'</p><h4>Peyechi (Wallet-e jog hoyeche)</h4>'+
+ (w.received.map(r=>`<div class="menurow">${r.icon||'🎁'} ${esc(r.gift)} x${r.qty} · ${esc(r.from)} theke<em>💎 +${fmt(r.diamonds||r.total)}</em></div>`).join('')||'<p class="muted">Ekhono gift pao ni.</p>')+
+ '<h4>Pathiyechi</h4>'+
+ (extra.giftRecord.slice().reverse().map(r=>`<div class="menurow">${r.icon||'🎁'} ${esc(r.gift)} x${r.qty} → ${esc(r.to)}<em>🪙 ${fmt(r.total)}</em></div>`).join('')||'<p class="muted">Record nai.</p>'))}
 function openLuckyBag(){openModal(`<h3>🧧 Lucky Bag</h3><p>Bag dile room er sobai tap kore coin pete parbe. Prothom jon beshi pabe.</p>
  ${[300000,600000,1500000,3000000].map(a=>`<button class="gold" onclick="dropBag(${a})">🧧 ${fmt(a)} coins</button>`).join('')}
  <button class="alt" onclick="bagRecord()">Record</button>`)}
@@ -2306,14 +2379,14 @@ async function playGeneric(){if(!await gameSpend())return;
 // ===== Wallet / SVIP / Profile / Social =====
 let walletTab='coins',walletOpen=false;
 function refreshWalletUi(){const sheet=document.getElementById('sheet');if(walletOpen&&sheet&&document.getElementById('modal').style.display==='flex'&&sheet.innerHTML.includes('walletPage'))openWallet(walletTab,true)}
-function openWallet(tab,skipPoll){if(tab)walletTab=tab;walletOpen=true;refreshRechargeRequests();refreshMyCoins();
+function openWallet(tab,skipPoll){if(tab)walletTab=tab;walletOpen=true;refreshRechargeRequests();refreshMyCoins();if(typeof pollGiftWallet==='function')pollGiftWallet();
  if(!skipPoll&&typeof pollAdminConfig==='function')pollAdminConfig().then(c=>{if(c)refreshWalletUi();refreshSellerProfiles()}).catch(()=>{});else refreshSellerProfiles();
  const mainSellers=sellerListHtml('main'),subSellers=sellerListHtml('sub');
  openModal(`<div class="walletPage">
  <div class="walletHead"><button onclick="walletOpen=false;closeModal()">‹</button><b>Wallet</b><button class="rec" onclick="walletHistory()">Record</button></div>
  <div class="walletTabs"><button class="${walletTab==='coins'?'on':''}" onclick="openWallet('coins',true)">Coins</button><button class="${walletTab==='diamonds'?'on':''}" onclick="openWallet('diamonds',true)">Diamonds</button></div>
  ${walletTab==='coins'?`
- <div class="coinCard"><small>My Coins</small><button class="hist" onclick="walletHistory()">History ›</button><h2>${fmt(me.coins)}</h2><small>${fmt(extra.coinRate||1000)} coins = 1 BDT</small><div class="bigcoin">🪙</div></div>
+ <div class="coinCard"><small>My Coins · 💎 ${fmt(myDiamonds())} Diamonds</small><button class="hist" onclick="walletHistory()">History ›</button><h2>${fmt(me.coins)}</h2><small>${fmt(extra.coinRate||1000)} coins = 1 BDT</small><div class="bigcoin">🪙</div></div>
  <div class="walletPromo">🪙 ${fmt(extra.coinRate||1000)} Coins = ৳1 <span>Recharge</span></div>
  <div class="rechHead"><b>Recharge Methods</b><span>Bangladesh ⌄</span></div>
  <div class="rechChips">
@@ -2327,8 +2400,10 @@ function openWallet(tab,skipPoll){if(tab)walletTab=tab;walletOpen=true;refreshRe
  ${mainSellers}${subSellers}
  <div class="walletSmall"><button class="alt" onclick="openMyItems()">🎒 Inventory</button><button class="alt" onclick="walletHistory()">🧾 Amar Recharge Request</button></div>`
  :`
- <div class="coinCard" style="background:linear-gradient(120deg,#29b6f6,#1565c0)"><small>My Diamonds</small><h2>💎 ${fmt(extra.diamonds)}</h2><small>1000 diamonds = 330 coins</small><div class="bigcoin">💎</div></div>
- <div class="walletSmall"><button class="gold" onclick="exchangeDiamonds()">Exchange Diamonds</button><button class="alt" onclick="openMyItems()">🎒 Inventory</button></div>`}
+ <div class="coinCard" style="background:linear-gradient(120deg,#29b6f6,#1565c0)"><small>My Diamonds</small><h2>💎 ${fmt(myDiamonds())}</h2><small>Gift pelei ekhane jog hobe · 1 gift coin = 1 diamond · 1000 diamonds = 330 coins</small><div class="bigcoin">💎</div></div>
+ <div class="walletSmall"><button class="gold" onclick="exchangeDiamonds()">Exchange Diamonds</button><button class="alt" onclick="openMyItems()">🎒 Inventory</button></div>
+ <h4>🎁 Gift theke pawa Diamonds</h4>
+ ${myDiamondWallet().received.slice(0,20).map(r=>`<div class="menurow">${r.icon||'🎁'} ${esc(r.gift)} x${r.qty} · ${esc(r.from)} theke<em>💎 +${fmt(r.diamonds||r.total)}</em></div>`).join('')||'<p class="muted">Ekhono gift pao ni. Keu gift dile ekhane dekhabe.</p>'}`}
  </div>`)}
 function rechargeMethod(method){if(method==='seller'){toast('Niche seller list theke Chat koro');return}
  const packs=(extra.coinPackages||[]).filter(x=>x[2]!==false).map(x=>[Number(x[0]),Number(x[1])]);
@@ -2401,9 +2476,14 @@ async function submitManualRecharge(method){const amount=Math.floor(Number(docum
 async function confirmPay(coins,bdt){if(document.getElementById('payOtp').value.trim()!=='123456')return toast('OTP vul. Test OTP: 123456');
  await earn(coins);extra.giftRecord.push({gift:'Recharge ৳'+bdt,to:'Wallet',qty:1,total:coins,at:Date.now()});saveExtra();
  openWallet();toast('🪙 '+fmt(coins)+' coins jog hoyeche (test).')}
-async function exchangeDiamonds(){if(extra.diamonds<1000)return toast('Diamond kom ache');
- extra.diamonds-=1000;saveExtra();await earn(330);openWallet('diamonds')}
-function walletHistory(){refreshRechargeRequests(true);openModal('<h3>🧾 History / Record</h3><h4>Recharge Request</h4>'+myRechargeHtml()+'<h4>Gift / Recharge</h4>'+(extra.giftRecord.slice().reverse().map(r=>`<div class="menurow">${esc(r.gift)}<em>🪙 ${fmt(r.total)} · Successful</em></div>`).join('')||'<p class="muted">Record nai.</p>')+'<button class="alt" onclick="openWallet()">← Wallet</button>')}
+async function exchangeDiamonds(){const w=myDiamondWallet();
+ if(w.balance<1000)return toast('Diamond kom ache. Gift pele Diamond barbe.');
+ const eventId='dia'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+ w.balance-=1000;w.seen.push(eventId);saveDiamondWallet();
+ if(db){try{const rid=await rechargeRoomId();
+  if(rid)await db.from('messages').insert({room_id:rid,profile_id:me.id,name:'__SH_DIAMOND__',text:JSON.stringify({eventId,userId:me.id,amount:-1000,reason:'exchange',at:Date.now()})})}catch(e){}}
+ await earn(330);openWallet('diamonds')}
+function walletHistory(){refreshRechargeRequests(true);openModal('<h3>🧾 History / Record</h3><h4>Recharge Request</h4>'+myRechargeHtml()+'<h4>🎁 Gift peyechi (💎 Diamonds)</h4>'+(myDiamondWallet().received.map(r=>`<div class="menurow">${r.icon||'🎁'} ${esc(r.gift)} · ${esc(r.from)} theke<em>💎 +${fmt(r.diamonds||r.total)}</em></div>`).join('')||'<p class="muted">Gift pao ni.</p>')+'<h4>Gift pathiyechi / Recharge</h4>'+(extra.giftRecord.slice().reverse().map(r=>`<div class="menurow">${esc(r.gift)}<em>🪙 ${fmt(r.total)} · Successful</em></div>`).join('')||'<p class="muted">Record nai.</p>')+'<button class="alt" onclick="openWallet()">← Wallet</button>')}
 function sellerWa(num){let d=String(num||'').replace(/\D/g,'');if(d.startsWith('01'))d='88'+d;return d}
 function sellerInternalId(s){const d=Number(String((s&&s.id)||'').replace(/\D/g,''));return d>=100000?d-100000:d}
 function sellerListHtml(type){const list=(extra.sellers||[]).map((s,i)=>({s,i})).filter(x=>x.s&&x.s.on!==false&&((x.s.type||'main')===type));
@@ -2659,7 +2739,7 @@ async function pollGrants(){if(!db||!me)return;try{
  if(latestSvip&&!fresh.includes(latestSvip)){extra.svip=Math.max(0,Math.min(9,Number(latestSvip.svip)||0));extra.svipGrants=extra.svipGrants||{};extra.svipGrants[me.id]=extra.svip;extra.svipGrantAt=Number(latestSvip.at||Date.now());saveExtra();if(latestSvip.bundle&&extra.svip)applyBundleItems(latestSvip.bundle.items);renderMe();if(room)renderSeats()}
  if(fresh.length){localStorage.setItem('shg_seen_grants',JSON.stringify(seen.slice(-300)));
   for(const g of fresh)await applyGrant(g)}}catch(e){}}
-function startAdminSync(){pollAdminConfig();refreshRechargeRequests();refreshMyCoins();pollGrants();if(grantTimer)clearInterval(grantTimer);grantTimer=setInterval(pollGrants,3000);if(adminSyncTimer)clearInterval(adminSyncTimer);
+function startAdminSync(){pollAdminConfig();refreshRechargeRequests();refreshMyCoins();pollGrants();if(grantTimer)clearInterval(grantTimer);grantTimer=setInterval(()=>{pollGrants();if(typeof pollGiftWallet==='function')pollGiftWallet()},3000);if(typeof pollGiftWallet==='function')pollGiftWallet();if(adminSyncTimer)clearInterval(adminSyncTimer);
  adminSyncTimer=setInterval(()=>{pollAdminConfig();refreshRechargeRequests();refreshMyCoins();refreshSellerProfiles();syncMyProfileFromServer()},20000)}
 // ===== Free WebRTC voice: seat = mic on, mute = no audio sent =====
 let audioCtx=null,voiceStatus={},peerMeta={},pendingIce={},levelTimers=[],muteSyncUntil=0,speakingLevels={},lastLevelSent=0,lastLevelState=false,peerBytes={},peerCand={},peerPath={};
