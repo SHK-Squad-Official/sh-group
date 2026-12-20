@@ -2440,7 +2440,7 @@ html.sh-smooth #chat,html.sh-smooth .seatName,html.sh-smooth .welcomeBox,html.sh
 <div id="announce"></div><button class="trophybtn" onclick="openContribution()">🏆 <span id="contrib">0</span> ›</button></div>
 <div class="topbtns"><button class="rtSettings" onclick="roomSettings()" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8.2A3.8 3.8 0 1 0 12 15.8 3.8 3.8 0 0 0 12 8.2Z" fill="#fff"/><path d="M19.4 13.5c.1-.5.1-1 0-1.5l2-1.6-2-3.4-2.4 1a8 8 0 0 0-1.3-.8L15.3 4h-4l-.4 2.6a8 8 0 0 0-1.3.8l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 1.5l-2 1.6 2 3.4 2.4-1c.4.3.8.6 1.3.8l.4 2.6h4l.4-2.6c.5-.2.9-.5 1.3-.8l2.4 1 2-3.4-2-1.6Z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/></svg></button><button class="rtShare" onclick="shareRoom()" title="Share" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.3 10.8 15.2 6.7M8.3 13.2l6.9 4.1" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/><circle cx="5.8" cy="12" r="3" fill="#fff"/><circle cx="18" cy="5.5" r="3" fill="#fff"/><circle cx="18" cy="18.5" r="3" fill="#fff"/><circle cx="5.8" cy="12" r="1.15" fill="#079b72"/><circle cx="18" cy="5.5" r="1.15" fill="#079b72"/><circle cx="18" cy="18.5" r="1.15" fill="#079b72"/></svg></button><button class="rtExit" onclick="confirmLeave()" title="Exit" aria-label="Exit"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M6.7 6.2a8 8 0 1 0 10.6 0" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></button></div></div>
 <p id="voiceNote"></p>
-<button id="magicBallBtn" onclick="openMagicBall()" title="Magic Ball" aria-label="Magic Ball"><span class="mbOrb"></span></button><div class="roomside"><div class="sidebtn" onclick="openEvents()"><div class="evicon ev1" id="roomEventIcon">🎁</div>Event</div><div class="sidebtn" onclick="openLuckyBag()"><div class="evicon ev2">🧧</div>Lucky Bag</div><div class="sidebtn" onclick="rocketPanel()"><div class="evicon ev3">🚀</div>Rocket</div><div class="sidebtn" onclick="openContribution()"><div class="evicon ev4">🏆</div>Ranking</div></div><div id="roomCoverBanner"></div><div class="seats" id="seats"></div><div style="text-align:center"><span class="comemic">🎙️ Come on mic and chat together~</span></div>
+<button id="magicBallBtn" style="display:none" onclick="openMagicBall()" title="Magic Ball" aria-label="Magic Ball"><span class="mbOrb"></span></button><div class="roomside"><div class="sidebtn" onclick="openEvents()"><div class="evicon ev1" id="roomEventIcon">🎁</div>Event</div><div class="sidebtn" onclick="openLuckyBag()"><div class="evicon ev2">🧧</div>Lucky Bag</div><div class="sidebtn" onclick="rocketPanel()"><div class="evicon ev3">🚀</div>Rocket</div><div class="sidebtn" onclick="openContribution()"><div class="evicon ev4">🏆</div>Ranking</div></div><div id="roomCoverBanner"></div><div class="seats" id="seats"></div><div style="text-align:center"><span class="comemic">🎙️ Come on mic and chat together~</span></div>
 <div class="welcomebox">Welcome to SH-Group! Please respect each other and talk politely. Abusing, third-party advertising, fake official information and politically sensitive topics are strictly prohibited. Please report if you find these situations.</div><div class="announceWrap"><div class="announcebox" id="announceBox" onclick="toggleAnnouncement(event)" title="Announcement"><div class="announceHead"><span>Announcement</span><span class="editpen" onclick="event.stopPropagation();editAnnouncement()">✎</span><span class="announceToggle">⌃</span></div><div id="roomAnnounce2"></div></div></div>
 <div id="chat"></div>
 <div id="roomEventMarquee" aria-label="Events"><div class="rgmTrack"><div class="rgmItem" onclick="openEvents()"><span>🎁</span><small>Event</small></div><div class="rgmItem" onclick="openLuckyBag()"><span>🧧</span><small>Lucky Bag</small></div><div class="rgmItem" onclick="openContribution()"><span>🏆</span><small>Ranking</small></div><div class="rgmItem" onclick="openEvents()"><span>🎉</span><small>Events</small></div><div class="rgmItem" onclick="openEvents()"><span>🎁</span><small>Event</small></div><div class="rgmItem" onclick="openLuckyBag()"><span>🧧</span><small>Lucky Bag</small></div><div class="rgmItem" onclick="openContribution()"><span>🏆</span><small>Ranking</small></div><div class="rgmItem" onclick="openEvents()"><span>🎉</span><small>Events</small></div></div></div>
@@ -3360,7 +3360,7 @@ let seatsRefreshing=false,lastReseatTry=0;async function refreshSeats(){if(!room
  renderSeats();syncPeers()}catch(e){}finally{seatsRefreshing=false}}
 function isOwner(){return !!(room&&me&&String(room.owner_id)===String(me.id))}
 function roomAdminIds(rid){const a=(extra.roomAdmins&&!Array.isArray(extra.roomAdmins))?extra.roomAdmins[rid==null?(room&&room.id):rid]:null;return Array.isArray(a)?a:[]}function isRoomAdmin(){return isOwner()||!!(me&&roomAdminIds().map(String).includes(String(me.id)))}
-let lastSeatHtml='',lastSeatSig='';function renderSeats(){if(typeof isGameOpen==='function'&&isGameOpen())return;const total=seatTotal();
+let lastSeatHtml='',lastSeatSig='';function renderSeats(){if(typeof updateMagicBallVisibility==='function')updateMagicBallVisibility();if(typeof isGameOpen==='function'&&isGameOpen())return;const total=seatTotal();
  const _sig=total+'|'+(room?room.id:'')+'|'+(((room&&extra.lockedSeats[room.id])||[]).join(','))+'|'+seats.map(x=>{const pp=profiles[x.profile_id],av=avatarOf(x.profile_id,pp)||'',em=liveEmojis[String(x.profile_id)];return x.seat_no+':'+x.profile_id+':'+(x.muted?1:0)+':'+((pp&&pp.name)||'')+':'+svipOf(x.profile_id)+':'+av.length+':'+av.slice(-24)+':'+((profileSnaps[x.profile_id]&&profileSnaps[x.profile_id].micSkin)||(pp&&pp.micSkin)||'')+':'+(em?em.emoji+em.at:'')}).join('|')+'|'+(extra.micSkin||'');
  const _box0=document.getElementById('seats');if(_sig===lastSeatSig&&_box0&&_box0.children.length)return;lastSeatSig=_sig;let h='';
  const palettes=[['#ffe082','#ff7eb6','#7b2ff7','#ffb30099'],['#69f0ae','#00c896','#0077b6','#00ffcc88'],['#64d8ff','#2979ff','#7b2ff7','#64d8ff88'],['#ff9e80','#ff4081','#8e24aa','#ff408188'],['#ffd54f','#ff8f00','#d84315','#ffb30088'],['#80cbc4','#00897b','#283593','#00ffcc77'],['#ea80fc','#7b2ff7','#303f9f','#ea80fc88'],['#a7ffeb','#00bfa5','#00695c','#00ffcc88'],['#90caf9','#1976d2','#6a1b9a','#64d8ff88'],['#f48fb1','#d81b60','#6a1b9a','#ff7eb688']];
@@ -3406,8 +3406,9 @@ async function autoSeat(reseat){if(!room||!me||mySeat)return false;const now=Dat
 /* ===== Magic ball + owner seat menu (white sheet, screenshot style) =====
    Owner nicher khali seat-e click korle sada sheet uthbe:
    On mic / Invite / Lock / Lock All / Mute / Cancel.
-   Magic ball sob room-e sobar jonno thakbe (notun ID holeo);
-   click korle eki sheet khulbe. Voice code-e hat poreni. */
+   Magic Ball sudhu room owner dekhbe: jar room, tar-i ball.
+   Onno user room-e dhukle orb dekhbe na, page-o khulte parbe na.
+   Voice code-e hat poreni. */
 let seatMenuBypass=null,seatSheetNo=null;
 function seatLocks(){extra.lockedSeats=extra.lockedSeats||{};return extra.lockedSeats[room.id]||[]}
 function setSeatLocks(list){extra.lockedSeats=extra.lockedSeats||{};extra.lockedSeats[room.id]=[...new Set((list||[]).map(Number).filter(n=>n>=1&&n<=16))].sort((a,b)=>a-b);extra.seatLockAt=extra.seatLockAt||{};extra.seatLockAt[room.id]=Date.now();saveExtra();renderSeats();publishSeatLocks()}
@@ -3431,7 +3432,11 @@ function seatSheetHtml(no,head){const locks=seatLocks(),empty=emptySeatNos(),all
  h+=`<button class="ssRow ssCancel" onclick="closeSeatSheet()">Cancel</button>`;return h}
 function showSeatSheet(no,head){seatSheetNo=no;const w=document.getElementById('seatSheetWrap'),sh=document.getElementById('seatSheet');if(!w||!sh)return;sh.innerHTML=seatSheetHtml(no,head);w.classList.add('open')}
 function openSeatSheet(no){showSeatSheet(Number(no),false)}
-function openMagicBall(){if(!room||!me)return;magicRender();const p=document.getElementById('magicBallPage');if(p)p.classList.add('open')}
+function updateMagicBallVisibility(){const own=isOwner();const b=document.getElementById('magicBallBtn');
+ if(b&&window._magicVisState!==own){window._magicVisState=own;b.style.display=own?'':'none'}
+ if(!own&&typeof closeMagicBall==='function')closeMagicBall();
+ return own}
+function openMagicBall(){if(!updateMagicBallVisibility())return;magicRender();const p=document.getElementById('magicBallPage');if(p&&isOwner())p.classList.add('open')}
 function closeSeatSheet(){const w=document.getElementById('seatSheetWrap');if(w)w.classList.remove('open');seatSheetNo=null}
 function seatMenuOnMic(no){closeSeatSheet();let target=no;
  if(target==null){if(mySeat)return;const locks=seatLocks();target=emptySeatNos().find(n=>!locks.includes(n));if(target==null){if(isOwner()&&!seats.some(x=>Number(x.seat_no)===0))target=0;else return}}
@@ -3520,7 +3525,7 @@ function magicProgress(){const d=magicDay(),w=magicWallet(),y=w.days[magicYester
  out._done={enter2day:!!(d.entered.length>5&&y&&Array.isArray(y.entered)&&y.entered.length>5)};
  return out}
 function magicTaskDone(t,prog){if(prog._done&&t.id in prog._done)return !!prog._done[t.id];return (prog[t.id]||0)>=t.target}
-function magicClaim(id){if(!me)return;const t=MAGIC_TASKS.find(x=>x.id===id);if(!t)return;
+function magicClaim(id){if(!me||!isOwner())return;const t=MAGIC_TASKS.find(x=>x.id===id);if(!t)return;
  const d=magicDay(),w=magicWallet();
  if(d.claimed.includes(id))return;
  if(!magicTaskDone(t,magicProgress()))return toast('Task is not complete yet');
@@ -3530,17 +3535,17 @@ function magicClaim(id){if(!me)return;const t=MAGIC_TASKS.find(x=>x.id===id);if(
  else toast('🔮 +🪙 '+fmtFull(t.reward)+' coins')}
 function magicShareLink(){const link=location.origin+location.pathname;
  return 'SH-Group Room: '+(room?room.name:'')+'\nRoom ID: '+(room?roomDisplayId(room):'')+'\nCome on mic and chat together~\n'+link}
-function magicShare(kind){const d=magicDay(),text=magicShareLink(),link=location.origin+location.pathname;
+function magicShare(kind){if(!isOwner())return;const d=magicDay(),text=magicShareLink(),link=location.origin+location.pathname;
  if(kind==='whatsapp'){d.sharedWhatsApp=true;saveExtra();magicRender();window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank')}
  else{d.sharedFacebook=true;saveExtra();magicRender();window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(link),'_blank')}}
-function magicGo(kind){if(kind==='whatsapp'||kind==='facebook')return magicShare(kind);
+function magicGo(kind){if(!isOwner()){closeMagicBall();return}if(kind==='whatsapp'||kind==='facebook')return magicShare(kind);
  closeMagicBall();
  if(kind==='gift'){if(room&&typeof openGifts==='function')openGifts();return}
  if(kind==='invite'){if(typeof openInvite==='function')openInvite();return}
  if(room&&!isOwner()&&typeof enterOwnRoom==='function')enterOwnRoom()}
 function closeMagicBall(){const p=document.getElementById('magicBallPage');if(p)p.classList.remove('open')}
 function magicToggleHelp(){const h=document.getElementById('mbHelp');if(h)h.classList.toggle('open')}
-function magicRender(){const page=document.getElementById('magicBallPage');if(!page||!me)return;
+function magicRender(){const page=document.getElementById('magicBallPage');if(!page||!me)return;if(!isOwner()){page.classList.remove('open');page.innerHTML='';return}
  const sc=page.querySelector('.mbScroll'),keepTop=sc?sc.scrollTop:0;
  const w=magicWallet(),d=magicDay(),prog=magicProgress(),own=isOwner();
  const rows=MAGIC_TASKS.map(t=>{const cur=Math.min(prog[t.id]||0,t.target),done=magicTaskDone(t,prog),claimed=d.claimed.includes(t.id);
@@ -7017,7 +7022,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-20-game-room-heat-fix';
+const SH_BUILD='2026-12-20-magic-ball-owner-only';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
