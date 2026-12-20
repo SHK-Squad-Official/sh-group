@@ -1995,6 +1995,49 @@ html:has(#roomView[style*="display: block"]),body:has(#roomView[style*="display:
 @keyframes liveEmojiFloat{0%{opacity:0;transform:translateY(16px) scale(.25) rotate(-14deg)}10%{opacity:1;transform:translateY(-4px) scale(1.18) rotate(5deg)}18%{transform:translateY(0) scale(1) rotate(0)}38%{transform:translateY(-9px) scale(1.04) rotate(-5deg)}58%{transform:translateY(-3px) scale(1) rotate(5deg)}78%{opacity:1;transform:translateY(-14px) scale(1.02) rotate(-3deg)}100%{opacity:0;transform:translateY(-42px) scale(.82) rotate(8deg)}}
 @keyframes liveEmojiSparkle{from{opacity:.35;transform:scale(.7) rotate(-12deg)}to{opacity:1;transform:scale(1.2) rotate(14deg)}}
 .emojiGrid .tile{cursor:pointer}.emojiGrid .tile span{font-size:34px;line-height:1.25}
+
+/* 219: Seat profile bottom sheet (screenshot style, original CSS) */
+.modal:has(.seatProfSheet){padding:0;align-items:flex-end;background:rgba(10,10,24,.45)}
+.sheet:has(.seatProfSheet){padding:0!important;width:min(430px,100vw)!important;max-width:430px!important;max-height:82dvh;border-radius:22px 22px 0 0;overflow:visible;background:transparent;box-shadow:none;animation:emojiSheetUp .24s cubic-bezier(.2,.9,.3,1)}
+.sheet:has(.seatProfSheet)>button.alt:last-child{display:none}
+.seatProfSheet{position:relative;text-align:center;color:#222;background:linear-gradient(180deg,#f6d9dd 0,#fdf3f4 90px,#fff 190px);border-radius:22px 22px 0 0;padding:0 18px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -8px 34px rgba(0,0,0,.35)}
+.seatProfSheet:before{content:'';position:absolute;left:0;right:0;top:0;height:64px;border-radius:22px 22px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.0),rgba(246,217,221,.9)),radial-gradient(60% 100% at 50% 0,rgba(255,183,197,.85),transparent 70%);pointer-events:none}
+.seatProfFramePill{position:relative;z-index:3;display:inline-flex;align-items:center;gap:6px;margin:-18px auto 0;background:linear-gradient(180deg,#ffe9a8,#ffd54f);color:#5d4300;font-weight:800;font-size:14px;border:0;border-radius:99px;padding:7px 16px;box-shadow:0 3px 10px rgba(0,0,0,.25);cursor:pointer}
+.seatProfFramePill i{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#f26a00;color:#fff;font-style:normal;font-size:15px}
+.seatProfDpWrap{position:relative;z-index:2;width:104px;height:104px;margin:-34px auto 0}
+.seatProfSheet.hasFramePill .seatProfDpWrap{margin-top:6px}
+.seatProfDpWrap:before,.seatProfDpWrap:after{content:'';position:absolute;top:34px;width:56px;height:34px;background:radial-gradient(closest-side,#fff 55%,#f3c6cf 78%,transparent);opacity:.95;z-index:0}
+.seatProfDpWrap:before{left:-42px;transform:rotate(-18deg);border-radius:100% 0 100% 0}
+.seatProfDpWrap:after{right:-42px;transform:rotate(18deg);border-radius:0 100% 0 100%}
+.seatProfDp{position:relative;z-index:1;width:104px;height:104px;border-radius:50%;padding:4px;background:conic-gradient(from 210deg,#f8bbd0,#fff,#e8b4b8,#fff3e0,#f8bbd0);box-shadow:0 4px 16px rgba(120,40,60,.35),inset 0 0 0 2px #fff}
+.seatProfDp .avatar{width:96px;height:96px;margin:0;font-size:40px;border:2px solid #fff}
+.seatProfDp .liveEmojiSlot{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:2}
+.seatProfCrown{position:absolute;z-index:3;top:-14px;left:50%;transform:translateX(-50%);font-size:24px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.seatProfName{margin-top:10px;font-size:23px;font-weight:900;letter-spacing:3px;color:#111;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.seatProfName .svipNameRun,.seatProfName .svipNameGold{letter-spacing:3px}
+.seatProfGender{display:inline-flex;align-items:center;gap:3px;background:#ff5c8a;color:#fff;border-radius:99px;padding:2px 9px;font-size:14px;font-weight:800;letter-spacing:0}
+.seatProfGender.m{background:#4a90d9}
+.seatProfBadges{margin-top:9px;display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap}
+.seatProfLv{background:linear-gradient(90deg,#7cb342,#c0ca33);color:#fff;font-weight:900;font-size:13px;border-radius:7px;padding:3px 10px;box-shadow:inset 0 0 0 1px #ffffff66}
+.seatProfOwner{background:#ff5252;color:#fff;font-weight:800;font-size:13px;border-radius:7px;padding:3px 10px}
+.seatProfAdmin{background:#7e57c2;color:#fff;font-weight:800;font-size:13px;border-radius:7px;padding:3px 10px}
+.seatProfFam{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:linear-gradient(90deg,#283593,#5e35b1 55%,#8e24aa);color:#ffd54f;font-weight:800;font-size:14px;padding:5px 22px;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 50%,100% 100%,0 100%,12px 50%);cursor:pointer;border:0}
+.seatProfMedals{margin:12px auto 0;display:flex;gap:8px;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-x;scrollbar-width:none;padding:2px 4px 6px;width:max-content;max-width:100%}
+.seatProfMedals::-webkit-scrollbar{display:none}
+.seatProfMedal{flex:0 0 46px;height:50px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:22px;color:#fff;text-shadow:0 1px 3px #0008;box-shadow:inset 0 0 0 2px #ffd76a99,0 3px 8px #0002}
+.seatProfMedal small{font-size:9px;font-weight:900;line-height:1}
+.seatProfId{margin-top:8px;color:#777;font-size:15px}
+.seatProfId .idcopy{color:#777}
+.seatProfBio{margin-top:9px;color:#333;font-size:16px;letter-spacing:2px;line-height:1.55;white-space:pre-line;word-break:break-word}
+.seatProfActions{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seatProfActions.three{grid-template-columns:1fr 1fr 1fr}
+.seatProfAct{background:none;border:0;cursor:pointer;color:#333;font-size:15px;font-weight:600;padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.seatProfAct .ic{font-size:30px;line-height:1}
+.seatProfAct.leave{color:#333}
+.seatProfAdminBtns{margin-top:10px}
+.seatProfAdminBtns .row{margin-top:7px}
+body.sh-lite .seatProfDp,body.sh-slow .seatProfDp{box-shadow:none}
+
 /* 218: Video-style live emoji panel + seat DP live emoji (original CSS/unicode) */
 .modal:has(.emojiSheet){padding:0;align-items:flex-end;background:rgba(0,0,0,.18)}
 .sheet:has(.emojiSheet){padding:0!important;width:min(430px,100vw)!important;max-width:430px!important;height:min(49dvh,470px);max-height:49dvh;border-radius:20px 20px 0 0;overflow:hidden;background:#fff;animation:emojiSheetUp .24s cubic-bezier(.2,.9,.3,1)}
@@ -4352,22 +4395,47 @@ function magicTick(){try{if(!me||!room||document.hidden)return;
  if(changed){const _mn=Date.now();if(_mn-(window._magicSaveAt||0)>30000){window._magicSaveAt=_mn;saveExtra()}else _saveExtraDirty=true;if(_mbOpen&&JSON.stringify(magicProgress())!==before)magicRerender()}}catch(e){}}
 setInterval(magicTick,5000);
 /* MAGICBALL-END */
-function seatProfile(s){const p=profiles[s.profile_id]||{name:'ID '+s.profile_id};const mine=s.profile_id===me.id;
- const targetOwner=String(s.profile_id)===String(room.owner_id),targetAdmin=roomAdminIds().map(String).includes(String(s.profile_id));
- const adminBtns=isOwner()&&!mine?`<div class="row"><button class="alt" onclick="toggleRoomAdmin(${s.profile_id})">Room Admin ${targetAdmin?'Remove':'Give'}</button><button class="danger" onclick="kickUser(${s.profile_id})">Kick</button></div>
- <div class="row"><button class="alt" onclick="seatDownUser(${s.profile_id})">⬇ Seat Down</button><button class="alt" onclick="ownerMute(${s.profile_id},${s.muted?'false':'true'})">${s.muted?'Unmute':'Mute'} Seat</button></div>
- <div class="row"><button class="alt" onclick="lockSeat(${s.seat_no})">🔒 Lock Seat</button></div>`:
- (!mine&&isRoomAdmin()?(canModerateUser(s.profile_id)?`<div class="row"><button class="danger" onclick="kickUser(${s.profile_id})">Kick</button><button class="alt" onclick="seatDownUser(${s.profile_id})">⬇ Seat Down</button></div>
- <div class="row"><button class="alt" onclick="lockSeat(${s.seat_no})">🔒 Lock/Unlock Seat</button></div>`
+function seatProfile(s){const p=profiles[s.profile_id]||{name:'ID '+s.profile_id};const pid=s.profile_id;const mine=String(pid)===String(me.id);
+ const targetOwner=String(pid)===String(room.owner_id),targetAdmin=roomAdminIds().map(String).includes(String(pid));
+ const adminBtns=isOwner()&&!mine?`<div class="seatProfAdminBtns"><div class="row"><button class="alt" onclick="toggleRoomAdmin(${pid})">Room Admin ${targetAdmin?'Remove':'Give'}</button><button class="danger" onclick="kickUser(${pid})">Kick</button></div>
+ <div class="row"><button class="alt" onclick="seatDownUser(${pid})">⬇ Seat Down</button><button class="alt" onclick="ownerMute(${pid},${s.muted?'false':'true'})">${s.muted?'Unmute':'Mute'} Seat</button></div>
+ <div class="row"><button class="alt" onclick="lockSeat(${s.seat_no})">🔒 Lock Seat</button></div></div>`:
+ (!mine&&isRoomAdmin()?(canModerateUser(pid)?`<div class="seatProfAdminBtns"><div class="row"><button class="danger" onclick="kickUser(${pid})">Kick</button><button class="alt" onclick="seatDownUser(${pid})">⬇ Seat Down</button></div>
+ <div class="row"><button class="alt" onclick="lockSeat(${s.seat_no})">🔒 Lock/Unlock Seat</button></div></div>`
  :`<p class="muted">🛡️ ${targetOwner?'Room Owner':'Room Admin'} — admins cannot kick or seat-down the owner or another admin.</p>`):'');
- openModal(`<div class="profileSheet"><div class="sheetAvatarWrap">${avatarHtml(p.name,avatarOf(s.profile_id,p))}<span class="liveEmojiSlot" data-live-emoji="${s.profile_id}">${liveEmojiHtml(s.profile_id)}</span></div>
- <h3>${svipName(p.name,s.profile_id)} ${svipBadge(s.profile_id)}</h3>
- <div class="pillrow"><span>Lv.${userLevelOf(s.profile_id)} · ⭐ ${fmt(userXpOf(s.profile_id))} XP</span>${isOwner()&&mine?'<span>👑 Owner</span>':''}${mine&&extra.family?'<span>👨‍👩‍👧 '+esc(extra.family)+'</span>':''}</div>
- <p>${extra.medals.join(' ')}</p><p class="muted">ID: <span class="idcopy">${100000+Number(s.profile_id)}</span><button class="alt copybtn" onclick="copyText('${100000+Number(s.profile_id)}')">Copy</button> · Followers: ${followCounts(s.profile_id).followers}</p>
- <p>${esc(mine?extra.bio||'':(p.bio||''))}</p>
- <div class="row"><button onclick="${mine?'openProfileDetail()':`openUserProfile(${s.profile_id})`}">Profile</button>
- ${mine?'<button class="danger" onclick="leaveSeat()">Leave the seat</button>':`<button class="alt" onclick="privateChat('${esc(p.name)} (ID ${100000+Number(s.profile_id)})')">Message</button>`}</div>
- ${mine?'':`<div class="row">${followBtnHtml(s.profile_id,p.name)}</div>`}
+ const gender=mine?(extra.gender||p.gender||''):(p.gender||'');
+ const bday=mine?(extra.birthday||p.birthday||''):(p.birthday||'');
+ let age='';if(bday){const d=new Date(String(bday).slice(0,10)+'T00:00:00');if(!isNaN(d)){const n=new Date();age=n.getFullYear()-d.getFullYear()-((n.getMonth()<d.getMonth()||(n.getMonth()===d.getMonth()&&n.getDate()<d.getDate()))?1:0);if(age<0||age>120)age=''}}
+ const famObj=(typeof familyOfUser==='function')?familyOfUser(pid):null;
+ const family=famObj?famObj.name:(mine?extra.family:(p.family||''));
+ const bio=mine?(extra.bio||''):(p.bio||'');
+ const sv=svipOf(pid),lv=userLevelOf(pid),fc=followCounts(pid);
+ const hasFrame=mine&&typeof usingItem==='function'&&!!usingItem('Frame');
+ const medalDefs=[['🏆','Lv.'+lv,'linear-gradient(160deg,#00897b,#ffd54f)']];
+ if(sv)medalDefs.push(['👑','SVIP'+sv,'linear-gradient(160deg,#6a1b9a,#ffb300)']);
+ if(targetOwner)medalDefs.push(['🎖️','Owner','linear-gradient(160deg,#c62828,#ffd54f)']);
+ else if(targetAdmin)medalDefs.push(['🛡️','Admin','linear-gradient(160deg,#4527a0,#9575cd)']);
+ if(family)medalDefs.push(['💖','Family','linear-gradient(160deg,#ad1457,#ff8a65)']);
+ if(fc.followers>=10)medalDefs.push(['🦅',fc.followers+' Fans','linear-gradient(160deg,#1565c0,#ffca28)']);
+ if(mine)(extra.medals||[]).forEach(m=>{if(medalDefs.length<8)medalDefs.push([m,'','linear-gradient(160deg,#283593,#4fc3f7)'])});
+ const medals=medalDefs.map(m=>`<div class="seatProfMedal" style="background:${m[2]}">${m[0]}<small>${esc(m[1])}</small></div>`).join('');
+ const actions=mine?`<div class="seatProfActions">
+   <button class="seatProfAct" onclick="openProfileDetail()"><span class="ic">👤</span>Profile</button>
+   <button class="seatProfAct leave" onclick="leaveSeat()"><span class="ic">🪑</span>Leave the seat</button></div>`
+  :`<div class="seatProfActions three">
+   <button class="seatProfAct" onclick="openUserProfile(${pid})"><span class="ic">👤</span>Profile</button>
+   <button class="seatProfAct" onclick="privateChat('${esc(p.name)} (ID ${100000+Number(pid)})')"><span class="ic">💬</span>Chat</button>
+   <button class="seatProfAct" onclick="toggleFollow(${Number(pid)},'${esc(p.name||'')}',null).then(()=>{const st=(seats||[]).find(x=>String(x.profile_id)===String(${Number(pid)}));if(st&&document.querySelector('.seatProfSheet'))seatProfile(st)})"><span class="ic">${isFollowing(pid)?'✅':'➕'}</span>${isFollowing(pid)?'Following':'Follow'}</button></div>`;
+ openModal(`<div class="seatProfSheet ${hasFrame?'hasFramePill':''}">
+ ${hasFrame?'<button class="seatProfFramePill" onclick="openStore(\'Frame\')">Get same frame <i>›</i></button>':''}
+ <div class="seatProfDpWrap"><span class="seatProfCrown">👑</span><div class="seatProfDp">${avatarHtml(p.name,avatarOf(pid,p),96)}<span class="liveEmojiSlot" data-live-emoji="${pid}">${liveEmojiHtml(pid)}</span></div></div>
+ <div class="seatProfName">${svipName(p.name,pid)}${gender?`<span class="seatProfGender ${gender==='female'?'':'m'}">${gender==='female'?'♀':'♂'}${age!==''?' '+age:''}</span>`:''}</div>
+ <div class="seatProfBadges">${svipBadge(pid)}<span class="seatProfLv">⬡ Lv.${lv}</span>${targetOwner?'<span class="seatProfOwner">Owner</span>':targetAdmin?'<span class="seatProfAdmin">Admin</span>':''}</div>
+ ${family?`<div><button class="seatProfFam" onclick="openFamily()">🛡️ ${esc(family)}</button></div>`:''}
+ <div class="seatProfMedals">${medals}</div>
+ <div class="seatProfId">Id: <span class="idcopy" onclick="copyText('${100000+Number(pid)}')">${100000+Number(pid)}</span> &nbsp;|&nbsp; ${fc.followers} Followers</div>
+ ${bio?`<div class="seatProfBio">${esc(bio)}</div>`:''}
+ ${actions}
  ${adminBtns}</div>`)}
 async function leaveSeat(){wantSeatNo=null;if(mySeat&&db)await db.from('seats').delete().eq('id',mySeat.id);seats=seats.filter(x=>String(x.profile_id)!==String(me.id));mySeat=null;muted=true;if(room&&typeof becomeListener==='function')becomeListener();else stopVoice();renderSeats();updateRoomPeopleMeta();
  if(!(typeof isGameOpen==='function'&&isGameOpen()))closeModal(); /* game-e thakle seat theke namaleo game cholbe */
@@ -8952,7 +9020,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-20-live-emoji-panel-video';
+const SH_BUILD='2026-12-20-seat-profile-sheet';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
