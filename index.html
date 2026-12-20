@@ -1155,6 +1155,17 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 #roomFloat.dragging{cursor:grabbing;animation:none;transform:scale(1.08)}
 #roomFloat{display:none;position:fixed;right:max(16px,calc(50vw - 199px));bottom:90px;z-index:35;width:54px;height:54px;border-radius:50%;border:3px solid #00d9a5;background:linear-gradient(145deg,#00c896,#123a5c);background-size:cover;background-position:center;color:#fff;font-size:24px;align-items:center;justify-content:center;box-shadow:0 8px 22px #0008,0 0 0 3px #ffffffcc;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-touch-callout:none;animation:rfPulse 1.8s ease-in-out infinite}
 @keyframes rfPulse{0%,100%{box-shadow:0 8px 22px #0008,0 0 0 3px #ffffffcc,0 0 0 5px #00d9a555}50%{box-shadow:0 8px 22px #0008,0 0 0 3px #ffffffcc,0 0 0 9px #00d9a522}}
+/* ===== Keep / Exit (screenshot: big teal circles in the middle) ===== */
+#keepExitWrap{display:none;position:fixed;inset:0;z-index:90;background:rgba(2,12,20,.58);align-items:center;justify-content:center}
+#keepExitWrap.open{display:flex}
+.keepExitCol{display:flex;flex-direction:column;align-items:center;gap:34px;animation:kePop .22s ease-out}
+@keyframes kePop{from{opacity:0;transform:scale(.86) translateY(14px)}to{opacity:1;transform:none}}
+.keepExitBtn{display:flex;flex-direction:column;align-items:center;gap:9px;background:none;border:0;margin:0;padding:0;width:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.keepExitBtn .keCircle{width:94px;height:94px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 34% 26%,#3df0c8 0,#00d9a5 46%,#00b894 100%);box-shadow:0 14px 34px #0009,0 0 0 2px #ffffff2e,inset 0 2px 8px #ffffff66;transition:transform .13s}
+.keepExitBtn:active .keCircle{transform:scale(.93)}
+.keepExitBtn .keCircle svg{width:46px;height:46px;display:block}
+.keepExitBtn .keLabel{color:#fff;font-size:19px;font-weight:800;letter-spacing:.2px;text-shadow:0 2px 10px #000}
+@media(max-height:700px){.keepExitCol{gap:24px}.keepExitBtn .keCircle{width:80px;height:80px}.keepExitBtn .keCircle svg{width:40px;height:40px}}
 /* ===== Crash Rocket (screenshot style) ===== */
 .modal:has(.crashBg){padding:6px}.sheet:has(.crashBg){max-width:430px;max-height:98dvh}
 .sheet:has(.crashBg)>button.alt:last-child{display:none}
@@ -2159,6 +2170,7 @@ document.addEventListener('visibilitychange',function(){document.body&&document.
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet" id="sheet"></div></div><div id="seatSheetWrap" onclick="if(event.target===this)closeSeatSheet()"><div id="seatSheet"></div></div>
 <div id="effect" onclick="this.style.display='none'"></div>
 <div id="roomFloat" role="button" tabindex="0" aria-label="Back to Room" title="Tap: back to room · Drag: move anywhere">🎙️</div>
+<div id="keepExitWrap" role="dialog" aria-label="Keep or Exit" onclick="if(event.target===this)closeKeepExit()"><div class="keepExitCol"><button class="keepExitBtn" onclick="chooseKeepRoom()" aria-label="Keep"><span class="keCircle"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M6.5 9.5 12 4l5.5 5.5"/><path d="M6 19.5h12"/></svg></span><span class="keLabel">Keep</span></button><button class="keepExitBtn" onclick="chooseExitRoom()" aria-label="Exit"><span class="keCircle"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 3.5v8"/><path d="M6.6 6.8a8 8 0 1 0 10.8 0"/></svg></span><span class="keLabel">Exit</span></button></div></div>
 <div id="audios"></div>
 <script>
 // ===== CONFIG: Publishable key ekhane bosao (secret key na) =====
@@ -3130,7 +3142,10 @@ function emojiPicker(){openModal('<h3>😊 Live Emoji</h3><p class="muted">Tap a
 function shareRoom(){const t='SH-Group Room: '+room.name+'\nRoom ID: '+(roomDisplayId(room))+'\n'+location.href;
  if(navigator.share)navigator.share({title:'SH-Group',text:t,url:location.href}).catch(()=>{});
  else{copyText(t)}}
-function confirmLeave(){openModal('<h3>Leave the room?</h3><p class="muted">Tap Keep to go to the homepage while staying in the room — voice will keep working. Tap the room logo below to return to the room.</p><div class="row"><button class="danger" onclick="closeModal();leaveRoom()">Exit</button><button class="alt" onclick="closeModal();keepRoom(\'home\')">Keep · Homepage</button></div>')}
+function confirmLeave(){if(!room)return;const w=document.getElementById('keepExitWrap');if(w)w.classList.add('open')}
+function closeKeepExit(){const w=document.getElementById('keepExitWrap');if(w)w.classList.remove('open')}
+function chooseKeepRoom(){closeKeepExit();keepRoom('home')}
+function chooseExitRoom(){closeKeepExit();leaveRoom()}
 function rfCol(){const w=Math.min(innerWidth,430);return{left:(innerWidth-w)/2,w}}
 function rfClamp(x,y){const c=rfCol(),sz=54;return{x:Math.max(c.left+4,Math.min(c.left+c.w-sz-4,x)),y:Math.max(8,Math.min(innerHeight-sz-8,y))}}
 function rfApplySaved(f){try{const p=JSON.parse(localStorage.getItem('shg_roomfloat_pos')||'null');if(!p||!isFinite(p.nx)||!isFinite(p.ny))return;const c=rfCol(),pos=rfClamp(c.left+p.nx*(c.w-54),p.ny*(innerHeight-54));f.style.left=pos.x+'px';f.style.top=pos.y+'px';f.style.right='auto';f.style.bottom='auto'}catch(e){}}
@@ -3144,13 +3159,13 @@ function rfDragInit(f){if(f._rfDrag)return;f._rfDrag=true;let sx=0,sy=0,ox=0,oy=
  f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();returnRoom()}});
  addEventListener('resize',()=>{if(f.style.display!=='none')rfApplySaved(f)})}
 function updateRoomFloat(){const f=document.getElementById('roomFloat');if(!f)return;rfDragInit(f);const show=!!(room&&roomMinimized&&me);f.style.display=show?'flex':'none';if(!show)return;rfApplySaved(f);const logo=(typeof roomCoverOf==='function'?roomCoverOf(room):'')||((typeof profiles!=='undefined'&&profiles[room.owner_id])?profiles[room.owner_id].avatar:'')||'';f.style.backgroundImage=logo?`url(${logo})`:'';f.textContent=logo?'':'🎙️';f.title=(room.name||'Room')+' — tap to go to the room'}
-function keepRoom(page){if(!room){showPage(page||'home');return}roomMinimized=true;document.getElementById('roomView').style.display='none';showPage(page||'home');updateRoomFloat();ensureAudioCtx();playAllRemote()}
+function keepRoom(page){closeKeepExit();if(!room){showPage(page||'home');return}roomMinimized=true;document.getElementById('roomView').style.display='none';showPage(page||'home');updateRoomFloat();ensureAudioCtx();playAllRemote()}
 function returnRoom(){if(!room)return;roomMinimized=false;updateRoomFloat();document.getElementById('roomView').style.display='block';ensureAudioCtx();playAllRemote();refreshSeats();loadChat();pollSignals();syncPeers()}
 function leaveSeatOnClose(){if(!db||!room||!me||!mySeat)return;const seatId=mySeat.id,profileId=me.id;wantSeatNo=null;
  try{let token=SUPABASE_ANON_KEY;try{const raw=JSON.parse(localStorage.getItem(SUPABASE_AUTH_KEY)||'null');token=(raw&&(raw.access_token||(raw.currentSession&&raw.currentSession.access_token)))||token}catch(e){}
   fetch(SUPABASE_URL+'/rest/v1/seats?id=eq.'+encodeURIComponent(seatId)+'&profile_id=eq.'+encodeURIComponent(profileId),{method:'DELETE',keepalive:true,headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+token,Prefer:'return=minimal'}}).catch(()=>{})}catch(e){}
  try{db.from('seats').delete().eq('id',seatId).eq('profile_id',profileId).then(()=>{},()=>{})}catch(e){}}
-async function leaveRoom(){if(room)saveChatCleared(room.id,lastMsg);chatGen++;wantSeatNo=null;roomMinimized=false;updateRoomFloat();unsubscribeVoiceRealtime();timers.forEach(clearInterval);timers=[];
+async function leaveRoom(){closeKeepExit();if(room)saveChatCleared(room.id,lastMsg);chatGen++;wantSeatNo=null;roomMinimized=false;updateRoomFloat();unsubscribeVoiceRealtime();timers.forEach(clearInterval);timers=[];
  if(mySeat)await db.from('seats').delete().eq('id',mySeat.id);
  mySeat=null;muted=false;stopVoice();room=null;roomMinimized=false;updateRoomFloat();document.getElementById('roomView').style.display='none';showPage('home');renderMe();loadRooms()}
 function leaveRoomSoft(){keepRoom('message')}
@@ -6099,7 +6114,7 @@ setInterval(()=>{if(document.hidden)return;const ev=eventList().filter(e=>e.live
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},4000);
-const SH_BUILD='2026-12-20-magic-ball-seat-sheet';
+const SH_BUILD='2026-12-20-keep-exit-teal-circles';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
@@ -6172,7 +6187,7 @@ if(me){if(!db)seedLocal();showApp();ensureOwnRoom();loadRooms();startAdminSync()
 setInterval(()=>{if(me&&!room&&!document.hidden)loadRooms()},10000);
 
 // Android / browser Back button: step by step, never cut the app at once.
-// 1 dialog/overlay/banner -> 2 modal -> 3 chat/search -> 4 room Keep to homepage
+// 1 dialog/overlay/banner -> 2 modal -> 3 chat/search -> 4 room Keep/Exit circles
 // -> 5 Message/Me to homepage -> 6 homepage double-back to exit.
 let shLastHomeBack=0,shBackExiting=false;
 function shVisible(el){return !!(el&&el.style.display!=='none'&&getComputedStyle(el).display!=='none'&&getComputedStyle(el).visibility!=='hidden')}
@@ -6192,6 +6207,8 @@ window.__shHandleBack=function(){
   if(shVisible(grant)){hideGrantBanner();return 'handled'}
   const banner=document.getElementById('globalBanner');
   if(shVisible(banner)){hideBanner();return 'handled'}
+  const kew=document.getElementById('keepExitWrap');
+  if(kew&&kew.classList.contains('open')){closeKeepExit();return 'handled'}
   const ssw=document.getElementById('seatSheetWrap');
   if(ssw&&ssw.classList.contains('open')){closeSeatSheet();return 'handled'}
   const modal=document.getElementById('modal');
@@ -6202,7 +6219,7 @@ window.__shHandleBack=function(){
   const sw=document.getElementById('searchWrap');
   if(sw&&sw.classList.contains('open')){closeSearchPanel();return 'handled'}
   const rv=document.getElementById('roomView');
-  if(room&&!roomMinimized&&rv&&rv.style.display==='block'){keepRoom('home');return 'handled'}
+  if(room&&!roomMinimized&&rv&&rv.style.display==='block'){confirmLeave();return 'handled'}
   if(!document.body.classList.contains('page-home')){showPage('home');return 'handled'}
   const now=Date.now();
   if(now-shLastHomeBack<2200)return 'exit';
