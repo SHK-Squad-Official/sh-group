@@ -1482,6 +1482,35 @@ html.sh-ulite .rpRocket .rpFighter,html.sh-ulite .rpFlameSvg,html.sh-ulite .rpPl
 .cupActs button{border:0;background:#f5f5f5;color:#00897b;border-radius:99px;padding:2px 8px;font-size:11px;font-weight:700;cursor:pointer}
 .cupEmpty{text-align:center;color:#999;padding:38px 24px;font-size:14px;line-height:1.6}
 .cupEmpty .big{font-size:44px;display:block;margin-bottom:8px}
+
+.profCpCard2{margin-top:10px;border-radius:16px;background:linear-gradient(120deg,#ff8fab,#f06292 55%,#ec407a);color:#fff;position:relative;overflow:hidden;padding:26px 14px 14px;box-shadow:0 6px 18px #ec407a44}
+.profCpLvTag{position:absolute;top:0;left:50%;transform:translateX(-50%);background:linear-gradient(180deg,#fff,#ffe3ec);color:#d81b60;font-weight:900;font-size:13px;border-radius:0 0 14px 14px;padding:4px 26px;box-shadow:0 2px 6px #0002}
+.profCpRow{display:flex;align-items:flex-start;justify-content:center;gap:8px}
+.profCpPerson{flex:1;text-align:center;min-width:0;cursor:pointer}
+.profCpPerson .avatar{margin:auto;border:3px solid #ffffffcc}
+.profCpPersonName{margin-top:7px;font-style:italic;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px #0005}
+.profCpMid{flex:0 0 92px;text-align:center;padding-top:8px}
+.cpHeartLv{position:relative;width:62px;height:58px;margin:auto;animation:cpBeat 1.1s ease-in-out infinite;filter:drop-shadow(0 4px 8px #0005)}
+.cpHeartLv svg{width:100%;height:100%}
+.cpHeartLv b{position:absolute;inset:12px 0 0;text-align:center;font-size:24px;color:#fff;text-shadow:0 2px 3px #0007}
+.cpHeartLv:before,.cpHeartLv:after{content:'🌿';position:absolute;bottom:-4px;font-size:26px;filter:sepia(1) saturate(4) hue-rotate(5deg)}
+.cpHeartLv:before{left:-16px;transform:scaleX(-1) rotate(30deg)}
+.cpHeartLv:after{right:-16px;transform:rotate(30deg)}
+@keyframes cpBeat{0%,100%{transform:scale(1)}30%{transform:scale(1.13)}45%{transform:scale(1.05)}}
+.profCpDays{font-weight:800;font-size:16px;margin-top:6px;text-shadow:0 1px 3px #0005}
+.profCpPulse{color:#ffd9e4;font-size:15px;letter-spacing:-2px}
+.profCpReqBtn{display:block;margin:12px auto 0;border:0;background:#fff;color:#d81b60;font-weight:900;border-radius:99px;padding:9px 22px;cursor:pointer;box-shadow:0 3px 10px #0003}
+.profCpNote{text-align:center;font-size:13px;font-weight:700;margin-top:10px;text-shadow:0 1px 3px #0005}
+.profFriendGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:10px}
+.profFriendCard{border-radius:14px;padding:0 6px 10px;text-align:center;color:#fff;cursor:pointer;position:relative;overflow:hidden;box-shadow:0 4px 12px #0002}
+.profFriendCard .avatar{margin:8px auto 5px;border:2px solid #ffffffb3}
+.profFriendLv{display:inline-block;background:#ffffff38;color:#fff;font-weight:900;font-size:12px;border-radius:0 0 10px 10px;padding:3px 16px}
+.profFriendName{font-style:italic;font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px #0005}
+.profFriendDays{font-size:12px;opacity:.95;margin-top:3px}
+.profFriendCoin{font-size:11px;font-weight:800;margin-top:2px;color:#fff59d}
+.profFriendEmpty{color:#999;font-size:13px;margin-top:8px}
+body.sh-lite .cpHeartLv,body.sh-slow .cpHeartLv{animation:none}
+@media(prefers-reduced-motion:reduce){.cpHeartLv{animation:none}}
 </style><style id="ptrStyle">
 #ptrIndicator{position:fixed;top:8px;left:50%;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px #0003;display:flex;align-items:center;justify-content:center;z-index:9998;transform:translateY(-64px);opacity:0;pointer-events:none;transition:transform .18s ease,opacity .18s ease}
 #ptrIndicator .ptrIcon{width:24px;height:24px;color:#00a67e;display:block}
@@ -3608,52 +3637,47 @@ if(!ok){ensureFollowExtra();extra.followPending.push(ev);saveExtra()}
 toast(on?((ev.toName||'User')+' followed ✅'):((ev.toName||'User')+' unfollowed'))}
 function followBtnHtml(pid,name){const on=isFollowing(pid);
 return `<button class="${on?'':'alt'}" onclick="toggleFollow(${Number(pid)},'${esc(name||'')}',this)">${on?'Following ✓':'Follow'}</button>`}
-function profilePopupHtml(u,opts){opts=opts||{};const pid=Number(u.id),isMe=!!opts.isMe,rm=opts.room||null,liveRoom=opts.liveRoom||null;
-const level=userLevelOf(pid),xp=userXpOf(pid);
-const cnt=v=>Array.isArray(v)?v.length:(Number(v)||0);
-const fc=followCounts(pid);
-const followers=followLoaded?fc.followers:Math.max(fc.followers,isMe?extra.followers.length:cnt(u.followers_count??u.followers));
-const following=followLoaded?fc.following:Math.max(fc.following,isMe?extra.following.filter(n=>!String(n).startsWith('room:')).length:cnt(u.following_count??u.following));
-ensurePeopleExtra();const visitors=isMe?extra.visitorList.length:cnt(u.visitors_count??u.visitors);
-const bio=isMe?(extra.bio||''):(u.bio||'');
-const famObj=(typeof familyOfUser==='function')?familyOfUser(pid):null;const family=famObj?famObj.name:(isMe?extra.family:(u.family||''));
-const cpPair=(typeof cpPartnerOf==='function')?cpPartnerOf(pid):null;const cp=cpPair?cpPair.name:'';
-const cover=isMe?(extra.cover||u.cover||''):(u.cover||'');
-const gender=isMe?(extra.gender||u.gender||''):(u.gender||'');
-const medalIcons=['🏆','👑','🎖️','💖','🦅','🌟','🍀','🔥'];
-const medalBgs=['linear-gradient(160deg,#00897b,#ffd54f)','linear-gradient(160deg,#6a1b9a,#ffb300)','linear-gradient(160deg,#c62828,#ffd54f)','linear-gradient(160deg,#1565c0,#ffca28)','linear-gradient(160deg,#ad1457,#ff8a65)','linear-gradient(160deg,#283593,#4fc3f7)','linear-gradient(160deg,#2e7d32,#aed581)','linear-gradient(160deg,#ef6c00,#ffee58)'];
-const medals=medalIcons.map((m,i)=>`<div class="profMedal" style="background:${medalBgs[i]}">${m}<small>${i===0?'Lv.'+level:svipOf(pid)&&i===1?'SVIP'+svipOf(pid):''}</small></div>`).join('');
-/* Room button shudhu tokhoni, jokhon user ekhon nijer ba onner
-room-e seat-e ache. Offline / room-e na thakle dekhabe na.
-Click korle je room-e ache sei room-ei jabe. */
-const roomBtn=liveRoom?`<button class="profRoom" onclick="closeModal();enterRoom(${liveRoom.id})">▥ Room</button>`:'';
-const actions=isMe?`<div class="profActions"><button onclick="editProfile()">✏️ Edit Profile</button><button class="alt" onclick="closeModal();enterOwnRoom()">🎙️ My Room</button></div>`
-:`<div class="profActions"><button onclick="privateChat('${esc(u.name)} (ID ${100000+pid})')">💬 Chat</button>${followBtnHtml(pid,u.name)}${liveRoom?`<button class="alt" onclick="closeModal();enterRoom(${liveRoom.id})">Enter Room</button>`:''}</div>`;
-return `<div class="profPop">
-<div class="profCover ${cover?'hasCover':''}" ${cover?`style="background-image:url(${cover})"`:''}>
-<div class="profTop"><button class="profBack" onclick="modalBack()" title="Back" aria-label="Back">‹</button><span class="sp"></span>
-${isMe?`<button class="profPill" onclick="editProfile()">🖼 Picture</button><button class="profPill" onclick="editProfile()">✎ Edit</button>`:''}</div>
-${roomBtn}
-<div class="profHead"><div class="profAvatarWrap">${avatarHtml(u.name,avatarOf(pid,u),86)}<span class="liveEmojiSlot" data-live-emoji="${pid}">${liveEmojiHtml(pid)}</span></div>
-<div class="profName">${svipName(u.name,pid)}${gender?`<span class="profGender ${gender==='female'?'f':''}">${gender==='female'?'♀':'♂'}</span>`:''}</div>
-<div class="profId">Id: <span class="idcopy" title="Select and press Ctrl+C, or tap the copy icon" onclick="copyText('${100000+pid}')">${100000+pid}</span><span class="copyic" title="Copy ID" onclick="copyText('${100000+pid}')">⧉</span>${rm?` · Room Id: <span class="idcopy" onclick="copyText('${roomDisplayId(rm)}')">${roomDisplayId(rm)}</span>`:''}</div>
-<div class="profLvRow"><span class="profLv">⬡ User Lv.${level} · ⭐ ${fmt(xp)} XP</span>${rm&&typeof roomLvBadgeHtml==='function'?roomLvBadgeHtml(rm.id):''}<span class="profLvDot"></span>${svipBadge(pid)}${liveRoom?'<span class="badge">● LIVE</span>':''}</div>
-<div class="profMedals">${medals}</div>
-<div class="profStats">
-<div ${isMe?`onclick="openPeople('followers')"`:''}><b id="profFollowersCount">${followers}</b>${isMe?peopleBadge(newFollowerCount()):''}<span>Followers</span></div>
-<div ${isMe?`onclick="openPeople('following')"`:''}><b>${following}</b><span>Following</span></div>
-<div ${isMe?`onclick="openPeople('visitors')"`:''}><b>${visitors}</b>${isMe?peopleBadge(newVisitorCount()):''}<span>Visitors</span></div>
-</div>
-</div>
-</div>
-<div class="profBody">
-<div class="profTab">Profile</div>
-<div class="profSec"><h4>About Me</h4><p>${esc(bio||(isMe?'No bio yet. Add one from Edit.':'He/she hasn’t written anything yet.'))}</p>
-${isMe?`<button class="profEditPill" onclick="editProfile()">✎&nbsp; Edit</button>`:''}</div>
-<div class="profSec"><h4>Family</h4>
-<div class="profFamCard" onclick="openFamily()" style="cursor:pointer">${family?`👨‍👩‍👧 <b>${esc(family)}</b>${famObj?' · Lv.'+famLevel(famObj)+' · 👥 '+famMemberCount(famObj):''}`:'He/she hasn’t joined a family yet.'}${avatarHtml(u.name,avatarOf(pid,u),56)}<span class="liveTag">▥</span></div></div>
-<div class="profSec"><div class="profCpHead"><h4 style="margin:0">CP</h4><button onclick="openCP()">CP Center &gt;</button></div>
-<div class="profCpCard" ${cpPair?`onclick="openUserProfile(${cpPair.id})" style="cursor:pointer"`:''}>${avatarHtml(u.name,avatarOf(pid,u),64)}<span class="profCpHeart">💚</span>${cpPair?avatarHtml(cpPair.name,avatarOf(cpPair.id,profiles[cpPair.id]),64):'<div class="profCpEmpty">+</div>'}<div class="profCpName">${cpPair?'💞 CP: '+esc(cpPair.name)+' · ID '+(100000+Number(cpPair.id)):'No CP yet — make one from CP Center'}</div></div></div>
+const CP_LV_DAYS=[0,7,30,60,90,180,270,365,540];
+const CP_HEART_COLORS=[['#69f0ae','#00c853'],['#64ffda','#00bfa5'],['#82b1ff','#2962ff'],['#ea80fc','#aa00ff'],['#ff80ab','#f50057'],['#ff8a80','#d50000'],['#ffd180','#ff6d00'],['#ffe57f','#ffb300'],['#ff80ab','#7c4dff']];
+function cpDaysOf(pair){return pair&&pair.since?Math.max(0,Math.floor((Date.now()-Number(pair.since))/864e5)):0}
+function cpLevelOf(pair){const d=cpDaysOf(pair);let lv=1;CP_LV_DAYS.forEach((t,i)=>{if(d>=t)lv=i+1});return lv}
+function cpHeartHtml(lv){const c=CP_HEART_COLORS[Math.max(1,Math.min(9,lv))-1];
+return `<div class="cpHeartLv" title="CP Lv.${lv}"><svg viewBox="0 0 100 92"><defs><linearGradient id="cph${lv}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><path d="M50 86C20 62 6 44 6 27 6 12 17 4 29 4c9 0 17 5 21 13C54 9 62 4 71 4c12 0 23 8 23 23 0 17-14 35-44 59z" fill="url(#cph${lv})" stroke="#ffd54f" stroke-width="4"/></svg><b>${lv}</b></div>`}
+function friendGiftCoins(a,b){return (extra.contrib||[]).filter(c=>isGiftContrib(c)&&((String(c.senderId)===String(a)&&String(c.toId)===String(b))||(String(c.senderId)===String(b)&&String(c.toId)===String(a)))).reduce((t,c)=>t+(Number(c.amount)||0),0)}
+function friendsOf(pid){const out=[];
+Object.values(typeof followPairs!=='undefined'?followPairs:{}).forEach(x=>{if(!x.on)return;
+let other=null;if(String(x.fromId)===String(pid))other=x.toId;else if(String(x.toId)===String(pid))other=x.fromId;else return;
+const back=followPairs[followKey(other,pid)];if(!back||!back.on)return;
+if(out.some(f=>String(f.id)===String(other)))return;
+const since=Math.max(Number(x.at)||0,Number(back.at)||0);
+const days=since?Math.max(0,Math.floor((Date.now()-since)/864e5)):0;
+const coins=friendGiftCoins(pid,other);
+const pts=days+coins/50000;let lv=1;[0,10,30,70,150,300,600,1200,2500].forEach((t,i)=>{if(pts>=t)lv=i+1});
+out.push({id:Number(other),name:(profiles[other]&&profiles[other].name)||extra.followNames[other]||x.toName||x.fromName||('ID '+(100000+Number(other))),days,coins,lv,since})});
+return out.sort((a,b)=>b.lv-a.lv||b.days-a.days)}
+const FRIEND_CARD_BG=['linear-gradient(165deg,#90a4ae,#546e7a)','linear-gradient(165deg,#4db6ac,#00897b)','linear-gradient(165deg,#81c784,#2e7d32)','linear-gradient(165deg,#64b5f6,#1565c0)','linear-gradient(165deg,#ba68c8,#7b1fa2)','linear-gradient(165deg,#9575cd,#512da8)','linear-gradient(165deg,#f48fb1,#c2185b)','linear-gradient(165deg,#ff4081,#ad1457)','linear-gradient(165deg,#ffb300,#e65100)'];
+function friendCardHtml(f){const bg=FRIEND_CARD_BG[Math.max(1,Math.min(9,f.lv))-1];
+const frame=f.lv>=8?'box-shadow:0 0 0 2px #ffd54f,0 4px 14px #ffb30088;':'';
+return `<div class="profFriendCard" style="background:${bg};${frame}" onclick="openUserProfile(${f.id})"><span class="profFriendLv">Lv.${f.lv}</span>${avatarHtml(f.name,avatarOf(f.id,profiles[f.id]),58)}<div class="profFriendName">${esc(f.name)}</div><div class="profFriendDays">👥 ${f.days} days</div>${f.coins?`<div class="profFriendCoin">🪙 ${fmt(f.coins)} gift</div>`:''}</div>`}
+function profileCpFriendHtml(u,pid,isMe){const pair=(typeof cpPartnerOf==='function')?cpPartnerOf(pid):null;
+const lv=pair?cpLevelOf(pair):1,days=pair?cpDaysOf(pair):0;
+let mid='',note='';
+if(pair){mid=`<span class="profCpPulse">〜💓〜</span>${cpHeartHtml(lv)}<div class="profCpDays">${days} Days</div>`}
+else{mid=`<span class="profCpPulse">〜💓〜</span>${cpHeartHtml(1)}<div class="profCpDays">0 Days</div>`;
+if(!isMe&&me){const mine=(typeof cpPartnerOf==='function')?cpPartnerOf(me.id):null;
+const inc=(typeof cpIncoming==='function')?cpIncoming().some(r=>String(r.fromId)===String(pid)):false;
+const out=(typeof cpOutgoing==='function')?cpOutgoing().some(r=>String(r.toId)===String(pid)):false;
+if(inc)note=`<button class="profCpReqBtn" onclick="respondCP(${pid},true)">💞 Accept CP Request</button>`;
+else if(out)note=`<div class="profCpNote">⏳ CP request sent</div>`;
+else if(mine)note=`<div class="profCpNote">You already have a CP</div>`;
+else note=`<button class="profCpReqBtn" onclick="sendCPRequest(${pid})">💞 CP Request</button>`}
+else if(isMe)note=`<div class="profCpNote">No CP yet — tap CP Center</div>`}
+const right=pair?`<div class="profCpPerson" onclick="openUserProfile(${pair.id})">${avatarHtml(pair.name,avatarOf(pair.id,profiles[pair.id]),72)}<div class="profCpPersonName">${esc(pair.name||('ID '+(100000+Number(pair.id))))} ❤️</div></div>`
+:`<div class="profCpPerson"><div class="profCpEmpty" style="width:72px;height:72px;margin:auto">+</div><div class="profCpPersonName">No CP yet</div></div>`;
+const friends=friendsOf(pid);
+const friendHtml=friends.length?`<div class="profFriendGrid">${friends.slice(0,9).map(friendCardHtml).join('')}</div>`
+:`<div class="profFriendEmpty">No friends yet — follow each other to become friends.</div>`;
+return `${profileCpFriendHtml(u,pid,isMe)}
 ${actions}
 </div></div>`}
 async function openUserProfile(pid){pid=Number(pid);if(me&&String(pid)!==String(me.id))recordVisit(pid,null);await Promise.all([fetchProfiles([pid],true),syncFollows(false),syncFollowFor(pid),(typeof syncCP==='function'?syncCP(false):Promise.resolve())]);const u=profiles[pid]||{id:pid,name:'SH User'};
@@ -9010,7 +9034,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
 evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-21-cup-contribution-popup';
+const SH_BUILD='2026-12-21-cp-friend-profile-cards';
 /* Permanent quota safeguard: throttled self-cleanup (once/day/phone, background, silent).
    Deletes only transient rows; profiles/rooms/coins/family/follow/invite/admin config never touched. */
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
