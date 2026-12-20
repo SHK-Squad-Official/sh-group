@@ -126,7 +126,6 @@ header{background:linear-gradient(135deg,#00e5b0,#00c2a8 55%,#00a8cc)}
 .listeners{position:absolute;right:8px;bottom:8px;background:#0008;color:#fff;border-radius:99px;padding:2px 8px;font-size:12px}
 .roombody{padding:10px 11px 12px}.roombody .hostline{font-size:12px;opacity:.9;margin-top:3px}
 .fab{position:fixed;right:16px;bottom:150px;z-index:15;width:58px;height:58px;border-radius:50%;font-size:27px;box-shadow:0 8px 24px #00a67e66;padding:0}
-.checkinFab{position:fixed;right:12px;bottom:92px;z-index:15;width:auto;border-radius:99px;background:linear-gradient(135deg,#ffb300,#ff7a00);box-shadow:0 8px 22px #ff7a0066;padding:11px 14px}
 .msgrow{display:flex;gap:12px;align-items:center;padding:13px 2px;border-bottom:1px solid #eef4f1;cursor:pointer}.msgrow .ic{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;flex:0 0 50px}.msgrow .grow{flex:1;min-width:0}.msgrow small{display:block;color:#789;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.msgrow time{color:#9ab;font-size:12px}
 .statbadge{background:#ff3355;color:#fff;border-radius:99px;padding:0 6px;font-size:11px;vertical-align:top}
 .roomside{position:absolute;right:10px;top:150px;z-index:3;text-align:center}.roomside .evicon{width:54px;height:54px;border-radius:16px;background:linear-gradient(145deg,#7b2ff7,#f107a3);display:flex;align-items:center;justify-content:center;font-size:27px;box-shadow:0 8px 22px #0006;animation:floaty 2s infinite}
@@ -1166,7 +1165,8 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 .profActions{display:flex;gap:10px;margin-top:20px}.profActions button{margin:0;border-radius:99px;padding:12px}
 @media(max-height:700px){.profCover{min-height:392px;padding-bottom:16px}.profHead{margin-top:20px}.profHead .avatar{width:74px;height:74px}.profMedal{flex-basis:42px;height:47px}.profStats{margin-top:13px}}
 
-#roomFloat{display:none;position:fixed;right:max(16px,calc(50vw - 199px));bottom:90px;z-index:35;width:54px;height:54px;border-radius:50%;border:3px solid #00d9a5;background:linear-gradient(145deg,#00c896,#123a5c);background-size:cover;background-position:center;color:#fff;font-size:24px;align-items:center;justify-content:center;box-shadow:0 8px 22px #0008,0 0 0 3px #ffffffcc;cursor:pointer;user-select:none;animation:rfPulse 1.8s ease-in-out infinite}
+#roomFloat.dragging{cursor:grabbing;animation:none;transform:scale(1.08)}
+#roomFloat{display:none;position:fixed;right:max(16px,calc(50vw - 199px));bottom:90px;z-index:35;width:54px;height:54px;border-radius:50%;border:3px solid #00d9a5;background:linear-gradient(145deg,#00c896,#123a5c);background-size:cover;background-position:center;color:#fff;font-size:24px;align-items:center;justify-content:center;box-shadow:0 8px 22px #0008,0 0 0 3px #ffffffcc;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-touch-callout:none;animation:rfPulse 1.8s ease-in-out infinite}
 @keyframes rfPulse{0%,100%{box-shadow:0 8px 22px #0008,0 0 0 3px #ffffffcc,0 0 0 5px #00d9a555}50%{box-shadow:0 8px 22px #0008,0 0 0 3px #ffffffcc,0 0 0 9px #00d9a522}}
 /* ===== Crash Rocket (screenshot style) ===== */
 .modal:has(.crashBg){padding:6px}.sheet:has(.crashBg){max-width:430px;max-height:98dvh}
@@ -1509,7 +1509,6 @@ body.page-home:not(.login-mode) main{padding:10px 10px 86px}
 .roomNameLine{display:flex;align-items:center;gap:5px;padding:7px 2px 0;font-size:15px;font-weight:800;font-style:italic;color:#1a2b33;white-space:nowrap;overflow:hidden}
 .roomNameLine .rn{overflow:hidden;text-overflow:ellipsis}
 .roomEmpty{grid-column:1/-1;text-align:center;color:#678;padding:26px 10px}
-.checkinFab{right:14px;bottom:88px;width:52px;height:52px;padding:0;border-radius:15px;background:linear-gradient(150deg,#2fe3b8,#0bbf9f);font-size:25px;box-shadow:0 10px 24px #00a67e55}
 .bottomnav{background:#fff;box-shadow:0 -2px 14px #0001}
 .bottomnav .mid span{background:none;color:inherit;width:auto;height:auto;line-height:normal;border-radius:0;margin:0;box-shadow:none}
 .bottomnav button.on span{display:flex;align-items:center;justify-content:center;width:46px;height:46px;margin:-14px auto 0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a9f5df,#5fe3c0);color:#008f73;box-shadow:0 6px 16px #00c89644}
@@ -2007,7 +2006,6 @@ document.addEventListener('visibilitychange',function(){document.body&&document.
 </div>
 <div id="mineBox" style="display:none"></div>
 <div id="popularBox"><div class="rooms" id="rooms"></div></div>
-<button class="checkinFab" onclick="dailyCheckin()" title="Daily Check-in" aria-label="Daily Check-in">🎁</button>
 </section>
 
 <section id="page-message" style="display:none">
@@ -2068,7 +2066,7 @@ document.addEventListener('visibilitychange',function(){document.body&&document.
 <div id="restoringLogin" aria-live="polite"><div class="box"><div class="spin">🎙️</div><b>Signing in with Previous Gmail…</b><p>Please wait, restoring your old ID and profile.</p></div></div>
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet" id="sheet"></div></div>
 <div id="effect" onclick="this.style.display='none'"></div>
-<div id="roomFloat" role="button" aria-label="Back to Room" title="Back to Room" onclick="returnRoom()">🎙️</div>
+<div id="roomFloat" role="button" tabindex="0" aria-label="Back to Room" title="Tap: back to room · Drag: move anywhere">🎙️</div>
 <div id="audios"></div>
 <script>
 // ===== CONFIG: Publishable key ekhane bosao (secret key na) =====
@@ -2942,7 +2940,19 @@ function shareRoom(){const t='SH-Group Room: '+room.name+'\nRoom ID: '+(roomDisp
  if(navigator.share)navigator.share({title:'SH-Group',text:t,url:location.href}).catch(()=>{});
  else{copyText(t)}}
 function confirmLeave(){openModal('<h3>Leave the room?</h3><p class="muted">Tap Keep to go to the homepage while staying in the room — voice will keep working. Tap the room logo below to return to the room.</p><div class="row"><button class="danger" onclick="closeModal();leaveRoom()">Exit</button><button class="alt" onclick="closeModal();keepRoom(\'home\')">Keep · Homepage</button></div>')}
-function updateRoomFloat(){const f=document.getElementById('roomFloat');if(!f)return;const show=!!(room&&roomMinimized&&me);f.style.display=show?'flex':'none';if(!show)return;const logo=(typeof roomCoverOf==='function'?roomCoverOf(room):'')||((typeof profiles!=='undefined'&&profiles[room.owner_id])?profiles[room.owner_id].avatar:'')||'';f.style.backgroundImage=logo?`url(${logo})`:'';f.textContent=logo?'':'🎙️';f.title=(room.name||'Room')+' — tap to go to the room'}
+function rfCol(){const w=Math.min(innerWidth,430);return{left:(innerWidth-w)/2,w}}
+function rfClamp(x,y){const c=rfCol(),sz=54;return{x:Math.max(c.left+4,Math.min(c.left+c.w-sz-4,x)),y:Math.max(8,Math.min(innerHeight-sz-8,y))}}
+function rfApplySaved(f){try{const p=JSON.parse(localStorage.getItem('shg_roomfloat_pos')||'null');if(!p||!isFinite(p.nx)||!isFinite(p.ny))return;const c=rfCol(),pos=rfClamp(c.left+p.nx*(c.w-54),p.ny*(innerHeight-54));f.style.left=pos.x+'px';f.style.top=pos.y+'px';f.style.right='auto';f.style.bottom='auto'}catch(e){}}
+function rfDragInit(f){if(f._rfDrag)return;f._rfDrag=true;let sx=0,sy=0,ox=0,oy=0,moved=false,pid=null;
+ f.addEventListener('pointerdown',e=>{pid=e.pointerId;moved=false;sx=e.clientX;sy=e.clientY;const r=f.getBoundingClientRect();ox=r.left;oy=r.top;try{f.setPointerCapture(pid)}catch(err){}e.preventDefault();e.stopPropagation()});
+ f.addEventListener('pointermove',e=>{if(pid===null||e.pointerId!==pid)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!moved&&Math.hypot(dx,dy)<7)return;moved=true;f.classList.add('dragging');const pos=rfClamp(ox+dx,oy+dy);f.style.left=pos.x+'px';f.style.top=pos.y+'px';f.style.right='auto';f.style.bottom='auto';e.preventDefault()});
+ const end=e=>{if(pid===null||e.pointerId!==pid)return;pid=null;f.classList.remove('dragging');
+  if(moved){const r=f.getBoundingClientRect(),c=rfCol();try{localStorage.setItem('shg_roomfloat_pos',JSON.stringify({nx:c.w>54?(r.left-c.left)/(c.w-54):0,ny:innerHeight>54?r.top/(innerHeight-54):0}))}catch(err){}}
+  else returnRoom()};
+ f.addEventListener('pointerup',end);f.addEventListener('pointercancel',()=>{pid=null;f.classList.remove('dragging')});
+ f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();returnRoom()}});
+ addEventListener('resize',()=>{if(f.style.display!=='none')rfApplySaved(f)})}
+function updateRoomFloat(){const f=document.getElementById('roomFloat');if(!f)return;rfDragInit(f);const show=!!(room&&roomMinimized&&me);f.style.display=show?'flex':'none';if(!show)return;rfApplySaved(f);const logo=(typeof roomCoverOf==='function'?roomCoverOf(room):'')||((typeof profiles!=='undefined'&&profiles[room.owner_id])?profiles[room.owner_id].avatar:'')||'';f.style.backgroundImage=logo?`url(${logo})`:'';f.textContent=logo?'':'🎙️';f.title=(room.name||'Room')+' — tap to go to the room'}
 function keepRoom(page){if(!room){showPage(page||'home');return}roomMinimized=true;document.getElementById('roomView').style.display='none';showPage(page||'home');updateRoomFloat();ensureAudioCtx();playAllRemote()}
 function returnRoom(){if(!room)return;roomMinimized=false;updateRoomFloat();document.getElementById('roomView').style.display='block';ensureAudioCtx();playAllRemote();refreshSeats();loadChat();pollSignals();syncPeers()}
 function leaveSeatOnClose(){if(!db||!room||!me||!mySeat)return;const seatId=mySeat.id,profileId=me.id;wantSeatNo=null;
@@ -5285,6 +5295,7 @@ function openEvents(){openModal('<h3>🚩 Events</h3>'+eventList().map(e=>`<div 
 function openSettings(){openModal(`<h3>⚙️ Settings</h3>
  <p>Language</p><div class="row"><button>English</button></div>
  <div class="menurow" onclick="accountPanel()"><div class="ic">👤</div>Account<em>${esc(me.email||me.mobile||'')}</em></div>
+ <div class="menurow" onclick="dailyCheckin()"><div class="ic">🎁</div>Daily Check-in<em>›</em></div>
  <div class="menurow" onclick="openSVIP()"><div class="ic">👑</div>SVIP Settings<em>›</em></div>
  <div class="menurow" onclick="blockedPanel()"><div class="ic">🚫</div>Privacy / Blocked List<em>${extra.blocked.length}</em></div>
  <div class="menurow" onclick="feedbackPanel()"><div class="ic">❓</div>Help / Feedback<em>›</em></div>
@@ -5797,7 +5808,7 @@ setInterval(()=>{if(document.hidden)return;const ev=eventList().filter(e=>e.live
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},4000);
-const SH_BUILD='2026-12-20-force-new-build-effect-unstuck';
+const SH_BUILD='2026-12-20-no-giftbox-draggable-room-logo';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
