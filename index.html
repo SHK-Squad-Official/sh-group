@@ -2200,8 +2200,11 @@ html.sh-lite .card,html.sh-lite .listrow,html.sh-lite .sheet{box-shadow:0 1px 5p
 @media(max-height:640px){#magicBallBtn{top:66px;transform:scale(.88);transform-origin:top right}#seatSheet .ssRow{padding:13px 12px;font-size:15.5px}}
 </style>
 <script>/* Lite mode detect: kom RAM/core ba data-saver hole heavy effect off */
-try{var _dm=navigator.deviceMemory||8,_hc=navigator.hardwareConcurrency||8,_sd=navigator.connection&&navigator.connection.saveData;
-if(_dm<=6||_hc<=6||_sd)document.documentElement.classList.add('sh-lite');
+try{var _dm=navigator.deviceMemory||8,_hc=navigator.hardwareConcurrency||8,_cn=navigator.connection||{},_sd=_cn.saveData;
+var _slowNet=!!(_sd||/^(slow-2g|2g|3g)$/.test(_cn.effectiveType||'')||(_cn.downlink&&_cn.downlink<1.5)||(_cn.rtt&&_cn.rtt>400));
+if(_slowNet){window.__SH_SLOWNET=1;document.documentElement.classList.add('sh-slow')}
+if(_dm<=6||_hc<=6||_sd||_slowNet)document.documentElement.classList.add('sh-lite');
+try{if(_cn.addEventListener)_cn.addEventListener('change',function(){var c=navigator.connection||{};var sl=!!(c.saveData||/^(slow-2g|2g|3g)$/.test(c.effectiveType||'')||(c.downlink&&c.downlink<1.5)||(c.rtt&&c.rtt>400));window.__SH_SLOWNET=sl?1:0;document.documentElement.classList.toggle('sh-slow',sl);if(sl)document.documentElement.classList.add('sh-lite')})}catch(e){}
 /* 1GB RAM phone: ultra-lite — animation/filter/particle bondho,
    non-voice poll/clock ordhek, voice timer-e hat nai */
 if(_dm<=2||_hc<=2||(_dm<=3&&_hc<=4)){document.documentElement.classList.add('sh-lite');document.documentElement.classList.add('sh-ulite');window.__SH_ULITE=1}
@@ -2249,6 +2252,12 @@ html.sh-ulite .loginSlide:first-child{display:block!important}
 html.sh-ulite .rgmTrack{transform:none!important}
 html.sh-ulite .card,html.sh-ulite .listrow,html.sh-ulite .room,html.sh-ulite .menurow{content-visibility:auto;contain-intrinsic-size:auto 80px}
 html.sh-ulite .rpFighter{filter:none!important}
+html.sh-slow *,html.sh-slow *:before,html.sh-slow *:after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important}
+html.sh-slow .giftParticle,html.sh-slow .entrySpark,html.sh-slow .giftRays,html.sh-slow .rocketRays,html.sh-slow .loginSparkles,html.sh-slow .loginSlide:not(:first-child){display:none!important}
+html.sh-slow .svipname,html.sh-slow .giftTile span,html.sh-slow #rocketBox .rocketWidgetIcon,html.sh-slow .rgmItem span,html.sh-slow .loginSlide,html.sh-slow #roomFloat,html.sh-slow .toolbar .giftbtn,html.sh-slow #roomView:before,html.sh-slow .rpFighter,html.sh-slow .rpFlameSvg{animation:none!important}
+.card,.listrow,.menurow,.room{content-visibility:auto;contain-intrinsic-size:auto 84px}
+#chat .msg{content-visibility:auto;contain-intrinsic-size:auto 44px}
+img{decoding:async}
 </style>
 </head><body class="login-mode page-home">
 <noscript><div style="max-width:560px;margin:40px auto;padding:20px;font-family:system-ui,sans-serif;text-align:center"><h1>SH-Group Voice Chat Rooms</h1><p>Free live voice party chat app — create your own room, voice chat with friends, send gifts, play games and build a family.</p><p>Please turn on JavaScript to run the app. Devoloper By Shakib.</p></div></noscript>
@@ -2387,7 +2396,7 @@ let extra=Object.assign({},DEF,_storedExtra);
 extra.items=Array.isArray(extra.items)?extra.items:[];extra.using=extra.using&&typeof extra.using==='object'?extra.using:{};
 extra.items=extra.items.filter(n=>n!=='Free Fire Mic Skin'&&n!=='Fire Mic Wave');delete extra.using['Free Fire Mic Skin'];delete extra.using['Fire Mic Wave'];
 extra.micSkin=('micSkin' in _storedExtra)?(_storedExtra.micSkin||''):'';if(extra.micSkin==='fire')extra.micSkin='';extra.fireMicRemovedV1=true;extra.roomAdmins=extra.roomAdmins&&typeof extra.roomAdmins==='object'&&!Array.isArray(extra.roomAdmins)?extra.roomAdmins:{};extra.roomAdminPending=Array.isArray(extra.roomAdminPending)?extra.roomAdminPending:[];extra.superMic=extra.superMic&&typeof extra.superMic==='object'?extra.superMic:{};extra.roomBlocked=extra.roomBlocked&&typeof extra.roomBlocked==='object'?extra.roomBlocked:{};extra.kickHistory=extra.kickHistory&&typeof extra.kickHistory==='object'?extra.kickHistory:{};extra.roomTheme=extra.roomTheme||{};extra.roomThemeImage=extra.roomThemeImage||{};extra.listBorder=extra.listBorder||'golden';extra.chatCleared=extra.chatCleared&&typeof extra.chatCleared==='object'?extra.chatCleared:{};
-try{localStorage.setItem('shg_extra',JSON.stringify(extra))}catch(e){}
+setTimeout(()=>{try{saveExtra()}catch(e){}},0);
 const T={en:{login:'Login with Gmail',loginBtn:'Login with Gmail (Test)',loginNote:'The Google button is real Gmail login. Do not enter your password here.',rooms:'Rooms'}};
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function fmtFull(n){return Math.trunc(Number(n||0)).toLocaleString('en-US')}
@@ -2402,13 +2411,33 @@ function seedLocal(){ownRoom={id:1,owner_id:me.id,name:me.name+"'s Room",announc
  roomHosts={[me.id]:me.name,2:'fsfsd',3:'Sakib Hasan',4:'Music Host',5:'Game Host'};roomCounts={1:1,2:1,3:1,4:8,5:6}}
 function localLogin(name,email){setLoginProvider('gmail');me={id:1,name:name||'Shakib',email:email,coins:500000};seedLocal();afterLogin();toast('Local test login')}
 let _saveExtraTimer=null,_saveExtraDirty=false;
-function flushSaveExtra(){_saveExtraTimer=null;if(!_saveExtraDirty)return true;_saveExtraDirty=false;
+function shSlow(){return !!(window.__SH_SLOWNET||window.__SH_ULITE)}
+function shYield(){return new Promise(r=>setTimeout(r,0))}
+function shCursor(name){try{return Number(localStorage.getItem('shg_cur_'+name+'_'+(me?me.id:0)))||0}catch(e){return 0}}
+function shSetCursor(name,v){try{if(v)localStorage.setItem('shg_cur_'+name+'_'+(me?me.id:0),String(v))}catch(e){}}
+function shTrimExtra(){try{
+ const cap=(k,n,fromEnd)=>{if(Array.isArray(extra[k])&&extra[k].length>n)extra[k]=fromEnd?extra[k].slice(-n):extra[k].slice(0,n)};
+ cap('contrib',300,true);cap('giftRecord',200);cap('giftReceived',200);cap('giftSeen',2000,true);
+ cap('notifications',50);cap('visitors',100);cap('adminLog',100);cap('rechargeRequests',100);
+ cap('rocketClaimed',500,true);cap('rocketXpSeen',1000,true);cap('followPending',100,true);
+ cap('familyPending',100,true);cap('roomAdminPending',100,true);cap('invitePending',100,true);
+ if(extra.privateChats&&typeof extra.privateChats==='object'){const ks=Object.keys(extra.privateChats);
+  ks.forEach(k=>{if(Array.isArray(extra.privateChats[k])&&extra.privateChats[k].length>100)extra.privateChats[k]=extra.privateChats[k].slice(-100)});
+  if(ks.length>40)ks.slice(0,ks.length-40).forEach(k=>delete extra.privateChats[k])}
+ if(extra.diamondWallets&&typeof extra.diamondWallets==='object')Object.values(extra.diamondWallets).forEach(w=>{if(!w)return;
+  if(Array.isArray(w.seen)&&w.seen.length>2000)w.seen=w.seen.slice(-2000);
+  if(Array.isArray(w.received)&&w.received.length>200)w.received=w.received.slice(0,200)});
+ if(extra.inviteWallets&&typeof extra.inviteWallets==='object')Object.values(extra.inviteWallets).forEach(w=>{if(!w)return;
+  if(Array.isArray(w.seen)&&w.seen.length>3000)w.seen=w.seen.slice(-3000);
+  if(Array.isArray(w.history)&&w.history.length>100)w.history=w.history.slice(0,100)});
+}catch(e){}}
+function flushSaveExtra(){_saveExtraTimer=null;if(!_saveExtraDirty)return true;_saveExtraDirty=false;shTrimExtra();
  try{localStorage.setItem('shg_extra',JSON.stringify(extra));return true}catch(e){
  try{(extra.contrib||[]).forEach(c=>{if(c&&c.avatar&&String(c.avatar).length>2000)c.avatar=''});
   localStorage.setItem('shg_extra',JSON.stringify(extra));return true}catch(e2){}
  try{extra.contrib=(extra.contrib||[]).slice(-200);
   localStorage.setItem('shg_extra',JSON.stringify(extra));return true}catch(e3){return false}}}
-function saveExtra(){_saveExtraDirty=true;if(!_saveExtraTimer)_saveExtraTimer=setTimeout(flushSaveExtra,300);return true}
+function saveExtra(){_saveExtraDirty=true;if(!_saveExtraTimer)_saveExtraTimer=setTimeout(flushSaveExtra,1200);return true}
 window.addEventListener('pagehide',()=>{try{flushSaveExtra()}catch(e){}});
 ['contextmenu','selectstart','dragstart'].forEach(evName=>document.addEventListener(evName,e=>{const t=e.target;if(t&&t.closest&&t.closest('#roomView')&&!t.closest('input,textarea,[contenteditable="true"]'))e.preventDefault()},{capture:true}));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)try{flushSaveExtra()}catch(e){}});
@@ -2505,10 +2534,10 @@ function mergeProfileRow(x){if(!x||x.id==null)return false;const old=profiles[x.
  const changed=old.name!==next.name||old.avatar!==next.avatar||old.bio!==next.bio||old.cover!==next.cover||old.micSkin!==next.micSkin||old.level!==next.level||old.xp!==next.xp;
  profiles[x.id]=next;if(next.name)roomHosts[x.id]=next.name;return changed}
 async function fetchProfiles(ids,force){if(!db)return false;ids=[...new Set((ids||[]).map(Number).filter(n=>isFinite(n)&&n>0))];if(!ids.length)return false;
- const now=Date.now();const want=force?ids:ids.filter(id=>now-(profileFetchAt[id]||0)>20000);if(!want.length)return false;
+ const now=Date.now();const want=(force?ids:ids.filter(id=>now-(profileFetchAt[id]||0)>(shSlow()?90000:30000))).slice(0,40);if(!want.length)return false;
  want.forEach(id=>profileFetchAt[id]=now);let changed=false;
  try{const q=await db.from('profiles').select('*').in('id',want);(q.data||[]).forEach(x=>{if(mergeProfileRow(x))changed=true})}catch(e){}
- try{const q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_PROFILE__').in('profile_id',want).order('id',{ascending:false}).limit(Math.max(20,want.length*4));
+ try{const q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_PROFILE__').in('profile_id',want).order('id',{ascending:false}).limit(Math.min(60,Math.max(20,want.length*2)));
   const seenSnap=new Set();(q.data||[]).forEach(m=>{try{const r=JSON.parse(m.text);const pid=Number(r.id||m.profile_id);if(!pid||seenSnap.has(pid))return;seenSnap.add(pid);
    if(profileSnaps[pid]&&Number(profileSnaps[pid].at||0)>=Number(r.at||0))return;profileSnaps[pid]=r;
    if(mergeProfileRow({id:pid,name:r.name||undefined,avatar:r.avatar||'',cover:r.cover||'',bio:r.bio||'',gender:r.gender||'',birthday:r.birthday||'',profile_complete:!!(r.profile_complete||r.gender||r.birthday)}))changed=true;
@@ -2559,10 +2588,10 @@ function applyRoomSnap(snap){if(!snap||snap.roomId==null)return false;const rid=
  return changed}
 async function fetchRoomCovers(roomsList,force){if(!db||roomSnapFetching)return false;
  const list=(roomsList||[]).filter(r=>r&&r.id!=null&&r.owner_id!=null);if(!list.length)return false;
- const now=Date.now();const want=force?list:list.filter(r=>now-(roomSnapFetchAt[r.id]||0)>15000);if(!want.length)return false;
+ const now=Date.now();const want=(force?list:list.filter(r=>now-(roomSnapFetchAt[r.id]||0)>(shSlow()?120000:45000))).slice(0,30);if(!want.length)return false;
  want.forEach(r=>roomSnapFetchAt[r.id]=now);roomSnapFetching=true;let changed=false;
  try{const ownerIds=[...new Set(want.map(r=>Number(r.owner_id)).filter(Boolean))];
-  const q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_ROOM__').in('profile_id',ownerIds).order('id',{ascending:false}).limit(Math.max(40,ownerIds.length*6));
+  const q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_ROOM__').in('profile_id',ownerIds).order('id',{ascending:false}).limit(Math.min(60,Math.max(30,ownerIds.length*2)));
   const seen=new Set();(q.data||[]).forEach(m=>{try{const r=JSON.parse(m.text);if(!r||r.roomId==null||seen.has(String(r.roomId)))return;seen.add(String(r.roomId));
    if(applyRoomSnap(r))changed=true}catch(e){}});
   if(changed)saveExtra();
@@ -2580,7 +2609,7 @@ async function publishRoomCover(force){if(!db||!me)return false;
  return false}
 
 // ===== Follow/Unfollow: ID-based, __SH_FOLLOW__ diye server-e persist, sob device-e sync =====
-let followPairs={},followLoaded=false,followFetching=false,followFetchAt=0;
+let followPairs={},followLoaded=false,followFetching=false,followFetchAt=0,followCursor=0;
 function followKey(a,b){return String(a)+'>'+String(b)}
 function ensureFollowExtra(){extra.following=Array.isArray(extra.following)?extra.following:[];extra.followers=Array.isArray(extra.followers)?extra.followers:[];
  extra.followingIds=Array.isArray(extra.followingIds)?extra.followingIds:[];extra.followerIds=Array.isArray(extra.followerIds)?extra.followerIds:[];
@@ -2614,9 +2643,9 @@ async function publishFollowEvent(ev){if(!db||!me)return false;
   const r=await db.from('messages').insert({room_id:rid,profile_id:me.id,name:'__SH_FOLLOW__',text:JSON.stringify(ev)});
   return !r.error}catch(e){return false}}
 async function syncFollows(force){if(!db||!me||followFetching)return false;
- if(!force&&Date.now()-followFetchAt<10000)return false;followFetching=true;followFetchAt=Date.now();let changed=false;
- try{const q=await db.from('messages').select('id,text').eq('name','__SH_FOLLOW__').order('id',{ascending:false}).limit(1000);
-  const rows=(q.data||[]).slice().reverse();
+ if(!force&&Date.now()-followFetchAt<(shSlow()?120000:60000))return false;followFetching=true;followFetchAt=Date.now();let changed=false;
+ try{if(!followCursor)followCursor=shCursor('follow');const _fqAsc=!!followCursor;let _fq=db.from('messages').select('id,text').eq('name','__SH_FOLLOW__');if(followCursor)_fq=_fq.gt('id',followCursor);const q=await _fq.order('id',{ascending:!!followCursor}).limit(followCursor?100:300);(q.data||[]).forEach(m=>{followCursor=Math.max(followCursor,Number(m.id)||0)});shSetCursor('follow',followCursor);
+  const rows=_fqAsc?(q.data||[]):(q.data||[]).slice().reverse();
   rows.forEach(m=>{try{const r=JSON.parse(m.text);if(applyFollowPair(r))changed=true}catch(e){}});
   followLoaded=true;
   // offline pending abar pathao, local state server-er purono diye ultabe na
@@ -2873,9 +2902,13 @@ async function afterLogin(options){
  try{await withTimeout(ensureOwnRoom(),9000,'Room')}catch(e){ownRoom=ownRoom||{id:me.id,owner_id:me.id,name:me.name+"'s Room",announcement:'Welcome to my room!'};renderMe()}
  try{loadRooms()}catch(e){}
  try{startAdminSync()}catch(e){}
- try{syncMyProfileFromServer().then(()=>publishMyProfile(false))}catch(e){}
- try{publishRoomCover(false);syncFollows(true);syncFamily(true)}catch(e){}
- try{if(lastProfileCreated)markInviteEligible();maybeBindPendingInvite();pollInvite()}catch(e){}
+ /* Login burst stagger: slow net-e sob ekshathe namle phone atke jay */
+ const _lst=shSlow()?3000:1500;
+ setTimeout(()=>{try{syncMyProfileFromServer().then(()=>publishMyProfile(false))}catch(e){}},_lst);
+ setTimeout(()=>{try{publishRoomCover(false)}catch(e){}},_lst*2);
+ setTimeout(()=>{try{syncFollows(true)}catch(e){}},_lst*3);
+ setTimeout(()=>{try{syncFamily(true)}catch(e){}},_lst*4);
+ try{if(lastProfileCreated)markInviteEligible();maybeBindPendingInvite()}catch(e){}
  if(extra.updateNotice)toast(extra.updateNotice)
 }
 async function login(){const name=document.getElementById('name').value.trim(),gmail=document.getElementById('gmail').value.trim();
@@ -2995,16 +3028,30 @@ function focusSearch(){showPage('home');setHomeTab('popular');document.getElemen
 function closeSearchPanel(){const b=document.getElementById('searchBox');if(b){b.value='';b.blur()}const w=document.getElementById('searchWrap');if(w)w.classList.remove('open','hasText');const r=document.getElementById('searchResults');if(r)r.innerHTML='';searchSeq++;clearTimeout(searchTimer);renderRooms()}
 function clearSearch(){closeSearchPanel()}
 async function loadRooms(){if(loadRooms._busy||document.hidden)return;loadRooms._busy=true;try{await loadRoomsInner()}finally{loadRooms._busy=false}}
-async function loadRoomsInner(){if(!db){if(me&&!allRooms.length)seedLocal();renderRooms();renderMe();return}const {data,error}=await db.from('rooms').select('*').order('id',{ascending:false}).limit(80);if(error)return;allRooms=data||[];
- try{const sr=await db.from('seats').select('id,room_id,profile_id,seat_no,updated_at');roomCounts={};const seenSeat=new Set(),staleSeatIds=[];(sr.data||[]).forEach(x=>{const age=Date.now()-Date.parse(x.updated_at||0);if(!isFinite(age)||age>30000){if(x.id)staleSeatIds.push(x.id);return}const k=x.room_id+':'+x.profile_id;if(seenSeat.has(k))return;seenSeat.add(k);roomCounts[x.room_id]=(roomCounts[x.room_id]||0)+1});staleSeatIds.slice(0,100).forEach(id=>{try{db.from('seats').delete().eq('id',id).then(()=>{},()=>{})}catch(e){}});
- const ids=[...new Set(allRooms.map(r=>r.owner_id))];
- if(ids.length){const pr=await db.from('profiles').select('id,name').in('id',ids);(pr.data||[]).forEach(x=>roomHosts[x.id]=x.name)}
- fetchProfiles(ids).then(ch=>{if(ch){renderRooms();renderMe()}});
- fetchRoomCovers(allRooms).then(ch=>{if(ch){renderRooms();renderMe();if(room)applyRoomTheme()}});
- syncFollows(false);syncFamily(false)}catch(e){}
+async function loadRoomsInner(){if(!db){if(me&&!allRooms.length)seedLocal();renderRooms();renderMe();return}
+ try{
+  /* Lakh user holeo: sob seats table namano hobe na. Sudhu last 30s-e
+     seat-e thaka manush (recent, cap 400) -> tader room-i Popular. */
+  const _since=new Date(Date.now()-30000).toISOString();
+  const sr=await db.from('seats').select('room_id,profile_id,updated_at').gte('updated_at',_since).order('updated_at',{ascending:false}).limit(400);
+  roomCounts={};const seenSeat=new Set(),seatedRoomIds=[];
+  (sr.data||[]).forEach(x=>{const k=x.room_id+':'+x.profile_id;if(seenSeat.has(k))return;seenSeat.add(k);
+   if(!roomCounts[x.room_id])seatedRoomIds.push(x.room_id);
+   roomCounts[x.room_id]=(roomCounts[x.room_id]||0)+1});
+  let rooms=[];
+  if(seatedRoomIds.length){const rr=await db.from('rooms').select('*').in('id',seatedRoomIds.slice(0,60));rooms=rr.data||[]}
+  if(rooms.length<20){const lr=await db.from('rooms').select('*').order('id',{ascending:false}).limit(20);
+   (lr.data||[]).forEach(r=>{if(!rooms.some(x=>String(x.id)===String(r.id)))rooms.push(r)})}
+  if(ownRoom&&!rooms.some(r=>String(r.id)===String(ownRoom.id)))rooms.push(ownRoom);
+  allRooms=rooms;
+  const ids=[...new Set(allRooms.map(r=>r.owner_id))];
+  if(ids.length){const pr=await db.from('profiles').select('id,name').in('id',ids.slice(0,60));(pr.data||[]).forEach(x=>roomHosts[x.id]=x.name)}
+  fetchProfiles(ids).then(ch=>{if(ch){renderRooms();renderMe()}});
+  fetchRoomCovers(allRooms).then(ch=>{if(ch){renderRooms();renderMe();if(room)applyRoomTheme()}});
+  syncFollows(false);syncFamily(false);
+ }catch(e){return}
  const _sig=JSON.stringify(allRooms.map(r=>[r.id,r.name,r.owner_id,roomCounts[r.id]||0]));
  if(_sig!==loadRooms._sig||!document.getElementById('rooms').innerHTML){loadRooms._sig=_sig;renderRooms();renderMe()}}
-
 let searchTimer=null,searchSeq=0;
 function searchAll(){const b=document.getElementById('searchBox');document.getElementById('searchWrap')?.classList.toggle('hasText',!!b?.value);renderRooms();clearTimeout(searchTimer);searchTimer=setTimeout(runSearch,350)}
 async function runSearch(){const box=document.getElementById('searchResults');if(!box)return;const q=(document.getElementById('searchBox')?.value||'').trim();const seq=++searchSeq;
@@ -3032,8 +3079,13 @@ async function runSearch(){const box=document.getElementById('searchResults');if
  if(me)users=users.map(u=>String(u.id)===String(me.id)?Object.assign({},u,me,{avatar:extra.avatar||me.avatar||u.avatar||''}):u);
  if(ownRoom)rooms=rooms.map(r=>String(r.id)===String(ownRoom.id)?Object.assign({},r,ownRoom):r);
  let liveCounts={},userRoom={};
- try{if(db){const sr=await db.from('seats').select('room_id,profile_id,updated_at');const seen=new Set();
-  (sr.data||[]).forEach(x=>{const age=Date.now()-Date.parse(x.updated_at||0);if(!isFinite(age)||age>30000)return;const k=x.room_id+':'+x.profile_id;if(seen.has(k))return;seen.add(k);liveCounts[x.room_id]=(liveCounts[x.room_id]||0)+1;userRoom[x.profile_id]=x.room_id});
+ try{if(db){const _since=new Date(Date.now()-30000).toISOString();const seen=new Set();
+  const _uids=[...new Set(users.map(u=>u.id).filter(Boolean))],_rids=[...new Set(rooms.map(r=>r.id).filter(Boolean))];
+  const _queries=[];
+  if(_uids.length)_queries.push(db.from('seats').select('room_id,profile_id,updated_at').in('profile_id',_uids).gte('updated_at',_since).limit(50));
+  if(_rids.length)_queries.push(db.from('seats').select('room_id,profile_id,updated_at').in('room_id',_rids).gte('updated_at',_since).limit(200));
+  const _srs=await Promise.all(_queries);
+  _srs.forEach(sr=>(sr.data||[]).forEach(x=>{const k=x.room_id+':'+x.profile_id;if(seen.has(k))return;seen.add(k);liveCounts[x.room_id]=(liveCounts[x.room_id]||0)+1;if(_uids.map(String).includes(String(x.profile_id)))userRoom[x.profile_id]=x.room_id}));
   const extraRoomIds=[...new Set(users.map(u=>userRoom[u.id]).filter(id=>id&&!rooms.some(r=>String(r.id)===String(id))))];
   if(extraRoomIds.length){const r=await db.from('rooms').select('*').in('id',extraRoomIds);rooms=rooms.concat(r.data||[])}}}catch(e){}
  if(seq!==searchSeq)return;
@@ -3061,7 +3113,7 @@ function renderHomeShortcuts(){const fam=document.getElementById('famAvatars');i
  const cp=document.getElementById('cpAvatars');const c2=pick(2);
  cp.innerHTML=shortAvatar(c2[0],0)+'<span class="cpHeart">💚</span>'+shortAvatar(c2[1],1)}
 function renderRooms(){renderHomeShortcuts();const q=(document.getElementById('searchBox')?.value||'').toLowerCase();
- const list=allRooms.filter(r=>(roomCounts[r.id]||0)>0&&(!q||r.name.toLowerCase().includes(q)||String(roomDisplayId(r)).includes(q)||String(r.id)===q)).sort((a,b)=>(roomCounts[b.id]||0)-(roomCounts[a.id]||0));
+ const list=allRooms.filter(r=>(roomCounts[r.id]||0)>0&&(!q||r.name.toLowerCase().includes(q)||String(roomDisplayId(r)).includes(q)||String(r.id)===q)).sort((a,b)=>(roomCounts[b.id]||0)-(roomCounts[a.id]||0)).slice(0,40);
  const covers=['linear-gradient(150deg,#4a148c,#d81b60,#ff8a00)','linear-gradient(150deg,#0d47a1,#00838f,#00c896)','linear-gradient(150deg,#311b92,#7b2ff7,#f107a3)','linear-gradient(150deg,#00695c,#26a69a,#ab47bc)','linear-gradient(150deg,#1a237e,#3949ab,#00acc1)','linear-gradient(150deg,#4e342e,#ad1457,#ffb300)'];
  const bars='<svg viewBox="0 0 16 12" fill="#fff"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="4.5" width="3" height="7.5" rx="1"/><rect x="9" y="2" width="3" height="10" rx="1"/><rect x="13" y="0" width="3" height="12" rx="1" opacity=".45"/></svg>';
  document.getElementById('rooms').innerHTML=list.map(r=>{const cv=roomCoverOf(r);const sv=svipOf(r.owner_id);
@@ -3374,7 +3426,7 @@ function magicTick(){try{if(!me||!room||document.hidden)return;
    if(magicIsNew(x.profile_id)){
     if(magicAdd(d.newMicInvited,x.profile_id))changed=true;
     if(magicAdd(d.newEntered,x.profile_id))changed=true}})}
- if(changed){saveExtra();if(JSON.stringify(magicProgress())!==before)magicRerender()}}catch(e){}}
+ if(changed){const _mn=Date.now();if(_mn-(window._magicSaveAt||0)>30000){window._magicSaveAt=_mn;saveExtra()}else _saveExtraDirty=true;if(JSON.stringify(magicProgress())!==before)magicRerender()}}catch(e){}}
 setInterval(magicTick,5000);
 /* MAGICBALL-END */
 function seatProfile(s){const p=profiles[s.profile_id]||{name:'ID '+s.profile_id};const mine=s.profile_id===me.id;
@@ -3485,15 +3537,22 @@ async function clearRoomChat(){if(!room)return;const rid=room.id;chatGen++;let t
 let chatChannel=null,chatChannelRoom=null,chatRtTimer=null,chatFastTimer=null,chatFastRoom=null,chatFastBusy=false;
 function ensureChatRealtime(rid){if(!db||rid==null)return;
  if(!chatFastTimer||String(chatFastRoom)!==String(rid)){if(chatFastTimer)clearInterval(chatFastTimer);chatFastRoom=rid;
-  chatFastTimer=setInterval(()=>{if(document.hidden)return;if(!room||String(room.id)!==String(rid)){clearInterval(chatFastTimer);chatFastTimer=null;chatFastRoom=null;return}
-   if(chatFastBusy)return;chatFastBusy=true;try{Promise.resolve(loadChat()).catch(()=>{}).finally(()=>{chatFastBusy=false})}catch(e){chatFastBusy=false}},900)}
+  let _chatTick=0;chatFastTimer=setInterval(()=>{if(document.hidden)return;if(shSlow()&&(++_chatTick%2))return;if(!room||String(room.id)!==String(rid)){clearInterval(chatFastTimer);chatFastTimer=null;chatFastRoom=null;return}
+   if(chatFastBusy)return;chatFastBusy=true;try{Promise.resolve(loadChat()).catch(()=>{}).finally(()=>{chatFastBusy=false})}catch(e){chatFastBusy=false}},1800)}
  if(!db.channel)return;if(chatChannel&&String(chatChannelRoom)===String(rid))return;
  try{if(chatChannel)db.removeChannel(chatChannel)}catch(e){}
  chatChannel=null;chatChannelRoom=rid;
  try{chatChannel=db.channel('sh-chat-'+rid+'-'+(me?me.id:0))
   .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'room_id=eq.'+rid},()=>{if(!room||String(room.id)!==String(rid))return;clearTimeout(chatRtTimer);chatRtTimer=setTimeout(()=>{if(room&&String(room.id)===String(rid))loadChat()},60)})
   .subscribe()}catch(e){chatChannel=null;chatChannelRoom=null}}
-async function loadChat(){if(!room||!db)return;const rid=room.id,gen=chatGen;ensureChatRealtime(rid);if(typeof fetchRoomAdmins==='function'){try{const _ach=await fetchRoomAdmins(false);if(_ach&&room&&String(room.id)===String(rid)&&typeof renderSeats==='function')renderSeats()}catch(e){}}if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;if(typeof fetchSeatLocks==='function')fetchSeatLocks(false).catch(()=>{});await initChatBaseline(rid);if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;const {data}=await db.from('messages').select('*').eq('room_id',rid).gt('id',Math.max(lastMsg,chatClearedThrough(rid))).order('id').limit(60);if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;await fetchProfiles((data||[]).map(m=>m.profile_id).filter(Boolean));if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;
+let loadChatBusy=false,loadChatAgain=false;
+async function loadChat(){if(!room||!db||document.hidden)return;if(loadChatBusy){loadChatAgain=true;return}loadChatBusy=true;
+ try{await loadChatInner()}catch(e){}finally{loadChatBusy=false;if(loadChatAgain){loadChatAgain=false;setTimeout(loadChat,60)}}}
+async function loadChatInner(){if(!room||!db)return;const rid=room.id,gen=chatGen;ensureChatRealtime(rid);
+ if(typeof fetchRoomAdmins==='function')fetchRoomAdmins(false).then(_ach=>{if(_ach&&room&&String(room.id)===String(rid)&&typeof renderSeats==='function')renderSeats()}).catch(()=>{});
+ if(typeof fetchSeatLocks==='function')fetchSeatLocks(false).catch(()=>{});
+ await initChatBaseline(rid);if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;
+ const {data}=await db.from('messages').select('id,room_id,profile_id,name,text').eq('room_id',rid).gt('id',Math.max(lastMsg,chatClearedThrough(rid))).order('id').limit(40);if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;await fetchProfiles((data||[]).map(m=>m.profile_id).filter(Boolean));if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;
  const _chatBox=document.getElementById('chat'),_stick=chatNearBottom(_chatBox);for(const m of (data||[])){lastMsg=Math.max(lastMsg,m.id);if(m.name==='__SH_EMOJI__'){try{const ev=JSON.parse(m.text);if(String(m.profile_id)!==String(me.id))showLiveEmoji(m.profile_id,ev.emoji,ev.at)}catch(e){}continue}if(m.name==='__SH_GIFT__'){try{const gv=JSON.parse(m.text);if(typeof recordGiftEvent==='function')recordGiftEvent(gv,m);if(String(m.profile_id)!==String(me.id)&&Date.now()-(gv.at||0)<30000&&typeof showGiftAnimation==='function'&&!(typeof isGameOpen==='function'&&isGameOpen()))showGiftAnimation([gv.icon,gv.name,gv.price],gv.qty||1,gv.to||'All',gv.sender||'SH User')}catch(e){}continue}if(m.name==='__SH_SEATDOWN__'){try{const ev=JSON.parse(m.text);if(moderationSenderOk(m.profile_id,ev.pid)){if(me&&String(ev.pid)===String(me.id)){wantSeatNo=null;await leaveSeat();
      const _sdMsg='⬇ You were removed from the seat by '+(String(m.profile_id)===String(room.owner_id)?'the room owner':'a Room Admin')+'. You can sit again on a free seat.';
      if(typeof isGameOpen==='function'&&isGameOpen())gameNotice(_sdMsg);else toast(_sdMsg)}else refreshSeats()}}catch(e){}continue}if(m.name==='__SH_KICK__'){try{const ev=JSON.parse(m.text);const _senderOk=ev.blocked||!ev.until?String(m.profile_id)===String(room.owner_id):moderationSenderOk(m.profile_id,ev.pid);if(_senderOk&&me&&String(ev.pid)===String(me.id)&&String(m.profile_id)!==String(me.id)){extra.kicked=extra.kicked||{};if(ev.until&&ev.until>Date.now()){
@@ -3511,7 +3570,7 @@ async function roomSay(text){if(!room)return;const c=document.getElementById('ch
   loadChat();setTimeout(loadChat,900);
  }catch(e){if(pend&&pend.isConnected){pend.classList.remove('pending');pend.classList.add('failed');let sd=pend.querySelector('.sending');if(!sd){sd=document.createElement('span');sd.className='sending';(pend.querySelector('.chatText')||pend).appendChild(sd)}sd.textContent='⚠️ Not sent — check your internet and send again'}chatScrollBottom(true)}}
 let pendingCommentPhoto='';
-function chatPhotoHtml(pid,name,av,img,cap,sending){return chatPersonHtml(pid,name,av)+`<img class="chatPhoto" src="${img}" alt="Photo" onclick="viewChatPhoto(this.src)">`+(cap?`<span class="chatText chatPhotoCap">${esc(cap)}</span>`:'')}
+function chatPhotoHtml(pid,name,av,img,cap,sending){return chatPersonHtml(pid,name,av)+`<img class="chatPhoto" loading="lazy" src="${img}" alt="Photo" onclick="viewChatPhoto(this.src)">`+(cap?`<span class="chatText chatPhotoCap">${esc(cap)}</span>`:'')}
 function viewChatPhoto(src){openModal('<h3>🖼️ Photo</h3><div style="text-align:center"><img src="'+src+'" style="max-width:100%;max-height:65dvh;border-radius:14px"></div>')}
 function openCommentPhoto(){const bar=document.getElementById('commentBarBottom');if(bar)bar.hidden=false;
  const i=document.getElementById('commentInput');if(i)i.blur();
@@ -3691,7 +3750,7 @@ async function fetchRoomAdmins(force){if(!db||!room)return false;const rid=room.
  if(roomAdminFetchPromise)return roomAdminFetchPromise;
  if(!force&&now-(roomAdminFetchAt[rid]||0)<12000)return false;roomAdminFetchAt[rid]=now;
  roomAdminFetchPromise=(async()=>{try{
-  const q=await db.from('messages').select('id,profile_id,text').eq('room_id',rid).eq('name','__SH_ROOMADMIN__').order('id',{ascending:false}).limit(1000);
+  const q=await db.from('messages').select('id,profile_id,text').eq('room_id',rid).eq('name','__SH_ROOMADMIN__').order('id',{ascending:false}).limit(30);
   let changed=false;(q.data||[]).slice().reverse().forEach(m=>{if(String(m.profile_id)!==String(ownerId))return;try{if(applyRoomAdminEvent(rid,JSON.parse(m.text)))changed=true}catch(e){}});
   // Offline-e deya/kata admin ekhono server-e jayni — local list-e firiye
   // rakho, tarpor pathiye dao. Server-er purono snapshot jeno seta na muche.
@@ -3962,11 +4021,11 @@ function recordGamePlay(amount,game,betId){amount=Math.floor(Number(amount)||0);
  return true}
 let invitePolling=false;
 let _invCursor=0;async function pollInvite(){if(!db||!me||invitePolling||document.hidden)return;invitePolling=true;
- try{await flushInvitePending();
-  let _q=db.from('messages').select('id,profile_id,text').eq('name','__SH_INVITE__');if(_invCursor)_q=_q.gt('id',_invCursor);const q=await _q.order('id',{ascending:false}).limit(_invCursor?100:500);(q.data||[]).forEach(m=>{_invCursor=Math.max(_invCursor,Number(m.id)||0)});
+ try{await flushInvitePending();if(!_invCursor)_invCursor=shCursor('invite');
+  const _invAsc=!!_invCursor;let _q=db.from('messages').select('id,profile_id,text').eq('name','__SH_INVITE__');if(_invCursor)_q=_q.gt('id',_invCursor);const q=await _q.order('id',{ascending:!!_invCursor}).limit(_invCursor?50:200);(q.data||[]).forEach(m=>{_invCursor=Math.max(_invCursor,Number(m.id)||0)});shSetCursor('invite',_invCursor);
   if(q.error||!q.data){invitePolling=false;return}
   const w=inviteWallet();let changed=false,credit=0;
-  q.data.slice().reverse().forEach(m=>{let ev=null;try{ev=JSON.parse(m.text)}catch(e){return}
+  (_invAsc?q.data:q.data.slice().reverse()).forEach(m=>{let ev=null;try{ev=JSON.parse(m.text)}catch(e){return}
    if(!ev||ev.inviterId==null||ev.inviteeId==null||!ev.eventId)return;
    /* Reinstall hole nijer inviter server theke fire asbe, commission bondho hobe na */
    if(String(ev.inviteeId)===String(me.id)&&String(ev.inviterId)!==String(me.id)&&myInviterId()==null){
@@ -4533,12 +4592,12 @@ function recordGiftEvent(gv,m){if(!gv||!me)return false;
      (gv.icon||'🎁')+' '+(gv.name||'Gift')+' x'+(gv.qty||1)+' · Wallet-e 💎 '+fmt(total)+' Diamonds added · Now 💎 '+fmt(w.balance));
    if(typeof refreshWalletUi==='function')refreshWalletUi();renderMe()}}
  return changed}
-async function fetchRoomContrib(rid){if(!db||!rid)return false;let changed=false;const senderIds=[];
- try{const q=await db.from('messages').select('id,room_id,profile_id,text').eq('name','__SH_GIFT__').eq('room_id',rid).order('id',{ascending:false}).limit(500);
+let _contribBusy=false,_contribAt={};async function fetchRoomContrib(rid){if(!db||!rid||_contribBusy)return false;if(Date.now()-(_contribAt[rid]||0)<30000)return false;_contribAt[rid]=Date.now();_contribBusy=true;let changed=false;const senderIds=[];
+ try{const q=await db.from('messages').select('id,room_id,profile_id,text').eq('name','__SH_GIFT__').eq('room_id',rid).order('id',{ascending:false}).limit(300);
   (q.data||[]).slice().reverse().forEach(m=>{try{const gv=JSON.parse(m.text);const sid=gv.senderId||m.profile_id;if(sid!=null)senderIds.push(sid);
    if(recordGiftEvent(gv,m))changed=true}catch(e){}})}catch(e){}
  if(senderIds.length&&typeof fetchProfiles==='function'){try{if(await fetchProfiles(senderIds,true))changed=true}catch(e){}}
- if(changed){updateContribLabel();refreshContributionModal();if(room&&String(room.id)===String(rid))renderRocket()}return changed}
+ _contribBusy=false;if(changed){updateContribLabel();refreshContributionModal();if(room&&String(room.id)===String(rid))renderRocket()}return changed}
 let giftPolling=false,lastGiftMsgId=0,roomGiftPolling=false;
 /* Room-e gift korlei sathe sathe cup-e jog: room-er gift event
    alada kore druto check hoy (voice/room timer-e hat na). Sender-er
@@ -4546,8 +4605,8 @@ let giftPolling=false,lastGiftMsgId=0,roomGiftPolling=false;
 async function pollRoomGiftsFast(){if(roomGiftPolling||!db||!me||!room||document.hidden)return;
  const rid=room.id;roomGiftPolling=true;
  try{let q=db.from('messages').select('id,room_id,profile_id,text').eq('name','__SH_GIFT__').eq('room_id',rid);
-  q=lastGiftMsgId?q.gt('id',lastGiftMsgId).order('id',{ascending:true}).limit(50)
-                 :q.order('id',{ascending:false}).limit(50);
+  q=lastGiftMsgId?q.gt('id',lastGiftMsgId).order('id',{ascending:true}).limit(30)
+                 :q.order('id',{ascending:false}).limit(30);
   const r=await q;const rows=(r.data||[]).slice();
   if(!lastGiftMsgId)rows.reverse();
   let changed=false;
@@ -4559,10 +4618,10 @@ async function pollRoomGiftsFast(){if(roomGiftPolling||!db||!me||!room||document
   if(changed){updateContribLabel();refreshContributionModal();
    if(room&&String(room.id)===String(rid))renderRocket()}}catch(e){}
  roomGiftPolling=false}
-setInterval(()=>{if(room&&me&&!document.hidden)pollRoomGiftsFast()},1200);
+let _giftTick=0;setInterval(()=>{if(room&&me&&!document.hidden&&!(shSlow()&&(++_giftTick%2)))pollRoomGiftsFast()},1200);
 let _gwCursor=0;async function pollGiftWallet(){if(!db||!me||giftPolling||document.hidden)return;giftPolling=true;
- try{let _q=db.from('messages').select('id,room_id,profile_id,text').in('name',['__SH_GIFT__','__SH_DIAMOND__']);if(_gwCursor)_q=_q.gt('id',_gwCursor);const q=await _q.order('id',{ascending:false}).limit(_gwCursor?100:300);(q.data||[]).forEach(m=>{_gwCursor=Math.max(_gwCursor,Number(m.id)||0)});
-  (q.data||[]).slice().reverse().forEach(m=>{try{const gv=JSON.parse(m.text);
+ try{if(!_gwCursor)_gwCursor=shCursor('giftw');const _gwAsc=!!_gwCursor;let _q=db.from('messages').select('id,room_id,profile_id,text').in('name',['__SH_GIFT__','__SH_DIAMOND__']);if(_gwCursor)_q=_q.gt('id',_gwCursor);const q=await _q.order('id',{ascending:_gwAsc}).limit(_gwCursor?50:150);(q.data||[]).forEach(m=>{_gwCursor=Math.max(_gwCursor,Number(m.id)||0)});shSetCursor('giftw',_gwCursor);
+  (_gwAsc?(q.data||[]):(q.data||[]).slice().reverse()).forEach(m=>{try{const gv=JSON.parse(m.text);
    if(m.name==='__SH_GIFT__')recordGiftEvent(gv,m);
    else if(gv&&String(gv.userId)===String(me.id)&&gv.eventId){const w=myDiamondWallet();
     if(!w.seen.includes(gv.eventId)){w.seen.push(gv.eventId);
@@ -4794,9 +4853,9 @@ async function publishGreedyBet(ev){if(!db||!me)return;
   await db.from('messages').insert({room_id:rid,profile_id:me.id,name:'__SH_GREEDY_BET__',text:JSON.stringify(ev)})}catch(e){}}
 async function fetchGreedyBets(round){if(!db||greedyBetEvents.fetching)return;
  if(greedyBetEvents.round!==round)greedyBetEvents={round,map:{},fetchAt:0,fetching:false};
- if(Date.now()-greedyBetEvents.fetchAt<1800)return;
+ if(Date.now()-greedyBetEvents.fetchAt<(shSlow()?5000:3000))return;
  greedyBetEvents.fetching=true;greedyBetEvents.fetchAt=Date.now();let changed=false;
- try{const q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_GREEDY_BET__').order('id',{ascending:false}).limit(300);
+ try{const q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_GREEDY_BET__').ilike('text','%"round":'+Number(round)+',%').order('id',{ascending:false}).limit(120);
   (q.data||[]).forEach(m=>{try{const ev=JSON.parse(m.text);
    if(ev&&ev.betId&&Number(ev.round)===Number(round)&&!greedyBetEvents.map[ev.betId]){
     if(ev.userId==null)ev.userId=m.profile_id;greedyBetEvents.map[ev.betId]=ev;changed=true;
@@ -4990,9 +5049,9 @@ async function publishCrazyBet(ev){if(!db||!me)return;
   await db.from('messages').insert({room_id:rid,profile_id:me.id,name:'__SH_CRAZY_BET__',text:JSON.stringify(ev)})}catch(e){}}
 async function fetchCrazyBets(round){if(!db||crazyBetEvents.fetching)return;
  if(crazyBetEvents.round!==round)crazyBetEvents={round,map:{},fetchAt:0,fetching:false};
- if(Date.now()-crazyBetEvents.fetchAt<1800)return;
+ if(Date.now()-crazyBetEvents.fetchAt<(shSlow()?5000:3000))return;
  crazyBetEvents.fetching=true;crazyBetEvents.fetchAt=Date.now();let changed=false;
- try{const q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_CRAZY_BET__').order('id',{ascending:false}).limit(300);
+ try{const q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_CRAZY_BET__').ilike('text','%"round":'+Number(round)+',%').order('id',{ascending:false}).limit(120);
   (q.data||[]).forEach(m=>{try{const ev=JSON.parse(m.text);
    if(ev&&ev.betId&&Number(ev.round)===Number(round)&&!crazyBetEvents.map[ev.betId]){
     if(ev.userId==null)ev.userId=m.profile_id;crazyBetEvents.map[ev.betId]=ev;changed=true;
@@ -5527,9 +5586,9 @@ async function publishCrashEvent(ev){if(!db||!me)return;
  try{const rid=(room&&room.id)||(typeof rechargeRoomId==='function'?await rechargeRoomId():null);if(!rid)return;
   ev.roomId=rid;await db.from('messages').insert({room_id:rid,profile_id:me.id,name:ev.type==='collect'?'__SH_CRASH_COLLECT__':'__SH_CRASH_BET__',text:JSON.stringify(ev)})}catch(e){}}
 async function fetchCrashBets(force){if(!db||crashBetEvents.fetching)return;
- if(!force&&Date.now()-crashBetEvents.fetchAt<2500)return;
+ if(!force&&Date.now()-crashBetEvents.fetchAt<(shSlow()?6000:4000))return;
  crashBetEvents.fetching=true;crashBetEvents.fetchAt=Date.now();let changed=false;
- try{const q=await db.from('messages').select('id,profile_id,text').in('name',['__SH_CRASH_BET__','__SH_CRASH_COLLECT__']).order('id',{ascending:false}).limit(200);
+ try{const q=await db.from('messages').select('id,profile_id,text').in('name',['__SH_CRASH_BET__','__SH_CRASH_COLLECT__']).order('id',{ascending:false}).limit(80);
   (q.data||[]).forEach(m=>{try{const ev=JSON.parse(m.text);
    if(ev&&ev.betId&&Date.now()-Number(ev.at||0)<45000&&!crashBetEvents.map[ev.betId]){
     if(ev.userId==null)ev.userId=m.profile_id;crashBetEvents.map[ev.betId]=ev;changed=true;
@@ -5686,10 +5745,10 @@ async function insertRechargeEvent(req){if(!db)return false;const rid=await rech
  const r=await db.from('messages').insert({room_id:rid,profile_id:me.id,name:'__SH_RECHARGE__',text:JSON.stringify(req)});
  return !r.error}
 async function refreshRechargeRequests(force){const now=Date.now();
- if(rechargeFetching||(!force&&now-rechargeLastFetch<8000))return rechargeAll;
+ if(rechargeFetching||(!force&&now-rechargeLastFetch<(shSlow()?60000:30000)))return rechargeAll;
  rechargeFetching=true;rechargeLastFetch=now;
  const map={};(extra.rechargeRequests||[]).forEach(r=>{if(r&&r.reqId)map[r.reqId]=r});
- if(db){try{const q=await db.from('messages').select('id,text').eq('name','__SH_RECHARGE__').order('id',{ascending:true}).limit(500);
+ if(db){try{const q=await db.from('messages').select('id,text').eq('name','__SH_RECHARGE__').order('id',{ascending:false}).limit(200);
   (q.data||[]).forEach(m=>{try{const r=JSON.parse(m.text);if(r&&r.reqId)map[r.reqId]=Object.assign({},map[r.reqId]||{},r)}catch(e){}})}catch(e){}}
  rechargeAll=Object.values(map).sort((a,b)=>(b.at||0)-(a.at||0));
  extra.rechargeRequests=rechargeAll.filter(r=>me&&String(r.userId)===String(me.id)).slice(0,100);
@@ -5800,7 +5859,7 @@ async function openRanking(tab='gift'){if(tab==='family')return openFamilyRankin
  <div class="event">👑 TOP 1 Poster<br><b>${esc(me.name)}</b></div>${rows||'<p>No ranking yet.</p>'}`)}
 // ===== Family system: create/logo/members/join/leader/co-leader/notification/support =====
 // Server sync: __SH_FAMILY__ event diye (follow/profile-er motoi), sob phone-e ek-i family dekhabe.
-let famState={families:{},loaded:false},famFetching=false,famFetchAt=0,famLogoDraft='',famQuery='',famConfirm={};
+let famState={families:{},loaded:false},famFetching=false,famFetchAt=0,famCursor=0,famLogoDraft='',famQuery='',famConfirm={};
 function famMembers(f){return Object.values((f&&f.members)||{})}
 function famMemberCount(f){return famMembers(f).length}
 function famSupportTotal(f){return ((f&&f.support)||[]).reduce((s,x)=>s+Number(x.coins||0),0)}
@@ -5862,11 +5921,15 @@ async function publishFamilyEvent(ev){applyFamEvent(ev);famAfterChange();
   if(r.error)throw r.error;return true}
  catch(e){extra.familyPending=Array.isArray(extra.familyPending)?extra.familyPending:[];extra.familyPending.push(ev);saveExtra();return false}}
 async function syncFamily(force){if(!db||!me||famFetching)return false;
- if(!force&&Date.now()-famFetchAt<10000)return false;famFetching=true;famFetchAt=Date.now();
+ if(!force&&Date.now()-famFetchAt<(shSlow()?120000:60000))return false;famFetching=true;famFetchAt=Date.now();
  try{if(extra.famPlayPending&&Number(extra.famPlayPending.coins)>0)await famFlushPlay()}catch(e){}
- try{const q=await db.from('messages').select('id,text').eq('name','__SH_FAMILY__').order('id',{ascending:false}).limit(1000);
-  const rows=(q.data||[]).slice().reverse();
-  famState.families={};rows.forEach(m=>{try{applyFamEvent(JSON.parse(m.text))}catch(e){}});
+ try{if(!famCursor)famCursor=shCursor('family');const _famAsc=!!(famCursor&&famState.loaded);
+  let _fq2=db.from('messages').select('id,text').eq('name','__SH_FAMILY__');if(_famAsc)_fq2=_fq2.gt('id',famCursor);
+  const q=await _fq2.order('id',{ascending:_famAsc}).limit(_famAsc?100:800);
+  (q.data||[]).forEach(m=>{famCursor=Math.max(famCursor,Number(m.id)||0)});shSetCursor('family',famCursor);
+  const rows=_famAsc?(q.data||[]):(q.data||[]).slice().reverse();
+  if(!_famAsc)famState.families={};
+  for(let _fi=0;_fi<rows.length;_fi++){try{applyFamEvent(JSON.parse(rows[_fi].text))}catch(e){}if(_fi%100===99)await shYield()}
   famState.loaded=true;
   const pend=Array.isArray(extra.familyPending)?extra.familyPending.slice():[];extra.familyPending=[];
   for(const ev of pend){applyFamEvent(ev);
@@ -6198,9 +6261,9 @@ function privateChat(name){
  setTimeout(()=>{const i=document.getElementById('pcInput');if(i)i.focus({preventScroll:true})},80)}
 let pmFetching=false,pmLastFetch=0;
 async function fetchPrivateMessages(force){if(!db||!me||pmFetching||(!force&&Date.now()-pmLastFetch<3500))return;pmFetching=true;pmLastFetch=Date.now();let added=false;const incoming=[];
- try{let _q=db.from('messages').select('id,text').eq('name','__SH_PM__');if(window._pmCursor)_q=_q.gt('id',window._pmCursor);const q=await _q.order('id',{ascending:true}).limit(window._pmCursor?100:500);(q.data||[]).forEach(m=>{window._pmCursor=Math.max(window._pmCursor||0,Number(m.id)||0)});
+ try{if(!window._pmCursor)window._pmCursor=shCursor('pm');window._pmAsc=!!window._pmCursor;let _q=db.from('messages').select('id,text').eq('name','__SH_PM__');if(window._pmCursor)_q=_q.gt('id',window._pmCursor);const q=await _q.order('id',{ascending:!!window._pmCursor}).limit(window._pmCursor?50:200);(q.data||[]).forEach(m=>{window._pmCursor=Math.max(window._pmCursor||0,Number(m.id)||0)});shSetCursor('pm',window._pmCursor);
   const myDisplay=String(100000+Number(me.id||0));
-  (q.data||[]).forEach(m=>{try{const r=JSON.parse(m.text);if(!r||!r.pmId)return;
+  (window._pmAsc?(q.data||[]):(q.data||[]).slice().reverse()).forEach(m=>{try{const r=JSON.parse(m.text);if(!r||!r.pmId)return;
    const mine=String(r.fromDisplay)===myDisplay,toMe=String(r.toId)===myDisplay;if(!mine&&!toMe)return;
    const key=mine?r.toName+' (ID '+r.toId+')':r.fromName+' (ID '+r.fromDisplay+')';
    extra.privateChats[key]=extra.privateChats[key]||[];
@@ -6294,13 +6357,14 @@ function applyAdminConfig(cfg){if(!cfg)return false;const cv=Number(cfg.v||0),ca
  if(extra.updateNotice)toast(extra.updateNotice);
  if(me&&(extra.bannedUsers||[]).map(String).includes(String(me.id)))toast('Your account has been disabled by Admin.');
  return true}
-async function pollAdminConfig(){if(!db)return false;const cfgs=[];
+let _pacBusy=false,_pacAt=0;async function pollAdminConfig(){if(!db||_pacBusy)return false;if(Date.now()-_pacAt<(shSlow()?60000:20000))return false;_pacBusy=true;_pacAt=Date.now();try{return await pollAdminConfigInner()}finally{_pacBusy=false}}
+async function pollAdminConfigInner(){if(!db)return false;const cfgs=[];
  try{const q=await db.from('app_config').select('config').eq('id',1).maybeSingle();
   if(q.data&&q.data.config)cfgs.push(q.data.config)}catch(e){}
  let msgRows=[];try{const q=await db.from('messages').select('text').eq('name','__SH_ADMIN__').order('id',{ascending:false}).limit(3);
-  if(!q.error&&q.data)msgRows=q.data}catch(e){}
- if(msgRows.length){msgRows.forEach(m=>{try{cfgs.push(JSON.parse(m.text))}catch(e){}})}
- else{try{const r=await fetch(SUPABASE_URL+'/rest/v1/messages?select=text&name=eq.__SH_ADMIN__&order=id.desc&limit=3',{headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY}});
+  if(!q.error&&q.data)msgRows=q.data;else throw new Error('adminmsg')}catch(e){msgRows=null}
+ if(msgRows&&msgRows.length){msgRows.forEach(m=>{try{cfgs.push(JSON.parse(m.text))}catch(e){}})}
+ else if(msgRows===null){try{const r=await fetch(SUPABASE_URL+'/rest/v1/messages?select=text&name=eq.__SH_ADMIN__&order=id.desc&limit=3',{headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY}});
   if(r.ok){const rows=await r.json();(rows||[]).forEach(m=>{try{cfgs.push(JSON.parse(m.text))}catch(e){}})}}catch(e){}}
  cfgs.sort((a,b)=>(Number(a.at||0)-Number(b.at||0))||(Number(a.v||0)-Number(b.v||0)));
  let changed=false;for(const cfg of cfgs){if(applyAdminConfig(cfg))changed=true}
@@ -6347,18 +6411,35 @@ async function applyGrant(g){if(!g||!me||String(g.toId)!==String(me.id))return;
   if(it&&(it.cat==='Vehicle'||it.cat==='Entry'||it.cat==='Frame')&&typeof showEntryAnimation==='function')showEntryAnimation(it);
   renderMe();queueGrant(g.icon||(it&&it.icon)||'🎁','Admin sent '+(g.item)+'! 🎁🎉',(g.cat||(it&&it.cat)||'Gift')+' · Added to My Items and auto-used')}}
 let _grCursor=0;async function pollGrants(){if(!db||!me||document.hidden)return;try{
- let _q=db.from('messages').select('id,text').eq('name','__SH_GRANT__');if(_grCursor)_q=_q.gt('id',_grCursor);const q=await _q.order('id',{ascending:false}).limit(_grCursor?30:60);(q.data||[]).forEach(m=>{_grCursor=Math.max(_grCursor,Number(m.id)||0)});
+ if(!_grCursor)_grCursor=shCursor('grant');const _grAsc=!!_grCursor;let _q=db.from('messages').select('id,text').eq('name','__SH_GRANT__');if(_grCursor)_q=_q.gt('id',_grCursor);const q=await _q.order('id',{ascending:_grAsc}).limit(_grCursor?30:60);(q.data||[]).forEach(m=>{_grCursor=Math.max(_grCursor,Number(m.id)||0)});shSetCursor('grant',_grCursor);
  if(q.error||!q.data)return;
  let seen=[];try{seen=JSON.parse(localStorage.getItem('shg_seen_grants')||'[]')}catch(e){}
  const fresh=[];let latestSvip=null;
- q.data.slice().reverse().forEach(m=>{try{const g=JSON.parse(m.text);
+ (_grAsc?q.data:q.data.slice().reverse()).forEach(m=>{try{const g=JSON.parse(m.text);
   if(g&&String(g.toId)===String(me.id)&&g.type==='svip'&&Number(g.at||0)>Number(extra.svipGrantAt||0))latestSvip=g;
   if(g&&g.grantId&&String(g.toId)===String(me.id)&&!seen.includes(g.grantId)){seen.push(g.grantId);fresh.push(g)}}catch(e){}});
  if(latestSvip&&!fresh.includes(latestSvip)){extra.svip=Math.max(0,Math.min(9,Number(latestSvip.svip)||0));extra.svipGrants=extra.svipGrants||{};extra.svipGrants[me.id]=extra.svip;extra.svipGrantAt=Number(latestSvip.at||Date.now());saveExtra();if(latestSvip.bundle&&extra.svip)applyBundleItems(latestSvip.bundle.items);renderMe();if(room)renderSeats()}
  if(fresh.length){localStorage.setItem('shg_seen_grants',JSON.stringify(seen.slice(-300)));
   for(const g of fresh)await applyGrant(g)}}catch(e){}}
-function startAdminSync(){pollAdminConfig();refreshRechargeRequests();refreshMyCoins();pollGrants();if(grantTimer)clearInterval(grantTimer);let _syncStep=0;let _syncTick=0;grantTimer=setInterval(()=>{if(document.hidden)return;if(window.__SH_ULITE&&(++_syncTick%2))return;_syncStep=(_syncStep+1)%4;if(_syncStep===0)pollGrants();else if(_syncStep===1){if(typeof pollGiftWallet==='function')pollGiftWallet()}else if(_syncStep===2){if(typeof fetchPrivateMessages==='function')fetchPrivateMessages()}else if(typeof pollInvite==='function')pollInvite()},2500);if(typeof fetchPrivateMessages==='function')fetchPrivateMessages(true);if(typeof pollGiftWallet==='function')pollGiftWallet();if(typeof pollInvite==='function')pollInvite();if(adminSyncTimer)clearInterval(adminSyncTimer);
- adminSyncTimer=setInterval(()=>{if(document.hidden)return;pollAdminConfig();refreshRechargeRequests();refreshMyCoins();refreshSellerProfiles();syncMyProfileFromServer()},45000)}
+function startAdminSync(){
+ /* Login-e sob poll ekshathe na: stagger kore chalao, slow net-e aro faka */
+ const _stag=shSlow()?2500:1200;
+ setTimeout(()=>{if(!document.hidden)pollGrants()},0);
+ setTimeout(()=>{if(!document.hidden&&typeof fetchPrivateMessages==='function')fetchPrivateMessages(true)},_stag);
+ setTimeout(()=>{if(!document.hidden&&typeof pollGiftWallet==='function')pollGiftWallet()},_stag*2);
+ setTimeout(()=>{if(!document.hidden&&typeof pollInvite==='function')pollInvite()},_stag*3);
+ setTimeout(()=>{if(!document.hidden){pollAdminConfig();refreshMyCoins()}},_stag*4);
+ if(grantTimer)clearInterval(grantTimer);let _syncStep=0;
+ grantTimer=setInterval(()=>{if(document.hidden||!navigator.onLine)return;_syncStep=(_syncStep+1)%4;
+  if(_syncStep===0)pollGrants();else if(_syncStep===1){if(typeof pollGiftWallet==='function')pollGiftWallet()}
+  else if(_syncStep===2){if(typeof fetchPrivateMessages==='function')fetchPrivateMessages()}
+  else if(typeof pollInvite==='function')pollInvite()},shSlow()?6000:3500);
+ if(adminSyncTimer)clearInterval(adminSyncTimer);
+ let _admTick=0;
+ adminSyncTimer=setInterval(()=>{if(document.hidden||!navigator.onLine)return;_admTick++;
+  if(_admTick%2===0)pollAdminConfig();
+  else{refreshMyCoins();setTimeout(()=>{if(!document.hidden)refreshSellerProfiles()},1500);
+   setTimeout(()=>{if(!document.hidden)syncMyProfileFromServer()},3000)}},45000)}
 // ####################################################################
 // VOICE FREEZE (2026-12-19 21:36, user nije voice fix chaise bole
 // ei ekbar-i bodlano holo): ekhon theke niche-r voice block
@@ -6749,11 +6830,11 @@ function playRelayChunk(p){try{
 // ################ VOICE FREEZE END - uporer block bodlano jabe na ################
 // Event carousel + init
 let evi=0;
-setInterval(()=>{if(document.hidden||window.__SH_ULITE)return;const ev=eventList().filter(e=>e.live!==false);if(!ev.length)return;
+setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET)return;const ev=eventList().filter(e=>e.live!==false);if(!ev.length)return;
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},4000);
-const SH_BUILD='2026-12-20-family-weekly-reward-no-text-select';
+const SH_BUILD='2026-12-20-slow-net-lakh-optimize';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
@@ -6762,7 +6843,7 @@ try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
  localStorage.removeItem('shg_buildcheck_at');
  let _bcLast=0,_bcBusy=false;
  const _bcRun=()=>{
-  if(_bcBusy||Date.now()-_bcLast<180000)return;
+  if(_bcBusy||window.__SH_SLOWNET||Date.now()-_bcLast<600000)return;
   const _qs=new URLSearchParams(location.search);
   if(_qs.has('code')||location.hash.includes('access_token'))return;
   if(typeof room!=='undefined'&&room)return;
@@ -6776,7 +6857,7 @@ try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
    try{localStorage.setItem('shg_upd_try',JSON.stringify({b:m[1],n:tr.b===m[1]?(tr.n||0)+1:1,at:Date.now()}))}catch(e){}
    const q=new URLSearchParams(location.search);q.delete('buildcheck');q.set('v',Date.now());
    location.replace(location.pathname+'?'+q.toString()+location.hash)};
-  fetch(location.pathname+'?buildcheck='+Date.now(),{cache:'no-store',headers:{Range:'bytes=-262144'}})
+  fetch(location.pathname+'?buildcheck='+Date.now(),{cache:'no-store',headers:{Range:'bytes=-131072'}})
    .then(r=>r.text()).then(t=>{if(/SH_BUILD='/.test(t))_go(t);
      else return fetch(location.pathname+'?buildcheck='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(_go)})
    .catch(()=>{_bcBusy=false})};
@@ -6805,6 +6886,14 @@ try{const _fxSweep=force=>{
  document.addEventListener('visibilitychange',()=>_fxSweep(document.hidden));
  window.addEventListener('pagehide',()=>_fxSweep(true));
 }catch(e){}
+try{let _wdLast=Date.now();setInterval(()=>{const _now=Date.now(),_gap=_now-_wdLast;_wdLast=_now;
+ if(document.hidden||_gap<3000)return;
+ /* Main thread 3s+ atke chilo (ANR risk): effect halka kore dao,
+    overlay clear koro, slow-net mode on koro. Voice-e hat nai. */
+ window.__SH_SLOWNET=1;document.documentElement.classList.add('sh-slow','sh-lite');
+ document.querySelectorAll('.giftOverlay,.rocketOverlay,#entryOverlay').forEach(el=>el.remove());
+ try{giftAnimQueue.length=0;giftAnimBusy=false;rocketLaunchQueue.length=0;rocketLaunchBusy=false}catch(e){}
+},1000)}catch(e){}
 applyLang();renderRememberedAccounts();
 if(!me&&(googleOAuthReturn||localStorage.getItem(SUPABASE_AUTH_KEY))){showRestoring(true);setTimeout(()=>showRestoring(false),9000)}
 showApp();checkGoogleSession();
@@ -6823,7 +6912,7 @@ window.addEventListener('focus',()=>{if(!me)checkGoogleSession()});
 window.addEventListener('pagehide',leaveSeatOnClose);
 window.addEventListener('beforeunload',()=>{leaveSeatOnClose();if(me){try{localStorage.setItem('shg_me',JSON.stringify(me))}catch(e){}}});
 if(me){if(!db)seedLocal();showApp();ensureOwnRoom();loadRooms();startAdminSync()}
-let _roomTick=0;setInterval(()=>{if(me&&!room&&!document.hidden&&!(window.__SH_ULITE&&(++_roomTick%2)))loadRooms()},20000);
+let _roomTick=0;setInterval(()=>{if(me&&!room&&!document.hidden&&navigator.onLine&&!((window.__SH_ULITE||window.__SH_SLOWNET)&&(++_roomTick%2)))loadRooms()},20000);
 
 // Android / browser Back button: step by step, never cut the app at once.
 // 1 dialog/overlay/banner -> 2 modal -> 3 chat/search -> 4 room Keep/Exit circles
@@ -7163,7 +7252,7 @@ updateInstallBar();setInterval(()=>{if(!document.hidden)updateInstallBar()},2000
  var ID_RE=/(?:\b(?:User\s+ID|Room\s+ID|Main\s+ID|ID|Id)\s*[:：]?\s*|🆔\s*)(1\d{5})\b/g;
  function skipEl(el){
   if(!el||el.nodeType!==1)return true;
-  if(el.closest('button,input,textarea,select,option,a,script,style,.idtap,.profId,.copyic,.famPill,#profileSetup,.giftOverlay,.entryOverlay,.rocketOverlay,#effect,[contenteditable="true"],[data-no-idtap]'))return true;
+  if(el.closest('button,input,textarea,select,option,a,script,style,.idtap,.profId,.copyic,.famPill,#profileSetup,#chat,#seats,.giftOverlay,.entryOverlay,.rocketOverlay,#effect,[contenteditable="true"],[data-no-idtap]'))return true;
   return false;
  }
  function wrapText(node){
@@ -7254,7 +7343,7 @@ updateInstallBar();setInterval(()=>{if(!document.hidden)updateInstallBar()},2000
   if(root.nodeType===3){var v=tr(root.nodeValue);if(v!==root.nodeValue)root.nodeValue=v;return}
   if(root.nodeType!==1)return;
   var tag=root.tagName;if(tag==='SCRIPT'||tag==='STYLE'||tag==='TEXTAREA')return;
-  if(root.closest&&root.closest('.giftOverlay,.entryOverlay,.rocketOverlay,#effect'))return;
+  if(root.closest&&root.closest('.giftOverlay,.entryOverlay,.rocketOverlay,#effect,#chat,#seats'))return;
   ['title','placeholder','aria-label'].forEach(function(a){var v=root.getAttribute&&root.getAttribute(a);if(v){var n=tr(v);if(n!==v)root.setAttribute(a,n)}});
   var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentElement;if(!p||p.tagName==='SCRIPT'||p.tagName==='STYLE'||p.tagName==='TEXTAREA')return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT}});
   var nodes=[];while(w.nextNode())nodes.push(w.currentNode);
@@ -7264,10 +7353,10 @@ updateInstallBar();setInterval(()=>{if(!document.hidden)updateInstallBar()},2000
  function start(){
   walk(document.body);
   var queue=[],timer=null;
-  function flush(){timer=null;var q=queue.splice(0,30);q.forEach(walk);if(queue.length&&!timer)timer=setTimeout(flush,60)}
+  function flush(){timer=null;var q=queue.splice(0,12);q.forEach(walk);if(queue.length&&!timer)timer=setTimeout(flush,90)}
   try{new MutationObserver(function(muts){
    muts.forEach(function(m){if(queue.length>200)return;if(m.type==='characterData')queue.push(m.target);else m.addedNodes.forEach(function(n){if(queue.length<=200)queue.push(n)})});
-   if(!timer)timer=setTimeout(flush,40);
+   if(!timer)timer=setTimeout(flush,150);
   }).observe(document.body,{childList:true,subtree:true,characterData:true})}catch(e){}
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
