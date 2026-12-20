@@ -2024,6 +2024,23 @@ html.sh-lite .giftParticle:nth-child(even),html.sh-lite .entrySpark:nth-child(ev
 .roomMemberRow b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .roomMemberRow small{color:#607d8b}
 .roomMemberRow .rmSeat{flex:0 0 auto;background:#e0f2f1;color:#00695c;font-weight:900;border-radius:99px;padding:4px 10px;font-size:12px}
+
+/* ===== Magic ball + owner seat white sheet (2026-12-20) ===== */
+#magicBallBtn{position:absolute;right:6px;top:74px;z-index:26;width:54px;height:62px;margin:0;padding:0;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#magicBallBtn .mbOrb{position:relative;display:block;width:46px;height:46px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff 0 6%,#f5d0fe 14%,#c084fc 34%,#7b2ff7 62%,#2b1055 100%);box-shadow:0 0 18px #a855f7cc,0 0 34px #7b2ff766,inset -8px -10px 18px #1e1b4bcc,inset 6px 8px 14px #ffffff88;animation:magicFloat 2.6s ease-in-out infinite}
+#magicBallBtn .mbOrb:before{content:"✦  ✧";position:absolute;inset:9px 0 auto;text-align:center;color:#fff;font-size:13px;text-shadow:0 0 8px #fff,0 0 14px #e879f9}
+#magicBallBtn .mbOrb:after{content:"";position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);width:30px;height:10px;background:linear-gradient(180deg,#4c1d95,#1e1b4b);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);filter:drop-shadow(0 3px 5px #000a)}
+@keyframes magicFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+#seatSheetWrap{position:fixed;inset:0;z-index:65;display:none;background:rgba(0,0,0,.45)}
+#seatSheetWrap.open{display:block}
+#seatSheet{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(430px,100%);background:#fff;color:#222;border-radius:18px 18px 0 0;padding:6px 0 calc(6px + env(safe-area-inset-bottom));box-shadow:0 -10px 34px #0009;animation:seatSheetUp .24s ease-out}
+@keyframes seatSheetUp{from{transform:translate(-50%,100%)}to{transform:translate(-50%,0)}}
+#seatSheet .ssRow{display:block;width:100%;margin:0;padding:16px 12px;border:0;background:#fff;color:#222;font-size:16.5px;line-height:1.25;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#seatSheet .ssRow:active{background:#f2f2f2}
+#seatSheet .ssCancel{color:#9a9a9a;border-top:8px solid #f2f2f2;margin-top:4px;padding-top:15px}
+#seatSheet .ssHead{display:flex;align-items:center;justify-content:center;gap:9px;padding:13px 12px 7px;font-size:17px;font-weight:800;color:#3b0764}
+#seatSheet .ssHead .mbMini{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff 0 7%,#f5d0fe 16%,#c084fc 38%,#7b2ff7 66%,#2b1055 100%);box-shadow:0 0 12px #a855f7aa,inset -5px -6px 10px #1e1b4bcc}
+@media(max-height:640px){#magicBallBtn{top:66px;transform:scale(.88);transform-origin:top right}#seatSheet .ssRow{padding:13px 12px;font-size:15.5px}}
 </style>
 <script>/* Lite mode detect: kom RAM/core ba data-saver hole heavy effect off */
 try{var _dm=navigator.deviceMemory||8,_hc=navigator.hardwareConcurrency||8,_sd=navigator.connection&&navigator.connection.saveData;
@@ -2105,7 +2122,7 @@ document.addEventListener('visibilitychange',function(){document.body&&document.
 <div id="announce"></div><button class="trophybtn" onclick="openContribution()">🏆 <span id="contrib">0</span> ›</button></div>
 <div class="topbtns"><button class="rtSettings" onclick="roomSettings()" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8.2A3.8 3.8 0 1 0 12 15.8 3.8 3.8 0 0 0 12 8.2Z" fill="#fff"/><path d="M19.4 13.5c.1-.5.1-1 0-1.5l2-1.6-2-3.4-2.4 1a8 8 0 0 0-1.3-.8L15.3 4h-4l-.4 2.6a8 8 0 0 0-1.3.8l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 1.5l-2 1.6 2 3.4 2.4-1c.4.3.8.6 1.3.8l.4 2.6h4l.4-2.6c.5-.2.9-.5 1.3-.8l2.4 1 2-3.4-2-1.6Z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/></svg></button><button class="rtShare" onclick="shareRoom()" title="Share" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.3 10.8 15.2 6.7M8.3 13.2l6.9 4.1" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/><circle cx="5.8" cy="12" r="3" fill="#fff"/><circle cx="18" cy="5.5" r="3" fill="#fff"/><circle cx="18" cy="18.5" r="3" fill="#fff"/><circle cx="5.8" cy="12" r="1.15" fill="#079b72"/><circle cx="18" cy="5.5" r="1.15" fill="#079b72"/><circle cx="18" cy="18.5" r="1.15" fill="#079b72"/></svg></button><button class="rtExit" onclick="confirmLeave()" title="Exit" aria-label="Exit"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M6.7 6.2a8 8 0 1 0 10.6 0" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></button></div></div>
 <p id="voiceNote"></p>
-<div class="roomside"><div class="sidebtn" onclick="openEvents()"><div class="evicon ev1" id="roomEventIcon">🎁</div>Event</div><div class="sidebtn" onclick="openLuckyBag()"><div class="evicon ev2">🧧</div>Lucky Bag</div><div class="sidebtn" onclick="rocketPanel()"><div class="evicon ev3">🚀</div>Rocket</div><div class="sidebtn" onclick="openContribution()"><div class="evicon ev4">🏆</div>Ranking</div></div><div id="roomCoverBanner"></div><div class="seats" id="seats"></div><div style="text-align:center"><span class="comemic">🎙️ Come on mic and chat together~</span></div>
+<button id="magicBallBtn" onclick="openMagicBall()" title="Magic Ball" aria-label="Magic Ball"><span class="mbOrb"></span></button><div class="roomside"><div class="sidebtn" onclick="openEvents()"><div class="evicon ev1" id="roomEventIcon">🎁</div>Event</div><div class="sidebtn" onclick="openLuckyBag()"><div class="evicon ev2">🧧</div>Lucky Bag</div><div class="sidebtn" onclick="rocketPanel()"><div class="evicon ev3">🚀</div>Rocket</div><div class="sidebtn" onclick="openContribution()"><div class="evicon ev4">🏆</div>Ranking</div></div><div id="roomCoverBanner"></div><div class="seats" id="seats"></div><div style="text-align:center"><span class="comemic">🎙️ Come on mic and chat together~</span></div>
 <div class="welcomebox">Welcome to SH-Group! Please respect each other and talk politely. Abusing, third-party advertising, fake official information and politically sensitive topics are strictly prohibited. Please report if you find these situations.</div><div class="announceWrap"><div class="announcebox" id="announceBox" onclick="toggleAnnouncement(event)" title="Announcement"><div class="announceHead"><span>Announcement</span><span class="editpen" onclick="event.stopPropagation();editAnnouncement()">✎</span><span class="announceToggle">⌃</span></div><div id="roomAnnounce2"></div></div></div>
 <div id="chat"></div>
 <div id="roomEventMarquee" aria-label="Events"><div class="rgmTrack"><div class="rgmItem" onclick="openEvents()"><span>🎁</span><small>Event</small></div><div class="rgmItem" onclick="openLuckyBag()"><span>🧧</span><small>Lucky Bag</small></div><div class="rgmItem" onclick="openContribution()"><span>🏆</span><small>Ranking</small></div><div class="rgmItem" onclick="openEvents()"><span>🎉</span><small>Events</small></div><div class="rgmItem" onclick="openEvents()"><span>🎁</span><small>Event</small></div><div class="rgmItem" onclick="openLuckyBag()"><span>🧧</span><small>Lucky Bag</small></div><div class="rgmItem" onclick="openContribution()"><span>🏆</span><small>Ranking</small></div><div class="rgmItem" onclick="openEvents()"><span>🎉</span><small>Events</small></div></div></div>
@@ -2139,7 +2156,7 @@ document.addEventListener('visibilitychange',function(){document.body&&document.
 </section>
 
 <div id="restoringLogin" aria-live="polite"><div class="box"><div class="spin">🎙️</div><b>Signing in with Previous Gmail…</b><p>Please wait, restoring your old ID and profile.</p></div></div>
-<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet" id="sheet"></div></div>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet" id="sheet"></div></div><div id="seatSheetWrap" onclick="if(event.target===this)closeSeatSheet()"><div id="seatSheet"></div></div>
 <div id="effect" onclick="this.style.display='none'"></div>
 <div id="roomFloat" role="button" tabindex="0" aria-label="Back to Room" title="Tap: back to room · Drag: move anywhere">🎙️</div>
 <div id="audios"></div>
@@ -2913,6 +2930,8 @@ let lastSeatHtml='';function renderSeats(){let h='';const total=seatTotal();
  seats.forEach(x=>{if(Number(speakingLevels[x.profile_id]||0)>0.08)setSpeaking(x.profile_id,speakingLevels[x.profile_id])})}
 async function tapSeat(no){const s=seats.find(x=>x.seat_no===no);
  if(s){seatProfile(s);return}
+ if(isOwner()&&Number(no)>0&&seatMenuBypass!==no){openSeatSheet(no);return}
+ if(seatMenuBypass===no)seatMenuBypass=null;
  if(Number(no)===0&&!isOwner())return;
  const locked=(extra.lockedSeats[room.id]||[]).includes(no);
  if(locked&&!isRoomAdmin())return;
@@ -2941,6 +2960,53 @@ async function autoSeat(reseat){if(!room||!me||mySeat)return false;const now=Dat
  else{seats=seats.filter(x=>x.profile_id!==me.id);seats.push({id:Date.now(),room_id:room.id,profile_id:me.id,seat_no:no,muted:false});mySeat=seats[seats.length-1]}
  newVoiceSession();syncPeers();pollSignals();refreshSeats();micPromise.then(()=>syncPeers());
  return true}
+
+/* ===== Magic ball + owner seat menu (white sheet, screenshot style) =====
+   Owner nicher khali seat-e click korle sada sheet uthbe:
+   On mic / Invite / Lock / Lock All / Mute / Cancel.
+   Magic ball sob room-e sobar jonno thakbe (notun ID holeo);
+   click korle eki sheet khulbe. Voice code-e hat poreni. */
+let seatMenuBypass=null,seatSheetNo=null;
+function seatLocks(){extra.lockedSeats=extra.lockedSeats||{};return extra.lockedSeats[room.id]||[]}
+function setSeatLocks(list){extra.lockedSeats=extra.lockedSeats||{};extra.lockedSeats[room.id]=[...new Set((list||[]).map(Number).filter(n=>n>=1&&n<=16))].sort((a,b)=>a-b);extra.seatLockAt=extra.seatLockAt||{};extra.seatLockAt[room.id]=Date.now();saveExtra();renderSeats();publishSeatLocks()}
+function publishSeatLocks(){if(!room)return;publishRoomEvent('__SH_SEATLOCK__',{locks:seatLocks().slice(),at:(extra.seatLockAt||{})[room.id]||Date.now()})}
+function applySeatLockEvent(rid,ev){if(!ev||!Array.isArray(ev.locks))return false;const localAt=Number((extra.seatLockAt||{})[rid])||0;if(Number(ev.at)&&Number(ev.at)<localAt)return false;extra.lockedSeats=extra.lockedSeats||{};const next=[...new Set(ev.locks.map(Number).filter(n=>n>=1&&n<=16))].sort((a,b)=>a-b);const before=JSON.stringify(extra.lockedSeats[rid]||[]);extra.lockedSeats[rid]=next;extra.seatLockAt=extra.seatLockAt||{};extra.seatLockAt[rid]=Math.max(localAt,Number(ev.at)||0);saveExtra();if(room&&String(room.id)===String(rid))renderSeats();return JSON.stringify(next)!==before}
+let seatLockFetchAt={},seatLockFetchPromise=null;
+async function fetchSeatLocks(force){if(!db||!room)return false;const rid=room.id,ownerId=room.owner_id,now=Date.now();if(seatLockFetchPromise)return seatLockFetchPromise;if(!force&&now-(seatLockFetchAt[rid]||0)<12000)return false;seatLockFetchAt[rid]=now;
+ seatLockFetchPromise=(async()=>{try{const q=await db.from('messages').select('id,profile_id,text').eq('room_id',rid).eq('name','__SH_SEATLOCK__').order('id',{ascending:false}).limit(30);const admins=roomAdminIds().map(String);for(const m of (q.data||[])){if(String(m.profile_id)!==String(ownerId)&&!admins.includes(String(m.profile_id)))continue;try{return applySeatLockEvent(rid,JSON.parse(m.text))}catch(e){}}return false}catch(e){return false}finally{seatLockFetchPromise=null}})();return seatLockFetchPromise}
+function emptySeatNos(){const out=[];for(let i=1;i<=seatTotal();i++)if(!seats.some(x=>Number(x.seat_no)===i))out.push(i);return out}
+function seatSheetHtml(no,head){const locks=seatLocks(),empty=emptySeatNos(),allLocked=empty.length>0&&empty.every(n=>locks.includes(n));
+ const others=(seats||[]).filter(x=>String(x.profile_id)!==String(room.owner_id));
+ const muteLabel=others.length&&others.every(x=>x.muted)?'Unmute':'Mute';
+ const lockLabel=no!=null&&locks.includes(Number(no))?'Unlock':'Lock';
+ const target=no==null?'null':Number(no);
+ let h=head?`<div class="ssHead"><span class="mbMini"></span>Magic Ball</div>`:'';
+ h+=`<button class="ssRow" onclick="seatMenuOnMic(${target})">On mic</button>`;
+ h+=`<button class="ssRow" onclick="seatMenuInvite(${target})">Invite</button>`;
+ if(isRoomAdmin()){h+=`<button class="ssRow" onclick="seatMenuLock(${target})">${lockLabel}</button>`;
+ h+=`<button class="ssRow" onclick="seatMenuLockAll()">${allLocked?'Unlock All':'Lock All'}</button>`;
+ h+=`<button class="ssRow" onclick="seatMenuMute()">${muteLabel}</button>`}
+ h+=`<button class="ssRow ssCancel" onclick="closeSeatSheet()">Cancel</button>`;return h}
+function showSeatSheet(no,head){seatSheetNo=no;const w=document.getElementById('seatSheetWrap'),sh=document.getElementById('seatSheet');if(!w||!sh)return;sh.innerHTML=seatSheetHtml(no,head);w.classList.add('open')}
+function openSeatSheet(no){showSeatSheet(Number(no),false)}
+function openMagicBall(){if(!room)return;showSeatSheet(null,true)}
+function closeSeatSheet(){const w=document.getElementById('seatSheetWrap');if(w)w.classList.remove('open');seatSheetNo=null}
+function seatMenuOnMic(no){closeSeatSheet();let target=no;
+ if(target==null){if(mySeat)return;const locks=seatLocks();target=emptySeatNos().find(n=>!locks.includes(n));if(target==null){if(isOwner()&&!seats.some(x=>Number(x.seat_no)===0))target=0;else return}}
+ if(seatLocks().includes(Number(target)))setSeatLocks(seatLocks().filter(n=>n!==Number(target)));
+ seatMenuBypass=Number(target);tapSeat(Number(target))}
+function seatMenuInvite(no){closeSeatSheet();if(!room)return;const link=location.origin+location.pathname;const t='SH-Group Room: '+room.name+'\nRoom ID: '+(roomDisplayId(room))+(no!=null?'\nSeat No.'+no+' is open — come on mic!':'\nCome on mic and chat together~')+'\n'+link;
+ if(navigator.share)navigator.share({title:'SH-Group',text:t,url:link}).catch(()=>{});else copyText(t)}
+function seatMenuLock(no){closeSeatSheet();if(!isRoomAdmin())return;let target=no;
+ if(target==null){const locks=seatLocks();target=emptySeatNos().find(n=>!locks.includes(n));if(target==null)target=locks[0];if(target==null)return}
+ const locks=seatLocks();setSeatLocks(locks.includes(Number(target))?locks.filter(n=>n!==Number(target)):[...locks,Number(target)])}
+function seatMenuLockAll(){closeSeatSheet();if(!isRoomAdmin())return;const empty=emptySeatNos(),locks=seatLocks();
+ if(empty.length&&empty.every(n=>locks.includes(n)))setSeatLocks(locks.filter(n=>!empty.includes(n)));else setSeatLocks([...locks,...empty])}
+async function seatMenuMute(){closeSeatSheet();if(!isRoomAdmin()||!room)return;const others=(seats||[]).filter(x=>String(x.profile_id)!==String(room.owner_id));if(!others.length)return;
+ const mute=!others.every(x=>x.muted);
+ if(db){for(const st of others){if(!!st.muted!==mute){try{await db.from('seats').update({muted:mute}).eq('room_id',room.id).eq('profile_id',st.profile_id)}catch(e){}}}}
+ else others.forEach(st=>st.muted=mute);
+ refreshSeats()}
 function seatProfile(s){const p=profiles[s.profile_id]||{name:'ID '+s.profile_id};const mine=s.profile_id===me.id;
  const adminBtns=isOwner()&&!mine?`<div class="row"><button class="alt" onclick="toggleRoomAdmin(${s.profile_id})">Room Admin ${(roomAdminIds().map(String).includes(String(s.profile_id)))?'Remove':'Give'}</button><button class="danger" onclick="kickUser(${s.profile_id})">Kick</button></div>
  <div class="row"><button class="alt" onclick="ownerMute(${s.profile_id},${s.muted?'false':'true'})">${s.muted?'Unmute':'Mute'} Seat</button><button class="alt" onclick="lockSeat(${s.seat_no})">Lock Seat</button></div>`:
@@ -2988,7 +3054,7 @@ async function toggleRoomAdmin(pid,stay){pid=Number(pid);if(!room||!pid)return;i
  if(stay&&typeof rsAdministrators==='function')rsAdministrators();else closeModal()}
 async function ownerMute(pid,mute){await db.from('seats').update({muted:mute}).eq('room_id',room.id).eq('profile_id',pid);closeModal();refreshSeats()}
 function lockSeat(no){extra.lockedSeats[room.id]=extra.lockedSeats[room.id]||[];
- const a=extra.lockedSeats[room.id];const i=a.indexOf(no);if(i>=0)a.splice(i,1);else a.push(no);saveExtra();closeModal();renderSeats()}
+ const a=extra.lockedSeats[room.id];const i=a.indexOf(no);if(i>=0)a.splice(i,1);else a.push(no);extra.seatLockAt=extra.seatLockAt||{};extra.seatLockAt[room.id]=Date.now();saveExtra();closeModal();renderSeats();publishSeatLocks()}
 function chatNearBottom(c){return !c||!c.children.length||c.scrollTop+c.clientHeight>=c.scrollHeight-90}
 function chatScrollBottom(smooth){const c=document.getElementById('chat');if(!c)return;const go=()=>{try{c.scrollTo({top:c.scrollHeight,behavior:smooth?'smooth':'auto'})}catch(e){c.scrollTop=c.scrollHeight}};requestAnimationFrame(go);setTimeout(go,70)}
 function toggleAnnouncement(ev){if(ev)ev.stopPropagation();const b=document.getElementById('announceBox');if(b)b.classList.toggle('expanded')}
@@ -3014,8 +3080,8 @@ async function clearRoomChat(){if(!room)return;const rid=room.id;chatGen++;let t
  through=Math.max(through,lastMsg,chatClearedThrough(rid));saveChatCleared(rid,through);
  if(room&&String(room.id)===String(rid)){lastMsg=Math.max(lastMsg,through);const c=document.getElementById('chat');if(c){c.innerHTML='<div class="msg sys">🧹 Chat cleared</div>';c.scrollTop=c.scrollHeight}}
  closeModal()}
-async function loadChat(){if(!room||!db)return;const rid=room.id,gen=chatGen;if(typeof fetchRoomAdmins==='function')fetchRoomAdmins(false).then(ch=>{if(ch&&room&&String(room.id)===String(rid)&&typeof renderSeats==='function')renderSeats()}).catch(()=>{});await initChatBaseline(rid);if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;const {data}=await db.from('messages').select('*').eq('room_id',rid).gt('id',Math.max(lastMsg,chatClearedThrough(rid))).order('id').limit(60);if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;await fetchProfiles((data||[]).map(m=>m.profile_id).filter(Boolean));if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;
- const _chatBox=document.getElementById('chat'),_stick=chatNearBottom(_chatBox);(data||[]).forEach(m=>{lastMsg=Math.max(lastMsg,m.id);if(m.name==='__SH_EMOJI__'){try{const ev=JSON.parse(m.text);if(String(m.profile_id)!==String(me.id))showLiveEmoji(m.profile_id,ev.emoji,ev.at)}catch(e){}return}if(m.name==='__SH_GIFT__'){try{const gv=JSON.parse(m.text);if(typeof recordGiftEvent==='function')recordGiftEvent(gv,m);if(String(m.profile_id)!==String(me.id)&&Date.now()-(gv.at||0)<30000&&typeof showGiftAnimation==='function')showGiftAnimation([gv.icon,gv.name,gv.price],gv.qty||1,gv.to||'All',gv.sender||'SH User')}catch(e){}return}if(m.name==='__SH_KICK__'){try{const ev=JSON.parse(m.text);if(me&&String(ev.pid)===String(me.id)&&String(m.profile_id)!==String(me.id)){extra.kicked=extra.kicked||{};if(ev.until&&ev.until>Date.now()){extra.kicked[rid]=ev.until;saveExtra();toast(ev.blocked?'You are blocked from this room.':'You were removed from this room. You can join again later.');leaveRoom()}else{delete extra.kicked[rid];saveExtra()}}}catch(e){}return}if(m.name==='__SH_ROOMADMIN__'){try{const ev=JSON.parse(m.text);if(room&&String(m.profile_id)===String(room.owner_id)&&typeof applyRoomAdminEvent==='function'){const _ch=applyRoomAdminEvent(rid,ev);if(_ch&&me&&String(ev.pid)===String(me.id))toast(ev.on?'🛡️ You are now Room Admin — permanent until the owner removes you.':'Room Admin removed by the owner.')}}catch(e){}return}if(m.name==='__SH_PHOTO__'){try{const pv=JSON.parse(m.text);if(pv&&typeof pv.img==='string'&&pv.img.startsWith('data:image/')&&pv.img.length<500000){if(me&&String(m.profile_id)===String(me.id)){const _pp=document.querySelector('#chat .msg.pending[data-pending-photo="'+String(pv.at||'')+'"]');if(_pp){_pp.classList.remove('pending');_pp.removeAttribute('data-pending-photo');const _sd=_pp.querySelector('.sending');if(_sd)_sd.remove();return}}const cp2=profiles[m.profile_id],cn2=(cp2&&cp2.name)||pv.sender||'SH User';const d2=document.createElement('div');d2.className='msg photomsg';d2.innerHTML=chatPhotoHtml(m.profile_id,cn2,avatarOf(m.profile_id,cp2),pv.img,pv.cap||'');const c2=document.getElementById('chat');c2.appendChild(d2);while(c2.children.length>80)c2.firstElementChild.remove()}}catch(e){}return}if(String(m.name||'').startsWith('__SH_'))return;if(me&&String(m.profile_id)===String(me.id)){const _pend=document.querySelector('#chat .msg.pending[data-pending-text="'+encodeURIComponent(String(m.text))+'"]');if(_pend){_pend.classList.remove('pending');_pend.removeAttribute('data-pending-text');const _sd=_pend.querySelector('.sending');if(_sd)_sd.remove();return}}const d=document.createElement('div');
+async function loadChat(){if(!room||!db)return;const rid=room.id,gen=chatGen;if(typeof fetchRoomAdmins==='function')fetchRoomAdmins(false).then(ch=>{if(ch&&room&&String(room.id)===String(rid)&&typeof renderSeats==='function')renderSeats()}).catch(()=>{});if(typeof fetchSeatLocks==='function')fetchSeatLocks(false).catch(()=>{});await initChatBaseline(rid);if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;const {data}=await db.from('messages').select('*').eq('room_id',rid).gt('id',Math.max(lastMsg,chatClearedThrough(rid))).order('id').limit(60);if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;await fetchProfiles((data||[]).map(m=>m.profile_id).filter(Boolean));if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;
+ const _chatBox=document.getElementById('chat'),_stick=chatNearBottom(_chatBox);(data||[]).forEach(m=>{lastMsg=Math.max(lastMsg,m.id);if(m.name==='__SH_EMOJI__'){try{const ev=JSON.parse(m.text);if(String(m.profile_id)!==String(me.id))showLiveEmoji(m.profile_id,ev.emoji,ev.at)}catch(e){}return}if(m.name==='__SH_GIFT__'){try{const gv=JSON.parse(m.text);if(typeof recordGiftEvent==='function')recordGiftEvent(gv,m);if(String(m.profile_id)!==String(me.id)&&Date.now()-(gv.at||0)<30000&&typeof showGiftAnimation==='function')showGiftAnimation([gv.icon,gv.name,gv.price],gv.qty||1,gv.to||'All',gv.sender||'SH User')}catch(e){}return}if(m.name==='__SH_KICK__'){try{const ev=JSON.parse(m.text);if(me&&String(ev.pid)===String(me.id)&&String(m.profile_id)!==String(me.id)){extra.kicked=extra.kicked||{};if(ev.until&&ev.until>Date.now()){extra.kicked[rid]=ev.until;saveExtra();toast(ev.blocked?'You are blocked from this room.':'You were removed from this room. You can join again later.');leaveRoom()}else{delete extra.kicked[rid];saveExtra()}}}catch(e){}return}if(m.name==='__SH_ROOMADMIN__'){try{const ev=JSON.parse(m.text);if(room&&String(m.profile_id)===String(room.owner_id)&&typeof applyRoomAdminEvent==='function'){const _ch=applyRoomAdminEvent(rid,ev);if(_ch&&me&&String(ev.pid)===String(me.id))toast(ev.on?'🛡️ You are now Room Admin — permanent until the owner removes you.':'Room Admin removed by the owner.')}}catch(e){}return}if(m.name==='__SH_SEATLOCK__'){try{const ev=JSON.parse(m.text);if(room&&(String(m.profile_id)===String(room.owner_id)||roomAdminIds().map(String).includes(String(m.profile_id))))applySeatLockEvent(rid,ev)}catch(e){}return}if(m.name==='__SH_PHOTO__'){try{const pv=JSON.parse(m.text);if(pv&&typeof pv.img==='string'&&pv.img.startsWith('data:image/')&&pv.img.length<500000){if(me&&String(m.profile_id)===String(me.id)){const _pp=document.querySelector('#chat .msg.pending[data-pending-photo="'+String(pv.at||'')+'"]');if(_pp){_pp.classList.remove('pending');_pp.removeAttribute('data-pending-photo');const _sd=_pp.querySelector('.sending');if(_sd)_sd.remove();return}}const cp2=profiles[m.profile_id],cn2=(cp2&&cp2.name)||pv.sender||'SH User';const d2=document.createElement('div');d2.className='msg photomsg';d2.innerHTML=chatPhotoHtml(m.profile_id,cn2,avatarOf(m.profile_id,cp2),pv.img,pv.cap||'');const c2=document.getElementById('chat');c2.appendChild(d2);while(c2.children.length>80)c2.firstElementChild.remove()}}catch(e){}return}if(String(m.name||'').startsWith('__SH_'))return;if(me&&String(m.profile_id)===String(me.id)){const _pend=document.querySelector('#chat .msg.pending[data-pending-text="'+encodeURIComponent(String(m.text))+'"]');if(_pend){_pend.classList.remove('pending');_pend.removeAttribute('data-pending-text');const _sd=_pend.querySelector('.sending');if(_sd)_sd.remove();return}}const d=document.createElement('div');
  d.className='msg'+(/gift|Lucky Bag|🚀/.test(m.text)?' giftmsg':'');
  const cp=profiles[m.profile_id],cname=(cp&&cp.name)||m.name;const av=avatarOf(m.profile_id,cp);d.innerHTML=chatPersonHtml(m.profile_id,cname,av)+`<span class="chatText">${esc(m.text)}</span>`;const c=document.getElementById('chat');c.appendChild(d);while(c.children.length>80)c.firstElementChild.remove()});if(_stick)chatScrollBottom(true)}
 async function roomSay(text){if(!room)return;const c=document.getElementById('chat');let pend=null;
@@ -6033,7 +6099,7 @@ setInterval(()=>{if(document.hidden)return;const ev=eventList().filter(e=>e.live
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},4000);
-const SH_BUILD='2026-12-20-comment-bottom-white-bar';
+const SH_BUILD='2026-12-20-magic-ball-seat-sheet';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
@@ -6126,6 +6192,8 @@ window.__shHandleBack=function(){
   if(shVisible(grant)){hideGrantBanner();return 'handled'}
   const banner=document.getElementById('globalBanner');
   if(shVisible(banner)){hideBanner();return 'handled'}
+  const ssw=document.getElementById('seatSheetWrap');
+  if(ssw&&ssw.classList.contains('open')){closeSeatSheet();return 'handled'}
   const modal=document.getElementById('modal');
   if(modal&&modal.style.display==='flex'){closeModal();return 'handled'}
   if(typeof inboxOpenKey!=='undefined'&&inboxOpenKey&&document.body.classList.contains('page-message')){closeInboxThread();return 'handled'}
