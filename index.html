@@ -1428,6 +1428,10 @@ clip-path:polygon(0 42%,14% 30%,30% 52%,46% 62%,60% 54%,76% 34%,100% 46%,100% 10
 .rocketLaunchPlatform{margin:-18px auto 0;width:82%}
 html.sh-ulite .rpRocket .rpFighter,html.sh-ulite .rpFlameSvg,html.sh-ulite .rpPlatform:after{animation:none!important}
 @media(prefers-reduced-motion:reduce){.rpRocket .rpFighter,.rpFlameSvg,.rpPlatform:after{animation:none}}
+
+.gmItem span,.gameTile span,.foodCard span,.cfTile span,.slotCell,.greedyHistory span,.catIcon{filter:saturate(1.65) contrast(1.12) brightness(1.06) drop-shadow(0 3px 5px rgba(0,0,0,.45))!important}
+.foodCard img,.cfTile img,.gmItem img{filter:saturate(1.7) contrast(1.15) brightness(1.05)!important}
+.greedyBg .foodCard.dim,.cfTile.dim{filter:brightness(.92) saturate(1.25)!important}
 </style><style id="ptrStyle">
 #ptrIndicator{position:fixed;top:8px;left:50%;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px #0003;display:flex;align-items:center;justify-content:center;z-index:9998;transform:translateY(-64px);opacity:0;pointer-events:none;transition:transform .18s ease,opacity .18s ease}
 #ptrIndicator .ptrIcon{width:24px;height:24px;color:#00a67e;display:block}
@@ -8918,7 +8922,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
 evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-21-seller-profile-greedy-restore';
+const SH_BUILD='2026-12-21-vivid-icons-room-coin-play';
 /* Permanent quota safeguard: throttled self-cleanup (once/day/phone, background, silent).
    Deletes only transient rows; profiles/rooms/coins/family/follow/invite/admin config never touched. */
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
@@ -8929,7 +8933,7 @@ const weekAgo=new Date(Date.now()-8*86400000).toISOString();
 await db.from('voice_signals').delete().lt('created_at',dayAgo);
 await db.from('seats').delete().lt('updated_at',dayAgo);
 await db.from('messages').delete().lt('created_at',weekAgo)
- .in('name',['__SH_EMOJI__','__SH_ENTER__','__SH_GREEDY_BET__','__SH_CRAZY_BET__','__SH_CRASH_BET__','__SH_PLAY__','__SH_VISIT__']);
+ .in('name',['__SH_EMOJI__','__SH_ENTER__','__SH_GREEDY_BET__','__SH_CRAZY_BET__','__SH_CRASH_BET__','__SH_VISIT__']);
 }catch(e){}},60000)}}catch(e){}
 
 try{ 
