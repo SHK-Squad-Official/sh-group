@@ -977,6 +977,77 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 #roomFloat .rfLive{color:#b8ffd9}
 #roomFloat button{flex:0 0 auto;width:38px;height:38px;margin:0;padding:0;border-radius:50%;background:#ffffff;color:#00775f;font-size:18px;box-shadow:0 3px 10px #0004}
 #roomFloat button.rfExit{background:#ff4757;color:#fff}
+/* ===== Crash Rocket (screenshot style) ===== */
+.modal:has(.crashBg){padding:6px}.sheet:has(.crashBg){max-width:430px;max-height:98dvh}
+.sheet:has(.crashBg)>button.alt:last-child{display:none}
+.gameSheet.crashBg{padding:0;border:2px solid #35c4ff;border-radius:18px;background:radial-gradient(circle at 78% 88%,#1b6fd655,transparent 34%),radial-gradient(circle at 18% 12%,#7b2ff744,transparent 30%),linear-gradient(180deg,#020617,#041a4d 45%,#062a6e 78%,#031233);box-shadow:0 0 0 2px #0b3d91,0 0 26px #00b0ff88,inset 0 0 46px #00b0ff33;color:#fff}
+.gameSheet.crashBg:before{display:none}
+.crashWrap{display:flex;flex-direction:column;height:min(96dvh,780px);min-height:560px;padding:7px 8px 9px;background-image:radial-gradient(1.5px 1.5px at 12% 22%,#fff,transparent),radial-gradient(1.5px 1.5px at 84% 16%,#bfe9ff,transparent),radial-gradient(1px 1px at 62% 34%,#fff,transparent),radial-gradient(1.5px 1.5px at 34% 58%,#9fdcff,transparent),radial-gradient(1px 1px at 92% 52%,#fff,transparent),radial-gradient(1px 1px at 6% 74%,#fff,transparent)}
+.crashIcons{display:flex;justify-content:flex-end;gap:7px;padding:1px 2px 6px}
+.crashIcons button{width:34px;height:34px;margin:0;padding:0;border-radius:50%;background:radial-gradient(circle at 35% 28%,#5fd4ff,#0756c9 72%);border:2px solid #9fe8ff;box-shadow:0 0 12px #00b0ff99,inset 0 2px 5px #fff8;font-size:16px;line-height:1}
+.crashTop{display:flex;align-items:center;gap:6px;background:linear-gradient(180deg,#0a3f9e,#062a6e);border:2px solid #35c4ff;border-radius:14px;padding:6px 7px;box-shadow:inset 0 0 18px #00b0ff55,0 4px 14px #0009;clip-path:polygon(3% 0,97% 0,100% 28%,100% 78%,96% 100%,4% 100%,0 78%,0 28%)}
+.crashCoin{display:flex;align-items:center;gap:5px;font-weight:1000;font-size:16px;white-space:nowrap}
+.crashCoin .cc{width:25px;height:25px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 28%,#fff59d,#ffb300 65%,#e65100);color:#7a3b00;font-size:14px;box-shadow:0 0 10px #ffb300aa}
+.crashPlus{width:27px;height:27px;flex:0 0 27px;margin:0;padding:0;border-radius:7px;background:linear-gradient(180deg,#bfe9ff,#5fb8ff);color:#063a7a;font-size:19px;font-weight:1000;line-height:1}
+.crashInfoBtn{width:24px;height:24px;flex:0 0 24px;margin:0;padding:0;border-radius:50%;background:#ffffff22;border:1.5px solid #9fe8ff;color:#dff4ff;font-size:13px;font-weight:1000}
+.crashHist{display:flex;gap:5px;margin-left:auto;overflow:hidden}
+.crashHist span{background:linear-gradient(180deg,#1e88e5,#0d47a1);border:1.5px solid #64b5f6;border-radius:8px;padding:4px 8px;font-size:13px;font-weight:1000;white-space:nowrap}
+.crashHist span.big{background:linear-gradient(180deg,#ffd54f,#ff8f00);border-color:#ffe082;color:#5d2600}
+.crashHist span.dim{opacity:.55}
+.crashStage{flex:1;min-height:300px;display:flex;gap:0;margin-top:7px;background:linear-gradient(180deg,#041a4dcc,#062a6ecc);border:2px solid #1e6fd9;border-radius:14px;overflow:hidden;box-shadow:inset 0 0 34px #00b0ff2e}
+.crashRail{flex:0 0 94px;display:flex;flex-direction:column;border-right:1.5px solid #1e6fd988;background:#020f33aa;padding:7px 5px;min-height:0}
+.crashRailHead{font-size:11.5px;font-weight:1000;white-space:nowrap}
+.crashRailHead .tot{color:#ffd54f}
+.crashPlayers{margin-top:7px;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;gap:7px;min-height:0}
+.crashPlayers::-webkit-scrollbar{display:none}
+.crashPlayer{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:900;min-width:0}
+.crashPlayer .avatar{flex:0 0 auto;border:2px solid #64b5f6;box-shadow:0 0 8px #00b0ff77}
+.crashPlayer .amt{color:#ffe082;white-space:nowrap}
+.crashPlayer .amt .cc{color:#ffb300}
+.crashPlayer.me .amt{color:#69f0ae}
+.crashPlayer .col{color:#69f0ae;font-size:11px;white-space:nowrap}
+.crashEmpty{font-size:11.5px;color:#bfe9ff;line-height:1.45}
+.crashField{position:relative;flex:1;min-width:0;overflow:hidden;background:radial-gradient(circle at 70% 30%,#123a8c66,transparent 55%),linear-gradient(180deg,#031233,#041a4d 55%,#062a6e)}
+.crashField:before{content:"✦  ·  ✧     ·   ✦";position:absolute;top:34px;left:16px;color:#bfe9ff88;letter-spacing:12px;font-size:12px}
+.crashRound{position:absolute;top:8px;left:0;right:0;text-align:center;font-weight:1000;font-size:15px;text-shadow:0 2px 8px #000}
+.crashTrophy{position:absolute;top:26px;right:8px;text-align:center;cursor:pointer;z-index:4}
+.crashTrophy .cup{font-size:38px;line-height:1;filter:drop-shadow(0 4px 8px #000a)}
+.crashTrophy b{display:block;margin-top:-7px;font-size:13px;text-shadow:0 2px 5px #000}
+.crashSide{position:absolute;left:2px;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;font-weight:1000;letter-spacing:3px;font-size:15px;color:#ffd54f;text-shadow:0 0 12px #ff8f00;z-index:3}
+.crashTicks{position:absolute;right:5px;top:86px;bottom:16px;width:10px;background:repeating-linear-gradient(180deg,#7ee7ff 0 2px,transparent 2px 17px);opacity:.75;clip-path:polygon(100% 0,0 6%,100% 12%,0 18%,100% 24%,0 30%,100% 36%,0 42%,100% 48%,0 54%,100% 60%,0 66%,100% 72%,0 78%,100% 84%,0 90%,100% 96%,0 100%)}
+.crashPlanet{position:absolute;right:-56px;bottom:-72px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#bfe9ff,#1e88e5 42%,#0d2f6e 74%,#041a4d);box-shadow:inset -22px -18px 44px #000c,0 0 34px #1e88e588}
+.crashRing{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:132px;height:132px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:4;background:radial-gradient(circle,#041a4d 58%,transparent 59%),conic-gradient(#35c4ff 0deg,#123a8c 0deg);box-shadow:0 0 0 3px #35c4ff66,0 0 30px #00b0ff77,inset 0 0 26px #000}
+.crashRing small{font-size:14px;font-weight:900}
+.crashRing b{font-size:34px;line-height:1.05;text-shadow:0 3px 12px #000}
+.crashMult{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);z-index:4;text-align:center}
+.crashMult b{display:block;font-size:52px;line-height:1;text-shadow:0 4px 18px #000,0 0 26px #35c4ff}
+.crashMult span{font-weight:1000;color:#bfe9ff}
+.crashMult.boom b{color:#ff7043;text-shadow:0 4px 18px #000,0 0 30px #ff5722}
+.crashMult.won b{color:#69f0ae}
+.crashRocket{position:absolute;z-index:5;font-size:46px;line-height:1;transform:rotate(38deg);filter:drop-shadow(0 8px 12px #000a) drop-shadow(0 0 14px #ffb30088);transition:left .12s linear,bottom .12s linear}
+.crashRocket.fly{animation:crashShake .16s ease-in-out infinite alternate}
+@keyframes crashShake{from{margin-left:-1.5px}to{margin-left:1.5px}}
+.crashTrail{position:absolute;z-index:2;height:5px;border-radius:99px;background:linear-gradient(90deg,transparent,#ffb300,#fff59d);box-shadow:0 0 16px #ffb300;transform-origin:left center;opacity:.9}
+.crashBottom{margin-top:7px;background:linear-gradient(180deg,#0a3f9e,#062a6e);border:2px solid #35c4ff;border-radius:14px;padding:9px 8px 8px;box-shadow:inset 0 0 18px #00b0ff44;clip-path:polygon(3% 0,97% 0,100% 22%,100% 82%,96% 100%,4% 100%,0 82%,0 22%)}
+.crashChips{display:flex;gap:7px}
+.crashChip{flex:1;margin:0;padding:10px 2px;border-radius:99px;background:linear-gradient(180deg,#64d8ff,#1565c0);border:2px solid #bfe9ff;color:#fff;font-size:15px;font-weight:1000;box-shadow:inset 0 2px 6px #fff9,0 4px 10px #0008;white-space:nowrap}
+.crashChip .cc{color:#ffd54f}
+.crashChip.on{background:linear-gradient(180deg,#ffe082,#ff8f00);color:#5d2600;border-color:#fff;box-shadow:0 0 18px #ffb300}
+.crashChip:disabled{opacity:.5}
+.crashControls{display:flex;gap:9px;align-items:stretch;margin-top:9px}
+.crashAuto{flex:0 0 112px;display:flex;flex-direction:column;gap:5px}
+.crashStep{display:flex;align-items:center;gap:0;background:#041a4d;border:1.5px solid #35c4ff;border-radius:9px;overflow:hidden}
+.crashStep button{width:28px;margin:0;padding:7px 0;background:linear-gradient(180deg,#64d8ff,#1565c0);border-radius:0;font-size:15px}
+.crashStep b{flex:1;text-align:center;font-size:14px}
+.crashAuto label{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:#dff4ff}
+.crashAuto input{width:17px;height:17px;margin:0;accent-color:#35c4ff}
+.crashMain{flex:1;margin:0;border-radius:14px;background:linear-gradient(180deg,#8be9ff,#1e88e5 58%,#0d47a1);border:2px solid #bfe9ff;color:#fff;font-size:19px;font-weight:1000;text-shadow:0 2px 6px #0007;box-shadow:inset 0 2px 8px #fffb,0 6px 16px #0009;padding:8px 6px;line-height:1.2}
+.crashMain small{display:block;font-size:12.5px;font-weight:900}
+.crashMain.collect{background:linear-gradient(180deg,#b9f6ca,#00c853 58%,#00695c);border-color:#e8fff2}
+.crashMain:disabled{opacity:.62}
+@media(max-height:700px){.crashWrap{min-height:500px}.crashRing{width:108px;height:108px}.crashRing b{font-size:28px}.crashMult b{font-size:42px}.crashRocket{font-size:38px}.crashChip{padding:8px 2px;font-size:13.5px}.crashMain{font-size:16.5px}}
+@media(max-width:380px){.crashRail{flex-basis:82px}.crashHist span{padding:4px 5px;font-size:12px}.crashCoin{font-size:14px}.crashAuto{flex-basis:100px}}
+
 </style><style id="ptrStyle">
 #ptrIndicator{position:fixed;top:8px;left:50%;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px #0003;display:flex;align-items:center;justify-content:center;z-index:9998;transform:translateY(-64px);opacity:0;pointer-events:none;transition:transform .18s ease,opacity .18s ease}
 #ptrIndicator .ptrIcon{width:24px;height:24px;color:#00a67e;display:block}
@@ -1189,7 +1260,7 @@ body.homeSwiping #page-home,body.homeSwiping #homeHeader{-webkit-user-select:non
 <div class="roomside"><div class="sidebtn" onclick="openEvents()"><div class="evicon ev1" id="roomEventIcon">🎁</div>Event</div><div class="sidebtn" onclick="openLuckyBag()"><div class="evicon ev2">🧧</div>Lucky Bag</div><div class="sidebtn" onclick="rocketPanel()"><div class="evicon ev3">🚀</div>Rocket</div><div class="sidebtn" onclick="openContribution()"><div class="evicon ev4">🏆</div>Ranking</div></div><div id="roomCoverBanner"></div><div class="seats" id="seats"></div><div style="text-align:center"><span class="comemic">🎙️ Come on mic and chat together~</span></div>
 <div class="welcomebox">Welcome to SH-Group! Please respect each other and talk politely. Abusing, third-party advertising, fake official information and politically sensitive topics are strictly prohibited. Please report if you find these situations.</div><div class="getcoins" onclick="openWallet()"><div class="shield">🛡️</div><b>GET COINS!</b></div><div class="announcebox">Announcement: <span class="editpen" onclick="editAnnouncement()">✎</span><div id="roomAnnounce2"></div></div>
 <div id="chat"></div>
-<div id="roomGameMarquee" aria-label="Games"><div class="rgmTrack"><div class="rgmItem" onclick="openGame('greedy','GreedyBaby')"><span>🍎</span><small>Greedy</small></div><div class="rgmItem" onclick="openGame('ludo','Ludo')"><span>🎲</span><small>Ludo</small></div><div class="rgmItem" onclick="openLuckyBag()"><span>🧧</span><small>Lucky Bag</small></div><div class="rgmItem" onclick="openEvents()"><span>🎁</span><small>Event</small></div><div class="rgmItem" onclick="openContribution()"><span>🏆</span><small>Ranking</small></div><div class="rgmItem" onclick="openGamesPanel()"><span>🎮</span><small>Games</small></div><div class="rgmItem" onclick="openGame('greedy','GreedyBaby')"><span>🍎</span><small>Greedy</small></div><div class="rgmItem" onclick="openGame('ludo','Ludo')"><span>🎲</span><small>Ludo</small></div><div class="rgmItem" onclick="openLuckyBag()"><span>🧧</span><small>Lucky Bag</small></div><div class="rgmItem" onclick="openEvents()"><span>🎁</span><small>Event</small></div><div class="rgmItem" onclick="openContribution()"><span>🏆</span><small>Ranking</small></div><div class="rgmItem" onclick="openGamesPanel()"><span>🎮</span><small>Games</small></div></div></div>
+<div id="roomGameMarquee" aria-label="Games"><div class="rgmTrack"><div class="rgmItem" onclick="openGame('greedy','GreedyBaby')"><span>🍎</span><small>Greedy</small></div><div class="rgmItem" onclick="openGame('ludo','Ludo')"><span>🎲</span><small>Ludo</small></div><div class="rgmItem" onclick="openGame('crash','CrashRocket')"><span>🚀</span><small>Crash</small></div><div class="rgmItem" onclick="openLuckyBag()"><span>🧧</span><small>Lucky Bag</small></div><div class="rgmItem" onclick="openEvents()"><span>🎁</span><small>Event</small></div><div class="rgmItem" onclick="openContribution()"><span>🏆</span><small>Ranking</small></div><div class="rgmItem" onclick="openGamesPanel()"><span>🎮</span><small>Games</small></div><div class="rgmItem" onclick="openGame('greedy','GreedyBaby')"><span>🍎</span><small>Greedy</small></div><div class="rgmItem" onclick="openGame('ludo','Ludo')"><span>🎲</span><small>Ludo</small></div><div class="rgmItem" onclick="openGame('crash','CrashRocket')"><span>🚀</span><small>Crash</small></div><div class="rgmItem" onclick="openLuckyBag()"><span>🧧</span><small>Lucky Bag</small></div><div class="rgmItem" onclick="openEvents()"><span>🎁</span><small>Event</small></div><div class="rgmItem" onclick="openContribution()"><span>🏆</span><small>Ranking</small></div><div class="rgmItem" onclick="openGamesPanel()"><span>🎮</span><small>Games</small></div></div></div>
 <div class="glass" id="rocketBox"></div>
 </main><div class="toolbar"><button onclick="toggleSpeaker()" id="speakerBtn2" class="speakerBtn" title="Speaker">🔊</button><button onclick="toggleMute()" id="muteBtn2" class="micbtn" title="Mic mute/unmute">🎙️</button><button onclick="openCommentComposer()" title="Comment" aria-label="Comment">💬</button><button onclick="emojiPicker()" title="Emoji">😊</button><div class="gap"></div><button onclick="keepRoom('message')" title="Message">✉️<span class="msgbadge">36</span></button><button class="giftbtn" onclick="openGifts()" title="Gift">🎁</button><button class="gridbtn" onclick="morePanel()" title="More">▦<span class="reddot"></span></button></div></div>
 
@@ -2054,7 +2125,7 @@ async function saveRoomSettings(){const name=document.getElementById('rsName').v
  document.getElementById('roomAnnounce2').textContent=ann;applyRoomTheme();renderSeats();closeModal()}
 async function muteAll(mute){await db.from('seats').update({muted:mute}).eq('room_id',room.id);closeModal();refreshSeats()}
 function morePanel(){openModal(`<h3>▦ More</h3><div class="grid">
- ${[['🎮','Games','openGamesPanel()'],['🎲','Ludo','openGame(\'ludo\',\'Ludo\')'],['🎁','Gift','openGifts()'],['🧧','Lucky Bag','openLuckyBag()'],['✨','Effects','effectsPreview()'],['🎵','Music','musicPanel()'],['🛍️','Shop','openStore()'],['👕','Outfit','openMyItems()'],['🏆','Contribution','openContribution()'],['🚀','Rocket','rocketPanel()'],['⚙️','Settings','roomSettings()'],['↗','Share','shareRoom()'],['🔊','Sound Test','soundTest()']].map(x=>`<div class="tile" onclick="${x[2]}"><span>${x[0]}</span>${x[1]}</div>`).join('')}
+ ${[['🎮','Games','openGamesPanel()'],['🎲','Ludo','openGame(\'ludo\',\'Ludo\')'],['🚀','Crash Rocket','openGame(\'crash\',\'CrashRocket\')'],['🎁','Gift','openGifts()'],['🧧','Lucky Bag','openLuckyBag()'],['✨','Effects','effectsPreview()'],['🎵','Music','musicPanel()'],['🛍️','Shop','openStore()'],['👕','Outfit','openMyItems()'],['🏆','Contribution','openContribution()'],['🚀','Rocket','rocketPanel()'],['⚙️','Settings','roomSettings()'],['↗','Share','shareRoom()'],['🔊','Sound Test','soundTest()']].map(x=>`<div class="tile" onclick="${x[2]}"><span>${x[0]}</span>${x[1]}</div>`).join('')}
  </div>`)}
 function musicPanel(){openModal('<h3>🎵 Music</h3><p class="muted">Room music test system.</p>'+['🎹 Piano','🎸 Guitar','🥁 Beat','🎻 Violin'].map(m=>`<button class="alt" onclick="roomSay('🎵 ${m} bajche');closeModal()">${m}</button>`).join(''))}
 function effectsPreview(){openModal(`<h3>✨ Effects Preview</h3><p class="muted">Coin chara effect dekho.</p>
@@ -2336,9 +2407,9 @@ async function dropBag(a){if(!await spend(a))return;addContrib(a,'Lucky Bag',{no
 function bagRecord(){openModal('<h3>🧧 Lucky Bag Record</h3>'+(extra.bagRecord.slice().reverse().map(r=>`<div class="menurow">🧧 Lucky Bag<em>🪙 ${fmt(r.amount)}</em></div>`).join('')||'<p class="muted">Record nai.</p>'))}
 // ===== Games: main-app colorful systems =====
 const GAME_LIST=[['🍎','GreedyBaby','greedy'],['🍓','LuckyFruit','fruit'],['7️⃣','Lucky77 Pro','slot'],['🎡','GiftWheel','wheel'],['🚀','CrashRocket','crash'],['⭐','Greedy Star','greedy'],['💎','Super Gems','gems'],['🎰','Original 777','slot'],['🏆','MegaJackpot','slot'],['🐉','DragonVSTiger','dvt'],['🍀','Lucky777','slot'],['👑','SVIPGreedy','greedy'],['🃏','Teen Patti','cards'],['🌾','GreedyFarm','greedy'],['🍇','CrazyFruit','fruit'],['🎣','Fishing','fish'],['🔮','CrazyGems','gems'],['🏛️','GateOfOlympus','gems'],['🏮','FortuneLamp','wheel'],['🥇','LuckyWinnerPro','wheel'],['💰','GreedyTreasure','greedy'],['🍯','FortunePot','wheel'],['🚀','Rocket','crash'],['🎲','Dice','dice'],['🐲','Dragon Tiger','dvt'],['🎡','Party Wheel','wheel'],['🎲','Ludo','ludo']];
-/* Ekhon Greedy Baby + Ludo dekhabe. Baki game-er code niche lukano ache;
+/* Ekhon Greedy Baby + Ludo + Crash Rocket dekhabe. Baki game-er code niche lukano ache;
    pore user ekta ekta kore bolle sei game-er nam ei list-e add korlei panel-e ashbe. */
-const VISIBLE_GAMES=['GreedyBaby','Ludo'];
+const VISIBLE_GAMES=['GreedyBaby','Ludo','CrashRocket'];
 let ludoTimer=null,ludoRollTimer=null;
 let bet=10000,selectedFood=0,gameBusy=false,currentGame='greedy',currentGameName='GreedyBaby',gameHistory=[],gameTimer=null,crashState=null,autoOn=false,wheelRot=0;
 const FOODS=[['🍎','Apple',5],['🍋','Lemon',5],['🍓','Strawberry',5],['🥭','Mango',5],['🐟','Fish',10],['🍔','Burger',15],['🍕','Pizza',25],['🍗','Chicken',45]];
@@ -2356,9 +2427,9 @@ function podiumHtml(){const info=greedyInfo();if(info.phase!=='show')return '';
   return `<span>${medal[i]} ${avatarHtml(nm,avatarOf(x.id,pp),28)}${esc(nm)} · ID ${100000+Number(x.id)} <b class="podiumCoin">🪙 ${fmt(x.prize)}</b></span>`}).join('')}</div>`}
 function chipList(){const c=gameCfg(currentGameName);
  if(c.chips){const x=c.chips.split(',').map(v=>Number(v.trim())).filter(Boolean);if(x.length)return x}
- return currentGame==='slot'?[5000,10000,30000,100000,200000,300000,500000,1000000,2000000,5000000]:currentGame==='greedy'?[10000,50000,100000,500000,1000000,5000000]:[10000,50000,100000,500000,1000000,5000000]}
+ return currentGame==='crash'?[10000,100000,500000,1000000,5000000]:currentGame==='slot'?[5000,10000,30000,100000,200000,300000,500000,1000000,2000000,5000000]:currentGame==='greedy'?[10000,50000,100000,500000,1000000,5000000]:[10000,50000,100000,500000,1000000,5000000]}
 function chipsHtml(){return `<div class="gameChips">${chipList().map(x=>`<button class="${bet===x?'on':''}" onclick="setBet(${x})">${x>=1000000?(x/1000000)+'M':(x/1000)+'K'}</button>`).join('')}</div>`}
-function setBet(x){bet=x;document.querySelectorAll('.gameChips button').forEach(b=>b.classList.toggle('on',b.textContent===(x>=1000000?(x/1000000)+'M':(x/1000)+'K')));
+function setBet(x){bet=x;document.querySelectorAll('.gameChips button').forEach(b=>b.classList.toggle('on',b.textContent===(x>=1000000?(x/1000000)+'M':(x/1000)+'K')));document.querySelectorAll('.crashChip').forEach(b=>b.classList.toggle('on',Number(b.dataset.amt)===x));
  const tb=document.getElementById('totalBet');if(tb)tb.textContent='TOTAL BET 🪙 '+fmt(bet)}
 function gameHead(icon){const c=gameCfg(currentGameName);
  if(currentGame==='greedy')return `<div class="greedyTopBar"><span class="gamePill coinNow" id="gameCoins">🪙 ${fmt(me.coins)}</span><b>🐘 GreedyBaby</b><button class="infoBtn" onclick="openGreedyInfo()" title="Greedy Info / History list">ℹ️ Info</button></div>`;
@@ -2374,7 +2445,7 @@ function openGamesPanel(){clearGameTimer();gameBusy=false;
  openModal(`<div class="gameSheet gamesHome"><h3>🎮 Lucky Games</h3>
  <div class="gameTop"><span class="gamePill coinNow">🪙 ${fmt(me.coins)}</span><span class="gamePill">TODAY'S WIN 🪙 ${fmt(extra.todayWin||0)}</span><span class="gamePill">Games Today: ${extra.gamesToday||0}</span></div>
  ${podiumHtml()}
- <div class="gameTiles" style="grid-template-columns:repeat(${Math.min(visible.length,2)},minmax(130px,1fr));justify-content:center">${visible.map(([g,i])=>{const c=gameCfg(g[1]);const isGreedy=g[1]==='GreedyBaby';const nm=isGreedy?'GreedyBaby':(c.name||g[1]);const off=!isGreedy&&c.on===false;
+ <div class="gameTiles" style="grid-template-columns:repeat(${Math.min(visible.length,3)},minmax(0,1fr));justify-content:center">${visible.map(([g,i])=>{const c=gameCfg(g[1]);const isGreedy=g[1]==='GreedyBaby';const nm=isGreedy?'GreedyBaby':g[1]==='CrashRocket'?'Crash Rocket':(c.name||g[1]);const off=!isGreedy&&c.on===false;
   return `<div class="gameTile ${off?'off':''}" style="min-height:118px;font-size:16px;background:${c.color?esc(c.color):TILE_COLORS[i%TILE_COLORS.length]}"  onclick="${off?"toast('This game is off')":'openGameByIndex('+i+')'}"><span>${isGreedy?foodIcon(0):g[0]}</span>${esc(nm)}</div>`}).join('')}</div></div>`)}
 function openGameByIndex(i){const g=GAME_LIST[i];if(!VISIBLE_GAMES.includes(g[1]))return;openGame(g[2],g[1]==='GreedyBaby'?'GreedyBaby':(gameCfg(g[1]).name||g[1]))}
 function roundPhase(){const t=Math.floor(Date.now()/1000)%45;
@@ -2692,14 +2763,14 @@ function openGame(kind,name){clearGameTimer();currentGame=kind;currentGameName=n
  else if(kind==='greedy'){cls='greedyBg';icon='🐘';bet=100000;body='<div id="greedyBody">'+greedyHtml()+'</div>'}
  else if(kind==='fruit'){cls='fruitBg';icon='🍓';body=wheelHtml(kind)}
  else if(kind==='slot'){cls='slotBg';icon='7️⃣';body=slotHtml()}
- else if(kind==='crash'){cls='crashBg';icon='🚀';body=`${chipsHtml()}<div class="gameStage"><div class="stageBig" id="crashRocket">🚀</div><div class="stageMult" id="crashBox">1.00x</div><p class="gameNote">Rocket uthbe, crash howar age Collect koro</p></div><div class="resultBanner" id="resultBanner"></div><div class="row"><button class="gold" id="crashBtn" onclick="playCrash()">Place Bet & Fly</button><button class="purple" id="collectBtn" onclick="collectCrash()" disabled>Collect</button></div>`}
+ else if(kind==='crash'){cls='crashBg';icon='🚀';if(!CRASH_CHIPS.includes(bet))bet=10000;ensureCrashState();body='<div id="crashBody">'+crashHtml()+'</div>'}
  else if(kind==='dice'){cls='diceBg';icon='🎲';body=`${chipsHtml()}<div class="gameStage"><div class="stageBig" id="diceBox">🎲 🎲</div><div class="stageMult" id="diceSum">?</div></div><div class="resultBanner" id="resultBanner"></div><div class="row"><button onclick="playDice('low')">Low 2-6<br>x2</button><button class="gold" onclick="playDice('seven')">7<br>x5</button><button onclick="playDice('high')">High 8-12<br>x2</button></div>`}
  else if(kind==='dvt'){cls='dvtBg';icon='🐉';body=`${chipsHtml()}<div class="gameStage"><div class="stageBig" id="dvtBox">🐉 ⚔️ 🐅</div><p class="gameNote">Dragon na Tiger, konta boro card pabe?</p></div><div class="resultBanner" id="resultBanner"></div><div class="row"><button onclick="playDVT('dragon')">🐉 Dragon x2</button><button class="gold" onclick="playDVT('tie')">Tie x8</button><button onclick="playDVT('tiger')">🐅 Tiger x2</button></div>`}
  else if(kind==='wheel'){cls='wheelGameBg';icon='🎡';body=`${chipsHtml()}<div class="gameStage"><div class="spinWheel" id="giftWheel" style="transform:rotate(${wheelRot}deg)">🎁</div></div><div class="resultBanner" id="resultBanner"></div><button class="gold" onclick="playGiftWheel()">🎡 Spin Wheel</button>`}
  else{const icons={gems:'💎',cards:'🃏',fish:'🐠'};icon=icons[kind]||'🎮';
   body=`${chipsHtml()}<div class="gameStage"><div class="stageBig" id="genBox">${icon}</div><p class="gameNote">${esc(name)} · Win hole bet er 2x-10x coin</p></div><div class="resultBanner" id="resultBanner"></div><button class="gold" onclick="playGeneric()">▶ Play · 🪙 ${fmt(bet)}</button>`}
- openModal(`<div class="gameSheet ${cls}" id="gameSheet">${kind==='ludo'?'<h3>🎲 Ludo</h3><div class="gameTop"><span class="gamePill coinNow" id="gameCoins">🪙 '+fmt(me.coins)+'</span><span class="gamePill">4 Players</span></div>':gameHead(icon)}${body}${kind==='greedy'||kind==='ludo'?'':gameFoot()}</div>`);
- if(kind==='greedy')startGreedyClock();else if(kind==='fruit')startRoundClock();else if(kind==='ludo'){const st=loadLudo();if(st.turn!==0&&st.winner<0)scheduleLudoAI(700)}}
+ openModal(`<div class="gameSheet ${cls}" id="gameSheet">${kind==='crash'?'':kind==='ludo'?'<h3>🎲 Ludo</h3><div class="gameTop"><span class="gamePill coinNow" id="gameCoins">🪙 '+fmt(me.coins)+'</span><span class="gamePill">4 Players</span></div>':gameHead(icon)}${body}${kind==='greedy'||kind==='ludo'||kind==='crash'?'':gameFoot()}</div>`);
+ if(kind==='greedy')startGreedyClock();else if(kind==='crash')startCrashClock();else if(kind==='fruit')startRoundClock();else if(kind==='ludo'){const st=loadLudo();if(st.turn!==0&&st.winner<0)scheduleLudoAI(700)}}
 function floatCoin(amount,plus){const s=document.getElementById('gameSheet');if(!s)return;
  const e=document.createElement('div');e.className='floatCoin '+(plus?'plus':'minus');
  e.textContent=(plus?'+':'−')+'🪙 '+fmt(amount);s.appendChild(e);setTimeout(()=>e.remove(),1250);
@@ -2759,20 +2830,208 @@ async function autoSlot(){autoOn=!autoOn;toast(autoOn?'AUTO on':'AUTO off');
  if(!autoOn){openGame(currentGame,currentGameName);return}
  while(autoOn&&me.coins>=bet){const ok=await spinSlot();if(!ok)break;await new Promise(r=>setTimeout(r,2500))}
  autoOn=false}
-async function playCrash(){if(!await gameSpend())return;
- crashState={m:1,crashAt:1.25+Math.random()*4.5,done:false};
- const cb=document.getElementById('collectBtn');if(cb)cb.disabled=false;
- const bb=document.getElementById('crashBtn');if(bb)bb.disabled=true;
- crashState.iv=setInterval(async()=>{if(!crashState||crashState.done)return;crashState.m+=0.06+crashState.m*0.012;
-  const el=document.getElementById('crashBox');if(el)el.textContent=crashState.m.toFixed(2)+'x';
-  const rk=document.getElementById('crashRocket');if(rk)rk.style.transform='translateY('+Math.max(-55,10-crashState.m*9)+'px) rotate(18deg)';
-  if(crashState.m>=crashState.crashAt){crashState.done=true;clearInterval(crashState.iv);
-   if(el)el.textContent='💥 '+crashState.crashAt.toFixed(2)+'x CRASH';
-   await gameWin(0,'Crash '+crashState.crashAt.toFixed(2)+'x')}},110)}
-async function collectCrash(){if(!crashState||crashState.done)return;crashState.done=true;clearInterval(crashState.iv);
- const prize=Math.floor(bet*crashState.m);
- const el=document.getElementById('crashBox');if(el)el.textContent='✅ '+crashState.m.toFixed(2)+'x Collect';
- await gameWin(prize,'Crash collect '+crashState.m.toFixed(2)+'x')}
+// ===== Crash Rocket: screenshot system (Place Bet -> fly -> collect/crash) =====
+const CRASH_CHIPS=[10000,100000,500000,1000000,5000000];
+let crashBetEvents={map:{},fetchAt:0,fetching:false};
+function crashPoint(){const u=Math.random();let cp=0.97/(1-u);if(cp>50)cp=50;return Math.max(1,Math.floor(cp*100)/100)}
+function crashRoundNo(){return 100000+(Math.floor(Date.now()/20000)%900000)}
+function ensureCrashState(){if(crashState&&crashState.phase)return crashState;
+ crashState={phase:'bet',round:crashRoundNo(),endsAt:Date.now()+5000,startedAt:0,m:1,crashAt:crashPoint(),betTotal:0,collected:false,collectX:0,prize:0,spending:false,iv:null,historyDone:false};
+ return crashState}
+function newCrashRound(){const iv=crashState&&crashState.iv;
+ crashState={phase:'bet',round:(crashState?crashState.round+1:crashRoundNo()),endsAt:Date.now()+5000,startedAt:0,m:1,crashAt:crashPoint(),betTotal:0,collected:false,collectX:0,prize:0,spending:false,iv:iv||null,historyDone:false};
+ crashBetEvents={map:{},fetchAt:0,fetching:false};fetchCrashBets(true);renderCrash()}
+function crashHist(){return Array.isArray(extra.crashHistory)?extra.crashHistory:[]}
+function crashHistHtml(){const h=crashHist().slice(-4).reverse();
+ if(!h.length)return '<span class="dim">—</span>';
+ return h.map(x=>`<span class="${x>=5?'big':''}">${Number(x).toFixed(2)}</span>`).join('')}
+function crashAmt(x){return x>=1000000?(Math.round(x/100000)/10)+'M':x>=1000?(Math.round(x/100)/10)+'K':''+x}
+function crashPlayers(){const by={};
+ const add=(id,name,amount,collected)=>{if(id==null)return;const k=String(id);
+  if(!by[k])by[k]={id:id,name:name||'',amount:0,collected:0};
+  if(name)by[k].name=name;by[k].amount+=Number(amount)||0;
+  if(collected)by[k].collected=Math.max(by[k].collected,Number(collected)||0)};
+ (typeof seats!=='undefined'?seats:[]).forEach(st=>{const pp=profiles[st.profile_id];add(st.profile_id,(pp&&pp.name)||st.name||'',0,0)});
+ const cutoff=Date.now()-45000;
+ Object.values(crashBetEvents.map).forEach(ev=>{if(!ev||Number(ev.at||0)<cutoff)return;
+  if(room&&ev.roomId!=null&&String(ev.roomId)!==String(room.id))return;
+  if(me&&String(ev.userId)===String(me.id))return;
+  add(ev.userId,ev.name,ev.type==='collect'?0:ev.amount,ev.type==='collect'?ev.x:0)});
+ if(me)add(me.id,me.name,crashState?crashState.betTotal:0,crashState&&crashState.collected?crashState.collectX:0);
+ return Object.values(by).map(p=>{const pp=profiles[p.id];if(!p.name)p.name=(pp&&pp.name)||('ID '+(100000+Number(p.id)));return p})
+  .sort((a,b)=>(b.amount-a.amount)||String(a.name).localeCompare(String(b.name)))}
+function crashPlayersHtml(){const list=crashPlayers();
+ if(!list.length)return '<div class="crashEmpty">Room-e keu nai.<br>Chip-e tap kore bet dao.</div>';
+ return list.slice(0,30).map(p=>`<div class="crashPlayer ${me&&String(p.id)===String(me.id)?'me':''}" title="${esc(p.name)}">${avatarHtml(p.name,avatarOf(p.id,profiles[p.id]),32)}<span class="amt">${p.amount>0?'<span class="cc">🪙</span> '+crashAmt(p.amount):'—'}${p.collected?'<br><span class="col">✅ '+p.collected.toFixed(2)+'x</span>':''}</span></div>`).join('')}
+function crashHtml(){const st=ensureCrashState();
+ const autoX=Math.max(1.1,Math.min(20,Number(extra.crashAuto)||1.1));
+ return `<div class="crashWrap">
+ <div class="crashIcons">
+  <button onclick="openCrashInfo()" title="History">🕐</button>
+  <button onclick="openCrashInfo()" title="Rules">?</button>
+  <button id="crashSoundBtn" onclick="toggleCrashSound()" title="Sound">${extra.crashSound===false?'🔇':'🔊'}</button>
+  <button onclick="closeModal()" title="Close">✕</button>
+ </div>
+ <div class="crashTop">
+  <span class="crashCoin"><span class="cc">🪙</span><span id="gameCoins">${fmt(me.coins)}</span></span>
+  <button class="crashPlus" onclick="openWallet('coins')" title="Recharge">+</button>
+  <button class="crashInfoBtn" onclick="openCrashInfo()" title="Info">i</button>
+  <div class="crashHist" id="crashHist">${crashHistHtml()}</div>
+ </div>
+ <div class="crashStage">
+  <div class="crashRail">
+   <div class="crashRailHead" id="crashRailHead">👤 0&nbsp; <span class="tot">🪙 0</span></div>
+   <div class="crashPlayers" id="crashPlayers">${crashPlayersHtml()}</div>
+  </div>
+  <div class="crashField">
+   <div class="crashRound" id="crashRound">Round:${st.round}</div>
+   <div class="crashTrophy" onclick="openCrashInfo()"><div class="cup">🏆</div><b>99+</b></div>
+   <div class="crashSide">CRASH ROCKET</div>
+   <div class="crashTicks"></div>
+   <div class="crashPlanet"></div>
+   <div class="crashTrail" id="crashTrail" style="display:none"></div>
+   <div class="crashRing" id="crashRing"><small>Place Bet</small><b id="crashCount">5.0s</b></div>
+   <div class="crashMult" id="crashMult" style="display:none"><b id="crashBox">1.00x</b><span id="crashMultNote"></span></div>
+   <div class="crashRocket" id="crashRocket" style="left:6%;bottom:7%">🚀</div>
+  </div>
+ </div>
+ <div class="crashBottom">
+  <div class="crashChips">${CRASH_CHIPS.map(x=>`<button class="crashChip ${bet===x?'on':''}" data-amt="${x}" onclick="crashChip(${x})"><span class="cc">🪙</span> ${crashAmt(x)}</button>`).join('')}</div>
+  <div class="crashControls">
+   <div class="crashAuto">
+    <div class="crashStep"><button onclick="crashAutoStep(-1)">‹</button><b id="crashAutoX">${autoX.toFixed(2)} x</b><button onclick="crashAutoStep(1)">›</button></div>
+    <label><input type="checkbox" id="crashAutoOn" ${extra.crashAutoOn?'checked':''} onchange="crashAutoToggle(this.checked)"> Auto-Collect</label>
+   </div>
+   <button class="crashMain" id="crashMainBtn" onclick="crashMainTap()">Tap an Amount to Bet</button>
+  </div>
+ </div>
+ </div>`}
+function renderCrash(){const st=crashState;if(!st||!document.getElementById('crashBody'))return;
+ const coins=document.getElementById('gameCoins');if(coins)coins.textContent=fmt(me.coins);
+ const hist=document.getElementById('crashHist');if(hist)hist.innerHTML=crashHistHtml();
+ const round=document.getElementById('crashRound');if(round)round.textContent='Round:'+st.round;
+ const list=crashPlayers(),bettors=list.filter(p=>p.amount>0);
+ const total=bettors.reduce((a,p)=>a+p.amount,0);
+ const head=document.getElementById('crashRailHead');
+ if(head)head.innerHTML='👤 '+(bettors.length||list.length)+'&nbsp; <span class="tot">🪙 '+crashAmt(total)+'</span>';
+ const pl=document.getElementById('crashPlayers');if(pl)pl.innerHTML=crashPlayersHtml();
+ const ring=document.getElementById('crashRing'),mult=document.getElementById('crashMult'),
+       box=document.getElementById('crashBox'),note=document.getElementById('crashMultNote'),
+       rk=document.getElementById('crashRocket'),trail=document.getElementById('crashTrail'),
+       btn=document.getElementById('crashMainBtn');
+ document.querySelectorAll('.crashChip').forEach(b=>{b.disabled=st.phase!=='bet'||st.spending});
+ if(st.phase==='bet'){
+  const left=Math.max(0,(st.endsAt-Date.now())/1000);
+  if(ring){ring.style.display='flex';ring.style.background='radial-gradient(circle,#041a4d 58%,transparent 59%),conic-gradient(#35c4ff '+(left/5*360)+'deg,#123a8c 0deg)'}
+  const c=document.getElementById('crashCount');if(c)c.textContent=left.toFixed(1)+'s';
+  if(mult)mult.style.display='none';
+  if(rk){rk.style.left='6%';rk.style.bottom='7%';rk.textContent='🚀';rk.classList.remove('fly')}
+  if(trail)trail.style.display='none';
+  if(btn){btn.classList.remove('collect');btn.disabled=false;
+   btn.innerHTML=st.betTotal>0?'Bet Placed 🪙 '+fmt(st.betTotal)+'<small>Rocket launch hobe… aro chip tap kore bet barate paro</small>':'Tap an Amount to Bet'}
+ }else{
+  if(ring)ring.style.display='none';
+  if(mult){mult.style.display='block';mult.className='crashMult'+(st.phase==='show'?' boom':st.collected?' won':'')}
+  if(box)box.textContent=(st.phase==='show'?'💥 ':'')+st.m.toFixed(2)+'x';
+  if(note)note.textContent=st.phase==='show'?'CRASH!':st.collected?'✅ Collected '+st.collectX.toFixed(2)+'x · 🪙 '+fmt(st.prize):st.betTotal>0?'Collect koro crash howar age!':'';
+  const p=Math.min(1,Math.log(Math.max(1,st.m))/Math.log(10));
+  if(rk){rk.style.left=(6+58*p)+'%';rk.style.bottom=(7+62*p)+'%';
+   rk.textContent=st.phase==='show'?'💥':'🚀';rk.classList.toggle('fly',st.phase==='fly')}
+  if(trail){trail.style.display=st.phase==='fly'?'block':'none';
+   trail.style.left='8%';trail.style.bottom='10%';trail.style.width=(58*p)+'%';
+   trail.style.transform='rotate(-38deg)'}
+  if(btn){
+   if(st.phase==='fly'&&st.betTotal>0&&!st.collected){btn.disabled=false;btn.classList.add('collect');
+    btn.innerHTML='Collect 🪙 '+fmt(Math.floor(st.betTotal*st.m))+'<small>'+st.m.toFixed(2)+'x · Bet 🪙 '+fmt(st.betTotal)+'</small>'}
+   else if(st.phase==='fly'&&st.collected){btn.disabled=true;btn.classList.remove('collect');
+    btn.innerHTML='✅ Collected 🪙 '+fmt(st.prize)+'<small>'+st.collectX.toFixed(2)+'x</small>'}
+   else if(st.phase==='fly'){btn.disabled=true;btn.classList.remove('collect');
+    btn.innerHTML='Rocket Flying… '+st.m.toFixed(2)+'x<small>Next round-e bet dao</small>'}
+   else{btn.disabled=true;btn.classList.remove('collect');
+    btn.innerHTML='💥 Crash '+st.m.toFixed(2)+'x<small>Next round asche…</small>'}
+  }
+ }
+}
+function crashBeep(freq,dur){if(extra.crashSound===false)return;
+ try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  crashBeep.ctx=crashBeep.ctx||new AC();const ctx=crashBeep.ctx;
+  if(ctx.state==='suspended')ctx.resume();
+  const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=freq||660;
+  g.gain.setValueAtTime(.08,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+(dur||.18));
+  o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+(dur||.18))}catch(e){}}
+function toggleCrashSound(){extra.crashSound=extra.crashSound===false?true:false;saveExtra();
+ const b=document.getElementById('crashSoundBtn');if(b)b.textContent=extra.crashSound===false?'🔇':'🔊';
+ if(extra.crashSound!==false)crashBeep(880,.12)}
+function crashAutoStep(d){let x=Math.max(1.1,Math.min(20,(Number(extra.crashAuto)||1.1)+d*0.1));
+ extra.crashAuto=Math.round(x*100)/100;saveExtra();
+ const el=document.getElementById('crashAutoX');if(el)el.textContent=extra.crashAuto.toFixed(2)+' x'}
+function crashAutoToggle(on){extra.crashAutoOn=!!on;saveExtra()}
+async function publishCrashEvent(ev){if(!db||!me)return;
+ try{const rid=(room&&room.id)||(typeof rechargeRoomId==='function'?await rechargeRoomId():null);if(!rid)return;
+  ev.roomId=rid;await db.from('messages').insert({room_id:rid,profile_id:me.id,name:ev.type==='collect'?'__SH_CRASH_COLLECT__':'__SH_CRASH_BET__',text:JSON.stringify(ev)})}catch(e){}}
+async function fetchCrashBets(force){if(!db||crashBetEvents.fetching)return;
+ if(!force&&Date.now()-crashBetEvents.fetchAt<2500)return;
+ crashBetEvents.fetching=true;crashBetEvents.fetchAt=Date.now();let changed=false;
+ try{const q=await db.from('messages').select('id,profile_id,text').in('name',['__SH_CRASH_BET__','__SH_CRASH_COLLECT__']).order('id',{ascending:false}).limit(200);
+  (q.data||[]).forEach(m=>{try{const ev=JSON.parse(m.text);
+   if(ev&&ev.betId&&Date.now()-Number(ev.at||0)<45000&&!crashBetEvents.map[ev.betId]){
+    if(ev.userId==null)ev.userId=m.profile_id;crashBetEvents.map[ev.betId]=ev;changed=true}}catch(e){}})}catch(e){}
+ crashBetEvents.fetching=false;
+ if(changed&&document.getElementById('crashBody')){
+  const ids=[...new Set(Object.values(crashBetEvents.map).map(e=>e.userId).filter(x=>x!=null))];
+  if(ids.length&&typeof fetchProfiles==='function')fetchProfiles(ids).then(()=>renderCrash());else renderCrash()}}
+async function crashChip(amount){const st=ensureCrashState();bet=amount;setBet(amount);
+ if(st.phase!=='bet'){toast('Next round-e bet dao');return}
+ if(st.spending)return;st.spending=true;renderCrash();
+ const ok=await spend(amount);st.spending=false;
+ if(!ok){renderCrash();return}
+ if(st.phase!=='bet'){ /* launch hoye geche majhkhane: coin ferot */ me.coins+=amount;saveMe();syncCoins();renderCrash();return}
+ if(st.betTotal===0){extra.gamesToday=(extra.gamesToday||0)+1;saveExtra()}
+ st.betTotal+=amount;crashBeep(520,.08);
+ publishCrashEvent({betId:'cb'+Date.now()+'-'+Math.random().toString(36).slice(2,8),type:'bet',userId:me.id,name:me.name,amount:amount,round:st.round,at:Date.now()});
+ renderCrash()}
+function crashMainTap(){const st=ensureCrashState();
+ if(st.phase==='fly'&&st.betTotal>0&&!st.collected)collectCrash();
+ else if(st.phase==='bet')toast('Nicher chip-e tap kore amount bet dao')}
+async function collectCrash(){const st=crashState;
+ if(!st||st.phase!=='fly'||st.collected||st.betTotal<=0)return;
+ st.collected=true;st.collectX=Math.floor(st.m*100)/100;
+ st.prize=Math.floor(st.betTotal*st.collectX);
+ extra.prevWinner='🚀 Crash '+st.collectX.toFixed(2)+'x';
+ extra.crashTop=Array.isArray(extra.crashTop)?extra.crashTop:[];
+ extra.crashTop.push({name:me.name,x:st.collectX,prize:st.prize,at:Date.now()});
+ extra.crashTop=extra.crashTop.slice(-30);saveExtra();crashBeep(990,.2);
+ publishCrashEvent({betId:'cc'+Date.now()+'-'+Math.random().toString(36).slice(2,8),type:'collect',userId:me.id,name:me.name,x:st.collectX,amount:st.prize,round:st.round,at:Date.now()});
+ renderCrash();await earn(st.prize);renderCrash()}
+function crashDoCrash(){const st=crashState;if(!st||st.historyDone)return;
+ st.phase='show';st.m=st.crashAt;st.historyDone=true;st.endsAt=Date.now()+2600;
+ extra.crashHistory=crashHist();extra.crashHistory.push(st.crashAt);
+ extra.crashHistory=extra.crashHistory.slice(-30);
+ if(st.betTotal>0&&!st.collected)extra.prevWinner='🚀 Crash '+st.crashAt.toFixed(2)+'x';
+ saveExtra();crashBeep(140,.35);renderCrash()}
+function tickCrash(){const st=crashState;if(!st)return;
+ const ui=!!document.getElementById('crashBody');
+ if(!ui&&st.phase==='bet'&&st.betTotal===0){clearInterval(st.iv);crashState=null;return}
+ const now=Date.now();
+ if(st.phase==='bet'&&now>=st.endsAt){
+  st.phase='fly';st.startedAt=now;st.m=1;crashBeep(740,.15);fetchCrashBets(true);renderCrash();return}
+ if(st.phase==='fly'){
+  st.m=Math.exp(0.18*(now-st.startedAt)/1000);
+  if(st.m>=st.crashAt){crashDoCrash();return}
+  if(extra.crashAutoOn&&st.betTotal>0&&!st.collected&&st.m>=(Number(extra.crashAuto)||1.1)){collectCrash()}
+  if(ui)renderCrash();return}
+ if(st.phase==='show'&&now>=st.endsAt){newCrashRound();return}
+ if(ui)renderCrash();
+ if(ui&&now-(crashBetEvents.fetchAt||0)>3000)fetchCrashBets(false)}
+function startCrashClock(){const st=ensureCrashState();
+ if(st.iv)return;st.iv=setInterval(tickCrash,60);fetchCrashBets(true);renderCrash()}
+function openCrashInfo(){const h=crashHist().slice().reverse();
+ const top=(Array.isArray(extra.crashTop)?extra.crashTop:[]).slice().sort((a,b)=>b.prize-a.prize).slice(0,5);
+ openModal(`<div class="gameSheet crashBg" style="padding:16px"><h3>🚀 Crash Rocket</h3>
+ <p style="line-height:1.55">Place Bet time-e chip-e tap kore coin bet dao. Rocket urbe ar multiplier barbe — crash howar age <b>Collect</b> chaplei bet × multiplier coin paba. Crash hoye gele bet sesh. Auto-Collect ON rakhle set kora x-e nije nije collect hobe.</p>
+ <p><b>History:</b> ${h.length?h.map(x=>Number(x).toFixed(2)+'x').join(' · '):'—'}</p>
+ <p><b>🏆 Tomar top collect:</b><br>${top.length?top.map((t,i)=>(i+1)+'. '+esc(t.name)+' · '+Number(t.x).toFixed(2)+'x · 🪙 '+fmt(t.prize)).join('<br>'):'—'}</p>
+ <button class="gold" onclick="openGame('crash','CrashRocket')">← Crash Rocket-e firo</button></div>`)}
 async function playDice(choice){if(!await gameSpend())return;
  let n=0;const iv=setInterval(()=>{const e=document.getElementById('diceBox');if(e)e.textContent='🎲'+(1+Math.floor(Math.random()*6))+' 🎲'+(1+Math.floor(Math.random()*6));n++},90);
  setTimeout(async()=>{clearInterval(iv);const a=1+Math.floor(Math.random()*6),b=1+Math.floor(Math.random()*6),sum=a+b;
@@ -3559,7 +3818,7 @@ setInterval(()=>{const ev=eventList().filter(e=>e.live!==false);if(!ev.length)re
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},4000);
-const SH_BUILD='2026-12-19-2145-voice-relay';
+const SH_BUILD='2026-12-20-crash-rocket';
 try{const _qs=new URLSearchParams(location.search);
  if(!_qs.has('code')&&!location.hash.includes('access_token')){
   // GitHub Pages 10 minute cache rakhe: app bondho kore khulleo purono
