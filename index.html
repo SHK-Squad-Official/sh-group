@@ -3159,21 +3159,8 @@ if(fe&&!fe.value)fe.value=first.email;if(fn&&!fn.value)fn.value=first.name||'';
 async function useRemembered(email){
 const acc=rememberedAccounts().find(x=>String(x.email).toLowerCase()===String(email).toLowerCase());
 if(!acc)return;
-showRestoring(true);
-try{
-const cached=cachedProfileFor(acc.email);
-if(cached&&cached.id){setLoginProvider(acc.provider||'google');me=cached;hydrateProfileExtraFromMe();await afterLogin({google:acc.provider==='google'});showRestoring(false);
-
-if(db)profileForEmail(acc.name,acc.email).then(fresh=>{if(fresh&&String(fresh.email||fresh.mobile||'').toLowerCase()===String(acc.email).toLowerCase()){const keep={name:me.name||fresh.name,gender:me.gender||fresh.gender,birthday:me.birthday||fresh.birthday,bio:me.bio||fresh.bio,avatar:me.avatar||fresh.avatar,profile_complete:!!(me.profile_complete||fresh.profile_complete||profileCompleteLocal(acc.email,fresh.id))};me=Object.assign({},fresh,keep);if(me.profile_complete)markProfileComplete();hydrateProfileExtraFromMe();saveMe();showApp()}}).catch(()=>{});
-return}
-if(db){try{const {data}=await withTimeout(db.auth.getSession(),6000,'Gmail session');const u=data&&data.session&&data.session.user;
-if(u&&String(u.email||'').toLowerCase()===String(email).toLowerCase()){await checkGoogleSession(true);return}}catch(e){}}
-if(acc.provider==='google'&&acc.id){setLoginProvider('google');me={id:acc.id,name:acc.name||acc.email.split('@')[0],email:acc.email,mobile:acc.email,coins:500000,avatar:acc.avatar||''};hydrateProfileExtraFromMe();await afterLogin({google:true});showRestoring(false);return}
-if(acc.provider==='google'){showRestoring(false);googleLogin(acc.email);return}
-if(!db)return localLogin(acc.name,acc.email);
-setLoginProvider(acc.provider||'gmail');me=await profileForEmail(acc.name,acc.email);await afterLogin();
-}catch(e){showRestoring(false);toast('Gmail login problem: '+(e.message||e)+'\nPlease try again with the Google button.')}
-showRestoring(false);
+if(acc.provider==='google'&&!acc.id&&!cachedProfileFor(acc.email)){googleLogin(acc.email);return}
+await enterInstant(acc.name,acc.email,acc.provider||'google');
 }
 function showRestoring(on){const el=document.getElementById('restoringLogin');if(el)el.classList.toggle('open',!!on)}
 function saveMe(){if(me){localStorage.setItem('shg_me',JSON.stringify(me));try{localStorage.removeItem('shg_logged_out')}catch(e){}}cacheProfile();rememberAccount();renderMe()}
@@ -3705,22 +3692,66 @@ email=String(email||'').trim().toLowerCase();
 if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))throw new Error('Enter a valid email/Gmail');
 if(!db)throw new Error('Database is not connected');
 const find=async()=>{
-for(const col of ['email','mobile']){
-try{const q=await withTimeout(db.from('profiles').select('*').eq(col,email).maybeSingle(),9000,'Profile khujche');
-if(q.data)return q.data;if(q.error&&!/column|email|mobile/i.test(q.error.message||''))throw q.error}catch(e){if(/timeout/i.test(e.message||''))throw e}
-}return null};
-let found=await find();if(found){lastProfileCreated=false;await checkServerProfileComplete(found,email);return found}
+/* Parallel: email + mobile ekshathe, sequential 9s+9s opekkha na */
+const rs=await Promise.all(['email','mobile'].map(col=>withTimeout(db.from('profiles').select('*').eq(col,email).maybeSingle(),7000,'Finding profile').catch(e=>({data:null,error:e}))));
+for(const q of rs)if(q&&q.data)return q.data;
+const terr=rs.find(q=>q&&q.error&&/timeout/i.test(q.error.message||''));
+if(terr)throw terr.error;
+return null};
+let found=await find();if(found){lastProfileCreated=false;checkServerProfileComplete(found,email).catch(()=>{});return found}
 const base=name||email.split('@')[0];
 const variants=[{name:base,email:email,mobile:email},{name:base,mobile:email},{name:base,email:email},{name:base}];
 let lastErr=null;
 for(const v of variants){
-try{const r=await withTimeout(db.from('profiles').insert(v).select().single(),9000,'Profile banacche');
+try{const r=await withTimeout(db.from('profiles').insert(v).select().single(),7000,'Creating profile');
 if(r.data){lastProfileCreated=true;return r.data}
 lastErr=r.error;
-if(r.error&&/duplicate|unique/i.test(r.error.message||'')){found=await find();if(found){lastProfileCreated=false;await checkServerProfileComplete(found,email);return found}}
+if(r.error&&/duplicate|unique/i.test(r.error.message||'')){found=await find();if(found){lastProfileCreated=false;checkServerProfileComplete(found,email).catch(()=>{});return found}}
 }catch(e){lastErr=e;if(/timeout/i.test(e.message||''))break}
 }
 throw lastErr||new Error('Could not create profile');
+}
+
+/* Instant login: cached/remembered profile diye sathe sathe app-e dhoko,
+server profile background-e sync hobe — timeout toast diye atkabena. */
+let _profileSyncBusy={};
+function provisionalProfile(name,email){
+email=String(email||'').trim().toLowerCase();
+const cached=cachedProfileFor(email);if(cached&&cached.id)return cached;
+const acc=rememberedAccounts().find(x=>String(x.email).toLowerCase()===email);
+if(acc&&acc.id)return{id:acc.id,name:acc.name||name||email.split('@')[0],email:email,mobile:email,coins:500000,avatar:acc.avatar||'',profile_complete:!!acc.profileComplete};
+if(me&&String(me.email||me.mobile||'').toLowerCase()===email)return me;
+return{id:Math.abs([...email].reduce((a,c)=>a*31+c.charCodeAt(0),7)%900000)+1,name:name||email.split('@')[0],email:email,mobile:email,coins:500000,avatar:'',_provisional:true};
+}
+function syncProfileBackground(name,email,retry){
+email=String(email||'').trim().toLowerCase();if(!db||!email||_profileSyncBusy[email])return;
+_profileSyncBusy[email]=true;
+profileForEmail(name,email).then(fresh=>{
+delete _profileSyncBusy[email];
+if(!fresh||!me||String(me.email||me.mobile||'').toLowerCase()!==email)return;
+const prev=me,wasProvisional=!!prev._provisional;
+me=Object.assign({},fresh,{name:prev.name||fresh.name,gender:prev.gender||fresh.gender,birthday:prev.birthday||fresh.birthday,bio:prev.bio||fresh.bio,avatar:prev.avatar||fresh.avatar,cover:prev.cover||fresh.cover,coins:(Number(fresh.coins)>0?Number(fresh.coins):(Number(prev.coins)||0)),profile_complete:!!(prev.profile_complete||fresh.profile_complete||profileCompleteLocal(email,fresh.id))});
+if(wasProvisional&&String(fresh.id)!==String(prev.id)){ownRoom=null;try{ensureOwnRoom().catch(()=>{})}catch(e){}}
+if(me.profile_complete){markProfileComplete();hideProfileSetup()}
+hydrateProfileExtraFromMe();saveMe();showApp();
+}).catch(()=>{delete _profileSyncBusy[email];
+/* Silent retry, kono timeout toast na */
+if(!retry)setTimeout(()=>syncProfileBackground(name,email,true),9000);});
+}
+async function enterInstant(name,email,provider){
+setLoginProvider(provider);
+me=provisionalProfile(name,email);
+lastProfileCreated=false;
+hydrateProfileExtraFromMe();saveMe();showApp();showRestoring(false);
+syncProfileBackground(name,email);
+try{loadRooms()}catch(e){}
+try{startAdminSync()}catch(e){}
+setTimeout(()=>{try{ensureOwnRoom().catch(()=>{})}catch(e){}},600);
+try{maybeBindPendingInvite()}catch(e){}
+const _lst=shSlow()?3000:1500;
+setTimeout(()=>{try{syncMyProfileFromServer().then(()=>publishMyProfile(false))}catch(e){}},_lst);
+setTimeout(()=>{try{syncFollows(true);syncVisits(true)}catch(e){}},_lst*3);
+setTimeout(()=>{try{syncFamily(true)}catch(e){}},_lst*4);
 }
 function profileCompleteKey(){return me?('shg_profile_complete_'+me.id):''}
 function profileOwnerMatches(){if(!me)return false;if(!extra.profileOwnerId&&!extra.profileOwnerEmail)return !lastProfileCreated;return String(extra.profileOwnerId||'')===String(me.id)||String(extra.profileOwnerEmail||'').toLowerCase()===String(me.email||me.mobile||'').toLowerCase()}
@@ -3826,12 +3857,19 @@ async function afterLogin(options){
 options=options||{};
 saveMe();showApp();showRestoring(false);
 if(options.google&&!profileIsComplete()){
-// Reinstall-e local flag nai: age server-e dekho create agei hoye geche kina.
-if(!lastProfileCreated&&await checkServerProfileComplete(me,String(me.email||me.mobile||'').trim().toLowerCase())){hydrateProfileExtraFromMe();markProfileComplete();saveMe()}
-else{showProfileSetup();return}
+if(lastProfileCreated){showProfileSetup();return}
+/* Returning user hote pare: app-e dhuke thako, server check background-e.
+Evidence na pele tokhon-i setup page asbe, age theke atke thakbe na. */
+const _em=String(me.email||me.mobile||'').trim().toLowerCase(),_mid=me.id;
+checkServerProfileComplete(me,_em).then(ok=>{
+if(!me||String(me.id)!==String(_mid))return;
+if(ok||profileIsComplete()){hydrateProfileExtraFromMe();markProfileComplete();saveMe();hideProfileSetup()}
+else showProfileSetup();
+}).catch(()=>{if(me&&String(me.id)===String(_mid)&&!profileIsComplete())showProfileSetup()});
 }
 hideProfileSetup();
-try{await withTimeout(ensureOwnRoom(),9000,'Room')}catch(e){ownRoom=ownRoom||{id:me.id,owner_id:me.id,name:me.name+"'s Room",announcement:'Welcome to my room!'};renderMe()}
+/* Own room background-e, login atkabena */
+withTimeout(ensureOwnRoom(),7000,'Room').catch(()=>{if(!ownRoom){ownRoom={id:me.id,owner_id:me.id,name:me.name+"'s Room",announcement:'Welcome to my room!'};renderMe()}});
 try{loadRooms()}catch(e){}
 try{startAdminSync()}catch(e){}
 /* Login burst stagger: slow net-e sob ekshathe namle phone atke jay */
@@ -3845,13 +3883,15 @@ if(extra.updateNotice)toast(extra.updateNotice)
 }
 async function login(){const name=document.getElementById('name').value.trim(),gmail=document.getElementById('gmail').value.trim();
 if(!name||!gmail)return toast('Enter your name and Gmail. No mobile number needed.');
-if(!db)return localLogin(name,gmail);try{setLoginProvider('gmail');me=await profileForEmail(name,gmail);await afterLogin()}catch(e){toast(e.message+'\nRun the permission grant code in Supabase SQL Editor.')}}
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(gmail))return toast('Enter a valid email/Gmail');
+await enterInstant(name,gmail,'gmail');toast('Login successful')}
 function toggleFb(){const b=document.getElementById('fbBox'),t=document.getElementById('testBox');const open=!b.classList.contains('open');b.classList.toggle('open',open);t.classList.remove('open');if(open)setTimeout(()=>document.getElementById('fbName').focus(),60)}
 function toggleTestLogin(force){const b=document.getElementById('testBox'),f=document.getElementById('fbBox');const open=force===true?true:!b.classList.contains('open');b.classList.toggle('open',open);f.classList.remove('open');if(open)setTimeout(()=>document.getElementById('name').focus(),60)}
 function loginTerms(x){toast(x+' — SH-Group Voice Chat Rooms');return false}
 async function fbLogin(){const name=document.getElementById('fbName').value.trim(),email=document.getElementById('fbEmail').value.trim();
 if(!name||!email)return toast('Enter your Facebook name and email. Do not enter your password.');
-if(!db)return localLogin(name,email);try{setLoginProvider('facebook');me=await profileForEmail(name,email);await afterLogin();toast('Facebook email test login successful')}catch(e){toast(e.message)}}
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return toast('Enter a valid email');
+await enterInstant(name,email,'facebook');toast('Facebook email test login successful')}
 let googleLoginBusy=false;
 async function googleLogin(emailHint){
 if(googleLoginBusy)return;googleLoginBusy=true;
@@ -3891,26 +3931,21 @@ const currentEmail=String(me&&(me.email||me.mobile)||'').trim().toLowerCase();
 const sameUser=me&&currentEmail===String(u.email).trim().toLowerCase();
 if(sameUser&&!force&&!googleOAuthReturn){
 // App khullei cached profile diye dhuke geche; server theke fresh profile nao, login chaibo na.
-try{const prev=me;const fresh=await profileForEmail(googleProfileMeta.name,u.email);me=Object.assign({},fresh,{name:prev.name||fresh.name,gender:prev.gender||fresh.gender,birthday:prev.birthday||fresh.birthday,bio:prev.bio||fresh.bio,avatar:prev.avatar||fresh.avatar,cover:prev.cover||fresh.cover,profile_complete:!!(prev.profile_complete||fresh.profile_complete||profileCompleteLocal(u.email,fresh.id))});if(me.profile_complete)markProfileComplete()}catch(e){}
+syncProfileBackground(googleProfileMeta.name,u.email);
 hydrateProfileExtraFromMe();saveMe();showApp();
-if(!profileIsComplete()&&!lastProfileCreated&&await checkServerProfileComplete(me,String(u.email).trim().toLowerCase())){hydrateProfileExtraFromMe();markProfileComplete();saveMe();hideProfileSetup()}
-else if(!profileIsComplete())showProfileSetup();
+if(!profileIsComplete()&&!lastProfileCreated){const _mid=me.id;checkServerProfileComplete(me,String(u.email).trim().toLowerCase()).then(ok=>{if(!me||String(me.id)!==String(_mid))return;if(ok||profileIsComplete()){hydrateProfileExtraFromMe();markProfileComplete();saveMe();hideProfileSetup()}else showProfileSetup()}).catch(()=>{})}
 showRestoring(false);return;
 }
 if(me&&!sameUser&&!googleOAuthReturn&&!force){showRestoring(false);return}
-showRestoring(true);
-try{me=await profileForEmail(googleProfileMeta.name,u.email)}
-catch(e){
-const cached=cachedProfileFor(u.email);const acc=rememberedAccounts().find(x=>String(x.email).toLowerCase()===String(u.email).toLowerCase());
-me=cached||{id:(acc&&acc.id)||Math.abs([...String(u.email)].reduce((a,c)=>a*31+c.charCodeAt(0),7)%900000)+1,name:googleProfileMeta.name||String(u.email).split('@')[0],email:u.email,mobile:u.email,coins:500000,avatar:googleProfileMeta.avatar||''};
-lastProfileCreated=!cached&&!(acc&&acc.id);
-toast('Server is slow — you are in the app, profile will sync later');
-}
+me=provisionalProfile(googleProfileMeta.name,u.email);
+if(googleProfileMeta.avatar&&!me.avatar)me.avatar=googleProfileMeta.avatar;
+lastProfileCreated=false;
+syncProfileBackground(googleProfileMeta.name,u.email);
 hydrateProfileExtraFromMe();
 try{history.replaceState(null,'',location.pathname)}catch(e){}
 await afterLogin({google:true});
 showRestoring(false);
-}catch(e){showRestoring(false);if(googleOAuthReturn){toggleTestLogin(true);toast('Gmail login-e problem: '+(e.message||e)+'\nEnter your Gmail below to continue, the ID creation page will appear.')}}
+}catch(e){showRestoring(false);if(googleOAuthReturn){toggleTestLogin(true);toast('Gmail login problem: '+(e.message||e)+'\nEnter your Gmail below to continue, the ID creation page will appear.')}}
 })();
 try{return await restoringSession}finally{restoringSession=null}
 }
@@ -9027,7 +9062,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
 evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-20-google-oauth-reliable';
+const SH_BUILD='2026-12-20-login-profile-instant-bg-sync';
 try{ 
 localStorage.removeItem('shg_buildcheck_at');
 let _bcLast=0,_bcBusy=false;
@@ -9099,7 +9134,7 @@ else if(document.visibilityState==='visible'&&!me)checkGoogleSession();
 window.addEventListener('focus',()=>{if(!me)checkGoogleSession()});
 window.addEventListener('pagehide',leaveSeatOnClose);
 window.addEventListener('beforeunload',()=>{leaveSeatOnClose();if(me){try{localStorage.setItem('shg_me',JSON.stringify(me))}catch(e){}}});
-if(me){if(!db)seedLocal();if(typeof homeCacheLoad==='function')homeCacheLoad();showApp();if(allRooms.length)renderRooms();setTimeout(()=>{loadRooms()},0);setTimeout(()=>{ensureOwnRoom();startAdminSync()},1800)}
+if(me){if(!db)seedLocal();if(typeof homeCacheLoad==='function')homeCacheLoad();showApp();if(allRooms.length)renderRooms();setTimeout(()=>{loadRooms()},0);setTimeout(()=>{ensureOwnRoom();startAdminSync()},1800);if(me._provisional)setTimeout(()=>syncProfileBackground(me.name,me.email||me.mobile),1200)}
 let _roomTick=0;setInterval(()=>{if(me&&!room&&!document.hidden&&navigator.onLine&&document.body.classList.contains('page-home')&&!((window.__SH_ULITE||window.__SH_SLOWNET)&&(++_roomTick%2)))loadRooms()},25000);
 
 let shLastHomeBack=0,shBackExiting=false;
