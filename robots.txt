@@ -1,5 +1,5 @@
-# SH-Group Voice Chat Rooms — Devoloper By Shakib
 User-agent: *
+Disallow: /admin.html
 Allow: /
 
 Sitemap: https://shk-squad-official.github.io/sh-group/sitemap.xml
