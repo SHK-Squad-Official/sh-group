@@ -3109,6 +3109,59 @@ html.sh-lite .svipname.svipredbluerun,html.sh-slow .svipname.svipredbluerun,html
 @media(max-height:700px){.gameSheet.greedyBg:not(.crazyBg) .greedyWheel{width:min(100%,258px,34dvh)}.gameSheet.greedyBg:not(.crazyBg) .gPlayer .avatar{width:27px!important;height:27px!important}.gameSheet.greedyBg:not(.crazyBg) .greedyChips button{flex-basis:40px;width:40px;height:40px}.gameSheet.greedyBg:not(.crazyBg) .greedyHistory .foodImg{width:19px;height:19px}}
 @media(max-height:620px){.gameSheet.greedyBg:not(.crazyBg) .greedyWheel{width:min(100%,226px,32dvh)}.gameSheet.greedyBg:not(.crazyBg) .gPlayer .gSub{display:none}.gameSheet.greedyBg:not(.crazyBg) .catIcon .foodImg{width:24px;height:24px}}
 </style>
+
+<style id="sh226">
+/* ===== 226 Premium VIP Gold room theme (SVIP4+, original CSS) =====
+   Black-navy room, gold orb/waves, gold seat rings/frames, host crown,
+   gold toolbar. Layout/function/chat/announcement ager motoi. */
+.rtVipGold{background-image:radial-gradient(ellipse 46% 24% at 50% 34%,transparent 55%,#ffd76a88 57%,transparent 60%),radial-gradient(ellipse 66% 34% at 50% 34%,transparent 58%,#b8860b77 60%,transparent 63%),radial-gradient(circle at 50% 34%,#fff3c4cc,#d4af3766 20%,transparent 42%),radial-gradient(circle,#ffe9a8 0 1.2px,transparent 2px),linear-gradient(180deg,#05070f,#0a0f22 46%,#05070f)!important;background-size:auto,auto,auto,54px 68px,auto!important;border:1.5px solid #d4af37;box-shadow:0 8px 22px #0008,inset 0 0 0 1px #ffd76a44}
+.rtVipGold:before{inset:16% 22% 38%;border-color:#ffd76a88;background:radial-gradient(ellipse at 50% 30%,#fff3c455,transparent 62%)}
+.rtVipGold:after{background:radial-gradient(ellipse 60% 50% at 50% 92%,#d4af3755,transparent 70%),linear-gradient(180deg,transparent,#000c)}
+.rtVipCrown{position:absolute;left:50%;top:8%;transform:translateX(-50%);z-index:5;font-size:30px;filter:drop-shadow(0 3px 8px #000)}
+.rtVipSeats{position:absolute;left:9%;right:9%;bottom:9%;z-index:5;display:flex;justify-content:space-between}
+.rtVipSeats i{width:26px;height:26px;border-radius:50%;border:2.5px solid #ffd76a;background:radial-gradient(circle at 35% 30%,#3a2c00,#111);box-shadow:0 0 0 2px #8a5a0055,0 0 14px #d4af3788}
+.rtUse.locked{background:linear-gradient(90deg,#3a2c00,#8a5a00);color:#ffe9a8;border:1px solid #d4af37;box-shadow:0 6px 16px #0006}
+#roomView[data-theme="vipgold"]{background:#05070f!important;color:#fff7dd}
+#roomView[data-theme="vipgold"]:before{animation:none!important;background-position:center!important;background:
+ radial-gradient(ellipse 44% 17% at 50% 25%,transparent 57%,rgba(255,215,106,.5) 58.5%,transparent 60.5%),
+ radial-gradient(ellipse 62% 24% at 50% 25%,transparent 59%,rgba(212,175,55,.38) 60.5%,transparent 62.5%),
+ radial-gradient(ellipse 82% 32% at 50% 25%,transparent 61%,rgba(184,134,11,.3) 62.5%,transparent 64.5%),
+ radial-gradient(circle at 50% 25%,rgba(255,243,196,.5),rgba(212,175,55,.24) 17%,transparent 38%),
+ radial-gradient(ellipse 70% 12% at 50% 25%,transparent 62%,rgba(255,233,168,.35) 66%,transparent 72%),
+ radial-gradient(circle,rgba(255,233,168,.85) 0 1px,transparent 1.7px),
+ radial-gradient(ellipse 90% 46% at 50% -8%,rgba(212,175,55,.22),transparent 68%),
+ linear-gradient(180deg,#05070f 0%,#0a0f22 38%,#070b18 66%,#03040a 100%)!important;
+ background-size:auto,auto,auto,auto,auto,72px 92px,auto,auto!important}
+#roomView[data-theme="vipgold"]:after{background:linear-gradient(168deg,transparent 40%,rgba(10,15,34,.92) 41% 58%,transparent 59%),linear-gradient(192deg,transparent 36%,rgba(5,7,15,.95) 37% 56%,transparent 57%),linear-gradient(180deg,transparent 54%,rgba(138,90,0,.34) 72%,rgba(3,4,10,.96) 100%)!important;box-shadow:inset 0 1px 0 rgba(255,215,106,.28)}
+#roomView[data-theme="vipgold"] main{box-shadow:inset 1px 0 0 rgba(212,175,55,.45),inset -1px 0 0 rgba(212,175,55,.45)}
+#roomView[data-theme="vipgold"] .roomidbox{background:rgba(5,7,15,.88)!important;border:1px solid rgba(212,175,55,.75);box-shadow:0 0 18px rgba(212,175,55,.28),inset 0 1px 0 rgba(255,243,196,.35)}
+#roomView[data-theme="vipgold"] #roomCoverThumb{border:1.5px solid #d4af37;box-shadow:0 0 12px rgba(212,175,55,.55)}
+#roomView[data-theme="vipgold"] #roomName{color:#fff7dd;text-shadow:0 1px 6px #000,0 0 12px rgba(212,175,55,.45)}
+#roomView[data-theme="vipgold"] #roomMeta{color:#ffe9a8!important}
+#roomView[data-theme="vipgold"] .trophybtn{background:rgba(5,7,15,.88)!important;border:1px solid rgba(212,175,55,.6);border-top:0;color:#ffd76a!important}
+#roomView[data-theme="vipgold"] .roomtop .topbtns button{background:radial-gradient(circle at 32% 24%,#5a4300,#241a00 62%,#0a0f22)!important;border:1.5px solid #d4af37!important;color:#ffe9a8!important;box-shadow:0 0 14px rgba(212,175,55,.4),inset 0 1px 0 rgba(255,243,196,.5)!important}
+#roomView[data-theme="vipgold"] .seat .avatarwrap:before{display:block!important;content:"";position:absolute;inset:-5px;border-radius:50%;z-index:-1;background:conic-gradient(from 210deg,#8a5a00,#ffd76a,#fff3c4,#b8860b,#ffe9a8,#8a5a00);opacity:.96;box-shadow:0 0 16px rgba(212,175,55,.65),inset 0 0 10px rgba(255,243,196,.7)}
+#roomView[data-theme="vipgold"] .seat .avatarwrap:after{display:block!important;content:"";position:absolute;left:6%;right:6%;bottom:-10px;height:13px;border-radius:50%;z-index:-2;background:radial-gradient(ellipse,rgba(212,175,55,.55),transparent 70%)}
+#roomView[data-theme="vipgold"] .seat .avatar{border:2.5px solid #ffd76a!important;box-shadow:0 0 0 2px rgba(138,90,0,.75),0 0 18px rgba(212,175,55,.6),inset 0 -10px 18px rgba(0,0,0,.55)!important;background:radial-gradient(circle at 34% 26%,#4a3600,#11131f 68%)!important;color:#ffe9a8!important}
+#roomView[data-theme="vipgold"] .seat.occupied .avatar{border-color:#ffe9a8!important}
+#roomView[data-theme="vipgold"] .seat.empty .avatar,#roomView[data-theme="vipgold"] .seat.lockedseat .avatar{background:radial-gradient(circle at 34% 26%,#2b2100,#0a0f22 72%)!important;border-color:rgba(212,175,55,.8)!important;color:#ffd76a!important}
+#roomView[data-theme="vipgold"] .micglass .micbody{fill:#ffd76a!important;stroke:#b8860b!important}
+#roomView[data-theme="vipgold"] .micglass .micline{stroke:#ffd76a!important}
+#roomView[data-theme="vipgold"] .micglass .micdot{fill:#8a5a00!important}
+#roomView[data-theme="vipgold"] .seat.host:before{content:"👑";position:absolute;left:50%;top:-17px;transform:translateX(-50%);z-index:8;font-size:19px;filter:drop-shadow(0 3px 6px #000)}
+#roomView[data-theme="vipgold"] .seat.host{padding-top:13px!important}
+#roomView[data-theme="vipgold"] .seat small{background:rgba(5,7,15,.82)!important;border:1px solid rgba(212,175,55,.65);border-radius:99px;padding:2px 8px!important;color:#fff7dd!important;text-shadow:0 1px 4px #000!important;box-shadow:0 3px 10px rgba(0,0,0,.55)}
+#roomView[data-theme="vipgold"] .seat.speaking .avatar{box-shadow:0 0 0 3px rgba(255,215,106,.9),0 0 24px rgba(255,191,0,.85),inset 0 -10px 18px rgba(0,0,0,.55)!important}
+#roomView[data-theme="vipgold"] .welcomebox,#roomView[data-theme="vipgold"] .announcebox{background:rgba(5,7,15,.86)!important;border:1.5px solid rgba(212,175,55,.7)!important;color:#fff3d6!important;box-shadow:0 0 16px rgba(212,175,55,.24)!important}
+#roomView[data-theme="vipgold"] #chat{background:linear-gradient(180deg,rgba(5,7,15,.55),rgba(5,7,15,.88))!important;border:1.5px solid rgba(212,175,55,.6)!important;scrollbar-color:#d4af37aa rgba(255,255,255,.12)}
+#roomView[data-theme="vipgold"] #chat .msg{background:rgba(0,0,0,.72)!important;border:1px solid rgba(212,175,55,.5)!important;color:#fff!important}
+#roomView[data-theme="vipgold"] .toolbar{background:linear-gradient(180deg,rgba(10,15,34,.94),rgba(3,4,10,.98))!important;border-top:1.5px solid rgba(212,175,55,.8);box-shadow:0 -6px 24px rgba(0,0,0,.7),0 0 18px rgba(212,175,55,.22)}
+#roomView[data-theme="vipgold"] .toolbar button{background:radial-gradient(circle at 34% 26%,#3a2c00,#11131f 72%)!important;border:1.5px solid rgba(212,175,55,.8)!important;color:#ffe9a8!important;box-shadow:0 0 12px rgba(212,175,55,.35)}
+#roomView[data-theme="vipgold"] .toolbar .micbtn{background:radial-gradient(circle at 34% 26%,#fff3c4,#d4af37 55%,#8a5a00)!important;border-color:#ffe9a8!important;color:#241a00!important;box-shadow:0 0 20px rgba(255,191,0,.65)}
+#roomView[data-theme="vipgold"] .toolbar .micbtn.muted{background:radial-gradient(circle at 34% 26%,#ff8a8a,#d92626)!important;border-color:#ffd1d1!important;color:#fff!important}
+#roomView[data-theme="vipgold"] .toolbar .giftbtn{border-color:#ffd76a!important}
+html.sh-lite #roomView[data-theme="vipgold"] .seat .avatarwrap:before,html.sh-lite #roomView[data-theme="vipgold"] .seat .avatarwrap:after{display:none!important}
+</style>
 <style id="sh209">/*209 game size ager moto; Crazy result chips-er niche milestone-er upore*/.cfResult{margin-top:2px}</style></head><body class="login-mode page-home">
 <noscript><div style="max-width:560px;margin:40px auto;padding:20px;font-family:system-ui,sans-serif;text-align:center"><h1>SH-Group Voice Chat Rooms</h1><p>Free live voice party chat app — create your own room, voice chat with friends, send gifts, play games and build a family.</p><p>Please turn on JavaScript to run the app. Devoloper By Shakib.</p></div></noscript>
 
@@ -4363,9 +4416,9 @@ function copyRoomId(){copyText(String(roomDisplayId(room)))}
 function editAnnouncement(){if(isOwner())roomSettings()}
 function applyRoomTheme(){const cv=roomCoverOf(room);const th=document.getElementById('roomCoverThumb');if(th){th.style.backgroundImage=cv?`url(${cv})`:'';th.textContent=cv?'':'🎙️'}const b=document.getElementById('roomCoverBanner');if(b){b.style.display=cv?'block':'none';if(cv)b.style.backgroundImage=`url(${cv})`}
  const raw=String((extra.roomTheme&&room&&extra.roomTheme[room.id])||'aurora');
- const map={'Aurora Theme':'aurora','Castle Theme':'castle','Garden Theme':'garden','Royal Palace Theme':'palace','Ocean Theme':'ocean','Sunset Theme':'sunset','Snow Theme':'snow','Neon Theme':'neon','Golden Romance':'golden','Blue Romance':'blue','Pink Romance':'pink'};
+ const map={'Premium VIP Gold':'vipgold','Aurora Theme':'aurora','Castle Theme':'castle','Garden Theme':'garden','Royal Palace Theme':'palace','Ocean Theme':'ocean','Sunset Theme':'sunset','Snow Theme':'snow','Neon Theme':'neon','Premium VIP Gold':'vipgold','Golden Romance':'golden','Blue Romance':'blue','Pink Romance':'pink'};
  const t=map[raw]||raw.toLowerCase();
- const bg={aurora:'radial-gradient(circle at 20% 0,#00ffcc55,transparent 35%),linear-gradient(180deg,#0a2a4a,#0b6e6e 55%,#3d2b63)',golden:'linear-gradient(180deg,#2b0d05,#7c2d12 45%,#451a03)',blue:'linear-gradient(180deg,#020617,#0c2d57 45%,#082f49)',pink:'linear-gradient(180deg,#500f2d,#831843 45%,#2b0718)',palace:'linear-gradient(180deg,#2b1055,#7597de)',castle:'linear-gradient(180deg,#141e30,#35577d)',garden:'linear-gradient(180deg,#134e5e,#71b280)',gold:'linear-gradient(180deg,#3a2c00,#8a5a00)',ocean:'linear-gradient(180deg,#0c4a6e,#0284c7,#22d3ee)',sunset:'linear-gradient(180deg,#7c2d12,#ea580c,#facc15)',neon:'linear-gradient(180deg,#090014,#7c3aed,#ec4899)',snow:'linear-gradient(180deg,#0f172a,#38bdf8,#f8fafc)'};
+ const bg={aurora:'radial-gradient(circle at 20% 0,#00ffcc55,transparent 35%),linear-gradient(180deg,#0a2a4a,#0b6e6e 55%,#3d2b63)',golden:'linear-gradient(180deg,#2b0d05,#7c2d12 45%,#451a03)',blue:'linear-gradient(180deg,#020617,#0c2d57 45%,#082f49)',pink:'linear-gradient(180deg,#500f2d,#831843 45%,#2b0718)',palace:'linear-gradient(180deg,#2b1055,#7597de)',castle:'linear-gradient(180deg,#141e30,#35577d)',garden:'linear-gradient(180deg,#134e5e,#71b280)',gold:'linear-gradient(180deg,#3a2c00,#8a5a00)',vipgold:'linear-gradient(180deg,#05070f,#0a0f22 46%,#03040a)',ocean:'linear-gradient(180deg,#0c4a6e,#0284c7,#22d3ee)',sunset:'linear-gradient(180deg,#7c2d12,#ea580c,#facc15)',neon:'linear-gradient(180deg,#090014,#7c3aed,#ec4899)',snow:'linear-gradient(180deg,#0f172a,#38bdf8,#f8fafc)'};
  const rv=document.getElementById('roomView');if(!rv)return;rv.dataset.theme=t;rv.dataset.micSkin=extra.micSkin||'none';rv.dataset.listBorder=extra.listBorder||'golden';
  const img=t==='custom'&&room&&extra.roomThemeImage?extra.roomThemeImage[room.id]:'';
  if(img){rv.style.backgroundImage=`linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.42)),url(${img})`;rv.style.backgroundSize='cover';rv.style.backgroundPosition='center';rv.style.backgroundRepeat='no-repeat'}
@@ -4987,9 +5040,9 @@ async function leaveRoom(silent){closeKeepExit();if(room)saveChatCleared(room.id
  if(_oldSeat&&db){try{db.from('seats').delete().eq('id',_oldSeat.id).then(()=>{},()=>{})}catch(e){}}
  if(!silent){document.getElementById('roomView').style.display='none';showPage('home');renderMe();loadRooms()}}
 function leaveRoomSoft(){keepRoom('message')}
-function selectRoomTheme(el,val){document.querySelectorAll('.themeCard').forEach(c=>c.classList.toggle('on',c===el));const h=document.getElementById('rsTheme');if(h)h.value=val;if(room){extra.roomTheme=extra.roomTheme||{};extra.roomTheme[room.id]=val;applyRoomTheme()}}
+function selectRoomTheme(el,val){if(val==='vipgold'&&!(typeof svipOf==='function'&&me&&svipOf(me.id)>=4)){toast('Premium VIP Gold theme is for SVIP4 and above.');return}document.querySelectorAll('.themeCard').forEach(c=>c.classList.toggle('on',c===el));const h=document.getElementById('rsTheme');if(h)h.value=val;if(room){extra.roomTheme=extra.roomTheme||{};extra.roomTheme[room.id]=val;applyRoomTheme()}}
 let roomThemeTab='Rooms',roomThemeBack='more';
-const ROOM_THEME_LIST=[['golden','Golden Romance','rtGolden'],['blue','Blue Romance','rtBlue'],['pink','Pink Romance','rtPink'],['aurora','Aurora Night','rtAurora'],['palace','Royal Palace','rtPalace'],['ocean','Ocean Dream','rtOcean'],['garden','Garden Romance','rtGarden'],['neon','Neon Party','rtNeon']];
+const ROOM_THEME_LIST=[['vipgold','Premium VIP Gold','rtVipGold'],['golden','Golden Romance','rtGolden'],['blue','Blue Romance','rtBlue'],['pink','Pink Romance','rtPink'],['aurora','Aurora Night','rtAurora'],['palace','Royal Palace','rtPalace'],['ocean','Ocean Dream','rtOcean'],['garden','Garden Romance','rtGarden'],['neon','Neon Party','rtNeon']];
 const MIC_SKIN_LIST=[['teal','Teal Wave Mic Skin','rtAurora','🎙️'],['golden','Golden Mic Skin','rtGolden','👑'],['rainbow','Rainbow Mic Skin','rtNeon','🌈'],['pink','Pink Mic Skin','rtPink','💗'],['purple','Purple Mic Skin','rtPalace','💜'],['crystal','Blue Crystal Mic Skin','rtBlue','🔷'],['emerald','Emerald Mic Skin','rtGarden','💚'],['ruby','Ruby Mic Skin','rtPink','❤️'],['diamond','Diamond Mic Skin','rtBlue','💎'],['galaxy','Galaxy Mic Skin','rtPalace','🌌'],['rose','Rose Mic Skin','rtPink','🌸'],['neon','Neon Mic Skin','rtNeon','⚡'],['sunset','Sunset Mic Skin','rtGolden','🌅'],['ice','Ice Mic Skin','rtBlue','❄️'],['firewave','Fire Mic Wave Skin','rtGolden','🔥']];
 const MIC_SKIN_NAME={};MIC_SKIN_LIST.forEach(x=>MIC_SKIN_NAME[x[1]]=x[0]);
 function micWavePreviewHtml(skin,icon){return `<span class="mwPrev mic-skin-${skin}" style="--lvl:.7"><span class="soundwaves"><i></i><i></i><i></i></span><span class="fireflames"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="soundbars"><b></b><b></b><b></b><b></b><b></b></span><span class="mwOrb">${icon||'🎙️'}</span></span>`}
@@ -5001,7 +5054,7 @@ function roomThemePage(tab,back){if(tab)roomThemeTab=tab;if(back)roomThemeBack=b
  let body='';
  if(roomThemeTab==='Rooms'){
   body=`<div class="rtGrid"><div class="rtCard"><span class="rtArt rtCustomArt ${customImg?'hasImg':''}" ${customImg?`style="background-image:url(${customImg})"`:''}>${customImg?'':'+'}</span><div class="rtName">Customized</div><div class="rtMeta svip">SVIP Privilege</div><label class="rtUpload">Upload<input type="file" accept="image/*" onchange="uploadRoomTheme(this)"></label>${customImg?`<br><button class="rtUse ${cur==='custom'?'using':''}" onclick="useRoomTheme('custom')">${cur==='custom'?'Using':'Use'}</button>`:''}</div>`+
-  ROOM_THEME_LIST.map(x=>`<div class="rtCard"><span class="rtArt ${x[2]}"><i class="rtArch"></i><i class="rtSpark"></i><i class="rtLight"></i></span><div class="rtName">${x[1]}</div><div class="rtMeta">◷ Permanent</div><button class="rtUse ${cur===x[0]?'using':''}" onclick="useRoomTheme('${x[0]}')">${cur===x[0]?'Using':'Use'}</button></div>`).join('')+'</div>';
+  ROOM_THEME_LIST.map(x=>{const _vip=x[0]==='vipgold',_locked=_vip&&!(typeof svipOf==='function'&&svipOf(me.id)>=4);return `<div class="rtCard"><span class="rtArt ${x[2]}">${_vip?'<i class="rtVipCrown">👑</i><span class="rtVipSeats"><i></i><i></i><i></i><i></i></span>':'<i class="rtArch"></i>'}<i class="rtSpark"></i><i class="rtLight"></i></span><div class="rtName">${x[1]}</div><div class="rtMeta ${_vip?'svip':''}">${_vip?'👑 SVIP4+ Privilege':'◷ Permanent'}</div><button class="rtUse ${cur===x[0]?'using':''} ${_locked&&cur!==x[0]?'locked':''}" onclick="useRoomTheme('${x[0]}')">${cur===x[0]?'Using':_locked?'🔒 SVIP4+':'Use'}</button></div>`}).join('')+'</div>';
  }else if(roomThemeTab==='Mic Skin'){
   body=((extra.micSkin&&extra.micSkin!=='none')?'':'<div class="rtNote">Mic Skin is unused — tap Use on any FREE skin to apply it again. Speaking wave will show in your colour.</div>')+'<div class="rtGrid">'+MIC_SKIN_LIST.map(x=>{const on=extra.micSkin===x[0];return `<div class="rtCard"><span class="rtArt rtMicArt ${x[2]}"><i class="rtSpark"></i><i class="rtLight"></i>${micWavePreviewHtml(x[0],x[3])}</span><div class="rtName">${x[1]}</div><div class="rtMeta">${on?'✅ Using · ':''}🆓 FREE · Permanent</div><button class="rtUse ${on?'using':''}" onclick="useMicSkin('${x[0]}')">${on?'Unuse':'Use'}</button></div>`}).join('')+'</div>';
  }else{
@@ -5010,6 +5063,7 @@ function roomThemePage(tab,back){if(tab)roomThemeTab=tab;if(back)roomThemeBack=b
  openModal(`<div class="roomThemePage"><div class="rtHead"><button class="rtBack" onclick="roomThemeBackAction()" aria-label="Back">‹</button><h3>Room Theme</h3></div><div class="rtTabs">${['Rooms','Mic Skin','List Border'].map(t=>`<button class="${roomThemeTab===t?'on':''}" onclick="roomThemePage('${t}')">${t}</button>`).join('')}</div>${roomThemeTab==='Rooms'&&!owner?'<div class="rtNote">Only the room owner can change the room theme. You can use Mic Skin and List Border for yourself.</div>':''}<div id="rtMsg"></div>${body}</div>`)}
 function rtMessage(x){const e=document.getElementById('rtMsg');if(e)e.innerHTML=`<div class="rtNote">${esc(x)}</div>`}
 async function useRoomTheme(val){if(!room)return;if(!isOwner()){rtMessage('Only the room owner can change the room theme.');return}
+ if(val==='vipgold'&&!(typeof svipOf==='function'&&svipOf(me.id)>=4)){rtMessage('Premium VIP Gold theme is for SVIP4 and above. Please take SVIP4+ to use it.');return}
  if(val==='custom'&&!(extra.roomThemeImage&&extra.roomThemeImage[room.id])){rtMessage('Please upload a theme photo from your gallery first.');return}
  extra.roomTheme=extra.roomTheme||{};extra.roomTheme[room.id]=val;saveExtra();applyRoomTheme();roomThemePage('Rooms');publishRoomCover(true)}
 function uploadRoomTheme(input){const f=input&&input.files&&input.files[0];if(!f||!room)return;if(!isOwner()){rtMessage('Only the room owner can change the room theme.');return}
@@ -9329,7 +9383,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-20-visitors-page-small-rows';
+const SH_BUILD='2026-12-20-premium-vip-gold-theme-svip4';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
