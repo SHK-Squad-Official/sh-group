@@ -3414,7 +3414,7 @@ body:not(.login-mode) .loginSparkles,body:not(.login-mode) .loginLightSweep{disp
 
 <div id="appPages" style="display:none">
 <section id="page-home">
-<div class="searchWrap" id="searchWrap"><input id="searchBox" placeholder="🔍 ID / Name search (Room ID = User ID)" inputmode="search" autocomplete="off" oninput="searchAll()" onkeydown="if(event.key==='Escape')closeSearchPanel()"><button id="searchClear" type="button" onclick="closeSearchPanel()" title="Close search" aria-label="Clear search">×</button><div id="searchResults"></div></div>
+<div class="searchWrap" id="searchWrap"><div class="searchHead"><button class="searchBack" type="button" onclick="closeSearchPanel()" aria-label="Back">‹</button><div class="searchPill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input id="searchBox" placeholder="Search Room" inputmode="search" autocomplete="off" oninput="searchAll()" onkeydown="if(event.key==='Escape')closeSearchPanel();if(event.key==='Enter'){clearTimeout(searchTimer);runSearch()}"><button id="searchClear" type="button" onclick="clearSearchText()" title="Clear search" aria-label="Clear search">×</button></div><button class="searchGo" type="button" onclick="clearTimeout(searchTimer);runSearch()" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div><div class="searchTabs"><button id="searchTabRoom" class="on" type="button" onclick="setSearchTab('room')">Room</button><button id="searchTabUser" type="button" onclick="setSearchTab('user')">User</button></div><div id="searchResults"></div></div>
 <div class="shortcuts" id="homeShortcuts">
 <div class="short fam" onclick="openFamily()"><b>👨‍👩‍👧 Family</b><span class="shortSub">My family</span><div class="shortAvatars famAv" id="famAvatars"></div></div>
 <div class="short rank" onclick="openRanking()"><b>🏆 Ranking</b><span class="shortSub">Top players</span><div class="shortAvatars rankAv" id="rankAvatars"></div></div>
@@ -4491,8 +4491,11 @@ function roomRow(r){return mineRoomRow(r,false)}
 function showPage(p){if(typeof closeGameModal==='function')closeGameModal();['home','message','me'].forEach(x=>{document.getElementById('page-'+x).style.display=x===p?'block':'none';document.getElementById('nav-'+x).classList.toggle('on',x===p);document.body.classList.toggle('page-'+x,x===p)});const homeHeader=document.getElementById('homeHeader');if(homeHeader)homeHeader.style.display=p==='home'?'':'none';window.scrollTo(0,0);if(p==='home'&&me&&!room&&typeof loadRooms==='function'){loadRooms()}if(p==='message'){if(typeof closeInboxThread==='function')closeInboxThread(true);renderMsgMenu()}if(p==='me'){renderMe();syncFollows(false);syncVisits(false)}}
 function setHomeTab(t){const hm=document.getElementById('headMine'),hp=document.getElementById('headPopular');if(hm)hm.classList.toggle('on',t==='mine');if(hp)hp.classList.toggle('on',t==='popular');
 document.getElementById('mineBox').style.display=t==='mine'?'block':'none';document.getElementById('popularBox').style.display=t==='popular'?'block':'none';const hs=document.getElementById('homeShortcuts');if(hs)hs.style.display=t==='popular'?'grid':'none'}
-function focusSearch(){showPage('home');setHomeTab('popular');document.getElementById('searchWrap')?.classList.add('open');setTimeout(()=>document.getElementById('searchBox')?.focus({preventScroll:true}),50)}
-function closeSearchPanel(){const b=document.getElementById('searchBox');if(b){b.value='';b.blur()}const w=document.getElementById('searchWrap');if(w)w.classList.remove('open','hasText');const r=document.getElementById('searchResults');if(r)r.innerHTML='';searchSeq++;clearTimeout(searchTimer);renderRooms()}
+let searchTab='room',searchLastRooms=[],searchLastUsers=[],searchLastLive={},searchLastUserRoom={};
+function setSearchTab(t){searchTab=t;document.getElementById('searchTabRoom')?.classList.toggle('on',t==='room');document.getElementById('searchTabUser')?.classList.toggle('on',t==='user');const b=document.getElementById('searchBox');if(b)b.placeholder=t==='room'?'Search Room':'Search User';renderSearchResults()}
+function clearSearchText(){const b=document.getElementById('searchBox');if(b){b.value='';b.focus()}document.getElementById('searchWrap')?.classList.remove('hasText');searchLastRooms=[];searchLastUsers=[];searchSeq++;renderSearchResults()}
+function focusSearch(){showPage('home');setHomeTab('popular');document.getElementById('searchWrap')?.classList.add('open');setSearchTab(searchTab||'room');setTimeout(()=>document.getElementById('searchBox')?.focus({preventScroll:true}),50)}
+function closeSearchPanel(){const b=document.getElementById('searchBox');if(b){b.value='';b.blur()}const w=document.getElementById('searchWrap');if(w)w.classList.remove('open','hasText');const r=document.getElementById('searchResults');if(r)r.innerHTML='';searchLastRooms=[];searchLastUsers=[];searchSeq++;clearTimeout(searchTimer);renderRooms()}
 function clearSearch(){closeSearchPanel()}
 
 
@@ -4537,8 +4540,8 @@ renderRooms();renderMe()}
 let searchTimer=null,searchSeq=0;
 function searchAll(){const b=document.getElementById('searchBox');document.getElementById('searchWrap')?.classList.toggle('hasText',!!b?.value);renderRooms();clearTimeout(searchTimer);searchTimer=setTimeout(runSearch,350)}
 async function runSearch(){const box=document.getElementById('searchResults');if(!box)return;const q=(document.getElementById('searchBox')?.value||'').trim();const seq=++searchSeq;
-if(!q){box.innerHTML='';return}
-box.innerHTML='<div class="card muted">🔍 Searching…</div>';
+if(!q){searchLastRooms=[];searchLastUsers=[];renderSearchResults();return}
+box.innerHTML='<div class="searchEmptyPage">🔍 Searching…</div>';
 const digits=q.replace(/\D/g,'');let rooms=[],users=[];
 const ownMatch=!!(me&&((digits&&(Number(digits)===100000+Number(me.id)||Number(digits)===Number(me.id)))||q.toLowerCase()===String(me.name||'').toLowerCase()||q.toLowerCase()===String(me.email||'').toLowerCase()));
 try{
@@ -4575,12 +4578,17 @@ rooms.forEach(r=>{if(!allRooms.some(x=>String(x.id)===String(r.id)))allRooms.pus
 await Promise.all([fetchProfiles([...users.map(u=>u.id),...rooms.map(r=>r.owner_id)],true),fetchRoomCovers(rooms,true),syncFollows(false)]);
 if(seq!==searchSeq)return;
 users=users.map(u=>Object.assign({},u,profiles[u.id]||{}));
-if(!rooms.length&&!users.length){box.innerHTML='<div class="card">Nothing found. Check the ID (100001…) — Room ID and User ID are the same.</div>';return}
-const roomHtml=rooms.length?rooms.map(r=>{const c=liveCounts[r.id]||0;const own=me&&String(r.owner_id)===String(me.id);const open=c>0||own;const cv=roomCoverOf(r);const host=users.find(u=>String(u.id)===String(r.owner_id));
-return `<div class="card searchPreview"><div class="searchRoomCover" ${cv?`style="background-image:url(${cv})"`:''}>${cv?'':'🎙️'}${open?'<span class="livebadge">● LIVE</span>':''}</div><b>🇧🇩 ${esc(r.name)}</b>${own?'<span class="badge">★ My Room</span>':''}<div>${typeof roomLvBadgeHtml==='function'?roomLvBadgeHtml(r.id,true):''}</div><div class="muted">Room ID: <span class="idcopy" title="Select and press Ctrl+C, or tap Copy">${roomDisplayId(r)}</span><button class="alt copybtn" onclick="copyText('${roomDisplayId(r)}')">Copy</button></div><div class="muted">Host: ${svipName(host?host.name:(roomHosts[r.owner_id]||'SH User'),r.owner_id)} ${svipBadge(r.owner_id)} · ID: ${100000+Number(r.owner_id)}</div><div>${open?'<span class="badge">● LIVE · 👤 '+c+' people here</span>':'<span class="muted">Room is not open now</span>'}</div>${open?`<button onclick="enterRoom(${r.id})">Enter Room ›</button>`:'<button disabled>Room Closed</button>'}</div>`}).join(''):'<div class="card searchEmpty">🎙️<br>Room not found</div>';
-const userHtml=users.length?users.map(u=>{const rid=userRoom[u.id];const rm=rid?rooms.find(r=>String(r.id)===String(rid)):null;const ownRoomOfUser=rooms.find(r=>String(r.owner_id)===String(u.id));const isMe=me&&String(u.id)===String(me.id);const goRoom=rid||(ownRoomOfUser?ownRoomOfUser.id:null);
-return `<div class="card searchPreview">${avatarHtml(u.name,avatarOf(u.id,u),64)}<b>${svipName(u.name,u.id)}</b>${svipBadge(u.id)}${isMe?'<span class="badge">★ Your ID</span>':''}<div class="muted">User ID: <span class="idcopy" title="Select and press Ctrl+C, or tap Copy">${100000+Number(u.id)}</span><button class="alt copybtn" onclick="copyText('${100000+Number(u.id)}')">Copy</button></div>${u.bio?'<div class="muted">'+esc(u.bio)+'</div>':''}<div>${rid?'<span class="badge">● LIVE in room</span><div class="muted">'+(rm?esc(rm.name)+' · Room ID '+(roomDisplayId(rm)):'')+'</div>':ownRoomOfUser?'<div class="muted">Your Room ID: '+(roomDisplayId(ownRoomOfUser))+'</div>':'<span class="muted">Not in any room now</span>'}</div>${goRoom?`<button onclick="enterRoom(${goRoom})">${rid?'Enter Room ›':'View Room ›'}</button>`:''}<button onclick="openUserProfile(${u.id})">Profile ›</button>${isMe?'':followBtnHtml(u.id,u.name)}${isMe?'<button onclick="clearSearch();showPage(\'me\')">My Profile ›</button>':''}</div>`}).join(''):'<div class="card searchEmpty">👤<br>User not found</div>';
-box.innerHTML=`<div class="searchSplit"><div class="searchCol"><h3>🎙️ Room</h3>${roomHtml}</div><div class="searchCol"><h3>👤 User</h3>${userHtml}</div></div>`}
+searchLastRooms=rooms;searchLastUsers=users;searchLastLive=liveCounts;searchLastUserRoom=userRoom;renderSearchResults()}
+function renderSearchResults(){const box=document.getElementById('searchResults');if(!box)return;const q=(document.getElementById('searchBox')?.value||'').trim();
+if(!q){box.innerHTML='';return}
+const rooms=searchLastRooms||[],users=searchLastUsers||[],liveCounts=searchLastLive||{},userRoom=searchLastUserRoom||{};
+if(searchTab==='room'){
+if(!rooms.length){box.innerHTML='<div class="searchEmptyPage">🎙️<br><br>Room not found<br><span style="font-size:13px">Check the Room ID (100001…)</span></div>';return}
+box.innerHTML=rooms.map(r=>{const c=liveCounts[r.id]||0;const own=me&&String(r.owner_id)===String(me.id);const open=c>0||own;const cv=roomCoverOf(r);const host=users.find(u=>String(u.id)===String(r.owner_id));
+return `<div class="searchRow"><div class="searchRoomThumb" ${cv?`style="background-image:url(${cv})"`:''}>${cv?'':'🎙️'}${open?'<span class="searchLiveDot">LIVE</span>':''}</div><div class="searchRowMain"><b>🇧🇩 ${esc(r.name)}${own?' <span class="badge">★ My Room</span>':''}</b><div class="searchRowSub">Room ID: ${roomDisplayId(r)} · Host: ${svipName(host?host.name:(roomHosts[r.owner_id]||'SH User'),r.owner_id)}</div><div class="searchRowSub">${open?'● LIVE · 👤 '+c+' people here':'Room is not open now'}</div></div>${open?`<button class="searchEnterBtn" onclick="event.stopPropagation();enterRoom(${r.id})">Enter</button>`:'<button class="searchEnterBtn" disabled>Closed</button>'}</div>`}).join('');return}
+if(!users.length){box.innerHTML='<div class="searchEmptyPage">👤<br><br>User not found<br><span style="font-size:13px">Check the User ID (100001…)</span></div>';return}
+box.innerHTML=users.map(u=>{const rid=userRoom[u.id];const isMe=me&&String(u.id)===String(me.id);
+return `<div class="searchRow" onclick="openUserProfile(${u.id})">${avatarHtml(u.name,avatarOf(u.id,u),56)}<div class="searchRowMain"><b>${svipName(u.name,u.id)} ${svipBadge(u.id)}${isMe?' <span class="badge">★ You</span>':''}</b><div class="searchRowSub">${u.bio?esc(u.bio):'Adding Information can gain more followers'}</div><div class="searchRowSub">ID: ${100000+Number(u.id)}${rid?' · ● LIVE in room':''}</div></div>${isMe?'<button class="searchEnterBtn" onclick="event.stopPropagation();clearSearch();showPage(\'me\')">Me</button>':`<span onclick="event.stopPropagation()">${followBtnHtml(u.id,u.name)}</span>`}</div>`}).join('')}
 function shortAvatar(id,i,cls,label){const nm=(me&&String(id)===String(me.id))?me.name:(roomHosts[id]||(profiles[id]&&profiles[id].name)||'SH');const av=avatarOf(id,profiles[id]);const cols=['linear-gradient(150deg,#ff8a65,#e91e63)','linear-gradient(150deg,#4fc3f7,#2979ff)','linear-gradient(150deg,#ba68c8,#7b2ff7)','linear-gradient(150deg,#81c784,#00a67e)','linear-gradient(150deg,#ffb74d,#ff5722)'];
 return `<span class="sa ${cls||''}" ${av?`style="background-image:url(${av})"`:`style="background:${cols[i%cols.length]}"`}>${av?'':esc(String(nm||'S')[0].toUpperCase())}${label?`<em>${label}</em>`:''}</span>`}
 function renderHomeShortcuts(){const fam=document.getElementById('famAvatars');if(!fam)return;
@@ -9650,7 +9658,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
 evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-21-bottom-nav-premium-balanced';
+const SH_BUILD='2026-12-21-search-page-screenshot';
 /* Permanent quota safeguard: throttled self-cleanup (once/day/phone, background, silent).
    Deletes only transient rows; profiles/rooms/coins/family/follow/invite/admin config never touched. */
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
@@ -10234,6 +10242,34 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @keyframes horseGround{from{transform:scaleX(.92);opacity:.75}to{transform:scaleX(1.05);opacity:1}}
 html.sh-lite .horseSpark:nth-child(even),html.sh-lite .horseDust{display:none}
 @media(max-width:380px){.horseDp{width:64px;height:64px}.horseNamePill{font-size:12px;max-width:150px}}
+
+/*269 search page screenshot layout*/
+.searchWrap.open{display:flex!important;flex-direction:column;position:fixed;inset:0;top:0;left:50%;transform:translateX(-50%);width:min(100vw,430px);height:100dvh;z-index:90;margin:0;padding:0;background:#fff!important;border:0!important;border-radius:0;box-shadow:0 0 40px #0003!important;backdrop-filter:none;overflow:hidden}
+.searchHead{display:flex;align-items:center;gap:10px;padding:14px 14px 10px;background:#fff}
+.searchBack{width:34px;height:40px;border:0;background:none;font-size:38px;line-height:1;color:#222;cursor:pointer;padding:0;flex:0 0 auto}
+.searchPill{flex:1;display:flex;align-items:center;gap:7px;background:#f2f2f2;border-radius:999px;padding:0 8px 0 14px;height:42px;color:#9aa0a6;min-width:0}
+.searchPill>svg{width:19px;height:19px;flex:0 0 auto}
+.searchPill #searchBox{flex:1;min-width:0;border:0!important;background:transparent!important;box-shadow:none!important;padding:10px 0!important;font-size:16px;color:#222;outline:none;margin:0!important}
+.searchPill #searchBox::placeholder{color:#b7bcc0}
+.searchWrap #searchClear{position:static;transform:none;width:28px;height:28px;border:0;border-radius:50%;background:#ddd;color:#666;font-size:17px;display:none;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto}
+.searchWrap.hasText #searchClear{display:flex}
+.searchGo{width:40px;height:40px;border:0;background:none;color:#222;cursor:pointer;padding:6px;flex:0 0 auto}
+.searchGo svg{width:100%;height:100%}
+.searchTabs{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-bottom:1px solid #eef1f0}
+.searchTabs button{border:0;background:none;padding:13px 0 11px;font-size:18px;font-weight:700;color:#5f6b66;cursor:pointer;position:relative}
+.searchTabs button.on{color:#00c9a7}
+.searchTabs button.on:after{content:"";position:absolute;left:50%;bottom:5px;transform:translateX(-50%);width:22px;height:4px;border-radius:99px;background:#00c9a7}
+.searchWrap.open #searchResults{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#f4f7f6;margin:0;padding:0;max-height:none;box-shadow:none;border:0}
+.searchEmptyPage{padding:70px 24px;text-align:center;color:#93a39c;font-size:15px}
+.searchRow{display:flex;gap:13px;align-items:center;background:#fff;padding:14px 16px;border-bottom:1px solid #eef1f0;cursor:pointer;text-align:left}
+.searchRowMain{flex:1;min-width:0}
+.searchRowMain b{display:block;font-size:17px;color:#1d2521;overflow-wrap:anywhere;line-height:1.3}
+.searchRowSub{color:#8b9791;font-size:13px;margin-top:4px;overflow-wrap:anywhere;line-height:1.4}
+.searchRoomThumb{width:58px;height:58px;border-radius:14px;background:linear-gradient(145deg,#00c9a7,#00775f);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font-size:26px;flex:0 0 auto;position:relative}
+.searchLiveDot{position:absolute;right:-3px;bottom:-3px;background:#00c896;color:#fff;font-size:9px;font-weight:800;padding:2px 6px;border-radius:99px;border:2px solid #fff}
+.searchEnterBtn{border:0;background:#00c9a7;color:#fff;font-weight:700;border-radius:999px;padding:9px 16px;cursor:pointer;flex:0 0 auto;font-size:14px}
+.searchEnterBtn:disabled{background:#d8e2de;color:#8b9791}
+.searchRow button.alt,.searchRow>span>button{flex:0 0 auto;border:0;background:#35d6b5;color:#fff;font-weight:700;border-radius:999px;padding:9px 18px;cursor:pointer;font-size:14px;width:auto;margin:0}
 </style>
 
 <script id="horseEntryScript">
