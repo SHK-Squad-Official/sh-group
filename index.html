@@ -5904,7 +5904,7 @@ function slotHtml(){const sym=['🔔','🔔','🔔','7️⃣','7️⃣','7️⃣
  <button class="slotIconBtn" id="slotSoundBtn" onclick="toggleSlotSound()" title="Sound">${extra.slotSound===false?'🔇':'🔊'}</button>
  <button class="slotIconBtn" onclick="openSlotInfo()" title="Rules">?</button>
  <button class="slotIconBtn" onclick="closeModal()" title="Close">✕</button></div>
- <div class="slotHead"><div class="slotTrophy"><div class="cup">🏆</div><b>99+</b></div>
+ <div class="slotHead"><div class="slotTrophy" onclick="openGameTop('slot')" title="Today's Top Players"><div class="cup">🏆</div><b>TOP</b></div>
  <div class="slotBigWin" id="slotWinTitle"><small>🏆 LUCKY 777</small><span id="slotWinTier">BIG WIN</span></div>
  <div class="slotOnline">${slotOnlineHtml()}</div></div>
  <div class="slotWinGlow" id="slotWinGlow"><i class="slotWinRays"></i><div class="slotWinCoins"><i style="--x:-150px;--y:-74px;--d:0s">🪙</i><i style="--x:-112px;--y:-104px;--d:0.08s">⭐</i><i style="--x:-64px;--y:-122px;--d:0.16s">🪙</i><i style="--x:-12px;--y:-132px;--d:0.05s">✨</i><i style="--x:44px;--y:-124px;--d:0.14s">🪙</i><i style="--x:98px;--y:-104px;--d:0.02s">⭐</i><i style="--x:148px;--y:-70px;--d:0.1s">🪙</i><i style="--x:162px;--y:-8px;--d:0.18s">✨</i><i style="--x:132px;--y:58px;--d:0.06s">🪙</i><i style="--x:70px;--y:92px;--d:0.15s">⭐</i><i style="--x:-72px;--y:94px;--d:0.04s">🪙</i><i style="--x:-138px;--y:56px;--d:0.12s">✨</i><i style="--x:-164px;--y:-6px;--d:0.2s">🪙</i></div><b id="slotGlowTier">BIG WIN</b><span id="slotGlowAmt"></span></div>
@@ -6041,7 +6041,7 @@ function greedyHtml(){const info=greedyInfo(),g=greedyBets(info.round),win=greed
   const headText=prize>0?'You win 🪙 '+fmt(prize):total>0?'You did not win in this round':'You did not bet in this round';
   overlay=`<div class="greedyResultPop"><div class="greedyResultHead"><span class="grFood">${win==='fruit'?foodIcon(0):win==='pizza'?foodIcon(6):foodIcon(win)}</span><span class="grText">${headText}</span></div>${topHtml}</div>`}
  const lightCls=i=>{if(info.phase==='drawing'){const st=greedyLightState(info.round,(Date.now()/1000)%45-30);const on=st.locked?st.finalCards.includes(i):i===st.idx;return on?' lit'+(st.locked?' winner':''):' dim'}if(info.phase==='show')return greedyFinalCards(win).includes(i)?' lit winner':' dim';return ''};
- greedyPlayersSig='';return `${greedyPlayersHtml(g)}<div class="greedyStage ${info.phase}"><div class="greedyTrophy">🏆<small>99+</small></div><div class="greedyWheel" id="greedyWheel">
+ greedyPlayersSig='';return `${greedyPlayersHtml(g)}<div class="greedyStage ${info.phase}"><div class="greedyTrophy" onclick="openGameTop('greedy')" title="Today's Top Players">🏆<small>TOP</small></div><div class="greedyWheel" id="greedyWheel">
  ${FOODS.map((f,i)=>{const b=g.bets[i]||0;return `<div class="foodCard ${b?'hasBet':''}${lightCls(i)}" id="gtile${i}" style="left:${pos[i][0]}%;top:${pos[i][1]}%" onclick="placeGreedyBet('${i}')">${b?`<em class="betLabel">🪙 ${fmt(b)}</em>`:''}<span>${foodIcon(i)}</span><small>x${f[2]}</small></div>`}).join('')}
  <div class="greedyCenter"><div class="cat">🐘</div><b id="roundLabel">${label}</b><div class="count" id="roundCount">${info.left}s</div></div>
  </div>${overlay}
@@ -6258,7 +6258,7 @@ function crazyHtml(){const info=crazyInfo(),g=crazyBets(info.round),win=crazyWin
  <button class="cfIconBtn" onclick="openCrazyInfo()" title="Rules">?</button>
  <button class="cfIconBtn" onclick="closeModal()" title="Close">✕</button></div>
  <div class="cfFrame">
-  <div class="cfHead"><div class="cfTrophy"><div class="cup">🏆</div><b>99+</b></div>
+  <div class="cfHead"><div class="cfTrophy" onclick="openGameTop('crazy')" title="Today's Top Players"><div class="cup">🏆</div><b>TOP</b></div>
   <div class="cfTitle">Crazy Fruit</div>
   <button class="cfDrop" onclick="toggleCrazyPlayers()" title="Online Players"><span class="dropBadge">${players.length}</span><span class="dropIcon">${fruitIcon(2)}</span>Drop</button></div>
   <div class="cfBoard" id="crazyBoard">
@@ -6468,7 +6468,7 @@ function openGame(kind,name){clearGameTimer();currentGame=kind;currentGameName=n
  else if(kind==='wheel'){cls='wheelGameBg';icon='🎡';body=`${chipsHtml()}<div class="gameStage"><div class="spinWheel" id="giftWheel" style="transform:rotate(${wheelRot}deg)">🎁</div></div><div class="resultBanner" id="resultBanner"></div><button class="gold" onclick="playGiftWheel()">🎡 Spin Wheel</button>`}
  else{const icons={gems:'💎',cards:'🃏',fish:'🐠'};icon=icons[kind]||'🎮';
   body=`${chipsHtml()}<div class="gameStage"><div class="stageBig" id="genBox">${icon}</div><p class="gameNote">${esc(name)} · Win 2x-10x your bet</p></div><div class="resultBanner" id="resultBanner"></div><button class="gold" onclick="playGeneric()">▶ Play · 🪙 ${fmt(bet)}</button>`}
- openModal(`<div class="gameSheet ${cls}" id="gameSheet">${kind==='crash'||kind==='slot'||kind==='crazy'?'':kind==='ludo'?'<h3>🎲 Ludo</h3><div class="gameTop"><span class="gamePill coinNow" id="gameCoins">🪙 '+fmtFull(me.coins)+'</span><span class="gamePill">TODAY\'S WIN 🪙 '+fmt(gameTodayWin('ludo'))+'</span><span class="gamePill">4 Players</span></div>':gameHead(icon)}${body}${kind==='greedy'||kind==='crazy'||kind==='ludo'||kind==='crash'||kind==='slot'?'':gameFoot()}</div>`);
+ openModal(`<div class="gameSheet ${cls}" id="gameSheet">${kind==='crash'||kind==='slot'||kind==='crazy'?'':kind==='ludo'?'<h3>🎲 Ludo</h3><div class="gameTop"><span class="gamePill coinNow" id="gameCoins">🪙 '+fmtFull(me.coins)+'</span><span class="gamePill">TODAY\'S WIN 🪙 '+fmt(gameTodayWin('ludo'))+'</span><span class="gamePill" onclick="openGameTop(\'ludo\')">🏆 TOP</span><span class="gamePill">4 Players</span></div>':gameHead(icon)}${body}${kind==='greedy'||kind==='crazy'||kind==='ludo'||kind==='crash'||kind==='slot'?'':gameFoot()}</div>`);
  if(kind==='greedy')startGreedyClock();else if(kind==='crazy')startCrazyClock();else if(kind==='crash')startCrashClock();else if(kind==='fruit')startRoundClock();else if(kind==='ludo'){const st=loadLudo();if(st.turn!==0&&st.winner<0)scheduleLudoAI(700)}}
 function floatCoin(amount,plus){const s=document.getElementById('gameSheet');if(!s)return;
  const e=document.createElement('div');e.className='floatCoin '+(plus?'plus':'minus');
@@ -6735,7 +6735,7 @@ function crashHtml(){const st=ensureCrashState();
   </div>
   <div class="crashField">
    <div class="crashRound" id="crashRound">Round:${st.round}</div>
-   <div class="crashTrophy" onclick="openCrashInfo()"><div class="cup">🏆</div><b>99+</b></div>
+   <div class="crashTrophy" onclick="openGameTop('crash')" title="Today's Top Players"><div class="cup">🏆</div><b>TOP</b></div>
    <div class="crashSide">CRASH ROCKET</div>
    <div class="crashTicks"></div>
    <div class="crashPlanet"></div>
@@ -7105,7 +7105,7 @@ function rankRecordPlay(amount,game){if(!me||!(amount>0))return false;
   if(pend&&Number(pend.coins)>0)rankFlushPlay();
   pend=extra.playPending={userId:me.id,userName:me.name||'',coins:0,count:0,
    sid:'PL'+me.id+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),at:Date.now()}}
- pend.coins=(Number(pend.coins)||0)+Math.floor(amount);pend.count=(Number(pend.count)||0)+1;
+ pend.coins=(Number(pend.coins)||0)+Math.floor(amount);pend.count=(Number(pend.count)||0)+1;pend.byGame=pend.byGame||{};const _gk=gameTopKey(game);pend.byGame[_gk]=(Number(pend.byGame[_gk])||0)+Math.floor(amount);pend.dayKey=magicDayKey();
  pend.game=game||pend.game||'Game';pend.at=Date.now();pend.userName=me.name||pend.userName;
  /* Nijer pending sathe sathe nijer ranking-e jog, server-e 15s batch-e jabe */
  if(rankTopCache){const mine=rankTopCache.find(r=>String(r.id)===String(me.id));
@@ -7121,7 +7121,7 @@ async function rankFlushPlay(){const pend=extra.playPending;
  try{const rid=(room&&room.id)||(ownRoom&&ownRoom.id)||await rechargeRoomId();if(!rid)return false;
   const r=await db.from('messages').insert({room_id:rid,profile_id:me.id,name:'__SH_PLAY__',
    text:JSON.stringify({sid:pend.sid,userId:me.id,userName:pend.userName||me.name||'',
-    coins:Math.floor(Number(pend.coins)||0),count:pend.count||1,game:pend.game||'Game',at:pend.at||Date.now()})});
+    coins:Math.floor(Number(pend.coins)||0),count:pend.count||1,game:pend.game||'Game',games:pend.byGame||{},dayKey:pend.dayKey||magicDayKey(new Date(pend.at||Date.now())),at:pend.at||Date.now()})});
   if(r&&r.error)throw r.error;
   if(extra.playPending&&extra.playPending.sid===pend.sid){extra.playPending=null;saveExtra()}
   return true}catch(e){return false}}
@@ -7163,6 +7163,68 @@ function maybeLoadRanking(){if(!me||document.hidden)return;
 function rankRowHtml(r,i){const pp=profiles[r.id];
  const nm=(pp&&pp.name)||r.name||('ID '+(100000+Number(r.id)));
  return `<div class="listrow" onclick="openUserProfile(${r.id})"><b>${i+1}.</b>${avatarHtml(nm,avatarOf(r.id,pp),44)}<div class="grow"><b>${svipName(nm,r.id)}</b>${svipBadge(r.id)}<div class="muted">ID ${100000+Number(r.id)} · 🏅 Lv.${userLevelOf(r.id)} · ⭐ ${fmt(userXpOf(r.id))} XP</div></div><b>🎮 🪙 ${fmt(r.coins)}</b></div>`}
+
+/* ===== Game cup: Today's Top Players per game (item 200) ===== */
+const GAME_TOP_LABEL={greedy:'GreedyBaby',crazy:'Crazy Fruit',crash:'Crash Rocket',slot:'Lucky 777',ludo:'Ludo'};
+function gameTopKey(g){g=String(g||'').toLowerCase();
+ if(g.includes('greedy'))return'greedy';if(g.includes('crazy'))return'crazy';
+ if(g.includes('crash'))return'crash';if(g.includes('777')||g.includes('slot'))return'slot';
+ if(g.includes('ludo'))return'ludo';return g}
+let gameTopCache={},gameTopAt={};
+async function loadGameTop(game,force){const key=gameTopKey(game);
+ if(!force&&gameTopCache[key]&&Date.now()-(gameTopAt[key]||0)<60000)return gameTopCache[key];
+ gameTopAt[key]=Date.now();const today=magicDayKey();const by={},seen=new Set();
+ const add=(uid,name,coins)=>{uid=Number(uid);coins=Math.floor(Number(coins)||0);
+  if(!uid||coins<=0)return;const k=String(uid);
+  if(!by[k])by[k]={id:uid,name:name||'',coins:0};if(name)by[k].name=name;by[k].coins+=coins};
+ try{await rankFlushPlay();
+  if(db){const grab=async(names,limit)=>{try{const q=await db.from('messages')
+    .select('id,profile_id,name,text').in('name',names).order('id',{ascending:false}).limit(limit);
+    return q.data||[]}catch(e){return[]}};
+   const betName={greedy:'__SH_GREEDY_BET__',crazy:'__SH_CRAZY_BET__',crash:'__SH_CRASH_BET__'}[key];
+   const [play,bets]=await Promise.all([grab(['__SH_PLAY__'],800),betName?grab([betName],400):Promise.resolve([])]);
+   play.forEach(m=>{try{const ev=JSON.parse(m.text);if(!ev||!ev.sid||seen.has(ev.sid))return;
+    if(String(ev.userId)!==String(m.profile_id))return;
+    const dk=ev.dayKey||magicDayKey(new Date(Number(ev.at)||0));if(dk!==today)return;
+    seen.add(ev.sid);let amt=0;
+    if(ev.games&&typeof ev.games==='object')amt=Number(ev.games[key])||0;
+    else if(gameTopKey(ev.game)===key)amt=Number(ev.coins)||0;
+    add(ev.userId,ev.userName,amt)}catch(e){}});
+   bets.forEach(m=>{try{const ev=JSON.parse(m.text);if(!ev||!ev.betId||seen.has(ev.betId))return;
+    if(Number(ev.at||0)>=RANK_PLAY_CUTOFF)return;
+    if(magicDayKey(new Date(Number(ev.at)||0))!==today)return;
+    if(ev.userId!=null&&String(ev.userId)!==String(m.profile_id))return;
+    seen.add(ev.betId);add(m.profile_id,ev.name,ev.amount)}catch(e){}})}
+  if(me&&extra.playPending&&Number(extra.playPending.coins)>0){
+   const pend=extra.playPending;let amt=0;
+   if(pend.byGame)amt=Number(pend.byGame[key])||0;
+   else if(gameTopKey(pend.game)===key)amt=Number(pend.coins)||0;
+   if((pend.dayKey||today)===today)add(me.id,me.name,amt)}
+  gameTopCache[key]=Object.values(by).sort((a,b)=>b.coins-a.coins||Number(a.id)-Number(b.id)).slice(0,50);
+  if(gameTopCache[key].length)await fetchProfiles(gameTopCache[key].slice(0,20).map(r=>r.id));
+ }catch(e){gameTopCache[key]=gameTopCache[key]||[]}
+ return gameTopCache[key]}
+async function openGameTop(game){const key=gameTopKey(game),label=GAME_TOP_LABEL[key]||game;
+ let ov=document.getElementById('gameTopOverlay');if(ov)ov.remove();
+ ov=document.createElement('div');ov.id='gameTopOverlay';
+ ov.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(2,20,31,.72);display:flex;align-items:center;justify-content:center;padding:14px';
+ ov.innerHTML=`<div style="background:#fff;border-radius:20px;max-width:430px;width:100%;max-height:86dvh;overflow:auto;padding:16px;box-shadow:0 18px 50px #0008">
+  <div style="display:flex;align-items:center;gap:8px"><h3 style="flex:1;margin:0">🏆 ${esc(label)} — Today's Top Players</h3>
+  <button class="alt" style="width:auto;margin:0;padding:7px 13px" onclick="document.getElementById('gameTopOverlay').remove()">✕</button></div>
+  <p class="muted">Who played the most coins today in ${esc(label)}. Most played is on top.</p>
+  <div id="gameTopBody"><p class="muted">Loading today's players…</p></div></div>`;
+ ov.addEventListener('click',e=>{if(e.target===ov)ov.remove()});
+ document.body.appendChild(ov);
+ const list=await loadGameTop(key,true)||[];
+ const body=document.getElementById('gameTopBody');if(!body)return;
+ if(!list.length){body.innerHTML='<p class="muted">No one played '+esc(label)+' today yet. Play now and the top player will show here.</p>';return}
+ body.innerHTML=list.map((r,i)=>{const pp=profiles[r.id];
+  const nm=(pp&&pp.name)||r.name||('ID '+(100000+Number(r.id)));
+  return `<div class="listrow" onclick="document.getElementById('gameTopOverlay').remove();openUserProfile(${r.id})">
+   <b style="min-width:30px">${i===0?'👑':(i+1)+'.'}</b>${avatarHtml(nm,avatarOf(r.id,pp),46)}
+   <div class="grow"><b>${svipName(nm,r.id)}</b><div class="muted">ID ${100000+Number(r.id)}${i===0?' · 🏆 TOP 1 today':''}</div></div>
+   <b style="color:#b45309">🪙 ${fmt(r.coins)}</b></div>`}).join('')}
+
 function rankPodiumHtml(list){const pod=(r,i)=>{if(!r)return `<div class="rankPod p${i+1}"><div class="avatar" style="width:${i===0?72:58}px;height:${i===0?72:58}px;background:#eceff1;color:#90a4ae">🏆</div><div class="rpName muted">Empty</div><div class="rpCoin">—</div><div class="rpBase">TOP ${i+1}</div></div>`;
   const pp=profiles[r.id];const nm=(pp&&pp.name)||r.name||('ID '+(100000+Number(r.id)));
   return `<div class="rankPod p${i+1}" onclick="openUserProfile(${r.id})">${i===0?'<div style="font-size:22px">👑</div>':''}${avatarHtml(nm,avatarOf(r.id,pp),i===0?72:58)}<div class="rpName">${svipName(nm,r.id)}</div><div class="rpCoin">🎮 🪙 ${fmt(r.coins)}</div><div class="rpBase">TOP ${i+1}</div></div>`};
@@ -8358,7 +8420,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-20-svip49-golden-name-run';
+const SH_BUILD='2026-12-20-game-cup-today-top';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
