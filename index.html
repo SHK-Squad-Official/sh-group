@@ -2408,6 +2408,23 @@ html.sh-smooth .seat.speaking .avatarwrap:before{animation:none!important}
 .greedyResultHead .grFood{flex:0 0 auto;display:flex;align-items:center}
 .greedyResultHead .grFood .foodImg{width:34px;height:34px;margin:0}
 .greedyResultHead .grText{flex:1;text-align:center}
+/* Item 201: daily play milestone chests */
+.mileWrap{margin:2px 0 6px}.mileHead{display:flex;align-items:center;gap:7px;font-size:10px;font-weight:900;color:#ffe082;text-shadow:0 1px 3px #000;margin:0 1px 4px;white-space:nowrap;overflow:hidden}
+.mileHead .mileProg{flex:1;height:5px;border-radius:99px;background:#0009;overflow:hidden}.mileHead .mileProg i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffb300,#ffe082)}
+button.mileBox{font:inherit;cursor:pointer;position:relative;flex:1;text-align:center;color:#fff;font-weight:1000;font-size:10.5px;line-height:1.15;text-shadow:0 2px 4px #000;background:linear-gradient(180deg,#6d4c00,#ffb300);border:1.5px solid #ffe082;border-radius:12px;padding:5px 1px;min-width:0}
+button.mileBox b{display:block;font-size:21px;line-height:1.05}
+button.mileBox small{display:block;font-size:8.5px;font-weight:900;color:#fff8e1;white-space:nowrap}
+button.mileBox .mileState{display:block;font-size:8.5px;font-weight:1000;color:#e8f5e9;white-space:nowrap}
+button.mileBox.locked{opacity:.62;filter:saturate(.65)}
+button.mileBox.ready{opacity:1;background:linear-gradient(180deg,#00b248,#007e33);border-color:#b9f6ca;box-shadow:0 0 14px #00e676aa;animation:milePulse 1s ease-in-out infinite alternate}
+button.mileBox.claimed{opacity:.85;background:linear-gradient(180deg,#455a64,#263238);border-color:#90a4ae}
+@keyframes milePulse{from{transform:scale(1)}to{transform:scale(1.045)}}
+html.sh-lite button.mileBox.ready,html.sh-slow button.mileBox.ready{animation:none}
+.slotMiles button.mileBox{width:100%}
+.cfChest button.mileBox{background:linear-gradient(180deg,#7a5200,#c9971c)}
+.crashMiles{margin:6px 0 2px!important;padding:7px 8px 5px!important}
+.greedyMiles button.mileBox{background:linear-gradient(180deg,#6d4c00cc,#ffb300cc)}
+
 .greedyResultList{margin:8px 12px 0;background:linear-gradient(180deg,#1749c9,#0d2f9e);border:2.5px dotted #d6ecff;border-radius:16px;padding:8px 12px;box-shadow:0 14px 30px #000d,inset 0 1px 0 #fff6}
 .gTopRow.videoRow{display:flex;align-items:center;gap:9px;padding:5px 2px;margin:0;background:none;border:0;border-radius:0;box-shadow:none;text-align:left}
 .gTopRow.videoRow+.gTopRow.videoRow{border-top:1px solid #ffffff2e}
@@ -4838,11 +4855,76 @@ async function maybeBindPendingInvite(){if(!me||myInviterId()!=null)return false
  if(!pending)return false;
  if(!await inviteCanBind()){try{localStorage.removeItem('shg_pending_invite')}catch(e){}return false}
  return bindInviter(pending,true)}
+
+/* ===== Item 201: drawing light tick sound + daily play milestone chests =====
+   Milestone = ajke (Dhaka din) oi game-e mot bet/play coin. Reward pray 1%,
+   boro tier-e cap komano, jeno coin economy noshto na hoy. Din-e ekbar claim. */
+const MILE_CFG={
+ greedy:[[5000000,50000],[50000000,500000],[250000000,2000000],[500000000,4000000],[2500000000,10000000]],
+ crazy:[[1000000,10000],[10000000,100000],[50000000,500000],[100000000,1000000],[500000000,5000000]],
+ slot:[[5000000,50000],[50000000,500000],[250000000,2000000],[500000000,4000000],[2500000000,10000000]],
+ crash:[[1000000,10000],[10000000,100000],[50000000,500000],[100000000,1000000],[500000000,5000000]]};
+const MILE_ICONS=['🧰','💚','💙','❤️','💜'];
+function mileState(){const today=magicDayKey(),uid=me?String(me.id):'';
+ if(!extra.gameMiles||typeof extra.gameMiles!=='object'||extra.gameMiles.day!==today||String(extra.gameMiles.userId)!==uid)
+  extra.gameMiles={userId:uid,day:today,play:{},claimed:{}};
+ extra.gameMiles.play=extra.gameMiles.play||{};extra.gameMiles.claimed=extra.gameMiles.claimed||{};
+ return extra.gameMiles}
+function milePlayOf(game){const st=mileState();return Math.max(0,Math.floor(Number(st.play[game])||0))}
+function mileClaimed(game,i){const st=mileState();return Array.isArray(st.claimed[game])&&st.claimed[game].includes(i)}
+function mileRecordPlay(amount,game){const key=gameTopKey(game);if(!MILE_CFG[key]||!(amount>0))return false;
+ const st=mileState(),before=Math.floor(Number(st.play[key])||0);
+ st.play[key]=before+Math.floor(amount);saveExtra();
+ const hit=MILE_CFG[key].findIndex((m,i)=>before<m[0]&&st.play[key]>=m[0]&&!mileClaimed(key,i));
+ if(hit>=0&&typeof toast==='function')toast('🧰 Milestone reached! Play '+fmt(MILE_CFG[key][hit][0])+' — tap the chest to claim 🪙 '+fmt(MILE_CFG[key][hit][1]));
+ refreshMileUi(key);return true}
+function mileHtml(game,cls){const cfg=MILE_CFG[game];if(!cfg)return'';
+ const played=milePlayOf(game);
+ const next=cfg.find((m,i)=>!mileClaimed(game,i)&&played<m[0]);
+ const pct=next?Math.min(100,Math.floor(played/next[0]*100)):100;
+ const head=`<div class="mileHead"><span>🎁 Daily Play Chest · Played 🪙 ${fmt(played)}</span><span class="mileProg"><i style="width:${pct}%"></i></span><span>${next?'Next '+fmt(next[0]):'All done ✓'}</span></div>`;
+ const boxes=cfg.map((m,i)=>{const claimed=mileClaimed(game,i),ready=!claimed&&played>=m[0];
+  const state=claimed?'✓ Claimed':ready?'▶ CLAIM':Math.min(99,Math.floor(played/m[0]*100))+'%';
+  return `<button type="button" class="mileBox ${claimed?'claimed':ready?'ready':'locked'}" onclick="claimMile('${game}',${i})" title="Play ${fmt(m[0])} coins today, get ${fmt(m[1])} coins"><b>${claimed?'✅':MILE_ICONS[i]||'🧰'}</b>${fmt(m[0])}<small>+🪙 ${fmt(m[1])}</small><span class="mileState">${state}</span></button>`}).join('');
+ return `<div class="mileWrap" data-mile-game="${game}">${head}<div class="${cls||'greedyMiles'}">${boxes}</div></div>`}
+function refreshMileUi(game){try{document.querySelectorAll('[data-mile-game="'+game+'"]').forEach(el=>{
+ const cls=el.querySelector('.greedyMiles,.cfChest,.slotMiles,.milestones');
+ el.outerHTML=mileHtml(game,cls?cls.className:'greedyMiles')})}catch(e){}}
+let _mileClaimBusy=false;
+async function claimMile(game,i){const cfg=MILE_CFG[game];if(!cfg||!cfg[i]||_mileClaimBusy)return;
+ const played=milePlayOf(game),need=cfg[i][0],reward=cfg[i][1];
+ if(mileClaimed(game,i)){toast('✅ Already claimed today. New chest tomorrow.');return}
+ if(played<need){toast('🧰 Play 🪙 '+fmt(need-played)+' more today in this game to claim 🪙 '+fmt(reward));return}
+ _mileClaimBusy=true;const st=mileState();
+ st.claimed[game]=Array.isArray(st.claimed[game])?st.claimed[game]:[];
+ st.claimed[game].push(i);saveExtra(); /* agei claimed: double tap-e double coin na */
+ try{await earn(reward);toast('🧰 Chest claimed! +🪙 '+fmt(reward)+' coins');
+  if(typeof floatCoin==='function')floatCoin(reward,true)}finally{_mileClaimBusy=false;refreshMileUi(game)}}
+/* Drawing light tick: proti step-e choto pleasant tick, stop-er kache pitch bare */
+function drawTick(game,step,total,locked){const key=game==='crazy'?'crazySound':'greedySound';
+ if(extra[key]===false||document.hidden)return;
+ try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  drawTick.ctx=drawTick.ctx||new AC();const ctx=drawTick.ctx;
+  if(ctx.state==='suspended')ctx.resume();
+  const t=ctx.currentTime,note=(freq,at,dur,gain)=>{const o=ctx.createOscillator(),g=ctx.createGain();
+   o.type='sine';o.frequency.value=freq;
+   g.gain.setValueAtTime(0.0001,t+at);g.gain.exponentialRampToValueAtTime(gain,t+at+0.012);
+   g.gain.exponentialRampToValueAtTime(0.0001,t+at+dur);
+   o.connect(g);g.connect(ctx.destination);o.start(t+at);o.stop(t+at+dur+0.02)};
+  if(locked){note(1046,0,.16,.055);note(1568,.09,.22,.05)}
+  else{const p=total?Math.max(0,Math.min(1,step/total)):0;
+   note(620+p*560,0,.055,.032+p*.018)}}catch(e){}}
+function greedyBeep(freq){if(extra.greedySound===false)return;drawTick('greedy',Math.round((freq-620)/560*24),24,false)}
+function toggleGreedySound(){extra.greedySound=extra.greedySound===false?true:false;saveExtra();
+ const b=document.getElementById('greedySoundBtn');if(b)b.textContent=extra.greedySound===false?'🔇':'🔊';
+ if(extra.greedySound!==false)drawTick('greedy',12,24,false)}
+/* ===== /Item 201 ===== */
 function recordGamePlay(amount,game,betId){amount=Math.floor(Number(amount)||0);
  if(!me||amount<=0||game==='Ludo')return false; /* Ludo-te bet nai, win coin-e commission na */
  try{if(typeof famRecordGamePlay==='function')famRecordGamePlay(amount,game,betId)}catch(e){}
  try{if(typeof rankRecordPlay==='function')rankRecordPlay(amount,game)}catch(e){}
  try{if(typeof roomXpRecordPlay==='function')roomXpRecordPlay(amount,game)}catch(e){}
+ try{mileRecordPlay(amount,game)}catch(e){}
  const inviterId=myInviterId();if(inviterId==null||String(inviterId)===String(me.id))return false;
  const commission=Math.floor(amount*INVITE_COMMISSION_PCT/100);if(commission<=0)return false;
  const eventId='invcom-'+(betId||('g'+Date.now().toString(36)+Math.random().toString(36).slice(2,9)));
@@ -5855,7 +5937,7 @@ function chipsHtml(){return `<div class="gameChips">${chipList().map(x=>`<button
 function setBet(x){bet=x;document.querySelectorAll('.gameChips button').forEach(b=>b.classList.toggle('on',b.textContent===fmtShort(x)));document.querySelectorAll('.crashChip').forEach(b=>b.classList.toggle('on',Number(b.dataset.amt)===x));
  const tb=document.getElementById('totalBet');if(tb)tb.textContent=fmt(bet)}
 function gameHead(icon){const c=gameCfg(currentGameName);
- if(currentGame==='greedy')return `<div class="greedyTopBar"><span class="gamePill coinNow" id="gameCoins">🪙 ${fmtFull(me.coins)}</span><b>🐘 GreedyBaby</b><span><button class="infoBtn" onclick="openGameRecords('greedy')" title="Game records">🕐 Records</button> <button class="infoBtn" onclick="openGreedyInfo()" title="Greedy Info / History list">ℹ️ Info</button></span></div>`;
+ if(currentGame==='greedy')return `<div class="greedyTopBar"><span class="gamePill coinNow" id="gameCoins">🪙 ${fmtFull(me.coins)}</span><b>🐘 GreedyBaby</b><span><button class="infoBtn" onclick="openGameRecords('greedy')" title="Game records">🕐 Records</button> <button class="infoBtn" id="greedySoundBtn" onclick="toggleGreedySound()" title="Sound">${extra.greedySound===false?'🔇':'🔊'}</button> <button class="infoBtn" onclick="openGreedyInfo()" title="Greedy Info / History list">ℹ️ Info</button></span></div>`;
  if(currentGame==='crazy')return `<div class="greedyTopBar"><span class="gamePill coinNow" id="gameCoins">🪙 ${fmtFull(me.coins)}</span><b>🍇 Crazy Fruit</b><button class="infoBtn" onclick="openCrazyInfo()" title="Crazy Fruit Info / History list">ℹ️ Info</button></div>`;
  return `<div class="gameTitleRow"><h3>${icon||'🎮'} ${esc(currentGameName)}</h3></div>
  <div class="gameTop"><span class="gamePill coinNow" id="gameCoins">🪙 ${fmtFull(me.coins)}</span>
@@ -5923,7 +6005,7 @@ function slotHtml(){const sym=['🔔','🔔','🔔','7️⃣','7️⃣','7️⃣
   <button id="slotAutoBtn" class="${autoOn?'autoOn':''}" onclick="autoSlot()">${autoOn?'STOP':'AUTO'}</button>
   <button id="slotSpinBtn" class="spin" onclick="spinSlot()">SPIN</button>
  </div>
- <div class="slotMiles">${[['🧰','5M'],['🧰','50M'],['🧰','250M'],['🧰','500M'],['🧰','2500M']].map(x=>`<div><span>${x[0]}</span>${x[1]}</div>`).join('')}</div>
+ ${mileHtml('slot','slotMiles')}
  </div>`}
 function slotNewLuckBadge(){const el=document.getElementById('slotNewLuck');if(!el||!me)return;
  const st=slotBoostState(),ca=slotBoostCreatedAt(st);
@@ -6051,7 +6133,7 @@ function greedyHtml(){const info=greedyInfo(),g=greedyBets(info.round),win=greed
  <div class="lightReadout" id="lightReadout">${info.phase==='drawing'?'💡 Drawing...':'💡 Light now: —'}</div>
  ${greedyChipsHtml()}
  ${greedyHistoryHtml(info.round)}
- <div class="greedyMiles"><div class="mileTrack"><i></i></div>${[['🧰','5M'],['💚','50M'],['💙','250M'],['❤️','500M'],['💜','2500M']].map(x=>`<span><b>${x[0]}</b>${x[1]}</span>`).join('')}</div></div>`}
+ ${mileHtml('greedy','greedyMiles')}</div>`}
 async function placeGreedyBet(target){if(target==='fruit'||target==='pizza')return;const info=greedyInfo();
  if(info.phase!=='bet'){toast('Bet Time is over. Bet in the next round.');return}
  const amount=bet,balanceBefore=me.coins;if(!await spend(amount))return;
@@ -6101,7 +6183,7 @@ function greedyTick(){const body=document.getElementById('greedyBody');if(!body)
  const c=document.getElementById('roundCount');if(c&&c.textContent!==info.left+'s')c.textContent=info.left+'s';
  const lb=document.getElementById('roundLabel'),_lbl=info.phase==='bet'?'Bet Time':info.phase==='drawing'?'Drawing':'Show Time';if(lb&&lb.textContent!==_lbl)lb.textContent=_lbl;
  if(info.phase==='drawing'){const elapsed=(Date.now()/1000)%45-30,st=greedyLightState(info.round,elapsed);
-  const _lk='d'+st.idx+(st.locked?'L':'');if(_lk!==greedyLightKey){greedyLightKey=_lk;
+  const _lk='d'+st.idx+(st.locked?'L':'');if(_lk!==greedyLightKey){greedyLightKey=_lk;drawTick('greedy',st.step,st.totalSteps,st.locked);
   document.querySelectorAll('.foodCard').forEach((e,j)=>{const on=st.locked?st.finalCards.includes(j):j===st.idx;
    e.classList.toggle('lit',on);e.classList.toggle('winner',st.locked&&on);e.classList.toggle('dim',!on);e.classList.toggle('trail',!st.locked&&j===(st.idx+7)%8)});
   const r=document.getElementById('lightReadout');
@@ -6271,7 +6353,7 @@ function crazyHtml(){const info=crazyInfo(),g=crazyBets(info.round),win=crazyWin
   </div>
   <div class="cfToday"><label>TODAY'S WIN</label><div class="cfTodayBox">${fmt(gameTodayWin('crazy'))}</div></div>
   ${crazyChipsHtml(g)}
-  <div class="cfChest">${[['🧰','1M'],['🧰','10M'],['🧰','50M'],['🧰','100M'],['🧰','500M']].map(x=>`<span><b>${x[0]}</b>${x[1]}</span>`).join('')}</div>
+  ${mileHtml('crazy','cfChest')}
   ${crazyHistoryHtml(info.round)}
  </div></div>`}
 async function placeCrazyBet(target){if(target==='fruit'||target==='outside')return;const info=crazyInfo();
@@ -6323,7 +6405,7 @@ function crazyTick(){const body=document.getElementById('crazyBody');if(!body){c
  const c=document.getElementById('roundCount'),_ct=String(info.left).padStart(2,'0');if(c&&c.textContent!==_ct)c.textContent=_ct;
  const lb=document.getElementById('roundLabel'),_lt=info.phase==='bet'?'BET TIME':info.phase==='drawing'?'DRAWING':'SHOW TIME';if(lb&&lb.textContent!==_lt)lb.textContent=_lt;
  if(info.phase==='drawing'){const elapsed=(Date.now()/1000)%45-30,st=crazyLightState(info.round,elapsed);
-  const _lk='d'+st.idx+(st.locked?'L':'');if(_lk!==crazyLightKey){crazyLightKey=_lk;
+  const _lk='d'+st.idx+(st.locked?'L':'');if(_lk!==crazyLightKey){crazyLightKey=_lk;drawTick('crazy',st.step,st.totalSteps,st.locked);
   document.querySelectorAll('#crazyBoard .cfTile[id^="gtile"]').forEach(e=>{const j=Number(e.id.slice(5)),on=st.locked?st.finalCards.includes(j):j===st.idx;
    e.classList.toggle('lit',on);e.classList.toggle('winner',st.locked&&on);e.classList.toggle('dim',!on);e.classList.toggle('trail',!st.locked&&j===st.trailIdx)});
   const r=document.getElementById('lightReadout');
@@ -6748,6 +6830,7 @@ function crashHtml(){const st=ensureCrashState();
  <div class="crashBottom">
   <div style="text-align:center;font-weight:1000;color:#ffe082;text-shadow:0 0 12px #ffb300;font-size:13px;margin-bottom:5px">TODAY'S WIN 🪙 <span id="crashTodayWin">${fmt(gameTodayWin('crash'))}</span></div>
   <div class="crashChips">${CRASH_CHIPS.map(x=>`<button class="crashChip ${bet===x?'on':''}" data-amt="${x}" onclick="crashChip(${x})"><span class="cc">🪙</span> ${crashAmt(x)}</button>`).join('')}</div>
+  ${mileHtml('crash','cfChest crashMiles')}
   <div class="crashControls">
    <div class="crashAuto">
     <div class="crashStep"><button onclick="crashAutoStep(-1)">‹</button><b id="crashAutoX">${autoX.toFixed(2)} x</b><button onclick="crashAutoStep(1)">›</button></div>
@@ -8420,7 +8503,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-20-game-cup-today-top';
+const SH_BUILD='2026-12-20-drawing-tick-milestone-chest';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
