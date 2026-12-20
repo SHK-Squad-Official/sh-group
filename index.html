@@ -1450,7 +1450,7 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 #globalBanner button{min-height:44px;min-width:58px;padding:8px 16px;font-weight:900;border-radius:12px;cursor:pointer;touch-action:manipulation}
 /* Rocket Go banner: sob user upore vasbe, bam pashe room cover photo,
    pashe room name + Room ID, dan pashe boro Go button. Go click-e oi room. */
-#globalBanner.rocketGo{--rc:#ff7a00;background:linear-gradient(90deg,#2b1055,var(--rc),#f107a3);border:2px solid #fff;border-radius:18px;box-shadow:0 12px 32px #0009,0 0 22px var(--rc);animation:rocketGoFloat 1.6s ease-in-out infinite}
+#globalBanner.fxGiftB{background:linear-gradient(90deg,#4c1d95,#a855f7,#ec4899);border:2px solid #fff;border-radius:18px;box-shadow:0 12px 32px #0009}#globalBanner.fxGameB{background:linear-gradient(90deg,#92400e,#f59e0b,#facc15);color:#451a03;border:2px solid #fff;border-radius:18px;box-shadow:0 12px 32px #0009}.fxEntryStrip{position:fixed;top:calc(64px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:10040;width:min(92vw,420px);padding:10px 16px;border-radius:99px;background:linear-gradient(90deg,#14532d,#22c55e,#0ea5e9);color:#fff;font-weight:900;text-align:center;box-shadow:0 10px 28px #0009;pointer-events:none;animation:pop .45s both}#globalBanner.rocketGo{--rc:#ff7a00;background:linear-gradient(90deg,#2b1055,var(--rc),#f107a3);border:2px solid #fff;border-radius:18px;box-shadow:0 12px 32px #0009,0 0 22px var(--rc);animation:rocketGoFloat 1.6s ease-in-out infinite}
 @keyframes rocketGoFloat{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(4px)}}
 #bannerText{min-width:0}
 .rocketGoBanner{display:flex;align-items:center;gap:10px;cursor:pointer;text-align:left}
@@ -3438,12 +3438,12 @@ async function enterRoom(id){if(typeof closeGameModal==='function')closeGameModa
   if(typeof pollRocketLaunches==='function')pollRocketLaunches(true);
  document.getElementById('announce').textContent='Announcement: '+(room.announcement||'');
  document.getElementById('roomAnnounce2').textContent=room.announcement||'';const _ab=document.getElementById('announceBox');if(_ab)_ab.classList.remove('expanded');
- document.getElementById('chat').innerHTML=(typeof roomEffectOn==='function'&&!roomEffectOn('enterMsg'))?'':'<div class="msg sys">👋 '+esc(me.name)+' joined the room</div>';chatScrollBottom(false);if(typeof applyEnterRoomMessageVisibility==='function')applyEnterRoomMessageVisibility();
+ document.getElementById('chat').innerHTML=(typeof roomEffectOn==='function'&&!roomEffectOn('enterMsg'))?'':'<div class="msg sys">👋 ⭐ Lv.'+(typeof userLevelOf==='function'?userLevelOf(me.id):1)+' '+esc(me.name)+' joined the room</div>';chatScrollBottom(false);if(typeof applyEnterRoomMessageVisibility==='function')applyEnterRoomMessageVisibility();
  profiles[me.id]=Object.assign({},profiles[me.id]||{},me,{avatar:extra.avatar});applyRoomTheme();renderRocket();updateContribLabel();
  fetchRoomCovers([room],true).then(ch=>{if(ch&&room&&String(room.id)===String(data.id)){applyRoomTheme();renderRooms()}});fetchProfiles([room.owner_id],true).then(ch=>{if(ch&&room)renderSeats()});
  await refreshSeats();loadChat();if(typeof fetchRoomContrib==='function')fetchRoomContrib(room.id);
  timers.forEach(clearInterval);timers=[setInterval(refreshSeats,1200),setInterval(loadChat,2500),setInterval(pollSignals,300),setInterval(syncPeers,1000),setInterval(seatHeartbeat,5000)];seatHeartbeat();
- playRoomEntry();await roomMic;await autoSeat();await sigPromise;pollSignals();syncPeers();
+ playRoomEntry();if(typeof publishRoomEntry==='function')publishRoomEntry();await roomMic;await autoSeat();await sigPromise;pollSignals();syncPeers();
 }
 function copyRoomId(){copyText(String(roomDisplayId(room)))}
 function editAnnouncement(){if(isOwner())roomSettings()}
@@ -3858,7 +3858,7 @@ async function loadChatInner(){if(!room||!db)return;const rid=room.id,gen=chatGe
  if(typeof fetchSeatLocks==='function')fetchSeatLocks(false).catch(()=>{});
  await initChatBaseline(rid);if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;
  const {data}=await db.from('messages').select('id,room_id,profile_id,name,text').eq('room_id',rid).gt('id',Math.max(lastMsg,chatClearedThrough(rid))).order('id').limit(40);if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;await fetchProfiles((data||[]).map(m=>m.profile_id).filter(Boolean));if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;
- const _chatBox=document.getElementById('chat'),_stick=chatNearBottom(_chatBox);for(const m of (data||[])){lastMsg=Math.max(lastMsg,m.id);if(String(m.name||'').startsWith('__SH_')&&!['__SH_EMOJI__','__SH_GIFT__','__SH_SEATDOWN__','__SH_KICK__','__SH_ROOMADMIN__','__SH_SEATLOCK__','__SH_PHOTO__'].includes(m.name))continue;if(m.name==='__SH_EMOJI__'){try{const ev=JSON.parse(m.text);if(String(m.profile_id)!==String(me.id))showLiveEmoji(m.profile_id,ev.emoji,ev.at)}catch(e){}continue}if(m.name==='__SH_GIFT__'){try{const gv=JSON.parse(m.text);if(typeof recordGiftEvent==='function')recordGiftEvent(gv,m);if(String(m.profile_id)!==String(me.id)&&Date.now()-(gv.at||0)<30000&&typeof showGiftAnimation==='function'&&!(typeof isGameOpen==='function'&&isGameOpen()))showGiftAnimation([gv.icon,gv.name,gv.price],gv.qty||1,gv.to||'All',gv.sender||'SH User')}catch(e){}continue}if(m.name==='__SH_SEATDOWN__'){try{const ev=JSON.parse(m.text);if(moderationSenderOk(m.profile_id,ev.pid)){if(me&&String(ev.pid)===String(me.id)){wantSeatNo=null;await leaveSeat();
+ const _chatBox=document.getElementById('chat'),_stick=chatNearBottom(_chatBox);for(const m of (data||[])){lastMsg=Math.max(lastMsg,m.id);if(String(m.name||'').startsWith('__SH_')&&!['__SH_EMOJI__','__SH_GIFT__','__SH_ENTER__','__SH_SEATDOWN__','__SH_KICK__','__SH_ROOMADMIN__','__SH_SEATLOCK__','__SH_PHOTO__'].includes(m.name))continue;if(m.name==='__SH_EMOJI__'){try{const ev=JSON.parse(m.text);if(String(m.profile_id)!==String(me.id))showLiveEmoji(m.profile_id,ev.emoji,ev.at)}catch(e){}continue}if(m.name==='__SH_ENTER__'){try{if(typeof applyRoomEntryEvent==='function')applyRoomEntryEvent(JSON.parse(m.text),m)}catch(e){}continue}if(m.name==='__SH_GIFT__'){try{const gv=JSON.parse(m.text);if(typeof recordGiftEvent==='function')recordGiftEvent(gv,m);if(String(m.profile_id)!==String(me.id)&&Date.now()-(gv.at||0)<30000&&typeof showGiftAnimation==='function'&&!(typeof isGameOpen==='function'&&isGameOpen()))showGiftAnimation([gv.icon,gv.name,gv.price],gv.qty||1,gv.to||'All',gv.sender||'SH User')}catch(e){}continue}if(m.name==='__SH_SEATDOWN__'){try{const ev=JSON.parse(m.text);if(moderationSenderOk(m.profile_id,ev.pid)){if(me&&String(ev.pid)===String(me.id)){wantSeatNo=null;await leaveSeat();
      const _sdMsg='⬇ You were removed from the seat by '+(String(m.profile_id)===String(room.owner_id)?'the room owner':'a Room Admin')+'. You can sit again on a free seat.';
      if(typeof isGameOpen==='function'&&isGameOpen())gameNotice(_sdMsg);else toast(_sdMsg)}else refreshSeats()}}catch(e){}continue}if(m.name==='__SH_KICK__'){try{const ev=JSON.parse(m.text);const _senderOk=ev.blocked||!ev.until?String(m.profile_id)===String(room.owner_id):moderationSenderOk(m.profile_id,ev.pid);if(_senderOk&&me&&String(ev.pid)===String(me.id)&&String(m.profile_id)!==String(me.id)){extra.kicked=extra.kicked||{};if(ev.until&&ev.until>Date.now()){
      if(typeof isGameOpen==='function'&&isGameOpen()){/* game-e thaka obosthay keu game theke ber korte parbe na: kick game sesh hole lagbe */
@@ -4215,12 +4215,13 @@ function roomEffectOn(key){const e=roomEffectsState();
  return true}
 function clearRoomEffectPopups(key){
  const all=key==='all';
- if(all||key==='rocket'||key==='fighter'){document.querySelectorAll('.rocketOverlay').forEach(e=>e.remove());try{rocketLaunchQueue.length=0;rocketLaunchBusy=false}catch(e){}if(typeof hideBanner==='function'&&(all||bannerMeta))hideBanner()}
+ if(all){document.querySelectorAll('.rocketOverlay').forEach(e=>e.remove());try{rocketLaunchQueue.length=0;rocketLaunchBusy=false}catch(e){}}
+ if(all||key==='rocket'||key==='fighter'){try{fxBcastQueue=fxBcastQueue.filter(x=>x.kind!=='fighter')}catch(e){}if(typeof hideBanner==='function'&&(all||(bannerMeta&&(!bannerMeta.kind||bannerMeta.kind==='fighter'))))hideBanner()}
  if(all||key==='gift'){document.querySelectorAll('.giftOverlay').forEach(e=>e.remove());try{giftAnimQueue.length=0;giftAnimBusy=false}catch(e){}}
- if(all||key==='giftBroadcast'){try{grantQueue=grantQueue.filter(g=>!/sent you a gift/.test(g.title||''))}catch(e){}}
- if(all||key==='lucky'||key==='gameBroadcast'||key==='popup'){if(typeof hideBanner==='function'&&!bannerMeta)hideBanner();const e=document.getElementById('effect');if(e)e.style.display='none';
+ if(all||key==='giftBroadcast'){try{fxBcastQueue=fxBcastQueue.filter(x=>x.kind!=='gift')}catch(e){}try{grantQueue=grantQueue.filter(g=>!/sent you a gift/.test(g.title||''))}catch(e){}if(typeof hideBanner==='function'&&bannerMeta&&bannerMeta.kind==='gift')hideBanner()}
+ if(all||key==='lucky'||key==='gameBroadcast'||key==='popup'){try{fxBcastQueue=fxBcastQueue.filter(x=>x.kind!=='game')}catch(e){}if(typeof hideBanner==='function'&&(!bannerMeta||bannerMeta.kind==='game'))hideBanner();const e=document.getElementById('effect');if(e)e.style.display='none';
   try{grantQueue=grantQueue.filter(g=>/sent you a gift/.test(g.title||''))}catch(e){}}
- if(all||key==='entry'||key==='vehicle'){const e=document.getElementById('entryOverlay');if(e)e.remove();const f=document.getElementById('effect');if(f)f.style.display='none'}
+ if(all||key==='entry'||key==='vehicle'){const e=document.getElementById('entryOverlay');if(e)e.remove();const st=document.getElementById('fxEntryStrip');if(st)st.remove();const f=document.getElementById('effect');if(f)f.style.display='none'}
  if(all||key==='popup'||key==='gift'||key==='giftBroadcast'||key==='gameBroadcast'){try{grantShowing=false;const g=document.getElementById('grantBanner');if(g)g.style.display='none'}catch(e){}try{if(typeof hidePmBanner==='function')hidePmBanner()}catch(e){}}
  if(all||key==='enterMsg')applyEnterRoomMessageVisibility();
 }
@@ -4271,6 +4272,96 @@ function showEffect(kind,preview){
  const data={svip:['🦌👑','SVIP ENTRY',esc(me.name)+' joined the room'],gift:['🚗💎','GIFT SHOW',esc(me.name)+' sent gift'],bag:['🧧','LUCKY BAG','Tap and win coins!']}[kind];
  e.innerHTML=`<div class="coinrain">${Array.from({length:12},(_,i)=>`<span style="left:${i*8.2}%;animation-delay:${(i%7)*.3}s">🪙</span>`).join('')}</div><div class="big">${data[0]}</div><h1>${data[1]}</h1><p>${data[2]}</p><p class="muted" style="color:#ccc">Tap to close</p>`;
  e.dataset.born=Date.now();e.style.display='block';setTimeout(()=>{e.style.display='none';e.innerHTML=''},4500)}
+
+/* ===== Effect tools real system (188): 7 toggle-i asol kaj kore.
+   Gift/Game/Fighter broadcast top banner queue diye jay, game
+   khola thakle game dhake na, game sesh hole ase. Dedupe + expiry
+   ache, dummy naam nai. Voice code-e haat pore ni. ===== */
+const FX_GIFT_BCAST_MIN=100000,FX_GAME_BCAST_MIN=500000;
+let fxBcastQueue=[],fxEnterSeen=new Set();
+function fxSeen(key){extra.fxBcastSeen=Array.isArray(extra.fxBcastSeen)?extra.fxBcastSeen:[];
+ if(extra.fxBcastSeen.includes(key))return true;
+ extra.fxBcastSeen.push(key);extra.fxBcastSeen=extra.fxBcastSeen.slice(-300);saveExtra();return false}
+function fxToggleKey(kind){return kind==='gift'?'giftBroadcast':kind==='game'?'gameBroadcast':'fighter'}
+function showFxBroadcast(kind,key,html,rid,seconds){
+ if(!roomEffectOn(fxToggleKey(kind)))return false;
+ if(fxSeen(kind+':'+key))return false;
+ const item={kind,key,html,rid,seconds:seconds||9,until:Date.now()+90000};
+ if((typeof isGameOpen==='function'&&isGameOpen())||Date.now()<(typeof bannerUntil!=='undefined'?bannerUntil:0)){
+  if(fxBcastQueue.length<3&&!fxBcastQueue.some(x=>x.kind===kind&&x.key===key))fxBcastQueue.push(item);
+  return true}
+ showBanner(html,rid,item.seconds,{kind,key});return true}
+function flushFxBroadcasts(){
+ if(typeof isGameOpen==='function'&&isGameOpen())return;
+ if(Date.now()<(typeof bannerUntil!=='undefined'?bannerUntil:0))return;
+ fxBcastQueue=fxBcastQueue.filter(x=>x.until>Date.now()&&roomEffectOn(fxToggleKey(x.kind)));
+ const x=fxBcastQueue.shift();if(x)showBanner(x.html,x.rid,x.seconds,{kind:x.kind,key:x.key})}
+function maybeGiftBroadcast(gv,m){
+ const total=giftTotalOf(gv),senderId=gv.senderId||(m&&m.profile_id);
+ if(total<FX_GIFT_BCAST_MIN||Date.now()-(gv.at||0)>180000)return false;
+ if(me&&String(senderId)===String(me.id))return false;
+ if(room&&gv.roomId!=null&&String(room.id)===String(gv.roomId))return false; /* nijer room-e gift animation-i ache */
+ const sender=String(gv.sender||'SH User').slice(0,40),to=String(gv.to||'All').slice(0,40);
+ return showFxBroadcast('gift',gv.giftId||('msg'+(m&&m.id)),
+  `<b>🎁 ${esc(sender)} ➜ ${esc(to)}</b><br><small>${esc(gv.icon||'🎁')} ${esc(gv.name||'Gift')} x${Number(gv.qty)||1} · 🪙 ${fmt(total)} coins${gv.roomName?' · '+esc(String(gv.roomName).slice(0,40)):''}</small>`,
+  gv.roomId,9)}
+const FX_GAME_LABEL={greedy:'GreedyBaby',crazy:'Crazy Fruit',crash:'Crash Rocket',slot:'Lucky 777'};
+function publishGameWinBroadcast(amount,gameKey){
+ if(!db||!me||amount<FX_GAME_BCAST_MIN||!FX_GAME_LABEL[gameKey])return;
+ const rid=(room&&room.id)||(typeof ownRoom!=='undefined'&&ownRoom&&ownRoom.id)||null;
+ if(!rid)return;
+ const ev={eventId:'gw'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),
+  playerId:me.id,player:me.name,game:FX_GAME_LABEL[gameKey],win:Math.floor(amount),
+  roomId:rid,roomName:room?room.name:'',at:Date.now()};
+ db.from('messages').insert({room_id:rid,profile_id:me.id,name:'__SH_GAMEWIN__',text:JSON.stringify(ev)}).then(()=>{},()=>{})}
+function applyGameWinBroadcast(ev,m){
+ if(!ev||!ev.eventId||Number(ev.win)<FX_GAME_BCAST_MIN||Date.now()-(ev.at||0)>180000)return false;
+ if(!m||String(m.profile_id)!==String(ev.playerId))return false; /* forged win na */
+ if(me&&String(ev.playerId)===String(me.id))return false;
+ return showFxBroadcast('game',ev.eventId,
+  `<b>🏆 ${esc(String(ev.player||'SH User').slice(0,40))} won 🪙 ${fmt(ev.win)} coins</b><br><small>${esc(ev.game||'Game')}${ev.roomName?' · '+esc(String(ev.roomName).slice(0,40)):''} · Tap Play / Go to join the room</small>`,
+  ev.roomId,9)}
+function showEntryStrip(name,level,svip,icon){
+ if(document.hidden||!roomEffectOn('entry'))return;
+ if(!(svip>0||level>=2||icon))return;
+ const old=document.getElementById('fxEntryStrip');if(old)old.remove();
+ const d=document.createElement('div');d.id='fxEntryStrip';d.className='fxEntryStrip';
+ d.innerHTML=`${icon?esc(icon)+' ':''}<span style="background:#14532d;border-radius:99px;padding:2px 9px">⭐ Lv.${level}</span> Welcome ${esc(String(name||'SH User').slice(0,40))}${svip?' · 👑 SVIP'+svip:''}`;
+ document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}
+function showVehicleEffectFor(name,icon){
+ if(document.hidden||!roomEffectOn('vehicle')||!icon)return;
+ if(document.querySelector('.giftOverlay,.rocketOverlay'))return;
+ const old=document.getElementById('entryOverlay');if(old)old.remove();
+ const d=document.createElement('div');d.id='entryOverlay';d.className='entryOverlay';d.dataset.born=Date.now();
+ d.innerHTML=`<div class="giftRays"></div><div class="entryRing"></div><div class="entryVehicle">${esc(icon)}</div><div class="entryName">${esc(icon)} ${esc(String(name||'SH User').slice(0,40))} entered the room</div>`;
+ document.body.appendChild(d);setTimeout(()=>d.remove(),3000)}
+function publishRoomEntry(){
+ if(!db||!me||!room)return;
+ const v=typeof usingItem==='function'?usingItem('Vehicle'):null;
+ const e=typeof usingItem==='function'?usingItem('Entry'):null;
+ const vi=v&&typeof storeItem==='function'?storeItem(v):null;
+ const ei=e&&typeof storeItem==='function'?storeItem(e):null;
+ const ev={eventId:'en'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),
+  pid:me.id,name:me.name,level:typeof userLevelOf==='function'?userLevelOf(me.id):(Number(extra.level)||1),
+  svip:typeof svipOf==='function'?svipOf(me.id):(Number(extra.svip)||0),
+  vehicle:vi?{name:vi.name,icon:vi.icon}:null,entry:ei?{name:ei.name,icon:ei.icon}:null,at:Date.now()};
+ db.from('messages').insert({room_id:room.id,profile_id:me.id,name:'__SH_ENTER__',text:JSON.stringify(ev)}).then(()=>{},()=>{})}
+function applyRoomEntryEvent(ev,m){
+ if(!ev||!ev.eventId||!room||fxEnterSeen.has(ev.eventId))return false;
+ if(!m||String(m.profile_id)!==String(ev.pid))return false;
+ if(me&&String(ev.pid)===String(me.id))return false;
+ if(Date.now()-(ev.at||0)>120000)return false;
+ fxEnterSeen.add(ev.eventId);if(fxEnterSeen.size>200)fxEnterSeen=new Set([...fxEnterSeen].slice(-100));
+ const name=String(ev.name||'SH User').slice(0,40),level=Math.max(1,Number(ev.level)||1),svip=Math.max(0,Math.min(9,Number(ev.svip)||0));
+ if(roomEffectOn('enterMsg')&&!(typeof isGameOpen==='function'&&isGameOpen())){
+  const c=document.getElementById('chat');
+  if(c){const stick=typeof chatNearBottom==='function'?chatNearBottom(c):true;
+   c.insertAdjacentHTML('beforeend',`<div class="msg sys">👋 ⭐ Lv.${level} ${esc(name)} joined the room</div>`);
+   if(stick&&typeof chatScrollBottom==='function')chatScrollBottom(false)}}
+ if(ev.vehicle&&ev.vehicle.icon)showVehicleEffectFor(name,ev.vehicle.icon);
+ showEntryStrip(name,level,svip,ev.entry&&ev.entry.icon);
+ return true}
+
 // Contribution + Rocket
 function contribSenderName(c){const id=c&&c.senderId;const pr=id!=null?profiles[id]:null;const snap=id!=null&&typeof profileSnaps!=='undefined'?profileSnaps[id]:null;
  const nm=(me&&id!=null&&String(id)===String(me.id)&&me.name)||(pr&&pr.name)||(snap&&snap.name)||(c&&c.name&&String(c.name).trim()&&c.name!=='SH User'?c.name:'');
@@ -4546,7 +4637,6 @@ function renderRocketClaimPill(){const el=document.getElementById('rocketClaimPi
  el.style.display='block';
  if(!rocketClaimPillTimer)rocketClaimPillTimer=setInterval(renderRocketClaimPill,1000)}
 function queueRocketLaunch(item){
- if(!item.preview&&!roomEffectOn('fighter'))return;
  /* Ekbare ekta animation-i cholbe, ekadhik tier hole boro tai dekhabe.
     Queue jome app crash/lag hobe na. */
  if(item.preview&&rocketLaunchBusy)return;
@@ -5056,17 +5146,22 @@ async function claimRocket(key){if(!room)return toast('Please enter a room first
  finally{rocketClaiming.delete(claim.key);renderRocketClaimPill()}}
 let bannerRoom=null,bannerMeta=null,bannerUntil=0;
 function showBanner(text,rid,seconds,meta){
- if(typeof isGameOpen==='function'&&isGameOpen())return; /* game-e thakle Go/banner game theke ber korbe na */
- if(meta&&!roomEffectOn('fighter'))return;if(!meta&&!roomEffectOn('gameBroadcast'))return;bannerRoom=rid;bannerMeta=meta||null;
+ const _kind=meta&&meta.kind?meta.kind:(meta?'fighter':'game');
+ if(typeof isGameOpen==='function'&&isGameOpen()){ /* game dhakbe na, queue-te thakbe */
+  if(meta&&typeof fxBcastQueue!=='undefined'&&fxBcastQueue.length<3)
+   fxBcastQueue.push({kind:_kind,key:meta.key||('b'+Date.now()),html:text,rid,seconds:seconds||9,until:Date.now()+90000});
+  return}
+ if(!roomEffectOn(typeof fxToggleKey==='function'?fxToggleKey(_kind):'fighter'))return;
+ bannerRoom=rid;bannerMeta=Object.assign({},meta||{},{kind:_kind});
  const secs=Number(seconds)||12;bannerUntil=Date.now()+secs*1000;
  const b=document.getElementById('globalBanner');document.getElementById('bannerText').innerHTML=text;b.style.display='flex';
- b.classList.toggle('rocketGo',!!meta);
- if(meta)b.style.setProperty('--rc',['#ff7a00','#ff2e7e','#7b2ff7','#00b0ff','#f5b301'][(Number(meta.tier)||1)-1]||'#ff7a00');
+ b.classList.toggle('rocketGo',_kind==='fighter');b.classList.toggle('fxGiftB',_kind==='gift');b.classList.toggle('fxGameB',_kind==='game');
+ if(_kind==='fighter')b.style.setProperty('--rc',['#ff7a00','#ff2e7e','#7b2ff7','#00b0ff','#f5b301'][(Number(meta.tier)||1)-1]||'#ff7a00');
  if(bannerTimer)clearTimeout(bannerTimer);if(bannerTick)clearInterval(bannerTick);
  bannerTick=setInterval(()=>{const el=document.getElementById('rocketGoCount');
   if(el)el.textContent=Math.max(0,Math.ceil((bannerUntil-Date.now())/1000))+'s'},250);
  bannerTimer=setTimeout(hideBanner,secs*1000)}
-function hideBanner(){const b=document.getElementById('globalBanner');b.style.display='none';b.classList.remove('rocketGo');bannerMeta=null;bannerUntil=0;
+function hideBanner(){const b=document.getElementById('globalBanner');b.style.display='none';b.classList.remove('rocketGo','fxGiftB','fxGameB');bannerMeta=null;bannerUntil=0;setTimeout(()=>{if(typeof flushFxBroadcasts==='function')flushFxBroadcasts()},300);
  if(bannerTimer){clearTimeout(bannerTimer);bannerTimer=null}
  if(bannerTick){clearInterval(bannerTick);bannerTick=null}}
 async function bannerGo(){const rid=bannerRoom;hideBanner();if(!rid)return;
@@ -5129,7 +5224,7 @@ function closeModal(){const wasGame=isGameOpen();shModalStack=[];document.body.c
  if(wasGame||pendingKickAfterGame){/* game sesh: atke thaka banner/kick ekhon asbe */
   setTimeout(()=>{if(typeof isGameOpen==='function'&&isGameOpen())return;
    if(wasGame&&room){if(typeof renderSeats==='function')renderSeats();if(typeof loadChat==='function')loadChat(true);if(typeof pollRoomGiftsFast==='function')pollRoomGiftsFast()}
-   if(typeof showNextGrant==='function')showNextGrant();
+   if(typeof showNextGrant==='function')showNextGrant();if(typeof flushFxBroadcasts==='function')flushFxBroadcasts();
    if(pendingKickAfterGame)applyPendingKickAfterGame()},350)}}
 async function spend(amount){if(me.coins<amount){
   if(typeof isGameOpen==='function'&&isGameOpen()){gameNotice('🪙 Not enough coins — tap X, go back to the room and recharge from Wallet');return false}
@@ -5143,6 +5238,7 @@ function gameTodayWin(key){const g=ensureGameWinDay();return key?(Number(g.by[ke
 /* Shudhu game-er win-i Today Win-e jog hobe, prottek game-er alada.
    Check-in / recharge / rocket claim / invite-er coin Today Win na. */
 async function earn(amount,gameKey){me.coins+=amount;
+ if(gameKey&&amount>0&&typeof publishGameWinBroadcast==='function')publishGameWinBroadcast(amount,gameKey);
  if(gameKey&&amount>0){const g=ensureGameWinDay();g.by[gameKey]=(Number(g.by[gameKey])||0)+amount;extra.todayWin=gameTodayWin()}
  saveMe();saveExtra();syncCoins();toast('+🪙 '+fmt(amount))}
 const GIFT_TABS={
@@ -5219,6 +5315,7 @@ function saveDiamondWallet(){const w=myDiamondWallet();extra.diamonds=Number(w.b
 function giftTotalOf(gv){return Number(gv.total)||(Number(gv.price)||0)*(Number(gv.qty)||1)}
 function recordGiftEvent(gv,m){if(!gv||!me)return false;
  const total=giftTotalOf(gv);if(!total)return false;
+ if(typeof maybeGiftBroadcast==='function')maybeGiftBroadcast(gv,m);
  if(typeof magicOnGift==='function')magicOnGift(gv,m);
  const giftId=gv.giftId||('msg'+(m&&m.id));
  const senderId=gv.senderId||(m&&m.profile_id);
@@ -5270,9 +5367,10 @@ let lastGiftPollAt=0;async function pollRoomGiftsFast(){if(roomGiftPolling||!db|
  roomGiftPolling=false}
 let _giftTick=0;setInterval(()=>{if(room&&me&&!document.hidden&&!(shSlow()&&(++_giftTick%2)))pollRoomGiftsFast()},1200);
 let _gwCursor=0;async function pollGiftWallet(){if(!db||!me||giftPolling||document.hidden)return;giftPolling=true;
- try{if(!_gwCursor)_gwCursor=shCursor('giftw');const _gwAsc=!!_gwCursor;let _q=db.from('messages').select('id,room_id,profile_id,text').in('name',['__SH_GIFT__','__SH_DIAMOND__']);if(_gwCursor)_q=_q.gt('id',_gwCursor);const q=await _q.order('id',{ascending:_gwAsc}).limit(_gwCursor?50:150);(q.data||[]).forEach(m=>{_gwCursor=Math.max(_gwCursor,Number(m.id)||0)});shSetCursor('giftw',_gwCursor);
+ try{if(!_gwCursor)_gwCursor=shCursor('giftw');const _gwAsc=!!_gwCursor;let _q=db.from('messages').select('id,room_id,profile_id,text').in('name',['__SH_GIFT__','__SH_DIAMOND__','__SH_GAMEWIN__']);if(_gwCursor)_q=_q.gt('id',_gwCursor);const q=await _q.order('id',{ascending:_gwAsc}).limit(_gwCursor?50:150);(q.data||[]).forEach(m=>{_gwCursor=Math.max(_gwCursor,Number(m.id)||0)});shSetCursor('giftw',_gwCursor);
   (_gwAsc?(q.data||[]):(q.data||[]).slice().reverse()).forEach(m=>{try{const gv=JSON.parse(m.text);
    if(m.name==='__SH_GIFT__')recordGiftEvent(gv,m);
+   else if(m.name==='__SH_GAMEWIN__'){if(typeof applyGameWinBroadcast==='function')applyGameWinBroadcast(gv,m)}
    else if(gv&&String(gv.userId)===String(me.id)&&gv.eventId){const w=myDiamondWallet();
     if(!w.seen.includes(gv.eventId)){w.seen.push(gv.eventId);
      w.balance=Math.max(0,(Number(w.balance)||0)+(Number(gv.amount)||0));saveDiamondWallet();
@@ -7203,7 +7301,7 @@ function useItem(n,force){const it=storeItem(n);extra.using=extra.using||{};
  if(it&&(it.cat==='Vehicle'||it.cat==='Entry'||it.cat==='Frame')&&extra.using[n])showEntryAnimation(it,true);renderMe();if(room)renderSeats();
  const _md=document.getElementById('modal');if(_md&&_md.style.display!=='none'){if(_md.innerHTML.includes('🎒 My Items'))openMyItems();else openStore(it?it.cat:storeTab)}toast(n+(extra.using[n]?' now in use ✅':' unused — removed'))}
 function showEntryAnimation(it,preview){if(document.hidden)return;if(!preview&&(!roomEffectOn(it&&it.cat==='Vehicle'?'vehicle':'entry')||document.querySelector('.giftOverlay,.rocketOverlay')))return;const old=document.getElementById('entryOverlay');if(old)old.remove();const d=document.createElement('div');d.id='entryOverlay';d.className='entryOverlay';d.dataset.born=Date.now();d.innerHTML=`<div class="giftRays"></div><div class="entryRing"></div><div class="entryRing" style="animation-delay:.7s"></div><div class="entryVehicle">${it.icon}</div><div class="entryName">${it.icon} ${esc(me.name)} entered the room</div>`+Array.from({length:12},(_,i)=>`<span class="entrySpark" style="left:${5+i*4.3}%;bottom:${8+(i%5)*7}%;animation-delay:${(i%7)*.18}s">${['✨','⭐','💎','🪙'][i%4]}</span>`).join('');document.body.appendChild(d);setTimeout(()=>d.remove(),3000)}
-function playRoomEntry(){const v=roomEffectOn('vehicle')?usingItem('Vehicle'):null,e=roomEffectOn('entry')?usingItem('Entry'):null;const it=storeItem(v||e);if(it)setTimeout(()=>showEntryAnimation(it),350)}
+function playRoomEntry(){const v=roomEffectOn('vehicle')?usingItem('Vehicle'):null,e=roomEffectOn('entry')?usingItem('Entry'):null;const vi=storeItem(v),ei=storeItem(e);setTimeout(()=>{if(vi&&typeof showVehicleEffectFor==='function')showVehicleEffectFor(me.name,vi.icon);else if(ei)showEntryAnimation(ei);if(typeof showEntryStrip==='function')showEntryStrip(me.name,typeof userLevelOf==='function'?userLevelOf(me.id):1,typeof svipOf==='function'?svipOf(me.id):0,ei?ei.icon:'')},350)}
 
 function openProfileDetail(opts){const u=Object.assign({},me,{avatar:extra.avatar,cover:extra.cover,bio:extra.bio,gender:extra.gender});const liveRoom=(room&&me&&(mySeat||(seats||[]).some(x=>String(x.profile_id)===String(me.id))))?room:null;openModal(profilePopupHtml(u,{isMe:true,room:ownRoom||null,liveRoom,live:!!liveRoom}),{stack:!(opts&&opts.replace)})}
 function editProfile(){openModal(`<h3>✏️ Edit Profile</h3>
@@ -7408,7 +7506,7 @@ function showNextGrant(){if(grantShowing||!grantQueue.length)return;
 function queueGrant(icon,title,sub){
  extra.notifications=extra.notifications||[];extra.notifications.unshift(title+(sub?' — '+sub:''));extra.notifications=extra.notifications.slice(0,50);saveExtra();
  const isGift=String(title).includes('gift diyeche')||String(title).includes('sent you a gift');
- if(isGift?!roomEffectOn('giftBroadcast'):!roomEffectOn('gameBroadcast'))return;
+ if(isGift&&!roomEffectOn('giftBroadcast'))return;
  grantQueue.push({icon,title,sub});showNextGrant()}
 
 function applyBundleItems(items){let anim=null;(items||[]).forEach(g=>{if(!g||!g.item||g.item==='Free Fire Mic Skin')return;
@@ -7863,7 +7961,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-20-effect-settings-screenshot';
+const SH_BUILD='2026-12-20-effect-tools-real-system';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
