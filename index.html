@@ -3946,31 +3946,39 @@ function clearSearch(){closeSearchPanel()}
 
 let _homeRenderTimer=null;
 function renderRoomsSoon(){if(_homeRenderTimer)return;_homeRenderTimer=setTimeout(()=>{_homeRenderTimer=null;renderRooms();renderMe()},120)}
+let _homeServerDown=false;
+function _homeFallbackLoad(){try{if(allRooms.length)return;const c=JSON.parse(localStorage.getItem('shg_rooms_fallback_v1')||'null');if(c&&Array.isArray(c.rooms)&&c.rooms.length){allRooms=c.rooms;roomCounts=c.counts||{};roomHosts=c.hosts||{}}}catch(e){}}
+function _homeFallbackSave(){try{const rooms=allRooms.slice(0,40).map(r=>({id:r.id,owner_id:r.owner_id,name:r.name,announcement:r.announcement||''}));localStorage.setItem('shg_rooms_fallback_v1',JSON.stringify({rooms:rooms,counts:roomCounts,hosts:roomHosts,at:Date.now()}))}catch(e){}}
+function _qTimeout(p,ms){return Promise.race([Promise.resolve(p),new Promise(r=>setTimeout(()=>r({data:null,error:{message:'timeout'}}),ms))])}
 async function loadRooms(force){if(document.hidden&&!force)return;
 if(loadRooms._busy)return;loadRooms._busy=true;
-try{await loadRoomsInner()}finally{loadRooms._busy=false}}
-async function loadRoomsInner(){if(!db){if(me&&!allRooms.length)seedLocal();renderRooms();renderMe();return}
+try{await Promise.race([loadRoomsInner(),new Promise(r=>setTimeout(r,6000))])}finally{loadRooms._busy=false;try{renderRooms()}catch(e){}}}
+async function loadRoomsInner(){_homeFallbackLoad();renderRooms();
+if(!db){if(me&&!allRooms.length)seedLocal();renderRooms();renderMe();return}
 try{
 const _since=new Date(Date.now()-45000).toISOString();
-const sr=await db.from('seats').select('room_id,profile_id,updated_at').gte('updated_at',_since).order('updated_at',{ascending:false}).limit(400);
-const lr=await db.from('rooms').select('id,owner_id,name,announcement').order('id',{ascending:false}).limit(30);
+const _res=await Promise.all([_qTimeout(db.from('seats').select('room_id,profile_id,updated_at').gte('updated_at',_since).order('updated_at',{ascending:false}).limit(200),4000),_qTimeout(db.from('rooms').select('id,owner_id,name,announcement').order('id',{ascending:false}).limit(30),4000)]);
+const sr=_res[0],lr=_res[1];
+if(sr.error&&lr.error)throw new Error('server-timeout');
+_homeServerDown=false;
 const counts={},seenSeat=new Set(),seatedRoomIds=[];
 (sr.data||[]).forEach(x=>{const k=x.room_id+':'+x.profile_id;if(seenSeat.has(k))return;seenSeat.add(k);
 if(!counts[x.room_id])seatedRoomIds.push(x.room_id);counts[x.room_id]=(counts[x.room_id]||0)+1});
 let rooms=(lr.data||[]).slice();
 const missing=seatedRoomIds.filter(id=>!rooms.some(r=>String(r.id)===String(id))).slice(0,60);
-if(missing.length){const rr=await db.from('rooms').select('id,owner_id,name,announcement').in('id',missing);
+if(missing.length){const rr=await _qTimeout(db.from('rooms').select('id,owner_id,name,announcement').in('id',missing),4000);
 (rr.data||[]).forEach(r=>rooms.push(r))}
 rooms=rooms.map(r=>{const old=allRooms.find(x=>String(x.id)===String(r.id));return old?Object.assign({},old,r,{cover:old.cover||r.cover}):r});
 if(ownRoom&&!rooms.some(r=>String(r.id)===String(ownRoom.id)))rooms.push(ownRoom);
-if(rooms.length){allRooms=rooms;roomCounts=counts}
+if(rooms.length){allRooms=rooms;if(sr.data)roomCounts=counts}
 const ids=[...new Set(allRooms.map(r=>r.owner_id))];
-if(ids.length){const pr=await db.from('profiles').select('id,name').in('id',ids.slice(0,60));
+if(ids.length){const pr=await _qTimeout(db.from('profiles').select('id,name').in('id',ids.slice(0,60)),3000);
 (pr.data||[]).forEach(x=>{roomHosts[x.id]=x.name})}
+_homeFallbackSave();
 fetchProfiles(ids).then(ch=>{if(ch)renderRoomsSoon()}).catch(()=>{});
 fetchRoomCovers(allRooms).then(ch=>{if(ch){renderRoomsSoon();if(room)applyRoomTheme()}}).catch(()=>{});
 syncFollows(false);syncFamily(false);
-}catch(e){return}
+}catch(e){_homeServerDown=true;_homeFallbackLoad();if(ownRoom&&!allRooms.some(r=>String(r.id)===String(ownRoom.id)))allRooms.push(ownRoom);if(ownRoom&&!(roomCounts[ownRoom.id]>0))roomCounts[ownRoom.id]=1;setTimeout(()=>{if(!document.hidden)loadRooms(true)},8000)}
 renderRooms();renderMe()}
 let searchTimer=null,searchSeq=0;
 function searchAll(){const b=document.getElementById('searchBox');document.getElementById('searchWrap')?.classList.toggle('hasText',!!b?.value);renderRooms();clearTimeout(searchTimer);searchTimer=setTimeout(runSearch,350)}
@@ -4040,7 +4048,7 @@ const list=allRooms.filter(r=>(roomCounts[r.id]||0)>0&&(!q||r.name.toLowerCase()
 const covers=['linear-gradient(150deg,#4a148c,#d81b60,#ff8a00)','linear-gradient(150deg,#0d47a1,#00838f,#00c896)','linear-gradient(150deg,#311b92,#7b2ff7,#f107a3)','linear-gradient(150deg,#00695c,#26a69a,#ab47bc)','linear-gradient(150deg,#1a237e,#3949ab,#00acc1)','linear-gradient(150deg,#4e342e,#ad1457,#ffb300)'];
 const bars='<svg viewBox="0 0 16 12" fill="#fff"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="4.5" width="3" height="7.5" rx="1"/><rect x="9" y="2" width="3" height="10" rx="1"/><rect x="13" y="0" width="3" height="12" rx="1" opacity=".45"/></svg>';
 document.getElementById('rooms').innerHTML=list.map((r,_ri)=>{const cv=_ri<16?roomCoverOf(r):'';const sv=svipOf(r.owner_id);
-return `<div class="card room" onclick="enterRoom(${r.id})"><div class="roomFrame"><div class="roomcover" style="${cv?`background-image:url(${cv})`:`background:${covers[Math.abs(Number(r.id))%covers.length]}`}">${cv?'':'<span class="party">🧑‍🎤👩‍🎤</span>'}${sv?`<span class="roomSvip">SVIP${sv}</span>`:''}<span class="roomRocket">🚀</span><span class="listeners">${bars}${roomCounts[r.id]||0}</span></div></div><div class="roomNameLine"><span>🇧🇩</span><span class="rn">${esc(r.name)}</span>${extra.roomPass[r.id]?'<span>🔒</span>':''}</div><div style="padding:4px 2px 0">${typeof roomLvBadgeHtml==='function'?roomLvBadgeHtml(r.id):''}</div></div>`}).join('')||'<div class="roomEmpty">No one is seated in any room right now.<br>When someone takes a seat, the room will show in Popular.</div>';
+return `<div class="card room" onclick="enterRoom(${r.id})"><div class="roomFrame"><div class="roomcover" style="${cv?`background-image:url(${cv})`:`background:${covers[Math.abs(Number(r.id))%covers.length]}`}">${cv?'':'<span class="party">🧑‍🎤👩‍🎤</span>'}${sv?`<span class="roomSvip">SVIP${sv}</span>`:''}<span class="roomRocket">🚀</span><span class="listeners">${bars}${roomCounts[r.id]||0}</span></div></div><div class="roomNameLine"><span>🇧🇩</span><span class="rn">${esc(r.name)}</span>${extra.roomPass[r.id]?'<span>🔒</span>':''}</div><div style="padding:4px 2px 0">${typeof roomLvBadgeHtml==='function'?roomLvBadgeHtml(r.id):''}</div></div>`}).join('')||(_homeServerDown?'<div class="roomEmpty">⚠️ Server is slow right now.<br>Please wait a little, then tap Retry.<br><button onclick="loadRooms(true)" style="margin-top:10px;background:#00a67e;color:#fff;border:0;border-radius:99px;padding:9px 22px;font-weight:800">↻ Retry</button></div>':'<div class="roomEmpty">No one is seated in any room right now.<br>When someone takes a seat, the room will show in Popular.</div>');
 if(list.length&&typeof fetchRoomXp==='function')fetchRoomXp(list.map(r=>r.id))}
 async function dailyCheckin(){const today=new Date().toDateString();
 if(localStorage.getItem('shg_checkin')===today)return toast('Today check-in already claimed');
@@ -8906,7 +8914,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
 evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-20-net-restore-6to8-era';
+const SH_BUILD='2026-12-20-home-server-fallback-retry';
 try{ 
 localStorage.removeItem('shg_buildcheck_at');
 let _bcLast=0,_bcBusy=false;
