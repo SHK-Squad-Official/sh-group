@@ -2148,12 +2148,12 @@ let me=JSON.parse(localStorage.getItem('shg_me')||'null');
 let lang='en';try{localStorage.setItem('shg_lang','en')}catch(e){}
 let room=null,allRooms=[],seats=[],profiles={},roomCounts={},roomHosts={},roomCat='All',timers=[],lastMsg=0,lastSignal=0,localStream=null,micFallback=false,silentCtx=null,peers={},muted=false,speakerOn=true,mySeat=null,ownRoom=null,wantSeatNo=null,lastAutoSeat=0,voiceChannel=null,seatChannel=null,micPromise=null,roomMinimized=false,chatGen=0,chatBaselineRoom=null,chatBaselinePromise=null;
 let lastProfileCreated=false,googleProfileMeta={},setupAvatarData='';
-const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',familyId:'',familyPending:[],cp:'',items:[],using:{},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],followingIds:[],followerIds:[],followNames:{},followPending:[],visitors:[],blocked:[],contrib:[],giftRecord:[],giftReceived:[],giftSeen:[],diamondWallets:{},bagRecord:[],rocket:0,rocketXp:0,rocketXpSeen:[],rocketFreeGiftDay:'',rocketFrameClaimed:false,rocketClaimed:[],rocketRooms:{},lockedSeats:{},roomAdmins:{},kicked:{},roomPass:{},roomTheme:{},roomThemeImage:{},micSkin:'',superMic:{},roomBlocked:{},kickHistory:{},fireMicOffV1:false,listBorder:'golden',roomCover:{},seatCount:{},events:null,announcement:'',gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},rechargeRequests:[],apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance is in progress, please try again later.',updateNotice:'',coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:40,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},chatCleared:{},notifications:[],checkinStreak:0,inviteCount:0,inviteWallets:{},inviteBy:{},invitePending:[],inviteEligibleAt:{},medals:['🥇','🥈','🥉','🏆','⭐','💎']};
+const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',familyId:'',familyPending:[],cp:'',items:[],using:{},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],followingIds:[],followerIds:[],followNames:{},followPending:[],visitors:[],blocked:[],contrib:[],giftRecord:[],giftReceived:[],giftSeen:[],diamondWallets:{},bagRecord:[],rocket:0,rocketXp:0,rocketXpSeen:[],rocketFreeGiftDay:'',rocketFrameClaimed:false,rocketClaimed:[],rocketRooms:{},lockedSeats:{},roomAdmins:{},roomAdminPending:[],kicked:{},roomPass:{},roomTheme:{},roomThemeImage:{},micSkin:'',superMic:{},roomBlocked:{},kickHistory:{},fireMicOffV1:false,listBorder:'golden',roomCover:{},seatCount:{},events:null,announcement:'',gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},rechargeRequests:[],apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance is in progress, please try again later.',updateNotice:'',coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:40,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},chatCleared:{},notifications:[],checkinStreak:0,inviteCount:0,inviteWallets:{},inviteBy:{},invitePending:[],inviteEligibleAt:{},medals:['🥇','🥈','🥉','🏆','⭐','💎']};
 let _storedExtra={};try{_storedExtra=JSON.parse(localStorage.getItem('shg_extra')||'{}')||{}}catch(e){}
 let extra=Object.assign({},DEF,_storedExtra);
 extra.items=Array.isArray(extra.items)?extra.items:[];extra.using=extra.using&&typeof extra.using==='object'?extra.using:{};
 extra.items=extra.items.filter(n=>n!=='Free Fire Mic Skin'&&n!=='Fire Mic Wave');delete extra.using['Free Fire Mic Skin'];delete extra.using['Fire Mic Wave'];
-extra.micSkin=('micSkin' in _storedExtra)?(_storedExtra.micSkin||''):'';if(extra.micSkin==='fire')extra.micSkin='';extra.fireMicRemovedV1=true;extra.roomAdmins=extra.roomAdmins&&typeof extra.roomAdmins==='object'&&!Array.isArray(extra.roomAdmins)?extra.roomAdmins:{};extra.superMic=extra.superMic&&typeof extra.superMic==='object'?extra.superMic:{};extra.roomBlocked=extra.roomBlocked&&typeof extra.roomBlocked==='object'?extra.roomBlocked:{};extra.kickHistory=extra.kickHistory&&typeof extra.kickHistory==='object'?extra.kickHistory:{};extra.roomTheme=extra.roomTheme||{};extra.roomThemeImage=extra.roomThemeImage||{};extra.listBorder=extra.listBorder||'golden';extra.chatCleared=extra.chatCleared&&typeof extra.chatCleared==='object'?extra.chatCleared:{};
+extra.micSkin=('micSkin' in _storedExtra)?(_storedExtra.micSkin||''):'';if(extra.micSkin==='fire')extra.micSkin='';extra.fireMicRemovedV1=true;extra.roomAdmins=extra.roomAdmins&&typeof extra.roomAdmins==='object'&&!Array.isArray(extra.roomAdmins)?extra.roomAdmins:{};extra.roomAdminPending=Array.isArray(extra.roomAdminPending)?extra.roomAdminPending:[];extra.superMic=extra.superMic&&typeof extra.superMic==='object'?extra.superMic:{};extra.roomBlocked=extra.roomBlocked&&typeof extra.roomBlocked==='object'?extra.roomBlocked:{};extra.kickHistory=extra.kickHistory&&typeof extra.kickHistory==='object'?extra.kickHistory:{};extra.roomTheme=extra.roomTheme||{};extra.roomThemeImage=extra.roomThemeImage||{};extra.listBorder=extra.listBorder||'golden';extra.chatCleared=extra.chatCleared&&typeof extra.chatCleared==='object'?extra.chatCleared:{};
 try{localStorage.setItem('shg_extra',JSON.stringify(extra))}catch(e){}
 const T={en:{login:'Login with Gmail',loginBtn:'Login with Gmail (Test)',loginNote:'The Google button is real Gmail login. Do not enter your password here.',rooms:'Rooms'}};
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -2959,11 +2959,20 @@ async function kickUser(pid){pid=Number(pid);const nm=rsPersonName(pid);
  if(db)await db.from('seats').delete().eq('room_id',room.id).eq('profile_id',pid);
  publishRoomEvent('__SH_KICK__',{pid,until:Date.now()+10*60*1000,blocked:false,at:Date.now()});
  closeModal();roomSay('🚫 A user was removed from the room.');refreshSeats()}
-function toggleRoomAdmin(pid,stay){pid=Number(pid);extra.roomAdmins=extra.roomAdmins&&!Array.isArray(extra.roomAdmins)?extra.roomAdmins:{};
- const a=roomAdminIds().slice();const i=a.map(String).indexOf(String(pid));const on=i<0;
- if(on)a.push(pid);else a.splice(i,1);extra.roomAdmins[room.id]=a;saveExtra();
- publishRoomEvent('__SH_ROOMADMIN__',{pid,on,at:Date.now()});
- toast(on?'Room Admin given ✅':'Room Admin removed');
+async function toggleRoomAdmin(pid,stay){pid=Number(pid);if(!room||!pid)return;if(!isOwner())return toast('Only the room owner can give or remove Room Admin.');
+ if(String(pid)===String(room.owner_id))return toast('The room owner is already admin.');
+ // Permanent admin: age server theke latest list ene nao, jate purono
+ // admin-ra snapshot-e hariye na jay. Shudhu owner Remove korlei admin jabe.
+ if(db&&typeof fetchRoomAdmins==='function'){try{await fetchRoomAdmins(true)}catch(e){}}
+ if(!room)return;
+ extra.roomAdmins=extra.roomAdmins&&!Array.isArray(extra.roomAdmins)?extra.roomAdmins:{};
+ const a=[...new Set(roomAdminIds().map(Number).filter(Boolean))];const i=a.map(String).indexOf(String(pid));const on=i<0;
+ if(on)a.push(pid);else a.splice(i,1);extra.roomAdmins[room.id]=a;
+ const ev={pid,on,admins:a.slice(),permanent:true,roomId:room.id,eventId:'roomadmin-'+room.id+'-'+Date.now()+'-'+pid,at:Date.now()};
+ extra.roomAdminPending=Array.isArray(extra.roomAdminPending)?extra.roomAdminPending:[];
+ extra.roomAdminPending.push(ev);extra.roomAdminPending=extra.roomAdminPending.slice(-100);saveExtra();
+ const sent=typeof publishRoomAdminEvent==='function'?await publishRoomAdminEvent(ev):false;
+ toast(on?(sent?'Room Admin given ✅ Permanent until you remove it.':'Room Admin saved ✅ It will sync when internet returns.'):(sent?'Room Admin removed':'Admin removal saved. It will sync when internet returns.'));
  if(stay&&typeof rsAdministrators==='function')rsAdministrators();else closeModal()}
 async function ownerMute(pid,mute){await db.from('seats').update({muted:mute}).eq('room_id',room.id).eq('profile_id',pid);closeModal();refreshSeats()}
 function lockSeat(no){extra.lockedSeats[room.id]=extra.lockedSeats[room.id]||[];
@@ -2993,8 +3002,8 @@ async function clearRoomChat(){if(!room)return;const rid=room.id;chatGen++;let t
  through=Math.max(through,lastMsg,chatClearedThrough(rid));saveChatCleared(rid,through);
  if(room&&String(room.id)===String(rid)){lastMsg=Math.max(lastMsg,through);const c=document.getElementById('chat');if(c){c.innerHTML='<div class="msg sys">🧹 Chat cleared</div>';c.scrollTop=c.scrollHeight}}
  closeModal()}
-async function loadChat(){if(!room||!db)return;const rid=room.id,gen=chatGen;await initChatBaseline(rid);if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;const {data}=await db.from('messages').select('*').eq('room_id',rid).gt('id',Math.max(lastMsg,chatClearedThrough(rid))).order('id').limit(60);if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;await fetchProfiles((data||[]).map(m=>m.profile_id).filter(Boolean));if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;
- const _chatBox=document.getElementById('chat'),_stick=chatNearBottom(_chatBox);(data||[]).forEach(m=>{lastMsg=Math.max(lastMsg,m.id);if(m.name==='__SH_EMOJI__'){try{const ev=JSON.parse(m.text);if(String(m.profile_id)!==String(me.id))showLiveEmoji(m.profile_id,ev.emoji,ev.at)}catch(e){}return}if(m.name==='__SH_GIFT__'){try{const gv=JSON.parse(m.text);if(typeof recordGiftEvent==='function')recordGiftEvent(gv,m);if(String(m.profile_id)!==String(me.id)&&Date.now()-(gv.at||0)<30000&&typeof showGiftAnimation==='function')showGiftAnimation([gv.icon,gv.name,gv.price],gv.qty||1,gv.to||'All',gv.sender||'SH User')}catch(e){}return}if(m.name==='__SH_KICK__'){try{const ev=JSON.parse(m.text);if(me&&String(ev.pid)===String(me.id)&&String(m.profile_id)!==String(me.id)){extra.kicked=extra.kicked||{};if(ev.until&&ev.until>Date.now()){extra.kicked[rid]=ev.until;saveExtra();toast(ev.blocked?'You are blocked from this room.':'You were removed from this room. You can join again later.');leaveRoom()}else{delete extra.kicked[rid];saveExtra()}}}catch(e){}return}if(m.name==='__SH_ROOMADMIN__'){try{const ev=JSON.parse(m.text);if(room&&String(m.profile_id)===String(room.owner_id)&&typeof applyRoomAdminEvent==='function')applyRoomAdminEvent(rid,ev)}catch(e){}return}if(m.name==='__SH_PHOTO__'){try{const pv=JSON.parse(m.text);if(pv&&typeof pv.img==='string'&&pv.img.startsWith('data:image/')&&pv.img.length<500000){if(me&&String(m.profile_id)===String(me.id)){const _pp=document.querySelector('#chat .msg.pending[data-pending-photo="'+String(pv.at||'')+'"]');if(_pp){_pp.classList.remove('pending');_pp.removeAttribute('data-pending-photo');const _sd=_pp.querySelector('.sending');if(_sd)_sd.remove();return}}const cp2=profiles[m.profile_id],cn2=(cp2&&cp2.name)||pv.sender||'SH User';const d2=document.createElement('div');d2.className='msg photomsg';d2.innerHTML=chatPhotoHtml(m.profile_id,cn2,avatarOf(m.profile_id,cp2),pv.img,pv.cap||'');const c2=document.getElementById('chat');c2.appendChild(d2);while(c2.children.length>80)c2.firstElementChild.remove()}}catch(e){}return}if(String(m.name||'').startsWith('__SH_'))return;if(me&&String(m.profile_id)===String(me.id)){const _pend=document.querySelector('#chat .msg.pending[data-pending-text="'+encodeURIComponent(String(m.text))+'"]');if(_pend){_pend.classList.remove('pending');_pend.removeAttribute('data-pending-text');const _sd=_pend.querySelector('.sending');if(_sd)_sd.remove();return}}const d=document.createElement('div');
+async function loadChat(){if(!room||!db)return;const rid=room.id,gen=chatGen;if(typeof fetchRoomAdmins==='function')fetchRoomAdmins(false).then(ch=>{if(ch&&room&&String(room.id)===String(rid)&&typeof renderSeats==='function')renderSeats()}).catch(()=>{});await initChatBaseline(rid);if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;const {data}=await db.from('messages').select('*').eq('room_id',rid).gt('id',Math.max(lastMsg,chatClearedThrough(rid))).order('id').limit(60);if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;await fetchProfiles((data||[]).map(m=>m.profile_id).filter(Boolean));if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;
+ const _chatBox=document.getElementById('chat'),_stick=chatNearBottom(_chatBox);(data||[]).forEach(m=>{lastMsg=Math.max(lastMsg,m.id);if(m.name==='__SH_EMOJI__'){try{const ev=JSON.parse(m.text);if(String(m.profile_id)!==String(me.id))showLiveEmoji(m.profile_id,ev.emoji,ev.at)}catch(e){}return}if(m.name==='__SH_GIFT__'){try{const gv=JSON.parse(m.text);if(typeof recordGiftEvent==='function')recordGiftEvent(gv,m);if(String(m.profile_id)!==String(me.id)&&Date.now()-(gv.at||0)<30000&&typeof showGiftAnimation==='function')showGiftAnimation([gv.icon,gv.name,gv.price],gv.qty||1,gv.to||'All',gv.sender||'SH User')}catch(e){}return}if(m.name==='__SH_KICK__'){try{const ev=JSON.parse(m.text);if(me&&String(ev.pid)===String(me.id)&&String(m.profile_id)!==String(me.id)){extra.kicked=extra.kicked||{};if(ev.until&&ev.until>Date.now()){extra.kicked[rid]=ev.until;saveExtra();toast(ev.blocked?'You are blocked from this room.':'You were removed from this room. You can join again later.');leaveRoom()}else{delete extra.kicked[rid];saveExtra()}}}catch(e){}return}if(m.name==='__SH_ROOMADMIN__'){try{const ev=JSON.parse(m.text);if(room&&String(m.profile_id)===String(room.owner_id)&&typeof applyRoomAdminEvent==='function'){const _ch=applyRoomAdminEvent(rid,ev);if(_ch&&me&&String(ev.pid)===String(me.id))toast(ev.on?'🛡️ You are now Room Admin — permanent until the owner removes you.':'Room Admin removed by the owner.')}}catch(e){}return}if(m.name==='__SH_PHOTO__'){try{const pv=JSON.parse(m.text);if(pv&&typeof pv.img==='string'&&pv.img.startsWith('data:image/')&&pv.img.length<500000){if(me&&String(m.profile_id)===String(me.id)){const _pp=document.querySelector('#chat .msg.pending[data-pending-photo="'+String(pv.at||'')+'"]');if(_pp){_pp.classList.remove('pending');_pp.removeAttribute('data-pending-photo');const _sd=_pp.querySelector('.sending');if(_sd)_sd.remove();return}}const cp2=profiles[m.profile_id],cn2=(cp2&&cp2.name)||pv.sender||'SH User';const d2=document.createElement('div');d2.className='msg photomsg';d2.innerHTML=chatPhotoHtml(m.profile_id,cn2,avatarOf(m.profile_id,cp2),pv.img,pv.cap||'');const c2=document.getElementById('chat');c2.appendChild(d2);while(c2.children.length>80)c2.firstElementChild.remove()}}catch(e){}return}if(String(m.name||'').startsWith('__SH_'))return;if(me&&String(m.profile_id)===String(me.id)){const _pend=document.querySelector('#chat .msg.pending[data-pending-text="'+encodeURIComponent(String(m.text))+'"]');if(_pend){_pend.classList.remove('pending');_pend.removeAttribute('data-pending-text');const _sd=_pend.querySelector('.sending');if(_sd)_sd.remove();return}}const d=document.createElement('div');
  d.className='msg'+(/gift|Lucky Bag|🚀/.test(m.text)?' giftmsg':'');
  const cp=profiles[m.profile_id],cname=(cp&&cp.name)||m.name;const av=avatarOf(m.profile_id,cp);d.innerHTML=chatPersonHtml(m.profile_id,cname,av)+`<span class="chatText">${esc(m.text)}</span>`;const c=document.getElementById('chat');c.appendChild(d);while(c.children.length>80)c.firstElementChild.remove()});if(_stick)chatScrollBottom(true)}
 async function roomSay(text){if(!room)return;const c=document.getElementById('chat');let pend=null;
@@ -3096,15 +3105,37 @@ function rsHead(title,back){return `<div class="rsHead"><button class="rsBack" o
 function rsRow(label,value,onclick,extraHtml){return `<div class="rsRow" onclick="${onclick}"><span class="rsLabel">${label}</span>${value?`<span class="rsValue">${esc(value)}</span>`:''}${extraHtml||''}<span class="rsChev">›</span></div>`}
 function rsGuard(){if(isOwner())return true;toast('Only the room owner can change this.');return false}
 function rsThemeName(){const cur=currentRoomTheme();const f=ROOM_THEME_LIST.find(x=>x[0]===cur);return cur==='custom'?'Customized':(f?f[1]:cur)}
-let roomAdminFetchAt=0;
-function applyRoomAdminEvent(rid,ev){if(!ev||ev.pid==null)return false;extra.roomAdmins=extra.roomAdmins&&!Array.isArray(extra.roomAdmins)?extra.roomAdmins:{};
- const a=roomAdminIds(rid).slice(),i=a.map(String).indexOf(String(ev.pid));let changed=false;
- if(ev.on&&i<0){a.push(Number(ev.pid));changed=true}if(!ev.on&&i>=0){a.splice(i,1);changed=true}
- if(changed){extra.roomAdmins[rid]=a;saveExtra()}return changed}
-async function fetchRoomAdmins(force){if(!db||!room)return false;const now=Date.now();if(!force&&now-roomAdminFetchAt<12000)return false;roomAdminFetchAt=now;
- try{const q=await db.from('messages').select('id,profile_id,text').eq('room_id',room.id).eq('name','__SH_ROOMADMIN__').order('id',{ascending:false}).limit(200);
-  let changed=false;(q.data||[]).slice().reverse().forEach(m=>{if(String(m.profile_id)!==String(room.owner_id))return;try{if(applyRoomAdminEvent(room.id,JSON.parse(m.text)))changed=true}catch(e){}});
-  return changed}catch(e){return false}}
+let roomAdminFetchAt={},roomAdminFetchPromise=null,roomAdminFlushing=false;
+// Room Admin PERMANENT: owner ekbar dile admin thekei jabe — room chhere
+// gele, app bondho korle, phone bodlaleo. Shudhu owner Remove korlei jabe.
+// Prottek give/remove-e puro admin list-er snapshot server-e jay, tai
+// latest event thekei sobsomoy sothik list fire ashe.
+function applyRoomAdminEvent(rid,ev){if(!ev||(ev.pid==null&&!Array.isArray(ev.admins)))return false;extra.roomAdmins=extra.roomAdmins&&!Array.isArray(extra.roomAdmins)?extra.roomAdmins:{};
+ const before=JSON.stringify(roomAdminIds(rid).map(String).sort());let a;
+ if(Array.isArray(ev.admins))a=[...new Set(ev.admins.map(Number).filter(Boolean))];
+ else{a=roomAdminIds(rid).map(Number).filter(Boolean);const i=a.map(String).indexOf(String(ev.pid));
+  if(ev.on&&i<0)a.push(Number(ev.pid));if(!ev.on&&i>=0)a.splice(i,1)}
+ extra.roomAdmins[rid]=a;const changed=JSON.stringify(a.map(String).sort())!==before;
+ if(changed)saveExtra();return changed}
+async function publishRoomAdminEvent(ev){if(!db||!me||!ev)return false;
+ try{const r=await db.from('messages').insert({room_id:ev.roomId,profile_id:me.id,name:'__SH_ROOMADMIN__',text:JSON.stringify(ev)});
+  if(r&&r.error)return false;
+  extra.roomAdminPending=(extra.roomAdminPending||[]).filter(x=>x.eventId!==ev.eventId);saveExtra();return true}catch(e){return false}}
+async function flushRoomAdminPending(){if(roomAdminFlushing||!db||!me)return;roomAdminFlushing=true;
+ try{for(const ev of [...(extra.roomAdminPending||[])])await publishRoomAdminEvent(ev)}catch(e){}
+ roomAdminFlushing=false}
+async function fetchRoomAdmins(force){if(!db||!room)return false;const rid=room.id,ownerId=room.owner_id,now=Date.now();
+ if(roomAdminFetchPromise)return roomAdminFetchPromise;
+ if(!force&&now-(roomAdminFetchAt[rid]||0)<12000)return false;roomAdminFetchAt[rid]=now;
+ roomAdminFetchPromise=(async()=>{try{
+  const q=await db.from('messages').select('id,profile_id,text').eq('room_id',rid).eq('name','__SH_ROOMADMIN__').order('id',{ascending:false}).limit(1000);
+  let changed=false;(q.data||[]).slice().reverse().forEach(m=>{if(String(m.profile_id)!==String(ownerId))return;try{if(applyRoomAdminEvent(rid,JSON.parse(m.text)))changed=true}catch(e){}});
+  // Offline-e deya/kata admin ekhono server-e jayni — local list-e firiye
+  // rakho, tarpor pathiye dao. Server-er purono snapshot jeno seta na muche.
+  (extra.roomAdminPending||[]).filter(ev=>String(ev.roomId)===String(rid)).forEach(ev=>{if(applyRoomAdminEvent(rid,ev))changed=true});
+  flushRoomAdminPending();
+  return changed}catch(e){return false}finally{roomAdminFetchPromise=null}})();
+ return roomAdminFetchPromise}
 function roomSettings(){if(!room){toast('Please enter a room first');return}
  const cover=roomCoverOf(room),admins=roomAdminIds(),blocked=(extra.roomBlocked&&extra.roomBlocked[room.id])||[],kicks=(extra.kickHistory&&extra.kickHistory[room.id])||[];
  const superOn=!!(extra.superMic&&extra.superMic[room.id]);
@@ -3175,7 +3206,7 @@ async function rsAdministrators(){await fetchRoomAdmins(true);
  ${ids.length?ids.map(id=>{const on=admins.map(String).includes(String(id));
    return rsPersonRow(id,isOwner()?`<button class="${on?'danger':'alt'}" onclick="toggleRoomAdmin(${id},true)">${on?'Remove':'Give'}</button>`:(on?'<span style="color:#35c759;font-weight:700">Admin</span>':''))}).join('')
   :'<div class="rsEmpty">No one is seated in the room right now.<br>Seat someone first, then give Room Admin here.</div>'}
- <div class="rsNote">Room Admin can kick users and lock/unlock seats.</div></div>`)}
+ <div class="rsNote">Room Admin is permanent — it stays until the room owner removes it. Room Admin can kick users and lock/unlock seats.</div></div>`)}
 function rsBlocked(){const list=(extra.roomBlocked&&extra.roomBlocked[room.id])||[];
  openModal(`<div class="rsPage">${rsHead('Blocked List','roomSettings()')}
  ${list.length?list.map(x=>rsPersonRow(x.pid,isOwner()?`<button class="alt" onclick="rsUnblock(${x.pid})">Unblock</button>`:'')).join('')
@@ -5986,7 +6017,7 @@ setInterval(()=>{if(document.hidden)return;const ev=eventList().filter(e=>e.live
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},4000);
-const SH_BUILD='2026-12-20-gift-recipient-dp-select';
+const SH_BUILD='2026-12-20-room-admin-permanent';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
