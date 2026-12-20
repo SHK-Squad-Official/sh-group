@@ -1634,6 +1634,12 @@ body.page-home:not(.login-mode) main{padding:10px 10px 86px}
 .mineRow .mineAnn{margin-top:9px}
 .mineEmpty{background:#fff;border-radius:16px;padding:22px 14px;margin:10px 0;color:#789;text-align:center}
 .mineUserBtns{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
+.followHead{font-size:15px;color:#37474f;margin:14px 2px 2px;font-weight:600}
+.liveFollowRow{background:#fff!important;border:2px solid #19d3a2}
+.followCoverWrap{position:relative}
+.onMicBadge{position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);background:#12cfa5;color:#fff;font-size:11px;font-weight:800;padding:2px 9px;border-radius:99px;white-space:nowrap;box-shadow:0 2px 6px #0003;z-index:2}
+.followRoom{color:#009e7a;font-weight:800}
+.followOffline{opacity:.82}
 .mineUserBtns button{margin:0;width:auto;padding:7px 13px;border-radius:99px;font-size:13px}
 @media(max-width:380px){.mineCover{width:76px;height:76px}.mineOwn .mineCover{width:74px;height:74px}.mineTabs{gap:15px}.mineTabs button{font-size:15px}.mineName{font-size:15.5px}}
 
@@ -2777,16 +2783,16 @@ html.sh-lite .fireflames i:nth-child(even),html.sh-slow .fireflames i:nth-child(
 /* 199: SVIP4-9 name golden gradient running inside letters.
    SVIP2-3 static deep gold, SVIP1 pale, normal white (sh194).
    Animation only SVIP4-9 names; lite/slow/ulite/reduced static. */
-.svipname.svipgoldrun{background-image:linear-gradient(90deg,#8a5a00 0%,#d48806 12%,#ffbf00 25%,#fff3c4 37%,#ffd54f 50%,#8a5a00 62%,#d48806 75%,#ffbf00 87%,#fff3c4 100%)!important;background-size:200% auto!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;font-weight:1000;animation:goldNameRun 2.6s linear infinite!important;filter:drop-shadow(0 1px 2px rgba(0,0,0,.65)) drop-shadow(0 0 7px rgba(255,191,0,.65))}
-.svipname.svipgoldrun.svipname4{animation-duration:3.2s!important}
-.svipname.svipgoldrun.svipname5{animation-duration:2.9s!important}
-.svipname.svipgoldrun.svipname6{animation-duration:2.6s!important}
-.svipname.svipgoldrun.svipname7{animation-duration:2.3s!important}
-.svipname.svipgoldrun.svipname8{animation-duration:2s!important}
-.svipname.svipgoldrun.svipname9{animation-duration:1.7s!important;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7)) drop-shadow(0 0 10px rgba(255,200,0,.9))}
-@keyframes goldNameRun{from{background-position:0% center}to{background-position:200% center}}
-html.sh-lite .svipname.svipgoldrun,html.sh-slow .svipname.svipgoldrun,html.sh-ulite .svipname.svipgoldrun{animation:none!important}
-@media (prefers-reduced-motion:reduce){.svipname.svipgoldrun{animation:none!important}}
+.svipname.svipredbluerun{background-image:linear-gradient(90deg,#d50000 0%,#ff1744 14%,#ff5c8a 25%,#7b2ff7 38%,#2979ff 50%,#00b0ff 62%,#7b2ff7 75%,#ff1744 87%,#d50000 100%)!important;background-size:200% auto!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;font-weight:1000;animation:redBlueNameRun 2.6s linear infinite!important;filter:drop-shadow(0 1px 2px rgba(0,0,0,.65)) drop-shadow(0 0 7px rgba(255,23,68,.45)) drop-shadow(0 0 7px rgba(41,121,255,.45))}
+.svipname.svipredbluerun.svipname4{animation-duration:3.2s!important}
+.svipname.svipredbluerun.svipname5{animation-duration:2.9s!important}
+.svipname.svipredbluerun.svipname6{animation-duration:2.6s!important}
+.svipname.svipredbluerun.svipname7{animation-duration:2.3s!important}
+.svipname.svipredbluerun.svipname8{animation-duration:2s!important}
+.svipname.svipredbluerun.svipname9{animation-duration:1.7s!important;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7)) drop-shadow(0 0 10px rgba(255,23,68,.75)) drop-shadow(0 0 10px rgba(41,121,255,.75))}
+@keyframes redBlueNameRun{from{background-position:200% center}to{background-position:0% center}}
+html.sh-lite .svipname.svipredbluerun,html.sh-slow .svipname.svipredbluerun,html.sh-ulite .svipname.svipredbluerun{animation:none!important}
+@media (prefers-reduced-motion:reduce){.svipname.svipredbluerun{animation:none!important}}
 </style></head><body class="login-mode page-home">
 <noscript><div style="max-width:560px;margin:40px auto;padding:20px;font-family:system-ui,sans-serif;text-align:center"><h1>SH-Group Voice Chat Rooms</h1><p>Free live voice party chat app — create your own room, voice chat with friends, send gifts, play games and build a family.</p><p>Please turn on JavaScript to run the app. Devoloper By Shakib.</p></div></noscript>
 
@@ -3577,7 +3583,7 @@ function renderCats(){const el=document.getElementById('roomCats');if(!el)return
 function svipOf(id){const g=extra.svipGrants||{};if(id!=null&&Object.prototype.hasOwnProperty.call(g,id))return Math.max(0,Math.min(9,Number(g[id])||0));if(me&&String(id)===String(me.id))return Math.max(0,Math.min(9,Number(extra.svip)||0));const pr=(typeof profiles!=='undefined'&&profiles)?profiles[id]:null;return Math.max(0,Math.min(9,Number(pr&&pr.svip)||0))}
 function svipBadge(id,cls){const lv=svipOf(id);return lv?'<span class="svipbadge lv'+lv+' '+(cls||'')+'">👑SVIP'+lv+'</span>':''}
 function svipName(name,id,cls){const lv=svipOf(id);const raw=String(name||'SH User');const n=esc(raw);
- const inner=lv>=2?'<span class="svipname svipgold'+(lv>=4?' svipgoldrun':'')+' svipname'+lv+' '+(cls||'')+'">'+n+'</span>':lv===1?'<span class="svipname svipname1 '+(cls||'')+'">'+n+'</span>':'<span class="normalname '+(cls||'')+'">'+n+'</span>';
+ const inner=lv>=4?'<span class="svipname svipredbluerun svipname'+lv+' '+(cls||'')+'">':lv>=2?'<span class="svipname svipgold svipname'+lv+' '+(cls||'')+'">'+n+'</span>':lv===1?'<span class="svipname svipname1 '+(cls||'')+'">'+n+'</span>':'<span class="normalname '+(cls||'')+'">'+n+'</span>';
  const len=[...raw].length;if(len<=14)return inner;
  const dur=Math.max(7,Math.min(15,Math.round(len*0.45)));
  return '<span class="nameScroll" style="--ndur:'+dur+'s" title="'+n+'"><i>'+inner+'<span class="nameScrollGap">✦</span>'+inner+'<span class="nameScrollGap">✦</span></i></span>'}
@@ -3617,9 +3623,32 @@ async function copyText(t){t=String(t);let ok=false;try{if(navigator.clipboard&&
 function mineBars(){return '<svg viewBox="0 0 16 12" fill="#12cfa5"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="4.5" width="3" height="7.5" rx="1"/><rect x="9" y="2" width="3" height="10" rx="1"/><rect x="13" y="0" width="3" height="12" rx="1" opacity=".45"/></svg>'}
 function mineRoomRow(r,own){const cv=roomCoverOf(r)||avatarOf(r.owner_id,profiles[r.owner_id])||(own?extra.avatar:'');const tints=['#fff7e8','#f3eaff','#ffffff','#e8fff6','#ffeef5','#eaf4ff'];const cnt=Math.max(roomCounts[r.id]||0,(room&&String(room.id)===String(r.id))?seats.length:0);const oav=avatarOf(r.owner_id,profiles[r.owner_id])||(own?extra.avatar:'');const oname=(profiles[r.owner_id]&&profiles[r.owner_id].name)||roomHosts[r.owner_id]||r.name||'S';
  return `<div class="${own?'mineOwn':'mineRow'}" ${own?'':`style="background:${tints[Math.abs(Number(r.id)||0)%tints.length]}"`} onclick="${own?'enterOwnRoom()':`enterRoom(${r.id})`}"><div class="mineCoverWrap"><div class="mineCover" ${cv?`style="background-image:url(${cv})"`:''}>${cv?'':'🎙️'}</div></div><div class="mineInfo"><div class="mineName">${svipName(r.name||'SH Room',r.owner_id)}${extra.roomPass[r.id]?' 🔒':''}</div><div class="mineMeta"><span class="bdFlag"></span>${own?`<span class="mineOwnerAv" ${oav?`style="background-image:url(${oav})"`:''}>${oav?'':esc(String(oname)[0].toUpperCase())}</span>`:''}<span class="mineCount">${mineBars()}${cnt}</span>${typeof roomLvBadgeHtml==='function'?roomLvBadgeHtml(r.id):''}</div><div class="mineAnn">${esc(r.announcement||"Welcome to my room, let's chat together!")}</div></div></div>`}
-function homeList(kind,btn){if(btn){btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on'));btn.classList.add('on')}
+
+let followLiveCache={},followLiveRooms={},followLiveAt=0,followLiveBusy=false,homeListKind='recent';
+async function refreshFollowLive(ids){if(followLiveBusy||!ids.length)return;followLiveBusy=true;
+ try{const next={},rooms={};
+  if(db){const since=new Date(Date.now()-30000).toISOString();
+   const sr=await db.from('seats').select('room_id,profile_id,updated_at').in('profile_id',ids.slice(0,100)).gte('updated_at',since).order('updated_at',{ascending:false}).limit(200);
+   (sr.data||[]).forEach(x=>{if(next[x.profile_id]==null)next[x.profile_id]=x.room_id});
+   const rids=[...new Set(Object.values(next))];
+   if(rids.length){const rr=await db.from('rooms').select('*').in('id',rids.slice(0,60));(rr.data||[]).forEach(r=>{rooms[r.id]=r;if(!allRooms.some(x=>String(x.id)===String(r.id)))allRooms.push(r)})}
+  }else if(room){seats.forEach(x=>{if(ids.map(String).includes(String(x.profile_id)))next[x.profile_id]=room.id});rooms[room.id]=room}
+  followLiveCache=next;followLiveRooms=rooms;followLiveAt=Date.now();
+ }catch(e){}
+ followLiveBusy=false;
+ if(homeListKind==='followedUsers'&&document.getElementById('mineList'))homeList('followedUsers')}
+function homeList(kind,btn){homeListKind=kind;if(btn){btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on'));btn.classList.add('on')}
  const el=document.getElementById('mineList');if(!el)return;
- if(kind==='followedUsers'){ensureFollowExtra();const ids=extra.followingIds.slice();const tints=['#fff7e8','#f3eaff','#ffffff','#e8fff6','#ffeef5','#eaf4ff'];el.innerHTML=ids.length?ids.map((id,i)=>{const n=(profiles[id]&&profiles[id].name)||extra.followNames[id]||('ID '+(100000+Number(id)));const av=avatarOf(id,profiles[id]);return `<div class="mineRow" style="background:${tints[i%tints.length]}" onclick="openUserProfile(${id})"><div class="mineCoverWrap"><div class="mineCover" ${av?`style="background-image:url(${av})"`:''}>${av?'':esc(String(n)[0].toUpperCase())}</div></div><div class="mineInfo"><div class="mineName">${svipName(n,id)}</div><div class="mineMeta"><span class="bdFlag"></span></div><div class="mineAnn">ID: ${100000+Number(id)}</div></div><div class="mineUserBtns"><button onclick="event.stopPropagation();openUserProfile(${id})">Profile</button><button class="alt" onclick="event.stopPropagation();privateChat('${esc(n)} (ID ${100000+Number(id)})')">Chat</button></div></div>`}).join(''):'<div class="mineEmpty">No followed users yet. Follow someone from their profile.</div>';if(ids.length)fetchProfiles(ids).then(ch=>{if(ch)homeList('followedUsers')});return}
+ if(kind==='followedUsers'){ensureFollowExtra();const ids=extra.followingIds.slice();const tints=['#fff7e8','#f3eaff','#ffffff','#e8fff6','#ffeef5','#eaf4ff'];
+  const row=(id,i)=>{const n=(profiles[id]&&profiles[id].name)||extra.followNames[id]||('ID '+(100000+Number(id)));const av=avatarOf(id,profiles[id]);const rid=followLiveCache[id];const rm=rid?followLiveRooms[rid]:null;const live=rid!=null;
+   return `<div class="mineRow ${live?'liveFollowRow':'followOffline'}" style="background:${tints[i%tints.length]}" onclick="${live?`enterRoom(${rid})`:`openUserProfile(${id})`}"><div class="mineCoverWrap followCoverWrap"><div class="mineCover" ${av?`style="background-image:url(${av})"`:''}>${av?'':esc(String(n)[0].toUpperCase())}</div>${live?'<span class="onMicBadge">On mic</span>':''}</div><div class="mineInfo"><div class="mineName">${svipName(n,id)}</div><div class="mineMeta"><span class="bdFlag"></span>${live?'<span class="followRoom">● LIVE</span>':''}</div><div class="mineAnn">${live?esc((rm&&rm.name)||'Live Room')+' · Room ID: '+(rm?roomDisplayId(rm):(100000+Number(rid))):'ID: '+(100000+Number(id))+' · Not live now'}</div></div><div class="mineUserBtns">${live?`<button onclick="event.stopPropagation();enterRoom(${rid})">Enter Room</button>`:''}<button onclick="event.stopPropagation();openUserProfile(${id})">Profile</button><button class="alt" onclick="event.stopPropagation();privateChat('${esc(n)} (ID ${100000+Number(id)})')">Chat</button></div></div>`};
+  if(!ids.length){el.innerHTML='<div class="mineEmpty">No followed users yet. Follow someone from their profile.</div>';return}
+  const liveIds=ids.filter(id=>followLiveCache[id]!=null),offIds=ids.filter(id=>followLiveCache[id]==null);
+  el.innerHTML=(liveIds.length?'<div class="followHead">On Live Follows</div>'+liveIds.map(row).join(''):'<div class="followHead">On Live Follows</div><div class="mineEmpty">No followed user is live now.</div>')
+   +(offIds.length?'<div class="followHead">Followed Users</div>'+offIds.map((id,i)=>row(id,i+liveIds.length)).join(''):'');
+  if(Date.now()-followLiveAt>15000)refreshFollowLive(ids);
+  fetchProfiles(ids).then(ch=>{if(ch&&homeListKind==='followedUsers')homeList('followedUsers')});
+  return}
  const list=kind==='recent'?allRooms.filter(r=>!ownRoom||String(r.id)!==String(ownRoom.id)).slice(0,30):allRooms.filter(r=>extra.following.includes('room:'+r.id));
  el.innerHTML=list.length?list.map(r=>mineRoomRow(r,false)).join(''):'<div class="mineEmpty">Nothing here yet.</div>'}
 function roomRow(r){return mineRoomRow(r,false)}
@@ -8503,7 +8532,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-20-drawing-tick-milestone-chest';
+const SH_BUILD='2026-12-20-followed-live-svip-redblue';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
