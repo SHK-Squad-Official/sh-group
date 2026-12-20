@@ -2709,6 +2709,37 @@ html.sh-lite .seat.speaking .soundwaves,html.sh-slow .seat.speaking .soundwaves,
 html.sh-lite .seat.speaking .soundbars,html.sh-slow .seat.speaking .soundbars,html.sh-ulite .seat.speaking .soundbars{display:none!important}
 html.sh-lite .seat.speaking .avatar,html.sh-slow .seat.speaking .avatar,html.sh-ulite .seat.speaking .avatar{box-shadow:0 0 0 3px var(--mw1)!important}
 @media (prefers-reduced-motion:reduce){.seat .soundwaves,.seat .soundbars{display:none!important}.mwPrev .soundwaves i,.mwPrev .soundbars b{animation:none!important}}
+</style><style id="sh197">
+/* 197: Mic wave room-e dekha fix. Karon: sh-lite (<=6 core/RAM phone-e auto)
+   wave display:none kore dichchilo, idle ring border-er niche chapa porchilo.
+   Ekhon idle-te skin ring, kotha bolle wave+bars sob mode-ei dekhabe.
+   Transform+opacity only, speaking na hole animation nai. Voice freeze. */
+.seat,.mwPrev{--mw1:#00ffcc;--mw2:#00c9a7;--mw3:#64d8ff;--mwglow:rgba(0,255,204,.55)}
+.mic-skin-teal{--mw1:#00ffcc;--mw2:#00c9a7;--mw3:#64d8ff;--mwglow:rgba(0,255,204,.55)}
+.mic-skin-golden{--mw1:#ffe082;--mw2:#ffb300;--mw3:#ff8f00;--mwglow:rgba(255,179,0,.6)}
+.mic-skin-rainbow{--mw1:#ff5252;--mw2:#ffd600;--mw3:#448aff;--mwglow:rgba(234,128,252,.6)}
+.mic-skin-pink{--mw1:#ff80ab;--mw2:#ec407a;--mw3:#f48fb1;--mwglow:rgba(236,64,122,.6)}
+.mic-skin-purple{--mw1:#ea80fc;--mw2:#8e24aa;--mw3:#7c4dff;--mwglow:rgba(142,36,170,.65)}
+.mic-skin-crystal{--mw1:#84ffff;--mw2:#00b0ff;--mw3:#2979ff;--mwglow:rgba(0,176,255,.6)}
+.mic-skin-emerald{--mw1:#69f0ae;--mw2:#00c853;--mw3:#00bfa5;--mwglow:rgba(0,200,83,.6)}
+.mic-skin-ruby{--mw1:#ff8a80;--mw2:#e53935;--mw3:#c62828;--mwglow:rgba(229,57,53,.6)}
+.mic-skin-diamond{--mw1:#e0f7fa;--mw2:#4dd0e1;--mw3:#81d4fa;--mwglow:rgba(77,208,225,.65)}
+.mic-skin-galaxy{--mw1:#b388ff;--mw2:#651fff;--mw3:#00e5ff;--mwglow:rgba(101,31,255,.65)}
+.mic-skin-rose{--mw1:#f8bbd0;--mw2:#f06292;--mw3:#ec407a;--mwglow:rgba(240,98,146,.6)}
+.mic-skin-neon{--mw1:#76ff03;--mw2:#00e5ff;--mw3:#d500f9;--mwglow:rgba(0,229,255,.6)}
+.mic-skin-sunset{--mw1:#ffd54f;--mw2:#ff7043;--mw3:#e91e63;--mwglow:rgba(255,112,67,.6)}
+.mic-skin-ice{--mw1:#ffffff;--mw2:#b3e5fc;--mw3:#4fc3f7;--mwglow:rgba(179,229,252,.7)}
+.seat{overflow:visible!important}
+.seat .avatarwrap{overflow:visible!important}
+.seat.occupied:not(.no-mic-skin) .avatar{border:2.5px solid var(--mw1)!important;box-shadow:0 0 0 2px var(--mwglow),0 0 14px var(--mwglow)!important}
+.seat.occupied.speaking .avatar{border-color:var(--mw1)!important;box-shadow:0 0 0 3.5px var(--mw1),0 0 22px var(--mwglow)!important}
+.seat .soundwaves{display:block!important;opacity:0;z-index:1!important}
+.seat .soundbars{display:flex!important;opacity:0;z-index:8!important}
+html.sh-smooth .seat.speaking .soundwaves,html.sh-lite .seat.speaking .soundwaves,html.sh-slow .seat.speaking .soundwaves,html.sh-ulite .seat.speaking .soundwaves{display:block!important;opacity:calc(.55 + var(--lvl,0)*.45)!important}
+html.sh-smooth .seat.speaking .soundbars,html.sh-lite .seat.speaking .soundbars,html.sh-slow .seat.speaking .soundbars,html.sh-ulite .seat.speaking .soundbars{display:flex!important;opacity:1!important}
+.seat.speaking .soundwaves i{animation:mwRing 1.1s ease-out infinite!important}
+.seat.speaking .soundbars b{animation:mwBar .42s ease-in-out infinite alternate!important}
+@media (prefers-reduced-motion:reduce){.seat.speaking .soundwaves{display:block!important;opacity:.85!important}.seat.speaking .soundbars{display:flex!important;opacity:1!important}.seat.speaking .soundwaves i,.seat.speaking .soundbars b{animation:none!important;opacity:.85!important}}
 </style></head><body class="login-mode page-home">
 <noscript><div style="max-width:560px;margin:40px auto;padding:20px;font-family:system-ui,sans-serif;text-align:center"><h1>SH-Group Voice Chat Rooms</h1><p>Free live voice party chat app — create your own room, voice chat with friends, send gifts, play games and build a family.</p><p>Please turn on JavaScript to run the app. Devoloper By Shakib.</p></div></noscript>
 
@@ -3728,7 +3759,7 @@ let lastSeatHtml='',lastSeatSig='';function renderSeats(){if(typeof updateMagicB
  const seatStyle=`--seat-a:${c[0]};--seat-b:${c[1]};--seat-c:${c[2]};--seat-glow:${c[3]};--lvl:0`;
  h+=`<div class="seat ${i===0?'host':''} ${s?'occupied'+skinCls:'empty'} ${locked?'lockedseat':''} ${s&&s.muted?'mutedseat':''}" style="${seatStyle}" id="seat-${s?s.profile_id:''}" onclick="tapSeat(${dispNo})" onpointerdown="seatPressStart(event,${dispNo})" onpointerup="seatPressEnd()" onpointerleave="seatPressEnd()" onpointercancel="seatPressEnd()" oncontextmenu="return seatContextMenu(event,${dispNo})"><div class="avatarwrap"><span class="soundwaves"><i></i><i></i><i></i></span><span class="soundbars"><b></b><b></b><b></b><b></b><b></b></span><span class="soundfloat">♪</span><span class="liveEmojiSlot" data-live-emoji="${s?s.profile_id:''}">${s?liveEmojiHtml(s.profile_id):''}</span><div class="avatar ${s&&avatarOf(s.profile_id,p)?'hasphoto':''}">${s&&avatarOf(s.profile_id,p)?`<img class="seatDp" src="${String(avatarOf(s.profile_id,p)).replace(/"/g,'&quot;')}" alt="" onerror="this.remove()">`:s?esc((p?.name||'?')[0].toUpperCase()):(locked?'<svg class="lockCentre" viewBox="0 0 24 24" aria-hidden="true"><path fill="#d7dde3" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9zm3 4a2 2 0 0 1 1 3.73V19a1 1 0 1 1-2 0v-1.27A2 2 0 0 1 12 14z"/></svg>':'<svg class="micglass" viewBox="0 0 24 24" aria-hidden="true"><path class="micbody" d="M12 2.8a3.2 3.2 0 0 1 3.2 3.2v5a3.2 3.2 0 0 1-6.4 0V6A3.2 3.2 0 0 1 12 2.8z"/><circle class="micdot" cx="12" cy="7" r="1"/><circle class="micdot" cx="12" cy="10" r="1"/><path class="micline" d="M5.4 11.2a6.6 6.6 0 0 0 13.2 0M12 17.8V21M8.6 21h6.8"/></svg>')}</div>${s&&s.muted?'<span class="muteBadge" title="Muted"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zm7 8h-2a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z"/><path stroke="#fff" stroke-width="2.4" stroke-linecap="round" d="M4 4l16 16"/></svg></span>':''}</div><small>${s?svipName(p?.name||('ID '+s.profile_id),s.profile_id)+(room&&String(s.profile_id)===String(room.owner_id)?' 👑':''):(i===0?'Host':'No.'+dispNo)}</small></div>`}
  const box=document.getElementById('seats');if(h===lastSeatHtml&&box.children.length)return;lastSeatHtml=h;box.innerHTML=h;
- seats.forEach(x=>{if(Number(speakingLevels[x.profile_id]||0)>0.08)setSpeaking(x.profile_id,speakingLevels[x.profile_id])})}
+ seats.forEach(x=>{if(Number(speakingLevels[x.profile_id]||0)>0.04)setSpeaking(x.profile_id,speakingLevels[x.profile_id])})}
 let seatMoveBusy=false,seatPressTimer=null,seatLongPressNo=null,seatLongPressAt=0;
 function seatNotice(msg){const c=document.getElementById('chat');if(c&&room){c.insertAdjacentHTML('beforeend','<div class="msg sys">ℹ️ '+esc(msg)+'</div>');c.scrollTop=c.scrollHeight}else toast(msg)}
 function seatPressStart(ev,no){seatPressEnd();if(!isRoomAdmin())return;seatPressTimer=setTimeout(()=>{seatLongPressNo=Number(no);seatLongPressAt=Date.now();const occ=seats.find(x=>Number(x.seat_no)===Number(no));if(occ)seatProfile(occ);else openSeatSheet(Number(no))},550)}
@@ -4290,7 +4321,7 @@ async function useRoomTheme(val){if(!room)return;if(!isOwner()){rtMessage('Only 
 function uploadRoomTheme(input){const f=input&&input.files&&input.files[0];if(!f||!room)return;if(!isOwner()){rtMessage('Only the room owner can change the room theme.');return}
  shrinkImg(f,async url=>{extra.roomThemeImage=extra.roomThemeImage||{};extra.roomThemeImage[room.id]=url;extra.roomTheme=extra.roomTheme||{};extra.roomTheme[room.id]='custom';saveExtra();applyRoomTheme();roomThemePage('Rooms');publishRoomCover(true)})}
 function syncMicSkinUsing(){extra.using=extra.using||{};delete extra.using['Free Fire Mic Skin'];if(extra.micSkin==='fire'||!extra.micSkin)extra.micSkin='teal';Object.keys(MIC_SKIN_NAME).forEach(n=>{extra.using[n]=MIC_SKIN_NAME[n]===extra.micSkin})}
-function useMicSkin(val){if(val==='fire')val='teal';extra.micSkin=(extra.micSkin===val?'none':val);syncMicSkinUsing();saveExtra();applyRoomTheme();if(room)renderSeats();roomThemePage('Mic Skin');if(typeof publishMyProfile==='function')publishMyProfile(true)}
+function useMicSkin(val){if(val==='fire')val='teal';extra.micSkin=(extra.micSkin===val?'none':val);syncMicSkinUsing();saveExtra();applyRoomTheme();if(room){lastSeatSig='';lastSeatHtml='';renderSeats()}roomThemePage('Mic Skin');if(typeof publishMyProfile==='function')publishMyProfile(true)}
 function useListBorder(val){extra.listBorder=val;saveExtra();applyRoomTheme();roomThemePage('List Border')}
 
 function rsHead(title,back){return `<div class="rsHead"><button class="rsBack" onclick="${back||'closeModal()'}" aria-label="Back">‹</button><h3>${title}</h3></div>`}
@@ -7957,10 +7988,10 @@ async function startMic(){ensureAudioCtx();
 function setSpeaking(pid,level){const lvl=Math.max(0,Math.min(1,Number(level)||0));speakingLevels[pid]=lvl;
  const el=document.getElementById('seat-'+pid);if(!el)return;
  const seat=seats.find(x=>String(x.profile_id)===String(pid));
- const on=lvl>0.08&&!(seat&&seat.muted)&&!(String(pid)===String(me.id)&&muted);
+ const on=lvl>0.04&&!(seat&&seat.muted)&&!(String(pid)===String(me.id)&&muted);
  el.classList.toggle('speaking',on);el.style.setProperty('--lvl',on?lvl.toFixed(2):'0')}
 function broadcastLevel(level){if(!db||!room||!mySeat||muted)return;
- const on=level>0.08,now=Date.now();
+ const on=level>0.04,now=Date.now();
  if(now-lastLevelSent<4000&&on===lastLevelState)return;
  lastLevelSent=now;lastLevelState=on;
  seats.filter(x=>String(x.profile_id)!==String(me.id)).forEach(x=>signal(x.profile_id,'level',{level:on?Number(level.toFixed(2)):0}))}
@@ -8297,7 +8328,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-20-free-mic-wave-skins';
+const SH_BUILD='2026-12-20-mic-wave-room-fix';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
