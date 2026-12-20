@@ -3348,7 +3348,29 @@ function cachedProfileFor(email){try{const all=JSON.parse(localStorage.getItem('
 function cacheProfile(){if(!me||!(me.email||me.mobile))return;try{const all=JSON.parse(localStorage.getItem('shg_cached_profiles')||'{}');all[String(me.email||me.mobile).toLowerCase()]=me;localStorage.setItem('shg_cached_profiles',JSON.stringify(all))}catch(e){}}
 async function syncCoins(){if(db&&me)try{await db.from('profiles').update({coins:me.coins}).eq('id',me.id)}catch(e){}}
 function applyLang(){lang='en';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T.en[e.dataset.t]||e.textContent);document.documentElement.lang='en'}
-function avatarOf(pid,p){if(me&&String(pid)===String(me.id)&&extra.avatar)return extra.avatar;const sn=(typeof profileSnaps!=='undefined'&&profileSnaps)?profileSnaps[pid]:null;if(sn&&sn.avatar)return sn.avatar;return (p&&(p.avatar||p.avatar_url||p.photo_url||p.photo||p.image))||''}
+/* DP cache: onno user-er DP/name phone-e cache thakbe, room-e dhuklei
+   seat-e sathe sathe DP dekhabe, network-er opekkha na. Choto dataURL
+   (120KB-r niche) max 48 jon, LRU. */
+let dpCache={};try{dpCache=JSON.parse(localStorage.getItem('shg_dp_cache_v1')||'{}')||{}}catch(e){dpCache={}}
+let _dpCacheTimer=null;
+function dpCacheSave(pid,name,av){pid=Number(pid);if(!pid)return;const old=dpCache[pid]||{};
+ const next={n:name||old.n||'',a:(av&&String(av).length<120000)?String(av):(old.a||''),at:Date.now()};
+ if(old.n===next.n&&old.a===next.a)return;dpCache[pid]=next;
+ const keys=Object.keys(dpCache);if(keys.length>48){keys.sort((a,b)=>(dpCache[a].at||0)-(dpCache[b].at||0));keys.slice(0,keys.length-48).forEach(k=>delete dpCache[k])}
+ if(_dpCacheTimer)return;_dpCacheTimer=setTimeout(()=>{_dpCacheTimer=null;try{localStorage.setItem('shg_dp_cache_v1',JSON.stringify(dpCache))}catch(e){try{const k=Object.keys(dpCache).sort((a,b)=>(dpCache[a].at||0)-(dpCache[b].at||0));k.slice(0,Math.ceil(k.length/2)).forEach(x=>delete dpCache[x]);localStorage.setItem('shg_dp_cache_v1',JSON.stringify(dpCache))}catch(e2){}}},800)}
+function dpCacheSeed(){Object.keys(dpCache).forEach(pid=>{const c=dpCache[pid];if(!c)return;
+ if(!profiles[pid])profiles[pid]={id:Number(pid),name:c.n||undefined,avatar:c.a||''};
+ else{if(!profiles[pid].avatar&&c.a)profiles[pid].avatar=c.a;if(!profiles[pid].name&&c.n)profiles[pid].name=c.n}
+ if(c.n&&!roomHosts[pid])roomHosts[pid]=c.n})}
+dpCacheSeed();
+/* Room cache: sesh dekha room+seats, dhuklei optimistic render */
+function roomCacheSave(){try{if(!room)return;const all=JSON.parse(localStorage.getItem('shg_room_cache_v1')||'{}');
+ all[room.id]={room:{id:room.id,owner_id:room.owner_id,name:room.name,announcement:room.announcement||'',cover:(room.cover&&String(room.cover).length<30000)?room.cover:''},
+ seats:(seats||[]).slice(0,16).map(x=>({id:x.id,room_id:x.room_id,profile_id:x.profile_id,seat_no:x.seat_no,muted:!!x.muted,updated_at:x.updated_at})),at:Date.now()};
+ const keys=Object.keys(all);if(keys.length>12){keys.sort((a,b)=>(all[a].at||0)-(all[b].at||0));keys.slice(0,keys.length-12).forEach(k=>delete all[k])}
+ localStorage.setItem('shg_room_cache_v1',JSON.stringify(all))}catch(e){}}
+function roomCacheLoad(id){try{const all=JSON.parse(localStorage.getItem('shg_room_cache_v1')||'{}');return all[id]||null}catch(e){return null}}
+function avatarOf(pid,p){if(me&&String(pid)===String(me.id)&&extra.avatar)return extra.avatar;const sn=(typeof profileSnaps!=='undefined'&&profileSnaps)?profileSnaps[pid]:null;if(sn&&sn.avatar)return sn.avatar;const _pa=(p&&(p.avatar||p.avatar_url||p.photo_url||p.photo||p.image))||'';if(_pa)return _pa;const _dc=(typeof dpCache!=='undefined'&&dpCache)?dpCache[pid]:null;return (_dc&&_dc.a)||''}
 function roomCoverOf(r){if(!r)return '';const snap=(typeof roomSnaps!=='undefined'&&roomSnaps)?roomSnaps[r.id]:null;return (snap&&snap.cover)||r.cover||r.cover_url||(extra.roomCover&&extra.roomCover[r.id])||''}
 function avatarHtml(name,img,size){const st=[size?`width:${size}px;height:${size}px`:'',img?`background-image:url(&quot;${String(img).replace(/"/g,'%22')}&quot;)`:''].filter(Boolean).join(';');return `<div class="avatar ${img&&extra.avatar&&img===extra.avatar&&typeof usingItem==='function'&&usingItem('Frame')?'framed':''}" ${st?`style="${st}"`:''}>${img?'':esc((name||'?')[0].toUpperCase())}</div>`}
 
@@ -3488,11 +3510,12 @@ function mergeProfileRow(x){if(!x||x.id==null)return false;const old=profiles[x.
  next.xp=Math.max(Number(old.xp)||0,Number(x.xp)||0);
  next.level=Math.min(USER_LV_MAX,Math.max(Number(old.level)||1,Number(x.level)||1,levelFromXp(next.xp)));
  const changed=old.name!==next.name||old.avatar!==next.avatar||old.bio!==next.bio||old.cover!==next.cover||old.micSkin!==next.micSkin||old.level!==next.level||old.xp!==next.xp;
- profiles[x.id]=next;if(next.name)roomHosts[x.id]=next.name;return changed}
+ profiles[x.id]=next;if(next.name)roomHosts[x.id]=next.name;if(typeof dpCacheSave==='function')dpCacheSave(x.id,next.name,next.avatar);return changed}
 async function fetchProfiles(ids,force){if(!db)return false;ids=[...new Set((ids||[]).map(Number).filter(n=>isFinite(n)&&n>0))];if(!ids.length)return false;
  const now=Date.now();const want=(force?ids:ids.filter(id=>{const gap=now-(profileFetchAt[id]||0);const noDp=!avatarOf(id,profiles[id]);return gap>(noDp?8000:(shSlow()?90000:30000))})).slice(0,40);if(!want.length)return false;
  want.forEach(id=>profileFetchAt[id]=now);let changed=false;
  const _profQ=db.from('profiles').select('id,name,coins').in('id',want).then(q=>q).catch(()=>({data:[]}));
+ const _xpQ=db.from('messages').select('id,profile_id,text').eq('name','__SH_XP__').in('profile_id',want).order('id',{ascending:false}).limit(Math.min(40,Math.max(16,want.length))).then(q=>q).catch(()=>({data:[]}));
  try{const q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_PROFILE__').in('profile_id',want).order('id',{ascending:false}).limit(Math.min(90,Math.max(30,want.length*4)));
   const seenSnap=new Set();(q.data||[]).forEach(m=>{try{const r=JSON.parse(m.text);const pid=Number(r.id||m.profile_id);if(!pid)return;
    if(adoptServerXp(pid,r.xp,r.giftCoins))changed=true;
@@ -3512,7 +3535,7 @@ async function fetchProfiles(ids,force){if(!db)return false;ids=[...new Set((ids
     if(profileSnaps[pid]&&Number(profileSnaps[pid].at||0)>Number(r.at||0)&&profileSnaps[pid].avatar)break;
     r.xp=Math.max(Number(r.xp)||0,userXpOf(pid));r.level=Math.min(USER_LV_MAX,Math.max(Number(r.level)||1,levelFromXp(r.xp)));profileSnaps[pid]=r;
     const pr=profiles[pid]=profiles[pid]||{id:pid};
-    if(r.avatar&&pr.avatar!==r.avatar){pr.avatar=r.avatar;changed=true}
+    if(r.avatar&&pr.avatar!==r.avatar){pr.avatar=r.avatar;changed=true}if(typeof dpCacheSave==='function')dpCacheSave(pid,pr.name,pr.avatar)
     if(r.name&&pr.name!==r.name){pr.name=r.name;roomHosts[pid]=r.name;changed=true}
     if(r.cover&&pr.cover!==r.cover){pr.cover=r.cover;changed=true}
     if(r.bio!==undefined&&pr.bio!==r.bio){pr.bio=r.bio;changed=true}
@@ -3521,7 +3544,7 @@ async function fetchProfiles(ids,force){if(!db)return false;ids=[...new Set((ids
     if(r.profile_complete||r.gender||r.birthday)pr.profile_complete=true;
     if(adoptServerXp(pid,r.xp,r.giftCoins))changed=true;
     if(r.avatar)break}catch(e){}}}catch(e){}}))}catch(e){}
- try{const q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_XP__').in('profile_id',want).order('id',{ascending:false}).limit(Math.min(40,Math.max(16,want.length)));
+ try{const q=await _xpQ;
   (q.data||[]).forEach(m=>{try{const r=JSON.parse(m.text);const pid=Number(r.id||m.profile_id);
    if(pid&&String(pid)===String(m.profile_id)&&adoptServerXp(pid,r.xp,r.giftCoins))changed=true}catch(e){}})}catch(e){}
  return changed}
@@ -4256,31 +4279,53 @@ async function enterOwnRoom(){if(!me)return toast('Please log in with Gmail firs
  const data=ownRoom||await ensureOwnRoom();if(!data)return toast('Could not create the room, please try again');enterRoom(data.id)}
 async function enterRoom(id){if(typeof closeGameModal==='function')closeGameModal();if(!me)return toast('Please log in first');
  if(room&&String(room.id)===String(id)){returnRoom();return}
- if(room)await leaveRoom();
+ if(room)leaveRoom(true);
  if((extra.bannedUsers||[]).map(String).includes(String(me.id)))return toast('Your account has been disabled by Admin.');
  if(extra.maintenance&&(!ownRoom||ownRoom.id!==id))return toast(extra.maintenanceMsg||'App maintenance is in progress, please try again later.');
  const kickedUntil=extra.kicked[id];if(kickedUntil&&Date.now()<kickedUntil)return toast('You were removed from this room. You can join again later.');
  if(extra.roomPass[id]&&(!ownRoom||ownRoom.id!==id)){const p=await appPrompt('Enter room password (4 digits)','password');if(p!==extra.roomPass[id])return toast('Wrong password, you cannot enter.')}
  stopVoice();muted=true;speakerOn=true;roomPresence={};updateVoiceButtons();wantSeatNo=null;
- let data=allRooms.find(r=>r.id===id);
- const rq=db?await db.from('rooms').select('*').eq('id',id).single():{data};
- if(rq.error)return toast(rq.error.message);data=rq.data;if(!data)return toast('Room not found');
+ let data=allRooms.find(r=>String(r.id)===String(id))||(ownRoom&&String(ownRoom.id)===String(id)?ownRoom:null);
+ const _rc=(typeof roomCacheLoad==='function')?roomCacheLoad(id):null;
+ if(!data&&_rc&&_rc.room)data=_rc.room;
+ /* Optimistic: cache thakle room UI + seat + DP sathe sathe, network pore */
+ if(data){room=data;mySeat=null;seats=(_rc&&Array.isArray(_rc.seats))?_rc.seats.slice():seats.filter(x=>String(x.room_id)===String(id));
+  if(typeof dpCacheSeed==='function')dpCacheSeed();
+  profiles[me.id]=Object.assign({},profiles[me.id]||{},me,{avatar:extra.avatar});
+  roomMinimized=false;updateRoomFloat();document.getElementById('roomView').style.display='block';
+  document.getElementById('roomName').textContent=room.name;
+  document.getElementById('roomMeta').textContent='ID: '+(roomDisplayId(room));
+  document.getElementById('announce').textContent='Announcement: '+(room.announcement||'');
+  document.getElementById('roomAnnounce2').textContent=room.announcement||'';
+  try{applyRoomTheme();renderRocket();updateContribLabel();renderSeats()}catch(e){}}
+ const _rqP=db?db.from('rooms').select('*').eq('id',id).single().then(q=>q).catch(e=>({error:e})) : Promise.resolve({data});
+ if(!data){const rq=await Promise.race([_rqP,new Promise(r=>setTimeout(()=>r({error:{message:'Slow internet — please try again'}}),8000))]);
+  if(rq.error)return toast(rq.error.message||'Room not found');data=rq.data;if(!data)return toast('Room not found')}
+ else{_rqP.then(rq=>{if(rq&&rq.data&&room&&String(room.id)===String(id)){room=Object.assign({},room,rq.data);data=room;
+   document.getElementById('roomName').textContent=room.name;
+   document.getElementById('announce').textContent='Announcement: '+(room.announcement||'');
+   document.getElementById('roomAnnounce2').textContent=room.announcement||'';
+   if(typeof roomCacheSave==='function')roomCacheSave()}}).catch(()=>{})}
  room=data;const _isOwnRoom=String(data.owner_id)===String(me.id);muted=false;if(!_isOwnRoom)recordVisit(data.owner_id,data.id);chatGen++;lastMsg=chatClearedThrough(data.id);initChatBaseline(data.id);lastSignal=0;const roomMic=startMic();subscribeVoiceRealtime();if(typeof ensureRelayChannel==='function')ensureRelayChannel();loadTurnCredentials();updateVoiceButtons();
  const sigPromise=(async()=>{try{if(db){const q=await db.from('voice_signals').select('id').eq('room_id',room.id).eq('receiver_id',me.id).order('id',{ascending:false}).limit(1);if(q.data&&q.data[0])lastSignal=q.data[0].id}}catch(e){}})();
  roomMinimized=false;updateRoomFloat();document.getElementById('roomView').style.display='block';
  document.getElementById('roomName').textContent=room.name;
   document.getElementById('roomMeta').textContent='ID: '+(roomDisplayId(room));
   if(typeof updateRoomLvUi==='function')updateRoomLvUi();
-  if(typeof fetchRoomXp==='function')fetchRoomXp([room.id],true);
-  if(typeof pollRocketLaunches==='function')pollRocketLaunches(true);
+  setTimeout(()=>{if(room&&String(room.id)===String(data.id)){if(typeof fetchRoomXp==='function')fetchRoomXp([room.id],true);if(typeof pollRocketLaunches==='function')pollRocketLaunches(true)}},900);
  document.getElementById('announce').textContent='Announcement: '+(room.announcement||'');
  document.getElementById('roomAnnounce2').textContent=room.announcement||'';const _ab=document.getElementById('announceBox');if(_ab)_ab.classList.remove('expanded');
  document.getElementById('chat').innerHTML=(typeof roomEffectOn==='function'&&!roomEffectOn('enterMsg'))?'':'<div class="msg sys">👋 ⭐ Lv.'+(typeof userLevelOf==='function'?userLevelOf(me.id):1)+' '+esc(me.name)+' joined the room</div>';chatScrollBottom(false);if(typeof applyEnterRoomMessageVisibility==='function')applyEnterRoomMessageVisibility();
  profiles[me.id]=Object.assign({},profiles[me.id]||{},me,{avatar:extra.avatar});applyRoomTheme();renderRocket();updateContribLabel();
  fetchRoomCovers([room],true).then(ch=>{if(ch&&room&&String(room.id)===String(data.id)){applyRoomTheme();renderRooms()}});fetchProfiles([room.owner_id],true).then(ch=>{if(ch&&room)renderSeats()});
- await refreshSeats();loadChat();if(typeof fetchRoomContrib==='function')fetchRoomContrib(room.id);
+ const _seatP=refreshSeats();loadChat();setTimeout(()=>{if(room&&String(room.id)===String(data.id)&&typeof fetchRoomContrib==='function')fetchRoomContrib(room.id)},700);
  timers.forEach(clearInterval);timers=[setInterval(refreshSeats,1200),setInterval(loadChat,2500),setInterval(pollSignals,300),setInterval(syncPeers,1000),setInterval(seatHeartbeat,5000)];seatHeartbeat();
- playRoomEntry();if(typeof publishRoomEntry==='function')publishRoomEntry();await roomMic;await autoSeat();await sigPromise;pollSignals();syncPeers();updateRoomPeopleMeta();
+ playRoomEntry();if(typeof publishRoomEntry==='function')publishRoomEntry();
+ /* Seat/mic/signal background-e — UI atke thakbe na */
+ Promise.resolve(_seatP).catch(()=>{}).then(()=>{if(room&&String(room.id)===String(data.id))return autoSeat()}).then(()=>{syncPeers();updateRoomPeopleMeta()}).catch(()=>{});
+ Promise.resolve(roomMic).catch(()=>{}).then(()=>syncPeers());
+ sigPromise.then(()=>pollSignals()).catch(()=>{});
+ syncPeers();updateRoomPeopleMeta();if(typeof roomCacheSave==='function')roomCacheSave();
 }
 function copyRoomId(){copyText(String(roomDisplayId(room)))}
 function editAnnouncement(){if(isOwner())roomSettings()}
@@ -4320,9 +4365,9 @@ function freshSeats(rows){const now=Date.now(),seenP=new Set(),seenNo=new Set(),
   seenP.add(String(x.profile_id));seenNo.add(Number(x.seat_no));out.push(x)});
  if(db&&stale.length)stale.forEach(x=>{try{db.from('seats').delete().eq('id',x.id).then(()=>{},()=>{})}catch(e){}});
  return out.sort((a,b)=>a.seat_no-b.seat_no)}
-let seatsRefreshing=false,seatsRefreshQueued=false,seatsRefreshAt=0,lastReseatTry=0;async function refreshSeats(){if(!room||(typeof seatMoveBusy!=='undefined'&&seatMoveBusy))return;if(seatsRefreshing){if(Date.now()-seatsRefreshAt>8000){seatsRefreshing=false}else{seatsRefreshQueued=true;return}}seatsRefreshAt=Date.now();if(!db){profiles[me.id]=me;document.getElementById('roomMeta').textContent='ID: '+(roomDisplayId(room))+' · 👤 '+seats.length;renderSeats();return}seatsRefreshing=true;try{const {data}=await Promise.race([db.from('seats').select('id,room_id,profile_id,seat_no,muted,updated_at').eq('room_id',room.id),new Promise(r=>setTimeout(()=>r({data:null}),6000))]);if(!data){renderSeats();return}seats=freshSeats(data||[]);seatHeartbeat();
+let seatsRefreshing=false,seatsRefreshQueued=false,seatsRefreshAt=0,lastReseatTry=0;async function refreshSeats(){if(!room||(typeof seatMoveBusy!=='undefined'&&seatMoveBusy))return;if(seatsRefreshing){if(Date.now()-seatsRefreshAt>8000){seatsRefreshing=false}else{seatsRefreshQueued=true;return}}seatsRefreshAt=Date.now();if(!db){profiles[me.id]=me;document.getElementById('roomMeta').textContent='ID: '+(roomDisplayId(room))+' · 👤 '+seats.length;renderSeats();return}seatsRefreshing=true;try{const {data}=await Promise.race([db.from('seats').select('id,room_id,profile_id,seat_no,muted,updated_at').eq('room_id',room.id),new Promise(r=>setTimeout(()=>r({data:null}),3500))]);if(!data){renderSeats();return}seats=freshSeats(data||[]);seatHeartbeat();if(typeof roomCacheSave==='function')roomCacheSave();
  const ids=[...new Set(seats.map(s=>s.profile_id))];const _gameOpen=typeof isGameOpen==='function'&&isGameOpen();
- if(ids.length&&!_gameOpen)fetchProfiles(ids).then(ch=>{if(ch&&room)renderSeats()});
+ if(ids.length&&!_gameOpen){const _missDp=ids.some(x=>!avatarOf(x,profiles[x])||!(profiles[x]&&profiles[x].name));const _forceDp=_missDp&&Date.now()-(refreshSeats._dpForceAt||0)>10000;if(_forceDp)refreshSeats._dpForceAt=Date.now();fetchProfiles(ids,_forceDp).then(ch=>{if(ch&&room)renderSeats()})}
  if(!_gameOpen)fetchRoomCovers([room]).then(ch=>{if(ch&&room)applyRoomTheme()});
  profiles[me.id]=Object.assign({},profiles[me.id]||{},me,{avatar:extra.avatar});const prevSeat=mySeat;mySeat=seats.find(s=>String(s.profile_id)===String(me.id))||null;
  if(mySeat&&Date.now()>muteSyncUntil&&!!mySeat.muted!==muted){muted=!!mySeat.muted;applyMuteState()}
@@ -4344,7 +4389,7 @@ let lastSeatHtml='',lastSeatSig='';function renderSeats(){if(typeof updateMagicB
  for(let i=0;i<=total;i++){const dispNo=i;const s=seats.find(x=>Number(x.seat_no)===i),p=s?profiles[s.profile_id]:null;
  const locked=(extra.lockedSeats[room.id]||[]).includes(i),c=palettes[i%palettes.length];const isMeSeat=!!(s&&me&&String(s.profile_id)===String(me.id));const _rawSkin=s?(isMeSeat?(extra.micSkin||''):((profileSnaps[s.profile_id]&&'micSkin' in profileSnaps[s.profile_id])?(profileSnaps[s.profile_id].micSkin||''):((p&&'micSkin' in p)?(p.micSkin||''):''))):'';const seatSkin=(_rawSkin==='fire'||!_rawSkin)?'teal':_rawSkin;const skinCls=s?(seatSkin&&seatSkin!=='none'?' mic-skin-'+seatSkin+(isMeSeat?' my-mic-skin':''):' no-mic-skin'):'';
  const seatStyle=`--seat-a:${c[0]};--seat-b:${c[1]};--seat-c:${c[2]};--seat-glow:${c[3]};--lvl:0`;
- h+=`<div class="seat ${i===0?'host':''} ${s?'occupied'+skinCls:'empty'} ${locked?'lockedseat':''} ${s&&s.muted?'mutedseat':''}" style="${seatStyle}" id="seat-${s?s.profile_id:''}" onclick="tapSeat(${dispNo})" onpointerdown="seatPressStart(event,${dispNo})" onpointerup="seatPressEnd()" onpointerleave="seatPressEnd()" onpointercancel="seatPressEnd()" oncontextmenu="return seatContextMenu(event,${dispNo})"><div class="avatarwrap"><span class="soundwaves"><i></i><i></i><i></i></span><span class="fireflames"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="soundbars"><b></b><b></b><b></b><b></b><b></b></span><span class="soundfloat">♪</span><span class="liveEmojiSlot" data-live-emoji="${s?s.profile_id:''}">${s?liveEmojiHtml(s.profile_id):''}</span><div class="avatar ${s&&avatarOf(s.profile_id,p)?'hasphoto':''}">${s&&avatarOf(s.profile_id,p)?`<span class="seatDpInit">${esc(((p&&p.name)||String(s.profile_id).slice(-1)||'?')[0].toUpperCase())}</span><img class="seatDp" src="${String(avatarOf(s.profile_id,p)).replace(/"/g,'&quot;')}" alt="" onerror="this.remove()">`:s?esc(((p&&p.name)||String(s.profile_id).slice(-1)||'?')[0].toUpperCase()):(locked?'<svg class="lockCentre" viewBox="0 0 24 24" aria-hidden="true"><path fill="#d7dde3" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9zm3 4a2 2 0 0 1 1 3.73V19a1 1 0 1 1-2 0v-1.27A2 2 0 0 1 12 14z"/></svg>':'<svg class="micglass" viewBox="0 0 24 24" aria-hidden="true"><path class="micbody" d="M12 2.8a3.2 3.2 0 0 1 3.2 3.2v5a3.2 3.2 0 0 1-6.4 0V6A3.2 3.2 0 0 1 12 2.8z"/><circle class="micdot" cx="12" cy="7" r="1"/><circle class="micdot" cx="12" cy="10" r="1"/><path class="micline" d="M5.4 11.2a6.6 6.6 0 0 0 13.2 0M12 17.8V21M8.6 21h6.8"/></svg>')}</div>${s&&s.muted?'<span class="muteBadge" title="Muted"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zm7 8h-2a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z"/><path stroke="#fff" stroke-width="2.4" stroke-linecap="round" d="M4 4l16 16"/></svg></span>':''}</div><small>${s?svipName(p?.name||('ID '+s.profile_id),s.profile_id)+(room&&String(s.profile_id)===String(room.owner_id)?' 👑':''):(i===0?'Host':'No.'+dispNo)}</small></div>`}
+ h+=`<div class="seat ${i===0?'host':''} ${s?'occupied'+skinCls:'empty'} ${locked?'lockedseat':''} ${s&&s.muted?'mutedseat':''}" style="${seatStyle}" id="seat-${s?s.profile_id:''}" onclick="tapSeat(${dispNo})" onpointerdown="seatPressStart(event,${dispNo})" onpointerup="seatPressEnd()" onpointerleave="seatPressEnd()" onpointercancel="seatPressEnd()" oncontextmenu="return seatContextMenu(event,${dispNo})"><div class="avatarwrap"><span class="soundwaves"><i></i><i></i><i></i></span><span class="fireflames"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="soundbars"><b></b><b></b><b></b><b></b><b></b></span><span class="soundfloat">♪</span><span class="liveEmojiSlot" data-live-emoji="${s?s.profile_id:''}">${s?liveEmojiHtml(s.profile_id):''}</span><div class="avatar ${s&&avatarOf(s.profile_id,p)?'hasphoto':''}">${s&&avatarOf(s.profile_id,p)?`<span class="seatDpInit">${esc(((p&&p.name)||String(s.profile_id).slice(-1)||'?')[0].toUpperCase())}</span><img class="seatDp" decoding="async" loading="eager" src="${String(avatarOf(s.profile_id,p)).replace(/"/g,'&quot;')}" alt="" onerror="this.remove()">`:s?esc(((p&&p.name)||String(s.profile_id).slice(-1)||'?')[0].toUpperCase()):(locked?'<svg class="lockCentre" viewBox="0 0 24 24" aria-hidden="true"><path fill="#d7dde3" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9zm3 4a2 2 0 0 1 1 3.73V19a1 1 0 1 1-2 0v-1.27A2 2 0 0 1 12 14z"/></svg>':'<svg class="micglass" viewBox="0 0 24 24" aria-hidden="true"><path class="micbody" d="M12 2.8a3.2 3.2 0 0 1 3.2 3.2v5a3.2 3.2 0 0 1-6.4 0V6A3.2 3.2 0 0 1 12 2.8z"/><circle class="micdot" cx="12" cy="7" r="1"/><circle class="micdot" cx="12" cy="10" r="1"/><path class="micline" d="M5.4 11.2a6.6 6.6 0 0 0 13.2 0M12 17.8V21M8.6 21h6.8"/></svg>')}</div>${s&&s.muted?'<span class="muteBadge" title="Muted"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zm7 8h-2a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z"/><path stroke="#fff" stroke-width="2.4" stroke-linecap="round" d="M4 4l16 16"/></svg></span>':''}</div><small>${s?svipName(p?.name||('ID '+s.profile_id),s.profile_id)+(room&&String(s.profile_id)===String(room.owner_id)?' 👑':''):(i===0?'Host':'No.'+dispNo)}</small></div>`}
  const box=document.getElementById('seats');if(h===lastSeatHtml&&box.children.length)return;lastSeatHtml=h;box.innerHTML=h;
  seats.forEach(x=>{if(Number(speakingLevels[x.profile_id]||0)>0.025)setSpeaking(x.profile_id,speakingLevels[x.profile_id])})}
 let seatMoveBusy=false,seatPressTimer=null,seatLongPressNo=null,seatLongPressAt=0;
@@ -4905,9 +4950,10 @@ function leaveSeatOnClose(){if(!db||!room||!me||!mySeat)return;const seatId=mySe
  try{let token=SUPABASE_ANON_KEY;try{const raw=JSON.parse(localStorage.getItem(SUPABASE_AUTH_KEY)||'null');token=(raw&&(raw.access_token||(raw.currentSession&&raw.currentSession.access_token)))||token}catch(e){}
   fetch(SUPABASE_URL+'/rest/v1/seats?id=eq.'+encodeURIComponent(seatId)+'&profile_id=eq.'+encodeURIComponent(profileId),{method:'DELETE',keepalive:true,headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+token,Prefer:'return=minimal'}}).catch(()=>{})}catch(e){}
  try{db.from('seats').delete().eq('id',seatId).eq('profile_id',profileId).then(()=>{},()=>{})}catch(e){}}
-async function leaveRoom(){closeKeepExit();if(room)saveChatCleared(room.id,lastMsg);chatGen++;wantSeatNo=null;roomPresence={};roomMinimized=false;updateRoomFloat();unsubscribeVoiceRealtime();timers.forEach(clearInterval);timers=[];
- if(mySeat)await db.from('seats').delete().eq('id',mySeat.id);
- mySeat=null;muted=false;stopVoice();room=null;roomMinimized=false;updateRoomFloat();document.getElementById('roomView').style.display='none';showPage('home');renderMe();loadRooms()}
+async function leaveRoom(silent){closeKeepExit();if(room)saveChatCleared(room.id,lastMsg);chatGen++;wantSeatNo=null;roomPresence={};roomMinimized=false;updateRoomFloat();unsubscribeVoiceRealtime();timers.forEach(clearInterval);timers=[];
+ const _oldSeat=mySeat;mySeat=null;muted=false;stopVoice();room=null;roomMinimized=false;updateRoomFloat();
+ if(_oldSeat&&db){try{db.from('seats').delete().eq('id',_oldSeat.id).then(()=>{},()=>{})}catch(e){}}
+ if(!silent){document.getElementById('roomView').style.display='none';showPage('home');renderMe();loadRooms()}}
 function leaveRoomSoft(){keepRoom('message')}
 function selectRoomTheme(el,val){document.querySelectorAll('.themeCard').forEach(c=>c.classList.toggle('on',c===el));const h=document.getElementById('rsTheme');if(h)h.value=val;if(room){extra.roomTheme=extra.roomTheme||{};extra.roomTheme[room.id]=val;applyRoomTheme()}}
 let roomThemeTab='Rooms',roomThemeBack='more';
@@ -9236,7 +9282,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-20-instant-entry-cache';
+const SH_BUILD='2026-12-20-room-entry-instant-dp-cache';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
