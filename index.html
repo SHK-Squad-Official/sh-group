@@ -855,14 +855,14 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 .giftPanel .giftTile small{color:#c7cedb;font-size:12px;margin-top:2px}
 .giftPanel .giftTile small i{font-style:normal;color:#ffc107}
 @keyframes giftGentle{from{transform:translateY(0)}to{transform:translateY(-3px)}}
-.giftBottom{display:flex;align-items:center;gap:10px;padding:10px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #ffffff14;flex:0 0 auto;background:#141922}
-.giftBal{display:flex;align-items:center;gap:6px;font-weight:800;font-size:15px;white-space:nowrap}
+.giftBottom{display:flex;align-items:center;gap:6px;padding:10px 10px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #ffffff14;flex:0 0 auto;background:#141922}
+.giftBal{display:flex;align-items:center;gap:5px;font-weight:800;font-size:clamp(11px,3.5vw,14px);white-space:nowrap;min-width:0}
 .giftBal .coinIc{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff59d,#ffc107 55%,#ff8f00);display:inline-flex;align-items:center;justify-content:center;font-size:12px;color:#b26a00}
-.giftRecharge{width:auto;margin:0;padding:4px 0;background:none;color:#00e5a0;font-size:15px;font-weight:800;white-space:nowrap}
+.giftRecharge{width:auto;margin:0;padding:4px 0;background:none;color:#00e5a0;font-size:clamp(12px,3.5vw,14px);font-weight:800;white-space:nowrap}
 .giftQty{display:flex;align-items:center;gap:2px;margin-left:auto;border:1.5px solid #00c896;border-radius:99px;padding:2px}
-.giftQty button{width:30px;height:32px;margin:0;padding:0;background:none;color:#fff;font-size:17px;font-weight:900}
-.giftQty b{min-width:30px;text-align:center;font-size:15px}
-.giftSend{width:auto;margin:0;background:linear-gradient(90deg,#00d68f,#00c896);color:#fff;border-radius:99px;padding:11px 26px;font-size:16px;font-weight:900;white-space:nowrap}
+.giftQty button{width:26px;height:32px;margin:0;padding:0;background:none;color:#fff;font-size:17px;font-weight:900}
+.giftQty b{min-width:24px;text-align:center;font-size:15px}
+.giftSend{width:auto;margin:0;background:linear-gradient(90deg,#00d68f,#00c896);color:#fff;border-radius:99px;padding:11px 19px;font-size:15px;font-weight:900;white-space:nowrap}
 @media(max-height:700px){.sheet:has(.giftPanel){height:64dvh;max-height:64dvh}.giftPanel .giftTile{min-height:94px}.giftPanel .giftTile span{font-size:40px}}
 
 /* Rocket launch: gift coins only, coin burst + coin rain */
@@ -3612,8 +3612,8 @@ function openGifts(tab){if(tab&&tab!==giftTab){giftTab=tab;giftSel=0}
  openModal(`<div class="giftPanel">
  <div class="giftTabs">${Object.keys(GIFT_TABS).map(t=>`<button class="${giftTab===t?'on':''}" onclick="openGifts('${t}')">${t}</button>`).join('')}<button class="giftClose" onclick="closeModal()" title="Close">✕</button></div>
  <div class="giftToRow"><label>To</label><select id="giftTo" onchange="setGiftRecipient(this.value)">${people.map(p=>`<option value="${p.id}" ${String(giftToId)===String(p.id)?'selected':''}>${esc(p.name)}</option>`).join('')||'<option value="">No one in the room</option>'}</select><button class="giftRecBtn" onclick="giftRecord()">Record</button></div>
- <div class="giftGrid">${items.map((g,i)=>`<div class="giftTile ${i===giftSel?'sel':''}" onclick="selectGift(${i})"><span>${g[0]}</span><b>${esc(g[1])}</b><small><i>●</i> ${fmt(g[2])}</small></div>`).join('')||'<p class="muted">No gifts in this tab.</p>'}</div>
- <div class="giftBottom"><span class="giftBal"><span class="coinIc">●</span>${fmt(me.coins)}</span><button class="giftRecharge" onclick="openWallet('coins')">Recharge&gt;</button><span class="giftQty"><button onclick="giftQtyStep(-1)">−</button><b id="giftQtyVal">${giftQty}</b><button onclick="giftQtyStep(1)">+</button></span><button class="giftSend" onclick="sendGift(giftSel)">Send</button></div>
+ <div class="giftGrid">${items.map((g,i)=>`<div class="giftTile ${i===giftSel?'sel':''}" onclick="selectGift(${i})"><span>${g[0]}</span><b>${esc(g[1])}</b><small><i>●</i> ${fmtFull(g[2])}</small></div>`).join('')||'<p class="muted">No gifts in this tab.</p>'}</div>
+ <div class="giftBottom"><span class="giftBal"><span class="coinIc">●</span>${fmtFull(me.coins)}</span><button class="giftRecharge" onclick="openWallet('coins')">Recharge&gt;</button><span class="giftQty"><button onclick="giftQtyStep(-1)">−</button><b id="giftQtyVal">${giftQty}</b><button onclick="giftQtyStep(1)">+</button></span><button class="giftSend" onclick="sendGift(giftSel)">Send</button></div>
  </div>`)}
 let giftAnimQueue=[],giftAnimBusy=false;
 function showGiftAnimation(g,qty,to,sender){if(!roomEffectOn('gift'))return;const _gi={g,qty,to,sender:sender||me.name};if(giftAnimQueue.length)giftAnimQueue=[_gi];else giftAnimQueue.push(_gi);if(giftAnimBusy)return;giftAnimBusy=true;
@@ -5805,7 +5805,7 @@ setInterval(()=>{if(document.hidden)return;const ev=eventList().filter(e=>e.live
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},4000);
-const SH_BUILD='2026-12-20-top-balance-full-rest-m';
+const SH_BUILD='2026-12-20-gift-panel-coin-full';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
