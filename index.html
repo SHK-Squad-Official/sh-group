@@ -8431,7 +8431,10 @@ function startAdminSync(){
    setTimeout(()=>{if(!document.hidden)syncMyProfileFromServer()},3000)}},45000)}
 // ####################################################################
 // VOICE FREEZE (2026-12-19 21:36, user nije voice fix chaise bole
-// ei ekbar-i bodlano holo): ekhon theke niche-r voice block
+// ei ekbar-i bodlano holo; 2026-12-20 21:36 user nije dure theke
+// porishkar shonar jonno mic sensitivity/gain bodlate bolay shudhu
+// mic capture/gain/level bodlano holo, signaling/seat order na):
+// ekhon theke niche-r voice block
 // (mic on/off, speaker, WebRTC offer/answer/ICE, signaling, audio
 // relay) PORIBORTON KORA JABE NA - kotha bola/shona kokhono bodlabe
 // na. Shudhu user nije voice bodlate bollei ei block-e haat deya jabe.
@@ -8439,6 +8442,7 @@ function startAdminSync(){
 // ===== Free WebRTC voice: seat = mic on, mute = no audio sent =====
 let audioCtx=null,voiceStatus={},peerMeta={},pendingIce={},levelTimers=[],muteSyncUntil=0,speakingLevels={},lastLevelSent=0,lastLevelState=false,peerBytes={},peerCand={},peerPath={};
 let voiceSession=Math.random().toString(36).slice(2)+Date.now().toString(36);
+let rawMicStream=null,micBoostNodes=null,micLevelPct=0;
 function newVoiceSession(){voiceSession=Math.random().toString(36).slice(2)+Date.now().toString(36)}
 function ensureAudioCtx(){try{if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
  if(audioCtx.state==='suspended')audioCtx.resume()}catch(e){}return audioCtx}
@@ -8449,7 +8453,7 @@ function playAllRemote(){try{if(window.SHNative&&SHNative.setLoudspeaker)SHNativ
 setInterval(()=>{if(room&&mySeat)playAllRemote()},2000);
 async function refreshPeerStats(){for(const [pid,pc] of Object.entries(peers)){try{const st=await pc.getStats();let bytes=0,path='';
  st.forEach(r=>{if(r.type==='inbound-rtp'&&(r.kind==='audio'||r.mediaType==='audio')){bytes+=Number(r.bytesReceived||0);
-   if(typeof r.audioLevel==='number')setSpeaking(pid,Math.min(1,r.audioLevel*4))}
+   if(typeof r.audioLevel==='number')setSpeaking(pid,Math.min(1,r.audioLevel*5))}
   if(r.type==='candidate-pair'&&(r.selected||r.nominated)&&r.state==='succeeded'){const lc=st.get(r.localCandidateId),rc=st.get(r.remoteCandidateId);
    path=((lc&&lc.candidateType)||'')+((rc&&rc.candidateType)?'→'+rc.candidateType:'')}});
  peerBytes[pid]=bytes;const mt=peerMeta[pid];if(mt&&bytes>(mt.lastBytes||0)){mt.lastBytes=bytes;mt.lastBytesAt=Date.now();if(bytes>0)voiceStatus[pid]='awaz connected ✅'}if(path)peerPath[pid]=path}catch(e){}}setVoiceNote()}
@@ -8459,44 +8463,74 @@ function updateVoiceButtons(){const m=document.getElementById('muteBtn');
  if(m)m.textContent=!mySeat&&!localStream?'🎙️ Mic (Seat e bosho)':muted?'🔇 Mic Off (Mute)':'🎙️ Mic On';
  const m2=document.getElementById('muteBtn2');if(m2){m2.textContent=muted?'🔇':'🎙️';m2.classList.toggle('muted',muted)}
  document.querySelectorAll('.speakerBtn').forEach(b=>b.textContent=speakerOn?'🔊':'🔇')}
-function applyMuteState(){if(localStream)localStream.getAudioTracks().forEach(t=>t.enabled=!muted);
+function applyMuteState(){if(rawMicStream)rawMicStream.getAudioTracks().forEach(t=>t.enabled=!muted);
+ if(localStream)localStream.getAudioTracks().forEach(t=>t.enabled=!muted);
  if(muted){setSpeaking(me.id,0);if(db&&room&&mySeat)seats.filter(x=>String(x.profile_id)!==String(me.id)).forEach(x=>signal(x.profile_id,'level',{level:0}))}
  updateVoiceButtons();setVoiceNote()}
 function setVoiceNote(){const el=document.getElementById('voiceNote');if(el){el.style.display='none';el.textContent=''}return}
+function stopMicBoost(){if(micBoostNodes){try{micBoostNodes.src.disconnect();micBoostNodes.hp.disconnect();
+  micBoostNodes.gain.disconnect();micBoostNodes.comp.disconnect();micBoostNodes.limiter.disconnect()}catch(e){}
+  micBoostNodes=null}
+ if(rawMicStream){rawMicStream.getTracks().forEach(t=>{try{t.stop()}catch(e){}});rawMicStream=null}}
+function buildMicBoost(raw){rawMicStream=raw;const ctx=ensureAudioCtx();if(!ctx)return raw;
+ try{stopMicBoost();rawMicStream=raw;
+  const src=ctx.createMediaStreamSource(raw),hp=ctx.createBiquadFilter(),gain=ctx.createGain(),
+   comp=ctx.createDynamicsCompressor(),limiter=ctx.createDynamicsCompressor(),
+   dest=ctx.createMediaStreamDestination();
+  hp.type='highpass';hp.frequency.value=70;hp.Q.value=.7;
+  gain.gain.value=1.8;
+  comp.threshold.value=-20;comp.knee.value=18;comp.ratio.value=4;
+  comp.attack.value=.003;comp.release.value=.25;
+  limiter.threshold.value=-3;limiter.knee.value=0;limiter.ratio.value=20;
+  limiter.attack.value=.001;limiter.release.value=.12;
+  src.connect(hp);hp.connect(gain);gain.connect(comp);comp.connect(limiter);limiter.connect(dest);
+  /* destination shudhu MediaStreamDestination: nijer awaz speaker-e
+     jabe na, tai feedback/echo hobe na. WebRTC + relay ei boosted
+     stream-i pabe. */
+  micBoostNodes={src,hp,gain,comp,limiter,dest};return dest.stream}
+ catch(e){rawMicStream=raw;micBoostNodes=null;return raw}}
 async function startMic(){ensureAudioCtx();
- if(localStream&&!micFallback&&localStream.getAudioTracks().some(t=>t.readyState==='live')){applyMuteState();try{startRelayCapture();ensureRelayChannel()}catch(e){}return true}
+ if(localStream&&!micFallback&&localStream.getAudioTracks().some(t=>t.readyState==='live')
+  &&(!rawMicStream||rawMicStream.getAudioTracks().some(t=>t.readyState==='live'))){applyMuteState();try{startRelayCapture();ensureRelayChannel()}catch(e){}return true}
  try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('no mic');
-  localStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+  const raw=await navigator.mediaDevices.getUserMedia({audio:{
+   echoCancellation:{ideal:true},noiseSuppression:{ideal:true},autoGainControl:{ideal:true},
+   channelCount:{ideal:1},sampleRate:{ideal:48000}}});
+  localStream=buildMicBoost(raw);
   micFallback=false;const _nt=localStream.getAudioTracks()[0];Object.values(peers).forEach(pc=>{const snd=pc.getSenders().find(x=>x.track&&x.track.kind==='audio');if(snd&&_nt)snd.replaceTrack(_nt).catch(()=>{})});
-  localStream.getAudioTracks().forEach(t=>{t.enabled=!muted;t.onended=()=>{voiceStatus={};setVoiceNote()}});
+  if(rawMicStream)rawMicStream.getAudioTracks().forEach(t=>{t.enabled=!muted;t.onended=()=>{voiceStatus={};setVoiceNote()}});
+  localStream.getAudioTracks().forEach(t=>{t.enabled=!muted});
   watchLevel(localStream,me.id);startRelayCapture();ensureRelayChannel();
   Object.values(peers).forEach(pc=>{try{ensureTracks(pc)}catch(e){}});
   applyMuteState();return true}
  catch(e){if(localStream&&micFallback){applyMuteState();return true}try{const ctx=ensureAudioCtx()||new (window.AudioContext||window.webkitAudioContext)();silentCtx=ctx;
    const dest=ctx.createMediaStreamDestination(),osc=ctx.createOscillator(),g=ctx.createGain();
    osc.frequency.value=440;g.gain.value=0;osc.connect(g);g.connect(dest);osc.start();
-   localStream=dest.stream;micFallback=true;
+   stopMicBoost();localStream=dest.stream;micFallback=true;
    localStream.getAudioTracks().forEach(t=>{t.enabled=!muted});
    Object.values(peers).forEach(pc=>{try{ensureTracks(pc)}catch(_){}});
    applyMuteState();return true}catch(_){localStream=null;updateVoiceButtons();setVoiceNote();return false}}}
 
 function setSpeaking(pid,level){const lvl=Math.max(0,Math.min(1,Number(level)||0));speakingLevels[pid]=lvl;
- const el=document.getElementById('seat-'+pid);if(!el){if(lvl>0.04&&room&&Date.now()-(window._seatMissAt||0)>1500){window._seatMissAt=Date.now();lastSeatSig='';if(typeof refreshSeats==='function')refreshSeats()}return}
+ const el=document.getElementById('seat-'+pid);if(!el){if(lvl>0.025&&room&&Date.now()-(window._seatMissAt||0)>1500){window._seatMissAt=Date.now();lastSeatSig='';if(typeof refreshSeats==='function')refreshSeats()}return}
  const seat=seats.find(x=>String(x.profile_id)===String(pid));
- const on=lvl>0.04&&!(seat&&seat.muted)&&!(String(pid)===String(me.id)&&muted);
+ const on=lvl>0.025&&!(seat&&seat.muted)&&!(String(pid)===String(me.id)&&muted);
  el.classList.toggle('speaking',on);el.style.setProperty('--lvl',on?lvl.toFixed(2):'0')}
 function broadcastLevel(level){if(!db||!room||!mySeat||muted)return;
- const on=level>0.04,now=Date.now();
+ const on=level>0.025,now=Date.now();
  if(now-lastLevelSent<4000&&on===lastLevelState)return;
  lastLevelSent=now;lastLevelState=on;
  seats.filter(x=>String(x.profile_id)!==String(me.id)).forEach(x=>signal(x.profile_id,'level',{level:on?Number(level.toFixed(2)):0}))}
 const watchedLevels=new Set();
-function watchLevel(stream,pid){const key=String(pid);if(watchedLevels.has(key))return;watchedLevels.add(key);try{const ctx=ensureAudioCtx();if(!ctx||!stream){watchedLevels.delete(key);return}
+function watchLevel(stream,pid){const key=String(pid)+':'+(stream&&stream.id||'');if(watchedLevels.has(key))return;watchedLevels.add(key);try{const ctx=ensureAudioCtx();if(!ctx||!stream){watchedLevels.delete(key);return}
  const src=ctx.createMediaStreamSource(stream),an=ctx.createAnalyser();an.fftSize=512;src.connect(an);/* analyser only: no ctx.destination, so own voice never plays locally */
  const buf=new Uint8Array(an.frequencyBinCount);
  const timer=setInterval(()=>{an.getByteTimeDomainData(buf);let sum=0;
   for(let i=0;i<buf.length;i++){const d=(buf[i]-128)/128;sum+=d*d}
-  const rms=Math.sqrt(sum/buf.length),level=Math.min(1,rms*5);
+  const rms=Math.sqrt(sum/buf.length),level=Math.min(1,rms*7);
+  if(String(pid)===String(me.id)){micLevelPct=muted?0:Math.round(level*100);
+   const _mb=document.getElementById('micLevelBar'),_mt=document.getElementById('micLevelText');
+   if(_mb)_mb.style.width=micLevelPct+'%';if(_mt)_mt.textContent=micLevelPct+'%'}
   setSpeaking(pid,level);
   if(String(pid)===String(me.id))broadcastLevel(muted?0:level)},140);
  levelTimers.push(timer)}catch(e){}}
@@ -8514,6 +8548,8 @@ function soundTest(){ensureAudioCtx();const vals=Object.entries(voiceStatus);
  openModal(`<h3>🔊 Sound Test</h3>
  <p class="muted">Mic: <b>${localStream?(muted?'Mute 🔇':'On 🎙️'):'On hoy ni'}</b> · Speaker: <b>${speakerOn?'On 🔊':'Off 🔇'}</b><br>
  Awaz connection: <b>${vals.length?vals.map(x=>'ID '+x[0]+' '+esc(x[1])).join(', '):'ekhono keu seat e nai'}</b></p>
+ <p class="muted" style="margin:8px 0 4px">🎙️ Mic level: <b id="micLevelText">${muted?0:micLevelPct}%</b></p>
+ <div style="height:12px;border-radius:8px;background:#e5e7eb;overflow:hidden;margin:0 0 10px"><div id="micLevelBar" style="height:100%;width:${muted?0:micLevelPct}%;border-radius:8px;background:linear-gradient(90deg,#14b8a6,#22c55e,#f59e0b);transition:width .12s"></div></div>
  <p class="muted">1. Speaker Test e beep shunle speaker thik.<br>2. Mic Test e kotha bolle seat er upor sound wave uthbe, nijer awaz speaker e shunba na.<br>3. MuMu hole MuMu Settings e Microphone/Speaker on, PC volume baraw.</p>
  <button onclick="beepTest()">🔊 Speaker Test (Beep)</button>
  <button class="alt" onclick="micTest()">🎙️ Mic Test</button>
@@ -8539,7 +8575,7 @@ function closePeer(pid){try{peers[pid]&&peers[pid].close()}catch(e){}
  const a=document.getElementById('audio-'+pid);if(a){a.srcObject=null;a.remove()}}
 function stopVoice(){stopRelay();Object.keys(peers).forEach(closePeer);voiceStatus={};peerMeta={};pendingIce={};peerBytes={},peerCand={};peerPath={};
  levelTimers.forEach(clearInterval);levelTimers=[];speakingLevels={};if(typeof watchedLevels!=='undefined')watchedLevels.clear();document.querySelectorAll('.seat.speaking').forEach(e=>e.classList.remove('speaking'));
- if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null}
+ if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null}stopMicBoost();micLevelPct=0;
  stopMicTest();const box=document.getElementById('audios');if(box)box.innerHTML='';
  updateVoiceButtons();setVoiceNote()}
 async function signal(to,type,data,session){if(!room||!me)return;
@@ -8779,7 +8815,8 @@ function startRelayCapture(){try{
     if(frac>=ratio){acc.push(accSum/Math.max(1,accN));accSum=0;accN=0;frac-=ratio}}
    while(acc.length>=1600){const chunk=acc.splice(0,1600);
     const bytes=new Uint8Array(1600);let peak=0;
-    for(let i=0;i<1600;i++){const v=Math.max(-1,Math.min(1,chunk[i]*1.15));
+    for(let i=0;i<1600;i++){let v=chunk[i];const av=Math.abs(v);
+     if(av>.85)v=Math.sign(v)*(.85+.15*Math.tanh((av-.85)/.15));
      if(Math.abs(v)>peak)peak=Math.abs(v);bytes[i]=muLawEncode(Math.round(v*32767))}
     let bin='';for(let i=0;i<bytes.length;i+=512)
      bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+512));
@@ -8795,7 +8832,7 @@ function playRelayChunk(p){try{
  /* sender muted hole capture dik thekei chunk ashe na; stale seats
     list diye ekhane awaz atkano jabe na */
  relayReceivedAt[p.f]=Date.now();relayCount[p.f]=(relayCount[p.f]||0)+1;
- setSpeaking(p.f,Math.min(1,(Number(p.l)||0)/70));
+ setSpeaking(p.f,Math.min(1,(Number(p.l)||0)/55));
  const meta=peerMeta[p.f],pc=peers[p.f];
  const webrtcAlive=pc&&(pc.connectionState==='connected'||pc.iceConnectionState==='connected')
   &&meta&&Date.now()-(meta.lastBytesAt||0)<2500&&(meta.lastBytes||0)>0;
@@ -8805,7 +8842,8 @@ function playRelayChunk(p){try{
  const ctx=ensureAudioCtx();if(!ctx)return;
  const bin=atob(p.d),n=bin.length;
  const buf=ctx.createBuffer(1,n,16000),ch=buf.getChannelData(0);
- for(let i=0;i<n;i++)ch[i]=muLawDecode(bin.charCodeAt(i))*1.3;
+ for(let i=0;i<n;i++){let v=muLawDecode(bin.charCodeAt(i))*1.25;const av=Math.abs(v);
+   if(av>.9)v=Math.sign(v)*(.9+.1*Math.tanh((av-.9)/.1));ch[i]=v}
  const st=relayPlay[p.f]||(relayPlay[p.f]={next:0,seq:0});
  const dur=n/16000,now=ctx.currentTime;
  if(!st.next||st.next<now+0.05||st.next>now+1.2||(p.s&&st.seq&&p.s<st.seq-50))
@@ -8823,7 +8861,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-20-greedy-compact-level130';
+const SH_BUILD='2026-12-20-mic-distance-gain';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
