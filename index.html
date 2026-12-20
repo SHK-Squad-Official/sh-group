@@ -200,7 +200,11 @@ body{background:linear-gradient(180deg,#a9f5df,#eafff6 300px,#fbfffd)}
 
 /* ===== Colorful main-app games (no white sheets) ===== */
 .sheet:has(.gameSheet){padding:0;background:transparent;box-shadow:none;overflow:visible}
-.sheet:has(.gameSheet)>button.alt:last-child{background:#2a1454;color:#ffe082;border:2px solid #ffd76a;margin-top:8px}
+.sheet:has(.gameSheet)>button.alt:last-child{display:none!important}
+.gameCloseX{position:absolute;top:7px;right:7px;z-index:30;width:36px;height:36px;flex:0 0 36px;margin:0;padding:0;border-radius:50%;background:radial-gradient(circle at 35% 28%,#ff8a80,#c62828 72%);border:2px solid #fff;color:#fff;font-size:17px;font-weight:1000;line-height:1;box-shadow:0 4px 12px #000a,inset 0 2px 5px #ffffff55;cursor:pointer;touch-action:manipulation}
+.gameSheet:has(.gameCloseX) .greedyTopBar,.gameSheet:has(.gameCloseX) .gameTitleRow{padding-right:42px}
+.gameSheet:has(.gameCloseX)>h3{padding:0 42px}
+.gameNotice{position:absolute;left:50%;top:52px;transform:translateX(-50%);z-index:31;width:max-content;max-width:92%;background:#12002fee;color:#ffe082;border:2px solid #ffd76a;border-radius:99px;padding:8px 14px;font-size:13px;font-weight:900;text-align:center;box-shadow:0 8px 24px #000a;pointer-events:none}
 .gameSheet{position:relative;color:#fff;border-radius:24px;padding:14px;overflow:hidden;border:3px solid #ffd76a;box-shadow:0 18px 50px #0009,inset 0 0 40px #ffffff22;font-family:system-ui}
 .gameSheet:before{content:"✦ ✧ ★ ✦ ✧ ★";position:absolute;top:6px;left:0;right:0;text-align:center;color:#ffe08299;letter-spacing:14px;pointer-events:none}
 .gameSheet h3{margin:4px 0 8px;text-align:center;font-size:24px;text-shadow:0 3px 0 #0006,0 0 18px #ffd76a}
@@ -2242,7 +2246,7 @@ document.addEventListener('visibilitychange',function(){document.body&&document.
 </section>
 
 <div id="restoringLogin" aria-live="polite"><div class="box"><div class="spin">🎙️</div><b>Signing in with Previous Gmail…</b><p>Please wait, restoring your old ID and profile.</p></div></div>
-<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet" id="sheet"></div></div><div id="magicBallPage" role="dialog" aria-label="Magic Ball"></div><div id="seatSheetWrap" onclick="if(event.target===this)closeSeatSheet()"><div id="seatSheet"></div></div>
+<div class="modal" id="modal" onclick="modalBackdropTap(event)"><div class="sheet" id="sheet"></div></div><div id="magicBallPage" role="dialog" aria-label="Magic Ball"></div><div id="seatSheetWrap" onclick="if(event.target===this)closeSeatSheet()"><div id="seatSheet"></div></div>
 <div id="effect" onclick="this.style.display='none'"></div>
 <div id="roomFloat" role="button" tabindex="0" aria-label="Back to Room" title="Tap: back to room · Drag: move anywhere">🎙️</div>
 <div id="keepExitWrap" role="dialog" aria-label="Keep or Exit" onclick="if(event.target===this)closeKeepExit()"><div class="keepExitCol"><button class="keepExitBtn" onclick="chooseKeepRoom()" aria-label="Keep"><span class="keCircle"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M6.5 9.5 12 4l5.5 5.5"/><path d="M6 19.5h12"/></svg></span><span class="keLabel">Keep</span></button><button class="keepExitBtn" onclick="chooseExitRoom()" aria-label="Exit"><span class="keCircle"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 3.5v8"/><path d="M6.6 6.8a8 8 0 1 0 10.8 0"/></svg></span><span class="keLabel">Exit</span></button></div></div>
@@ -2284,7 +2288,13 @@ function seedLocal(){ownRoom={id:1,owner_id:me.id,name:me.name+"'s Room",announc
  allRooms=[ownRoom,{id:2,owner_id:2,name:'fsfs',announcement:'Hangout'},{id:3,owner_id:3,name:'dg',announcement:'Hangout'},{id:4,owner_id:4,name:'Music Room',announcement:'Music and hangout'},{id:5,owner_id:5,name:'Games Room',announcement:'Let\'s play Greedy'}];
  roomHosts={[me.id]:me.name,2:'fsfsd',3:'Sakib Hasan',4:'Music Host',5:'Game Host'};roomCounts={1:1,2:1,3:1,4:8,5:6}}
 function localLogin(name,email){setLoginProvider('gmail');me={id:1,name:name||'Shakib',email:email,coins:500000};seedLocal();afterLogin();toast('Local test login')}
-function saveExtra(){localStorage.setItem('shg_extra',JSON.stringify(extra))}
+function saveExtra(){try{localStorage.setItem('shg_extra',JSON.stringify(extra));return true}catch(e){
+ /* Storage full hole cup/gift jeno atke na jay: contrib-er boro
+    avatar data bad diye abar try, tao na hole purono contrib komiye. */
+ try{(extra.contrib||[]).forEach(c=>{if(c&&c.avatar&&String(c.avatar).length>2000)c.avatar=''});
+  localStorage.setItem('shg_extra',JSON.stringify(extra));return true}catch(e2){}
+ try{extra.contrib=(extra.contrib||[]).slice(-200);
+  localStorage.setItem('shg_extra',JSON.stringify(extra));return true}catch(e3){return false}}}
 let loginProvider=localStorage.getItem('shg_login_provider')||'';
 function setLoginProvider(p){loginProvider=p||'';if(p)localStorage.setItem('shg_login_provider',p);else localStorage.removeItem('shg_login_provider')}
 function rememberedAccounts(){try{const a=JSON.parse(localStorage.getItem('shg_remembered_accounts')||'[]');return Array.isArray(a)?a.filter(x=>x&&x.email):[]}catch(e){return[]}}
@@ -3267,7 +3277,9 @@ function seatProfile(s){const p=profiles[s.profile_id]||{name:'ID '+s.profile_id
  ${mine?'<button class="danger" onclick="leaveSeat()">Leave the seat</button>':`<button class="alt" onclick="privateChat('${esc(p.name)} (ID ${100000+Number(s.profile_id)})')">Message</button>`}</div>
  ${mine?'':`<div class="row">${followBtnHtml(s.profile_id,p.name)}</div>`}
  ${adminBtns}</div>`)}
-async function leaveSeat(){wantSeatNo=null;if(mySeat&&db)await db.from('seats').delete().eq('id',mySeat.id);if(!db)seats=seats.filter(x=>x.profile_id!==me.id);mySeat=null;muted=false;stopVoice();closeModal();refreshSeats()}
+async function leaveSeat(){wantSeatNo=null;if(mySeat&&db)await db.from('seats').delete().eq('id',mySeat.id);if(!db)seats=seats.filter(x=>x.profile_id!==me.id);mySeat=null;muted=false;stopVoice();
+ if(!(typeof isGameOpen==='function'&&isGameOpen()))closeModal(); /* game-e thakle seat theke namaleo game cholbe */
+ refreshSeats()}
 function followUser(name,btn){const m=String(name).match(/\(ID (\d+)\)$/);
  if(m)return toggleFollow(Number(m[1])-100000,String(name).replace(/\s*\(ID \d+\)$/,''),btn);
  const known=Object.values(profiles).find(p=>p&&p.name===name);
@@ -3352,7 +3364,13 @@ async function clearRoomChat(){if(!room)return;const rid=room.id;chatGen++;let t
  if(room&&String(room.id)===String(rid)){lastMsg=Math.max(lastMsg,through);const c=document.getElementById('chat');if(c){c.innerHTML='<div class="msg sys">🧹 Chat cleared</div>';c.scrollTop=c.scrollHeight}}
  closeModal()}
 async function loadChat(){if(!room||!db)return;const rid=room.id,gen=chatGen;if(typeof fetchRoomAdmins==='function'){try{const _ach=await fetchRoomAdmins(false);if(_ach&&room&&String(room.id)===String(rid)&&typeof renderSeats==='function')renderSeats()}catch(e){}}if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;if(typeof fetchSeatLocks==='function')fetchSeatLocks(false).catch(()=>{});await initChatBaseline(rid);if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;const {data}=await db.from('messages').select('*').eq('room_id',rid).gt('id',Math.max(lastMsg,chatClearedThrough(rid))).order('id').limit(60);if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;await fetchProfiles((data||[]).map(m=>m.profile_id).filter(Boolean));if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;
- const _chatBox=document.getElementById('chat'),_stick=chatNearBottom(_chatBox);for(const m of (data||[])){lastMsg=Math.max(lastMsg,m.id);if(m.name==='__SH_EMOJI__'){try{const ev=JSON.parse(m.text);if(String(m.profile_id)!==String(me.id))showLiveEmoji(m.profile_id,ev.emoji,ev.at)}catch(e){}continue}if(m.name==='__SH_GIFT__'){try{const gv=JSON.parse(m.text);if(typeof recordGiftEvent==='function')recordGiftEvent(gv,m);if(String(m.profile_id)!==String(me.id)&&Date.now()-(gv.at||0)<30000&&typeof showGiftAnimation==='function')showGiftAnimation([gv.icon,gv.name,gv.price],gv.qty||1,gv.to||'All',gv.sender||'SH User')}catch(e){}continue}if(m.name==='__SH_SEATDOWN__'){try{const ev=JSON.parse(m.text);if(moderationSenderOk(m.profile_id,ev.pid)){if(me&&String(ev.pid)===String(me.id)){wantSeatNo=null;await leaveSeat();toast('⬇ You were removed from the seat by '+(String(m.profile_id)===String(room.owner_id)?'the room owner':'a Room Admin')+'. You can sit again on a free seat.')}else refreshSeats()}}catch(e){}continue}if(m.name==='__SH_KICK__'){try{const ev=JSON.parse(m.text);const _senderOk=ev.blocked||!ev.until?String(m.profile_id)===String(room.owner_id):moderationSenderOk(m.profile_id,ev.pid);if(_senderOk&&me&&String(ev.pid)===String(me.id)&&String(m.profile_id)!==String(me.id)){extra.kicked=extra.kicked||{};if(ev.until&&ev.until>Date.now()){extra.kicked[rid]=ev.until;saveExtra();toast(ev.blocked?'You are blocked from this room.':'You were removed from this room. You can join again later.');leaveRoom()}else{delete extra.kicked[rid];saveExtra()}}}catch(e){}continue}if(m.name==='__SH_ROOMADMIN__'){try{const ev=JSON.parse(m.text);if(room&&String(m.profile_id)===String(room.owner_id)&&typeof applyRoomAdminEvent==='function'){const _ch=applyRoomAdminEvent(rid,ev);if(_ch&&me&&String(ev.pid)===String(me.id))toast(ev.on?'🛡️ You are now Room Admin — permanent until the owner removes you.':'Room Admin removed by the owner.')}}catch(e){}continue}if(m.name==='__SH_SEATLOCK__'){try{const ev=JSON.parse(m.text);if(room&&(String(m.profile_id)===String(room.owner_id)||roomAdminIds().map(String).includes(String(m.profile_id))))applySeatLockEvent(rid,ev)}catch(e){}continue}if(m.name==='__SH_PHOTO__'){try{const pv=JSON.parse(m.text);if(pv&&typeof pv.img==='string'&&pv.img.startsWith('data:image/')&&pv.img.length<500000){if(me&&String(m.profile_id)===String(me.id)){const _pp=document.querySelector('#chat .msg.pending[data-pending-photo="'+String(pv.at||'')+'"]');if(_pp){_pp.classList.remove('pending');_pp.removeAttribute('data-pending-photo');const _sd=_pp.querySelector('.sending');if(_sd)_sd.remove();continue}}const cp2=profiles[m.profile_id],cn2=(cp2&&cp2.name)||pv.sender||'SH User';const d2=document.createElement('div');d2.className='msg photomsg';d2.innerHTML=chatPhotoHtml(m.profile_id,cn2,avatarOf(m.profile_id,cp2),pv.img,pv.cap||'');const c2=document.getElementById('chat');c2.appendChild(d2);while(c2.children.length>80)c2.firstElementChild.remove()}}catch(e){}continue}if(String(m.name||'').startsWith('__SH_'))continue;if(me&&String(m.profile_id)===String(me.id)){const _pend=document.querySelector('#chat .msg.pending[data-pending-text="'+encodeURIComponent(String(m.text))+'"]');if(_pend){_pend.classList.remove('pending');_pend.removeAttribute('data-pending-text');const _sd=_pend.querySelector('.sending');if(_sd)_sd.remove();continue}}const d=document.createElement('div');
+ const _chatBox=document.getElementById('chat'),_stick=chatNearBottom(_chatBox);for(const m of (data||[])){lastMsg=Math.max(lastMsg,m.id);if(m.name==='__SH_EMOJI__'){try{const ev=JSON.parse(m.text);if(String(m.profile_id)!==String(me.id))showLiveEmoji(m.profile_id,ev.emoji,ev.at)}catch(e){}continue}if(m.name==='__SH_GIFT__'){try{const gv=JSON.parse(m.text);if(typeof recordGiftEvent==='function')recordGiftEvent(gv,m);if(String(m.profile_id)!==String(me.id)&&Date.now()-(gv.at||0)<30000&&typeof showGiftAnimation==='function'&&!(typeof isGameOpen==='function'&&isGameOpen()))showGiftAnimation([gv.icon,gv.name,gv.price],gv.qty||1,gv.to||'All',gv.sender||'SH User')}catch(e){}continue}if(m.name==='__SH_SEATDOWN__'){try{const ev=JSON.parse(m.text);if(moderationSenderOk(m.profile_id,ev.pid)){if(me&&String(ev.pid)===String(me.id)){wantSeatNo=null;await leaveSeat();
+     const _sdMsg='⬇ You were removed from the seat by '+(String(m.profile_id)===String(room.owner_id)?'the room owner':'a Room Admin')+'. You can sit again on a free seat.';
+     if(typeof isGameOpen==='function'&&isGameOpen())gameNotice(_sdMsg);else toast(_sdMsg)}else refreshSeats()}}catch(e){}continue}if(m.name==='__SH_KICK__'){try{const ev=JSON.parse(m.text);const _senderOk=ev.blocked||!ev.until?String(m.profile_id)===String(room.owner_id):moderationSenderOk(m.profile_id,ev.pid);if(_senderOk&&me&&String(ev.pid)===String(me.id)&&String(m.profile_id)!==String(me.id)){extra.kicked=extra.kicked||{};if(ev.until&&ev.until>Date.now()){
+     if(typeof isGameOpen==='function'&&isGameOpen()){/* game-e thaka obosthay keu game theke ber korte parbe na: kick game sesh hole lagbe */
+      pendingKickAfterGame={rid,until:ev.until,blocked:!!ev.blocked};
+      gameNotice('🚫 You were removed from this room — finish the game and tap X to leave')}
+     else{extra.kicked[rid]=ev.until;saveExtra();toast(ev.blocked?'You are blocked from this room.':'You were removed from this room. You can join again later.');leaveRoom()}}else{delete extra.kicked[rid];saveExtra()}}}catch(e){}continue}if(m.name==='__SH_ROOMADMIN__'){try{const ev=JSON.parse(m.text);if(room&&String(m.profile_id)===String(room.owner_id)&&typeof applyRoomAdminEvent==='function'){const _ch=applyRoomAdminEvent(rid,ev);if(_ch&&me&&String(ev.pid)===String(me.id))toast(ev.on?'🛡️ You are now Room Admin — permanent until the owner removes you.':'Room Admin removed by the owner.')}}catch(e){}continue}if(m.name==='__SH_SEATLOCK__'){try{const ev=JSON.parse(m.text);if(room&&(String(m.profile_id)===String(room.owner_id)||roomAdminIds().map(String).includes(String(m.profile_id))))applySeatLockEvent(rid,ev)}catch(e){}continue}if(m.name==='__SH_PHOTO__'){try{const pv=JSON.parse(m.text);if(pv&&typeof pv.img==='string'&&pv.img.startsWith('data:image/')&&pv.img.length<500000){if(me&&String(m.profile_id)===String(me.id)){const _pp=document.querySelector('#chat .msg.pending[data-pending-photo="'+String(pv.at||'')+'"]');if(_pp){_pp.classList.remove('pending');_pp.removeAttribute('data-pending-photo');const _sd=_pp.querySelector('.sending');if(_sd)_sd.remove();continue}}const cp2=profiles[m.profile_id],cn2=(cp2&&cp2.name)||pv.sender||'SH User';const d2=document.createElement('div');d2.className='msg photomsg';d2.innerHTML=chatPhotoHtml(m.profile_id,cn2,avatarOf(m.profile_id,cp2),pv.img,pv.cap||'');const c2=document.getElementById('chat');c2.appendChild(d2);while(c2.children.length>80)c2.firstElementChild.remove()}}catch(e){}continue}if(String(m.name||'').startsWith('__SH_'))continue;if(me&&String(m.profile_id)===String(me.id)){const _pend=document.querySelector('#chat .msg.pending[data-pending-text="'+encodeURIComponent(String(m.text))+'"]');if(_pend){_pend.classList.remove('pending');_pend.removeAttribute('data-pending-text');const _sd=_pend.querySelector('.sending');if(_sd)_sd.remove();continue}}const d=document.createElement('div');
  d.className='msg'+(/gift|Lucky Bag|🚀/.test(m.text)?' giftmsg':'');
  const cp=profiles[m.profile_id],cname=(cp&&cp.name)||m.name;const av=avatarOf(m.profile_id,cp);d.innerHTML=chatPersonHtml(m.profile_id,cname,av)+`<span class="chatText">${esc(m.text)}</span>`;const c=document.getElementById('chat');c.appendChild(d);while(c.children.length>80)c.firstElementChild.remove()}if(_stick)chatScrollBottom(true)}
 async function roomSay(text){if(!room)return;const c=document.getElementById('chat');let pend=null;
@@ -3725,7 +3743,8 @@ function addContrib(amount,label,meta){meta=meta||{};extra.contrib=extra.contrib
  if((meta.kind&&meta.kind!=='gift')||label==='Lucky Bag'||String(label||'').startsWith('Game'))return false;
  const senderId=meta.senderId!=null?meta.senderId:(me?me.id:null);
  const senderName=(meta.name&&String(meta.name).trim()&&meta.name!=='SH User')?meta.name:contribSenderName({senderId,name:meta.name});
- const senderAvatar=meta.avatar||(me&&String(senderId)===String(me.id)?(extra.avatar||''):contribSenderAvatar({senderId}));
+ let senderAvatar=meta.avatar||(me&&String(senderId)===String(me.id)?(extra.avatar||''):contribSenderAvatar({senderId}));
+ if(senderAvatar&&String(senderAvatar).length>2000)senderAvatar=''; /* boro DP data cup-e rakhle storage full hoye cup atke jay; DP profile theke asbe */
  if(meta.giftId){const old=extra.contrib.find(c=>c.giftId===meta.giftId);
   if(old){let fixed=false;
    if(senderId!=null&&String(old.senderId)!==String(senderId)){old.senderId=senderId;fixed=true}
@@ -4076,6 +4095,39 @@ function rocketXpWallet(){extra.rocketXpWallets=extra.rocketXpWallets&&typeof ex
 function rocketLevelInfo(){const xp=rocketXpWallet().xp;let lv=1;while(xp>=levelNeed(lv+1))lv++;
  const cur=levelNeed(lv),next=levelNeed(lv+1);extra.level=lv;
  return{xp,level:lv,cur,next,left:next-xp,pct:Math.min(100,Math.round((xp-cur)/(next-cur)*100))}}
+/* Gift EXP: JE KONO room-e gift korlei count hobe. Proti purno
+   50,000 gift coin-e +100 EXP (prothom 50K-tei Lv.2 level up).
+   Chhoto gift jog hoye 50K holeo EXP pabe. XP/level permanent,
+   ek gift-e ekbar-i (dedupe). Update-er ager purono gift replay-e
+   EXP asbe na, na hole level absurd hoye jeto. */
+const GIFT_EXP_PER=50000,GIFT_EXP_GAIN=100;
+function awardGiftXp(gv){if(!gv||!me)return 0;
+ const senderId=gv.senderId!=null?gv.senderId:null;
+ if(senderId==null||String(senderId)!==String(me.id))return 0;
+ const total=Math.floor(Number(gv.total)||(Number(gv.price)||0)*(Number(gv.qty)||1));
+ if(total<=0)return 0;
+ const w=rocketXpWallet();
+ w.giftSeen=Array.isArray(w.giftSeen)?w.giftSeen:[];
+ w.giftCoins=Math.max(0,Number(w.giftCoins)||0);
+ if(!w.giftExpSince){w.giftExpSince=Date.now();saveExtra()}
+ const giftId=gv.giftId||null;
+ if(giftId&&w.giftSeen.includes(giftId))return 0;
+ if(giftId){w.giftSeen.push(giftId);w.giftSeen=w.giftSeen.slice(-2000)}
+ const at=Number(gv.at)||Date.now();
+ if(at<w.giftExpSince-120000){saveExtra();return 0} /* purono gift, retroactive EXP na */
+ const beforeCoin=w.giftCoins,afterCoin=beforeCoin+total;
+ w.giftCoins=afterCoin;
+ const blocks=Math.floor(afterCoin/GIFT_EXP_PER)-Math.floor(beforeCoin/GIFT_EXP_PER);
+ if(blocks<=0){saveExtra();return 0}
+ const before=rocketLevelInfo().level,gain=blocks*GIFT_EXP_GAIN;
+ w.xp=(Number(w.xp)||0)+gain;extra.rocketXp=w.xp;extra.rocketXpSeen=w.seen;
+ const info=rocketLevelInfo();extra.level=info.level;saveExtra();
+ const msg='🎁 Gift EXP +'+fmt(gain)+' · Total '+fmt(info.xp)+' XP · Lv.'+info.level+(info.level>before?' · 🎉 LEVEL UP!':'');
+ if(typeof queueGrant==='function')queueGrant('⭐',msg,'Gift in any room: every 50,000 gift coins = +100 EXP · Gift total counted: 🪙 '+fmt(afterCoin));
+ else toast(msg);
+ if(typeof publishMyProfile==='function'){try{const pr=publishMyProfile(true);if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}
+ if(typeof renderMe==='function')renderMe();
+ return gain}
 function awardRocketXp(key,tier,rank){if(!key||!me)return 0;const w=rocketXpWallet();
  if(w.seen.includes(key))return 0;w.seen.push(key);w.seen=w.seen.slice(-300);
  const before=rocketLevelInfo().level,gain=ROCKET_XP[Math.max(1,Math.min(5,Number(tier)||1))-1];
@@ -4161,7 +4213,9 @@ async function claimRocket(key){if(!room)return toast('Please enter a room first
  }catch(e){toast('Claim failed, please tap the Claim button again.')}
  finally{rocketClaiming.delete(claim.key);renderRocketClaimPill()}}
 let bannerRoom=null,bannerMeta=null,bannerUntil=0;
-function showBanner(text,rid,seconds,meta){if(meta&&!roomEffectOn('rocket'))return;if(!meta&&String(text).includes('Lucky Bag')&&!roomEffectOn('lucky'))return;if(!meta&&!String(text).includes('Lucky Bag')&&!roomEffectOn('popup'))return;bannerRoom=rid;bannerMeta=meta||null;
+function showBanner(text,rid,seconds,meta){
+ if(typeof isGameOpen==='function'&&isGameOpen())return; /* game-e thakle Go/banner game theke ber korbe na */
+ if(meta&&!roomEffectOn('rocket'))return;if(!meta&&String(text).includes('Lucky Bag')&&!roomEffectOn('lucky'))return;if(!meta&&!String(text).includes('Lucky Bag')&&!roomEffectOn('popup'))return;bannerRoom=rid;bannerMeta=meta||null;
  const secs=Number(seconds)||12;bannerUntil=Date.now()+secs*1000;
  const b=document.getElementById('globalBanner');document.getElementById('bannerText').innerHTML=text;b.style.display='flex';
  b.classList.toggle('rocketGo',!!meta);
@@ -4180,9 +4234,41 @@ async function bannerGo(){const rid=bannerRoom;hideBanner();if(!rid)return;
 </script>
 <script>
 // ===== Coins / Gifts / Lucky Bag =====
-function openModal(html){if(String(html).includes('gameSheet')){const _t=document.getElementById('toast');if(_t)_t.style.display='none';clearTimeout(toastTimer)}document.getElementById('sheet').innerHTML=html+'<button class="alt" onclick="closeModal()">Close</button>';document.getElementById('modal').style.display='flex';const homeHeader=document.getElementById('homeHeader');if(homeHeader)homeHeader.style.display='none'}
-function closeModal(){if(typeof contribModalTab!=='undefined')contribModalTab=null;const _sh=document.getElementById('sheet');if(_sh){delete _sh.dataset.contrib;delete _sh.dataset.fam;delete _sh.dataset.invite}if(typeof clearGameTimer==='function')clearGameTimer();document.getElementById('modal').style.display='none';const homeHeader=document.getElementById('homeHeader');if(homeHeader)homeHeader.style.display=document.body.classList.contains('page-home')&&!document.body.classList.contains('login-mode')?'':'none'}
-async function spend(amount){if(me.coins<amount){toast('Not enough coins. Please recharge from Wallet.');if(typeof openWallet==='function')openWallet('coins');return false}
+/* Game guard: game khola thakle backdrop tap / banner / seat-down /
+   coin kom — kichui game theke ber kore dibe na. Shudhu uporer dan
+   pasher X ba phone-er Back chaplei room-e fira jabe. */
+function isGameOpen(){const md=document.getElementById('modal');
+ return !!(md&&md.style.display==='flex'&&md.querySelector('.gameSheet'))}
+function gameNotice(msg){const gs=document.querySelector('#modal .gameSheet');if(!gs){toast(msg);return}
+ let n=gs.querySelector('.gameNotice');if(!n){n=document.createElement('div');n.className='gameNotice';gs.appendChild(n)}
+ n.textContent=msg;clearTimeout(n._t);n._t=setTimeout(()=>{if(n)n.remove()},3400)}
+function modalBackdropTap(e){if(e.target!==e.currentTarget)return;
+ if(isGameOpen())return; /* game-e thakle bahire tap-e ber hobe na */
+ closeModal()}
+let pendingKickAfterGame=null;
+function applyPendingKickAfterGame(){const pk=pendingKickAfterGame;
+ if(pk&&typeof isGameOpen==='function'&&isGameOpen())return; /* abar game khulle pending thakbe */
+ pendingKickAfterGame=null;
+ if(!pk||!room||String(room.id)!==String(pk.rid))return;
+ extra.kicked=extra.kicked||{};extra.kicked[pk.rid]=pk.until;saveExtra();
+ toast(pk.blocked?'You are blocked from this room.':'You were removed from this room. You can join again later.');
+ leaveRoom()}
+function openModal(html){html=String(html);
+ if(html.includes('gameSheet')){const _t=document.getElementById('toast');if(_t)_t.style.display='none';clearTimeout(toastTimer);
+  /* Sob game-er upore dan pashe X — click korlei room-e fira.
+     Jekhane age thekei X ache (777/Crazy/Crash) sekhane duplicate na. */
+  if(!html.includes('title="Close"')&&!html.includes('>✕</button>'))
+   html=html.replace(/<div class="gameSheet[^"]*"[^>]*>/,m=>m+'<button class="gameCloseX" onclick="closeModal()" title="Close" aria-label="Close game, back to room">✕</button>')}
+ document.getElementById('sheet').innerHTML=html+'<button class="alt" onclick="closeModal()">Close</button>';document.getElementById('modal').style.display='flex';const homeHeader=document.getElementById('homeHeader');if(homeHeader)homeHeader.style.display='none'}
+function closeModal(){const wasGame=isGameOpen();
+ if(typeof contribModalTab!=='undefined')contribModalTab=null;const _sh=document.getElementById('sheet');if(_sh){delete _sh.dataset.contrib;delete _sh.dataset.fam;delete _sh.dataset.invite}if(typeof clearGameTimer==='function')clearGameTimer();document.getElementById('modal').style.display='none';const homeHeader=document.getElementById('homeHeader');if(homeHeader)homeHeader.style.display=document.body.classList.contains('page-home')&&!document.body.classList.contains('login-mode')?'':'none';
+ if(wasGame||pendingKickAfterGame){/* game sesh: atke thaka banner/kick ekhon asbe */
+  setTimeout(()=>{if(typeof isGameOpen==='function'&&isGameOpen())return;
+   if(typeof showNextGrant==='function')showNextGrant();
+   if(pendingKickAfterGame)applyPendingKickAfterGame()},350)}}
+async function spend(amount){if(me.coins<amount){
+  if(typeof isGameOpen==='function'&&isGameOpen()){gameNotice('🪙 Not enough coins — tap X, go back to the room and recharge from Wallet');return false}
+  toast('Not enough coins. Please recharge from Wallet.');if(typeof openWallet==='function')openWallet('coins');return false}
  me.coins-=amount;saveMe();syncCoins();toast('−🪙 '+fmt(amount));return true}
 function gameDayStamp(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function ensureGameWinDay(){const today=gameDayStamp();
@@ -4267,6 +4353,7 @@ function recordGiftEvent(gv,m){if(!gv||!me)return false;
  const senderId=gv.senderId||(m&&m.profile_id);
  const roomId=gv.roomId||(m&&m.room_id);
  let changed=false;
+ if(typeof awardGiftXp==='function')awardGiftXp(Object.assign({},gv,{senderId,giftId})); /* any room gift EXP, sender holei */
  if(roomId&&typeof addContrib==='function'){
   changed=addContrib(total,gv.name||'Gift',{giftId,roomId,name:gv.sender||'',avatar:gv.senderAvatar||'',senderId,toId:gv.toId||null,at:gv.at||Date.now()})||changed;
   if(Date.now()-(gv.at||0)<120000)addRocketGift(total,roomId,giftId,gv);
@@ -4289,7 +4376,27 @@ async function fetchRoomContrib(rid){if(!db||!rid)return false;let changed=false
    if(recordGiftEvent(gv,m))changed=true}catch(e){}})}catch(e){}
  if(senderIds.length&&typeof fetchProfiles==='function'){try{if(await fetchProfiles(senderIds,true))changed=true}catch(e){}}
  if(changed){updateContribLabel();refreshContributionModal();if(room&&String(room.id)===String(rid))renderRocket()}return changed}
-let giftPolling=false;
+let giftPolling=false,lastGiftMsgId=0,roomGiftPolling=false;
+/* Room-e gift korlei sathe sathe cup-e jog: room-er gift event
+   alada kore druto check hoy (voice/room timer-e hat na). Sender-er
+   cup sendGift-ei sathe sathe jog hoy, onnoder ekhane ~0.7s-e asbe. */
+async function pollRoomGiftsFast(){if(roomGiftPolling||!db||!me||!room||document.hidden)return;
+ const rid=room.id;roomGiftPolling=true;
+ try{let q=db.from('messages').select('id,room_id,profile_id,text').eq('name','__SH_GIFT__').eq('room_id',rid);
+  q=lastGiftMsgId?q.gt('id',lastGiftMsgId).order('id',{ascending:true}).limit(50)
+                 :q.order('id',{ascending:false}).limit(50);
+  const r=await q;const rows=(r.data||[]).slice();
+  if(!lastGiftMsgId)rows.reverse();
+  let changed=false;
+  rows.forEach(m=>{lastGiftMsgId=Math.max(lastGiftMsgId,Number(m.id)||0);
+   try{const gv=JSON.parse(m.text);
+    if(recordGiftEvent(gv,m))changed=true;
+    if(String(m.profile_id)!==String(me.id)&&Date.now()-(gv.at||0)<30000&&typeof showGiftAnimation==='function'&&!(typeof isGameOpen==='function'&&isGameOpen()))
+     showGiftAnimation([gv.icon,gv.name,gv.price],gv.qty||1,gv.to||'All',gv.sender||'SH User')}catch(e){}});
+  if(changed){updateContribLabel();refreshContributionModal();
+   if(room&&String(room.id)===String(rid))renderRocket()}}catch(e){}
+ roomGiftPolling=false}
+setInterval(()=>{if(room&&me)pollRoomGiftsFast()},700);
 async function pollGiftWallet(){if(!db||!me||giftPolling)return;giftPolling=true;
  try{const q=await db.from('messages').select('id,room_id,profile_id,text').in('name',['__SH_GIFT__','__SH_DIAMOND__']).order('id',{ascending:false}).limit(300);
   (q.data||[]).slice().reverse().forEach(m=>{try{const gv=JSON.parse(m.text);
@@ -4316,6 +4423,7 @@ async function sendGift(i){const g=giftItems()[i];const total=g[2]*giftQty;
    if(r.error)sent=false}catch(e){sent=false}}
  if(!sent){extra.contrib=(extra.contrib||[]).filter(c=>c.giftId!==giftId);saveExtra();updateContribLabel();refreshContributionModal();renderRocket();me.coins+=total;saveMe();syncCoins();toast('Gift failed, coins were refunded. Check your internet and try again.');return}
  addRocketGift(total,gv.roomId,giftId,gv);
+ if(typeof awardGiftXp==='function')awardGiftXp(gv);
  if(typeof magicOnGift==='function')magicOnGift(gv,null);
  toast('🎁 Gift sent · '+rec.name+' er Wallet-e 💎 '+fmt(total)+' Diamonds will be added');
  roomSay(`🎁 ${g[0]} ${g[1]} x${giftQty} sent gift ${rec.name} to · ${fmt(total)} coins · 💎 ${fmt(total)} diamonds`)}
@@ -5521,7 +5629,7 @@ function openInvite(skipPoll){const w=inviteWallet();const inviterId=myInviterId
  const sheet=document.getElementById('sheet');if(sheet)sheet.dataset.invite='1';
  if(!skipPoll)pollInvite()}
 function openMedal(){openModal('<h3>🏅 Medal</h3><div class="grid">'+extra.medals.concat(['🎖️','🌟']).map(m=>`<div class="tile"><span>${m}</span>Medal</div>`).join('')+'</div>')}
-function openLevel(){const li=typeof rocketLevelInfo==='function'?rocketLevelInfo():{level:extra.level,xp:0,left:100,next:100,pct:0};openModal(`<h3>📈 Level</h3><h1>Lv.${li.level}</h1><p><b>${fmt(li.xp)} XP</b> · ${fmt(li.left)} more XP for Next Lv.${li.level+1} (${fmt(li.next)} XP total to level up)</p><div class="progress" style="background:#eee"><i style="width:${li.pct}%"></i></div><p class="muted">⭐ Rocket EXP: TOP1/2/3 gifters in each rocket (minimum 5,000 gift) get EXP — Lv.1 +100, Lv.2 +200, Lv.3 +350, Lv.4 +550, Lv.5 +900. XP and Level never reset, they stay forever.</p><button class="gold" onclick="rocketPanel()">🚀 Rocket Panel</button>`)}
+function openLevel(){const li=typeof rocketLevelInfo==='function'?rocketLevelInfo():{level:extra.level,xp:0,left:100,next:100,pct:0};openModal(`<h3>📈 Level</h3><h1>Lv.${li.level}</h1><p><b>${fmt(li.xp)} XP</b> · ${fmt(li.left)} more XP for Next Lv.${li.level+1} (${fmt(li.next)} XP total to level up)</p><div class="progress" style="background:#eee"><i style="width:${li.pct}%"></i></div><p class="muted">🎁 Gift EXP: gift in ANY room — every full 50,000 gift coins gives +100 EXP (first 50K = Level 2). Small gifts add up. ⭐ Rocket EXP: TOP1/2/3 gifters in each rocket (minimum 5,000 gift) get EXP — Lv.1 +100, Lv.2 +200, Lv.3 +350, Lv.4 +550, Lv.5 +900. XP and Level never reset, they stay forever.</p><button class="gold" onclick="rocketPanel()">🚀 Rocket Panel</button>`)}
 async function openRanking(tab='gift'){if(tab==='family')return openFamilyRanking();let rows='';
  if(db){const {data}=await db.from('profiles').select('*').order('coins',{ascending:false}).limit(10);await fetchProfiles((data||[]).map(p=>p.id));
  rows=(data||[]).map((p,i)=>{const pp=profiles[p.id]||p;return `<div class="listrow"><b>${i+1}.</b>${avatarHtml(pp.name,avatarOf(p.id,pp),44)}<div class="grow"><b>${svipName(pp.name,p.id)}</b>${svipBadge(p.id)}<div class="muted">ID ${100000+Number(p.id)}</div></div><b>🪙 ${fmt(p.coins)}</b></div>`}).join('')}
@@ -5841,6 +5949,7 @@ function pmTime(at){if(!at)return'';const d=new Date(at);return d.toLocaleTimeSt
 function playPmSound(){try{if(typeof roomEffectOn==='function'&&!roomEffectOn('popup'))return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;pmAudioCtx=pmAudioCtx||new AC();const ctx=pmAudioCtx;if(ctx.state==='suspended')ctx.resume();const t0=ctx.currentTime+0.02;[[1318.5,0],[1760,0.14],[2637,0.28]].forEach(([f,off],i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;const st=t0+off,peak=i===2?0.05:0.16;g.gain.setValueAtTime(0.0001,st);g.gain.exponentialRampToValueAtTime(peak,st+0.03);g.gain.exponentialRampToValueAtTime(0.0001,st+0.42);o.connect(g);g.connect(ctx.destination);o.start(st);o.stop(st+0.46)});try{navigator.vibrate&&navigator.vibrate(90)}catch(e){}}catch(e){}}
 function hidePmBanner(){const b=document.getElementById('pmBanner');if(b)b.style.display='none';pmBannerKey=null;clearTimeout(pmBannerTimer)}
 function showPmBanner(key,text){
+ if(typeof isGameOpen==='function'&&isGameOpen())return; /* game-e thakle message banner game dhakbe na, unread badge thakbe */
  if(typeof roomEffectOn==='function'&&!roomEffectOn('popup'))return;
  if(inboxOpenKey===key&&document.body.classList.contains('page-message'))return;
  const info=pmParseKey(key),b=document.getElementById('pmBanner');if(!b)return;
@@ -5991,7 +6100,9 @@ async function pollAdminConfig(){if(!db)return false;const cfgs=[];
 
 let grantQueue=[],grantShowing=false,grantTimer=null;
 function hideGrantBanner(){document.getElementById('grantBanner').style.display='none';grantShowing=false;setTimeout(showNextGrant,250)}
-function showNextGrant(){if(grantShowing||!grantQueue.length)return;const g=grantQueue.shift();grantShowing=true;
+function showNextGrant(){if(grantShowing||!grantQueue.length)return;
+ if(typeof isGameOpen==='function'&&isGameOpen())return; /* game sesh hole closeModal abar dakbe */
+ const g=grantQueue.shift();grantShowing=true;
  document.getElementById('grantIcon').textContent=g.icon||'🎁';
  document.getElementById('grantText').innerHTML='<b>'+esc(g.title)+'</b><small>'+esc(g.sub||'')+'</small>';
  document.getElementById('grantBanner').style.display='flex';
@@ -6434,7 +6545,7 @@ setInterval(()=>{if(document.hidden)return;const ev=eventList().filter(e=>e.live
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},4000);
-const SH_BUILD='2026-12-20-admin-kick-seatdown-gallery-photo';
+const SH_BUILD='2026-12-20-gift-cup-game-guard-50k-exp';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
@@ -6514,6 +6625,7 @@ function shVisible(el){return !!(el&&el.style.display!=='none'&&getComputedStyle
 window.__shHandleBack=function(){
  try{
   const dlg=document.getElementById('appDialog');
+  if(!dlg&&typeof isGameOpen==='function'&&isGameOpen()){closeModal();return 'handled'} /* game-e Back = room-e fira */
   if(dlg){const c=dlg.querySelector('#appDialogCancel');if(c)c.click();else dlg.remove();return 'handled'}
   const rocketFx=document.querySelector('.rocketOverlay');
   if(rocketFx){rocketFx.remove();try{rocketLaunchQueue.length=0;rocketLaunchBusy=false}catch(e){}return 'handled'}
