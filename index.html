@@ -2036,6 +2036,43 @@ html.sh-lite .giftParticle:nth-child(even),html.sh-lite .entrySpark:nth-child(ev
 .roomMemberRow small{color:#607d8b}
 .roomMemberRow .rmSeat{flex:0 0 auto;background:#e0f2f1;color:#00695c;font-weight:900;border-radius:99px;padding:4px 10px;font-size:12px}
 
+/* ===== Room top white Online Users sheet (2026-12-20) ===== */
+.modal:has(.onlineSheet){padding:0;align-items:flex-end;background:rgba(0,0,0,.42)}
+.sheet:has(.onlineSheet){max-width:430px;width:100%;height:min(79dvh,760px);max-height:79dvh;padding:0;border-radius:18px 18px 0 0;overflow:auto;background:#fff;color:#222;scrollbar-width:none;animation:onlineSheetUp .24s ease-out}
+.sheet:has(.onlineSheet)::-webkit-scrollbar{display:none}
+.sheet:has(.onlineSheet)>button.alt:last-child{display:none}
+@keyframes onlineSheetUp{from{transform:translateY(100%)}to{transform:none}}
+.onlineSheet{background:#fff;color:#222;min-height:100%;padding:18px 16px calc(18px + env(safe-area-inset-bottom));box-sizing:border-box;font-family:inherit}
+.onlineRoomHead{display:flex;align-items:flex-start;gap:14px;padding:0 2px 18px;border-bottom:1px solid #f0f0f0}
+.onlineRoomCover{width:72px;height:72px;flex:0 0 72px;border-radius:14px;background:#073b4c center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:34px;color:#fff}
+.onlineRoomInfo{flex:1;min-width:0;padding-top:3px}
+.onlineRoomName{font-size:19px;font-weight:800;line-height:1.25;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.onlineRoomId{margin-top:9px;color:#777;font-size:14px;cursor:pointer}
+.onlineWarn{flex:0 0 auto;width:34px;height:34px;margin:0;padding:0;border:0;background:transparent;color:#c9c9c9;font-size:23px;line-height:1;cursor:pointer}
+.onlineOwner{display:flex;align-items:center;gap:13px;padding:18px 2px 16px;border-bottom:1px solid #f3f3f3;cursor:pointer}
+.onlineAvatar{width:58px;height:58px;flex:0 0 58px;border-radius:50%;background:linear-gradient(145deg,#00bfa5,#00695c) center/cover no-repeat;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;overflow:hidden}
+.onlineOwnerInfo{flex:1;min-width:0}
+.onlineNameLine{display:flex;align-items:center;gap:6px;min-width:0;font-size:16px;font-weight:800;color:#222}
+.onlineNameLine .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.onlineRole{flex:0 0 auto;color:#fff;font-size:11px;font-weight:800;line-height:1;padding:4px 7px;border-radius:5px}
+.onlineRole.owner{background:#ff4d4f}.onlineRole.admin{background:#22b573}.onlineRole.you{background:#00a99d}
+.onlineBio{margin-top:6px;color:#888;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.onlineFollow{flex:0 0 auto;width:auto;margin:0;padding:9px 19px;border:0;border-radius:99px;background:#00c9a7;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+.onlineFollow.alt{background:#e8f8f4;color:#009e7a}
+.onlineTitle{padding:17px 2px 8px;font-size:17px;font-weight:900;color:#222}
+.onlineTitle span{color:#aaa;font-weight:600}
+.onlineRow{display:flex;align-items:flex-start;gap:13px;padding:13px 2px;border-bottom:1px solid #f7f7f7;cursor:pointer}
+.onlineRow:active{background:#fafafa}
+.onlineRowInfo{flex:1;min-width:0}
+.onlineBadges{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:6px}
+.onlineLv{display:inline-flex;align-items:center;gap:3px;background:linear-gradient(90deg,#ff7a00,#ff3d68);color:#fff;font-size:11px;font-weight:900;line-height:1;padding:4px 7px;border-radius:5px}
+.onlineId{color:#999;font-size:11.5px;font-weight:700}
+.onlineFamily{display:inline-flex;max-width:100%;margin-top:6px;background:linear-gradient(90deg,#8e24aa,#ff8f00);color:#fff;font-size:11px;font-weight:900;line-height:1;padding:5px 10px 5px 7px;border-radius:3px 99px 99px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.onlineMedals{display:flex;gap:5px;margin-top:7px;font-size:17px;line-height:1}
+.onlineMedals span{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#fff8e1,#ffe082);box-shadow:inset 0 0 0 1px #ffca28;font-size:14px}
+.onlineEmpty{text-align:center;color:#999;padding:28px 10px}
+@media(max-width:380px){.onlineSheet{padding-left:12px;padding-right:12px}.onlineRoomCover{width:64px;height:64px;flex-basis:64px}.onlineAvatar{width:52px;height:52px;flex-basis:52px}.onlineFollow{padding:8px 14px}}
+
 /* ===== Magic ball + owner seat white sheet (2026-12-20) ===== */
 #magicBallBtn{position:absolute;right:6px;top:74px;z-index:26;width:54px;height:62px;margin:0;padding:0;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #magicBallBtn .mbOrb{position:relative;display:block;width:46px;height:46px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff 0 6%,#f5d0fe 14%,#c084fc 34%,#7b2ff7 62%,#2b1055 100%);box-shadow:0 0 18px #a855f7cc,0 0 34px #7b2ff766,inset -8px -10px 18px #1e1b4bcc,inset 6px 8px 14px #ffffff88}
@@ -3320,17 +3357,39 @@ function openCommentComposer(){if(!room)return;const bar=document.getElementById
  setTimeout(()=>{const i=document.getElementById('commentInput');if(i)i.focus()},60)}
 function focusCommentBar(){openCommentComposer()}
 try{const _rvObs=new MutationObserver(()=>{const rv=document.getElementById('roomView');if(rv&&rv.style.display!=='block')closeCommentBar()});_rvObs.observe(document.getElementById('roomView'),{attributes:true,attributeFilter:['style']})}catch(e){}
+function onlineUserBadges(pid,pr){
+ const snap=(typeof profileSnaps!=='undefined'&&profileSnaps[pid])||{};
+ const level=Math.max(1,Number(me&&String(pid)===String(me.id)?extra.level:(pr&&pr.level)||snap.level)||1);
+ const fam=(typeof familyOfUser==='function')?familyOfUser(pid):null;
+ const family=fam?fam.name:((pr&&pr.family)||snap.family||(me&&String(pid)===String(me.id)?extra.family:'')||'');
+ const medals=[['🏆',1],['⭐',3],['🎖️',5],['💎',10],['👑',20],['🦅',30],['🔥',50],['🌟',80]].filter(x=>level>=x[1]).map(x=>`<span>${x[0]}</span>`).join('');
+ return `<div class="onlineBadges">${svipBadge(pid)}<span class="onlineLv">🏅 Lv.${level}</span><span class="onlineId">ID ${100000+Number(pid)}</span></div>${family?`<div><span class="onlineFamily">👨‍👩‍👧 ${esc(family)}${fam?' · Lv.'+famLevel(fam):''}</span></div>`:''}<div class="onlineMedals">${medals}</div>`}
+function reportOnlineUser(ev,pid){ev&&ev.stopPropagation();openModal(`<div class="onlineSheet" style="min-height:auto"><h3 style="margin:2px 0 8px">⚠️ Report User</h3><p style="color:#777">User ID: ${100000+Number(pid)}</p><p style="color:#777">Choose a reason. The report is saved on this phone for the room owner to check.</p>${['Bad behaviour','Spam','Fake profile','Other'].map(r=>`<button class="alt" style="display:block;width:100%;margin:8px 0" onclick="saveOnlineReport(${Number(pid)},'${r}')">${r}</button>`).join('')}<button class="alt" style="display:block;width:100%" onclick="openRoomMembers()">Back</button></div>`)}
+function saveOnlineReport(pid,reason){try{const a=JSON.parse(localStorage.getItem('shg_user_reports')||'[]');a.push({pid,reason,roomId:room?room.id:null,at:Date.now()});localStorage.setItem('shg_user_reports',JSON.stringify(a.slice(-100)))}catch(e){}toast('Report saved ✅');openRoomMembers()}
+async function toggleOnlineFollow(pid,btn){await toggleFollow(pid,btn.dataset.name,btn);btn.classList.toggle('alt',isFollowing(pid))}
 async function openRoomMembers(){if(!room)return;const rid=room.id;
  try{await refreshSeats()}catch(e){}
  if(!room||String(room.id)!==String(rid))return;
- try{await fetchProfiles([...new Set([room.owner_id,...seats.map(x=>x.profile_id)])])}catch(e){}
+ try{await Promise.all([fetchProfiles([...new Set([room.owner_id,...seats.map(x=>x.profile_id)])]),syncFollows(false)])}catch(e){}
  if(!room||String(room.id)!==String(rid))return;
  const cover=(typeof roomCoverOf==='function'?roomCoverOf(room):'')||avatarOf(room.owner_id,profiles[room.owner_id])||'';
- const list=seats.slice().sort((a,b)=>a.seat_no-b.seat_no);
- const rows=list.map(x=>{const pid=Number(x.profile_id),pr=profiles[pid]||{},nm=pr.name||(profileSnaps[pid]&&profileSnaps[pid].name)||('ID '+(100000+pid)),av=avatarOf(pid,pr);
-  const tags=[String(pid)===String(room.owner_id)?'Owner':'',roomAdminIds().map(String).includes(String(pid))?'Admin':'',me&&String(pid)===String(me.id)?'You':'',x.muted?'🔇 Muted':''].filter(Boolean).join(' · ');
-  return `<button class="roomMemberRow" onclick="openChatProfile(${pid})"><span class="avatar" ${av?`style="background-image:url(${av});background-size:cover;background-position:center"`:''}>${av?'':esc(String(nm)[0].toUpperCase())}</span><span class="grow"><b>${svipName(nm,pid)} ${svipBadge(pid)}</b><small>ID ${100000+pid}${tags?' · '+esc(tags):''}</small></span><span class="rmSeat">${Number(x.seat_no)===0?'👑 Host':'No.'+x.seat_no}</span></button>`}).join('');
- openModal(`<div class="roomMemberHead"><div class="rmCover" ${cover?`style="background-image:url(${cover})"`:''}>${cover?'':'🎙️'}</div><h3 style="margin:0 0 6px">${esc(room.name||'Room')}</h3><span class="rmId" onclick="copyRoomId()" title="Tap to copy Room ID">Room ID: ${roomDisplayId(room)} ⧉</span><p class="muted">👥 ${list.length} ${list.length===1?'person':'people'} in this room · tap anyone to open their profile</p></div>`+(rows||'<p class="muted" style="text-align:center">No one is on a seat right now.</p>'))}
+ const adminIds=roomAdminIds().map(String);
+ const list=seats.slice().sort((a,b)=>{
+  const rank=x=>String(x.profile_id)===String(room.owner_id)?0:adminIds.includes(String(x.profile_id))?1:2;
+  return rank(a)-rank(b)||a.seat_no-b.seat_no});
+ const person=pid=>{const pr=profiles[pid]||{},snap=profileSnaps[pid]||{};
+  return{pr,name:pr.name||snap.name||('ID '+(100000+pid)),av:avatarOf(pid,pr),bio:pr.bio||snap.bio||(me&&String(pid)===String(me.id)?extra.bio:'')||''}};
+ const ownerId=Number(room.owner_id),owner=person(ownerId),ownerIsMe=!!(me&&String(ownerId)===String(me.id));
+ const ownerFollow=ownerIsMe?'':`<button class="onlineFollow ${isFollowing(ownerId)?'alt':''}" data-name="${esc(owner.name)}" onclick="event.stopPropagation();toggleOnlineFollow(${ownerId},this)">${isFollowing(ownerId)?'Following ✓':'Follow'}</button>`;
+ const rows=list.map(x=>{const pid=Number(x.profile_id),u=person(pid);
+  const role=String(pid)===String(room.owner_id)?'<span class="onlineRole owner">Owner</span>':adminIds.includes(String(pid))?'<span class="onlineRole admin">Admin</span>':me&&String(pid)===String(me.id)?'<span class="onlineRole you">You</span>':'';
+  return `<div class="onlineRow" onclick="openChatProfile(${pid})"><span class="onlineAvatar" ${u.av?`style="background-image:url(${u.av})"`:''}>${u.av?'':esc(String(u.name)[0].toUpperCase())}</span><div class="onlineRowInfo"><div class="onlineNameLine">${role}<span class="nm">${svipName(u.name,pid)}</span>${x.muted?'<span title="Muted">🔇</span>':''}</div>${onlineUserBadges(pid,u.pr)}</div><button class="onlineWarn" onclick="reportOnlineUser(event,${pid})" title="Report" aria-label="Report user">⚠</button></div>`}).join('');
+ openModal(`<div class="onlineSheet">
+  <div class="onlineRoomHead"><div class="onlineRoomCover" ${cover?`style="background-image:url(${cover})"`:''}>${cover?'':'🎙️'}</div><div class="onlineRoomInfo"><div class="onlineRoomName">${esc(room.name||'Room')}</div><div class="onlineRoomId" onclick="copyRoomId()" title="Tap to copy Room ID">ID:${roomDisplayId(room)} ⧉</div></div><button class="onlineWarn" onclick="reportOnlineUser(event,${ownerId})" title="Report" aria-label="Report room owner">⚠</button></div>
+  <div class="onlineOwner" onclick="openChatProfile(${ownerId})"><span class="onlineAvatar" ${owner.av?`style="background-image:url(${owner.av})"`:''}>${owner.av?'':esc(String(owner.name)[0].toUpperCase())}</span><div class="onlineOwnerInfo"><div class="onlineNameLine"><span class="onlineRole owner">Owner</span><span class="nm">${svipName(owner.name,ownerId)}</span></div><div class="onlineBio">${esc(owner.bio||'Room Owner')}</div></div>${ownerFollow}</div>
+  <div class="onlineTitle">Online Users <span>(${list.length})</span></div>
+  ${rows||'<div class="onlineEmpty">No one is on a seat right now.</div>'}
+ </div>`)}
 function emojiPicker(){openModal('<h3>😊 Live Emoji</h3><p class="muted">Tap an emoji and it will float live above your seat/profile.</p><div class="grid emojiGrid">'+LIVE_EMOJIS.map(e=>`<div class="tile" onclick="sendLiveEmoji('${e}');closeModal()"><span>${e}</span></div>`).join('')+'</div>')}
 function shareRoom(){const t='SH-Group Room: '+room.name+'\nRoom ID: '+(roomDisplayId(room))+'\n'+location.href;
  if(navigator.share)navigator.share({title:'SH-Group',text:t,url:location.href}).catch(()=>{});
@@ -6309,7 +6368,7 @@ setInterval(()=>{if(document.hidden)return;const ev=eventList().filter(e=>e.live
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},4000);
-const SH_BUILD='2026-12-20-magic-ball-compact-back';
+const SH_BUILD='2026-12-20-room-online-users-white-sheet';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
