@@ -3437,12 +3437,14 @@ function saveChatCleared(rid,through){if(rid==null)return;extra.chatCleared=extr
 // Room-e dhokar somoy purono chat lukano thakbe: baseline = ekhon porjonto
 // sesh message id. Er porer notun message-i shudhu chat list-e uthbe.
 // Ber hoye abar dhukleo (rejoin) ager message ar dekhabe na.
-function initChatBaseline(rid){if(chatBaselinePromise&&String(chatBaselineRoom)===String(rid))return chatBaselinePromise;chatBaselineRoom=rid;
+let chatBaselineDoneKey='';
+function initChatBaseline(rid){const _bk=String(rid)+':'+chatGen;if(chatBaselineDoneKey===_bk)return Promise.resolve(Math.max(lastMsg,chatClearedThrough(rid)));if(chatBaselinePromise&&String(chatBaselineRoom)===String(rid))return chatBaselinePromise;chatBaselineRoom=rid;
  chatBaselinePromise=(async()=>{let through=chatClearedThrough(rid);
   if(db){try{const q=await db.from('messages').select('id').eq('room_id',rid).order('id',{ascending:false}).limit(1);if(q&&q.data&&q.data[0])through=Math.max(through,Number(q.data[0].id)||0)}catch(e){}}
   through=Math.max(through,chatClearedThrough(rid));saveChatCleared(rid,through);
   if(room&&String(room.id)===String(rid))lastMsg=Math.max(lastMsg,through);
   if(String(chatBaselineRoom)===String(rid)){chatBaselineRoom=null;chatBaselinePromise=null}
+  if(_bk===String(rid)+':'+chatGen)chatBaselineDoneKey=_bk;
   return through})();
  return chatBaselinePromise}
 function clearRoomChatConfirm(){if(!room)return;openModal('<h3>🧹 Clear Chat List</h3><p class="muted">The room chat list will be cleared. Old messages will not show again, even if you leave and rejoin — only new messages will show.</p><div class="row"><button class="alt" onclick="morePanel()">Cancel</button><button class="danger" onclick="clearRoomChat()">🧹 Clear Chat</button></div>')}
@@ -3451,7 +3453,18 @@ async function clearRoomChat(){if(!room)return;const rid=room.id;chatGen++;let t
  through=Math.max(through,lastMsg,chatClearedThrough(rid));saveChatCleared(rid,through);
  if(room&&String(room.id)===String(rid)){lastMsg=Math.max(lastMsg,through);const c=document.getElementById('chat');if(c){c.innerHTML='<div class="msg sys">🧹 Chat cleared</div>';c.scrollTop=c.scrollHeight}}
  closeModal()}
-async function loadChat(){if(!room||!db)return;const rid=room.id,gen=chatGen;if(typeof fetchRoomAdmins==='function'){try{const _ach=await fetchRoomAdmins(false);if(_ach&&room&&String(room.id)===String(rid)&&typeof renderSeats==='function')renderSeats()}catch(e){}}if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;if(typeof fetchSeatLocks==='function')fetchSeatLocks(false).catch(()=>{});await initChatBaseline(rid);if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;const {data}=await db.from('messages').select('*').eq('room_id',rid).gt('id',Math.max(lastMsg,chatClearedThrough(rid))).order('id').limit(60);if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;await fetchProfiles((data||[]).map(m=>m.profile_id).filter(Boolean));if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;
+let chatChannel=null,chatChannelRoom=null,chatRtTimer=null,chatFastTimer=null,chatFastRoom=null,chatFastBusy=false;
+function ensureChatRealtime(rid){if(!db||rid==null)return;
+ if(!chatFastTimer||String(chatFastRoom)!==String(rid)){if(chatFastTimer)clearInterval(chatFastTimer);chatFastRoom=rid;
+  chatFastTimer=setInterval(()=>{if(document.hidden)return;if(!room||String(room.id)!==String(rid)){clearInterval(chatFastTimer);chatFastTimer=null;chatFastRoom=null;return}
+   if(chatFastBusy)return;chatFastBusy=true;try{Promise.resolve(loadChat()).catch(()=>{}).finally(()=>{chatFastBusy=false})}catch(e){chatFastBusy=false}},900)}
+ if(!db.channel)return;if(chatChannel&&String(chatChannelRoom)===String(rid))return;
+ try{if(chatChannel)db.removeChannel(chatChannel)}catch(e){}
+ chatChannel=null;chatChannelRoom=rid;
+ try{chatChannel=db.channel('sh-chat-'+rid+'-'+(me?me.id:0))
+  .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'room_id=eq.'+rid},()=>{if(!room||String(room.id)!==String(rid))return;clearTimeout(chatRtTimer);chatRtTimer=setTimeout(()=>{if(room&&String(room.id)===String(rid))loadChat()},60)})
+  .subscribe()}catch(e){chatChannel=null;chatChannelRoom=null}}
+async function loadChat(){if(!room||!db)return;const rid=room.id,gen=chatGen;ensureChatRealtime(rid);if(typeof fetchRoomAdmins==='function'){try{const _ach=await fetchRoomAdmins(false);if(_ach&&room&&String(room.id)===String(rid)&&typeof renderSeats==='function')renderSeats()}catch(e){}}if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;if(typeof fetchSeatLocks==='function')fetchSeatLocks(false).catch(()=>{});await initChatBaseline(rid);if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;const {data}=await db.from('messages').select('*').eq('room_id',rid).gt('id',Math.max(lastMsg,chatClearedThrough(rid))).order('id').limit(60);if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;await fetchProfiles((data||[]).map(m=>m.profile_id).filter(Boolean));if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;
  const _chatBox=document.getElementById('chat'),_stick=chatNearBottom(_chatBox);for(const m of (data||[])){lastMsg=Math.max(lastMsg,m.id);if(m.name==='__SH_EMOJI__'){try{const ev=JSON.parse(m.text);if(String(m.profile_id)!==String(me.id))showLiveEmoji(m.profile_id,ev.emoji,ev.at)}catch(e){}continue}if(m.name==='__SH_GIFT__'){try{const gv=JSON.parse(m.text);if(typeof recordGiftEvent==='function')recordGiftEvent(gv,m);if(String(m.profile_id)!==String(me.id)&&Date.now()-(gv.at||0)<30000&&typeof showGiftAnimation==='function'&&!(typeof isGameOpen==='function'&&isGameOpen()))showGiftAnimation([gv.icon,gv.name,gv.price],gv.qty||1,gv.to||'All',gv.sender||'SH User')}catch(e){}continue}if(m.name==='__SH_SEATDOWN__'){try{const ev=JSON.parse(m.text);if(moderationSenderOk(m.profile_id,ev.pid)){if(me&&String(ev.pid)===String(me.id)){wantSeatNo=null;await leaveSeat();
      const _sdMsg='⬇ You were removed from the seat by '+(String(m.profile_id)===String(room.owner_id)?'the room owner':'a Room Admin')+'. You can sit again on a free seat.';
      if(typeof isGameOpen==='function'&&isGameOpen())gameNotice(_sdMsg);else toast(_sdMsg)}else refreshSeats()}}catch(e){}continue}if(m.name==='__SH_KICK__'){try{const ev=JSON.parse(m.text);const _senderOk=ev.blocked||!ev.until?String(m.profile_id)===String(room.owner_id):moderationSenderOk(m.profile_id,ev.pid);if(_senderOk&&me&&String(ev.pid)===String(me.id)&&String(m.profile_id)!==String(me.id)){extra.kicked=extra.kicked||{};if(ev.until&&ev.until>Date.now()){
@@ -3462,14 +3475,14 @@ async function loadChat(){if(!room||!db)return;const rid=room.id,gen=chatGen;if(
  d.className='msg'+(/gift|Lucky Bag|🚀/.test(m.text)?' giftmsg':'');
  const cp=profiles[m.profile_id],cname=(cp&&cp.name)||m.name;const av=avatarOf(m.profile_id,cp);d.innerHTML=chatPersonHtml(m.profile_id,cname,av)+`<span class="chatText">${esc(m.text)}</span>`;const c=document.getElementById('chat');c.appendChild(d);while(c.children.length>80)c.firstElementChild.remove()}if(_stick)chatScrollBottom(true)}
 async function roomSay(text){if(!room)return;const c=document.getElementById('chat');let pend=null;
- if(c){pend=document.createElement('div');pend.className='msg pending';pend.dataset.pendingText=encodeURIComponent(String(text));pend.innerHTML=chatPersonHtml(me.id,me.name,extra.avatar)+`<span class="chatText">${esc(text)}<span class="sending">Sending…</span></span>`;c.appendChild(pend);while(c.children.length>80)c.firstElementChild.remove();chatScrollBottom(true)}
+ if(c){pend=document.createElement('div');pend.className='msg pending';pend.dataset.pendingText=encodeURIComponent(String(text));pend.innerHTML=chatPersonHtml(me.id,me.name,extra.avatar)+`<span class="chatText">${esc(text)}</span>`;c.appendChild(pend);while(c.children.length>80)c.firstElementChild.remove();chatScrollBottom(true)}
  if(!db){if(pend){pend.classList.remove('pending');const sd=pend.querySelector('.sending');if(sd)sd.remove()}return}
  try{const r=await db.from('messages').insert({room_id:room.id,profile_id:me.id,name:me.name,text});
   if(r&&r.error)throw r.error;
   loadChat();setTimeout(loadChat,900);
- }catch(e){if(pend&&pend.isConnected){pend.classList.remove('pending');pend.classList.add('failed');const sd=pend.querySelector('.sending');if(sd)sd.textContent='⚠️ Not sent — check your internet and send again'}chatScrollBottom(true)}}
+ }catch(e){if(pend&&pend.isConnected){pend.classList.remove('pending');pend.classList.add('failed');let sd=pend.querySelector('.sending');if(!sd){sd=document.createElement('span');sd.className='sending';(pend.querySelector('.chatText')||pend).appendChild(sd)}sd.textContent='⚠️ Not sent — check your internet and send again'}chatScrollBottom(true)}}
 let pendingCommentPhoto='';
-function chatPhotoHtml(pid,name,av,img,cap,sending){return chatPersonHtml(pid,name,av)+`<img class="chatPhoto" src="${img}" alt="Photo" onclick="viewChatPhoto(this.src)">`+(cap?`<span class="chatText chatPhotoCap">${esc(cap)}${sending?'<span class="sending">Sending…</span>':''}</span>`:(sending?'<span class="chatText chatPhotoCap"><span class="sending">Sending…</span></span>':''))}
+function chatPhotoHtml(pid,name,av,img,cap,sending){return chatPersonHtml(pid,name,av)+`<img class="chatPhoto" src="${img}" alt="Photo" onclick="viewChatPhoto(this.src)">`+(cap?`<span class="chatText chatPhotoCap">${esc(cap)}</span>`:'')}
 function viewChatPhoto(src){openModal('<h3>🖼️ Photo</h3><div style="text-align:center"><img src="'+src+'" style="max-width:100%;max-height:65dvh;border-radius:14px"></div>')}
 function openCommentPhoto(){const bar=document.getElementById('commentBarBottom');if(bar)bar.hidden=false;
  const i=document.getElementById('commentInput');if(i)i.blur();
@@ -3519,7 +3532,7 @@ async function roomSayPhoto(img,cap){if(!room||!img)return;if(img.length>=490000
  if(!db){if(pend){pend.classList.remove('pending');const sd=pend.querySelector('.sending');if(sd)sd.remove()}return}
  try{const r=await db.from('messages').insert({room_id:room.id,profile_id:me.id,name:'__SH_PHOTO__',text:JSON.stringify({img,cap:cap||'',sender:me.name,at})});
   if(r&&r.error)throw r.error;loadChat();setTimeout(loadChat,900);
- }catch(e){if(pend&&pend.isConnected){pend.classList.remove('pending');pend.classList.add('failed');const sd=pend.querySelector('.sending');if(sd)sd.textContent='⚠️ Photo not sent — check your internet and send again'}chatScrollBottom(true)}}
+ }catch(e){if(pend&&pend.isConnected){pend.classList.remove('pending');pend.classList.add('failed');let sd=pend.querySelector('.sending');if(!sd){sd=document.createElement('span');sd.className='sending';pend.appendChild(sd)}sd.textContent='⚠️ Photo not sent — check your internet and send again'}chatScrollBottom(true)}}
 async function sendChat(){const i=document.getElementById('commentInput'),t=i?i.value.trim():'';const img=pendingCommentPhoto;
  if(!t&&!img){if(i)i.focus();return}
  closeCommentBar();
@@ -6665,7 +6678,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE)return;const ev=eventList
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},4000);
-const SH_BUILD='2026-12-20-anr-overlay-freeze-fix';
+const SH_BUILD='2026-12-20-comment-instant-no-sending';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
