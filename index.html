@@ -3310,7 +3310,7 @@ next.level=Math.min(USER_LV_MAX,Math.max(Number(old.level)||1,Number(x.level)||1
 const changed=old.name!==next.name||old.avatar!==next.avatar||old.bio!==next.bio||old.cover!==next.cover||old.micSkin!==next.micSkin||old.level!==next.level||old.xp!==next.xp;
 profiles[x.id]=next;if(next.name)roomHosts[x.id]=next.name;return changed}
 async function fetchProfiles(ids,force){if(!db)return false;ids=[...new Set((ids||[]).map(Number).filter(n=>isFinite(n)&&n>0))];if(!ids.length)return false;
-const now=Date.now();const want=(force?ids:ids.filter(id=>{const gap=now-(profileFetchAt[id]||0);const noDp=!avatarOf(id,profiles[id]);return gap>(noDp?30000:600000)})).slice(0,40);if(!want.length)return false;
+const now=Date.now();const want=(force?ids:ids.filter(id=>{const gap=now-(profileFetchAt[id]||0);const noDp=!avatarOf(id,profiles[id]);return gap>(noDp?8000:600000)})).slice(0,40);if(!want.length)return false;
 want.forEach(id=>profileFetchAt[id]=now);let changed=false;
 const _profQ=db.from('profiles').select('id,name,coins,avatar,cover,bio,gender,birthday,profile_complete,svip,created_at').in('id',want).then(q=>q).catch(()=>({data:[]}));
 const _xpQ=db.from('messages').select('id,profile_id,text').eq('name','__SH_XP__').in('profile_id',want).order('id',{ascending:false}).limit(Math.min(40,Math.max(16,want.length))).then(q=>q).catch(()=>({data:[]}));
@@ -6880,7 +6880,7 @@ else if(kind==='wheel'){cls='wheelGameBg';icon='🎡';body=`${chipsHtml()}<div c
 else{const icons={gems:'💎',cards:'🃏',fish:'🐠'};icon=icons[kind]||'🎮';
 body=`${chipsHtml()}<div class="gameStage"><div class="stageBig" id="genBox">${icon}</div><p class="gameNote">${esc(name)} · Win 2x-10x your bet</p></div><div class="resultBanner" id="resultBanner"></div><button class="gold" onclick="playGeneric()">▶ Play · 🪙 ${fmt(bet)}</button>`}
 openModal(`<div class="gameSheet ${cls}" id="gameSheet">${kind==='crash'||kind==='slot'||kind==='crazy'?'':kind==='ludo'?'<h3>🎲 Ludo</h3><div class="gameTop"><span class="gamePill coinNow" id="gameCoins">🪙 '+fmtFull(me.coins)+'</span><span class="gamePill">TODAY\'S WIN 🪙 '+fmt(gameTodayWin('ludo'))+'</span><span class="gamePill" onclick="openGameTop(\'ludo\')">🏆 TOP</span><span class="gamePill">4 Players</span></div>':gameHead(icon)}${body}${kind==='greedy'||kind==='crazy'||kind==='ludo'||kind==='crash'||kind==='slot'?'':gameFoot()}</div>`);
-if(kind==='greedy')startGreedyClock();else if(kind==='crazy')startCrazyClock();else if(kind==='crash')startCrashClock();else if(kind==='fruit')startRoundClock();else if(kind==='ludo'){const st=loadLudo();if(st.turn!==0&&st.winner<0)scheduleLudoAI(700)}}
+if(kind==='greedy'){startGreedyClock();try{const _ids=greedyOnlinePlayers().map(x=>x.id);if(_ids.length)fetchProfiles(_ids,true).then(ch=>{if(ch&&document.getElementById('greedyBody'))renderGreedyBody()}).catch(()=>{})}catch(e){}}else if(kind==='crazy')startCrazyClock();else if(kind==='crash')startCrashClock();else if(kind==='fruit')startRoundClock();else if(kind==='ludo'){const st=loadLudo();if(st.turn!==0&&st.winner<0)scheduleLudoAI(700)}}
 function floatCoin(amount,plus){const s=document.getElementById('gameSheet');if(!s)return;
 const e=document.createElement('div');e.className='floatCoin '+(plus?'plus':'minus');
 e.textContent=(plus?'+':'−')+'🪙 '+fmt(amount);s.appendChild(e);setTimeout(()=>e.remove(),1250);
@@ -7339,7 +7339,7 @@ await gameWin(bet*mult,currentGameName+' x'+mult)},1150)}
 </script>
 <script>
 
-let walletTab='coins',walletOpen=false,walletMethod='bkash',walletPack=0;
+let walletTab='coins',walletOpen=false,walletMethod='seller',walletPack=0;
 const WALLET_OLD_PACKS='[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]]';
 function walletPacks(){let packs=(extra.coinPackages||[]).filter(x=>x&&x[2]!==false&&Number(x[0])>0&&Number(x[1])>0).map(x=>[Number(x[0]),Number(x[1]),Number(x[3])||0]);
 if(!packs.length||JSON.stringify(extra.coinPackages)===WALLET_OLD_PACKS)packs=[[600000,120,0],[3000000,650,399000],[6000000,1300,799000],[15000000,3250,1990000],[60000000,13000,7900000]];
@@ -7351,7 +7351,7 @@ if(walletMethod==='seller'){const el=document.getElementById('sellerListBox');if
 checkout(walletMethod,pk[0]+(pk[2]||0),pk[1])}
 function refreshWalletUi(){const sheet=document.getElementById('sheet');if(walletOpen&&sheet&&document.getElementById('modal').style.display==='flex'&&sheet.innerHTML.includes('walletPage'))openWallet(walletTab,true)}
 function openWallet(tab,skipPoll){if(tab)walletTab=tab;walletOpen=true;refreshRechargeRequests();refreshMyCoins();if(typeof pollGiftWallet==='function')pollGiftWallet();
-if(!skipPoll&&typeof pollAdminConfig==='function')pollAdminConfig().then(c=>{if(c)refreshWalletUi();refreshSellerProfiles()}).catch(()=>{});else refreshSellerProfiles();
+if(!skipPoll&&typeof pollAdminConfig==='function'){if(!(extra.sellers&&extra.sellers.length))_pacAt=0;pollAdminConfig().then(c=>{if(c)refreshWalletUi();refreshSellerProfiles()}).catch(()=>{})}else refreshSellerProfiles();
 const mainSellers=sellerListHtml('main'),subSellers=sellerListHtml('sub');
 openModal(`<div class="walletPage">
 <div class="walletHead"><button onclick="walletOpen=false;closeModal()">‹</button><b>Wallet</b><button class="rec" onclick="walletHistory()">Record</button></div>
@@ -8918,7 +8918,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
 evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-20-permanent-quota-safeguard';
+const SH_BUILD='2026-12-21-seller-profile-greedy-restore';
 /* Permanent quota safeguard: throttled self-cleanup (once/day/phone, background, silent).
    Deletes only transient rows; profiles/rooms/coins/family/follow/invite/admin config never touched. */
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
