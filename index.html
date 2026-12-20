@@ -1141,6 +1141,59 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 @media(max-height:700px){.crashWrap{min-height:500px}.crashRing{width:108px;height:108px}.crashRing b{font-size:28px}.crashMult b{font-size:42px}.crashRocket{font-size:38px}.crashChip{padding:8px 2px;font-size:13.5px}.crashMain{font-size:16.5px}}
 @media(max-width:380px){.crashRail{flex-basis:82px}.crashHist span{padding:4px 5px;font-size:12px}.crashCoin{font-size:14px}.crashAuto{flex-basis:100px}}
 
+
+/* ===== Room original setup: phone size, mic, event rail, rocket marquee, themes (2026-12-20) ===== */
+#roomView main{max-width:430px!important;padding:10px 12px 96px!important}
+#roomView .seats{width:calc(100% - 56px);gap:12px 4px!important;margin:6px 0 2px!important}
+#roomView .seat{min-height:84px!important}
+#roomView .seat.host{min-height:98px!important}
+#roomView .seat .avatarwrap{width:54px!important;height:54px!important}
+#roomView .seat.host .avatarwrap{width:66px!important;height:66px!important}
+#roomView .seat .micglass{width:26px!important;height:26px!important}
+#roomView .seat.host .micglass{width:32px!important;height:32px!important}
+#roomView .seat small{font-size:11.5px!important;margin-top:5px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#roomView .roomside{display:flex!important;position:absolute;right:0;top:106px;width:50px;gap:9px;z-index:6;flex-direction:column}
+#roomView .roomside .sidebtn{font-size:8.5px;line-height:1.15}
+#roomView .roomside .evicon{width:42px;height:42px;border-radius:15px;font-size:21px;margin:0 auto 2px;animation:floaty 2.2s ease-in-out infinite}
+#roomView .roomside .sidebtn:nth-child(2) .evicon{animation-delay:.35s}
+#roomView .roomside .sidebtn:nth-child(3) .evicon{animation-delay:.7s}
+#roomView .roomside .sidebtn:nth-child(4) .evicon{animation-delay:1.05s}
+#roomView .roomside .evicon:after{content:"";position:absolute;right:4px;top:4px;width:7px;height:7px;border-radius:50%;background:#ff1744;border:1.5px solid #fff;box-shadow:0 0 8px #ff1744}
+#roomView .getcoins{right:0;width:62px;transform:translateY(-58px)}
+#roomView .getcoins .shield{font-size:42px}
+#roomView .getcoins b{font-size:10.5px}
+#roomGameMarquee{width:94px;height:70px;bottom:calc(228px + env(safe-area-inset-bottom))}
+.rgmTrack{animation-duration:19s}
+.rgmItem span.rgmRocket{font-size:24px}
+.rgmItem span.rgmRocket.r1{filter:hue-rotate(-18deg) saturate(1.5);border-color:#ffb300}
+.rgmItem span.rgmRocket.r2{filter:hue-rotate(-55deg) saturate(1.6);border-color:#ff8ac2}
+.rgmItem span.rgmRocket.r3{filter:hue-rotate(45deg) saturate(1.5);border-color:#c77dff}
+.rgmItem span.rgmRocket.r4{filter:hue-rotate(125deg) saturate(1.5);border-color:#00e5ff}
+.rgmItem span.rgmRocket.r5{filter:hue-rotate(15deg) saturate(2) drop-shadow(0 0 8px #ffd600);border-color:#ffd600}
+#rocketBox{width:86px;max-width:86px}
+@media(max-width:380px){
+ #roomView .seat .avatarwrap{width:50px!important;height:50px!important}
+ #roomView .seat.host .avatarwrap{width:62px!important;height:62px!important}
+ #roomView .roomside{width:46px;top:102px}
+ #roomView .roomside .evicon{width:38px;height:38px;font-size:19px}
+ #roomView .seats{width:calc(100% - 50px)}
+}
+/* Room themes: settings-e card, room-e original rong */
+#roomView[data-theme="palace"]:before{filter:hue-rotate(65deg) saturate(1.25)}
+#roomView[data-theme="castle"]:before{filter:hue-rotate(35deg) brightness(.75) saturate(.8)}
+#roomView[data-theme="garden"]:before{filter:hue-rotate(-55deg) saturate(1.3)}
+#roomView[data-theme="gold"]:before{filter:hue-rotate(-95deg) saturate(1.5) brightness(1.05)}
+#roomView[data-theme="ocean"]:before{filter:hue-rotate(25deg) saturate(1.2)}
+#roomView[data-theme="sunset"]:before{filter:hue-rotate(-115deg) saturate(1.45)}
+#roomView[data-theme="neon"]:before{filter:hue-rotate(95deg) saturate(1.7)}
+#roomView[data-theme="snow"]:before{filter:brightness(1.35) saturate(.55)}
+.themeGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 4px}
+.themeCard{position:relative;height:66px;border-radius:15px;cursor:pointer;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:2px solid #0002;box-shadow:0 6px 14px #0003;overflow:hidden}
+.themeCard span{font-size:24px;filter:drop-shadow(0 3px 5px #0009)}
+.themeCard b{font-size:10.5px;text-shadow:0 1px 4px #000}
+.themeCard.on{border-color:#ffd600;box-shadow:0 0 0 2px #ffd600,0 8px 18px #0005}
+.themeCard.on:after{content:"✓";position:absolute;right:5px;top:3px;width:18px;height:18px;border-radius:50%;background:#ffd600;color:#5d4037;font-size:12px;font-weight:900;display:grid;place-items:center}
+.themeHint{font-size:12px;color:#789;margin:2px 0 8px}
 </style><style id="ptrStyle">
 #ptrIndicator{position:fixed;top:8px;left:50%;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px #0003;display:flex;align-items:center;justify-content:center;z-index:9998;transform:translateY(-64px);opacity:0;pointer-events:none;transition:transform .18s ease,opacity .18s ease}
 #ptrIndicator .ptrIcon{width:24px;height:24px;color:#00a67e;display:block}
@@ -1353,7 +1406,7 @@ body.homeSwiping #page-home,body.homeSwiping #homeHeader{-webkit-user-select:non
 <div class="roomside"><div class="sidebtn" onclick="openEvents()"><div class="evicon ev1" id="roomEventIcon">🎁</div>Event</div><div class="sidebtn" onclick="openLuckyBag()"><div class="evicon ev2">🧧</div>Lucky Bag</div><div class="sidebtn" onclick="rocketPanel()"><div class="evicon ev3">🚀</div>Rocket</div><div class="sidebtn" onclick="openContribution()"><div class="evicon ev4">🏆</div>Ranking</div></div><div id="roomCoverBanner"></div><div class="seats" id="seats"></div><div style="text-align:center"><span class="comemic">🎙️ Come on mic and chat together~</span></div>
 <div class="welcomebox">Welcome to SH-Group! Please respect each other and talk politely. Abusing, third-party advertising, fake official information and politically sensitive topics are strictly prohibited. Please report if you find these situations.</div><div class="getcoins" onclick="openWallet()"><div class="shield">🛡️</div><b>GET COINS!</b></div><div class="announcebox">Announcement: <span class="editpen" onclick="editAnnouncement()">✎</span><div id="roomAnnounce2"></div></div>
 <div id="chat"></div>
-<div id="roomGameMarquee" aria-label="Games"><div class="rgmTrack"><div class="rgmItem" onclick="openGame('greedy','GreedyBaby')"><span>🍎</span><small>Greedy</small></div><div class="rgmItem" onclick="openGame('ludo','Ludo')"><span>🎲</span><small>Ludo</small></div><div class="rgmItem" onclick="openGame('crash','CrashRocket')"><span>🚀</span><small>Crash</small></div><div class="rgmItem" onclick="openGame('slot','Lucky777')"><span>7️⃣</span><small>Lucky 777</small></div><div class="rgmItem" onclick="openLuckyBag()"><span>🧧</span><small>Lucky Bag</small></div><div class="rgmItem" onclick="openEvents()"><span>🎁</span><small>Event</small></div><div class="rgmItem" onclick="openContribution()"><span>🏆</span><small>Ranking</small></div><div class="rgmItem" onclick="openGamesPanel()"><span>🎮</span><small>Games</small></div><div class="rgmItem" onclick="openGame('greedy','GreedyBaby')"><span>🍎</span><small>Greedy</small></div><div class="rgmItem" onclick="openGame('ludo','Ludo')"><span>🎲</span><small>Ludo</small></div><div class="rgmItem" onclick="openGame('crash','CrashRocket')"><span>🚀</span><small>Crash</small></div><div class="rgmItem" onclick="openGame('slot','Lucky777')"><span>7️⃣</span><small>Lucky 777</small></div><div class="rgmItem" onclick="openLuckyBag()"><span>🧧</span><small>Lucky Bag</small></div><div class="rgmItem" onclick="openEvents()"><span>🎁</span><small>Event</small></div><div class="rgmItem" onclick="openContribution()"><span>🏆</span><small>Ranking</small></div><div class="rgmItem" onclick="openGamesPanel()"><span>🎮</span><small>Games</small></div></div></div>
+<div id="roomGameMarquee" aria-label="Games"><div class="rgmTrack"><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r1">🚀</span><small>Rocket Lv.1</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r2">🚀</span><small>Rocket Lv.2</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r3">🚀</span><small>Rocket Lv.3</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r4">🚀</span><small>Rocket Lv.4</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r5">🚀</span><small>Rocket Lv.5</small></div><div class="rgmItem" onclick="openGame('greedy','GreedyBaby')"><span>🍎</span><small>Greedy</small></div><div class="rgmItem" onclick="openGame('ludo','Ludo')"><span>🎲</span><small>Ludo</small></div><div class="rgmItem" onclick="openGame('crash','CrashRocket')"><span>🚀</span><small>Crash</small></div><div class="rgmItem" onclick="openGame('slot','Lucky777')"><span>7️⃣</span><small>Lucky 777</small></div><div class="rgmItem" onclick="openLuckyBag()"><span>🧧</span><small>Lucky Bag</small></div><div class="rgmItem" onclick="openEvents()"><span>🎁</span><small>Event</small></div><div class="rgmItem" onclick="openContribution()"><span>🏆</span><small>Ranking</small></div><div class="rgmItem" onclick="openGamesPanel()"><span>🎮</span><small>Games</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r1">🚀</span><small>Rocket Lv.1</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r2">🚀</span><small>Rocket Lv.2</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r3">🚀</span><small>Rocket Lv.3</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r4">🚀</span><small>Rocket Lv.4</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r5">🚀</span><small>Rocket Lv.5</small></div><div class="rgmItem" onclick="openGame('greedy','GreedyBaby')"><span>🍎</span><small>Greedy</small></div><div class="rgmItem" onclick="openGame('ludo','Ludo')"><span>🎲</span><small>Ludo</small></div><div class="rgmItem" onclick="openGame('crash','CrashRocket')"><span>🚀</span><small>Crash</small></div><div class="rgmItem" onclick="openGame('slot','Lucky777')"><span>7️⃣</span><small>Lucky 777</small></div><div class="rgmItem" onclick="openLuckyBag()"><span>🧧</span><small>Lucky Bag</small></div><div class="rgmItem" onclick="openEvents()"><span>🎁</span><small>Event</small></div><div class="rgmItem" onclick="openContribution()"><span>🏆</span><small>Ranking</small></div><div class="rgmItem" onclick="openGamesPanel()"><span>🎮</span><small>Games</small></div></div></div>
 <div class="glass" id="rocketBox"></div>
 </main><div class="toolbar"><button onclick="toggleSpeaker()" id="speakerBtn2" class="speakerBtn" title="Speaker">🔊</button><button onclick="toggleMute()" id="muteBtn2" class="micbtn" title="Mic mute/unmute">🎙️</button><button onclick="openCommentComposer()" title="Comment" aria-label="Comment">💬</button><button onclick="emojiPicker()" title="Emoji">😊</button><div class="gap"></div><button onclick="keepRoom('message')" title="Message">✉️<span class="msgbadge">36</span></button><button class="giftbtn" onclick="openGifts()" title="Gift">🎁</button><button class="gridbtn" onclick="morePanel()" title="More">▦<span class="reddot"></span></button></div></div>
 
@@ -2077,8 +2130,8 @@ function copyRoomId(){copyText(String(roomDisplayId(room)))}
 function editAnnouncement(){if(isOwner())roomSettings()}
 function applyRoomTheme(){const cv=roomCoverOf(room);const th=document.getElementById('roomCoverThumb');if(th){th.style.backgroundImage=cv?`url(${cv})`:'';th.textContent=cv?'':'🎙️'}const b=document.getElementById('roomCoverBanner');if(b){b.style.display=cv?'block':'none';if(cv)b.style.backgroundImage=`url(${cv})`}
  const t=extra.roomTheme[room?.id]||'aurora';
- const bg={'Aurora Theme':'linear-gradient(180deg,#082f49,#0f766e,#581c87)','Castle Theme':'linear-gradient(180deg,#111827,#334155,#7c3aed)','Garden Theme':'linear-gradient(180deg,#831843,#db2777,#86efac)','Royal Palace Theme':'linear-gradient(180deg,#2e1065,#7c3aed,#f59e0b)','Ocean Theme':'linear-gradient(180deg,#0c4a6e,#0284c7,#22d3ee)','Sunset Theme':'linear-gradient(180deg,#7c2d12,#ea580c,#facc15)','Snow Theme':'linear-gradient(180deg,#0f172a,#38bdf8,#f8fafc)','Neon Theme':'linear-gradient(180deg,#090014,#7c3aed,#ec4899)',aurora:'radial-gradient(circle at 20% 0,#00ffcc55,transparent 35%),linear-gradient(180deg,#0a2a4a,#0b6e6e 55%,#3d2b63)',palace:'linear-gradient(180deg,#2b1055,#7597de)',castle:'linear-gradient(180deg,#141e30,#35577d)',garden:'linear-gradient(180deg,#134e5e,#71b280)',gold:'linear-gradient(180deg,#3a2c00,#8a5a00)'};
- document.getElementById('roomView').style.background=bg[t]||bg.aurora}
+ const bg={'Aurora Theme':'linear-gradient(180deg,#082f49,#0f766e,#581c87)','Castle Theme':'linear-gradient(180deg,#111827,#334155,#7c3aed)','Garden Theme':'linear-gradient(180deg,#831843,#db2777,#86efac)','Royal Palace Theme':'linear-gradient(180deg,#2e1065,#7c3aed,#f59e0b)','Ocean Theme':'linear-gradient(180deg,#0c4a6e,#0284c7,#22d3ee)','Sunset Theme':'linear-gradient(180deg,#7c2d12,#ea580c,#facc15)','Snow Theme':'linear-gradient(180deg,#0f172a,#38bdf8,#f8fafc)','Neon Theme':'linear-gradient(180deg,#090014,#7c3aed,#ec4899)',aurora:'radial-gradient(circle at 20% 0,#00ffcc55,transparent 35%),linear-gradient(180deg,#0a2a4a,#0b6e6e 55%,#3d2b63)',palace:'linear-gradient(180deg,#2b1055,#7597de)',castle:'linear-gradient(180deg,#141e30,#35577d)',garden:'linear-gradient(180deg,#134e5e,#71b280)',gold:'linear-gradient(180deg,#3a2c00,#8a5a00)',ocean:'linear-gradient(180deg,#0c4a6e,#0284c7,#22d3ee)',sunset:'linear-gradient(180deg,#7c2d12,#ea580c,#facc15)',neon:'linear-gradient(180deg,#090014,#7c3aed,#ec4899)',snow:'linear-gradient(180deg,#0f172a,#38bdf8,#f8fafc)'};
+ const rv=document.getElementById('roomView');rv.style.background=bg[t]||bg.aurora;rv.dataset.theme=String(t).toLowerCase().replace(' theme','').replace('royal palace','palace')}
 function seatTotal(){return Number(extra.seatCount[room?.id]||8)}
 let lastSeatBeat=0;
 async function seatHeartbeat(){if(!db||!room||!me||!mySeat)return;const now=Date.now();if(now-lastSeatBeat<4000)return;lastSeatBeat=now;
@@ -2194,13 +2247,14 @@ async function leaveRoom(){wantSeatNo=null;roomMinimized=false;updateRoomFloat()
  if(mySeat)await db.from('seats').delete().eq('id',mySeat.id);
  mySeat=null;muted=false;stopVoice();room=null;roomMinimized=false;updateRoomFloat();document.getElementById('roomView').style.display='none';showPage('home');renderMe();loadRooms()}
 function leaveRoomSoft(){keepRoom('message')}
+function selectRoomTheme(el,val){document.querySelectorAll('.themeCard').forEach(c=>c.classList.toggle('on',c===el));const h=document.getElementById('rsTheme');if(h)h.value=val;if(room){extra.roomTheme=extra.roomTheme||{};extra.roomTheme[room.id]=val;applyRoomTheme()}}
 function roomSettings(){if(!isOwner()){openModal(`<h3>⚙️ Room Settings</h3><p><b>${esc(room.name)}</b></p><p class="muted">${esc(room.announcement||'')}</p><p>Theme: ${esc(extra.roomTheme[room.id]||'aurora')}</p>`);return}
  openModal(`<h3>⚙️ Room Settings</h3>
  <label>Room name</label><input id="rsName" value="${esc(room.name)}">
  <label>Announcement</label><textarea id="rsAnn">${esc(room.announcement||'')}</textarea>
  <label>Room cover photo</label><div class="rsCoverPrev" id="rsCoverPrev" ${roomCoverOf(room)?`style="background-image:url(${roomCoverOf(room)})"`:''}></div><input type="file" accept="image/*" onchange="readRoomCover(this)">
  <label>Seat count</label><select id="rsSeats">${[8,12,15].map(n=>`<option ${seatTotal()===n?'selected':''}>${n}</option>`).join('')}</select>
- <label>Theme</label><select id="rsTheme">${['aurora','palace','castle','garden','gold'].map(t=>`<option ${extra.roomTheme[room.id]===t?'selected':''}>${t}</option>`).join('')}</select>
+ <label>Room Theme</label><div class="themeGrid">${[['aurora','🌌','Aurora','linear-gradient(160deg,#082f49,#0f766e,#581c87)'],['palace','👑','Palace','linear-gradient(160deg,#2e1065,#7c3aed,#f59e0b)'],['castle','🏰','Castle','linear-gradient(160deg,#111827,#334155,#7c3aed)'],['garden','🌸','Garden','linear-gradient(160deg,#831843,#db2777,#86efac)'],['gold','✨','Gold','linear-gradient(160deg,#3a2c00,#b8860b,#ffd600)'],['ocean','🌊','Ocean','linear-gradient(160deg,#0c4a6e,#0284c7,#22d3ee)'],['sunset','🌅','Sunset','linear-gradient(160deg,#7c2d12,#ea580c,#facc15)'],['neon','💜','Neon','linear-gradient(160deg,#090014,#7c3aed,#ec4899)']].map(x=>`<div class="themeCard ${(extra.roomTheme[room.id]||'aurora')===x[0]?'on':''}" data-theme-val="${x[0]}" style="background:${x[3]}" onclick="selectRoomTheme(this,'${x[0]}')"><span>${x[1]}</span><b>${x[2]}</b></div>`).join('')}</div><input type="hidden" id="rsTheme" value="${esc(extra.roomTheme[room.id]||'aurora')}"><div class="themeHint">Theme-e tap korlei room-e preview dekhabe. Save chaple sob user-er jonno save hobe.</div>
  <label>Room password (4 digit, khali = lock nai)</label><input id="rsPass" maxlength="4" inputmode="numeric" value="${esc(extra.roomPass[room.id]||'')}">
  <button onclick="saveRoomSettings()">Save</button>
  <div class="row"><button class="alt" onclick="muteAll(true)">🔇 Mute All</button><button class="alt" onclick="muteAll(false)">🔊 Unmute All</button></div>
@@ -4061,7 +4115,7 @@ setInterval(()=>{const ev=eventList().filter(e=>e.live!==false);if(!ev.length)re
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},4000);
-const SH_BUILD='2026-12-20-game-no-bottom-toast';
+const SH_BUILD='2026-12-20-room-original-setup';
 try{const _qs=new URLSearchParams(location.search);
  if(!_qs.has('code')&&!location.hash.includes('access_token')){
   // GitHub Pages 10 minute cache rakhe: app bondho kore khulleo purono
