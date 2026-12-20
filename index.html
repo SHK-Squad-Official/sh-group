@@ -2261,6 +2261,20 @@ document.addEventListener('visibilitychange',function(){document.body&&document.
 .rpPodAva:before{content:'👑';position:absolute;top:-21px;left:50%;transform:translateX(-50%);font-size:21px}
 .rpPodName{margin-top:7px;font-weight:1000;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 5px #000}
 .rpPodCoin{color:#ffe082;font-weight:1000;font-size:13.5px;margin-top:2px}
+.roomLvBadge{display:inline-flex;align-items:center;gap:3px;background:linear-gradient(90deg,#6a1b9a,#ad1457,#f5b301);color:#fff;border:1px solid #ffe082;border-radius:99px;padding:2px 8px;font-size:11px;font-weight:1000;white-space:nowrap;vertical-align:middle}
+.roomLvBadge.big{font-size:12.5px;padding:4px 11px}
+.roomLvBar{height:10px;background:#0003;border:1px solid #ffffff44;border-radius:99px;overflow:hidden;margin:6px 0}
+.roomLvBar i{display:block;height:100%;background:linear-gradient(90deg,#7b2ff7,#f107a3,#ffd600);border-radius:99px}
+.roomLvBox{background:linear-gradient(145deg,#2b1055,#4a148c 55%,#7b1e3a);color:#fff;border:1.5px solid #ffd76a;border-radius:16px;padding:11px 13px;margin:10px 0;text-align:left}
+.roomLvBox .rlTop{display:flex;justify-content:space-between;gap:8px;font-weight:1000}
+.roomLvBox small{color:#ffe9b0}
+.cupActions{display:flex;gap:6px;flex:0 0 auto}
+.cupActions button{width:auto;margin:0;padding:8px 10px;border-radius:99px;font-size:12px;font-weight:900}
+.rpRankRow{display:flex;align-items:center;gap:9px;background:#ffffff14;border:1px solid #ffffff2a;border-radius:13px;padding:8px 10px;margin:7px 0;color:#fff;cursor:pointer}
+.rpRankRow .grow{flex:1;min-width:0}
+.rpRankRow small{display:block;color:#cfe8ff}
+.rpXpGet{color:#7dffb0;font-weight:1000;white-space:nowrap}
+.rpXpWait{color:#ffd76a;font-weight:900;white-space:nowrap;font-size:12px}
 .rpGiftExp{margin-top:10px;background:#0a2470;border:1.5px solid #35b6ff;border-radius:14px;padding:10px}
 .rpGiftExp .progress{height:13px;background:#03122e;border:1px solid #ffffff55;margin:7px 0}
 .rpGiftExp .progress i{background:linear-gradient(90deg,#35b6ff,#7b2ff7,#ffd600)}
@@ -2453,7 +2467,7 @@ html.sh-smooth #chat,html.sh-smooth .seatName,html.sh-smooth .welcomeBox,html.sh
 </nav></div>
 
 <div id="roomView"><main>
-<div class="glass roomtop"><div class="grow"><div class="roomidbox" onclick="openRoomMembers()" title="Room ID and people in this room"><div id="roomCoverThumb">🎙️</div><div><b id="roomName"></b><span class="badge" id="roomMeta"></span></div></div>
+<div class="glass roomtop"><div class="grow"><div class="roomidbox" onclick="openRoomMembers()" title="Room ID and people in this room"><div id="roomCoverThumb">🎙️</div><div><b id="roomName"></b><span class="badge" id="roomMeta"></span> <span class="roomLvBadge" id="roomLvBadge" onclick="event.stopPropagation();openRoomLevel()" title="Room Level">🏠 Room Lv.1</span></div></div>
 <div id="announce"></div><button class="trophybtn" onclick="openContribution()">🏆 <span id="contrib">0</span> ›</button></div>
 <div class="topbtns"><button class="rtSettings" onclick="roomSettings()" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8.2A3.8 3.8 0 1 0 12 15.8 3.8 3.8 0 0 0 12 8.2Z" fill="#fff"/><path d="M19.4 13.5c.1-.5.1-1 0-1.5l2-1.6-2-3.4-2.4 1a8 8 0 0 0-1.3-.8L15.3 4h-4l-.4 2.6a8 8 0 0 0-1.3.8l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 1.5l-2 1.6 2 3.4 2.4-1c.4.3.8.6 1.3.8l.4 2.6h4l.4-2.6c.5-.2.9-.5 1.3-.8l2.4 1 2-3.4-2-1.6Z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/></svg></button><button class="rtShare" onclick="shareRoom()" title="Share" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.3 10.8 15.2 6.7M8.3 13.2l6.9 4.1" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/><circle cx="5.8" cy="12" r="3" fill="#fff"/><circle cx="18" cy="5.5" r="3" fill="#fff"/><circle cx="18" cy="18.5" r="3" fill="#fff"/><circle cx="5.8" cy="12" r="1.15" fill="#079b72"/><circle cx="18" cy="5.5" r="1.15" fill="#079b72"/><circle cx="18" cy="18.5" r="1.15" fill="#079b72"/></svg></button><button class="rtExit" onclick="confirmLeave()" title="Exit" aria-label="Exit"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M6.7 6.2a8 8 0 1 0 10.6 0" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></button></div></div>
 <p id="voiceNote"></p>
@@ -2886,7 +2900,7 @@ function profilePopupHtml(u,opts){opts=opts||{};const pid=Number(u.id),isMe=!!op
   <div class="profHead"><div class="profAvatarWrap">${avatarHtml(u.name,avatarOf(pid,u),86)}<span class="liveEmojiSlot" data-live-emoji="${pid}">${liveEmojiHtml(pid)}</span></div>
    <div class="profName">${svipName(u.name,pid)}${gender?`<span class="profGender ${gender==='female'?'f':''}">${gender==='female'?'♀':'♂'}</span>`:''}</div>
    <div class="profId">Id: <span class="idcopy" title="Select and press Ctrl+C, or tap the copy icon" onclick="copyText('${100000+pid}')">${100000+pid}</span><span class="copyic" title="Copy ID" onclick="copyText('${100000+pid}')">⧉</span>${rm?` · Room Id: <span class="idcopy" onclick="copyText('${roomDisplayId(rm)}')">${roomDisplayId(rm)}</span>`:''}</div>
-   <div class="profLvRow"><span class="profLv">⬡ Lv.${level} · ⭐ ${fmt(xp)} XP</span><span class="profLvDot"></span>${svipBadge(pid)}${liveRoom?'<span class="badge">● LIVE</span>':''}</div>
+   <div class="profLvRow"><span class="profLv">⬡ User Lv.${level} · ⭐ ${fmt(xp)} XP</span>${rm&&typeof roomLvBadgeHtml==='function'?roomLvBadgeHtml(rm.id):''}<span class="profLvDot"></span>${svipBadge(pid)}${liveRoom?'<span class="badge">● LIVE</span>':''}</div>
    <div class="profMedals">${medals}</div>
    <div class="profStats">
     <div ${isMe?`onclick="openPeople('followers')"`:''}><b id="profFollowersCount">${followers}</b><span>Followers</span></div>
@@ -2918,7 +2932,7 @@ async function openUserProfile(pid){pid=Number(pid);await Promise.all([fetchProf
    else{const rr=await db.from('rooms').select('*').eq('id',seat.room_id).maybeSingle();liveRoom=rr.data||liveRoom}}
   else if(!liveRoom||String(liveRoom.id)!==String(seat&&seat.room_id))liveRoom=(room&&(seats||[]).some(x=>String(x.profile_id)===String(pid)))?room:null;
  }}catch(e){}
- if(rm)await fetchRoomCovers([rm],true);
+ if(rm){await fetchRoomCovers([rm],true);if(typeof fetchRoomXp==='function')await fetchRoomXp([rm.id],true)}
  const isMe=me&&String(pid)===String(me.id);
  openModal(profilePopupHtml(u,{isMe,room:rm,liveRoom,live:!!liveRoom}),{stack:true})}
 
@@ -3194,7 +3208,7 @@ function renderMe(){if(!me)return;syncMySvip(false);
   [ic.invite,'Invite Friends','<span class="earn">🎁 Earn Coins</span> ›','openInvite()'],
   [ic.svip,'SVIP',(svipOf(me.id)?'SVIP'+svipOf(me.id)+' ›':'Join Now ›'),'openSVIP()'],
   [ic.medal,'Medal','›','openMedal()'],
-  [ic.level,'Level','<span class="lvbadge">Lv.'+userLevelOf(me.id)+' · ⭐ '+fmt(userXpOf(me.id))+' XP</span> ›','openLevel()'],
+  [ic.level,'User Level','<span class="lvbadge">Lv.'+userLevelOf(me.id)+' · ⭐ '+fmt(userXpOf(me.id))+' XP</span> ›','openLevel()'],
   [ic.cp,'CP/Friend',((typeof cpPartnerOf==='function'&&cpPartnerOf(me.id))?'💞 '+esc(cpPartnerOf(me.id).name||('ID '+(100000+Number(cpPartnerOf(me.id).id))))+' ›':'›'),'openCP()'],
   [ic.family,'Family',(extra.family?'<span class="famMeBadge">👨‍👩‍👧 '+esc(extra.family)+((typeof myFamily==='function'&&myFamily())?' · Lv.'+famLevel(myFamily()):'')+'</span> ›':'Join Now ›'),'openFamily()','famMenuRow'],
   [ic.store,'Store','›','openStore()'],
@@ -3209,7 +3223,7 @@ async function copyText(t){t=String(t);let ok=false;try{if(navigator.clipboard&&
  toast(ok?('Copied: '+t+' — now press Ctrl+V / Paste'):('Copy failed, select the ID and press Ctrl+C: '+t));return ok}
 function mineBars(){return '<svg viewBox="0 0 16 12" fill="#12cfa5"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="4.5" width="3" height="7.5" rx="1"/><rect x="9" y="2" width="3" height="10" rx="1"/><rect x="13" y="0" width="3" height="12" rx="1" opacity=".45"/></svg>'}
 function mineRoomRow(r,own){const cv=roomCoverOf(r)||avatarOf(r.owner_id,profiles[r.owner_id])||(own?extra.avatar:'');const tints=['#fff7e8','#f3eaff','#ffffff','#e8fff6','#ffeef5','#eaf4ff'];const cnt=Math.max(roomCounts[r.id]||0,(room&&String(room.id)===String(r.id))?seats.length:0);const oav=avatarOf(r.owner_id,profiles[r.owner_id])||(own?extra.avatar:'');const oname=(profiles[r.owner_id]&&profiles[r.owner_id].name)||roomHosts[r.owner_id]||r.name||'S';
- return `<div class="${own?'mineOwn':'mineRow'}" ${own?'':`style="background:${tints[Math.abs(Number(r.id)||0)%tints.length]}"`} onclick="${own?'enterOwnRoom()':`enterRoom(${r.id})`}"><div class="mineCoverWrap"><div class="mineCover" ${cv?`style="background-image:url(${cv})"`:''}>${cv?'':'🎙️'}</div></div><div class="mineInfo"><div class="mineName">${svipName(r.name||'SH Room',r.owner_id)}${extra.roomPass[r.id]?' 🔒':''}</div><div class="mineMeta"><span class="bdFlag"></span>${own?`<span class="mineOwnerAv" ${oav?`style="background-image:url(${oav})"`:''}>${oav?'':esc(String(oname)[0].toUpperCase())}</span>`:''}<span class="mineCount">${mineBars()}${cnt}</span></div><div class="mineAnn">${esc(r.announcement||"Welcome to my room, let's chat together!")}</div></div></div>`}
+ return `<div class="${own?'mineOwn':'mineRow'}" ${own?'':`style="background:${tints[Math.abs(Number(r.id)||0)%tints.length]}"`} onclick="${own?'enterOwnRoom()':`enterRoom(${r.id})`}"><div class="mineCoverWrap"><div class="mineCover" ${cv?`style="background-image:url(${cv})"`:''}>${cv?'':'🎙️'}</div></div><div class="mineInfo"><div class="mineName">${svipName(r.name||'SH Room',r.owner_id)}${extra.roomPass[r.id]?' 🔒':''}</div><div class="mineMeta"><span class="bdFlag"></span>${own?`<span class="mineOwnerAv" ${oav?`style="background-image:url(${oav})"`:''}>${oav?'':esc(String(oname)[0].toUpperCase())}</span>`:''}<span class="mineCount">${mineBars()}${cnt}</span>${typeof roomLvBadgeHtml==='function'?roomLvBadgeHtml(r.id):''}</div><div class="mineAnn">${esc(r.announcement||"Welcome to my room, let's chat together!")}</div></div></div>`}
 function homeList(kind,btn){if(btn){btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on'));btn.classList.add('on')}
  const el=document.getElementById('mineList');if(!el)return;
  if(kind==='followedUsers'){ensureFollowExtra();const ids=extra.followingIds.slice();const tints=['#fff7e8','#f3eaff','#ffffff','#e8fff6','#ffeef5','#eaf4ff'];el.innerHTML=ids.length?ids.map((id,i)=>{const n=(profiles[id]&&profiles[id].name)||extra.followNames[id]||('ID '+(100000+Number(id)));const av=avatarOf(id,profiles[id]);return `<div class="mineRow" style="background:${tints[i%tints.length]}" onclick="openUserProfile(${id})"><div class="mineCoverWrap"><div class="mineCover" ${av?`style="background-image:url(${av})"`:''}>${av?'':esc(String(n)[0].toUpperCase())}</div></div><div class="mineInfo"><div class="mineName">${svipName(n,id)}</div><div class="mineMeta"><span class="bdFlag"></span></div><div class="mineAnn">ID: ${100000+Number(id)}</div></div><div class="mineUserBtns"><button onclick="event.stopPropagation();openUserProfile(${id})">Profile</button><button class="alt" onclick="event.stopPropagation();privateChat('${esc(n)} (ID ${100000+Number(id)})')">Chat</button></div></div>`}).join(''):'<div class="mineEmpty">No followed users yet. Follow someone from their profile.</div>';if(ids.length)fetchProfiles(ids).then(ch=>{if(ch)homeList('followedUsers')});return}
@@ -3290,7 +3304,7 @@ async function runSearch(){const box=document.getElementById('searchResults');if
  users=users.map(u=>Object.assign({},u,profiles[u.id]||{}));
  if(!rooms.length&&!users.length){box.innerHTML='<div class="card">Nothing found. Check the ID (100001…) — Room ID and User ID are the same.</div>';return}
  const roomHtml=rooms.length?rooms.map(r=>{const c=liveCounts[r.id]||0;const own=me&&String(r.owner_id)===String(me.id);const open=c>0||own;const cv=roomCoverOf(r);const host=users.find(u=>String(u.id)===String(r.owner_id));
-  return `<div class="card searchPreview"><div class="searchRoomCover" ${cv?`style="background-image:url(${cv})"`:''}>${cv?'':'🎙️'}${open?'<span class="livebadge">● LIVE</span>':''}</div><b>🇧🇩 ${esc(r.name)}</b>${own?'<span class="badge">★ My Room</span>':''}<div class="muted">Room ID: <span class="idcopy" title="Select and press Ctrl+C, or tap Copy">${roomDisplayId(r)}</span><button class="alt copybtn" onclick="copyText('${roomDisplayId(r)}')">Copy</button></div><div class="muted">Host: ${svipName(host?host.name:(roomHosts[r.owner_id]||'SH User'),r.owner_id)} ${svipBadge(r.owner_id)} · ID: ${100000+Number(r.owner_id)}</div><div>${open?'<span class="badge">● LIVE · 👤 '+c+' people here</span>':'<span class="muted">Room is not open now</span>'}</div>${open?`<button onclick="enterRoom(${r.id})">Enter Room ›</button>`:'<button disabled>Room Closed</button>'}</div>`}).join(''):'<div class="card searchEmpty">🎙️<br>Room not found</div>';
+  return `<div class="card searchPreview"><div class="searchRoomCover" ${cv?`style="background-image:url(${cv})"`:''}>${cv?'':'🎙️'}${open?'<span class="livebadge">● LIVE</span>':''}</div><b>🇧🇩 ${esc(r.name)}</b>${own?'<span class="badge">★ My Room</span>':''}<div>${typeof roomLvBadgeHtml==='function'?roomLvBadgeHtml(r.id,true):''}</div><div class="muted">Room ID: <span class="idcopy" title="Select and press Ctrl+C, or tap Copy">${roomDisplayId(r)}</span><button class="alt copybtn" onclick="copyText('${roomDisplayId(r)}')">Copy</button></div><div class="muted">Host: ${svipName(host?host.name:(roomHosts[r.owner_id]||'SH User'),r.owner_id)} ${svipBadge(r.owner_id)} · ID: ${100000+Number(r.owner_id)}</div><div>${open?'<span class="badge">● LIVE · 👤 '+c+' people here</span>':'<span class="muted">Room is not open now</span>'}</div>${open?`<button onclick="enterRoom(${r.id})">Enter Room ›</button>`:'<button disabled>Room Closed</button>'}</div>`}).join(''):'<div class="card searchEmpty">🎙️<br>Room not found</div>';
  const userHtml=users.length?users.map(u=>{const rid=userRoom[u.id];const rm=rid?rooms.find(r=>String(r.id)===String(rid)):null;const ownRoomOfUser=rooms.find(r=>String(r.owner_id)===String(u.id));const isMe=me&&String(u.id)===String(me.id);const goRoom=rid||(ownRoomOfUser?ownRoomOfUser.id:null);
   return `<div class="card searchPreview">${avatarHtml(u.name,avatarOf(u.id,u),64)}<b>${svipName(u.name,u.id)}</b>${svipBadge(u.id)}${isMe?'<span class="badge">★ Your ID</span>':''}<div class="muted">User ID: <span class="idcopy" title="Select and press Ctrl+C, or tap Copy">${100000+Number(u.id)}</span><button class="alt copybtn" onclick="copyText('${100000+Number(u.id)}')">Copy</button></div>${u.bio?'<div class="muted">'+esc(u.bio)+'</div>':''}<div>${rid?'<span class="badge">● LIVE in room</span><div class="muted">'+(rm?esc(rm.name)+' · Room ID '+(roomDisplayId(rm)):'')+'</div>':ownRoomOfUser?'<div class="muted">Your Room ID: '+(roomDisplayId(ownRoomOfUser))+'</div>':'<span class="muted">Not in any room now</span>'}</div>${goRoom?`<button onclick="enterRoom(${goRoom})">${rid?'Enter Room ›':'View Room ›'}</button>`:''}<button onclick="openUserProfile(${u.id})">Profile ›</button>${isMe?'':followBtnHtml(u.id,u.name)}${isMe?'<button onclick="clearSearch();showPage(\'me\')">My Profile ›</button>':''}</div>`}).join(''):'<div class="card searchEmpty">👤<br>User not found</div>';
  box.innerHTML=`<div class="searchSplit"><div class="searchCol"><h3>🎙️ Room</h3>${roomHtml}</div><div class="searchCol"><h3>👤 User</h3>${userHtml}</div></div>`}
@@ -3316,7 +3330,8 @@ function renderRooms(){renderHomeShortcuts();const q=(document.getElementById('s
  const covers=['linear-gradient(150deg,#4a148c,#d81b60,#ff8a00)','linear-gradient(150deg,#0d47a1,#00838f,#00c896)','linear-gradient(150deg,#311b92,#7b2ff7,#f107a3)','linear-gradient(150deg,#00695c,#26a69a,#ab47bc)','linear-gradient(150deg,#1a237e,#3949ab,#00acc1)','linear-gradient(150deg,#4e342e,#ad1457,#ffb300)'];
  const bars='<svg viewBox="0 0 16 12" fill="#fff"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="4.5" width="3" height="7.5" rx="1"/><rect x="9" y="2" width="3" height="10" rx="1"/><rect x="13" y="0" width="3" height="12" rx="1" opacity=".45"/></svg>';
  document.getElementById('rooms').innerHTML=list.map(r=>{const cv=roomCoverOf(r);const sv=svipOf(r.owner_id);
-  return `<div class="card room" onclick="enterRoom(${r.id})"><div class="roomFrame"><div class="roomcover" style="${cv?`background-image:url(${cv})`:`background:${covers[Math.abs(Number(r.id))%covers.length]}`}">${cv?'':'<span class="party">🧑‍🎤👩‍🎤</span>'}${sv?`<span class="roomSvip">SVIP${sv}</span>`:''}<span class="roomRocket">🚀</span><span class="listeners">${bars}${roomCounts[r.id]||0}</span></div></div><div class="roomNameLine"><span>🇧🇩</span><span class="rn">${esc(r.name)}</span>${extra.roomPass[r.id]?'<span>🔒</span>':''}</div></div>`}).join('')||'<div class="roomEmpty">No one is seated in any room right now.<br>When someone takes a seat, the room will show in Popular.</div>'}
+  return `<div class="card room" onclick="enterRoom(${r.id})"><div class="roomFrame"><div class="roomcover" style="${cv?`background-image:url(${cv})`:`background:${covers[Math.abs(Number(r.id))%covers.length]}`}">${cv?'':'<span class="party">🧑‍🎤👩‍🎤</span>'}${sv?`<span class="roomSvip">SVIP${sv}</span>`:''}<span class="roomRocket">🚀</span><span class="listeners">${bars}${roomCounts[r.id]||0}</span></div></div><div class="roomNameLine"><span>🇧🇩</span><span class="rn">${esc(r.name)}</span>${extra.roomPass[r.id]?'<span>🔒</span>':''}</div><div style="padding:4px 2px 0">${typeof roomLvBadgeHtml==='function'?roomLvBadgeHtml(r.id):''}</div></div>`}).join('')||'<div class="roomEmpty">No one is seated in any room right now.<br>When someone takes a seat, the room will show in Popular.</div>';
+ if(list.length&&typeof fetchRoomXp==='function')fetchRoomXp(list.map(r=>r.id))}
 async function dailyCheckin(){const today=new Date().toDateString();
  if(localStorage.getItem('shg_checkin')===today)return toast('Today check-in already claimed');
  localStorage.setItem('shg_checkin',today);extra.checkinStreak++;saveExtra();await earn(100);toast('🎁 Daily Check-in 100 coins! Streak: '+extra.checkinStreak)}
@@ -3340,7 +3355,10 @@ async function enterRoom(id){if(typeof closeGameModal==='function')closeGameModa
  const sigPromise=(async()=>{try{if(db){const q=await db.from('voice_signals').select('id').eq('room_id',room.id).eq('receiver_id',me.id).order('id',{ascending:false}).limit(1);if(q.data&&q.data[0])lastSignal=q.data[0].id}}catch(e){}})();
  roomMinimized=false;updateRoomFloat();document.getElementById('roomView').style.display='block';
  document.getElementById('roomName').textContent=room.name;
- document.getElementById('roomMeta').textContent='ID: '+(roomDisplayId(room));
+  document.getElementById('roomMeta').textContent='ID: '+(roomDisplayId(room));
+  if(typeof updateRoomLvUi==='function')updateRoomLvUi();
+  if(typeof fetchRoomXp==='function')fetchRoomXp([room.id],true);
+  if(typeof pollRocketLaunches==='function')pollRocketLaunches(true);
  document.getElementById('announce').textContent='Announcement: '+(room.announcement||'');
  document.getElementById('roomAnnounce2').textContent=room.announcement||'';const _ab=document.getElementById('announceBox');if(_ab)_ab.classList.remove('expanded');
  document.getElementById('chat').innerHTML='<div class="msg sys">👋 '+esc(me.name)+' joined the room</div>';chatScrollBottom(false);
@@ -3869,6 +3887,7 @@ async function openRoomMembers(){if(!room)return;const rid=room.id;
   return `<div class="onlineRow" onclick="openChatProfile(${pid})"><span class="onlineAvatar" ${u.av?`style="background-image:url(${u.av})"`:''}>${u.av?'':esc(String(u.name)[0].toUpperCase())}</span><div class="onlineRowInfo"><div class="onlineNameLine">${role}<span class="nm">${svipName(u.name,pid)}</span>${x.muted?'<span title="Muted">🔇</span>':''}</div>${onlineUserBadges(pid,u.pr)}</div><button class="onlineWarn" onclick="reportOnlineUser(event,${pid})" title="Report" aria-label="Report user">⚠</button></div>`}).join('');
  openModal(`<div class="onlineSheet">
   <div class="onlineRoomHead"><div class="onlineRoomCover" ${cover?`style="background-image:url(${cover})"`:''}>${cover?'':'🎙️'}</div><div class="onlineRoomInfo"><div class="onlineRoomName">${esc(room.name||'Room')}</div><div class="onlineRoomId" onclick="copyRoomId()" title="Tap to copy Room ID">ID:${roomDisplayId(room)} ⧉</div></div><button class="onlineWarn" onclick="reportOnlineUser(event,${ownerId})" title="Report" aria-label="Report room owner">⚠</button></div>
+  ${typeof roomLvBoxHtml==='function'?roomLvBoxHtml(room.id):''}
   <div class="onlineOwner" onclick="openChatProfile(${ownerId})"><span class="onlineAvatar" ${owner.av?`style="background-image:url(${owner.av})"`:''}>${owner.av?'':esc(String(owner.name)[0].toUpperCase())}</span><div class="onlineOwnerInfo"><div class="onlineNameLine"><span class="onlineRole owner">Owner</span><span class="nm">${svipName(owner.name,ownerId)}</span></div><div class="onlineBio">${esc(owner.bio||'Room Owner')}</div></div>${ownerFollow}</div>
   <div class="onlineTitle">Online Users <span>(${list.length})</span></div>
   ${rows||'<div class="onlineEmpty">No one is on a seat right now.</div>'}
@@ -4224,6 +4243,7 @@ function recordGamePlay(amount,game,betId){amount=Math.floor(Number(amount)||0);
  if(!me||amount<=0||game==='Ludo')return false; /* Ludo-te bet nai, win coin-e commission na */
  try{if(typeof famRecordGamePlay==='function')famRecordGamePlay(amount,game,betId)}catch(e){}
  try{if(typeof rankRecordPlay==='function')rankRecordPlay(amount,game)}catch(e){}
+ try{if(typeof roomXpRecordPlay==='function')roomXpRecordPlay(amount,game)}catch(e){}
  const inviterId=myInviterId();if(inviterId==null||String(inviterId)===String(me.id))return false;
  const commission=Math.floor(amount*INVITE_COMMISSION_PCT/100);if(commission<=0)return false;
  const eventId='invcom-'+(betId||('g'+Date.now().toString(36)+Math.random().toString(36).slice(2,9)));
@@ -4275,6 +4295,24 @@ function updateContribLabel(){const el=document.getElementById('contrib');if(el)
 let contribModalTab=null;
 function refreshContributionModal(){const modal=document.getElementById('modal'),sheet=document.getElementById('sheet');
  if(contribModalTab&&modal&&modal.style.display!=='none'&&sheet&&sheet.dataset.contrib===contribModalTab)openContribution(contribModalTab,true)}
+
+function cupPerson(pid){pid=Number(pid);const pr=profiles[pid]||{};
+ const rows=(extra.contrib||[]).filter(c=>String(c.senderId)===String(pid));
+ const last=rows.length?rows[rows.length-1]:null;
+ return{id:pid,name:pr.name||(last?contribSenderName(last):'')||('ID '+(100000+pid)),
+  avatar:avatarOf(pid,pr)||(last?contribSenderAvatar(last):'')}} 
+function cupMention(ev,pid){ev&&ev.stopPropagation();if(!room)return toast('Please enter a room first');
+ const u=cupPerson(pid);closeModal();openCommentComposer();
+ setTimeout(()=>{const i=document.getElementById('commentInput');if(!i)return;
+  const tag='@'+u.name+' ID:'+(100000+Number(pid))+' ';
+  i.value=(tag+i.value.replace(tag,'')).slice(0,300);i.focus();
+  try{i.setSelectionRange(i.value.length,i.value.length)}catch(e){}
+  updateCommentSend()},90)}
+function cupGift(ev,pid){ev&&ev.stopPropagation();if(!room)return toast('Please enter a room first');
+ if(me&&String(pid)===String(me.id))return toast('You cannot gift yourself. Tap someone else.');
+ const u=cupPerson(pid);giftPreselect={id:Number(pid),name:u.name,avatar:u.avatar||''};
+ giftAll=false;giftToId=Number(pid);giftTo=u.name;openGifts(null,true);
+ toast('🎁 Gift to '+u.name+' · ID '+(100000+Number(pid)))}
 function openContribution(tab='monthly',skipFetch){contribModalTab=tab;
  if(!skipFetch&&room){const jobs=[];if(typeof fetchRoomContrib==='function')jobs.push(fetchRoomContrib(room.id));
   const ids=[...new Set((extra.contrib||[]).filter(c=>String(c.room)===String(room.id)&&isGiftContrib(c)).map(c=>c.senderId).filter(x=>x!=null))];
@@ -4287,10 +4325,10 @@ function openContribution(tab='monthly',skipFetch){contribModalTab=tab;
   by[key].total+=Number(c.amount)||0;if((c.at||0)>=(by[key].last.at||0))by[key].last=c});
  const list=Object.values(by).sort((a,b)=>b.total-a.total);
  const onlineIds=new Set((typeof seats!=='undefined'?seats:[]).map(x=>String(x.profile_id)));
- openModal(`<h3>🏆 Contribution</h3><div class="tabs">${['daily','weekly','monthly'].map(t=>`<button class="${tab===t?'on':''}" onclick="openContribution('${t}')">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>
+ openModal(`<h3>🏆 Contribution</h3>${room&&typeof roomLvBoxHtml==='function'?roomLvBoxHtml(room.id):''}<p class="muted">Tap a name/ID for profile · <b>@ Mention</b> writes their name below in comment · <b>🎁 Gift</b> opens gift panel for them.</p><div class="tabs">${['daily','weekly','monthly'].map(t=>`<button class="${tab===t?'on':''}" onclick="openContribution('${t}')">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>
  <p class="coin">Total: 🪙 ${fmt(rows.reduce((a,c)=>a+(Number(c.amount)||0),0))}</p>
  ${list.length?list.map((x,i)=>{const nm=contribSenderName(x.last),av=contribSenderAvatar(x.last),online=x.id!=null&&onlineIds.has(String(x.id));
-  return `<div class="listrow" ${x.id!=null?`onclick="openUserProfile(${Number(x.id)})"`:''}><b>${i+1}.</b><span style="position:relative;flex:0 0 auto">${avatarHtml(nm,av,52)}${online?'<span style="position:absolute;right:1px;bottom:1px;width:13px;height:13px;border-radius:50%;background:#22c55e;border:2px solid #fff"></span>':''}</span><div class="grow"><b>${x.id!=null?svipName(nm,x.id):esc(nm)}</b>${x.id!=null?svipBadge(x.id):''}<div class="muted">${x.id!=null?'ID: '+(100000+Number(x.id))+' · ':''}${online?'🟢 Online':'🎁 Gift'}</div></div><b>🪙 ${fmt(x.total)}</b></div>`}).join(''):'<p class="muted">No gift coins yet. Send someone a gift and it will show here. Game coins do not add to the cup.</p>'}`);
+  return `<div class="listrow" ${x.id!=null?`onclick="openUserProfile(${Number(x.id)})"`:''}><b>${i+1}.</b><span style="position:relative;flex:0 0 auto">${avatarHtml(nm,av,52)}${online?'<span style="position:absolute;right:1px;bottom:1px;width:13px;height:13px;border-radius:50%;background:#22c55e;border:2px solid #fff"></span>':''}</span><div class="grow"><b>${x.id!=null?svipName(nm,x.id):esc(nm)}</b>${x.id!=null?svipBadge(x.id):''}<div class="muted">${x.id!=null?'ID: '+(100000+Number(x.id))+' · ':''}${online?'🟢 Online':'🎁 Gift'}</div></div><b>🪙 ${fmt(x.total)}</b>${x.id!=null?`<span class="cupActions"><button class="alt" onclick="cupMention(event,${Number(x.id)})" title="Mention in comment">@ Mention</button><button onclick="cupGift(event,${Number(x.id)})" title="Send gift">🎁 Gift</button></span>`:''}</div>`}).join(''):'<p class="muted">No gift coins yet. Send someone a gift and it will show here. Game coins do not add to the cup.</p>'}`);
  const sheet=document.getElementById('sheet');if(sheet)sheet.dataset.contrib=tab}
 const ROCKET_TIERS=[3000000,6000000,9000000,15000000,22000000,30000000];
 const ROCKET_COLORS=[['#ff1744','#ff8a80','#fff'],['#ff2e9e','#c77dff','#ffe082'],['#7b2ff7','#e040fb','#ffd600'],['#ffb300','#ff7a00','#fff59d'],['#1267e8','#35b6ff','#ffd600'],['#00c853','#69f0ae','#ffd600']];
@@ -4344,7 +4382,7 @@ function rocketProgressInfo(rid){const tiers=rocketTiers(),max=tiers[tiers.lengt
  const pct=next>prev?Math.max(0,Math.min(100,(progress-prev)/(next-prev)*100)):0;
  return{tiers,max,total,cycle,progress,next,nextTier:nextIndex+1,prev,reached,pct,remaining:Math.max(0,next-progress)}}
 function rocketTier(rid){return rocketProgressInfo(rid==null?(room?room.id:null):rid).reached}
-function renderRocket(){const el=document.getElementById('rocketBox');if(!el)return;
+function renderRocket(){if(typeof updateRoomLvUi==='function')updateRoomLvUi();const el=document.getElementById('rocketBox');if(!el)return;
  const info=rocketProgressInfo(room?room.id:null);extra.rocket=info.progress;
  el.innerHTML=`<div class="rocketWidget lv${info.nextTier}" onclick="rocketPanel()" title="Rocket Lv.${info.nextTier} · Gift coin ${fmtFull(info.progress)} / ${fmtFull(info.next)}"><div class="rocketWidgetIcon">🚀</div><span class="rocketCoinPill">🪙 ${fmt(info.progress)} / ${fmt(info.next)}<small>Rocket Lv.${info.nextTier} · ${fmt(info.remaining)} left</small></span></div>`}
 function syncRocketBaseline(rid){if(rid==null)return;const st=rocketRoomState(rid);
@@ -4468,6 +4506,12 @@ function launchRocket(tier,rid,gv,cycle,threshold){
     nijer phone-ei jog hobe, level kokhono reset hobe na. */
  const mine=me?receivers.find(x=>x.id!=null&&String(x.id)===String(me.id)):null;
  if(mine)awardRocketXp(key,tier,mine.rank);
+ /* Burst-er receiver list server-e: app bondho thaka TOP1/2/3
+    porer bar khulle XP catch korbe, ekbar-i (dedupe key). */
+ if(receivers.length&&typeof publishRocketLaunchEvent==='function')
+  publishRocketLaunchEvent({key,tier,cycle:Number(cycle)||0,threshold:Number(threshold)||0,
+   roomId:rid,roomName,receivers,at:claim.at||Date.now()});
+ if(typeof roomXpRecordLaunch==='function')roomXpRecordLaunch(rid,tier,key);
  if(room&&String(room.id)===String(rid)){
   /* Full rocket shudhu ei room-ei, 9 second. TOP1-er chhobi dana
      shoho upore vasbe, niche blue Reward popup-e TOP1/2/3 EXP. */
@@ -4541,6 +4585,229 @@ function awardRocketXp(key,tier,rank){if(!key||!me)return 0;const w=rocketXpWall
  if(typeof publishXpEvent==='function'){try{const px=publishXpEvent('rocket',gain);if(px&&px.catch)px.catch(()=>{})}catch(e){}}
  if(typeof publishMyProfile==='function'){try{const pr=publishMyProfile(true);if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}
  if(typeof renderMe==='function')renderMe();return gain}
+/* ===== Room Level (max 113) + Rocket launch XP catch-up =====
+   User Level (gift/rocket EXP) alada, Room Level alada.
+   Room XP: gift 5,000 coin = 1 XP, game bet 25,000 coin = 1 XP,
+   rocket launch bonus Lv.1-6 = 50/100/160/240/360/520 XP.
+   Curve: need(Lv)=80*(Lv-1)^2.05, Lv.113 = 1,270,540 XP.
+   Ek room-e dine sorbochcho 15,000 Room XP (Dhaka din) — ek dine
+   max hobe na (dine sorbochcho pray Lv.13), heavy room-eo max
+   hote kompokkhe ~85 din, bastobe 2-3 mash lagbe.
+   Server event __SH_ROOMXP__ (delta, sid dedupe, sender jachai),
+   owner checkpoint snapshot diye purono event chharao total thake.
+   Rocket launch event __SH_ROCKET_LAUNCH__: burst-er somoy
+   TOP1/2/3 (50K+ gift) receiver list server-e jay, app bondho
+   thakle porer bar khulle XP catch hobe, dedupe ekbar-i. */
+const ROOM_LV_MAX=113,ROOM_XP_GIFT_PER=5000,ROOM_XP_PLAY_PER=25000,
+ ROOM_XP_LAUNCH=[50,100,160,240,360,520],ROOM_XP_DAY_CAP=15000,
+ ROOM_XP_MIG_CAP=5000;
+function roomLvNeed(lv){lv=Math.max(1,Math.min(ROOM_LV_MAX,Number(lv)||1));
+ return lv<=1?0:Math.round(80*Math.pow(lv-1,2.05)/10)*10}
+function roomLvInfo(xp){xp=Math.max(0,Math.floor(Number(xp)||0));
+ let lv=1;while(lv<ROOM_LV_MAX&&xp>=roomLvNeed(lv+1))lv++;
+ const cur=roomLvNeed(lv),next=lv>=ROOM_LV_MAX?cur:roomLvNeed(lv+1);
+ return{xp,level:lv,max:ROOM_LV_MAX,cur,next,left:Math.max(0,next-xp),
+  pct:lv>=ROOM_LV_MAX?100:Math.max(0,Math.min(100,Math.round((xp-cur)/Math.max(1,next-cur)*100)))}}
+function roomXpDayKey(at){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dhaka',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(at||Date.now()))}
+ catch(e){return new Date(at||Date.now()).toDateString()}}
+let roomXpServer={},roomXpFetchAt={},roomXpFetching=false,_roomXpFlushTimer=null,_roomXpFlushing=false;
+function roomXpCache(rid){extra.roomXpCache=extra.roomXpCache&&typeof extra.roomXpCache==='object'?extra.roomXpCache:{};
+ const k=String(rid);if(!extra.roomXpCache[k])extra.roomXpCache[k]={xp:0,at:0};
+ return extra.roomXpCache[k]}
+function roomXpPendingList(){extra.roomXpPending=Array.isArray(extra.roomXpPending)?extra.roomXpPending:[];return extra.roomXpPending}
+function roomXpPendingXp(rid){return roomXpPendingList()
+ .filter(e=>String(e.roomId)===String(rid)).reduce((a,e)=>a+(Number(e.xp)||0),0)}
+function roomXpOf(rid){if(rid==null)return 0;
+ const srv=roomXpServer[String(rid)]?Number(roomXpServer[String(rid)].xp)||0:0;
+ return Math.max(Number(roomXpCache(rid).xp)||0,srv+roomXpPendingXp(rid))}
+function roomLevelOf(rid){return roomLvInfo(roomXpOf(rid)).level}
+function roomLvBadgeHtml(rid,big){const i=roomLvInfo(roomXpOf(rid));
+ return `<span class="roomLvBadge${big?' big':''}" title="Room Level ${i.level} / ${ROOM_LV_MAX} · ${fmt(i.xp)} Room XP">🏠 Room Lv.${i.level}</span>`}
+function roomLvBoxHtml(rid){const i=roomLvInfo(roomXpOf(rid));
+ return `<div class="roomLvBox"><div class="rlTop"><span>🏠 Room Level ${i.level} <small>/ ${ROOM_LV_MAX}</small></span><span>⭐ ${fmt(i.xp)} XP</span></div>
+ <div class="roomLvBar"><i style="width:${i.pct}%"></i></div>
+ <small>${i.level>=ROOM_LV_MAX?'🏆 Highest Room Level reached!':fmt(i.left)+' Room XP more for Room Lv.'+(i.level+1)+' ('+fmt(i.next)+' XP total)'}</small></div>`}
+function updateRoomLvUi(){const el=document.getElementById('roomLvBadge');
+ if(el&&room){const i=roomLvInfo(roomXpOf(room.id));
+  el.textContent='🏠 Room Lv.'+i.level;el.title='Room Level '+i.level+' / '+ROOM_LV_MAX+' · '+fmt(i.xp)+' Room XP'}}
+function openRoomLevel(rid){const id=rid!=null?rid:(room?room.id:(ownRoom?ownRoom.id:null));
+ if(id==null)return toast('Please enter a room first');
+ const show=()=>{const i=roomLvInfo(roomXpOf(id));
+  openModal(`<h3>🏠 Room Level</h3>${roomLvBoxHtml(id)}
+  <p class="muted">Highest Room Level is <b>${ROOM_LV_MAX}</b> (${fmt(roomLvNeed(ROOM_LV_MAX))} Room XP). This is a long journey — it cannot be finished in one day. Playing heavily for about 2–3 months takes a room to the high levels.</p>
+  <p class="muted">🎁 Gift in this room: every <b>5,000 gift coins = +1 Room XP</b><br>
+  🎮 Coin play in this room: every <b>25,000 bet coins = +1 Room XP</b><br>
+  🚀 Rocket launch in this room: <b>Lv.1 +50 · Lv.2 +100 · Lv.3 +160 · Lv.4 +240 · Lv.5 +360 · Lv.6 +520 Room XP</b><br>
+  📅 One room can earn at most <b>${fmt(ROOM_XP_DAY_CAP)} Room XP per day</b>, so more rockets, more gifts and more coin play every day level the room up faster.</p>
+  <p class="muted">Room Level is separate from your own User Level. Everyone sees the same Room Level.</p>`)};
+ show();fetchRoomXp([id],true).then(()=>{const sh=document.getElementById('sheet');
+  if(sh&&document.getElementById('modal').style.display==='flex'&&sh.innerHTML.includes('Room Level'))show()}).catch(()=>{})}
+function roomXpQueue(ev){if(!ev||ev.roomId==null||!(Number(ev.xp)>0))return false;
+ const list=roomXpPendingList();
+ if(ev.sid&&list.some(e=>e.sid===ev.sid))return false;
+ const merge=!_roomXpFlushing&&(ev.source==='gift'||ev.source==='play')?
+  list.find(e=>e.source===ev.source&&String(e.roomId)===String(ev.roomId)&&String(e.actorId)===String(ev.actorId)):null;
+ if(merge){merge.xp=(Number(merge.xp)||0)+(Number(ev.xp)||0);
+  merge.coins=(Number(merge.coins)||0)+(Number(ev.coins)||0);merge.at=ev.at}
+ else list.push(ev);
+ extra.roomXpPending=list.slice(-300);saveExtra();
+ updateRoomLvUi();
+ if(!_roomXpFlushTimer)_roomXpFlushTimer=setTimeout(()=>{_roomXpFlushTimer=null;flushRoomXpPending()},ev.source==='launch'?800:15000);
+ return true}
+function roomXpRecordCoins(rid,coins,source,sid){coins=Math.floor(Number(coins)||0);
+ if(!me||rid==null||coins<=0)return false;
+ const per=source==='gift'?ROOM_XP_GIFT_PER:ROOM_XP_PLAY_PER;
+ extra.roomXpCarry=extra.roomXpCarry&&typeof extra.roomXpCarry==='object'?extra.roomXpCarry:{};
+ const ck=String(rid)+':'+source,carry=Math.max(0,Number(extra.roomXpCarry[ck])||0);
+ const total=carry+coins,xp=Math.floor(total/per);
+ extra.roomXpCarry[ck]=total-xp*per;saveExtra();
+ if(xp<=0)return false;
+ return roomXpQueue({sid:sid||('rx'+source+me.id+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)),
+  type:'delta',source,roomId:rid,actorId:me.id,coins,xp,at:Date.now()})}
+function roomXpRecordGift(gv){if(!gv||!me||gv.roomId==null)return false;
+ if(gv.senderId!=null&&String(gv.senderId)!==String(me.id))return false;
+ return roomXpRecordCoins(gv.roomId,giftTotalOf(gv),'gift',gv.giftId?'gift:'+gv.giftId:null)}
+function roomXpRecordPlay(amount,game){if(!me||!room)return false;
+ return roomXpRecordCoins(room.id,amount,'play',null)}
+function roomXpRecordLaunch(rid,tier,key){if(rid==null||!key)return false;
+ const t=Math.max(1,Math.min(6,Number(tier)||1));
+ return roomXpQueue({sid:'launch:'+key,type:'delta',source:'launch',roomId:rid,
+  actorId:me?me.id:null,tier:t,coins:0,xp:ROOM_XP_LAUNCH[t-1],at:Date.now()})}
+async function flushRoomXpPending(){const list=roomXpPendingList();
+ if(!db||!me||!list.length||_roomXpFlushing)return false;_roomXpFlushing=true;
+ try{return await flushRoomXpPendingInner()}finally{_roomXpFlushing=false}}
+async function flushRoomXpPendingInner(){const list=roomXpPendingList();
+ const mine=list.filter(e=>String(e.actorId)===String(me.id));
+ for(const ev of mine){try{
+   const r=await db.from('messages').insert({room_id:ev.roomId,profile_id:me.id,
+    name:'__SH_ROOMXP__',text:JSON.stringify(ev)});
+   if(r&&r.error)throw r.error;
+   extra.roomXpPending=roomXpPendingList().filter(e=>e.sid!==ev.sid);saveExtra();
+  }catch(e){return false}}
+ return true}
+function roomXpAggregate(rid,rows,ownerId){const seen=new Set(),deltas=[];let snap=null,maxId=0,hasMig=false;
+ (rows||[]).forEach(m=>{maxId=Math.max(maxId,Number(m.id)||0);let ev=null;
+  try{ev=JSON.parse(m.text)}catch(e){return}
+  if(!ev||String(ev.roomId)!==String(rid)||String(m.room_id)!==String(rid))return;
+  if(ev.actorId==null||String(ev.actorId)!==String(m.profile_id))return;
+  if(ev.type==='snapshot'){if(ownerId!=null&&String(ev.actorId)!==String(ownerId))return;
+   const through=Number(ev.throughId)||0;
+   if(!snap||through>snap.throughId||(through===snap.throughId&&(Number(ev.totalXp)||0)>snap.totalXp))
+    snap={throughId:through,totalXp:Math.max(0,Math.floor(Number(ev.totalXp)||0)),
+     dayKey:String(ev.dayKey||''),dayXp:Math.max(0,Math.floor(Number(ev.dayXp)||0))};
+   return}
+  if(ev.type!=='delta'||!ev.sid||seen.has(ev.sid))return;seen.add(ev.sid);
+  let xp=Math.floor(Number(ev.xp)||0);const coins=Math.max(0,Number(ev.coins)||0);
+  if(ev.source==='gift')xp=Math.min(xp,Math.floor(coins/ROOM_XP_GIFT_PER)+1);
+  else if(ev.source==='play')xp=Math.min(xp,Math.floor(coins/ROOM_XP_PLAY_PER)+1);
+  else if(ev.source==='launch')xp=Math.min(xp,ROOM_XP_LAUNCH[Math.max(1,Math.min(6,Number(ev.tier)||1))-1]);
+  else if(ev.source==='migration'){if(ownerId!=null&&String(ev.actorId)!==String(ownerId))return;
+   xp=Math.min(xp,ROOM_XP_MIG_CAP);hasMig=true}
+  else return;
+  if(xp>0)deltas.push({id:Number(m.id)||0,xp,at:Number(ev.at)||Date.now()})});
+ let total=snap?snap.totalXp:0;const dayBuckets={};
+ if(snap&&snap.dayKey)dayBuckets[snap.dayKey]=snap.dayXp;
+ deltas.filter(d=>!snap||d.id>snap.throughId).sort((a,b)=>a.id-b.id).forEach(d=>{
+  const dk=roomXpDayKey(d.at),used=dayBuckets[dk]||0;
+  const credit=Math.max(0,Math.min(d.xp,ROOM_XP_DAY_CAP-used));
+  dayBuckets[dk]=used+credit;total+=credit});
+ const today=roomXpDayKey(Date.now());
+ return{xp:total,dayKey:today,dayXp:dayBuckets[today]||0,hasMig,maxId,
+  eventCount:(rows||[]).length,snapThrough:snap?snap.throughId:0}}
+async function fetchRoomXp(rids,force){rids=[...new Set((rids||[]).filter(x=>x!=null).map(Number).filter(x=>x>0))].slice(0,40);
+ if(!db||!rids.length||roomXpFetching)return false;
+ const now=Date.now(),want=rids.filter(id=>force||now-(roomXpFetchAt[id]||0)>90000);
+ if(!want.length)return false;roomXpFetching=true;
+ want.forEach(id=>roomXpFetchAt[id]=now);
+ try{await flushRoomXpPending();
+  const q=await db.from('messages').select('id,room_id,profile_id,text')
+   .eq('name','__SH_ROOMXP__').in('room_id',want)
+   .order('id',{ascending:false}).limit(Math.min(1000,Math.max(200,want.length*200)));
+  const byRoom={};(q.data||[]).forEach(m=>{(byRoom[String(m.room_id)]=byRoom[String(m.room_id)]||[]).push(m)});
+  let changed=false;
+  want.forEach(id=>{const agg=roomXpAggregate(id,byRoom[String(id)]||[],roomXpOwnerId(id));
+   roomXpServer[String(id)]=agg;
+   const c=roomXpCache(id);
+   if(agg.xp>(Number(c.xp)||0)){c.xp=agg.xp;c.at=now;changed=true}
+   roomXpMaybeMigrate(id,agg);roomXpMaybeCheckpoint(id,agg)});
+  if(changed){saveExtra();if(typeof renderMe==='function')renderMe()}
+  updateRoomLvUi();
+  if(typeof renderRooms==='function'&&document.getElementById('page-home')&&document.getElementById('page-home').style.display!=='none')renderRooms();
+  return true}catch(e){return false}finally{roomXpFetching=false}}
+function roomXpOwnerId(rid){const r=(room&&String(room.id)===String(rid))?room:
+  (ownRoom&&String(ownRoom.id)===String(rid))?ownRoom:(allRooms||[]).find(x=>String(x.id)===String(rid));
+ return r?r.owner_id:null}
+function roomXpMaybeMigrate(rid,agg){if(!me||!agg||agg.hasMig)return;
+ if(String(roomXpOwnerId(rid))!==String(me.id))return;
+ extra.roomXpMig=extra.roomXpMig&&typeof extra.roomXpMig==='object'?extra.roomXpMig:{};
+ if(extra.roomXpMig[String(rid)])return;
+ const giftTotal=Math.max(typeof rocketGiftTotal==='function'?rocketGiftTotal(rid):0,
+  typeof rocketRoomState==='function'?(rocketRoomState(rid).totalGift||0):0);
+ const xp=Math.min(ROOM_XP_MIG_CAP,Math.floor(giftTotal/50000));
+ if(xp<=0)return;
+ extra.roomXpMig[String(rid)]=1;saveExtra();
+ roomXpQueue({sid:'mig:'+rid,type:'delta',source:'migration',roomId:rid,
+  actorId:me.id,coins:giftTotal,xp,at:Date.now()})}
+async function roomXpMaybeCheckpoint(rid,agg){if(!db||!me||!agg)return;
+ if(String(roomXpOwnerId(rid))!==String(me.id))return;
+ if(agg.eventCount<250||agg.maxId-(agg.snapThrough||0)<100)return;
+ extra.roomXpSnapAt=extra.roomXpSnapAt&&typeof extra.roomXpSnapAt==='object'?extra.roomXpSnapAt:{};
+ if(Date.now()-(Number(extra.roomXpSnapAt[String(rid)])||0)<600000)return;
+ extra.roomXpSnapAt[String(rid)]=Date.now();saveExtra();
+ const ev={sid:'snap:'+rid+':'+agg.maxId,type:'snapshot',roomId:rid,actorId:me.id,
+  totalXp:agg.xp,throughId:agg.maxId,dayKey:agg.dayKey,dayXp:agg.dayXp,at:Date.now()};
+ try{await db.from('messages').insert({room_id:rid,profile_id:me.id,
+  name:'__SH_ROOMXP__',text:JSON.stringify(ev)})}catch(e){}}
+setInterval(()=>{if(me&&roomXpPendingList().length&&!document.hidden)flushRoomXpPending()},20000);
+/* Rocket launch server event: burst hole receiver list server-e
+   thakbe, app bondho thaka TOP1/2/3 porer bar khulle XP pabe. */
+let _rocketLaunchPolling=false,_rocketLaunchCursor=0;
+async function publishRocketLaunchEvent(item){if(!db||!me||!item||!item.key)return false;
+ extra.rocketLaunchPending=Array.isArray(extra.rocketLaunchPending)?extra.rocketLaunchPending:[];
+ if(!extra.rocketLaunchPending.some(e=>e.key===item.key)){
+  extra.rocketLaunchPending.push(item);extra.rocketLaunchPending=extra.rocketLaunchPending.slice(-30);saveExtra()}
+ return flushRocketLaunchPending()}
+async function flushRocketLaunchPending(){if(!db||!me)return false;
+ extra.rocketLaunchPending=Array.isArray(extra.rocketLaunchPending)?extra.rocketLaunchPending:[];
+ for(const ev of [...extra.rocketLaunchPending]){try{
+   const r=await db.from('messages').insert({room_id:ev.roomId,profile_id:me.id,
+    name:'__SH_ROCKET_LAUNCH__',text:JSON.stringify(ev)});
+   if(r&&r.error)throw r.error;
+   extra.rocketLaunchPending=extra.rocketLaunchPending.filter(e=>e.key!==ev.key);saveExtra();
+  }catch(e){return false}}
+ return true}
+function applyRocketLaunchEvent(ev,senderId){if(!ev||!ev.key||ev.roomId==null)return false;
+ const tier=Math.max(1,Math.min(6,Number(ev.tier)||1));
+ const receivers=(Array.isArray(ev.receivers)?ev.receivers:[])
+  .filter(x=>x&&x.id!=null&&(Number(x.total)||0)>=ROCKET_EXP_MIN_GIFT)
+  .slice(0,3).map((x,i)=>({id:Number(x.id),name:String(x.name||'SH User').slice(0,60),
+   avatar:(x.avatar&&String(x.avatar).length<30000)?x.avatar:'',
+   total:Number(x.total)||0,rank:Math.max(1,Math.min(3,Number(x.rank)||i+1)),exp:ROCKET_XP[tier-1]}));
+ if(!receivers.length)return false;
+ const st=rocketRoomState(ev.roomId);
+ const at=Number(ev.at)||Date.now();
+ if(!st.lastLaunch||at>=(Number(st.lastLaunch.at)||0))
+  st.lastLaunch={key:ev.key,tier,at,top1:receivers[0],expReceivers:receivers};
+ saveExtra();
+ const mine=me?receivers.find(x=>String(x.id)===String(me.id)):null;
+ if(mine){const gain=awardRocketXp(ev.key,tier,mine.rank);
+  if(gain&&Date.now()-at>120000)
+   toast('🚀 Rocket Lv.'+tier+' TOP'+mine.rank+' EXP caught: +'+gain+' EXP ⭐')}
+ if(typeof roomXpRecordLaunch==='function')roomXpRecordLaunch(ev.roomId,tier,ev.key);
+ return true}
+async function pollRocketLaunches(force){if(!db||!me||_rocketLaunchPolling||document.hidden)return false;
+ _rocketLaunchPolling=true;
+ try{await flushRocketLaunchPending();
+  if(!_rocketLaunchCursor)_rocketLaunchCursor=shCursor('rocketlaunch');
+  const asc=!!_rocketLaunchCursor;
+  let q=db.from('messages').select('id,room_id,profile_id,text').eq('name','__SH_ROCKET_LAUNCH__');
+  if(_rocketLaunchCursor)q=q.gt('id',_rocketLaunchCursor);
+  q=await q.order('id',{ascending:asc}).limit(asc?50:50);
+  const rows=(q.data||[]).slice();
+  rows.forEach(m=>{_rocketLaunchCursor=Math.max(_rocketLaunchCursor,Number(m.id)||0)});
+  shSetCursor('rocketlaunch',_rocketLaunchCursor);
+  (asc?rows:rows.reverse()).forEach(m=>{try{applyRocketLaunchEvent(JSON.parse(m.text),m.profile_id)}catch(e){}});
+  return true}catch(e){return false}finally{_rocketLaunchPolling=false}}
 async function claimRocketFreeGift(){const today=typeof gameDayStamp==='function'?gameDayStamp():new Date().toDateString();
  if(extra.rocketFreeGiftDay===today)return toast('Today free gift already claimed. Come back tomorrow.');
  extra.rocketFreeGiftDay=today;saveExtra();await earn(10000);toast('🎁 Rocket free gift · 10K coins!');rocketPanel()}
@@ -4568,12 +4835,12 @@ function rpFighterSvg(tier,cls){tier=Math.max(1,Math.min(6,Number(tier)||1));con
  <circle cx="130" cy="82" r="9" fill="#101038" stroke="${c[2]}" stroke-width="3"/>
  <path d="M112 58 L96 132 M148 58 L164 132" stroke="${c[2]}" stroke-width="3" opacity=".85"/>
  </svg>`}
-function rpPodiumHtml(list){const order=[2,1,3];
+function rpPodiumHtml(list,tier){const order=[2,1,3];tier=Math.max(1,Math.min(6,Number(tier)||1));
  return `<div class="rpPodium">${order.map(rank=>{const x=(list||[]).find(v=>Number(v.rank)===rank)||(list||[])[rank-1];
   if(!x)return `<div class="rpPod p${rank}"><div class="podRank">Top ${rank}</div><div class="rpPodAva">?</div><div class="rpPodName">No gifter yet</div><div class="rpPodCoin">🪙 0</div></div>`;
   const av=rocketPersonAvatar(x);
-  return `<div class="rpPod p${rank}" ${x.id!=null?`onclick="openUserProfile(${Number(x.id)})"`:''}><div class="podRank">Top ${rank}</div><div class="rpPodAva" ${av?`style="background-image:url(${esc(av)})"`:''}>${av?'':esc((x.name||'?')[0].toUpperCase())}</div><div class="rpPodName">${x.id!=null?svipName(x.name,x.id):esc(x.name||'SH User')}</div><div class="rpPodCoin">🪙 ${fmtFull(x.total)}</div></div>`}).join('')}</div>`}
-let rocketPreviewTier=0,rocketRewardTab='TOP1';function rocketPanel(preview,tab){if(preview)rocketPreviewTier=Math.max(1,Math.min(6,Number(preview)||1));if(tab)rocketRewardTab=tab;if(me)adoptServerXp(me.id,userXpOf(me.id));const rid=room?room.id:null,info=rocketProgressInfo(rid),li=rocketLevelInfo();const viewTier=rocketPreviewTier||info.nextTier;const viewPct=viewTier<info.nextTier?100:viewTier===info.nextTier?info.pct:0;
+  return `<div class="rpPod p${rank}" ${x.id!=null?`onclick="openUserProfile(${Number(x.id)})"`:''}><div class="podRank">Top ${rank}</div><div class="rpPodAva" ${av?`style="background-image:url(${esc(av)})"`:''}>${av?'':esc((x.name||'?')[0].toUpperCase())}</div><div class="rpPodName">${x.id!=null?svipName(x.name,x.id):esc(x.name||'SH User')}</div><div class="rpPodCoin">🪙 ${fmtFull(x.total)}</div><div class="rpPodCoin" style="font-size:11px;color:#cfe8ff">${x.id!=null?'ID '+(100000+Number(x.id))+' · ':''}${(Number(x.total)||0)>=ROCKET_EXP_MIN_GIFT?'⭐ +'+ROCKET_XP[tier-1]+' EXP at burst':'Gift 50,000+ for EXP'}</div></div>`}).join('')}</div>`}
+let rocketPreviewTier=0,rocketRewardTab='TOP1',_rpRefreshing=false;function rocketPanel(preview,tab,skipRefresh){if(preview)rocketPreviewTier=Math.max(1,Math.min(6,Number(preview)||1));if(tab)rocketRewardTab=tab;if(me)adoptServerXp(me.id,userXpOf(me.id));const rid=room?room.id:null,info=rocketProgressInfo(rid),li=rocketLevelInfo();const viewTier=rocketPreviewTier||info.nextTier;const viewPct=viewTier<info.nextTier?100:viewTier===info.nextTier?info.pct:0;
  const st=rid==null?{claims:[]}:rocketRoomState(rid),now=Date.now();
  const claims=(st.claims||[]).filter(c=>!c.claimed&&now-(c.at||0)<ROCKET_CLAIM_WINDOW_MS);
  const today=typeof gameDayStamp==='function'?gameDayStamp():'',freeDone=extra.rocketFreeGiftDay===today;
@@ -4582,9 +4849,24 @@ let rocketPreviewTier=0,rocketRewardTab='TOP1';function rocketPanel(preview,tab)
  const segList=rid==null?[]:rocketSegmentContributors(rid,segFilled);
  const segTop=rocketExpReceivers(rid,info.nextTier,segList);
  const lastLaunch=st.lastLaunch&&st.lastLaunch.expReceivers&&st.lastLaunch.expReceivers.length?st.lastLaunch:null;
- const rewardList=lastLaunch?lastLaunch.expReceivers:segTop;
- const rewardTier=lastLaunch?lastLaunch.tier:info.nextTier;
- const podiumList=(lastLaunch?rewardList:segList.slice(0,3).map((x,i)=>({id:x.id,name:x.name,avatar:x.avatar||'',total:Number(x.total)||0,rank:i+1})));
+ /* Current rocket-er ranking-i age: 50K gift korlei ekhane ID shoho
+    dekhabe. Ager launch-er list niche alada, current-ta dhakbe na. */
+ const rewardList=segTop;
+ const rewardTier=info.nextTier;
+ const podiumList=segList.slice(0,3).map((x,i)=>({id:x.id,name:x.name,avatar:x.avatar||'',total:Number(x.total)||0,rank:i+1}));
+ const rankRows=segList.slice(0,10).map((x,i)=>{const av=rocketPersonAvatar(x);
+  const eligible=i<3&&(Number(x.total)||0)>=ROCKET_EXP_MIN_GIFT;
+  const status=eligible?'<span class="rpXpGet">⭐ +'+ROCKET_XP[info.nextTier-1]+' EXP at burst</span>'
+   :(Number(x.total)||0)<ROCKET_EXP_MIN_GIFT?'<span class="rpXpWait">'+fmt(ROCKET_EXP_MIN_GIFT-(Number(x.total)||0))+' more gift for EXP</span>'
+   :'<span class="rpXpWait">TOP3 needed for rocket EXP</span>';
+  return `<div class="rpRankRow" ${x.id!=null?`onclick="openUserProfile(${Number(x.id)})"`:''}><b>${i+1}.</b><span class="rpPodAva" style="width:42px;height:42px;flex:0 0 42px;${av?`background-image:url(${esc(av)})`:''}">${av?'':esc((x.name||'?')[0].toUpperCase())}</span><div class="grow"><b>${x.id!=null?svipName(x.name,x.id):esc(x.name||'SH User')}</b>${x.id!=null?svipBadge(x.id):''}<small>${x.id!=null?'ID '+(100000+Number(x.id))+' · ':''}🎁 ${fmtFull(x.total)} gift coins</small></div>${status}</div>`}).join('');
+ if(rid!=null&&!skipRefresh&&!_rpRefreshing){_rpRefreshing=true;
+  Promise.all([typeof fetchRoomContrib==='function'?fetchRoomContrib(rid,true):null,
+   typeof pollRocketLaunches==='function'?pollRocketLaunches(true):null,
+   typeof fetchRoomXp==='function'?fetchRoomXp([rid],true):null])
+  .then(()=>{_rpRefreshing=false;const sh=document.getElementById('sheet');
+   if(sh&&sh.dataset.rocket==='1'&&document.getElementById('modal').style.display==='flex')
+    rocketPanel(0,null,true)}).catch(()=>{_rpRefreshing=false})}
  const gw=rocketXpWallet(),giftCoins=Math.max(0,Number(gw.giftCoins)||0),giftInBlock=giftCoins%50000,giftLeft=giftInBlock===0&&giftCoins>0?0:50000-giftInBlock;
  openModal(`<div class="rocketPanelWrap">
  <div class="rpHead"><button class="rpHelp" onclick="openLevel()" title="EXP help">?</button><button class="rpRecord" onclick="rocketPanel()">Record ›</button><h3>🚀 Fighter Lv.${viewTier} ${ROCKET_NAMES[viewTier-1]}</h3><span style="width:34px"></span></div>
@@ -4609,14 +4891,18 @@ let rocketPreviewTier=0,rocketRewardTab='TOP1';function rocketPanel(preview,tab)
    <div class="rpCard"><span class="ic">💫</span><small>Galaxy Frame<br>Level 3 e free</small><button onclick="claimRocketFrame()">${frameOwned?'Use Frame':'Get Frame'}</button></div>
    <div class="rpCard"><span class="ic">🪙</span><small>Coin Rain<br>First ${rocketReceiverLimit()} · 170K</small><button onclick="claimRocket('${claims[0]?claims[0].key:''}')" ${claims.length?'':'disabled'}>${claims.length?'Claim Coin':'No Rain Now'}</button></div>
   </div>
-  <div class="rpNote" style="text-align:center;margin-top:8px">${lastLaunch?'Last Rocket Lv.'+rewardTier+' EXP receivers':'Rocket Lv.'+rewardTier+' flies next — TOP1/2/3 with 50,000+ gift get +'+ROCKET_XP[rewardTier-1]+' EXP each'}</div>
+  <div class="rpNote" style="text-align:center;margin-top:8px">Rocket Lv.${rewardTier} flies next — TOP1/2/3 with 50,000+ gift get +${ROCKET_XP[rewardTier-1]} EXP each at burst</div>
   ${rewardList.length?rocketRewardRowsHtml(rewardList):'<div class="rpNote" style="text-align:center">Gift at least 50,000 coins in this rocket to enter TOP3 EXP. Only 50,000+ gift can catch EXP.</div>'}
+  ${lastLaunch?`<div class="rpNote" style="text-align:center;margin-top:8px">Last Rocket Lv.${lastLaunch.tier} EXP receivers</div>${rocketRewardRowsHtml(lastLaunch.expReceivers)}`:''}
  </div>
- <div class="rpSection"><div class="rpSectionTitle">Ranking</div>
-  ${rpPodiumHtml(podiumList)}
+ <div class="rpSection"><div class="rpSectionTitle">Ranking — this rocket</div>
+  ${rpPodiumHtml(podiumList,info.nextTier)}
+  ${rankRows||'<p class="rpNote" style="text-align:center">No gift in this rocket yet. Gift 50,000+ coins and your name and ID will show here for TOP1/2/3 EXP.</p>'}
+  ${rid!=null&&typeof roomLvBoxHtml==='function'?roomLvBoxHtml(rid):''}
   <p class="rpNote" style="text-align:center">Coin Rain claim: 🥇 Top 1 · 170K &nbsp; 🥈 Top 2 · 150K &nbsp; 🥉 Top 3 · 130K<br>
   Only gift coins fill this rocket: ${info.tiers.map((t,i)=>fmt(t)+' = Rocket Lv.'+(i+1)).join(' · ')}. After Lv.6 a new cycle starts. Game/Lucky Bag coins do not count.</p>
-  <button class="alt" onclick="effectsPreview()">✨ Effects ON/OFF</button></div></div>`)}
+  <button class="alt" onclick="effectsPreview()">✨ Effects ON/OFF</button></div></div>`);
+ const _rsh=document.getElementById('sheet');if(_rsh)_rsh.dataset.rocket='1'}
 const rocketClaiming=new Set();
 async function claimRocket(key){if(!room)return toast('Please enter a room first');
  const st=rocketRoomState(room.id),now=Date.now();
@@ -4748,7 +5034,7 @@ const GIFT_TABS={
  Baggage:[['🎒','Bag Gift',1000],['🧳','Travel Bag',10000],['👛','Purse',5000],['🎁','Surprise Bag',25000],['👜','Luxury Bag',100000],['👠','Crystal Shoes',200000],['⌚','Golden Watch',500000],['📱','Smart Phone',800000]],
  Event:[['🎊','Event Star',10000],['🏆','Event Trophy',100000],['🎆','Event Fireworks',200000],['👑','Event Crown',500000]]
 };
-let giftTab='Gifts',giftQty=1,giftTo='All',giftToId=null,giftSel=0,giftAll=false;
+let giftTab='Gifts',giftQty=1,giftTo='All',giftToId=null,giftSel=0,giftAll=false,giftPreselect=null;
 function giftItems(){if(giftTab==='Event'&&extra.eventGifts)return extra.eventGifts.filter(g=>g.on!==false).map(g=>[g.icon||'🎁',g.name,Number(g.price)||10000]);return GIFT_TABS[giftTab]}
 function giftRecipients(){const out=[],seen=new Set();
  const add=(id,seatNo)=>{if(id==null||seen.has(String(id)))return;seen.add(String(id));
@@ -4758,6 +5044,12 @@ function giftRecipients(){const out=[],seen=new Set();
    isHost:!!(room&&String(id)===String(room.owner_id)),isMe:!!(me&&String(id)===String(me.id))})};
  (seats||[]).slice().sort((a,b)=>Number(a.seat_no)-Number(b.seat_no)).forEach(x=>add(x.profile_id,x.seat_no));
  if(room)add(room.owner_id,0);
+ if(giftPreselect&&giftPreselect.id!=null&&!seen.has(String(giftPreselect.id))){
+  seen.add(String(giftPreselect.id));
+  out.push({id:Number(giftPreselect.id),name:giftPreselect.name||('ID '+(100000+Number(giftPreselect.id))),
+   avatar:giftPreselect.avatar||avatarOf(giftPreselect.id,profiles[giftPreselect.id]),seatNo:null,
+   isHost:!!(room&&String(giftPreselect.id)===String(room.owner_id)),
+   isMe:!!(me&&String(giftPreselect.id)===String(me.id))})}
  out.sort((a,b)=>((a.seatNo==null?99:a.seatNo)-(b.seatNo==null?99:b.seatNo)));
  return out}
 function giftHostRecipient(people){return (people||giftRecipients()).find(x=>x.isHost)||null}
@@ -4771,7 +5063,7 @@ function setGiftRecipient(v,all){const people=giftRecipients();
  const tl=document.getElementById('giftToName');if(tl)tl.textContent=(giftAll?'All · Host: ':'')+r.name+' · ID '+(100000+Number(r.id))}
 function selectGift(i){giftSel=i;document.querySelectorAll('.giftPanel .giftTile').forEach((el,k)=>el.classList.toggle('sel',k===i))}
 function giftQtyStep(d){const steps=[1,5,10,50,100];let k=steps.indexOf(giftQty);if(k<0)k=0;k=Math.max(0,Math.min(steps.length-1,k+d));giftQty=steps[k];const el=document.getElementById('giftQtyVal');if(el)el.textContent=giftQty}
-function openGifts(tab){if(tab&&tab!==giftTab){giftTab=tab;giftSel=0}
+function openGifts(tab,keepPreselect){if(!keepPreselect&&!tab)giftPreselect=null;if(tab&&tab!==giftTab){giftTab=tab;giftSel=0}
  const people=giftRecipients();
  const cur=people.find(x=>String(x.id)===String(giftToId));
  if(!cur||cur.isMe||(giftAll&&!cur.isHost)){
@@ -4782,7 +5074,7 @@ function openGifts(tab){if(tab&&tab!==giftTab){giftTab=tab;giftSel=0}
  openModal(`<div class="giftPanel">
  <div class="giftRecRow"><div class="giftRecList">${people.map(p=>`<button class="giftRecPerson ${!giftAll&&String(giftToId)===String(p.id)?'sel':''} ${p.isMe?'me':''}" data-pid="${p.id}" onclick="setGiftRecipient(${p.id})" title="${esc(p.name)} · ID ${100000+Number(p.id)}"><span class="giftRecDp" ${p.avatar?`style="background-image:url(${p.avatar})"`:''}>${p.avatar?'':esc(String(p.name)[0].toUpperCase())}<span class="giftRecBadge">${p.seatNo===0?'👑':(p.seatNo==null?'':p.seatNo)}</span></span><span class="giftRecName">${p.isMe?'You':esc(p.name)}</span></button>`).join('')||'<span class="giftRecEmpty">No one in the room</span>'}</div><button id="giftAllBtn" class="giftAllBtn ${giftAll?'sel':''}" onclick="setGiftRecipient(null,true)" title="All · Host">All</button></div>
  <div class="giftToLine"><span>To</span><b id="giftToName">${selRec?esc((giftAll?'All · Host: ':'')+selRec.name+' · ID '+(100000+Number(selRec.id))):'—'}</b><button class="giftRecBtn" onclick="giftRecord()">Record</button></div>
- <div class="giftTabs">${Object.keys(GIFT_TABS).map(t=>`<button class="${giftTab===t?'on':''}" onclick="openGifts('${t}')">${t}</button>`).join('')}<button class="giftClose" onclick="closeModal()" title="Close">✕</button></div>
+ <div class="giftTabs">${Object.keys(GIFT_TABS).map(t=>`<button class="${giftTab===t?'on':''}" onclick="openGifts('${t}',true)">${t}</button>`).join('')}<button class="giftClose" onclick="closeModal()" title="Close">✕</button></div>
  <div class="giftGrid">${items.map((g,i)=>`<div class="giftTile ${i===giftSel?'sel':''}" onclick="selectGift(${i})"><span>${g[0]}</span><b>${esc(g[1])}</b><small><i>●</i> ${fmtFull(g[2])}</small></div>`).join('')||'<p class="muted">No gifts in this tab.</p>'}</div>
  <div class="giftBottom"><span class="giftBal"><span class="coinIc">●</span>${fmtFull(me.coins)}</span><button class="giftRecharge" onclick="openWallet('coins')">Recharge&gt;</button><span class="giftQty"><button onclick="giftQtyStep(-1)">−</button><b id="giftQtyVal">${giftQty}</b><button onclick="giftQtyStep(1)">+</button></span><button class="giftSend" onclick="sendGift(giftSel)">Send</button></div>
  </div>`)}
@@ -4828,7 +5120,7 @@ function recordGiftEvent(gv,m){if(!gv||!me)return false;
      (gv.icon||'🎁')+' '+(gv.name||'Gift')+' x'+(gv.qty||1)+' · Wallet-e 💎 '+fmt(total)+' Diamonds added · Now 💎 '+fmt(w.balance));
    if(typeof refreshWalletUi==='function')refreshWalletUi();renderMe()}}
  return changed}
-let _contribBusy=false,_contribAt={};async function fetchRoomContrib(rid){if(!db||!rid||_contribBusy)return false;if(Date.now()-(_contribAt[rid]||0)<30000)return false;_contribAt[rid]=Date.now();_contribBusy=true;let changed=false;const senderIds=[];
+let _contribBusy=false,_contribAt={};async function fetchRoomContrib(rid,force){if(!db||!rid||_contribBusy)return false;if(!force&&Date.now()-(_contribAt[rid]||0)<30000)return false;_contribAt[rid]=Date.now();_contribBusy=true;let changed=false;const senderIds=[];
  try{const q=await db.from('messages').select('id,room_id,profile_id,text').eq('name','__SH_GIFT__').eq('room_id',rid).order('id',{ascending:false}).limit(300);
   (q.data||[]).slice().reverse().forEach(m=>{try{const gv=JSON.parse(m.text);const sid=gv.senderId||m.profile_id;if(sid!=null)senderIds.push(sid);
    if(recordGiftEvent(gv,m))changed=true}catch(e){}})}catch(e){}
@@ -4876,13 +5168,14 @@ async function sendGift(i){const g=giftItems()[i];const total=g[2]*giftQty;
   to:rec.name,toId:rec.id,sender:me.name,senderId:me.id,senderAvatar:extra.avatar||'',roomId:room?room.id:null,roomName:room?room.name:'',roomDisplayId:room?roomDisplayId(room):'',roomOwnerId:room?room.owner_id:null,at:Date.now()};
  addContrib(total,g[1],{giftId,roomId:gv.roomId,name:me.name,avatar:extra.avatar||'',senderId:me.id,toId:rec.id,at:gv.at});
  extra.giftRecord.push({gift:g[1],icon:g[0],to:rec.name,toId:rec.id,qty:giftQty,total,at:gv.at});saveExtra();
- closeModal();showGiftAnimation(g,giftQty,rec.name,me.name);
+ closeModal();giftPreselect=null;showGiftAnimation(g,giftQty,rec.name,me.name);
  let sent=true;
  if(db&&room){try{const r=await db.from('messages').insert({room_id:room.id,profile_id:me.id,name:'__SH_GIFT__',text:JSON.stringify(gv)});
    if(r.error)sent=false}catch(e){sent=false}}
  if(!sent){extra.contrib=(extra.contrib||[]).filter(c=>c.giftId!==giftId);saveExtra();updateContribLabel();refreshContributionModal();renderRocket();me.coins+=total;saveMe();syncCoins();toast('Gift failed, coins were refunded. Check your internet and try again.');return}
  addRocketGift(total,gv.roomId,giftId,gv);
  if(typeof awardGiftXp==='function')awardGiftXp(gv);
+ if(typeof roomXpRecordGift==='function')roomXpRecordGift(gv);
  if(typeof magicOnGift==='function')magicOnGift(gv,null);
  toast('🎁 Gift sent · '+rec.name+' er Wallet-e 💎 '+fmt(total)+' Diamonds will be added');
  roomSay(`🎁 ${g[0]} ${g[1]} x${giftQty} sent gift ${rec.name} to · ${fmt(total)} coins · 💎 ${fmt(total)} diamonds`)}
@@ -6087,7 +6380,10 @@ function openInvite(skipPoll){const w=inviteWallet();const inviterId=myInviterId
  const sheet=document.getElementById('sheet');if(sheet)sheet.dataset.invite='1';
  if(!skipPoll)pollInvite()}
 function openMedal(){openModal('<h3>🏅 Medal</h3><div class="grid">'+extra.medals.concat(['🎖️','🌟']).map(m=>`<div class="tile"><span>${m}</span>Medal</div>`).join('')+'</div>')}
-function openLevel(){if(me)adoptServerXp(me.id,userXpOf(me.id));const li=typeof rocketLevelInfo==='function'?rocketLevelInfo():{level:userLevelOf(me&&me.id),xp:userXpOf(me&&me.id),left:100,next:100,pct:0};openModal(`<h3>📈 Level</h3><h1>Lv.${li.level}</h1><p><b>${fmt(li.xp)} XP</b> · ${fmt(li.left)} more XP for Next Lv.${li.level+1} (${fmt(li.next)} XP total to level up)</p><div class="progress" style="background:#eee"><i style="width:${li.pct}%"></i></div><p class="muted">🎁 Gift EXP: gift in ANY room — every full 50,000 gift coins gives +100 EXP (first 50K = Level 2). Small gifts add up. ⭐ Rocket EXP: TOP1/2/3 gifters in each rocket (minimum 50,000 gift) get EXP — Lv.1 +100, Lv.2 +200, Lv.3 +350, Lv.4 +550, Lv.5 +900, Lv.6 +1300. XP and Level never reset, they stay forever.</p><button class="gold" onclick="rocketPanel()">🚀 Rocket Panel</button>`)}
+function openLevel(){if(me)adoptServerXp(me.id,userXpOf(me.id));const li=typeof rocketLevelInfo==='function'?rocketLevelInfo():{level:userLevelOf(me&&me.id),xp:userXpOf(me&&me.id),left:100,next:100,pct:0};openModal(`<h3>📈 User Level</h3><h1>User Lv.${li.level}</h1><p><b>${fmt(li.xp)} XP</b> · ${fmt(li.left)} more XP for Next Lv.${li.level+1} (${fmt(li.next)} XP total to level up)</p><div class="progress" style="background:#eee"><i style="width:${li.pct}%"></i></div><p class="muted">🎁 Gift EXP: gift in ANY room — every full 50,000 gift coins gives +100 EXP (first 50K = Level 2). Small gifts add up. ⭐ Rocket EXP: TOP1/2/3 gifters in each rocket (minimum 50,000 gift) get EXP — Lv.1 +100, Lv.2 +200, Lv.3 +350, Lv.4 +550, Lv.5 +900, Lv.6 +1300. XP and Level never reset, they stay forever.</p>${(room||ownRoom)&&typeof roomLvBoxHtml==='function'?roomLvBoxHtml((room||ownRoom).id):''}
+ <p class="muted">🏠 <b>Room Level</b> is separate, highest <b>113</b>. Gift in a room (5,000 coins = +1 Room XP), coin play in a room (25,000 bet coins = +1 Room XP) and rocket launches (+50 to +520 Room XP) level that room up. One room can earn at most 15,000 Room XP per day, so high Room Levels take about 2–3 months of heavy play.</p>
+ <button class="gold" onclick="rocketPanel()">🚀 Rocket Panel</button>
+ <button class="alt" onclick="openRoomLevel()">🏠 Room Level</button>`)}
 /* ===== Coin-play Ranking + CP system (item 179) =====
    Ranking = ke koto coin game-e kheleche (bet), balance na.
    Notun play __SH_PLAY__ batched event-e jay (15s batch, family-r moto).
@@ -6164,8 +6460,23 @@ function rankPodiumHtml(list){const pod=(r,i)=>{if(!r)return `<div class="rankPo
   const pp=profiles[r.id];const nm=(pp&&pp.name)||r.name||('ID '+(100000+Number(r.id)));
   return `<div class="rankPod p${i+1}" onclick="openUserProfile(${r.id})">${i===0?'<div style="font-size:22px">👑</div>':''}${avatarHtml(nm,avatarOf(r.id,pp),i===0?72:58)}<div class="rpName">${svipName(nm,r.id)}</div><div class="rpCoin">🎮 🪙 ${fmt(r.coins)}</div><div class="rpBase">TOP ${i+1}</div></div>`};
  return `<div class="rankPodium">${pod(list[1],1)}${pod(list[0],0)}${pod(list[2],2)}</div>`}
-function rankingTabs(tab){return `<div class="tabs">${[['gift','🎮 Coin Play'],['family','👨‍👩‍👧 Family'],['friend','💞 CP']].map(t=>`<button class="${tab===t[0]?'on':''}" onclick="openRanking('${t[0]}')">${t[1]}</button>`).join('')}</div>`}
-async function openRanking(tab='gift'){if(tab==='family')return openFamilyRanking();
+function rankingTabs(tab){return `<div class="tabs">${[['gift','🎮 Coin Play'],['room','🏠 Room'],['family','👨‍👩‍👧 Family'],['friend','💞 CP']].map(t=>`<button class="${tab===t[0]?'on':''}" onclick="openRanking('${t[0]}')">${t[1]}</button>`).join('')}</div>`}
+async function openRoomRanking(){openModal(`<h3>🏆 Ranking</h3>${rankingTabs('room')}<p class="muted">Loading room ranking…</p>`);
+ const roomsMap={};(allRooms||[]).forEach(r=>roomsMap[String(r.id)]=r);
+ if(ownRoom)roomsMap[String(ownRoom.id)]=ownRoom;
+ if(room)roomsMap[String(room.id)]=room;
+ const rooms=Object.values(roomsMap).slice(0,40);
+ if(typeof fetchRoomXp==='function')await fetchRoomXp(rooms.map(r=>r.id),true);
+ const list=rooms.map(r=>({r,info:roomLvInfo(roomXpOf(r.id))}))
+  .sort((a,b)=>b.info.xp-a.info.xp||Number(a.r.id)-Number(b.r.id));
+ const rows=list.map((x,i)=>{const r=x.r,cv=roomCoverOf(r)||avatarOf(r.owner_id,profiles[r.owner_id])||'';
+  const open=(roomCounts[r.id]||0)>0||(room&&String(room.id)===String(r.id));
+  return `<div class="listrow" onclick="${open?`closeModal();enterRoom(${r.id})`:`toast('Room is not open now')`}"><b>${i+1}.</b><span class="avatar" style="width:52px;height:52px;border-radius:14px;${cv?`background-image:url(${cv});background-size:cover;background-position:center`:''}">${cv?'':'🎙️'}</span><div class="grow"><b>🇧🇩 ${esc(r.name||'SH Room')}</b> ${roomLvBadgeHtml(r.id)}<div class="muted">Room ID: ${roomDisplayId(r)} · ⭐ ${fmt(x.info.xp)} Room XP${x.info.level>=ROOM_LV_MAX?' · 🏆 Highest':' · '+fmt(x.info.left)+' XP to Room Lv.'+(x.info.level+1)}</div><div class="roomLvBar"><i style="width:${x.info.pct}%"></i></div></div><b>${open?'● LIVE':'Closed'}</b></div>`}).join('');
+ openModal(`<h3>🏆 Ranking</h3>${rankingTabs('room')}
+ <div class="event">🏠 Room Level Ranking<br><b>Highest Room Lv.113 · gift, coin play and rockets level a room up</b></div>
+ ${rows||'<p class="muted">No rooms yet.</p>'}`)}
+async function openRanking(tab='gift'){if(tab==='room')return openRoomRanking();
+ if(tab==='family')return openFamilyRanking();
  if(tab==='friend')return openCP();
  openModal(`<h3>🏆 Ranking</h3>${rankingTabs('gift')}<p class="muted">Loading coin-play ranking…</p>`);
  const list=await loadRanking(true)||[];
@@ -6931,9 +7242,12 @@ function startAdminSync(){
  setTimeout(()=>{if(!document.hidden&&typeof pollInvite==='function')pollInvite()},_stag*3);
  setTimeout(()=>{if(!document.hidden){pollAdminConfig();refreshMyCoins()}},_stag*4);
  setTimeout(()=>{if(!document.hidden&&typeof syncCP==='function')syncCP(false)},_stag*5);
+ setTimeout(()=>{if(!document.hidden){if(typeof pollRocketLaunches==='function')pollRocketLaunches(true);
+  if(typeof flushRoomXpPending==='function')flushRoomXpPending();
+  if(ownRoom&&typeof fetchRoomXp==='function')fetchRoomXp([ownRoom.id],true)}},_stag*6);
  if(grantTimer)clearInterval(grantTimer);let _syncStep=0;
  grantTimer=setInterval(()=>{if(document.hidden||!navigator.onLine)return;_syncStep=(_syncStep+1)%4;if(_syncStep!==0&&typeof isGameOpen==='function'&&isGameOpen())return;
-  if(_syncStep===0)pollGrants();else if(_syncStep===1){if(typeof pollGiftWallet==='function')pollGiftWallet()}
+  if(_syncStep===0)pollGrants();else if(_syncStep===1){if(typeof pollGiftWallet==='function')pollGiftWallet();if(typeof pollRocketLaunches==='function')pollRocketLaunches()}
   else if(_syncStep===2){if(typeof fetchPrivateMessages==='function')fetchPrivateMessages()}
   else if(typeof pollInvite==='function')pollInvite()},shSlow()?6000:3500);
  if(adminSyncTimer)clearInterval(adminSyncTimer);
@@ -7336,7 +7650,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-20-ranking-cp-family-top';
+const SH_BUILD='2026-12-20-room-level-113-cup-mention-rocket-xp';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
