@@ -1204,6 +1204,17 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 .crashHist span{background:linear-gradient(180deg,#1e88e5,#0d47a1);border:1.5px solid #64b5f6;border-radius:8px;padding:4px 8px;font-size:13px;font-weight:1000;white-space:nowrap}
 .crashHist span.big{background:linear-gradient(180deg,#ffd54f,#ff8f00);border-color:#ffe082;color:#5d2600}
 .crashHist span.dim{opacity:.55}
+.crashHistBar{display:flex;align-items:center;gap:6px;margin-top:6px;background:#020f33b8;border:1.5px solid #1e6fd988;border-radius:11px;padding:5px 6px;cursor:pointer}
+.crashHistBar>b{flex:0 0 auto;font-size:11px;color:#bfe9ff;letter-spacing:.4px}
+.crashHistScroll{display:flex;gap:4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;min-width:0}
+.crashHistScroll::-webkit-scrollbar{display:none}
+.crashHistScroll span{flex:0 0 auto;background:linear-gradient(180deg,#1e88e5,#0d47a1);border:1.5px solid #64b5f6;border-radius:7px;padding:3px 7px;font-size:12px;font-weight:1000;white-space:nowrap}
+.crashHistScroll span.h2{background:linear-gradient(180deg,#00bfa5,#00695c);border-color:#64ffda}
+.crashHistScroll span.h5{background:linear-gradient(180deg,#ffd54f,#ff8f00);border-color:#ffe082;color:#5d2600}
+.crashHistScroll span.h10{background:linear-gradient(180deg,#ff7043,#d84315);border-color:#ffab91}
+.crashHistScroll span.h100{background:linear-gradient(180deg,#ff1744,#b71c1c);border-color:#ff8a80;box-shadow:0 0 10px #ff174488}
+.crashHistScroll span.h500{background:linear-gradient(180deg,#ff1744,#7f0000);border-color:#ffcdd2;color:#fff;box-shadow:0 0 16px #ff1744}
+.crashHistScroll span.dim{opacity:.55}
 .crashStage{flex:1;min-height:300px;display:flex;gap:0;margin-top:7px;background:linear-gradient(180deg,#041a4dcc,#062a6ecc);border:2px solid #1e6fd9;border-radius:14px;overflow:hidden;box-shadow:inset 0 0 34px #00b0ff2e}
 .crashRail{flex:0 0 94px;display:flex;flex-direction:column;border-right:1.5px solid #1e6fd988;background:#020f33aa;padding:7px 5px;min-height:0}
 .crashRailHead{font-size:11.5px;font-weight:1000;white-space:nowrap}
@@ -1234,6 +1245,9 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 .crashMult span{font-weight:1000;color:#bfe9ff}
 .crashMult.boom b{color:#ff7043;text-shadow:0 4px 18px #000,0 0 30px #ff5722}
 .crashMult.won b{color:#69f0ae}
+.crashMult.m10 b{color:#ffd54f;text-shadow:0 4px 18px #000,0 0 30px #ff8f00}
+.crashMult.m100 b{color:#ff7043;text-shadow:0 4px 18px #000,0 0 34px #ff5722}
+.crashMult.m500 b{color:#ff1744;text-shadow:0 4px 18px #000,0 0 42px #ff1744,0 0 18px #fff}
 .crashRocket{position:absolute;z-index:5;font-size:46px;line-height:1;transform:rotate(38deg);filter:drop-shadow(0 8px 12px #000a) drop-shadow(0 0 14px #ffb30088);transition:left .12s linear,bottom .12s linear}
 .crashRocket.fly{animation:crashShake .16s ease-in-out infinite alternate}
 @keyframes crashShake{from{margin-left:-1.5px}to{margin-left:1.5px}}
@@ -2428,7 +2442,6 @@ button.mileBox.claimed{opacity:.85;background:linear-gradient(180deg,#455a64,#26
 html.sh-lite button.mileBox.ready,html.sh-slow button.mileBox.ready{animation:none}
 .slotMiles button.mileBox{width:100%}
 .cfChest button.mileBox{background:linear-gradient(180deg,#7a5200,#c9971c)}
-.crashMiles{margin:6px 0 2px!important;padding:7px 8px 5px!important}
 .greedyMiles button.mileBox{background:linear-gradient(180deg,#6d4c00cc,#ffb300cc)}
 
 .greedyResultList{margin:8px 12px 0;background:linear-gradient(180deg,#1749c9,#0d2f9e);border:2.5px dotted #d6ecff;border-radius:16px;padding:8px 12px;box-shadow:0 14px 30px #000d,inset 0 1px 0 #fff6}
@@ -5045,8 +5058,7 @@ async function maybeBindPendingInvite(){if(!me||myInviterId()!=null)return false
 const MILE_CFG={
  greedy:[[5000000,50000],[50000000,500000],[250000000,2000000],[500000000,4000000],[2500000000,10000000]],
  crazy:[[1000000,10000],[10000000,100000],[50000000,500000],[100000000,1000000],[500000000,5000000]],
- slot:[[5000000,50000],[50000000,500000],[250000000,2000000],[500000000,4000000],[2500000000,10000000]],
- crash:[[1000000,10000],[10000000,100000],[50000000,500000],[100000000,1000000],[500000000,5000000]]};
+ slot:[[5000000,50000],[50000000,500000],[250000000,2000000],[500000000,4000000],[2500000000,10000000]]};
 const MILE_ICONS=['🧰','💚','💙','❤️','💜'];
 function mileState(){const today=magicDayKey(),uid=me?String(me.id):'';
  if(!extra.gameMiles||typeof extra.gameMiles!=='object'||extra.gameMiles.day!==today||String(extra.gameMiles.userId)!==uid)
@@ -6961,7 +6973,28 @@ async function autoSlot(){autoOn=!autoOn;
 // ===== Crash Rocket: screenshot system (Place Bet -> fly -> collect/crash) =====
 const CRASH_CHIPS=[10000,100000,500000,1000000,5000000];
 let crashBetEvents={map:{},fetchAt:0,fetching:false};
-function crashPoint(){const u=Math.random();let cp=0.97/(1-u);if(cp>50)cp=50;return Math.max(1,Math.floor(cp*100)/100)}
+function crashPoint(boost){const b=Math.max(0,Math.min(1,Number(boost!=null?boost:(typeof extra!=='undefined'?extra.crashBoost:0))||0));
+ const u=Math.min(0.999999,Math.random());
+ /* Besirbhag round kom multiplier-e crash, majhe majhe boro, khub kom 500x porjonto.
+    Ager round-e oneke age collect / kom payout hole boost bare, tai porer round-e
+    boro multiplier-er chance bare — kintu random-i thake, guarantee na. */
+ const tail=Math.pow(1-u,1+b*0.35);
+ let cp=0.97/Math.max(0.001939,tail);if(cp>=500)cp=500;
+ return Math.max(1,Math.min(500,Math.floor(cp*100)/100))}
+function crashBoostFromRound(st){try{
+ const list=typeof crashPlayers==='function'?crashPlayers():[];
+ const bettors=list.filter(p=>p.amount>0);
+ const total=bettors.reduce((a,p)=>a+p.amount,0);
+ if(!total||!bettors.length)return Math.max(0,(Number(extra.crashBoost)||0)*0.4);
+ let payout=st&&st.collected?Number(st.prize)||0:0,early=st&&st.collected&&st.collectX<=2.5?1:0,collectors=st&&st.collected?1:0;
+ Object.values(crashBetEvents.map||{}).forEach(ev=>{if(!ev||ev.type!=='collect')return;
+  if(me&&String(ev.userId)===String(me.id))return;
+  payout+=Number(ev.amount)||0;collectors++;if(Number(ev.x)<=2.5)early++});
+ const payoutRatio=Math.min(1.5,payout/total);
+ const earlyRatio=bettors.length?Math.min(1,early/bettors.length):0;
+ const coinWeight=Math.min(0.15,Math.log10(total+1)/70);
+ return Math.max(0,Math.min(1,0.08+0.58*(1-Math.min(1,payoutRatio))+0.34*earlyRatio+coinWeight));
+}catch(e){return 0}}
 function crashRoundNo(){return 100000+(Math.floor(Date.now()/20000)%900000)}
 function ensureCrashState(){if(crashState&&crashState.phase)return crashState;
  crashState={phase:'bet',round:crashRoundNo(),endsAt:Date.now()+5000,startedAt:0,m:1,crashAt:crashPoint(),betTotal:0,collected:false,collectX:0,prize:0,spending:false,iv:null,historyDone:false};
@@ -6970,9 +7003,10 @@ function newCrashRound(){const iv=crashState&&crashState.iv;
  crashState={phase:'bet',round:(crashState?crashState.round+1:crashRoundNo()),endsAt:Date.now()+5000,startedAt:0,m:1,crashAt:crashPoint(),betTotal:0,collected:false,collectX:0,prize:0,spending:false,iv:iv||null,historyDone:false};
  crashBetEvents={map:{},fetchAt:0,fetching:false};fetchCrashBets(true);renderCrash()}
 function crashHist(){return Array.isArray(extra.crashHistory)?extra.crashHistory:[]}
-function crashHistHtml(){const h=crashHist().slice(-4).reverse();
+function crashHistClass(x){x=Number(x)||0;return x>=500?'h500':x>=100?'h100':x>=10?'h10':x>=5?'h5':x>=2?'h2':''}
+function crashHistHtml(){const h=crashHist().slice(-50).reverse();
  if(!h.length)return '<span class="dim">—</span>';
- return h.map(x=>`<span class="${x>=5?'big':''}">${Number(x).toFixed(2)}</span>`).join('')}
+ return h.map(x=>`<span class="${crashHistClass(x)}">${Number(x).toFixed(2)}x</span>`).join('')}
 function crashAmt(x){return fmtShort(x)}
 function crashPlayers(){const by={};
  const add=(id,name,amount,collected)=>{if(id==null)return;const k=String(id);
@@ -6992,7 +7026,7 @@ function crashPlayersHtml(){const list=crashPlayers();
  if(!list.length)return '<div class="crashEmpty">No one in the room.<br>Tap a chip to place your bet.</div>';
  return list.slice(0,30).map(p=>`<div class="crashPlayer ${me&&String(p.id)===String(me.id)?'me':''}" title="${esc(p.name)}">${avatarHtml(p.name,avatarOf(p.id,profiles[p.id]),32)}<span class="amt">${p.amount>0?'<span class="cc">🪙</span> '+crashAmt(p.amount):'—'}${p.collected?'<br><span class="col">✅ '+p.collected.toFixed(2)+'x</span>':''}</span></div>`).join('')}
 function crashHtml(){const st=ensureCrashState();
- const autoX=Math.max(1.1,Math.min(20,Number(extra.crashAuto)||1.1));
+ const autoX=Math.max(1.1,Math.min(500,Number(extra.crashAuto)||1.1));
  return `<div class="crashWrap">
  <div class="crashIcons">
   <button onclick="openCrashInfo()" title="History">🕐</button>
@@ -7004,8 +7038,8 @@ function crashHtml(){const st=ensureCrashState();
   <span class="crashCoin"><span class="cc">🪙</span><span id="gameCoins">${fmtFull(me.coins)}</span></span>
   <button class="crashPlus" onclick="openWallet('coins')" title="Recharge">+</button>
   <button class="crashInfoBtn" onclick="openCrashInfo()" title="Info">i</button>
-  <div class="crashHist" id="crashHist">${crashHistHtml()}</div>
  </div>
+ <div class="crashHistBar" onclick="openCrashInfo()" title="Last 50 crash history"><b>History</b><div class="crashHistScroll" id="crashHist">${crashHistHtml()}</div></div>
  <div class="crashStage">
   <div class="crashRail">
    <div class="crashRailHead" id="crashRailHead">👤 0&nbsp; <span class="tot">🪙 0</span></div>
@@ -7026,7 +7060,6 @@ function crashHtml(){const st=ensureCrashState();
  <div class="crashBottom">
   <div style="text-align:center;font-weight:1000;color:#ffe082;text-shadow:0 0 12px #ffb300;font-size:13px;margin-bottom:5px">TODAY'S WIN 🪙 <span id="crashTodayWin">${fmt(gameTodayWin('crash'))}</span></div>
   <div class="crashChips">${CRASH_CHIPS.map(x=>`<button class="crashChip ${bet===x?'on':''}" data-amt="${x}" onclick="crashChip(${x})"><span class="cc">🪙</span> ${crashAmt(x)}</button>`).join('')}</div>
-  ${mileHtml('crash','cfChest crashMiles')}
   <div class="crashControls">
    <div class="crashAuto">
     <div class="crashStep"><button onclick="crashAutoStep(-1)">‹</button><b id="crashAutoX">${autoX.toFixed(2)} x</b><button onclick="crashAutoStep(1)">›</button></div>
@@ -7062,10 +7095,10 @@ function renderCrash(){const st=crashState,_body=document.getElementById('crashB
    btn.innerHTML=st.betTotal>0?'Bet Placed 🪙 '+fmt(st.betTotal)+'<small>Rocket launching… tap more chips to increase your bet</small>':'Tap an Amount to Bet'}
  }else{
   if(ring)ring.style.display='none';
-  if(mult){mult.style.display='block';mult.className='crashMult'+(st.phase==='show'?' boom':st.collected?' won':'')}
+  if(mult){mult.style.display='block';mult.className='crashMult'+(st.phase==='show'?' boom':st.collected?' won':'')+(st.m>=500?' m500':st.m>=100?' m100':st.m>=10?' m10':'')}
   if(box)box.textContent=(st.phase==='show'?'💥 ':'')+st.m.toFixed(2)+'x';
   if(note)note.textContent=st.phase==='show'?'CRASH!':st.collected?'✅ Collected '+st.collectX.toFixed(2)+'x · 🪙 '+fmt(st.prize):st.betTotal>0?'Collect before it crashes!':'';
-  const p=Math.min(1,Math.log(Math.max(1,st.m))/Math.log(10));
+  const p=Math.min(1,Math.log(Math.max(1,st.m))/Math.log(50));
   if(rk){rk.style.left=(6+58*p)+'%';rk.style.bottom=(7+62*p)+'%';
    rk.textContent=st.phase==='show'?'💥':'🚀';rk.classList.toggle('fly',st.phase==='fly')}
   if(trail){trail.style.display=st.phase==='fly'?'block':'none';
@@ -7093,7 +7126,9 @@ function crashBeep(freq,dur){if(extra.crashSound===false)return;
 function toggleCrashSound(){extra.crashSound=extra.crashSound===false?true:false;saveExtra();
  const b=document.getElementById('crashSoundBtn');if(b)b.textContent=extra.crashSound===false?'🔇':'🔊';
  if(extra.crashSound!==false)crashBeep(880,.12)}
-function crashAutoStep(d){let x=Math.max(1.1,Math.min(20,(Number(extra.crashAuto)||1.1)+d*0.1));
+function crashAutoStep(d){const cur=Number(extra.crashAuto)||1.1;
+ const step=cur<2?0.1:cur<10?0.5:cur<100?5:25;
+ let x=Math.max(1.1,Math.min(500,cur+d*step));
  extra.crashAuto=Math.round(x*100)/100;saveExtra();
  const el=document.getElementById('crashAutoX');if(el)el.textContent=extra.crashAuto.toFixed(2)+' x'}
 function crashAutoToggle(on){extra.crashAutoOn=!!on;saveExtra()}
@@ -7140,7 +7175,8 @@ async function collectCrash(){const st=crashState;
 function crashDoCrash(){const st=crashState;if(!st||st.historyDone)return;
  st.phase='show';st.m=st.crashAt;st.historyDone=true;st.endsAt=Date.now()+2600;
  extra.crashHistory=crashHist();extra.crashHistory.push(st.crashAt);
- extra.crashHistory=extra.crashHistory.slice(-30);
+ extra.crashHistory=extra.crashHistory.slice(-50);
+ extra.crashBoost=crashBoostFromRound(st);
  if(st.betTotal>0&&!st.collected)extra.prevWinner='🚀 Crash '+st.crashAt.toFixed(2)+'x';
  saveExtra();crashBeep(140,.35);renderCrash()}
 function tickCrash(){const st=crashState;if(!st)return;
@@ -7150,7 +7186,7 @@ function tickCrash(){const st=crashState;if(!st)return;
  if(st.phase==='bet'&&now>=st.endsAt){
   st.phase='fly';st.startedAt=now;st.m=1;crashBeep(740,.15);fetchCrashBets(true);renderCrash();return}
  if(st.phase==='fly'){
-  st.m=Math.exp(0.18*(now-st.startedAt)/1000);
+  const _ct=(now-st.startedAt)/1000;st.m=Math.exp(0.16*_ct+0.008*_ct*_ct);
   if(st.m>=st.crashAt){crashDoCrash();return}
   if(extra.crashAutoOn&&st.betTotal>0&&!st.collected&&st.m>=(Number(extra.crashAuto)||1.1)){collectCrash()}
   if(ui)renderCrash();return}
@@ -7159,11 +7195,11 @@ function tickCrash(){const st=crashState;if(!st)return;
  if(ui&&now-(crashBetEvents.fetchAt||0)>5000)fetchCrashBets(false)}
 function startCrashClock(){const st=ensureCrashState();
  if(st.iv)return;st.iv=setInterval(tickCrash,window.__SH_ULITE?200:125);fetchCrashBets(true);renderCrash()}
-function openCrashInfo(){const h=crashHist().slice().reverse();
+function openCrashInfo(){const h=crashHist().slice(-50).reverse();
  const top=(Array.isArray(extra.crashTop)?extra.crashTop:[]).slice().sort((a,b)=>b.prize-a.prize).slice(0,5);
  openModal(`<div class="gameSheet crashBg" style="padding:16px"><h3>🚀 Crash Rocket</h3>
  <p style="line-height:1.55">During Place Bet, tap a chip to bet coins. The rocket launches and the multiplier rises — before it crashes, tap <b>Collect</b> to collect bet × multiplier coins. If it crashes, your bet is lost. With Auto-Collect ON, it collects automatically at your set x.</p>
- <p><b>History:</b> ${h.length?h.map(x=>Number(x).toFixed(2)+'x').join(' · '):'—'}</p>
+ <p><b>Last 50 History:</b><br>${h.length?h.map(x=>'<span style="color:'+(x>=100?'#ff5252':x>=10?'#ffab40':x>=5?'#ffd54f':x>=2?'#69f0ae':'#bfe9ff')+';font-weight:1000">'+Number(x).toFixed(2)+'x</span>').join(' · '):'—'}</p><p class="muted">Multiplier can rarely go up to 500x. It is random — no round can be predicted.</p>
  <p><b>🏆 Your top collects:</b><br>${top.length?top.map((t,i)=>(i+1)+'. '+esc(t.name)+' · '+Number(t.x).toFixed(2)+'x · 🪙 '+fmt(t.prize)).join('<br>'):'—'}</p>
  <button class="gold" onclick="openGame('crash','CrashRocket')">← Crash Rocket-e firo</button></div>`)}
 async function playDice(choice){if(!await gameSpend())return;
@@ -8729,7 +8765,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-20-invite-pending-collect';
+const SH_BUILD='2026-12-20-crash-500x-history50';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
