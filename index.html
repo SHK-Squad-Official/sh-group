@@ -2348,6 +2348,11 @@ html.sh-smooth .seat.speaking .avatar{box-shadow:0 0 0 4px #00ffcc88!important}
 html.sh-smooth .foodCard.lit,html.sh-smooth .foodCard.winner,html.sh-smooth .cfTile.lit,html.sh-smooth .cfTile.winner{box-shadow:0 0 0 5px #fff,0 0 26px #ffd600!important}
 html.sh-smooth .greedyResultHead,html.sh-smooth .greedyResultList{box-shadow:0 10px 26px #000c!important}
 html.sh-smooth .rgmTrack{animation:none!important;transform:none!important}
+/* 176: game khola thakle pichoner room paint/animation bondho (voice chole), layout contain */
+body.sh-game-open #roomView{visibility:hidden}
+body.sh-game-open #roomView *,body.sh-game-open #roomView *:before,body.sh-game-open #roomView *:after{animation-play-state:paused!important}
+html.sh-smooth .seat,html.sh-smooth .foodCard,html.sh-smooth .cfTile,html.sh-smooth .gameSheet{contain:layout style}
+html.sh-smooth #chat .msg{content-visibility:auto;contain-intrinsic-size:auto 54px}
 html.sh-smooth .rgmItem span,html.sh-smooth .roomside .evicon,html.sh-smooth #roomView .roomside .evicon,
 html.sh-smooth .magicBallOrb,html.sh-smooth .mbMini,html.sh-smooth .greedyTrophy,
 html.sh-smooth .catIndicator.glow,html.sh-smooth .foodCard.winner,html.sh-smooth .cfTile.winner,
@@ -3345,17 +3350,19 @@ function freshSeats(rows){const now=Date.now(),seenP=new Set(),seenNo=new Set(),
  if(db&&stale.length)stale.forEach(x=>{try{db.from('seats').delete().eq('id',x.id).then(()=>{},()=>{})}catch(e){}});
  return out.sort((a,b)=>a.seat_no-b.seat_no)}
 let seatsRefreshing=false,lastReseatTry=0;async function refreshSeats(){if(!room||seatsRefreshing)return;if(!db){profiles[me.id]=me;document.getElementById('roomMeta').textContent='ID: '+(roomDisplayId(room))+' · 👤 '+seats.length;renderSeats();return}seatsRefreshing=true;try{const {data}=await db.from('seats').select('id,room_id,profile_id,seat_no,muted,updated_at').eq('room_id',room.id);seats=freshSeats(data||[]);seatHeartbeat();
- const ids=[...new Set(seats.map(s=>s.profile_id))];
- if(ids.length)fetchProfiles(ids).then(ch=>{if(ch&&room)renderSeats()});
- fetchRoomCovers([room]).then(ch=>{if(ch&&room)applyRoomTheme()});
+ const ids=[...new Set(seats.map(s=>s.profile_id))];const _gameOpen=typeof isGameOpen==='function'&&isGameOpen();
+ if(ids.length&&!_gameOpen)fetchProfiles(ids).then(ch=>{if(ch&&room)renderSeats()});
+ if(!_gameOpen)fetchRoomCovers([room]).then(ch=>{if(ch&&room)applyRoomTheme()});
  profiles[me.id]=Object.assign({},profiles[me.id]||{},me,{avatar:extra.avatar});const prevSeat=mySeat;mySeat=seats.find(s=>String(s.profile_id)===String(me.id))||null;
  if(mySeat&&Date.now()>muteSyncUntil&&!!mySeat.muted!==muted){muted=!!mySeat.muted;applyMuteState()}
  if(prevSeat&&!mySeat){if(wantSeatNo!==null&&room){mySeat=prevSeat;if(!seats.some(x=>String(x.profile_id)===String(me.id)))seats.push(prevSeat);const nowR=Date.now();if(nowR-lastReseatTry>3000){lastReseatTry=nowR;setTimeout(()=>{if(room&&wantSeatNo!==null){mySeat=null;autoSeat(true)}},100)}}else if(localStream){stopVoice()}}
- document.getElementById('roomMeta').textContent='ID: '+(roomDisplayId(room))+' · 👤 '+seats.length;
+ const _rm=document.getElementById('roomMeta'),_rmt='ID: '+(roomDisplayId(room))+' · 👤 '+seats.length;if(_rm&&_rm.textContent!==_rmt)_rm.textContent=_rmt;
  renderSeats();syncPeers()}catch(e){}finally{seatsRefreshing=false}}
 function isOwner(){return !!(room&&me&&String(room.owner_id)===String(me.id))}
 function roomAdminIds(rid){const a=(extra.roomAdmins&&!Array.isArray(extra.roomAdmins))?extra.roomAdmins[rid==null?(room&&room.id):rid]:null;return Array.isArray(a)?a:[]}function isRoomAdmin(){return isOwner()||!!(me&&roomAdminIds().map(String).includes(String(me.id)))}
-let lastSeatHtml='';function renderSeats(){let h='';const total=seatTotal();
+let lastSeatHtml='',lastSeatSig='';function renderSeats(){if(typeof isGameOpen==='function'&&isGameOpen())return;const total=seatTotal();
+ const _sig=total+'|'+(room?room.id:'')+'|'+(((room&&extra.lockedSeats[room.id])||[]).join(','))+'|'+seats.map(x=>{const pp=profiles[x.profile_id],av=avatarOf(x.profile_id,pp)||'',em=liveEmojis[String(x.profile_id)];return x.seat_no+':'+x.profile_id+':'+(x.muted?1:0)+':'+((pp&&pp.name)||'')+':'+svipOf(x.profile_id)+':'+av.length+':'+av.slice(-24)+':'+((profileSnaps[x.profile_id]&&profileSnaps[x.profile_id].micSkin)||(pp&&pp.micSkin)||'')+':'+(em?em.emoji+em.at:'')}).join('|')+'|'+(extra.micSkin||'');
+ const _box0=document.getElementById('seats');if(_sig===lastSeatSig&&_box0&&_box0.children.length)return;lastSeatSig=_sig;let h='';
  const palettes=[['#ffe082','#ff7eb6','#7b2ff7','#ffb30099'],['#69f0ae','#00c896','#0077b6','#00ffcc88'],['#64d8ff','#2979ff','#7b2ff7','#64d8ff88'],['#ff9e80','#ff4081','#8e24aa','#ff408188'],['#ffd54f','#ff8f00','#d84315','#ffb30088'],['#80cbc4','#00897b','#283593','#00ffcc77'],['#ea80fc','#7b2ff7','#303f9f','#ea80fc88'],['#a7ffeb','#00bfa5','#00695c','#00ffcc88'],['#90caf9','#1976d2','#6a1b9a','#64d8ff88'],['#f48fb1','#d81b60','#6a1b9a','#ff7eb688']];
  for(let i=0;i<=total;i++){const s=seats.find(x=>x.seat_no===i),p=s?profiles[s.profile_id]:null;
  const locked=(extra.lockedSeats[room.id]||[]).includes(i),c=palettes[i%palettes.length];const isMeSeat=!!(s&&me&&String(s.profile_id)===String(me.id));const _rawSkin=s?(isMeSeat?(extra.micSkin||''):((profileSnaps[s.profile_id]&&'micSkin' in profileSnaps[s.profile_id])?(profileSnaps[s.profile_id].micSkin||''):((p&&'micSkin' in p)?(p.micSkin||''):''))):'';const seatSkin=_rawSkin==='fire'?'':_rawSkin;const skinCls=s?(seatSkin?' mic-skin-'+seatSkin+(isMeSeat?' my-mic-skin':''):' no-mic-skin'):'';
@@ -3711,10 +3718,14 @@ function ensureChatRealtime(rid){if(!db||rid==null)return;
  try{if(chatChannel)db.removeChannel(chatChannel)}catch(e){}
  chatChannel=null;chatChannelRoom=rid;
  try{chatChannel=db.channel('sh-chat-'+rid+'-'+(me?me.id:0))
-  .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'room_id=eq.'+rid},()=>{if(!room||String(room.id)!==String(rid))return;clearTimeout(chatRtTimer);chatRtTimer=setTimeout(()=>{if(room&&String(room.id)===String(rid))loadChat()},60)})
+  .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'room_id=eq.'+rid},()=>{if(!room||String(room.id)!==String(rid))return;clearTimeout(chatRtTimer);chatRtTimer=setTimeout(()=>{if(room&&String(room.id)===String(rid))loadChat(true)},60)})
   .subscribe()}catch(e){chatChannel=null;chatChannelRoom=null}}
-let loadChatBusy=false,loadChatAgain=false;
-async function loadChat(){if(!room||!db||document.hidden)return;if(loadChatBusy){loadChatAgain=true;return}loadChatBusy=true;
+let loadChatBusy=false,loadChatAgain=false,lastLoadChatAt=0,_loadChatQueued=false;
+async function loadChat(force){if(!room||!db||document.hidden)return;
+ if(!force){const _now=Date.now(),_gap=(typeof isGameOpen==='function'&&isGameOpen())?4500:1600;
+  if(_now-lastLoadChatAt<_gap){if(!_loadChatQueued){_loadChatQueued=true;setTimeout(()=>{_loadChatQueued=false;loadChat()},_gap-(_now-lastLoadChatAt))}return}}
+ lastLoadChatAt=Date.now();
+ if(loadChatBusy){loadChatAgain=true;return}loadChatBusy=true;
  try{await loadChatInner()}catch(e){}finally{loadChatBusy=false;if(loadChatAgain){loadChatAgain=false;setTimeout(loadChat,60)}}}
 async function loadChatInner(){if(!room||!db)return;const rid=room.id,gen=chatGen;ensureChatRealtime(rid);
  if(typeof fetchRoomAdmins==='function')fetchRoomAdmins(false).then(_ach=>{if(_ach&&room&&String(room.id)===String(rid)&&typeof renderSeats==='function')renderSeats()}).catch(()=>{});
@@ -3735,7 +3746,7 @@ async function roomSay(text){if(!room)return;const c=document.getElementById('ch
  if(!db){if(pend){pend.classList.remove('pending');const sd=pend.querySelector('.sending');if(sd)sd.remove()}return}
  try{const r=await db.from('messages').insert({room_id:room.id,profile_id:me.id,name:me.name,text});
   if(r&&r.error)throw r.error;
-  loadChat();setTimeout(loadChat,900);
+  loadChat(true);setTimeout(loadChat,900);
  }catch(e){if(pend&&pend.isConnected){pend.classList.remove('pending');pend.classList.add('failed');let sd=pend.querySelector('.sending');if(!sd){sd=document.createElement('span');sd.className='sending';(pend.querySelector('.chatText')||pend).appendChild(sd)}sd.textContent='⚠️ Not sent — check your internet and send again'}chatScrollBottom(true)}}
 let pendingCommentPhoto='';
 function chatPhotoHtml(pid,name,av,img,cap,sending){return chatPersonHtml(pid,name,av)+`<img class="chatPhoto" loading="lazy" src="${img}" alt="Photo" onclick="viewChatPhoto(this.src)">`+(cap?`<span class="chatText chatPhotoCap">${esc(cap)}</span>`:'')}
@@ -3787,7 +3798,7 @@ async function roomSayPhoto(img,cap){if(!room||!img)return;if(img.length>=490000
  if(c){pend=document.createElement('div');pend.className='msg pending photomsg';pend.dataset.pendingPhoto=String(at);pend.innerHTML=chatPhotoHtml(me.id,me.name,extra.avatar,img,cap,true);c.appendChild(pend);while(c.children.length>80)c.firstElementChild.remove();chatScrollBottom(true)}
  if(!db){if(pend){pend.classList.remove('pending');const sd=pend.querySelector('.sending');if(sd)sd.remove()}return}
  try{const r=await db.from('messages').insert({room_id:room.id,profile_id:me.id,name:'__SH_PHOTO__',text:JSON.stringify({img,cap:cap||'',sender:me.name,at})});
-  if(r&&r.error)throw r.error;loadChat();setTimeout(loadChat,900);
+  if(r&&r.error)throw r.error;loadChat(true);setTimeout(loadChat,900);
  }catch(e){if(pend&&pend.isConnected){pend.classList.remove('pending');pend.classList.add('failed');let sd=pend.querySelector('.sending');if(!sd){sd=document.createElement('span');sd.className='sending';pend.appendChild(sd)}sd.textContent='⚠️ Photo not sent — check your internet and send again'}chatScrollBottom(true)}}
 async function sendChat(){const i=document.getElementById('commentInput'),t=i?i.value.trim():'';const img=pendingCommentPhoto;
  if(!t&&!img){if(i)i.focus();return}
@@ -4652,11 +4663,12 @@ function openModal(html){html=String(html);
      Jekhane age thekei X ache (777/Crazy/Crash) sekhane duplicate na. */
   if(!html.includes('title="Close"')&&!html.includes('>✕</button>'))
    html=html.replace(/<div class="gameSheet[^"]*"[^>]*>/,m=>m+'<button class="gameCloseX" onclick="closeModal()" title="Close" aria-label="Close game, back to room">✕</button>')}
- document.getElementById('sheet').innerHTML=html+'<button class="alt" onclick="closeModal()">Close</button>';document.getElementById('modal').style.display='flex';const homeHeader=document.getElementById('homeHeader');if(homeHeader)homeHeader.style.display='none'}
-function closeModal(){const wasGame=isGameOpen();
+ document.body.classList.toggle('sh-game-open',html.includes('gameSheet'));document.getElementById('sheet').innerHTML=html+'<button class="alt" onclick="closeModal()">Close</button>';document.getElementById('modal').style.display='flex';const homeHeader=document.getElementById('homeHeader');if(homeHeader)homeHeader.style.display='none'}
+function closeModal(){const wasGame=isGameOpen();document.body.classList.remove('sh-game-open');
  if(typeof contribModalTab!=='undefined')contribModalTab=null;const _sh=document.getElementById('sheet');if(_sh){delete _sh.dataset.contrib;delete _sh.dataset.fam;delete _sh.dataset.invite}if(typeof clearGameTimer==='function')clearGameTimer();document.getElementById('modal').style.display='none';const homeHeader=document.getElementById('homeHeader');if(homeHeader)homeHeader.style.display=document.body.classList.contains('page-home')&&!document.body.classList.contains('login-mode')?'':'none';
  if(wasGame||pendingKickAfterGame){/* game sesh: atke thaka banner/kick ekhon asbe */
   setTimeout(()=>{if(typeof isGameOpen==='function'&&isGameOpen())return;
+   if(wasGame&&room){if(typeof renderSeats==='function')renderSeats();if(typeof loadChat==='function')loadChat(true);if(typeof pollRoomGiftsFast==='function')pollRoomGiftsFast()}
    if(typeof showNextGrant==='function')showNextGrant();
    if(pendingKickAfterGame)applyPendingKickAfterGame()},350)}}
 async function spend(amount){if(me.coins<amount){
@@ -4773,7 +4785,8 @@ let giftPolling=false,lastGiftMsgId=0,roomGiftPolling=false;
 /* Room-e gift korlei sathe sathe cup-e jog: room-er gift event
    alada kore druto check hoy (voice/room timer-e hat na). Sender-er
    cup sendGift-ei sathe sathe jog hoy, onnoder ekhane ~0.7s-e asbe. */
-async function pollRoomGiftsFast(){if(roomGiftPolling||!db||!me||!room||document.hidden)return;
+let lastGiftPollAt=0;async function pollRoomGiftsFast(){if(roomGiftPolling||!db||!me||!room||document.hidden)return;
+ if(typeof isGameOpen==='function'&&isGameOpen()&&Date.now()-lastGiftPollAt<4500)return;lastGiftPollAt=Date.now();
  const rid=room.id;roomGiftPolling=true;
  try{let q=db.from('messages').select('id,room_id,profile_id,text').eq('name','__SH_GIFT__').eq('room_id',rid);
   q=lastGiftMsgId?q.gt('id',lastGiftMsgId).order('id',{ascending:true}).limit(30)
@@ -4994,7 +5007,7 @@ function greedyPlayersHtml(g){const players=greedyOnlinePlayers(),myTotal=greedy
   return `<div class="gPlayer ${isMe?'me':''}"><span class="gOnlineDot"></span>${avatarHtml(name,avatarOf(pl.id,p),42)}<span class="gName">${svipName(name,pl.id)}</span><span class="gSub">${sub}</span></div>`}).join('');
  return `<div class="greedyPlayers" id="greedyPlayers"><div class="greedyPlayersHead"><b>🟢 Online Players (${players.length})</b><span class="greedyMyBet">My Bet 🪙 ${fmt(myTotal)}</span></div><div class="greedyPlayerRow">${cards||'<div class="gPlayer"><span class="gName">Online</span></div>'}</div></div>`}
 let greedyPlayersSig='',greedyProfileFetchAt=0;function greedyPlayersSigNow(g){return greedyOnlinePlayers().map(pl=>{const p=profiles[pl.id];return pl.id+':'+((p&&p.name)||'')+':'+(avatarOf(pl.id,p)?1:0)}).join('|')+'#'+greedyBetTotal(g)}function updateGreedyBetUi(target,g){const tile=document.getElementById('gtile'+target);if(tile){tile.classList.add('hasBet');let lb=tile.querySelector('.betLabel');if(!lb){lb=document.createElement('em');lb.className='betLabel';tile.prepend(lb)}lb.textContent='🪙 '+fmt(g.bets[target]||0)}const total=greedyBetTotal(g),mb=document.querySelector('#greedyPlayers .greedyMyBet');if(mb)mb.textContent='My Bet 🪙 '+fmt(total);const sub=document.querySelector('#greedyPlayers .gPlayer.me .gSub');if(sub)sub.textContent='You · 🪙 '+fmt(total);greedyPlayersSig=greedyPlayersSigNow(g)}
-let _greedyPlayersAt=0;function refreshGreedyPlayers(){const box=document.getElementById('greedyPlayers');if(!box)return;const _now=Date.now();if(_now-_greedyPlayersAt<900&&greedyPlayersSig)return;_greedyPlayersAt=_now;
+let _greedyPlayersAt=0;function refreshGreedyPlayers(){const box=document.getElementById('greedyPlayers');if(!box)return;const _now=Date.now();if(_now-_greedyPlayersAt<2000&&greedyPlayersSig)return;_greedyPlayersAt=_now;
  const info=greedyInfo(),g=greedyBets(info.round);
  const sig=greedyPlayersSigNow(g);
  if(sig!==greedyPlayersSig){greedyPlayersSig=sig;box.outerHTML=greedyPlayersHtml(g)}
@@ -5021,9 +5034,9 @@ function greedyTopListHtml(round,win){const tops=greedyTopBettors(round,win);if(
 async function publishGreedyBet(ev){if(!db||!me)return;
  try{const rid=(room&&room.id)||(typeof rechargeRoomId==='function'?await rechargeRoomId():null);if(!rid)return;
   await db.from('messages').insert({room_id:rid,profile_id:me.id,name:'__SH_GREEDY_BET__',text:JSON.stringify(ev)})}catch(e){}}
-async function fetchGreedyBets(round){if(!db||greedyBetEvents.fetching)return;
+async function fetchGreedyBets(round,force){if(!db||greedyBetEvents.fetching)return;
  if(greedyBetEvents.round!==round)greedyBetEvents={round,map:{},fetchAt:0,fetching:false};
- if(Date.now()-greedyBetEvents.fetchAt<(shSlow()?5000:3000))return;
+ if(!force&&Date.now()-greedyBetEvents.fetchAt<(shSlow()?8000:5000))return;
  greedyBetEvents.fetching=true;greedyBetEvents.fetchAt=Date.now();let changed=false;
  try{const q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_GREEDY_BET__').ilike('text','%"round":'+Number(round)+',%').order('id',{ascending:false}).limit(120);
   (q.data||[]).forEach(m=>{try{const ev=JSON.parse(m.text);
@@ -5094,22 +5107,23 @@ async function settleGreedy(info){let g=greedyBets(info.round);
  saveExtra();if(prize>0){await earn(prize,'greedy');floatCoin(prize,true)}}
 async function settleStaleGreedy(){const g=extra.greedyRound;
  if(g&&g.round<greedyInfo().round&&!g.settled)await settleGreedy({round:g.round})}
-let greedyLastPhase='';
+let greedyLastPhase='',greedyLightKey='';
 function greedyTick(){const body=document.getElementById('greedyBody');if(!body){clearGameTimer();return}
  refreshGreedyPlayers();
- const info=greedyInfo(),key=info.round+info.phase;fetchGreedyBets(info.round);
- if(key!==greedyLastPhase){greedyLastPhase=key;
+ const info=greedyInfo(),key=info.round+info.phase;fetchGreedyBets(info.round,info.phase==='show'&&key!==greedyLastPhase);
+ if(key!==greedyLastPhase){greedyLastPhase=key;greedyLightKey='';
   if(info.phase==='show')settleGreedy(info).then(()=>renderGreedyBody());
   renderGreedyBody()}
  const c=document.getElementById('roundCount');if(c&&c.textContent!==info.left+'s')c.textContent=info.left+'s';
  const lb=document.getElementById('roundLabel'),_lbl=info.phase==='bet'?'Bet Time':info.phase==='drawing'?'Drawing':'Show Time';if(lb&&lb.textContent!==_lbl)lb.textContent=_lbl;
  if(info.phase==='drawing'){const elapsed=(Date.now()/1000)%45-30,st=greedyLightState(info.round,elapsed);
+  const _lk='d'+st.idx+(st.locked?'L':'');if(_lk!==greedyLightKey){greedyLightKey=_lk;
   document.querySelectorAll('.foodCard').forEach((e,j)=>{const on=st.locked?st.finalCards.includes(j):j===st.idx;
    e.classList.toggle('lit',on);e.classList.toggle('winner',st.locked&&on);e.classList.toggle('dim',!on);e.classList.toggle('trail',!st.locked&&j===(st.idx+7)%8)});
   const r=document.getElementById('lightReadout');
   const cf=document.getElementById('catFruit'),cp=document.getElementById('catPizza');if(cf)cf.classList.toggle('glow',st.locked&&st.win==='fruit');if(cp)cp.classList.toggle('glow',st.locked&&st.win==='pizza');
-  if(r)r.textContent=st.locked?'💡 Light stopped on: '+greedyWinLabel(st.win):'💡 Light now: '+FOODS[st.idx][0]+' x'+FOODS[st.idx][2]}
- if(info.phase==='show'){const win=greedyWinner(info.round),shown=greedyFinalCards(win);
+  if(r)r.textContent=st.locked?'💡 Light stopped on: '+greedyWinLabel(st.win):'💡 Light now: '+FOODS[st.idx][0]+' x'+FOODS[st.idx][2]}}
+ if(info.phase==='show'&&greedyLightKey!=='show'+info.round){greedyLightKey='show'+info.round;const win=greedyWinner(info.round),shown=greedyFinalCards(win);
   document.querySelectorAll('.foodCard').forEach((e,j)=>{e.classList.toggle('lit',shown.includes(j));e.classList.toggle('winner',shown.includes(j));e.classList.toggle('dim',!shown.includes(j));e.classList.remove('trail')});
   const cf=document.getElementById('catFruit'),cp=document.getElementById('catPizza');if(cf)cf.classList.toggle('glow',win==='fruit');if(cp)cp.classList.toggle('glow',win==='pizza');const r=document.getElementById('lightReadout');if(r)r.textContent='💡 Light stopped on: '+greedyWinLabel(win)}}
 
@@ -5146,7 +5160,7 @@ function openGreedyInfo(){clearGameTimer();const info=greedyInfo();
  <h4 style="text-align:center;color:#ffe082;margin:12px 0 7px">📜 Full History — winner, my bet, and win or loss for each round</h4>
  <div class="greedyInfoList">${rows.join('')}</div>
  <button class="gold" onclick="openGame(currentGame,currentGameName)">← Back to Greedy</button></div>`)}
-function startGreedyClock(){clearGameTimer();greedyLastPhase='';settleStaleGreedy().finally(()=>{if(!document.getElementById('greedyBody'))return;greedyTick();gameTimer=setInterval(greedyTick,window.__SH_ULITE?320:200)})}
+function startGreedyClock(){clearGameTimer();greedyLastPhase='';settleStaleGreedy().finally(()=>{if(!document.getElementById('greedyBody'))return;greedyTick();gameTimer=setInterval(greedyTick,window.__SH_ULITE?400:250)})}
 
 
 // ===== Crazy Fruit: Greedy-r same round system (Bet 30s -> Drawing 5s -> Show 10s) =====
@@ -5187,7 +5201,7 @@ function crazyPlayersHtml(g){const players=crazyOnlinePlayers(),myTotal=crazyBet
   return `<div class="gPlayer ${isMe?'me':''}"><span class="gOnlineDot"></span>${avatarHtml(name,avatarOf(pl.id,p),42)}<span class="gName">${svipName(name,pl.id)}</span><span class="gSub">${sub}</span></div>`}).join('');
  return `<div class="greedyPlayers" id="crazyPlayers"><div class="greedyPlayersHead"><b>🟢 Online Players (${players.length})</b><span class="greedyMyBet">My Bet 🪙 ${fmt(myTotal)}</span></div><div class="greedyPlayerRow">${cards||'<div class="gPlayer"><span class="gName">Online</span></div>'}</div></div>`}
 let crazyPlayersSig='',crazyProfileFetchAt=0;function crazyPlayersSigNow(g){return crazyOnlinePlayers().map(pl=>{const p=profiles[pl.id];return pl.id+':'+((p&&p.name)||'')+':'+(avatarOf(pl.id,p)?1:0)}).join('|')+'#'+crazyBetTotal(g)}function updateCrazyBetUi(target,g){const tile=document.querySelector('#crazyBoard #gtile'+target);if(tile){tile.classList.add('hasBet');let lb=tile.querySelector('.betLabel');if(!lb){lb=document.createElement('em');lb.className='betLabel';tile.prepend(lb)}lb.textContent='🪙 '+fmt(g.bets[target]||0)}const total=crazyBetTotal(g),mb=document.querySelector('.cfMyBet');if(mb)mb.textContent='My Bet 🪙 '+fmt(total);const coins=document.getElementById('gameCoins');if(coins)coins.textContent=fmtFull(me.coins);crazyPlayersSig=crazyPlayersSigNow(g)}
-let _crazyPlayersAt=0;function refreshCrazyPlayers(){const box=document.getElementById('crazyPlayers');if(!box)return;const _now=Date.now();if(_now-_crazyPlayersAt<900&&crazyPlayersSig)return;_crazyPlayersAt=_now;
+let _crazyPlayersAt=0;function refreshCrazyPlayers(){const box=document.getElementById('crazyPlayers');if(!box)return;const _now=Date.now();if(_now-_crazyPlayersAt<2000&&crazyPlayersSig)return;_crazyPlayersAt=_now;
  const info=crazyInfo(),g=crazyBets(info.round);
  const sig=crazyPlayersSigNow(g);
  if(sig!==crazyPlayersSig){crazyPlayersSig=sig;box.outerHTML=crazyPlayersHtml(g)}
@@ -5215,9 +5229,9 @@ function crazyTopListHtml(round,win){const tops=crazyTopBettors(round,win);if(!t
 async function publishCrazyBet(ev){if(!db||!me)return;
  try{const rid=(room&&room.id)||(typeof rechargeRoomId==='function'?await rechargeRoomId():null);if(!rid)return;
   await db.from('messages').insert({room_id:rid,profile_id:me.id,name:'__SH_CRAZY_BET__',text:JSON.stringify(ev)})}catch(e){}}
-async function fetchCrazyBets(round){if(!db||crazyBetEvents.fetching)return;
+async function fetchCrazyBets(round,force){if(!db||crazyBetEvents.fetching)return;
  if(crazyBetEvents.round!==round)crazyBetEvents={round,map:{},fetchAt:0,fetching:false};
- if(Date.now()-crazyBetEvents.fetchAt<(shSlow()?5000:3000))return;
+ if(!force&&Date.now()-crazyBetEvents.fetchAt<(shSlow()?8000:5000))return;
  crazyBetEvents.fetching=true;crazyBetEvents.fetchAt=Date.now();let changed=false;
  try{const q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_CRAZY_BET__').ilike('text','%"round":'+Number(round)+',%').order('id',{ascending:false}).limit(120);
   (q.data||[]).forEach(m=>{try{const ev=JSON.parse(m.text);
@@ -5315,22 +5329,23 @@ async function settleCrazy(info){let g=crazyBets(info.round);
  saveExtra();if(prize>0){await earn(prize,'crazy');floatCoin(prize,true);crazyBeep(1180)}}
 async function settleStaleCrazy(){const g=extra.crazyRound;
  if(g&&g.round<crazyInfo().round&&!g.settled)await settleCrazy({round:g.round})}
-let crazyLastPhase='';
+let crazyLastPhase='',crazyLightKey='';
 function crazyTick(){const body=document.getElementById('crazyBody');if(!body){clearGameTimer();return}
  refreshCrazyPlayers();
- const info=crazyInfo(),key=info.round+info.phase;fetchCrazyBets(info.round);
- if(key!==crazyLastPhase){crazyLastPhase=key;
+ const info=crazyInfo(),key=info.round+info.phase;fetchCrazyBets(info.round,info.phase==='show'&&key!==crazyLastPhase);
+ if(key!==crazyLastPhase){crazyLastPhase=key;crazyLightKey='';
   if(info.phase==='show')settleCrazy(info).then(()=>renderCrazyBody());
   renderCrazyBody()}
- const c=document.getElementById('roundCount');if(c)c.textContent=String(info.left).padStart(2,'0');
- const lb=document.getElementById('roundLabel');if(lb)lb.textContent=info.phase==='bet'?'BET TIME':info.phase==='drawing'?'DRAWING':'SHOW TIME';
+ const c=document.getElementById('roundCount'),_ct=String(info.left).padStart(2,'0');if(c&&c.textContent!==_ct)c.textContent=_ct;
+ const lb=document.getElementById('roundLabel'),_lt=info.phase==='bet'?'BET TIME':info.phase==='drawing'?'DRAWING':'SHOW TIME';if(lb&&lb.textContent!==_lt)lb.textContent=_lt;
  if(info.phase==='drawing'){const elapsed=(Date.now()/1000)%45-30,st=crazyLightState(info.round,elapsed);
+  const _lk='d'+st.idx+(st.locked?'L':'');if(_lk!==crazyLightKey){crazyLightKey=_lk;
   document.querySelectorAll('#crazyBoard .cfTile[id^="gtile"]').forEach(e=>{const j=Number(e.id.slice(5)),on=st.locked?st.finalCards.includes(j):j===st.idx;
    e.classList.toggle('lit',on);e.classList.toggle('winner',st.locked&&on);e.classList.toggle('dim',!on);e.classList.toggle('trail',!st.locked&&j===st.trailIdx)});
   const r=document.getElementById('lightReadout');
   const cf=document.getElementById('catFruit'),cp=document.getElementById('catOutside');if(cf)cf.classList.toggle('glow',st.locked&&st.win==='fruit');if(cp)cp.classList.toggle('glow',st.locked&&st.win==='outside');
-  if(r)r.textContent=st.locked?'💡 Light stopped on: '+crazyWinLabel(st.win):'💡 Light now: '+FRUITS[st.idx][0]+' x'+FRUITS[st.idx][2]}
- if(info.phase==='show'){const win=crazyWinner(info.round),shown=crazyFinalCards(win);
+  if(r)r.textContent=st.locked?'💡 Light stopped on: '+crazyWinLabel(st.win):'💡 Light now: '+FRUITS[st.idx][0]+' x'+FRUITS[st.idx][2]}}
+ if(info.phase==='show'&&crazyLightKey!=='show'+info.round){crazyLightKey='show'+info.round;const win=crazyWinner(info.round),shown=crazyFinalCards(win);
   document.querySelectorAll('#crazyBoard .cfTile[id^="gtile"]').forEach(e=>{const j=Number(e.id.slice(5));e.classList.toggle('lit',shown.includes(j));e.classList.toggle('winner',shown.includes(j));e.classList.toggle('dim',!shown.includes(j));e.classList.remove('trail')});
   const cf=document.getElementById('catFruit'),cp=document.getElementById('catOutside');if(cf)cf.classList.toggle('glow',win==='fruit');if(cp)cp.classList.toggle('glow',win==='outside');const r=document.getElementById('lightReadout');if(r)r.textContent='💡 Light stopped on: '+crazyWinLabel(win)}}
 
@@ -5367,7 +5382,7 @@ function openCrazyInfo(){clearGameTimer();const info=crazyInfo();
  <h4 style="text-align:center;color:#ffe082;margin:12px 0 7px">📜 Full History — winner, my bet, and win or loss for each round</h4>
  <div class="greedyInfoList">${rows.join('')}</div>
  <button class="gold" onclick="openGame(currentGame,currentGameName)">← Back to Crazy Fruit</button></div>`)}
-function startCrazyClock(){clearGameTimer();crazyLastPhase='';settleStaleCrazy().finally(()=>{if(!document.getElementById('crazyBody'))return;crazyTick();gameTimer=setInterval(crazyTick,window.__SH_ULITE?320:200)})}
+function startCrazyClock(){clearGameTimer();crazyLastPhase='';settleStaleCrazy().finally(()=>{if(!document.getElementById('crazyBody'))return;crazyTick();gameTimer=setInterval(crazyTick,window.__SH_ULITE?400:250)})}
 
 
 // ===== Original Ludo: 4 players, human + 3 computer =====
@@ -5443,7 +5458,7 @@ async function moveLudoToken(ti){const st=loadLudo(),p=st.turn;
  if(st.moving||!st.rolled||st.winner>=0||!ludoMovable(p,st.dice).includes(ti))return;
  st.moving=true;const dice=st.dice,from=st.tokens[p][ti];let captured=0;
  if(from<0){st.tokens[p][ti]=0;st.msg=ludoPlayerName(p)+' token is out!';saveLudo();renderLudo();await new Promise(r=>setTimeout(r,380))}
- else{for(let step=1;step<=dice;step++){st.tokens[p][ti]=from+step;saveLudo();renderLudo();await new Promise(r=>setTimeout(r,190));if(!document.getElementById('ludoBody')){st.moving=false;saveLudo();return}}}
+ else{for(let step=1;step<=dice;step++){st.tokens[p][ti]=from+step;renderLudo();await new Promise(r=>setTimeout(r,190));if(!document.getElementById('ludoBody')){st.moving=false;saveLudo();return}}}
  const to=st.tokens[p][ti],g=ludoGlobal(p,to);
  if(g>=0&&!LUDO_SAFE.includes(g)){st.tokens.forEach((row,op)=>{if(op!==p)row.forEach((v,oi)=>{if(ludoGlobal(op,v)===g){row[oi]=-1;captured++}})})}
  const reachedHome=to===56;
@@ -5568,7 +5583,7 @@ function showSlotWinTier(tier,prize){const head=document.querySelector('.slotHea
   const tick=()=>{const k=Math.min(1,(Date.now()-t0)/countMs),e=1-Math.pow(1-k,3);
    ga.textContent='🪙 +'+fmt(Math.round(prize*e))+' · '+tier.x.toFixed(tier.x>=10?0:1)+'x';
    if(k>=1)clearInterval(slotWinCountTimer)};
-  tick();slotWinCountTimer=setInterval(tick,window.__SH_ULITE?120:80)}
+  tick();slotWinCountTimer=setInterval(tick,window.__SH_ULITE?160:100)}
  slotWinTimer=setTimeout(()=>{glow.classList.remove('show');if(halo)halo.classList.remove('show')},dur+80)}
 async function spinSlot(){if(gameBusy)return false;const spinBet=bet;
  if(!await gameSpend())return false;
@@ -5581,10 +5596,10 @@ async function spinSlot(){if(gameBusy)return false;const spinBet=bet;
  slotBeep(520);
  const grid=Array.from({length:9},slotRandomSymbol);
  const stopAt=[650,1050,1450],started=Date.now();
- await new Promise(resolve=>{const iv=setInterval(()=>{const t=Date.now()-started;let done=true;
-  cells().forEach((c,i)=>{const col=i%3;if(t<stopAt[col]){done=false;setCell(c,slotRandomSymbol())}
+ const _cells=[...cells()];await new Promise(resolve=>{const iv=setInterval(()=>{const t=Date.now()-started;let done=true;
+  _cells.forEach((c,i)=>{const col=i%3;if(t<stopAt[col]){done=false;setCell(c,slotRandomSymbol())}
    else if(c.classList.contains('spinning')){c.classList.remove('spinning');setCell(c,grid[i]);slotBeep(700+col*160)}});
-  if(done||t>1900){clearInterval(iv);cells().forEach((c,i)=>{c.classList.remove('spinning');setCell(c,grid[i])});resolve()}},80)});
+  if(done||t>1900){clearInterval(iv);_cells.forEach((c,i)=>{c.classList.remove('spinning');setCell(c,grid[i])});resolve()}},100)});
  const{prize,winLines}=slotPrize(grid,spinBet);
  const winCells=new Set();winLines.forEach(li=>SLOT_LINES[li].forEach(i=>winCells.add(i)));
  cells().forEach((c,i)=>c.classList.toggle('winLine',winCells.has(i)));
@@ -5693,12 +5708,12 @@ function renderCrash(){const st=crashState,_body=document.getElementById('crashB
  if(!st._ui||st._ui._body!==_body)st._ui={_body:_body};const _ui=st._ui;const _set=(el,key,val,html)=>{if(el&&_ui[key]!==val){_ui[key]=val;if(html)el.innerHTML=val;else el.textContent=val}};
  _set(document.getElementById('gameCoins'),'coins',fmtFull(me.coins));
  _set(document.getElementById('crashTodayWin'),'ctw',fmt(gameTodayWin('crash')));
- _set(document.getElementById('crashHist'),'hist',crashHistHtml(),1);
+ const _hsig=crashHist().join(',');if(_ui.hsig!==_hsig){_ui.hsig=_hsig;_set(document.getElementById('crashHist'),'hist',crashHistHtml(),1)}
  _set(document.getElementById('crashRound'),'round','Round:'+st.round);
  const list=crashPlayers(),bettors=list.filter(p=>p.amount>0);
  const total=bettors.reduce((a,p)=>a+p.amount,0);
  _set(document.getElementById('crashRailHead'),'head','👤 '+(bettors.length||list.length)+'&nbsp; <span class="tot">🪙 '+crashAmt(total)+'</span>',1);
- _set(document.getElementById('crashPlayers'),'players',crashPlayersHtml(),1);
+ const _psig=list.map(p=>p.id+':'+p.amount+':'+p.collected+':'+p.name+':'+(avatarOf(p.id,profiles[p.id])||'').length).join('|');if(_ui.psig!==_psig){_ui.psig=_psig;_set(document.getElementById('crashPlayers'),'players',crashPlayersHtml(),1)}
  const ring=document.getElementById('crashRing'),mult=document.getElementById('crashMult'),
        box=document.getElementById('crashBox'),note=document.getElementById('crashMultNote'),
        rk=document.getElementById('crashRocket'),trail=document.getElementById('crashTrail'),
@@ -5706,7 +5721,7 @@ function renderCrash(){const st=crashState,_body=document.getElementById('crashB
  const _chipDis=st.phase!=='bet'||st.spending;if(_ui.chipDis!==_chipDis){_ui.chipDis=_chipDis;document.querySelectorAll('.crashChip').forEach(b=>{b.disabled=_chipDis})}
  if(st.phase==='bet'){
   const left=Math.max(0,(st.endsAt-Date.now())/1000);
-  if(ring){ring.style.display='flex';ring.style.background='radial-gradient(circle,#041a4d 58%,transparent 59%),conic-gradient(#35c4ff '+(left/5*360)+'deg,#123a8c 0deg)'}
+  if(ring){ring.style.display='flex';ring.style.background='radial-gradient(circle,#041a4d 58%,transparent 59%),conic-gradient(#35c4ff '+(Math.ceil(left*4)/4/5*360)+'deg,#123a8c 0deg)'}
   const c=document.getElementById('crashCount');if(c)c.textContent=left.toFixed(1)+'s';
   if(mult)mult.style.display='none';
   if(rk){rk.style.left='6%';rk.style.bottom='7%';rk.textContent='🚀';rk.classList.remove('fly')}
@@ -5809,9 +5824,9 @@ function tickCrash(){const st=crashState;if(!st)return;
   if(ui)renderCrash();return}
  if(st.phase==='show'&&now>=st.endsAt){newCrashRound();return}
  if(ui)renderCrash();
- if(ui&&now-(crashBetEvents.fetchAt||0)>3000)fetchCrashBets(false)}
+ if(ui&&now-(crashBetEvents.fetchAt||0)>5000)fetchCrashBets(false)}
 function startCrashClock(){const st=ensureCrashState();
- if(st.iv)return;st.iv=setInterval(tickCrash,window.__SH_ULITE?160:100);fetchCrashBets(true);renderCrash()}
+ if(st.iv)return;st.iv=setInterval(tickCrash,window.__SH_ULITE?200:125);fetchCrashBets(true);renderCrash()}
 function openCrashInfo(){const h=crashHist().slice().reverse();
  const top=(Array.isArray(extra.crashTop)?extra.crashTop:[]).slice().sort((a,b)=>b.prize-a.prize).slice(0,5);
  openModal(`<div class="gameSheet crashBg" style="padding:16px"><h3>🚀 Crash Rocket</h3>
@@ -6598,7 +6613,7 @@ function startAdminSync(){
  setTimeout(()=>{if(!document.hidden&&typeof pollInvite==='function')pollInvite()},_stag*3);
  setTimeout(()=>{if(!document.hidden){pollAdminConfig();refreshMyCoins()}},_stag*4);
  if(grantTimer)clearInterval(grantTimer);let _syncStep=0;
- grantTimer=setInterval(()=>{if(document.hidden||!navigator.onLine)return;_syncStep=(_syncStep+1)%4;
+ grantTimer=setInterval(()=>{if(document.hidden||!navigator.onLine)return;_syncStep=(_syncStep+1)%4;if(_syncStep!==0&&typeof isGameOpen==='function'&&isGameOpen())return;
   if(_syncStep===0)pollGrants();else if(_syncStep===1){if(typeof pollGiftWallet==='function')pollGiftWallet()}
   else if(_syncStep===2){if(typeof fetchPrivateMessages==='function')fetchPrivateMessages()}
   else if(typeof pollInvite==='function')pollInvite()},shSlow()?6000:3500);
@@ -7002,7 +7017,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-20-all-smooth-low-load';
+const SH_BUILD='2026-12-20-game-room-heat-fix';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
@@ -7523,7 +7538,10 @@ updateInstallBar();setInterval(()=>{if(!document.hidden)updateInstallBar()},2000
   var queue=[],timer=null;
   function flush(){timer=null;var q=queue.splice(0,12);q.forEach(walk);if(queue.length&&!timer)timer=setTimeout(flush,90)}
   try{new MutationObserver(function(muts){
-   muts.forEach(function(m){if(queue.length>200)return;if(m.type==='characterData')queue.push(m.target);else m.addedNodes.forEach(function(n){if(queue.length<=200)queue.push(n)})});
+   muts.forEach(function(m){if(queue.length>200)return;
+    var _el=m.type==='characterData'?(m.target&&m.target.parentElement):m.target;
+    if(_el&&_el.closest&&_el.closest('.gameSheet,#chat,#seats,.giftOverlay,.entryOverlay,.rocketOverlay'))return;
+    if(m.type==='characterData')queue.push(m.target);else m.addedNodes.forEach(function(n){if(queue.length<=200)queue.push(n)})});
    if(!timer)timer=setTimeout(flush,150);
   }).observe(document.body,{childList:true,subtree:true,characterData:true})}catch(e){}
  }
