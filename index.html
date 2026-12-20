@@ -3765,9 +3765,56 @@ const right=pair?`<div class="profCpPerson" onclick="openUserProfile(${pair.id})
 const friends=friendsOf(pid);
 const friendHtml=friends.length?`<div class="profFriendGrid">${friends.slice(0,9).map(friendCardHtml).join('')}</div>`
 :`<div class="profFriendEmpty">No friends yet — follow each other to become friends.</div>`;
-return `${profileCpFriendHtml(u,pid,isMe)}
-${actions}
-</div></div>`}
+return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">CP</h4><button onclick="openCP()">CP Center &gt;</button></div>
+<div class="profCpPink"><span class="profCpLvTag">Lv.${lv}</span><div class="profCpPerson">${avatarHtml(u.name,avatarOf(pid,u),72)}<div class="profCpPersonName">${esc(u.name||'SH User')}</div></div><div class="profCpMid">${mid}</div>${right}</div>${note}</div>
+<div class="profSec"><div class="profCpHead"><h4 style="margin:0">Friend (${friends.length}/9)</h4><button onclick="openCP()">Friend Center &gt;</button></div>${friendHtml}</div>`}
+function profilePopupHtml(u,opts){opts=opts||{};const pid=Number(u.id),isMe=!!opts.isMe,rm=opts.room||null,liveRoom=opts.liveRoom||null;
+ const level=userLevelOf(pid),xp=userXpOf(pid);
+ const cnt=v=>Array.isArray(v)?v.length:(Number(v)||0);
+ const fc=followCounts(pid);
+ const followers=followLoaded?fc.followers:Math.max(fc.followers,isMe?extra.followers.length:cnt(u.followers_count??u.followers));
+ const following=followLoaded?fc.following:Math.max(fc.following,isMe?extra.following.filter(n=>!String(n).startsWith('room:')).length:cnt(u.following_count??u.following));
+ const visitors=isMe?extra.visitors.length:cnt(u.visitors_count??u.visitors);
+ const bio=isMe?(extra.bio||''):(u.bio||'');
+ const famObj=(typeof familyOfUser==='function')?familyOfUser(pid):null;const family=famObj?famObj.name:(isMe?extra.family:(u.family||''));
+ const cpPair=(typeof cpPartnerOf==='function')?cpPartnerOf(pid):null;const cp=cpPair?cpPair.name:'';
+ const cover=isMe?(extra.cover||u.cover||''):(u.cover||'');
+ const gender=isMe?(extra.gender||u.gender||''):(u.gender||'');
+ const medalIcons=['🏆','👑','🎖️','💖','🦅','🌟','🍀','🔥'];
+ const medalBgs=['linear-gradient(160deg,#00897b,#ffd54f)','linear-gradient(160deg,#6a1b9a,#ffb300)','linear-gradient(160deg,#c62828,#ffd54f)','linear-gradient(160deg,#1565c0,#ffca28)','linear-gradient(160deg,#ad1457,#ff8a65)','linear-gradient(160deg,#283593,#4fc3f7)','linear-gradient(160deg,#2e7d32,#aed581)','linear-gradient(160deg,#ef6c00,#ffee58)'];
+ const medals=medalIcons.map((m,i)=>`<div class="profMedal" style="background:${medalBgs[i]}">${m}<small>${i===0?'Lv.'+level:svipOf(pid)&&i===1?'SVIP'+svipOf(pid):''}</small></div>`).join('');
+ /* Room button shudhu tokhoni, jokhon user ekhon nijer ba onner
+    room-e seat-e ache. Offline / room-e na thakle dekhabe na.
+    Click korle je room-e ache sei room-ei jabe. */
+ const roomBtn=liveRoom?`<button class="profRoom" onclick="closeModal();enterRoom(${liveRoom.id})">▥ Room</button>`:'';
+ const actions=isMe?`<div class="profActions"><button onclick="editProfile()">✏️ Edit Profile</button><button class="alt" onclick="closeModal();enterOwnRoom()">🎙️ My Room</button></div>`
+  :`<div class="profActions"><button onclick="privateChat('${esc(u.name)} (ID ${100000+pid})')">💬 Chat</button>${followBtnHtml(pid,u.name)}${liveRoom?`<button class="alt" onclick="closeModal();enterRoom(${liveRoom.id})">Enter Room</button>`:''}</div>`;
+ return `<div class="profPop">
+ <div class="profCover ${cover?'hasCover':''}" ${cover?`style="background-image:url(${cover})"`:''}>
+  <div class="profTop"><button class="profBack" onclick="modalBack()" title="Back" aria-label="Back">‹</button><span class="sp"></span>
+  ${isMe?`<button class="profPill" onclick="editProfile()">🖼 Picture</button><button class="profPill" onclick="editProfile()">✎ Edit</button>`:''}</div>
+  ${roomBtn}
+  <div class="profHead"><div class="profAvatarWrap">${avatarHtml(u.name,avatarOf(pid,u),86)}<span class="liveEmojiSlot" data-live-emoji="${pid}">${liveEmojiHtml(pid)}</span></div>
+   <div class="profName">${svipName(u.name,pid)}${gender?`<span class="profGender ${gender==='female'?'f':''}">${gender==='female'?'♀':'♂'}</span>`:''}</div>
+   <div class="profId">Id: <span class="idcopy" title="Select and press Ctrl+C, or tap the copy icon" onclick="copyText('${100000+pid}')">${100000+pid}</span><span class="copyic" title="Copy ID" onclick="copyText('${100000+pid}')">⧉</span>${rm?` · Room Id: <span class="idcopy" onclick="copyText('${roomDisplayId(rm)}')">${roomDisplayId(rm)}</span>`:''}</div>
+   <div class="profLvRow"><span class="profLv">⬡ Lv.${level} · ⭐ ${fmt(xp)} XP</span><span class="profLvDot"></span>${svipBadge(pid)}${liveRoom?'<span class="badge">● LIVE</span>':''}</div>
+   <div class="profMedals">${medals}</div>
+   <div class="profStats">
+    <div ${isMe?`onclick="openPeople('followers')"`:''}><b id="profFollowersCount">${followers}</b><span>Followers</span></div>
+    <div ${isMe?`onclick="openPeople('following')"`:''}><b>${following}</b><span>Following</span></div>
+    <div ${isMe?`onclick="openPeople('visitors')"`:''}><b>${visitors}</b><span>Visitors</span></div>
+   </div>
+  </div>
+ </div>
+ <div class="profBody">
+  <div class="profTab">Profile</div>
+  <div class="profSec"><h4>About Me</h4><p>${esc(bio||(isMe?'No bio yet. Add one from Edit.':'He/she hasn’t written anything yet.'))}</p>
+  ${isMe?`<button class="profEditPill" onclick="editProfile()">✎&nbsp; Edit</button>`:''}</div>
+  <div class="profSec"><h4>Family</h4>
+   <div class="profFamCard" onclick="openFamily()" style="cursor:pointer">${family?`👨‍👩‍👧 <b>${esc(family)}</b>${famObj?' · Lv.'+famLevel(famObj)+' · 👥 '+famMemberCount(famObj):''}`:'He/she hasn’t joined a family yet.'}${avatarHtml(u.name,avatarOf(pid,u),56)}<span class="liveTag">▥</span></div></div>
+  ${profileCpFriendHtml(u,pid,isMe)}
+  ${actions}
+ </div></div>`}
 async function openUserProfile(pid){pid=Number(pid);if(me&&String(pid)!==String(me.id))recordVisit(pid,null);await Promise.all([fetchProfiles([pid],true),syncFollows(false),syncFollowFor(pid),(typeof syncCP==='function'?syncCP(false):Promise.resolve())]);const u=profiles[pid]||{id:pid,name:'SH User'};
 let rm=null,liveRoom=null;
 /* Ekhon je room-e seat-e ache (nijer hok ba onner) shudhu setai
@@ -9222,7 +9269,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
 evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-21-svip-video-page';
+const SH_BUILD='2026-12-21-own-profile-fix';
 /* Permanent quota safeguard: throttled self-cleanup (once/day/phone, background, silent).
    Deletes only transient rows; profiles/rooms/coins/family/follow/invite/admin config never touched. */
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
