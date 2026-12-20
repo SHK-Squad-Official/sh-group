@@ -1133,8 +1133,8 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 .profLvRow{margin-top:10px;display:flex;align-items:center;gap:7px}
 .profLv{background:linear-gradient(90deg,#7cb342,#c0ca33);color:#fff;border-radius:7px;padding:3px 9px;font-size:12.5px;font-weight:800;display:inline-flex;gap:4px;align-items:center}
 .profLvDot{width:8px;height:8px;border-radius:50%;background:#ff1744;border:1.5px solid #fff}
-.profMedals{margin-top:16px;display:flex;gap:7px;overflow:hidden}
-.profMedal{flex:0 0 46px;height:52px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:21px;color:#fff;text-shadow:0 1px 3px #0008;box-shadow:inset 0 0 0 2px #ffd76a99,0 3px 8px #0003}
+.profMedals{margin-top:16px;display:flex;gap:7px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-x;overscroll-behavior-x:contain;scrollbar-width:none;padding:2px 18px 4px 0;scroll-snap-type:x proximity;cursor:grab}.profMedals::-webkit-scrollbar{display:none}.profMedals:active{cursor:grabbing}
+.profMedal{scroll-snap-align:start;flex:0 0 46px;height:52px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:21px;color:#fff;text-shadow:0 1px 3px #0008;box-shadow:inset 0 0 0 2px #ffd76a99,0 3px 8px #0003}
 .profMedal small{font-size:9px;font-weight:900;line-height:1}
 .profStats{position:relative;z-index:2;margin-top:18px;display:grid;grid-template-columns:86px 86px 86px}
 .profStats div{cursor:pointer;position:relative;padding-left:2px}.profStats div+div{border-left:1px solid #ffffff55;padding-left:16px}
@@ -2143,7 +2143,7 @@ html.sh-lite .card,html.sh-lite .listrow,html.sh-lite .sheet{box-shadow:0 1px 5p
 .onlineLv{display:inline-flex;align-items:center;gap:3px;background:linear-gradient(90deg,#ff7a00,#ff3d68);color:#fff;font-size:11px;font-weight:900;line-height:1;padding:4px 7px;border-radius:5px}
 .onlineId{color:#999;font-size:11.5px;font-weight:700}
 .onlineFamily{display:inline-flex;max-width:100%;margin-top:6px;background:linear-gradient(90deg,#8e24aa,#ff8f00);color:#fff;font-size:11px;font-weight:900;line-height:1;padding:5px 10px 5px 7px;border-radius:3px 99px 99px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.onlineMedals{display:flex;gap:5px;margin-top:7px;font-size:17px;line-height:1}
+.onlineMedals{display:flex;gap:5px;margin-top:7px;font-size:17px;line-height:1;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-x;overscroll-behavior-x:contain;scrollbar-width:none;padding-bottom:2px}.onlineMedals::-webkit-scrollbar{display:none}.onlineMedals span{flex:0 0 auto}
 .onlineMedals span{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#fff8e1,#ffe082);box-shadow:inset 0 0 0 1px #ffca28;font-size:14px}
 .onlineEmpty{text-align:center;color:#999;padding:28px 10px}
 @media(max-width:380px){.onlineSheet{padding-left:12px;padding-right:12px}.onlineRoomCover{width:64px;height:64px;flex-basis:64px}.onlineAvatar{width:52px;height:52px;flex-basis:52px}.onlineFollow{padding:8px 14px}}
@@ -2863,7 +2863,7 @@ function profilePopupHtml(u,opts){opts=opts||{};const pid=Number(u.id),isMe=!!op
   :`<div class="profActions"><button onclick="privateChat('${esc(u.name)} (ID ${100000+pid})')">💬 Chat</button>${followBtnHtml(pid,u.name)}${liveRoom?`<button class="alt" onclick="closeModal();enterRoom(${liveRoom.id})">Enter Room</button>`:''}</div>`;
  return `<div class="profPop">
  <div class="profCover ${cover?'hasCover':''}" ${cover?`style="background-image:url(${cover})"`:''}>
-  <div class="profTop"><button class="profBack" onclick="closeModal()" title="Back">‹</button><span class="sp"></span>
+  <div class="profTop"><button class="profBack" onclick="modalBack()" title="Back" aria-label="Back">‹</button><span class="sp"></span>
   ${isMe?`<button class="profPill" onclick="editProfile()">🖼 Picture</button><button class="profPill" onclick="editProfile()">✎ Edit</button>`:''}</div>
   ${roomBtn}
   <div class="profHead"><div class="profAvatarWrap">${avatarHtml(u.name,avatarOf(pid,u),86)}<span class="liveEmojiSlot" data-live-emoji="${pid}">${liveEmojiHtml(pid)}</span></div>
@@ -2903,7 +2903,7 @@ async function openUserProfile(pid){pid=Number(pid);await Promise.all([fetchProf
  }}catch(e){}
  if(rm)await fetchRoomCovers([rm],true);
  const isMe=me&&String(pid)===String(me.id);
- openModal(profilePopupHtml(u,{isMe,room:rm,liveRoom,live:!!liveRoom}))}
+ openModal(profilePopupHtml(u,{isMe,room:rm,liveRoom,live:!!liveRoom}),{stack:true})}
 
 // Profile create ekbar-i: reinstall/clear-data hole phone-er local flag thake na,
 // tai server theke proman nao — profile row-e complete/gender+birthday, ba
@@ -3095,6 +3095,10 @@ async function fbLogin(){const name=document.getElementById('fbName').value.trim
  if(!db)return localLogin(name,email);try{setLoginProvider('facebook');me=await profileForEmail(name,email);await afterLogin();toast('Facebook email test login successful')}catch(e){toast(e.message)}}
 async function googleLogin(emailHint){if(!db){toggleTestLogin(true);return}
  setLoginProvider('google');
+ /* Google page theke Back dile jeno soja app bondho na hoye login screen-e
+    fire ashe: OAuth-e jawar age ekta guard history entry rekhe dao. */
+ try{history.pushState({shBackGuard:1,shLoginGuard:1},'',location.href)}catch(e){}
+ try{sessionStorage.setItem('sh_oauth_pending','1')}catch(e){}
  const qp={prompt:'select_account'};if(emailHint)qp.login_hint=emailHint;
  toast('Opening Google page… select your Gmail');
  try{const {error}=await withTimeout(db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:qp}}),12000,'Google login');
@@ -3107,7 +3111,8 @@ async function checkGoogleSession(force){
   try{
    const {data}=await withTimeout(db.auth.getSession(),9000,'Gmail session');
    const u=data&&data.session&&data.session.user;
-   if(!u||!u.email){showRestoring(false);return} // cached profile thakle login screen e ferot pathabo na
+   if(!u||!u.email){try{sessionStorage.removeItem('sh_oauth_pending')}catch(e){}showRestoring(false);return} // cached profile thakle login screen e ferot pathabo na
+   try{sessionStorage.removeItem('sh_oauth_pending')}catch(e){}
    const meta=u.user_metadata||{};
    googleProfileMeta={name:meta.full_name||meta.name||'',avatar:meta.avatar_url||meta.picture||meta.photo_url||''};
    setLoginProvider('google');
@@ -3622,7 +3627,7 @@ function seatProfile(s){const p=profiles[s.profile_id]||{name:'ID '+s.profile_id
  <div class="pillrow"><span>Lv.${userLevelOf(s.profile_id)} · ⭐ ${fmt(userXpOf(s.profile_id))} XP</span>${isOwner()&&mine?'<span>👑 Owner</span>':''}${mine&&extra.family?'<span>👨‍👩‍👧 '+esc(extra.family)+'</span>':''}</div>
  <p>${extra.medals.join(' ')}</p><p class="muted">ID: <span class="idcopy">${100000+Number(s.profile_id)}</span><button class="alt copybtn" onclick="copyText('${100000+Number(s.profile_id)}')">Copy</button> · Followers: ${followCounts(s.profile_id).followers}</p>
  <p>${esc(mine?extra.bio||'':(p.bio||''))}</p>
- <div class="row"><button onclick="closeModal();${mine?'openProfileDetail()':`openUserProfile(${s.profile_id})`}">Profile</button>
+ <div class="row"><button onclick="${mine?'openProfileDetail()':`openUserProfile(${s.profile_id})`}">Profile</button>
  ${mine?'<button class="danger" onclick="leaveSeat()">Leave the seat</button>':`<button class="alt" onclick="privateChat('${esc(p.name)} (ID ${100000+Number(s.profile_id)})')">Message</button>`}</div>
  ${mine?'':`<div class="row">${followBtnHtml(s.profile_id,p.name)}</div>`}
  ${adminBtns}</div>`)}
@@ -3821,8 +3826,8 @@ function onlineUserBadges(pid,pr){
  const family=fam?fam.name:((pr&&pr.family)||snap.family||(me&&String(pid)===String(me.id)?extra.family:'')||'');
  const medals=[['🏆',1],['⭐',3],['🎖️',5],['💎',10],['👑',20],['🦅',30],['🔥',50],['🌟',80]].filter(x=>level>=x[1]).map(x=>`<span>${x[0]}</span>`).join('');
  return `<div class="onlineBadges">${svipBadge(pid)}<span class="onlineLv">🏅 Lv.${level} · ⭐ ${fmt(xp)} XP</span><span class="onlineId">ID ${100000+Number(pid)}</span></div>${family?`<div><span class="onlineFamily">👨‍👩‍👧 ${esc(family)}${fam?' · Lv.'+famLevel(fam):''}</span></div>`:''}<div class="onlineMedals">${medals}</div>`}
-function reportOnlineUser(ev,pid){ev&&ev.stopPropagation();openModal(`<div class="onlineSheet" style="min-height:auto"><h3 style="margin:2px 0 8px">⚠️ Report User</h3><p style="color:#777">User ID: ${100000+Number(pid)}</p><p style="color:#777">Choose a reason. The report is saved on this phone for the room owner to check.</p>${['Bad behaviour','Spam','Fake profile','Other'].map(r=>`<button class="alt" style="display:block;width:100%;margin:8px 0" onclick="saveOnlineReport(${Number(pid)},'${r}')">${r}</button>`).join('')}<button class="alt" style="display:block;width:100%" onclick="openRoomMembers()">Back</button></div>`)}
-function saveOnlineReport(pid,reason){try{const a=JSON.parse(localStorage.getItem('shg_user_reports')||'[]');a.push({pid,reason,roomId:room?room.id:null,at:Date.now()});localStorage.setItem('shg_user_reports',JSON.stringify(a.slice(-100)))}catch(e){}toast('Report saved ✅');openRoomMembers()}
+function reportOnlineUser(ev,pid){ev&&ev.stopPropagation();openModal(`<div class="onlineSheet" style="min-height:auto"><h3 style="margin:2px 0 8px">⚠️ Report User</h3><p style="color:#777">User ID: ${100000+Number(pid)}</p><p style="color:#777">Choose a reason. The report is saved on this phone for the room owner to check.</p>${['Bad behaviour','Spam','Fake profile','Other'].map(r=>`<button class="alt" style="display:block;width:100%;margin:8px 0" onclick="saveOnlineReport(${Number(pid)},'${r}')">${r}</button>`).join('')}<button class="alt" style="display:block;width:100%" onclick="modalBack()">Back</button></div>`,{stack:true})}
+function saveOnlineReport(pid,reason){try{const a=JSON.parse(localStorage.getItem('shg_user_reports')||'[]');a.push({pid,reason,roomId:room?room.id:null,at:Date.now()});localStorage.setItem('shg_user_reports',JSON.stringify(a.slice(-100)))}catch(e){}toast('Report saved ✅');modalBack()}
 async function toggleOnlineFollow(pid,btn){await toggleFollow(pid,btn.dataset.name,btn);btn.classList.toggle('alt',isFollowing(pid))}
 async function openRoomMembers(){if(!room)return;const rid=room.id;
  try{await refreshSeats()}catch(e){}
@@ -3846,7 +3851,7 @@ async function openRoomMembers(){if(!room)return;const rid=room.id;
   <div class="onlineOwner" onclick="openChatProfile(${ownerId})"><span class="onlineAvatar" ${owner.av?`style="background-image:url(${owner.av})"`:''}>${owner.av?'':esc(String(owner.name)[0].toUpperCase())}</span><div class="onlineOwnerInfo"><div class="onlineNameLine"><span class="onlineRole owner">Owner</span><span class="nm">${svipName(owner.name,ownerId)}</span></div><div class="onlineBio">${esc(owner.bio||'Room Owner')}</div></div>${ownerFollow}</div>
   <div class="onlineTitle">Online Users <span>(${list.length})</span></div>
   ${rows||'<div class="onlineEmpty">No one is on a seat right now.</div>'}
- </div>`)}
+ </div>`,{stack:true})}
 function emojiPicker(){openModal('<h3>😊 Live Emoji</h3><p class="muted">Tap an emoji and it will float live above your seat/profile.</p><div class="grid emojiGrid">'+LIVE_EMOJIS.map(e=>`<div class="tile" onclick="sendLiveEmoji('${e}');closeModal()"><span>${e}</span></div>`).join('')+'</div>')}
 function shareRoom(){const t='SH-Group Room: '+room.name+'\nRoom ID: '+(roomDisplayId(room))+'\n'+location.href;
  if(navigator.share)navigator.share({title:'SH-Group',text:t,url:location.href}).catch(()=>{});
@@ -4653,7 +4658,23 @@ function gameNotice(msg){const gs=document.querySelector('#modal .gameSheet');if
  n.textContent=msg;clearTimeout(n._t);n._t=setTimeout(()=>{if(n)n.remove()},3400)}
 function modalBackdropTap(e){if(e.target!==e.currentTarget)return;
  if(isGameOpen())return; /* game-e thakle bahire tap-e ber hobe na */
- closeModal()}
+ modalBack()} /* bahire ek click-e sob ber na, ek dhap pichone */
+let shModalStack=[];
+function shModalSnapshot(){const sh=document.getElementById('sheet');if(!sh)return null;
+ return{html:sh.innerHTML,scrollTop:sh.scrollTop,dataset:{people:sh.dataset.people||'',fam:sh.dataset.fam||'',contrib:sh.dataset.contrib||'',invite:sh.dataset.invite||''}}}
+function shModalRestore(snap){const sh=document.getElementById('sheet'),md=document.getElementById('modal');if(!sh||!md||!snap)return;
+ sh.innerHTML=snap.html;
+ ['people','fam','contrib','invite'].forEach(k=>{if(snap.dataset[k])sh.dataset[k]=snap.dataset[k];else delete sh.dataset[k]});
+ if(typeof contribModalTab!=='undefined')contribModalTab=snap.dataset.contrib||null;
+ document.body.classList.toggle('sh-game-open',snap.html.includes('gameSheet'));
+ md.style.display='flex';const hh=document.getElementById('homeHeader');if(hh)hh.style.display='none';
+ sh.scrollTop=snap.scrollTop||0}
+function modalBack(){const md=document.getElementById('modal');
+ if(!md||md.style.display!=='flex')return false;
+ if(isGameOpen()){closeModal();return true} /* game-e Back/X = room, ager moto */
+ const prev=shModalStack.pop();
+ if(prev){shModalRestore(prev);return true}
+ closeModal();return true}
 let pendingKickAfterGame=null;
 function applyPendingKickAfterGame(){const pk=pendingKickAfterGame;
  if(pk&&typeof isGameOpen==='function'&&isGameOpen())return; /* abar game khulle pending thakbe */
@@ -4662,14 +4683,19 @@ function applyPendingKickAfterGame(){const pk=pendingKickAfterGame;
  extra.kicked=extra.kicked||{};extra.kicked[pk.rid]=pk.until;saveExtra();
  toast(pk.blocked?'You are blocked from this room.':'You were removed from this room. You can join again later.');
  leaveRoom()}
-function openModal(html){html=String(html);
+function openModal(html,opts){html=String(html);opts=opts||{};
+ const _md0=document.getElementById('modal');
+ if(_md0&&_md0.style.display==='flex'&&opts.stack&&!isGameOpen()){
+  const _snap=shModalSnapshot();
+  if(_snap&&_snap.html){shModalStack.push(_snap);if(shModalStack.length>12)shModalStack.shift()}}
+ else if(!_md0||_md0.style.display!=='flex')shModalStack=[];
  if(html.includes('gameSheet')){const _t=document.getElementById('toast');if(_t)_t.style.display='none';clearTimeout(toastTimer);
   /* Sob game-er upore dan pashe X — click korlei room-e fira.
      Jekhane age thekei X ache (777/Crazy/Crash) sekhane duplicate na. */
   if(!html.includes('title="Close"')&&!html.includes('>✕</button>'))
    html=html.replace(/<div class="gameSheet[^"]*"[^>]*>/,m=>m+'<button class="gameCloseX" onclick="closeModal()" title="Close" aria-label="Close game, back to room">✕</button>')}
- document.body.classList.toggle('sh-game-open',html.includes('gameSheet'));document.getElementById('sheet').innerHTML=html+'<button class="alt" onclick="closeModal()">Close</button>';document.getElementById('modal').style.display='flex';const homeHeader=document.getElementById('homeHeader');if(homeHeader)homeHeader.style.display='none'}
-function closeModal(){const wasGame=isGameOpen();document.body.classList.remove('sh-game-open');
+ document.body.classList.toggle('sh-game-open',html.includes('gameSheet'));const _sh0=document.getElementById('sheet');['people','fam','contrib','invite'].forEach(k=>delete _sh0.dataset[k]);_sh0.innerHTML=html+'<button class="alt" onclick="modalBack()">Close</button>';document.getElementById('modal').style.display='flex';const homeHeader=document.getElementById('homeHeader');if(homeHeader)homeHeader.style.display='none'}
+function closeModal(){const wasGame=isGameOpen();shModalStack=[];document.body.classList.remove('sh-game-open');
  if(typeof contribModalTab!=='undefined')contribModalTab=null;const _sh=document.getElementById('sheet');if(_sh){delete _sh.dataset.contrib;delete _sh.dataset.fam;delete _sh.dataset.invite}if(typeof clearGameTimer==='function')clearGameTimer();document.getElementById('modal').style.display='none';const homeHeader=document.getElementById('homeHeader');if(homeHeader)homeHeader.style.display=document.body.classList.contains('page-home')&&!document.body.classList.contains('login-mode')?'':'none';
  if(wasGame||pendingKickAfterGame){/* game sesh: atke thaka banner/kick ekhon asbe */
   setTimeout(()=>{if(typeof isGameOpen==='function'&&isGameOpen())return;
@@ -6137,7 +6163,7 @@ function famCrestHtml(f){return `<div class="famCrestWrap"><div class="famCrest"
 function famLogoHtml(f,cls){return `<div class="${cls||'famListLogo'}">${f.logo?`<img src="${f.logo}" alt="">`:esc((f.name||'F')[0].toUpperCase())}</div>`}
 function famRolePill(f,m){const r=famRole(f,m.id);return `<span class="famRole ${r==='Leader'?'leader':r==='Co-Leader'?'co':''}">${r==='Leader'?'👑 Leader':r==='Co-Leader'?'👤 Co-Leader':'Member'}</span>`}
 function famHeadHtml(f,title,backView){return `<div class="famHead">
- <div class="famTopBar"><button class="famIconBtn" onclick="${backView?`openFamily('${backView}')`:'closeModal()'}">‹</button><b>${esc(title)}</b>
+ <div class="famTopBar"><button class="famIconBtn" onclick="modalBack()">‹</button><b>${esc(title)}</b>
  <span><button class="famIconBtn" style="font-size:19px" onclick="famInvite()">⤴</button><button class="famIconBtn" onclick="openFamily('menu')">•••</button></span></div>
  ${famCrestHtml(f)}
  <div><span class="famNameRibbon">◆ ${esc(f.name)}</span></div>
@@ -6175,7 +6201,7 @@ function famListRowsHtml(){const q=famQuery.trim().toLowerCase();const mf=myFami
   <div class="muted" style="font-size:12.5px">👑 ${esc(f.leaderName||'Leader')} · 👥 ${famMemberCount(f)}/1800 · ID ${esc(String(f.displayId||''))}</div></div>
   <button class="famJoinBtn ${joined?'joined':''}" onclick="${joined?`openFamily('mine')`:`joinFamily('${f.id}',this)`}">${joined?'Joined ✓':'Join'}</button></div>`}).join('')}
 function famHomeHtml(){const mf=myFamily();
- return `<div class="famHead"><div class="famTopBar"><button class="famIconBtn" onclick="closeModal()">‹</button><b>Family</b><span style="width:38px"></span></div>
+ return `<div class="famHead"><div class="famTopBar"><button class="famIconBtn" onclick="modalBack()">‹</button><b>Family</b><span style="width:38px"></span></div>
   <div style="position:relative;z-index:2;margin-top:10px;font-size:15px;opacity:.95">👨‍👩‍👧 Create a family, invite your friends to join</div></div>
  ${mf?`<div class="famSec"><div class="famListRow" style="border:0">${famLogoHtml(mf)}
    <div style="flex:1;min-width:0"><b>${esc(mf.name)}</b> <span class="famRole leader">Lv.${famLevel(mf)}</span>
@@ -6237,7 +6263,7 @@ function openFamily(view,fromSync){if(!me)return;
  else if(view==='edit')html=famEditHtml(mf);
  else if(view==='menu')html=famMenuHtml(mf);
  else html=famHomeHtml();
- openModal(`<div class="famPage">${html}</div>`);
+ const _famCur=document.getElementById('sheet').dataset.fam;openModal(`<div class="famPage">${html}</div>`,{stack:!fromSync&&(!_famCur||['members','notice','edit','menu'].includes(view))});
  const sh=document.getElementById('sheet');if(sh)sh.dataset.fam=view}
 function onFamilyLogo(input){const file=input.files&&input.files[0];if(!file)return;
  const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const sc=Math.min(1,256/Math.max(im.width,im.height));
@@ -6331,11 +6357,11 @@ async function openFamilyRanking(){syncFamily(false);
   <button class="famJoinBtn" onclick="openFamily()">Dekho ›</button></div>`).join('');
  openModal(`<h3>🏆 Ranking</h3><div class="tabs">${[['gift','Gift Star'],['family','Family'],['friend','Friend Star']].map(t=>`<button class="${t[0]==='family'?'on':''}" onclick="openRanking('${t[0]}')">${t[1]}</button>`).join('')}</div>
  <div class="event">🔴 Family Honor · This Week<br><b>Support your family and climb up</b></div>${rows||'<p class="muted">No families yet. Create a family and it will show here.</p>'}`)}
-function openCP(){openModal(`<div class="event"><h3>💞 CP / Friend</h3><p>CP Lv1-15 · Ring Gallery · Room Emoji · Profile · Broadcast · Frame & Theme</p></div>
+function openCP(){const _cpStack=!document.getElementById('sheet').innerHTML.includes('CP / Friend');openModal(`<div class="event"><h3>💞 CP / Friend</h3><p>CP Lv1-15 · Ring Gallery · Room Emoji · Profile · Broadcast · Frame & Theme</p></div>
  <p>${extra.cp?'CP: <b>'+esc(extra.cp)+'</b>':'No CP yet.'}</p>
  <input id="cpId" placeholder="Friend ID / Name">
  <button onclick="bindCP()">CP Request / Bind (600K coins)</button>
- <p class="muted">Friend 0/9 invite · Privileges increase with level.</p>`)}
+ <p class="muted">Friend 0/9 invite · Privileges increase with level.</p>`,{stack:_cpStack})}
 async function bindCP(){const v=document.getElementById('cpId').value.trim();if(!v)return toast('Enter Friend ID');
  if(extra.cp!==v&&!await spend(600000))return;extra.cp=v;saveExtra();openCP();toast('CP bound 💞')}
 
@@ -6368,7 +6394,7 @@ function useItem(n,force){const it=storeItem(n);extra.using=extra.using||{};
 function showEntryAnimation(it,preview){if(document.hidden)return;if(!preview&&(!roomEffectOn('entry')||document.querySelector('.giftOverlay,.rocketOverlay')))return;const old=document.getElementById('entryOverlay');if(old)old.remove();const d=document.createElement('div');d.id='entryOverlay';d.className='entryOverlay';d.dataset.born=Date.now();d.innerHTML=`<div class="giftRays"></div><div class="entryRing"></div><div class="entryRing" style="animation-delay:.7s"></div><div class="entryVehicle">${it.icon}</div><div class="entryName">${it.icon} ${esc(me.name)} entered the room</div>`+Array.from({length:12},(_,i)=>`<span class="entrySpark" style="left:${5+i*4.3}%;bottom:${8+(i%5)*7}%;animation-delay:${(i%7)*.18}s">${['✨','⭐','💎','🪙'][i%4]}</span>`).join('');document.body.appendChild(d);setTimeout(()=>d.remove(),3000)}
 function playRoomEntry(){const v=usingItem('Vehicle'),e=usingItem('Entry');const it=storeItem(v||e);if(it)setTimeout(()=>showEntryAnimation(it),350)}
 
-function openProfileDetail(){const u=Object.assign({},me,{avatar:extra.avatar,cover:extra.cover,bio:extra.bio,gender:extra.gender});const liveRoom=(room&&me&&(mySeat||(seats||[]).some(x=>String(x.profile_id)===String(me.id))))?room:null;openModal(profilePopupHtml(u,{isMe:true,room:ownRoom||null,liveRoom,live:!!liveRoom}))}
+function openProfileDetail(opts){const u=Object.assign({},me,{avatar:extra.avatar,cover:extra.cover,bio:extra.bio,gender:extra.gender});const liveRoom=(room&&me&&(mySeat||(seats||[]).some(x=>String(x.profile_id)===String(me.id))))?room:null;openModal(profilePopupHtml(u,{isMe:true,room:ownRoom||null,liveRoom,live:!!liveRoom}),{stack:!(opts&&opts.replace)})}
 function editProfile(){openModal(`<h3>✏️ Edit Profile</h3>
  <label>Profile photo</label><input type="file" accept="image/*" onchange="readImg(this,'avatar')">
  <label>Cover photo</label><input type="file" accept="image/*" onchange="readImg(this,'cover')">
@@ -6376,7 +6402,7 @@ function editProfile(){openModal(`<h3>✏️ Edit Profile</h3>
  <label>Gender</label><select id="epGender"><option value="">Select</option><option value="male" ${extra.gender==='male'?'selected':''}>Male</option><option value="female" ${extra.gender==='female'?'selected':''}>Female</option></select>
  <label>Birthday</label><input id="epBirth" type="date" value="${esc(extra.birthday)}">
  <label>Bio</label><textarea id="epBio" maxlength="160">${esc(extra.bio)}</textarea>
- <button onclick="saveProfile()">Save</button>`)}
+ <button onclick="saveProfile()">Save</button>`,{stack:true})}
 function shrinkImg(file,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const sc=Math.min(1,640/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.82))};im.onerror=()=>cb(r.result);im.src=r.result};r.readAsDataURL(file)}
 function readImg(input,key){const f=input.files[0];if(!f)return;shrinkImg(f,async url=>{extra[key]=url;saveExtra();profiles[me.id]=Object.assign({},profiles[me.id]||{},me,{avatar:extra.avatar});renderMe();if(room)renderSeats();refreshWalletUi();cacheProfile();publishMyProfile(true);toast('Photo saved — it will update everywhere');
  if(db&&key==='avatar'){try{await db.from('profiles').update({avatar:url}).eq('id',me.id)}catch(e){}}
@@ -6386,17 +6412,17 @@ async function saveProfile(){me.name=document.getElementById('epName').value.tri
  extra.gender=document.getElementById('epGender').value;extra.birthday=document.getElementById('epBirth').value;
  extra.bio=document.getElementById('epBio').value.trim();saveExtra();saveMe();
  me.gender=extra.gender;me.birthday=extra.birthday;me.bio=extra.bio;me.avatar=extra.avatar;extra.profileOwnerId=me.id;extra.profileOwnerEmail=me.email||me.mobile||'';saveExtra();if(extra.gender&&extra.birthday)markProfileComplete();profiles[me.id]=Object.assign({},profiles[me.id]||{},me,{avatar:extra.avatar});if(room)renderSeats();if(db){await updateProfileInSupabase({name:me.name,avatar:extra.avatar,cover:extra.cover,gender:extra.gender,birthday:extra.birthday||null,bio:extra.bio,profile_complete:!!(extra.gender&&extra.birthday)})}
- renderMe();if(room)renderSeats();refreshWalletUi();cacheProfile();publishMyProfile(true);openProfileDetail();toast('Profile saved — it will update everywhere')}
-function openPeople(kind){ensureFollowExtra();syncFollows(false).then(ch=>{if(!ch)return;const sh=document.getElementById('sheet');if(sh&&document.getElementById('modal').style.display!=='none'&&sh.dataset.people===kind)openPeople(kind)});
+ renderMe();if(room)renderSeats();refreshWalletUi();cacheProfile();publishMyProfile(true);openProfileDetail({replace:true});toast('Profile saved — it will update everywhere')}
+function openPeople(kind){const _pplStack=document.getElementById('sheet').dataset.people!==kind;ensureFollowExtra();syncFollows(false).then(ch=>{if(!ch)return;const sh=document.getElementById('sheet');if(sh&&document.getElementById('modal').style.display!=='none'&&sh.dataset.people===kind)openPeople(kind)});
  let note='';
  if(kind==='visitors'){let list=extra.visitors||[];if(svipOf(me.id)<1&&list.length>5){list=list.slice(0,5);note='<div class="card">👑 Get SVIP1 to see all visitors. <button class="gold" onclick="openSVIP()">Get SVIP</button></div>'}
-  openModal(`<h3>Visitors</h3>${note}`+(list.length?list.map(n=>`<div class="listrow">${avatarHtml(n)}<div class="grow"><b>${esc(n)}</b></div><button onclick="privateChat('${esc(n)}')">Chat</button></div>`).join(''):'<p class="muted">No one here yet.</p>'));return}
+  openModal(`<h3>Visitors</h3>${note}`+(list.length?list.map(n=>`<div class="listrow">${avatarHtml(n)}<div class="grow"><b>${esc(n)}</b></div><button onclick="privateChat('${esc(n)}')">Chat</button></div>`).join(''):'<p class="muted">No one here yet.</p>'),{stack:_pplStack});return}
  const ids=(kind==='followers'?extra.followerIds:extra.followingIds).slice();
  if(ids.length)fetchProfiles(ids).then(ch=>{const sh=document.getElementById('sheet');if(ch&&sh&&sh.dataset.people===kind)openPeople(kind)});
  openModal(`<h3>${kind==='followers'?'Followers':'Following'}</h3>`+
   (ids.length?ids.map(id=>{const n=(profiles[id]&&profiles[id].name)||extra.followNames[id]||('ID '+(100000+Number(id)));
    return `<div class="listrow">${avatarHtml(n,avatarOf(id,profiles[id]))}<div class="grow"><b>${esc(n)}</b><div class="muted">ID: ${100000+Number(id)}</div></div><button onclick="openUserProfile(${id})">Profile</button>${kind==='following'?followBtnHtml(id,n):''}<button onclick="privateChat('${esc(n)} (ID ${100000+Number(id)})')">Chat</button></div>`}).join('')
-  :'<p class="muted">'+(kind==='followers'?'No followers yet.':'You are not following anyone yet. Follow someone from their profile.')+'</p>'));
+  :'<p class="muted">'+(kind==='followers'?'No followers yet.':'You are not following anyone yet. Follow someone from their profile.')+'</p>'),{stack:_pplStack});
  const sh=document.getElementById('sheet');if(sh)sh.dataset.people=kind}
 let inboxOpenKey=null,pmBannerKey=null,pmBannerTimer=null,pmAudioCtx=null,pmInitDone=false;
 function pmParseKey(key){const m=String(key||'').match(/^(.*)\s*\(ID ([^)]+)\)$/);if(!m)return{name:String(key||''),displayId:'',pid:0};const d=m[2].trim();return{name:m[1].trim(),displayId:d,pid:/^\d+$/.test(d)?Number(d)-100000:0}}
@@ -7022,7 +7048,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-20-magic-ball-owner-only';
+const SH_BUILD='2026-12-20-profile-medal-swipe-step-back';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
@@ -7131,10 +7157,20 @@ window.__shHandleBack=function(){
   const ssw=document.getElementById('seatSheetWrap');
   if(ssw&&ssw.classList.contains('open')){closeSeatSheet();return 'handled'}
   const modal=document.getElementById('modal');
-  if(modal&&modal.style.display==='flex'){closeModal();return 'handled'}
+  if(modal&&modal.style.display==='flex'){modalBack();return 'handled'}
   if(typeof inboxOpenKey!=='undefined'&&inboxOpenKey&&document.body.classList.contains('page-message')){closeInboxThread();return 'handled'}
   const setup=document.getElementById('profileSetup');
-  if(setup&&setup.classList.contains('open'))return 'handled';
+  if(setup&&setup.classList.contains('open')){toast('Create your ID, or tap Logout / Other Gmail below');return 'handled'}
+  const restoring=document.getElementById('restoringLogin');
+  if(restoring&&restoring.classList.contains('open')){toast('Please wait, signing in…');return 'handled'}
+  const loginCard=document.getElementById('loginCard');
+  if(!me&&loginCard&&loginCard.style.display!=='none'){
+   const fb=document.getElementById('fbBox'),tb=document.getElementById('testBox');
+   if(fb&&fb.classList.contains('open')){fb.classList.remove('open');return 'handled'}
+   if(tb&&tb.classList.contains('open')){tb.classList.remove('open');return 'handled'}
+   const nowL=Date.now();
+   if(nowL-shLastHomeBack<2200)return 'exit';
+   shLastHomeBack=nowL;toast('Press back again to exit');return 'handled'}
   const sw=document.getElementById('searchWrap');
   if(sw&&sw.classList.contains('open')){closeSearchPanel();return 'handled'}
   const rv=document.getElementById('roomView');
