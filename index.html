@@ -1194,6 +1194,145 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 .themeCard.on{border-color:#ffd600;box-shadow:0 0 0 2px #ffd600,0 8px 18px #0005}
 .themeCard.on:after{content:"✓";position:absolute;right:5px;top:3px;width:18px;height:18px;border-radius:50%;background:#ffd600;color:#5d4037;font-size:12px;font-weight:900;display:grid;place-items:center}
 .themeHint{font-size:12px;color:#789;margin:2px 0 8px}
+/* ===== Room Theme page: Rooms / Mic Skin / List Border (2026-12-20) ===== */
+.modal:has(.roomThemePage){padding:6px}.sheet:has(.roomThemePage){padding:0;max-width:430px;width:100%;height:min(98dvh,920px);max-height:98dvh;border-radius:18px;overflow:auto;background:#fff;scrollbar-width:none}.sheet:has(.roomThemePage)::-webkit-scrollbar{display:none}.sheet:has(.roomThemePage)>button.alt:last-child{display:none}
+.roomThemePage{min-height:100%;background:#fff;color:#222;padding:14px 22px 26px}
+.rtHead{position:relative;text-align:center;padding:4px 42px 12px}.rtHead h3{margin:0;font-size:21px;color:#111}.rtBack{position:absolute;left:-8px;top:-4px;width:42px;height:42px;margin:0;padding:0;background:none;color:#222;font-size:30px;box-shadow:none}
+.rtTabs{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;border-bottom:1px solid #eee;margin:0 -4px 22px}.rtTabs button{width:auto;margin:0;padding:10px 2px 12px;background:none;color:#9aa0a6;font-size:17px;font-weight:700;box-shadow:none;border-radius:0;position:relative}.rtTabs button.on{color:#00b894}.rtTabs button.on:after{content:"";position:absolute;left:50%;bottom:-1px;width:28px;height:4px;transform:translateX(-50%);border-radius:99px;background:#00c896}
+.rtGrid{display:grid;grid-template-columns:1fr 1fr;gap:26px 34px}.rtCard{text-align:center;min-width:0}.rtArt{position:relative;display:block;width:100%;aspect-ratio:.67;border-radius:4px;overflow:hidden;background-size:230% 230%;animation:rtGradient 9s ease-in-out infinite;box-shadow:0 8px 22px #0002;isolation:isolate}
+.rtArt:before{content:"";position:absolute;inset:9% 17% 27%;border-radius:999px 999px 14px 14px;background:radial-gradient(ellipse at 50% 18%,#fff9 0 8%,#ffffff38 22%,transparent 55%),linear-gradient(180deg,#ffffff2e,#00000018);border:2px solid #ffffff55;box-shadow:inset 0 0 28px #fff8,0 0 24px #fff5;z-index:1}
+.rtArt:after{content:"";position:absolute;left:-15%;right:-15%;bottom:-8%;height:43%;background:radial-gradient(ellipse 34% 58% at 28% 58%,#ffffffd9 0 28%,#ffffff55 48%,transparent 72%),radial-gradient(ellipse 34% 58% at 72% 58%,#ffffffd9 0 28%,#ffffff55 48%,transparent 72%),linear-gradient(180deg,transparent,#00000038);filter:blur(.2px);z-index:2}
+.rtArch{position:absolute;left:50%;top:7%;width:42%;height:24%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#fff 0 5%,#ffe9a8 12%,#ffb30088 34%,transparent 70%);filter:blur(1px);z-index:3;animation:rtPulse 2.8s ease-in-out infinite}
+.rtLight{position:absolute;inset:-30% -70%;background:linear-gradient(105deg,transparent 38%,#ffffff55 50%,transparent 62%);transform:translateX(-45%);animation:rtSweep 4.8s ease-in-out infinite;z-index:4;pointer-events:none}
+.rtSpark{position:absolute;inset:0;background-image:radial-gradient(circle,#fff 0 1.5px,transparent 2.5px),radial-gradient(circle,#ffe082 0 1.2px,transparent 2.2px);background-size:54px 72px,76px 58px;background-position:8px 12px,34px 30px;opacity:.75;animation:rtSpark 5s linear infinite;z-index:3}
+@keyframes rtGradient{0%,100%{background-position:0% 35%}50%{background-position:100% 65%}}
+@keyframes rtSweep{0%,25%{transform:translateX(-48%)}65%,100%{transform:translateX(48%)}}
+@keyframes rtPulse{0%,100%{opacity:.72;transform:translateX(-50%) scale(.96)}50%{opacity:1;transform:translateX(-50%) scale(1.06)}}
+@keyframes rtSpark{from{background-position:8px 12px,34px 30px}to{background-position:8px -60px,34px -28px}}
+.rtGolden{background-image:radial-gradient(ellipse at 50% 0,#fff3c4,#f6b73c 28%,transparent 58%),linear-gradient(165deg,#2b0d05,#7c2d12 28%,#b45309 52%,#451a03 78%,#f59e0b)}
+.rtBlue{background-image:radial-gradient(ellipse at 50% 0,#e0f7ff,#38bdf8 30%,transparent 60%),linear-gradient(165deg,#020617,#0c2d57 30%,#0369a1 55%,#082f49 80%,#22d3ee)}
+.rtPink{background-image:radial-gradient(ellipse at 50% 0,#fff1f2,#f9a8d4 30%,transparent 60%),linear-gradient(165deg,#500f2d,#9d174d 30%,#ec4899 55%,#831843 80%,#fbcfe8)}
+.rtAurora{background-image:radial-gradient(ellipse at 25% 0,#00ffcc,#0f766e 32%,transparent 62%),linear-gradient(165deg,#020617,#082f49 32%,#0f766e 58%,#581c87 84%,#00e5ff)}
+.rtPalace{background-image:radial-gradient(ellipse at 50% 0,#fff7cc,#c084fc 30%,transparent 60%),linear-gradient(165deg,#1e1b4b,#581c87 34%,#7c3aed 58%,#312e81 82%,#f59e0b)}
+.rtOcean{background-image:radial-gradient(ellipse at 50% 0,#cffafe,#22d3ee 30%,transparent 60%),linear-gradient(165deg,#082f49,#075985 34%,#0284c7 58%,#164e63 82%,#67e8f9)}
+.rtGarden{background-image:radial-gradient(ellipse at 50% 0,#fff1f2,#86efac 30%,transparent 60%),linear-gradient(165deg,#052e16,#166534 34%,#db2777 62%,#14532d 84%,#f9a8d4)}
+.rtNeon{background-image:radial-gradient(ellipse at 50% 0,#f0abfc,#7c3aed 32%,transparent 62%),linear-gradient(165deg,#090014,#3b0764 34%,#7c3aed 58%,#831843 82%,#ec4899)}
+.rtCustomArt{background-color:#fff8e1;background-size:cover;background-position:center;border:2px solid #f5b301;display:grid;place-items:center;color:#f5a300;font-size:54px;font-weight:300;animation:none}.rtCustomArt:before,.rtCustomArt:after{display:none}.rtCustomArt.hasImg{color:transparent}
+.rtName{font-size:16px;margin:12px 0 3px;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rtMeta{font-size:14px;color:#9aa0a6;min-height:20px}.rtMeta.svip{color:#f59e0b;font-weight:700}
+.rtUse{width:auto;min-width:104px;margin:8px auto 0;padding:9px 24px;border-radius:99px;background:#00c896;color:#fff;font-size:16px;box-shadow:0 6px 16px #00c89644}.rtUse.using{background:#ff4d4f;box-shadow:0 6px 16px #ff4d4f44}.rtUpload{display:inline-block;min-width:104px;margin-top:8px;padding:9px 24px;border-radius:99px;background:#00c896;color:#fff;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px #00c89644}.rtUpload input{display:none}
+.rtNote{background:#fff7e6;border:1px solid #ffe0a3;color:#8a5a00;border-radius:14px;padding:10px 12px;margin:0 0 16px;font-size:13.5px;line-height:1.45}
+.rtMicArt,.rtBorderArt{aspect-ratio:1.05;border-radius:18px}.rtMicOrb{position:absolute;left:50%;top:50%;width:104px;height:104px;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;font-size:52px;background:radial-gradient(circle at 35% 28%,#fff,#ffffff55 34%,#00000033);border:4px solid #fff;box-shadow:0 0 0 7px #ffffff33,0 0 34px #fff9;z-index:5;animation:rtPulse 2.6s ease-in-out infinite}
+.rtBorderList{position:absolute;inset:18% 13%;z-index:5;display:flex;flex-direction:column;gap:9px}.rtBorderList i{display:block;height:28px;border-radius:10px;background:#031826cc;border:2px solid #ffd76a;box-shadow:0 0 14px #ffd76a66}
+.rtBorderList.blue i{border-color:#38bdf8;box-shadow:0 0 14px #38bdf866}.rtBorderList.pink i{border-color:#f472b6;box-shadow:0 0 14px #f472b666}.rtBorderList.rainbow i{border-color:#a78bfa;box-shadow:0 0 14px #ec489966}.rtBorderList.emerald i{border-color:#34d399;box-shadow:0 0 14px #34d39966}
+@media(max-width:380px){.roomThemePage{padding:12px 16px 22px}.rtGrid{gap:22px 22px}.rtTabs button{font-size:15px}.rtName{font-size:14.5px}}
+/* Animated room background + mic skin + list border */
+#roomView:before{background-size:190% 190%;animation:rtRoomGlow 13s ease-in-out infinite}
+@keyframes rtRoomGlow{0%,100%{background-position:0% 30%;filter:saturate(1.05)}50%{background-position:100% 70%;filter:saturate(1.28) brightness(1.07)}}
+#roomView[data-theme="golden"]:before{background:radial-gradient(ellipse 58% 40% at 50% -5%,#fff3c4cc,transparent 68%),radial-gradient(ellipse 42% 34% at 12% 18%,#f59e0b88,transparent 70%),radial-gradient(ellipse 42% 34% at 88% 18%,#dc262688,transparent 70%),repeating-linear-gradient(96deg,transparent 0 42px,#ffd76a18 52px,transparent 70px),linear-gradient(180deg,#2b0d05,#7c2d12 34%,#92400e 58%,#451a03 82%,#1c0702);background-size:190% 190%}
+#roomView[data-theme="blue"]:before{background:radial-gradient(ellipse 58% 40% at 50% -5%,#e0f7ffcc,transparent 68%),radial-gradient(ellipse 44% 36% at 12% 18%,#38bdf888,transparent 70%),radial-gradient(ellipse 44% 36% at 88% 18%,#2563eb88,transparent 70%),repeating-linear-gradient(96deg,transparent 0 42px,#7dd3fc1c 52px,transparent 70px),linear-gradient(180deg,#020617,#0c2d57 34%,#0369a1 58%,#082f49 82%,#020617);background-size:190% 190%}
+#roomView[data-theme="pink"]:before{background:radial-gradient(ellipse 58% 40% at 50% -5%,#fff1f2dd,transparent 68%),radial-gradient(ellipse 44% 36% at 12% 18%,#f9a8d488,transparent 70%),radial-gradient(ellipse 44% 36% at 88% 18%,#ec489988,transparent 70%),repeating-linear-gradient(96deg,transparent 0 42px,#fbcfe81c 52px,transparent 70px),linear-gradient(180deg,#500f2d,#831843 34%,#be185d 58%,#500f2d 82%,#2b0718);background-size:190% 190%}
+#roomView[data-theme="custom"]:before{opacity:.34;background:radial-gradient(ellipse 60% 42% at 50% -5%,#ffffff88,transparent 68%),linear-gradient(115deg,transparent 25%,#ffffff2e 48%,transparent 68%);background-size:220% 220%}
+#roomView[data-mic-skin="golden"] .seat.occupied .avatar{border:3px solid #ffd76a;box-shadow:0 0 0 4px #f59e0b55,0 0 24px #f59e0baa}
+#roomView[data-mic-skin="diamond"] .seat.occupied .avatar{border:3px solid #a5f3fc;box-shadow:0 0 0 4px #22d3ee55,0 0 24px #22d3eeaa}
+#roomView[data-mic-skin="neon"] .seat.occupied .avatar{border:3px solid #e879f9;box-shadow:0 0 0 4px #7c3aed66,0 0 24px #ec4899aa}
+#roomView[data-mic-skin="rose"] .seat.occupied .avatar{border:3px solid #fda4af;box-shadow:0 0 0 4px #ec489955,0 0 24px #f472b6aa}
+#roomView[data-list-border="golden"] .welcomebox,#roomView[data-list-border="golden"] .announcebox,#roomView[data-list-border="golden"] #chat .msg{border:1.5px solid #ffd76a88;box-shadow:0 0 16px #f59e0b33}
+#roomView[data-list-border="blue"] .welcomebox,#roomView[data-list-border="blue"] .announcebox,#roomView[data-list-border="blue"] #chat .msg{border:1.5px solid #38bdf899;box-shadow:0 0 16px #38bdf833}
+#roomView[data-list-border="pink"] .welcomebox,#roomView[data-list-border="pink"] .announcebox,#roomView[data-list-border="pink"] #chat .msg{border:1.5px solid #f472b699;box-shadow:0 0 16px #ec489933}
+#roomView[data-list-border="rainbow"] .welcomebox,#roomView[data-list-border="rainbow"] .announcebox,#roomView[data-list-border="rainbow"] #chat .msg{border:1.5px solid #a78bfa99;box-shadow:0 0 16px #ec489944}
+#roomView[data-list-border="emerald"] .welcomebox,#roomView[data-list-border="emerald"] .announcebox,#roomView[data-list-border="emerald"] #chat .msg{border:1.5px solid #34d39999;box-shadow:0 0 16px #34d39933}
+/* Phone music player */
+.musicPage{text-align:left}.musicPick{display:block;text-align:center;background:linear-gradient(135deg,#00c896,#0077b6);color:#fff;border-radius:16px;padding:14px;font-weight:900;cursor:pointer;box-shadow:0 8px 20px #0077b644}.musicPick input{display:none}
+.musicNow{background:linear-gradient(160deg,#082f49,#0f766e);color:#fff;border-radius:18px;padding:14px;margin:12px 0;box-shadow:0 10px 24px #0003}.musicNow b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.musicNow small{opacity:.85}
+.musicSeek{width:100%;accent-color:#00e5a0}.musicTimes{display:flex;justify-content:space-between;font-size:12px;opacity:.9}
+.musicControls{display:flex;gap:8px;align-items:center}.musicControls button{margin:0;padding:11px 6px;border-radius:99px}.musicControls .play{flex:1.4;background:#00c896;font-size:17px}
+.musicVol{display:flex;align-items:center;gap:8px;margin-top:8px}.musicVol input{flex:1;accent-color:#00c896}
+.musicItem{display:flex;gap:9px;align-items:center;background:#f4f7f5;border-radius:14px;padding:9px 10px;margin:7px 0}.musicItem.on{background:#eafff6;border:1.5px solid #00c896}.musicItem .grow{flex:1;min-width:0}.musicItem b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px}.musicItem small{color:#789}.musicItem button{width:auto;margin:0;padding:7px 10px;border-radius:99px}
+
+
+/* ===== Family system (My Family page, screenshot style) ===== */
+.modal:has(.famPage){padding:8px}.sheet:has(.famPage){padding:0;max-width:430px;width:100%;height:min(97dvh,920px);max-height:97dvh;border-radius:16px;overflow:auto;background:#fff;scrollbar-width:none}.sheet:has(.famPage)::-webkit-scrollbar{display:none}.sheet:has(.famPage)>button.alt:last-child{display:none}
+.famPage{color:#222;background:#fff;min-height:100%;font-family:system-ui}
+.famHead{position:relative;color:#fff;text-align:center;padding:14px 16px 22px;overflow:hidden;background:radial-gradient(ellipse at 50% -10%,#ffb34766,transparent 55%),linear-gradient(180deg,#6d1210 0%,#8a1a12 42%,#4a0d0a 78%,#380806 100%)}
+.famHead:before{content:"";position:absolute;inset:-40% -20%;background:repeating-conic-gradient(from 0deg at 50% 18%,#ffd76a14 0 4deg,transparent 4deg 14deg);pointer-events:none}
+.famHead:after{content:"";position:absolute;left:0;right:0;bottom:0;height:44px;background:linear-gradient(180deg,transparent,#00000055);pointer-events:none}
+.famTopBar{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between}
+.famTopBar b{font-size:19px;letter-spacing:.2px}
+.famIconBtn{width:38px;height:38px;padding:0;margin:0;border:0;background:transparent;color:#fff;font-size:24px;cursor:pointer}
+.famCrestWrap{position:relative;z-index:2;width:124px;margin:16px auto 0}
+.famCrest{width:124px;height:136px;margin:0 auto;background:linear-gradient(160deg,#ffe9a8,#f5b301 35%,#b45309 70%,#ffd76a);clip-path:polygon(50% 0,92% 10%,100% 38%,88% 78%,50% 100%,12% 78%,0 38%,8% 10%);display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 8px 18px #000a)}
+.famCrestIn{width:112px;height:124px;background:radial-gradient(circle at 50% 32%,#fff3c4,#f59e0b 55%,#92400e);clip-path:polygon(50% 0,92% 10%,100% 38%,88% 78%,50% 100%,12% 78%,0 38%,8% 10%);display:flex;align-items:center;justify-content:center;overflow:hidden;color:#fff;font-size:52px;font-weight:900;text-shadow:0 3px 10px #0008;background-size:cover;background-position:center}
+.famCrestIn img{width:100%;height:100%;object-fit:cover}
+.famLvBadge{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);background:linear-gradient(180deg,#d32f2f,#8e1414);border:2px solid #ffd76a;color:#ffe082;font-weight:900;font-size:15px;padding:2px 16px;border-radius:8px;box-shadow:0 4px 12px #0009;white-space:nowrap}
+.famNameRibbon{position:relative;z-index:2;display:inline-block;margin-top:16px;background:linear-gradient(90deg,#8e1414,#c62828 30%,#f5b301 50%,#c62828 70%,#8e1414);border:1.5px solid #ffd76a;color:#fff;font-weight:900;font-size:17px;padding:5px 26px;border-radius:6px;box-shadow:0 6px 16px #0008;max-width:92%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.famPills{position:relative;z-index:2;display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.famPill{background:#00000066;border:1px solid #ffffff33;color:#fff;border-radius:999px;padding:6px 16px;font-size:13.5px;font-weight:700;cursor:pointer}
+.famSec{padding:16px 18px 18px;border-bottom:8px solid #f4f4f4;position:relative}
+.famSecHead{display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.famSecHead b{font-size:18px}.famSecHead .cnt{color:#ff7a00;font-weight:800}.famSecHead .arr{color:#bbb;font-size:22px}
+.famMemGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px;text-align:center}
+.famMemGrid .avatar{width:62px;height:62px;margin:0 auto;font-size:26px;border:2px solid #ffe0b2}
+.famMemName{font-size:13px;font-weight:700;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.famRole{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:800;color:#fff;padding:3px 10px;border-radius:999px;background:#9e9e9e;white-space:nowrap}
+.famRole.leader{background:linear-gradient(90deg,#f5b301,#ff8a00)}.famRole.co{background:#00c896}
+.famNoticeText{color:#666;font-size:14.5px;margin-top:10px;padding-right:86px;line-height:1.45}
+.famLeaderFloat{position:absolute;right:18px;bottom:14px;text-align:center}
+.famLeaderFloat .avatar{width:58px;height:58px;font-size:24px;border:2.5px solid #00d68f;box-shadow:0 4px 14px #00d68f55}
+.famLeaderFloat .bars{display:inline-block;background:#00d68f;color:#fff;border-radius:8px;font-size:10px;font-weight:900;padding:1px 8px;margin-top:-8px;position:relative}
+.famSupport{background:linear-gradient(120deg,#ff7a00,#ffa726 60%,#ffb300);border-radius:16px;color:#fff;padding:16px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 24px #ff8a0044}
+.famSupport b{font-size:18px}.famSupport .wk{opacity:.92;font-size:13.5px;margin-top:4px}
+.famWeekLv{background:#ffffff33;border-radius:6px;padding:1px 8px;font-weight:900}
+.famBonusBox{background:#00000022;border-radius:12px;padding:10px 14px;text-align:center;min-width:118px}
+.famBonusBox small{display:block;opacity:.9}.famBonusBox b{font-size:16px}
+.famBtnRow{display:flex;gap:10px;margin-top:14px}.famBtnRow button{flex:1;margin:0}
+.famJoinBtn{width:auto!important;padding:8px 24px!important;border-radius:999px!important;background:#00d68f!important;color:#fff!important;border:0!important;font-weight:900;cursor:pointer;flex:0 0 auto}
+.famJoinBtn.joined{background:#e0e0e0!important;color:#888!important}
+.famListRow{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid #f0f0f0}
+.famListLogo{width:54px;height:54px;border-radius:14px;flex:0 0 auto;background:radial-gradient(circle at 50% 32%,#fff3c4,#f59e0b 60%,#92400e);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;font-weight:900;border:2px solid #ffd76a;overflow:hidden}
+.famListLogo img{width:100%;height:100%;object-fit:cover}
+.famLogoPick{display:flex;align-items:center;gap:14px;margin:8px 0}
+.famLogoPrev{width:84px;height:84px;border-radius:18px;background:radial-gradient(circle at 50% 32%,#fff3c4,#f59e0b 60%,#92400e);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;color:#fff;font-size:36px;font-weight:900;border:2.5px solid #ffd76a;overflow:hidden;flex:0 0 auto}
+.famLogoPrev img{width:100%;height:100%;object-fit:cover}
+.famUploadBtn{display:inline-block;background:#00c896;color:#fff;font-weight:800;padding:10px 20px;border-radius:999px;cursor:pointer}
+.famUploadBtn input{display:none}
+.famMemRow{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid #f2f2f2}
+.famMemRow .avatar{width:50px;height:50px;font-size:21px;flex:0 0 auto}
+.famSmallBtn{width:auto!important;padding:7px 13px!important;margin:0!important;border-radius:999px!important;font-size:12.5px;font-weight:800;flex:0 0 auto}
+.famEmpty{text-align:center;color:#999;padding:26px 10px;font-size:14.5px;line-height:1.6}
+
+/* ===== Rocket room-only 9s Go + light animation (2026-12-20) =====
+   Full rocket animation shudhu oi room-ei dekhabe. Onno jaygay
+   shudhu upore chhoto Go banner 9 second, click kora jabe.
+   Particle kom, boro blur/rays nai, tai app crash/lag hobe na. */
+#globalBanner{z-index:10060;top:calc(8px + env(safe-area-inset-top));width:min(94vw,430px);pointer-events:auto;padding:9px 10px;font-size:14px;line-height:1.35}
+#globalBanner button{min-height:44px;min-width:58px;padding:8px 16px;font-weight:900;border-radius:12px;cursor:pointer;touch-action:manipulation}
+/* Rocket Go banner: sob user upore vasbe, bam pashe room cover photo,
+   pashe room name + Room ID, dan pashe boro Go button. Go click-e oi room. */
+#globalBanner.rocketGo{--rc:#ff7a00;background:linear-gradient(90deg,#2b1055,var(--rc),#f107a3);border:2px solid #fff;border-radius:18px;box-shadow:0 12px 32px #0009,0 0 22px var(--rc);animation:rocketGoFloat 1.6s ease-in-out infinite}
+@keyframes rocketGoFloat{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(4px)}}
+#bannerText{min-width:0}
+.rocketGoBanner{display:flex;align-items:center;gap:10px;cursor:pointer;text-align:left}
+.rocketGoCover{width:52px;height:52px;flex:0 0 52px;border-radius:12px;border:2px solid #ffd76a;background:linear-gradient(145deg,#00c896,#123a5c);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 4px 12px #0007}
+.rocketGoInfo{min-width:0;flex:1}
+.rocketGoInfo>b{display:block;font-size:15px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 4px #0008}
+.rocketGoInfo small{display:block;font-size:12px;line-height:1.35;color:#fff3c4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rocketGoInfo small.rocketGoRoom{font-size:13.5px;font-weight:900;color:#fff}
+#globalBanner.rocketGo .rocketGoBtn{background:linear-gradient(180deg,#ffe082,#ffb300);color:#5b2b00;border:2px solid #fff;box-shadow:0 0 16px #ffd600aa;font-size:17px}
+.rocketLaunchRoom{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px}
+.rocketLaunchCover{width:46px;height:46px;flex:0 0 46px;border-radius:10px;border:2px solid #ffd76a;background:linear-gradient(145deg,#00c896,#123a5c);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font-size:23px}
+.rocketLaunchRoom span{text-align:left;min-width:0}
+@media(max-width:380px){.rocketGoCover{width:44px;height:44px;flex-basis:44px}#globalBanner.rocketGo button{min-width:50px;padding:8px 11px}}
+@media(prefers-reduced-motion:reduce){#globalBanner.rocketGo{animation:none}}
+.rocketOverlay{contain:strict;pointer-events:none;background:radial-gradient(circle at 50% 42%,#ffffff2e,transparent 30%),linear-gradient(180deg,#02061766,#2b105544 55%,#0008)}
+.rocketOverlay .rocketRays{width:92vmax;height:92vmax;opacity:.55}
+.rocketOverlay .rocketShipWrap{animation-duration:9s!important}
+.rocketOverlay .rocketShip{filter:drop-shadow(0 14px 16px #000a) drop-shadow(0 0 24px var(--rc))}
+.rocketOverlay.lv5 .rocketShip{filter:drop-shadow(0 14px 16px #000a) drop-shadow(0 0 30px #ffd600)}
+.rocketLaunchBanner{top:calc(74px + env(safe-area-inset-top));bottom:auto;font-size:clamp(21px,6vw,36px);padding:12px 20px}
+.rocketClaimBtn{pointer-events:auto;position:absolute;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;width:max-content;max-width:92vw;min-height:54px;padding:12px 24px;border:3px solid #fff;border-radius:999px;background:linear-gradient(90deg,#ff7a00,#f107a3,#f5b301);color:#fff;font-size:18px;font-weight:1000;text-shadow:0 2px 5px #0008;box-shadow:0 10px 28px #000a,0 0 26px #ffb30099;cursor:pointer;touch-action:manipulation;animation:rocketClaimPulse .8s ease-in-out infinite alternate}
+@keyframes rocketClaimPulse{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.05)}}
+#rocketClaimPill{display:none;position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10055;width:max-content;max-width:92vw;min-height:50px;padding:11px 20px;border:3px solid #fff;border-radius:999px;background:linear-gradient(90deg,#ff7a00,#f107a3,#f5b301);color:#fff;font-size:16px;font-weight:1000;text-shadow:0 2px 5px #0008;box-shadow:0 10px 26px #000a;cursor:pointer;touch-action:manipulation}
+@media(prefers-reduced-motion:reduce){.rocketOverlay .rocketRays,.rocketOverlay .rocketStar{animation:none}.rocketClaimBtn{animation:none}}
 </style><style id="ptrStyle">
 #ptrIndicator{position:fixed;top:8px;left:50%;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px #0003;display:flex;align-items:center;justify-content:center;z-index:9998;transform:translateY(-64px);opacity:0;pointer-events:none;transition:transform .18s ease,opacity .18s ease}
 #ptrIndicator .ptrIcon{width:24px;height:24px;color:#00a67e;display:block}
@@ -1334,7 +1473,7 @@ body.homeSwiping #page-home,body.homeSwiping #homeHeader{-webkit-user-select:non
 @keyframes rocketFly5{0%{transform:translate(-50%,72vh) scale(.4) rotate(-14deg);opacity:0}16%{transform:translate(-78%,24vh) scale(.8) rotate(16deg);opacity:1}32%{transform:translate(-22%,-30%) scale(1.18) rotate(-12deg)}48%{transform:translate(-50%,-58%) scale(1.3) rotate(0)}64%{transform:translate(-18%,-92%) scale(1.12) rotate(20deg)}82%{transform:translate(-70%,-128%) scale(.9) rotate(-16deg);opacity:1}100%{transform:translate(35%,-190%) scale(.55) rotate(38deg);opacity:0}}
 @media(max-width:420px){#rocketBox{width:76px;max-width:76px;bottom:calc(88px + env(safe-area-inset-bottom))}#roomGameMarquee{width:82px;bottom:calc(214px + env(safe-area-inset-bottom))}}
 </style></head><body class="login-mode page-home">
-<div id="globalBanner"><div style="flex:1" id="bannerText"></div><button onclick="bannerGo()">Go</button><button onclick="hideBanner()">×</button></div>
+<button id="rocketClaimPill" onclick="claimRocket()"></button><div id="globalBanner"><div style="flex:1;min-width:0" id="bannerText"></div><button class="rocketGoBtn" onclick="bannerGo()">Go</button><button onclick="hideBanner()">×</button></div>
 <div id="grantBanner"><div class="gIcon" id="grantIcon">🎁</div><div style="flex:1" id="grantText"></div><button onclick="hideGrantBanner()">OK</button></div>
 <div id="toast"></div>
 <div id="homeView">
@@ -1455,11 +1594,11 @@ let me=JSON.parse(localStorage.getItem('shg_me')||'null');
 let lang=localStorage.getItem('shg_lang')||'en';
 let room=null,allRooms=[],seats=[],profiles={},roomCounts={},roomHosts={},roomCat='All',timers=[],lastMsg=0,lastSignal=0,localStream=null,micFallback=false,silentCtx=null,peers={},muted=false,speakerOn=true,mySeat=null,ownRoom=null,wantSeatNo=null,lastAutoSeat=0,voiceChannel=null,seatChannel=null,micPromise=null,roomMinimized=false;
 let lastProfileCreated=false,googleProfileMeta={},setupAvatarData='';
-const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',cp:'',items:['Free Fire Mic Skin'],using:{'Free Fire Mic Skin':true},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],followingIds:[],followerIds:[],followNames:{},followPending:[],visitors:[],blocked:[],contrib:[],giftRecord:[],giftReceived:[],giftSeen:[],diamondWallets:{},bagRecord:[],rocket:0,rocketClaimed:[],rocketRooms:{},lockedSeats:{},roomAdmins:[],kicked:{},roomPass:{},roomTheme:{},roomCover:{},seatCount:{},events:null,announcement:'',gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},rechargeRequests:[],apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance cholche, pore try koro.',updateNotice:'',coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:30,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},notifications:[],checkinStreak:0,inviteCount:0,medals:['🥇','🥈','🥉','🏆','⭐','💎']};
+const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',familyId:'',familyPending:[],cp:'',items:['Free Fire Mic Skin'],using:{'Free Fire Mic Skin':true},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],followingIds:[],followerIds:[],followNames:{},followPending:[],visitors:[],blocked:[],contrib:[],giftRecord:[],giftReceived:[],giftSeen:[],diamondWallets:{},bagRecord:[],rocket:0,rocketClaimed:[],rocketRooms:{},lockedSeats:{},roomAdmins:[],kicked:{},roomPass:{},roomTheme:{},roomThemeImage:{},micSkin:'fire',listBorder:'golden',roomCover:{},seatCount:{},events:null,announcement:'',gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},rechargeRequests:[],apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance cholche, pore try koro.',updateNotice:'',coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:40,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},notifications:[],checkinStreak:0,inviteCount:0,medals:['🥇','🥈','🥉','🏆','⭐','💎']};
 let extra=Object.assign({},DEF,JSON.parse(localStorage.getItem('shg_extra')||'{}'));
 extra.items=Array.isArray(extra.items)?extra.items:[];extra.using=extra.using&&typeof extra.using==='object'?extra.using:{};
 if(!extra.items.includes('Free Fire Mic Skin'))extra.items.push('Free Fire Mic Skin');
-extra.using['Free Fire Mic Skin']=true;
+extra.using['Free Fire Mic Skin']=true;extra.roomTheme=extra.roomTheme||{};extra.roomThemeImage=extra.roomThemeImage||{};extra.micSkin=extra.micSkin||'fire';extra.listBorder=extra.listBorder||'golden';
 try{localStorage.setItem('shg_extra',JSON.stringify(extra))}catch(e){}
 const T={en:{login:'Gmail diye Login',loginBtn:'Gmail diye Login (Test)',loginNote:'Google button asol Gmail login. Password ekhane diba na.',rooms:'Rooms'},bn:{login:'Gmail দিয়ে লগইন',loginBtn:'Gmail দিয়ে লগইন (Test)',loginNote:'Google বাটন আসল Gmail লগইন। পাসওয়ার্ড এখানে দিবা না।',rooms:'রুম'}};
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -1597,9 +1736,9 @@ let roomSnaps={},roomSnapFetchAt={},roomSnapFetching=false;
 function roomSnapSig(cover){const c=String(cover||'');let h=0;for(let i=0;i<c.length;i+=97)h=(h*31+c.charCodeAt(i))>>>0;return c.length+':'+h}
 function applyRoomSnap(snap){if(!snap||snap.roomId==null)return false;const rid=snap.roomId;
  const old=roomSnaps[rid];if(old&&Number(old.at||0)>Number(snap.at||0))return false;
- const changed=!old||old.cover!==snap.cover||old.theme!==snap.theme;
+ const changed=!old||old.cover!==snap.cover||old.theme!==snap.theme||old.themeImage!==snap.themeImage;
  roomSnaps[rid]=snap;
- const applyTo=r=>{if(r&&String(r.id)===String(rid)){if(snap.cover)r.cover=snap.cover;if(snap.theme){extra.roomTheme=extra.roomTheme||{};extra.roomTheme[rid]=snap.theme}}};
+ const applyTo=r=>{if(r&&String(r.id)===String(rid)){if(snap.cover)r.cover=snap.cover;if(snap.theme){extra.roomTheme=extra.roomTheme||{};extra.roomTheme[rid]=snap.theme}if(snap.themeImage){extra.roomThemeImage=extra.roomThemeImage||{};extra.roomThemeImage[rid]=snap.themeImage}}};
  (allRooms||[]).forEach(applyTo);applyTo(room);applyTo(ownRoom);
  if(snap.cover){extra.roomCover=extra.roomCover||{};extra.roomCover[rid]=snap.cover}
  return changed}
@@ -1616,10 +1755,10 @@ async function fetchRoomCovers(roomsList,force){if(!db||roomSnapFetching)return 
  return changed}
 async function publishRoomCover(force){if(!db||!me)return false;
  const r=(room&&String(room.owner_id)===String(me.id))?room:ownRoom;if(!r||String(r.owner_id)!==String(me.id))return false;
- const cover=roomCoverOf(r);if(!cover)return false;
- const sig=roomSnapSig(cover)+'|'+(extra.roomTheme&&extra.roomTheme[r.id]||'');
+ const cover=roomCoverOf(r);const theme=(extra.roomTheme&&extra.roomTheme[r.id])||'';const themeImage=theme==='custom'?((extra.roomThemeImage&&extra.roomThemeImage[r.id])||''):'';if(!cover&&!theme)return false;
+ const sig=roomSnapSig(cover)+'|'+theme+'|'+roomSnapSig(themeImage);
  try{if(!force&&localStorage.getItem('shg_room_sig_'+r.id)===sig)return false}catch(e){}
- const snap={roomId:r.id,ownerId:me.id,cover:cover,theme:(extra.roomTheme&&extra.roomTheme[r.id])||'',at:Date.now()};
+ const snap={roomId:r.id,ownerId:me.id,cover:cover,theme:theme,themeImage:themeImage,at:Date.now()};
  applyRoomSnap(snap);saveExtra();
  try{const ins=await db.from('messages').insert({room_id:r.id,profile_id:me.id,name:'__SH_ROOM__',text:JSON.stringify(snap)});
   if(!ins.error){try{localStorage.setItem('shg_room_sig_'+r.id,sig)}catch(e){}return true}}catch(e){}
@@ -1691,7 +1830,7 @@ function profilePopupHtml(u,opts){opts=opts||{};const pid=Number(u.id),isMe=!!op
  const following=followLoaded?fc.following:Math.max(fc.following,isMe?extra.following.filter(n=>!String(n).startsWith('room:')).length:cnt(u.following_count??u.following));
  const visitors=isMe?extra.visitors.length:cnt(u.visitors_count??u.visitors);
  const bio=isMe?(extra.bio||''):(u.bio||'');
- const family=isMe?extra.family:(u.family||'');
+ const famObj=(typeof familyOfUser==='function')?familyOfUser(pid):null;const family=famObj?famObj.name:(isMe?extra.family:(u.family||''));
  const cp=isMe?extra.cp:(u.cp||'');
  const cover=isMe?(extra.cover||u.cover||''):(u.cover||'');
  const gender=isMe?(extra.gender||u.gender||''):(u.gender||'');
@@ -1723,7 +1862,7 @@ function profilePopupHtml(u,opts){opts=opts||{};const pid=Number(u.id),isMe=!!op
   <div class="profSec"><h4>About Me</h4><p>${esc(bio||(isMe?'Bio nai. Edit theke dao.':'He/she hasn’t written anything yet.'))}</p>
   ${isMe?`<button class="profEditPill" onclick="editProfile()">✎&nbsp; Edit</button>`:''}</div>
   <div class="profSec"><h4>Family</h4>
-   <div class="profFamCard">${family?`👨‍👩‍👧 <b>${esc(family)}</b>`:'He/she hasn’t joined a family yet.'}${avatarHtml(u.name,avatarOf(pid,u),56)}<span class="liveTag">▥</span></div></div>
+   <div class="profFamCard" onclick="openFamily()" style="cursor:pointer">${family?`👨‍👩‍👧 <b>${esc(family)}</b>${famObj?' · Lv.'+famLevel(famObj)+' · 👥 '+famMemberCount(famObj):''}`:'He/she hasn’t joined a family yet.'}${avatarHtml(u.name,avatarOf(pid,u),56)}<span class="liveTag">▥</span></div></div>
   <div class="profSec"><div class="profCpHead"><h4 style="margin:0">CP</h4><button onclick="openCP()">CP Center &gt;</button></div>
    <div class="profCpCard">${avatarHtml(u.name,avatarOf(pid,u),64)}<span class="profCpHeart">💚</span>${cp?avatarHtml(cp,'',64):'<div class="profCpEmpty">+</div>'}<div class="profCpName">${cp?'💞 CP: '+esc(cp):'CP nai — CP Center theke bind koro'}</div></div></div>
   ${actions}
@@ -1907,7 +2046,7 @@ async function afterLogin(options){
  try{loadRooms()}catch(e){}
  try{startAdminSync()}catch(e){}
  try{syncMyProfileFromServer().then(()=>publishMyProfile(false))}catch(e){}
- try{publishRoomCover(false);syncFollows(true)}catch(e){}
+ try{publishRoomCover(false);syncFollows(true);syncFamily(true)}catch(e){}
  if(extra.updateNotice)toast(extra.updateNotice)
 }
 async function login(){const name=document.getElementById('name').value.trim(),gmail=document.getElementById('gmail').value.trim();
@@ -2029,7 +2168,7 @@ async function loadRooms(){if(!db){if(me&&!allRooms.length)seedLocal();renderRoo
  if(ids.length){const pr=await db.from('profiles').select('id,name').in('id',ids);(pr.data||[]).forEach(x=>roomHosts[x.id]=x.name)}
  fetchProfiles(ids).then(ch=>{if(ch){renderRooms();renderMe()}});
  fetchRoomCovers(allRooms).then(ch=>{if(ch){renderRooms();renderMe();if(room)applyRoomTheme()}});
- syncFollows(false)}catch(e){}
+ syncFollows(false);syncFamily(false)}catch(e){}
  renderRooms();renderMe()}
 
 let searchTimer=null,searchSeq=0;
@@ -2082,7 +2221,7 @@ function renderHomeShortcuts(){const fam=document.getElementById('famAvatars');i
  if(me&&!ids.some(x=>String(x)===String(me.id)))ids.unshift(me.id);
  if(!ids.length&&me)ids=[me.id];
  const pick=n=>{const out=[];for(let i=0;i<n;i++)out.push(ids.length?ids[i%ids.length]:null);return out};
- fam.innerHTML=pick(5).map((id,i)=>shortAvatar(id,i)).join('');
+ const _mf=(typeof myFamily==='function')?myFamily():null;const _fids=_mf?famSortedMembers(_mf).slice(0,5).map(m=>m.id):[];fam.innerHTML=(_fids.length?_fids:pick(5)).map((id,i)=>shortAvatar(id,i)).join('');
  const rk=document.getElementById('rankAvatars');const r3=pick(3);
  rk.innerHTML=shortAvatar(r3[1],1,'','TOP2')+shortAvatar(r3[0],0,'mid','TOP1')+shortAvatar(r3[2],2,'','TOP3');
  const cp=document.getElementById('cpAvatars');const c2=pick(2);
@@ -2129,9 +2268,14 @@ async function enterRoom(id){if(!me)return toast('Age login koro');
 function copyRoomId(){copyText(String(roomDisplayId(room)))}
 function editAnnouncement(){if(isOwner())roomSettings()}
 function applyRoomTheme(){const cv=roomCoverOf(room);const th=document.getElementById('roomCoverThumb');if(th){th.style.backgroundImage=cv?`url(${cv})`:'';th.textContent=cv?'':'🎙️'}const b=document.getElementById('roomCoverBanner');if(b){b.style.display=cv?'block':'none';if(cv)b.style.backgroundImage=`url(${cv})`}
- const t=extra.roomTheme[room?.id]||'aurora';
- const bg={'Aurora Theme':'linear-gradient(180deg,#082f49,#0f766e,#581c87)','Castle Theme':'linear-gradient(180deg,#111827,#334155,#7c3aed)','Garden Theme':'linear-gradient(180deg,#831843,#db2777,#86efac)','Royal Palace Theme':'linear-gradient(180deg,#2e1065,#7c3aed,#f59e0b)','Ocean Theme':'linear-gradient(180deg,#0c4a6e,#0284c7,#22d3ee)','Sunset Theme':'linear-gradient(180deg,#7c2d12,#ea580c,#facc15)','Snow Theme':'linear-gradient(180deg,#0f172a,#38bdf8,#f8fafc)','Neon Theme':'linear-gradient(180deg,#090014,#7c3aed,#ec4899)',aurora:'radial-gradient(circle at 20% 0,#00ffcc55,transparent 35%),linear-gradient(180deg,#0a2a4a,#0b6e6e 55%,#3d2b63)',palace:'linear-gradient(180deg,#2b1055,#7597de)',castle:'linear-gradient(180deg,#141e30,#35577d)',garden:'linear-gradient(180deg,#134e5e,#71b280)',gold:'linear-gradient(180deg,#3a2c00,#8a5a00)',ocean:'linear-gradient(180deg,#0c4a6e,#0284c7,#22d3ee)',sunset:'linear-gradient(180deg,#7c2d12,#ea580c,#facc15)',neon:'linear-gradient(180deg,#090014,#7c3aed,#ec4899)',snow:'linear-gradient(180deg,#0f172a,#38bdf8,#f8fafc)'};
- const rv=document.getElementById('roomView');rv.style.background=bg[t]||bg.aurora;rv.dataset.theme=String(t).toLowerCase().replace(' theme','').replace('royal palace','palace')}
+ const raw=String((extra.roomTheme&&room&&extra.roomTheme[room.id])||'aurora');
+ const map={'Aurora Theme':'aurora','Castle Theme':'castle','Garden Theme':'garden','Royal Palace Theme':'palace','Ocean Theme':'ocean','Sunset Theme':'sunset','Snow Theme':'snow','Neon Theme':'neon','Golden Romance':'golden','Blue Romance':'blue','Pink Romance':'pink'};
+ const t=map[raw]||raw.toLowerCase();
+ const bg={aurora:'radial-gradient(circle at 20% 0,#00ffcc55,transparent 35%),linear-gradient(180deg,#0a2a4a,#0b6e6e 55%,#3d2b63)',golden:'linear-gradient(180deg,#2b0d05,#7c2d12 45%,#451a03)',blue:'linear-gradient(180deg,#020617,#0c2d57 45%,#082f49)',pink:'linear-gradient(180deg,#500f2d,#831843 45%,#2b0718)',palace:'linear-gradient(180deg,#2b1055,#7597de)',castle:'linear-gradient(180deg,#141e30,#35577d)',garden:'linear-gradient(180deg,#134e5e,#71b280)',gold:'linear-gradient(180deg,#3a2c00,#8a5a00)',ocean:'linear-gradient(180deg,#0c4a6e,#0284c7,#22d3ee)',sunset:'linear-gradient(180deg,#7c2d12,#ea580c,#facc15)',neon:'linear-gradient(180deg,#090014,#7c3aed,#ec4899)',snow:'linear-gradient(180deg,#0f172a,#38bdf8,#f8fafc)'};
+ const rv=document.getElementById('roomView');if(!rv)return;rv.dataset.theme=t;rv.dataset.micSkin=extra.micSkin||'fire';rv.dataset.listBorder=extra.listBorder||'golden';
+ const img=t==='custom'&&room&&extra.roomThemeImage?extra.roomThemeImage[room.id]:'';
+ if(img){rv.style.backgroundImage=`linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.42)),url(${img})`;rv.style.backgroundSize='cover';rv.style.backgroundPosition='center';rv.style.backgroundRepeat='no-repeat'}
+ else{rv.style.background=bg[t]||bg.aurora;rv.style.backgroundSize='';rv.style.backgroundPosition='';rv.style.backgroundRepeat=''}}
 function seatTotal(){return Number(extra.seatCount[room?.id]||8)}
 let lastSeatBeat=0;
 async function seatHeartbeat(){if(!db||!room||!me||!mySeat)return;const now=Date.now();if(now-lastSeatBeat<4000)return;lastSeatBeat=now;
@@ -2248,13 +2392,40 @@ async function leaveRoom(){wantSeatNo=null;roomMinimized=false;updateRoomFloat()
  mySeat=null;muted=false;stopVoice();room=null;roomMinimized=false;updateRoomFloat();document.getElementById('roomView').style.display='none';showPage('home');renderMe();loadRooms()}
 function leaveRoomSoft(){keepRoom('message')}
 function selectRoomTheme(el,val){document.querySelectorAll('.themeCard').forEach(c=>c.classList.toggle('on',c===el));const h=document.getElementById('rsTheme');if(h)h.value=val;if(room){extra.roomTheme=extra.roomTheme||{};extra.roomTheme[room.id]=val;applyRoomTheme()}}
-function roomSettings(){if(!isOwner()){openModal(`<h3>⚙️ Room Settings</h3><p><b>${esc(room.name)}</b></p><p class="muted">${esc(room.announcement||'')}</p><p>Theme: ${esc(extra.roomTheme[room.id]||'aurora')}</p>`);return}
+let roomThemeTab='Rooms',roomThemeBack='more';
+const ROOM_THEME_LIST=[['golden','Golden Romance','rtGolden'],['blue','Blue Romance','rtBlue'],['pink','Pink Romance','rtPink'],['aurora','Aurora Night','rtAurora'],['palace','Royal Palace','rtPalace'],['ocean','Ocean Dream','rtOcean'],['garden','Garden Romance','rtGarden'],['neon','Neon Party','rtNeon']];
+const MIC_SKIN_LIST=[['fire','Free Fire Mic Skin','rtGolden','🔥'],['golden','Golden Mic Skin','rtGolden','🎙️'],['diamond','Diamond Mic Skin','rtBlue','💎'],['neon','Neon Mic Skin','rtNeon','🎙️'],['rose','Rose Mic Skin','rtPink','🌸']];
+const LIST_BORDER_LIST=[['golden','Golden Border','rtGolden','golden'],['blue','Blue Crystal','rtBlue','blue'],['pink','Pink Romance','rtPink','pink'],['rainbow','Rainbow Border','rtNeon','rainbow'],['emerald','Emerald Border','rtGarden','emerald']];
+function currentRoomTheme(){const raw=String((room&&extra.roomTheme&&extra.roomTheme[room.id])||'aurora');return {'Golden Romance':'golden','Blue Romance':'blue','Pink Romance':'pink','Royal Palace Theme':'palace','Aurora Theme':'aurora','Ocean Theme':'ocean','Garden Theme':'garden','Neon Theme':'neon'}[raw]||raw.toLowerCase()}
+function roomThemeBackAction(){if(roomThemeBack==='settings')roomSettings();else morePanel()}
+function roomThemePage(tab,back){if(tab)roomThemeTab=tab;if(back)roomThemeBack=back;if(!room){toast('Age room-e dhoko');return}
+ const cur=currentRoomTheme(),owner=isOwner(),customImg=(extra.roomThemeImage&&extra.roomThemeImage[room.id])||'';
+ let body='';
+ if(roomThemeTab==='Rooms'){
+  body=`<div class="rtGrid"><div class="rtCard"><span class="rtArt rtCustomArt ${customImg?'hasImg':''}" ${customImg?`style="background-image:url(${customImg})"`:''}>${customImg?'':'+'}</span><div class="rtName">Customized</div><div class="rtMeta svip">SVIP Privilege</div><label class="rtUpload">Upload<input type="file" accept="image/*" onchange="uploadRoomTheme(this)"></label>${customImg?`<br><button class="rtUse ${cur==='custom'?'using':''}" onclick="useRoomTheme('custom')">${cur==='custom'?'Using':'Use'}</button>`:''}</div>`+
+  ROOM_THEME_LIST.map(x=>`<div class="rtCard"><span class="rtArt ${x[2]}"><i class="rtArch"></i><i class="rtSpark"></i><i class="rtLight"></i></span><div class="rtName">${x[1]}</div><div class="rtMeta">◷ Permanent</div><button class="rtUse ${cur===x[0]?'using':''}" onclick="useRoomTheme('${x[0]}')">${cur===x[0]?'Using':'Use'}</button></div>`).join('')+'</div>';
+ }else if(roomThemeTab==='Mic Skin'){
+  body='<div class="rtGrid">'+MIC_SKIN_LIST.map(x=>`<div class="rtCard"><span class="rtArt rtMicArt ${x[2]}"><i class="rtSpark"></i><i class="rtLight"></i><span class="rtMicOrb">${x[3]}</span></span><div class="rtName">${x[1]}</div><div class="rtMeta">${x[0]==='fire'?'🆓 FREE · Permanent':'◷ Permanent'}</div><button class="rtUse ${(extra.micSkin||'fire')===x[0]?'using':''}" onclick="useMicSkin('${x[0]}')">${(extra.micSkin||'fire')===x[0]?'Using':'Use'}</button></div>`).join('')+'</div>';
+ }else{
+  body='<div class="rtGrid">'+LIST_BORDER_LIST.map(x=>`<div class="rtCard"><span class="rtArt rtBorderArt ${x[2]}"><i class="rtSpark"></i><span class="rtBorderList ${x[3]}"><i></i><i></i><i></i></span><i class="rtLight"></i></span><div class="rtName">${x[1]}</div><div class="rtMeta">◷ Permanent</div><button class="rtUse ${(extra.listBorder||'golden')===x[0]?'using':''}" onclick="useListBorder('${x[0]}')">${(extra.listBorder||'golden')===x[0]?'Using':'Use'}</button></div>`).join('')+'</div>';
+ }
+ openModal(`<div class="roomThemePage"><div class="rtHead"><button class="rtBack" onclick="roomThemeBackAction()" aria-label="Back">‹</button><h3>Room Theme</h3></div><div class="rtTabs">${['Rooms','Mic Skin','List Border'].map(t=>`<button class="${roomThemeTab===t?'on':''}" onclick="roomThemePage('${t}')">${t}</button>`).join('')}</div>${roomThemeTab==='Rooms'&&!owner?'<div class="rtNote">Room theme shudhu room owner bodlate parbe. Mic Skin ar List Border tumi nijer jonno use korte parba.</div>':''}<div id="rtMsg"></div>${body}</div>`)}
+function rtMessage(x){const e=document.getElementById('rtMsg');if(e)e.innerHTML=`<div class="rtNote">${esc(x)}</div>`}
+async function useRoomTheme(val){if(!room)return;if(!isOwner()){rtMessage('Room theme shudhu room owner bodlate parbe.');return}
+ if(val==='custom'&&!(extra.roomThemeImage&&extra.roomThemeImage[room.id])){rtMessage('Age gallery theke theme photo Upload koro.');return}
+ extra.roomTheme=extra.roomTheme||{};extra.roomTheme[room.id]=val;saveExtra();applyRoomTheme();roomThemePage('Rooms');publishRoomCover(true)}
+function uploadRoomTheme(input){const f=input&&input.files&&input.files[0];if(!f||!room)return;if(!isOwner()){rtMessage('Room theme shudhu room owner bodlate parbe.');return}
+ shrinkImg(f,async url=>{extra.roomThemeImage=extra.roomThemeImage||{};extra.roomThemeImage[room.id]=url;extra.roomTheme=extra.roomTheme||{};extra.roomTheme[room.id]='custom';saveExtra();applyRoomTheme();roomThemePage('Rooms');publishRoomCover(true)})}
+function useMicSkin(val){extra.micSkin=val;saveExtra();applyRoomTheme();if(room)renderSeats();roomThemePage('Mic Skin')}
+function useListBorder(val){extra.listBorder=val;saveExtra();applyRoomTheme();roomThemePage('List Border')}
+
+function roomSettings(){if(!isOwner()){openModal(`<h3>⚙️ Room Settings</h3><p><b>${esc(room.name)}</b></p><p class="muted">${esc(room.announcement||'')}</p><button class="alt" onclick="roomThemePage('Rooms','settings')">🎨 Room Theme · Mic Skin · List Border</button>`);return}
  openModal(`<h3>⚙️ Room Settings</h3>
  <label>Room name</label><input id="rsName" value="${esc(room.name)}">
  <label>Announcement</label><textarea id="rsAnn">${esc(room.announcement||'')}</textarea>
  <label>Room cover photo</label><div class="rsCoverPrev" id="rsCoverPrev" ${roomCoverOf(room)?`style="background-image:url(${roomCoverOf(room)})"`:''}></div><input type="file" accept="image/*" onchange="readRoomCover(this)">
  <label>Seat count</label><select id="rsSeats">${[8,12,15].map(n=>`<option ${seatTotal()===n?'selected':''}>${n}</option>`).join('')}</select>
- <label>Room Theme</label><div class="themeGrid">${[['aurora','🌌','Aurora','linear-gradient(160deg,#082f49,#0f766e,#581c87)'],['palace','👑','Palace','linear-gradient(160deg,#2e1065,#7c3aed,#f59e0b)'],['castle','🏰','Castle','linear-gradient(160deg,#111827,#334155,#7c3aed)'],['garden','🌸','Garden','linear-gradient(160deg,#831843,#db2777,#86efac)'],['gold','✨','Gold','linear-gradient(160deg,#3a2c00,#b8860b,#ffd600)'],['ocean','🌊','Ocean','linear-gradient(160deg,#0c4a6e,#0284c7,#22d3ee)'],['sunset','🌅','Sunset','linear-gradient(160deg,#7c2d12,#ea580c,#facc15)'],['neon','💜','Neon','linear-gradient(160deg,#090014,#7c3aed,#ec4899)']].map(x=>`<div class="themeCard ${(extra.roomTheme[room.id]||'aurora')===x[0]?'on':''}" data-theme-val="${x[0]}" style="background:${x[3]}" onclick="selectRoomTheme(this,'${x[0]}')"><span>${x[1]}</span><b>${x[2]}</b></div>`).join('')}</div><input type="hidden" id="rsTheme" value="${esc(extra.roomTheme[room.id]||'aurora')}"><div class="themeHint">Theme-e tap korlei room-e preview dekhabe. Save chaple sob user-er jonno save hobe.</div>
+ <label>Room Theme</label><button class="alt" onclick="roomThemePage('Rooms','settings')">🎨 Room Theme · Mic Skin · List Border ›</button><input type="hidden" id="rsTheme" value="${esc(extra.roomTheme[room.id]||'aurora')}"><div class="themeHint">Animated theme, gallery upload, mic skin ar list border ekhane paba.</div>
  <label>Room password (4 digit, khali = lock nai)</label><input id="rsPass" maxlength="4" inputmode="numeric" value="${esc(extra.roomPass[room.id]||'')}">
  <button onclick="saveRoomSettings()">Save</button>
  <div class="row"><button class="alt" onclick="muteAll(true)">🔇 Mute All</button><button class="alt" onclick="muteAll(false)">🔊 Unmute All</button></div>
@@ -2273,15 +2444,51 @@ async function saveRoomSettings(){const name=document.getElementById('rsName').v
  document.getElementById('roomAnnounce2').textContent=ann;applyRoomTheme();renderSeats();closeModal()}
 async function muteAll(mute){await db.from('seats').update({muted:mute}).eq('room_id',room.id);closeModal();refreshSeats()}
 function morePanel(){openModal(`<h3>▦ More</h3><div class="grid">
- ${[['🎮','Games','openGamesPanel()'],['🎲','Ludo','openGame(\'ludo\',\'Ludo\')'],['🚀','Crash Rocket','openGame(\'crash\',\'CrashRocket\')'],['7️⃣','Lucky 777','openGame(\'slot\',\'Lucky777\')'],['🎁','Gift','openGifts()'],['🧧','Lucky Bag','openLuckyBag()'],['✨','Effects','effectsPreview()'],['🎵','Music','musicPanel()'],['🛍️','Shop','openStore()'],['👕','Outfit','openMyItems()'],['🏆','Contribution','openContribution()'],['🚀','Rocket','rocketPanel()'],['⚙️','Settings','roomSettings()'],['↗','Share','shareRoom()'],['🔊','Sound Test','soundTest()']].map(x=>`<div class="tile" onclick="${x[2]}"><span>${x[0]}</span>${x[1]}</div>`).join('')}
+ ${[['🎮','Games','openGamesPanel()'],['🎲','Ludo','openGame(\'ludo\',\'Ludo\')'],['🚀','Crash Rocket','openGame(\'crash\',\'CrashRocket\')'],['7️⃣','Lucky 777','openGame(\'slot\',\'Lucky777\')'],['🎁','Gift','openGifts()'],['🧧','Lucky Bag','openLuckyBag()'],['✨','Effects','effectsPreview()'],['🎨','Room Theme',"roomThemePage('Rooms','more')"],['🎵','Music','musicPanel()'],['🛍️','Shop','openStore()'],['👕','Outfit','openMyItems()'],['🏆','Contribution','openContribution()'],['🚀','Rocket','rocketPanel()'],['⚙️','Settings','roomSettings()'],['↗','Share','shareRoom()'],['🔊','Sound Test','soundTest()']].map(x=>`<div class="tile" onclick="${x[2]}"><span>${x[0]}</span>${x[1]}</div>`).join('')}
  </div>`)}
-function musicPanel(){openModal('<h3>🎵 Music</h3><p class="muted">Room music test system.</p>'+['🎹 Piano','🎸 Guitar','🥁 Beat','🎻 Violin'].map(m=>`<button class="alt" onclick="roomSay('🎵 ${m} bajche');closeModal()">${m}</button>`).join(''))}
+let musicQueue=[],musicIndex=-1,musicAudio=null;
+function ensureMusicAudio(){if(musicAudio)return musicAudio;const a=document.createElement('audio');a.id='phoneMusicAudio';a.preload='metadata';a.style.display='none';document.body.appendChild(a);musicAudio=a;
+ a.addEventListener('ended',()=>{if(musicQueue.length>1)playMusic((musicIndex+1)%musicQueue.length);else updateMusicUi()});
+ ['play','pause','loadedmetadata','timeupdate','durationchange'].forEach(ev=>a.addEventListener(ev,updateMusicUi));return a}
+function musicTime(sec){sec=Math.max(0,Math.floor(Number(sec)||0));return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
+function musicPanel(){ensureMusicAudio();openModal(`<h3>🎵 Music</h3><div class="musicPage">
+ <label class="musicPick">📁 Phone theke Music Add Koro<input type="file" accept="audio/*,.mp3,.m4a,.aac,.ogg,.wav,.flac" multiple onchange="addMusicFiles(this)"></label>
+ <p class="muted">Nijer phone-er gallery/file theke gaan select koro. Panel bondho korleo gaan cholte thakbe; More → Music theke abar control korte parba.</p>
+ <div class="musicNow"><small>▶ Now Playing</small><b id="musicNowName">Kono gaan select hoy ni</b>
+ <input class="musicSeek" id="musicSeek" type="range" min="0" max="1000" value="0" oninput="seekMusic(this.value)">
+ <div class="musicTimes"><span id="musicCur">0:00</span><span id="musicDur">0:00</span></div>
+ <div class="musicControls"><button class="alt" onclick="prevMusic()">⏮</button><button class="play" id="musicPlayBtn" onclick="toggleMusic()">▶ Play</button><button class="alt" onclick="nextMusic()">⏭</button><button class="alt" onclick="stopMusic()">⏹</button></div>
+ <div class="musicVol"><span>🔊</span><input type="range" min="0" max="100" value="${Math.round((musicAudio.volume||1)*100)}" oninput="setMusicVolume(this.value)"></div></div>
+ <div id="musicList"></div>
+ <div class="row"><button class="alt" onclick="announceMusic()">💬 Room-e Gaan-er Nam Janau</button><button class="alt" onclick="clearMusic()">🗑 List Clear</button></div>
+ <p class="muted">Note: phone-er local file ekhon tomar phone-ei bajbe. Onno user-der shonano jabe na, karon file-ta server-e upload hoy na.</p></div>`);updateMusicUi()}
+function addMusicFiles(input){const files=[...(input.files||[])].filter(f=>String(f.type||'').startsWith('audio/')||/\.(mp3|m4a|aac|ogg|wav|flac)$/i.test(f.name));if(!files.length)return;
+ const start=musicQueue.length;files.forEach(f=>musicQueue.push({name:f.name.replace(/\.[^.]+$/,''),url:URL.createObjectURL(f),size:f.size}));
+ if(musicIndex<0||!musicAudio||musicAudio.paused)playMusic(start);else updateMusicUi();input.value=''}
+function playMusic(i){if(!musicQueue.length)return;musicIndex=((i%musicQueue.length)+musicQueue.length)%musicQueue.length;const a=ensureMusicAudio(),item=musicQueue[musicIndex];
+ if(a.dataset.url!==item.url){a.src=item.url;a.dataset.url=item.url;a.load()}a.play().catch(()=>{});updateMusicUi()}
+function toggleMusic(){if(!musicQueue.length)return;const a=ensureMusicAudio();if(musicIndex<0)return playMusic(0);if(a.paused)a.play().catch(()=>{});else a.pause();updateMusicUi()}
+function nextMusic(){if(musicQueue.length)playMusic(musicIndex+1)}
+function prevMusic(){if(musicQueue.length)playMusic(musicIndex-1)}
+function stopMusic(){const a=ensureMusicAudio();a.pause();try{a.currentTime=0}catch(e){}updateMusicUi()}
+function seekMusic(v){const a=ensureMusicAudio();if(isFinite(a.duration)&&a.duration>0)a.currentTime=a.duration*Number(v)/1000;updateMusicUi()}
+function setMusicVolume(v){ensureMusicAudio().volume=Math.max(0,Math.min(1,Number(v)/100))}
+function removeMusic(i){const item=musicQueue[i];if(!item)return;const wasCurrent=i===musicIndex;if(wasCurrent)stopMusic();try{URL.revokeObjectURL(item.url)}catch(e){}
+ musicQueue.splice(i,1);if(i<musicIndex)musicIndex--;if(wasCurrent)musicIndex=-1;if(musicAudio&&wasCurrent){musicAudio.removeAttribute('src');delete musicAudio.dataset.url;musicAudio.load()}updateMusicUi()}
+function clearMusic(){stopMusic();musicQueue.forEach(x=>{try{URL.revokeObjectURL(x.url)}catch(e){}});musicQueue=[];musicIndex=-1;if(musicAudio){musicAudio.removeAttribute('src');delete musicAudio.dataset.url;musicAudio.load()}updateMusicUi()}
+function announceMusic(){const item=musicQueue[musicIndex];if(item&&room)roomSay('🎵 Now playing: '+item.name)}
+function updateMusicUi(){const a=musicAudio,item=musicQueue[musicIndex];const name=document.getElementById('musicNowName');if(name)name.textContent=item?item.name:'Kono gaan select hoy ni';
+ const btn=document.getElementById('musicPlayBtn');if(btn)btn.textContent=a&&!a.paused?'⏸ Pause':'▶ Play';
+ const cur=document.getElementById('musicCur'),dur=document.getElementById('musicDur'),seek=document.getElementById('musicSeek');
+ if(cur)cur.textContent=musicTime(a?a.currentTime:0);if(dur)dur.textContent=musicTime(a?a.duration:0);
+ if(seek&&a&&isFinite(a.duration)&&a.duration>0&&document.activeElement!==seek)seek.value=Math.round(a.currentTime/a.duration*1000);
+ const list=document.getElementById('musicList');if(list)list.innerHTML=musicQueue.length?musicQueue.map((x,i)=>`<div class="musicItem ${i===musicIndex?'on':''}"><span>${i===musicIndex&&a&&!a.paused?'🎶':'🎵'}</span><div class="grow"><b>${esc(x.name)}</b><small>${(x.size/1048576).toFixed(1)} MB</small></div><button onclick="playMusic(${i})">▶</button><button class="alt" onclick="removeMusic(${i})">✕</button></div>`).join(''):'<p class="muted">Ekhono kono gaan add hoy ni.</p>'}
 function effectsPreview(){openModal(`<h3>✨ Effects Preview</h3><p class="muted">Coin chara effect dekho.</p>
  <button class="gold" onclick="showEffect('rocket')">🚀 Rocket Launch Preview</button>
  <button class="purple" onclick="showEffect('svip')">👑 SVIP Entry</button>
  <button onclick="showEffect('gift')">🎁 Gift Show</button>
  <button class="alt" onclick="showEffect('bag')">🧧 Lucky Bag</button>`)}
-function showEffect(kind){closeModal();if(kind==='rocket'){queueRocketLaunch({tier:5,preview:true,roomName:room?room.name:'SH-Group',roomId:room?room.id:null});return}const e=document.getElementById('effect');
+function showEffect(kind){closeModal();if(kind==='rocket'){queueRocketLaunch({tier:5,preview:true,roomName:room?room.name:'SH-Group',roomId:room?room.id:null,roomDisplayId:room?roomDisplayId(room):'',roomCover:(room&&typeof rocketRoomCover==='function')?rocketRoomCover(room,null):''});return}const e=document.getElementById('effect');
  const data={svip:['🦌👑','SVIP ENTRY',esc(me.name)+' joined the room'],gift:['🚗💎','GIFT SHOW',esc(me.name)+' gift pathiyeche'],bag:['🧧','LUCKY BAG','Tap kore coin jito!']}[kind];
  e.innerHTML=`<div class="coinrain">${Array.from({length:24},(_,i)=>`<span style="left:${i*4.2}%;animation-delay:${(i%7)*.3}s">🪙</span>`).join('')}</div><div class="big">${data[0]}</div><h1>${data[1]}</h1><p>${data[2]}</p><p class="muted" style="color:#ccc">Bondho korte tap koro</p>`;
  e.style.display='block';setTimeout(()=>e.style.display='none',4500)}
@@ -2373,64 +2580,167 @@ function addRocketGift(amount,rid,giftId,gv){amount=Number(amount)||0;if(!amount
  saveExtra();if(room&&String(room.id)===String(rid))renderRocket();
  crossed.forEach(x=>launchRocket(x.tier,rid,gv,x.cycle,x.threshold));
  return crossed}
-let rocketLaunchQueue=[],rocketLaunchBusy=false;
-function queueRocketLaunch(item){rocketLaunchQueue.push(item);if(rocketLaunchBusy)return;rocketLaunchBusy=true;
+let rocketLaunchQueue=[],rocketLaunchBusy=false,rocketOverlayTimer=null,rocketClaimPillTimer=null,bannerTimer=null,bannerTick=null;
+const ROCKET_GO_SECONDS=9,ROCKET_CLAIM_WINDOW_MS=90000;
+function rocketReceiverLimit(){const n=Number(extra.rocketReceivers)||40;return Math.max(30,Math.min(40,n))}
+/* Age ashle beshi: 1st 170K, tarpor komte komte 40th porjonto. */
+function rocketClaimAmount(rank){rank=Math.max(1,Number(rank)||1);
+ const top=[170000,150000,130000,110000,100000,90000,80000,70000,60000,50000];
+ if(rank<=top.length)return top[rank-1];
+ return Math.max(10000,50000-(rank-10)*1300)}
+function activeRocketClaim(rid){if(rid==null)return null;const now=Date.now();
+ return (rocketRoomState(rid).claims||[]).filter(c=>!c.claimed&&now-(c.at||0)<ROCKET_CLAIM_WINDOW_MS)
+  .sort((a,b)=>(b.tier||0)-(a.tier||0)||(b.at||0)-(a.at||0))[0]||null}
+function renderRocketClaimPill(){const el=document.getElementById('rocketClaimPill');if(!el)return;
+ const c=room?activeRocketClaim(room.id):null;
+ if(!c){el.style.display='none';if(rocketClaimPillTimer){clearInterval(rocketClaimPillTimer);rocketClaimPillTimer=null}return}
+ const left=Math.max(0,Math.ceil((ROCKET_CLAIM_WINDOW_MS-(Date.now()-c.at))/1000));
+ el.textContent='🪙 Rocket Lv.'+c.tier+' Claim · First '+rocketReceiverLimit()+' · '+left+'s';
+ el.style.display='block';
+ if(!rocketClaimPillTimer)rocketClaimPillTimer=setInterval(renderRocketClaimPill,1000)}
+function queueRocketLaunch(item){
+ /* Ekbare ekta animation-i cholbe, ekadhik tier hole boro tai dekhabe.
+    Queue jome app crash/lag hobe na. */
+ if(item.preview&&rocketLaunchBusy)return;
+ const pending=rocketLaunchQueue[0];
+ if(pending&&!item.preview){if((item.tier||0)>(pending.tier||0))rocketLaunchQueue[0]=item;return}
+ rocketLaunchQueue=[item];if(rocketLaunchBusy)return;rocketLaunchBusy=true;
  const next=()=>{const x=rocketLaunchQueue.shift();if(!x){rocketLaunchBusy=false;return}
   if(document.querySelector('.giftOverlay')){rocketLaunchQueue.unshift(x);setTimeout(next,450);return}
-  showRocketLaunch(x);setTimeout(next,5450)};
- setTimeout(next,350)}
+  showRocketLaunch(x);setTimeout(next,x.preview?4200:9200)};
+ setTimeout(next,250)}
 function showRocketLaunch(x){const tier=Math.max(1,Math.min(5,Number(x.tier)||1));
- const burstN=44+tier*12,burst=Array.from({length:burstN},(_,i)=>{const a=(i/burstN)*Math.PI*2+(i%5)*.13,d=24+(i%9)*7+tier*2;
-  return `<span style="--x:${Math.cos(a)*d}vw;--y:${Math.sin(a)*d*.72}vh;--r:${(i*47)%360}deg;animation-delay:${1.28+(i%8)*.045}s">${i%9===0?'💎':i%7===0?'⭐':'🪙'}</span>`}).join('');
- const rain=Array.from({length:36+tier*10},(_,i)=>`<span style="left:${(i*1.93)%98}%;animation-delay:${1.15+(i%13)*.16}s">${i%11===0?'💎':'🪙'}</span>`).join('');
- const stars=Array.from({length:42},(_,i)=>`<span class="rocketStar" style="left:${(i*23)%100}%;top:${(i*37)%88}%;font-size:${13+(i%4)*7}px;animation-delay:${(i%9)*.14}s">${i%5===0?'⭐':'✨'}</span>`).join('');
+ /* Shudhu oi room-e thaklei full animation. Room chhere gele overlay nai. */
+ if(!x.preview&&(!room||String(room.id)!==String(x.roomId)))return;
+ document.querySelectorAll('.rocketOverlay').forEach(e=>e.remove());
+ if(rocketOverlayTimer)clearTimeout(rocketOverlayTimer);
+ const burstN=16+tier*4,burst=Array.from({length:burstN},(_,i)=>{const a=(i/burstN)*Math.PI*2+(i%5)*.13,d=20+(i%7)*6+tier*2;
+  return `<span style="--x:${Math.cos(a)*d}vw;--y:${Math.sin(a)*d*.72}vh;--r:${(i*47)%360}deg;animation-delay:${1.1+(i%6)*.05}s">${i%9===0?'💎':i%7===0?'⭐':'🪙'}</span>`}).join('');
+ const rain=Array.from({length:14+tier*4},(_,i)=>`<span style="left:${(i*2.7)%98}%;animation-delay:${1+(i%9)*.18}s">${i%11===0?'💎':'🪙'}</span>`).join('');
+ const stars=Array.from({length:16},(_,i)=>`<span class="rocketStar" style="left:${(i*29)%100}%;top:${(i*41)%82}%;font-size:${12+(i%3)*6}px;animation-delay:${(i%7)*.14}s">${i%5===0?'⭐':'✨'}</span>`).join('');
  const d=document.createElement('div');d.className='rocketOverlay lv'+tier;
  d.innerHTML=`<div class="rocketRays"></div>${stars}<div class="rocketCoinRain">${rain}</div><div class="rocketCoinBurst">${burst}</div>
  <div class="rocketShipWrap"><div class="rocketFlame"></div><div class="rocketShip">🚀</div><div class="rocketSmoke">💨</div></div>
- <div class="rocketLaunchBanner">🚀 ROCKET Lv.${tier} ${['ORANGE','PINK','PURPLE','BLUE','GOLD'][tier-1]} LAUNCH!<small>${esc(x.roomName||'SH-Group')}${x.roomDisplayId?' · ID '+esc(x.roomDisplayId):''}${x.threshold?' · 🎁 '+fmt(x.threshold)+' gift coins':''}</small><small>${x.preview?'Effects Preview · Coin Rain!':'🪙 Coin Rain! First '+(extra.rocketReceivers||30)+' users can claim from Rocket panel'}</small></div>`;
- document.body.appendChild(d);try{navigator.vibrate&&navigator.vibrate([120,60,180,60,240])}catch(e){}
- setTimeout(()=>d.remove(),5400)}
+ <div class="rocketLaunchBanner">🚀 ROCKET Lv.${tier} ${['ORANGE','PINK','PURPLE','BLUE','GOLD'][tier-1]} LAUNCH!<div class="rocketLaunchRoom"><div class="rocketLaunchCover" ${x.roomCover?`style="background-image:url(${esc(x.roomCover)})"`:''}>${x.roomCover?'':'🎙️'}</div><span><small>🇧🇩 ${esc(x.roomName||'SH-Group')}</small><small>${x.roomDisplayId?'Room ID: '+esc(x.roomDisplayId):''}${x.threshold?' · 🎁 '+fmt(x.threshold)+' gift coins':''}</small></span></div><small>${x.preview?'Effects Preview · Coin Rain!':'🪙 First '+rocketReceiverLimit()+' claim · Highest 170K, age ashle beshi'}</small></div>
+ ${x.preview?'':`<button class="rocketClaimBtn" onclick="claimRocket('${x.claimKey||''}')">🪙 Claim Coin Rain</button>`}`;
+ document.body.appendChild(d);try{navigator.vibrate&&navigator.vibrate(160)}catch(e){}
+ rocketOverlayTimer=setTimeout(()=>{d.remove();renderRocketClaimPill()},x.preview?4000:ROCKET_GO_SECONDS*1000)}
+/* Banner-er room photo: age room cover photo, na thakle owner-er DP,
+   tao na thakle mic icon. Cover data prottek gift-e pathano hoy na
+   (boro), __SH_ROOM__ snapshot theke banner nije ene bosay. */
+function rocketRoomCover(targetRoom,gv){
+ if(gv&&gv.roomCover)return gv.roomCover;
+ const cv=targetRoom?roomCoverOf(targetRoom):'';if(cv)return cv;
+ const oid=(targetRoom&&targetRoom.owner_id!=null)?targetRoom.owner_id:(gv&&gv.roomOwnerId);
+ if(oid!=null&&typeof avatarOf==='function'){const av=avatarOf(oid,profiles[oid]);if(av)return av}
+ return ''}
+function rocketBannerHtml(tier,roomName,roomDisplay,cover,secs){
+ return `<div class="rocketGoBanner" onclick="bannerGo()" title="Go click kore ei room-e jao"><div class="rocketGoCover" ${cover?`style="background-image:url(${esc(cover)})"`:''}>${cover?'':'🎙️'}</div><div class="rocketGoInfo"><b>🚀 Rocket Lv.${tier} Launch!</b><small class="rocketGoRoom">🇧🇩 ${esc(roomName||'SH-Group')}</small><small>${roomDisplay?'Room ID: '+esc(roomDisplay)+' · ':''}First ${rocketReceiverLimit()} claim · Highest 170K · <b id="rocketGoCount">${secs}s</b></small></div></div>`}
+/* Room list-e na thakle ba cover na ele server theke room + cover
+   ene banner-e bosiye dey, banner tokhono thakle-i. */
+async function refreshRocketBanner(rid,tier,retry){
+ if(!db)return;
+ try{
+  let target=(allRooms||[]).find(r=>String(r.id)===String(rid));
+  if(!target){const q=await db.from('rooms').select('*').eq('id',rid).maybeSingle();
+   if(q&&q.data){target=q.data;if(!(allRooms||[]).some(r=>String(r.id)===String(rid)))allRooms.push(target)}}
+  if(!target)return;
+  await fetchRoomCovers([target],true);
+  let cover=rocketRoomCover(target,null);
+  if(!cover&&target.owner_id!=null&&typeof fetchProfiles==='function'){
+   await fetchProfiles([target.owner_id],true);cover=rocketRoomCover(target,null)}
+  if(String(bannerRoom)!==String(rid)||!bannerMeta||bannerMeta.tier!==tier)return;
+  const b=document.getElementById('globalBanner');
+  if(!b||b.style.display==='none')return;
+  const secs=Math.max(0,Math.ceil((bannerUntil-Date.now())/1000));if(!secs)return;
+  document.getElementById('bannerText').innerHTML=
+   rocketBannerHtml(tier,target.name||bannerMeta.roomName,roomDisplayId(target),cover,secs);
+  if(!cover&&!retry&&secs>2)setTimeout(()=>refreshRocketBanner(rid,tier,true),900);
+ }catch(e){}}
 function launchRocket(tier,rid,gv,cycle,threshold){
  const targetRoom=(room&&String(room.id)===String(rid))?room:(allRooms||[]).find(r=>String(r.id)===String(rid));
  const roomName=(gv&&gv.roomName)||(targetRoom&&targetRoom.name)||'SH-Group';
- const roomDisplay=targetRoom?roomDisplayId(targetRoom):'';
+ const roomDisplay=(gv&&gv.roomDisplayId)||(targetRoom?roomDisplayId(targetRoom):'');
+ const roomCover=rocketRoomCover(targetRoom,gv);
  const st=rocketRoomState(rid),key=String(rid)+'-'+(Number(cycle)||0)+'-'+tier;
- if(!st.claims.some(c=>c.key===key)){
-  st.claims.push({key,tier,at:Date.now(),claimed:false,amount:50000*tier});
-  st.claims=st.claims.slice(-30);saveExtra()}
+ let claim=(st.claims||[]).find(c=>c.key===key);
+ if(!claim){
+  claim={key,tier,at:Date.now(),claimed:false,amount:170000};
+  st.claims.push(claim);st.claims=st.claims.slice(-30);saveExtra()}
  if(room&&String(room.id)===String(rid)){
-  queueRocketLaunch({tier,roomId:rid,roomName,roomDisplayId:roomDisplay,threshold});
+  /* Full rocket shudhu ei room-ei, 9 second. */
+  queueRocketLaunch({tier,roomId:rid,roomName,roomDisplayId:roomDisplay,roomCover,threshold,claimKey:key});
+  renderRocketClaimPill();
  }else if(extra.rocketBanner!==false){
-  showBanner(`🚀 Rocket Lv.${tier} launch! Room: ${esc(roomName)}${roomDisplay?' ID '+roomDisplay:''} · 🪙 Coin Rain!`,rid)}
+  /* Onno room/home-e full animation na, shudhu upore chhoto banner,
+     Go click kore oi room-e asha jabe, 9 second thakbe. */
+  /* Sob user upore vasbe: room cover photo + name + Room ID + Go.
+     Go (ba photo/name) click korlei oi room-e chole jabe. */
+  showBanner(rocketBannerHtml(tier,roomName,roomDisplay,roomCover,ROCKET_GO_SECONDS),rid,ROCKET_GO_SECONDS,{tier,roomName});
+  if(!targetRoom||!roomCover||!roomDisplay)refreshRocketBanner(rid,tier)}
  if(room&&String(room.id)===String(rid))renderRocket()}
 function rocketPanel(){const rid=room?room.id:null,info=rocketProgressInfo(rid);
  const st=rid==null?{claims:[]}:rocketRoomState(rid),now=Date.now();
- const claims=(st.claims||[]).filter(c=>!c.claimed&&now-(c.at||0)<15*60*1000);
+ const claims=(st.claims||[]).filter(c=>!c.claimed&&now-(c.at||0)<ROCKET_CLAIM_WINDOW_MS);
  openModal(`<h3>🚀 Rocket</h3>
  <p>🎁 Gift progress: <b>${fmt(info.progress)}</b> / <b>${fmt(info.next)}</b> coins</p>
  <p class="muted">Only gift coins fill this rocket. Game coins and Lucky Bag do not count. Next launch: <b>Lv.${info.nextTier}</b> · ${fmt(info.remaining)} gift coins left${info.cycle?' · Cycle '+(info.cycle+1):''}</p>
  ${info.tiers.map((t,i)=>`<div class="menurow">🚀 Lv.${i+1}<em>${fmt(t)} gift coins ${info.progress>=t?'✅':i+1===info.nextTier?'⬅️ Next':''}</em></div>`).join('')}
- <p class="muted">When a tier fills, the rocket launches with coin rain. First ${extra.rocketReceivers||30} users can claim the share.</p>
- ${claims.length?claims.map(c=>`<button class="gold" onclick="claimRocket('${c.key}')">🪙 Claim Lv.${c.tier} Coin Rain · ${fmt(c.amount||50000*c.tier)}</button>`).join(''):'<p class="muted">No coin rain to claim now. Send gifts in this room to launch the rocket.</p>'}
+ <p class="muted">Rocket launches only in this room for 9 seconds. Other places get a small top banner with Go for 9 seconds. First ${rocketReceiverLimit()} people in the room who claim get coins: 1st 170K, then 150K, 130K, 110K, 100K, 90K, 80K and less for later arrivals.</p>
+ ${claims.length?claims.map(c=>`<button class="gold" onclick="claimRocket('${c.key}')">🪙 Claim Lv.${c.tier} Coin Rain · First ${rocketReceiverLimit()} · Up to 170K · ${Math.max(0,Math.ceil((ROCKET_CLAIM_WINDOW_MS-(now-c.at))/1000))}s left</button>`).join(''):'<p class="muted">No coin rain to claim now. Send gifts in this room to launch the rocket.</p>'}
  <button class="alt" onclick="showEffect('rocket')">🚀 Effects Preview</button>`)}
+const rocketClaiming=new Set();
 async function claimRocket(key){if(!room)return toast('Age room-e dhuko');
  const st=rocketRoomState(room.id),now=Date.now();
- const claim=key?(st.claims||[]).find(c=>c.key===key&&!c.claimed)
-  :(st.claims||[]).find(c=>!c.claimed&&now-(c.at||0)<15*60*1000);
+ const claim=key?(st.claims||[]).find(c=>c.key===key&&!c.claimed):activeRocketClaim(room.id);
  if(!claim)return toast('No rocket coin rain to claim. Gift coins diye rocket launch koro.');
- if(now-(claim.at||0)>=15*60*1000){claim.claimed=true;saveExtra();return toast('Ei rocket coin rain-er somoy sesh hoye geche.')}
- claim.claimed=true;saveExtra();const win=Number(claim.amount)||50000*claim.tier;
- await earn(win);rocketPanel();toast('🚀 Rocket Lv.'+claim.tier+' share pele '+fmt(win)+' coins!')}
-let bannerRoom=null;
-function showBanner(text,rid){bannerRoom=rid;document.getElementById('bannerText').innerHTML=text;document.getElementById('globalBanner').style.display='flex';
- setTimeout(hideBanner,12000)}
-function hideBanner(){document.getElementById('globalBanner').style.display='none'}
-function bannerGo(){hideBanner();if(bannerRoom)enterRoom(bannerRoom)}
+ if(now-(claim.at||0)>=ROCKET_CLAIM_WINDOW_MS){claim.claimed=true;saveExtra();renderRocketClaimPill();return toast('Ei rocket coin rain-er somoy sesh hoye geche.')}
+ if(rocketClaiming.has(claim.key))return;rocketClaiming.add(claim.key);
+ try{
+  let rank=1;
+  if(db&&me){
+   /* Server-e claim-er order-i rank: age click, age rank, beshi coin.
+      Ekjon ek launch-e ekbar-i pabe, 40 jon-er beshi keu pabe na. */
+   const ins=await db.from('messages').insert({room_id:room.id,profile_id:me.id,name:'__SH_ROCKET_CLAIM__',text:JSON.stringify({key:claim.key,roomId:room.id,tier:claim.tier,launchAt:claim.at,claimAt:Date.now(),name:me.name})});
+   if(ins&&ins.error)throw ins.error;
+   const q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_ROCKET_CLAIM__').eq('room_id',room.id).ilike('text','%'+claim.key+'%').order('id',{ascending:true}).limit(200);
+   if(q&&q.error)throw q.error;
+   const seen=new Set(),order=[];
+   (q.data||[]).forEach(m=>{try{const v=JSON.parse(m.text);
+    if(v&&v.key===claim.key&&!seen.has(String(m.profile_id))){seen.add(String(m.profile_id));order.push(String(m.profile_id))}}catch(e){}});
+   rank=order.indexOf(String(me.id))+1;
+   if(!rank)throw new Error('claim order paoa jay ni');
+  }
+  claim.claimed=true;claim.rank=rank;saveExtra();renderRocketClaimPill();
+  if(rank>rocketReceiverLimit()){toast('Rocket coin rain sesh: first '+rocketReceiverLimit()+' jon peye geche.');return}
+  const win=rocketClaimAmount(rank);claim.amount=win;saveExtra();
+  await earn(win);toast('🚀 Rocket Lv.'+claim.tier+' · '+rank+' number claim · '+fmt(win)+' coins pele!');
+  const modal=document.getElementById('modal');
+  if(modal&&modal.style.display!=='none'&&document.getElementById('sheet').innerHTML.includes('🚀 Rocket'))rocketPanel();
+ }catch(e){toast('Claim ekhon holo na, abar Claim button-e click koro.')}
+ finally{rocketClaiming.delete(claim.key);renderRocketClaimPill()}}
+let bannerRoom=null,bannerMeta=null,bannerUntil=0;
+function showBanner(text,rid,seconds,meta){bannerRoom=rid;bannerMeta=meta||null;
+ const secs=Number(seconds)||12;bannerUntil=Date.now()+secs*1000;
+ const b=document.getElementById('globalBanner');document.getElementById('bannerText').innerHTML=text;b.style.display='flex';
+ b.classList.toggle('rocketGo',!!meta);
+ if(meta)b.style.setProperty('--rc',['#ff7a00','#ff2e7e','#7b2ff7','#00b0ff','#f5b301'][(Number(meta.tier)||1)-1]||'#ff7a00');
+ if(bannerTimer)clearTimeout(bannerTimer);if(bannerTick)clearInterval(bannerTick);
+ bannerTick=setInterval(()=>{const el=document.getElementById('rocketGoCount');
+  if(el)el.textContent=Math.max(0,Math.ceil((bannerUntil-Date.now())/1000))+'s'},250);
+ bannerTimer=setTimeout(hideBanner,secs*1000)}
+function hideBanner(){const b=document.getElementById('globalBanner');b.style.display='none';b.classList.remove('rocketGo');bannerMeta=null;bannerUntil=0;
+ if(bannerTimer){clearTimeout(bannerTimer);bannerTimer=null}
+ if(bannerTick){clearInterval(bannerTick);bannerTick=null}}
+async function bannerGo(){const rid=bannerRoom;hideBanner();if(!rid)return;
+ await enterRoom(rid);renderRocketClaimPill();
+ if(room&&String(room.id)===String(rid)&&activeRocketClaim(rid))
+  toast('🪙 Rocket claim button-e click koro, age click korle beshi coin!')}
 </script>
 <script>
 // ===== Coins / Gifts / Lucky Bag =====
 function openModal(html){if(String(html).includes('gameSheet')){const _t=document.getElementById('toast');if(_t)_t.style.display='none';clearTimeout(toastTimer)}document.getElementById('sheet').innerHTML=html+'<button class="alt" onclick="closeModal()">Close</button>';document.getElementById('modal').style.display='flex';const homeHeader=document.getElementById('homeHeader');if(homeHeader)homeHeader.style.display='none'}
-function closeModal(){if(typeof contribModalTab!=='undefined')contribModalTab=null;const _sh=document.getElementById('sheet');if(_sh)delete _sh.dataset.contrib;if(typeof clearGameTimer==='function')clearGameTimer();document.getElementById('modal').style.display='none';const homeHeader=document.getElementById('homeHeader');if(homeHeader)homeHeader.style.display=document.body.classList.contains('page-home')&&!document.body.classList.contains('login-mode')?'':'none'}
+function closeModal(){if(typeof contribModalTab!=='undefined')contribModalTab=null;const _sh=document.getElementById('sheet');if(_sh){delete _sh.dataset.contrib;delete _sh.dataset.fam}if(typeof clearGameTimer==='function')clearGameTimer();document.getElementById('modal').style.display='none';const homeHeader=document.getElementById('homeHeader');if(homeHeader)homeHeader.style.display=document.body.classList.contains('page-home')&&!document.body.classList.contains('login-mode')?'':'none'}
 async function spend(amount){if(me.coins<amount){toast('Coin kom ache. Wallet theke recharge koro.');if(typeof openWallet==='function')openWallet('coins');return false}
  me.coins-=amount;saveMe();syncCoins();toast('−🪙 '+fmt(amount));return true}
 function gameDayStamp(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
@@ -2540,7 +2850,7 @@ async function sendGift(i){const g=giftItems()[i];const total=g[2]*giftQty;
  if(!await spend(total))return;
  const giftId='gift'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
  const gv={giftId,icon:g[0],name:g[1],price:g[2],qty:giftQty,total,diamonds:total,
-  to:rec.name,toId:rec.id,sender:me.name,senderId:me.id,senderAvatar:extra.avatar||'',roomId:room?room.id:null,roomName:room?room.name:'',at:Date.now()};
+  to:rec.name,toId:rec.id,sender:me.name,senderId:me.id,senderAvatar:extra.avatar||'',roomId:room?room.id:null,roomName:room?room.name:'',roomDisplayId:room?roomDisplayId(room):'',roomOwnerId:room?room.owner_id:null,at:Date.now()};
  addContrib(total,g[1],{giftId,roomId:gv.roomId,name:me.name,avatar:extra.avatar||'',senderId:me.id,toId:rec.id,at:gv.at});
  extra.giftRecord.push({gift:g[1],icon:g[0],to:rec.name,toId:rec.id,qty:giftQty,total,at:gv.at});saveExtra();
  closeModal();showGiftAnimation(g,giftQty,rec.name,me.name);
@@ -3485,17 +3795,248 @@ function openInvite(){openModal(`<div class="event"><h3>✉️ Invite Friends</h
  <button class="alt" onclick="extra.inviteCount++;saveExtra();earn(300000);openInvite()">Test: Friend Join Reward</button>`)}
 function openMedal(){openModal('<h3>🏅 Medal</h3><div class="grid">'+extra.medals.concat(['🎖️','🌟']).map(m=>`<div class="tile"><span>${m}</span>Medal</div>`).join('')+'</div>')}
 function openLevel(){openModal(`<h3>📈 Level</h3><h1>Lv.${extra.level}</h1><div class="progress" style="background:#eee"><i style="width:${(extra.level%10)*10}%"></i></div><p class="muted">Room e kotha, gift ar game khelle level barbe.</p>`)}
-async function openRanking(tab='gift'){let rows='';
+async function openRanking(tab='gift'){if(tab==='family')return openFamilyRanking();let rows='';
  if(db){const {data}=await db.from('profiles').select('*').order('coins',{ascending:false}).limit(10);await fetchProfiles((data||[]).map(p=>p.id));
  rows=(data||[]).map((p,i)=>{const pp=profiles[p.id]||p;return `<div class="listrow"><b>${i+1}.</b>${avatarHtml(pp.name,avatarOf(p.id,pp),44)}<div class="grow"><b>${svipName(pp.name,p.id)}</b>${svipBadge(p.id)}<div class="muted">ID ${100000+Number(p.id)}</div></div><b>🪙 ${fmt(p.coins)}</b></div>`}).join('')}
  openModal(`<h3>🏆 Ranking</h3><div class="tabs">${[['gift','Gift Star'],['family','Family'],['friend','Friend Star']].map(t=>`<button class="${tab===t[0]?'on':''}" onclick="openRanking('${t[0]}')">${t[1]}</button>`).join('')}</div>
  <div class="event">👑 TOP 1 Poster<br><b>${esc(me.name)}</b></div>${rows||'<p>Ranking ekhono nai.</p>'}`)}
-function openFamily(){openModal(`<h3>👨‍👩‍👧 Family</h3>
- <div class="event"><b>🔴 Family Honor · This Week</b><p>TOP1-5 ranking, gift diye family upore uthao.</p></div>
- <p>${extra.family?'Tumar family: <b>'+esc(extra.family)+'</b> · Family ID 1200001':'Ekhono family te nai.'}</p>
- <input id="famName" placeholder="Family name">
- <button onclick="extra.family=document.getElementById('famName').value.trim();saveExtra();openFamily();toast('Family save hoyeche')">Family Join / Create</button>
- <h4>Members</h4><div class="menurow">👑 ${esc(me.name)}<em>Leader</em></div><div class="menurow">⭐ Co-Leader<em>—</em></div>`)}
+// ===== Family system: create/logo/members/join/leader/co-leader/notification/support =====
+// Server sync: __SH_FAMILY__ event diye (follow/profile-er motoi), sob phone-e ek-i family dekhabe.
+let famState={families:{},loaded:false},famFetching=false,famFetchAt=0,famLogoDraft='',famQuery='',famConfirm={};
+function famMembers(f){return Object.values((f&&f.members)||{})}
+function famMemberCount(f){return famMembers(f).length}
+function famSupportTotal(f){return ((f&&f.support)||[]).reduce((s,x)=>s+Number(x.coins||0),0)}
+function famWeekKey(t){const d=new Date(t||Date.now());const jan=new Date(d.getFullYear(),0,1);const wk=Math.ceil((((d-jan)/86400000)+jan.getDay()+1)/7);return d.getFullYear()+'-W'+wk}
+function famWeekSupport(f){const wk=famWeekKey();return ((f&&f.support)||[]).filter(x=>x.week===wk).reduce((s,x)=>s+Number(x.coins||0),0)}
+function famLevel(f){const pts=famSupportTotal(f)/100000+famMemberCount(f)*2;return Math.max(1,Math.min(30,1+Math.floor(pts/10)))}
+function famWeekLevel(f){const s=famWeekSupport(f);const th=[100000,500000,1000000,5000000,10000000,25000000,50000000,100000000];let lv=0;th.forEach((t,i)=>{if(s>=t)lv=i+1});return lv}
+function famAllSorted(){return Object.values(famState.families).filter(f=>!f.disbanded).sort((a,b)=>(famSupportTotal(b)+famMemberCount(b)*100000)-(famSupportTotal(a)+famMemberCount(a)*100000))}
+function famRank(f){const i=famAllSorted().findIndex(x=>x.id===f.id);return i<0?99:i+1}
+function myFamily(){if(!me)return null;return Object.values(famState.families).find(f=>!f.disbanded&&f.members&&f.members[me.id])||null}
+function familyOfUser(pid){return Object.values(famState.families).find(f=>!f.disbanded&&f.members&&f.members[pid])||null}
+function famRole(f,pid){if(!f||!f.members[pid])return '';if(String(f.leaderId)===String(pid))return 'Leader';return f.members[pid].role==='co'?'Co-Leader':'Member'}
+function famSortedMembers(f){return famMembers(f).sort((a,b)=>{const r=x=>String(f.leaderId)===String(x.id)?0:(x.role==='co'?1:2);return r(a)-r(b)||Number(a.joinedAt||0)-Number(b.joinedAt||0)})}
+function famTransferLeader(f){const rest=famSortedMembers(f);if(rest.length){f.leaderId=rest[0].id;f.leaderName=rest[0].name;rest[0].role='leader'}else f.disbanded=true}
+function famRemoveUserEverywhere(uid,exceptFamId){Object.values(famState.families).forEach(f=>{if(f.id!==exceptFamId&&f.members&&f.members[uid]){delete f.members[uid];if(String(f.leaderId)===String(uid))famTransferLeader(f)}})}
+function applyFamEvent(ev){if(!ev||!ev.type||!ev.famId)return false;const F=famState.families;let f=F[ev.famId];
+ if(ev.type==='create'){if(f)return false;
+  F[ev.famId]={id:ev.famId,displayId:ev.displayId||'',name:ev.name||'Family',logo:ev.logo||'',notice:ev.notice||'',leaderId:ev.leaderId,leaderName:ev.leaderName||'',createdAt:ev.at||Date.now(),members:{},support:[],bonusClaimed:{},disbanded:false};
+  f=F[ev.famId];famRemoveUserEverywhere(ev.leaderId,ev.famId);
+  f.members[ev.leaderId]={id:ev.leaderId,name:ev.leaderName||'',role:'leader',joinedAt:ev.at||Date.now()};return true}
+ if(!f||f.disbanded)return false;
+ if(ev.type==='join'){if(f.members[ev.userId])return false;famRemoveUserEverywhere(ev.userId,ev.famId);
+  f.members[ev.userId]={id:ev.userId,name:ev.userName||'',role:'member',joinedAt:ev.at||Date.now()};return true}
+ if(ev.type==='leave'){if(!f.members[ev.userId])return false;delete f.members[ev.userId];
+  if(String(f.leaderId)===String(ev.userId))famTransferLeader(f);return true}
+ if(ev.type==='kick'){if(String(ev.by)!==String(f.leaderId)||String(ev.userId)===String(f.leaderId)||!f.members[ev.userId])return false;delete f.members[ev.userId];return true}
+ if(ev.type==='role'){if(String(ev.by)!==String(f.leaderId)||!f.members[ev.userId]||String(ev.userId)===String(f.leaderId))return false;
+  f.members[ev.userId].role=ev.role==='co'?'co':'member';return true}
+ if(ev.type==='update'){const isLeader=String(ev.by)===String(f.leaderId);const isCo=!!(f.members[ev.by]&&f.members[ev.by].role==='co');
+  if(!isLeader&&!isCo)return false;
+  if(ev.name&&isLeader)f.name=ev.name;if(ev.logo!==undefined&&isLeader)f.logo=ev.logo;if(ev.notice!==undefined)f.notice=ev.notice;return true}
+ if(ev.type==='support'){if(!f.members[ev.userId])return false;if((f.support||[]).some(x=>x.sid===ev.sid))return false;
+  f.support.push({sid:ev.sid,userId:ev.userId,userName:ev.userName||'',coins:Number(ev.coins||0),week:ev.week||famWeekKey(ev.at),at:ev.at||Date.now()});return true}
+ if(ev.type==='bonus'){if(String(ev.by)!==String(f.leaderId))return false;f.bonusClaimed=f.bonusClaimed||{};
+  if(f.bonusClaimed[ev.week])return false;f.bonusClaimed[ev.week]=Number(ev.coins||0);return true}
+ if(ev.type==='disband'){if(String(ev.by)!==String(f.leaderId))return false;f.disbanded=true;f.members={};return true}
+ return false}
+async function publishFamilyEvent(ev){applyFamEvent(ev);famAfterChange();
+ if(!db||!me)return false;
+ try{const rid=await rechargeRoomId();if(!rid)throw new Error('no room');
+  const r=await db.from('messages').insert({room_id:rid,profile_id:me.id,name:'__SH_FAMILY__',text:JSON.stringify(ev)});
+  if(r.error)throw r.error;return true}
+ catch(e){extra.familyPending=Array.isArray(extra.familyPending)?extra.familyPending:[];extra.familyPending.push(ev);saveExtra();return false}}
+async function syncFamily(force){if(!db||!me||famFetching)return false;
+ if(!force&&Date.now()-famFetchAt<10000)return false;famFetching=true;famFetchAt=Date.now();
+ try{const q=await db.from('messages').select('id,text').eq('name','__SH_FAMILY__').order('id',{ascending:false}).limit(1000);
+  const rows=(q.data||[]).slice().reverse();
+  famState.families={};rows.forEach(m=>{try{applyFamEvent(JSON.parse(m.text))}catch(e){}});
+  famState.loaded=true;
+  const pend=Array.isArray(extra.familyPending)?extra.familyPending.slice():[];extra.familyPending=[];
+  for(const ev of pend){applyFamEvent(ev);
+   try{const rid=await rechargeRoomId();const r=await db.from('messages').insert({room_id:rid,profile_id:me.id,name:'__SH_FAMILY__',text:JSON.stringify(ev)});
+    if(r.error)extra.familyPending.push(ev)}catch(e){extra.familyPending.push(ev)}}
+  famAfterChange();
+ }catch(e){}finally{famFetching=false}
+ return true}
+function famAfterChange(){const mf=myFamily();extra.family=mf?mf.name:'';extra.familyId=mf?mf.id:'';saveExtra();
+ const ids=new Set();Object.values(famState.families).forEach(f=>famMembers(f).forEach(m=>ids.add(Number(m.id))));
+ if(ids.size)fetchProfiles([...ids]).then(ch=>{if(ch)famRerender()});
+ renderMe();if(typeof renderHomeShortcuts==='function')renderHomeShortcuts();famRerender()}
+function famRerender(){const sh=document.getElementById('sheet');
+ if(sh&&document.getElementById('modal').style.display!=='none'&&sh.dataset.fam)openFamily(sh.dataset.fam,true)}
+function famMemberName(m){const p=profiles[m.id];return (p&&p.name)||m.name||'SH User'}
+function famCrestHtml(f){return `<div class="famCrestWrap"><div class="famCrest"><div class="famCrestIn">${f.logo?`<img src="${f.logo}" alt="">`:esc((f.name||'F')[0].toUpperCase())}</div></div><span class="famLvBadge">Lv.${famLevel(f)}</span></div>`}
+function famLogoHtml(f,cls){return `<div class="${cls||'famListLogo'}">${f.logo?`<img src="${f.logo}" alt="">`:esc((f.name||'F')[0].toUpperCase())}</div>`}
+function famRolePill(f,m){const r=famRole(f,m.id);return `<span class="famRole ${r==='Leader'?'leader':r==='Co-Leader'?'co':''}">${r==='Leader'?'👑 Leader':r==='Co-Leader'?'👤 Co-Leader':'Member'}</span>`}
+function famHeadHtml(f,title,backView){return `<div class="famHead">
+ <div class="famTopBar"><button class="famIconBtn" onclick="${backView?`openFamily('${backView}')`:'closeModal()'}">‹</button><b>${esc(title)}</b>
+ <span><button class="famIconBtn" style="font-size:19px" onclick="famInvite()">⤴</button><button class="famIconBtn" onclick="openFamily('menu')">•••</button></span></div>
+ ${famCrestHtml(f)}
+ <div><span class="famNameRibbon">◆ ${esc(f.name)}</span></div>
+ <div class="famPills"><span class="famPill" onclick="copyText('${esc(String(f.displayId||''))}')">Family ID:${esc(String(f.displayId||'—'))}</span>
+ <span class="famPill" onclick="openRanking('family')">🏆 No.${famRank(f)>99?'99+':famRank(f)} ›</span></div></div>`}
+function famMineHtml(f){const mem=famSortedMembers(f);const wk=famWeekKey();
+ const bonus=Math.floor(famWeekSupport(f)*0.01);const claimed=!!(f.bonusClaimed&&f.bonusClaimed[wk]);
+ const isLeader=String(f.leaderId)===String(me.id);
+ const leaderM=f.members[f.leaderId]||{id:f.leaderId,name:f.leaderName};
+ return famHeadHtml(f,'My Family','')+
+ `<div class="famSec"><div class="famSecHead" onclick="openFamily('members')"><b>Family Member&nbsp; <span class="cnt">${mem.length}</span>/1800</b><span class="arr">›</span></div>
+  <div class="famMemGrid">${mem.slice(0,4).map(m=>`<div onclick="openUserProfile(${Number(m.id)})" style="cursor:pointer">${avatarHtml(famMemberName(m),avatarOf(m.id,profiles[m.id]),62)}<div class="famMemName">${svipName(famMemberName(m),m.id)}</div>${famRolePill(f,m)}</div>`).join('')}</div></div>
+ <div class="famSec"><div class="famSecHead" onclick="openFamily('notice')"><b>Family Notification</b><span class="arr">›</span></div>
+  <div class="famNoticeText">🔊 ${esc(f.notice||'Family te sobai ke welcome! Ek sathe adda, gift ar game hobe.')}</div>
+  <div class="famLeaderFloat">${avatarHtml(famMemberName(leaderM),avatarOf(leaderM.id,profiles[leaderM.id]),58)}<br><span class="bars">▂▄▆</span></div></div>
+ <div class="famSec"><div class="famSupport"><div style="flex:1"><b>Family Support</b>
+   <div class="wk">This week level <span class="famWeekLv">LV${famWeekLevel(f)}</span> · 🪙 ${fmt(famWeekSupport(f))}</div>
+   <div class="wk">Mot support 🪙 ${fmt(famSupportTotal(f))}</div></div>
+  <div class="famBonusBox"><small>Total Bonus</small><b>🪙 ${fmt(bonus)}</b>
+   ${isLeader?`<button class="famSmallBtn" style="background:#fff;color:#e65100;margin-top:6px!important" onclick="famClaimBonus()">${claimed?'Claimed ✓':'Claim'}</button>`:''}</div></div>
+  <div class="famBtnRow"><button onclick="famSupport()">❤️ Support · 🪙 10K</button><button class="alt" onclick="famInvite()">✉️ Invite</button></div>
+  <p class="muted" style="font-size:12.5px">Support dile family level barbe. Week-er support-er 1% bonus Leader claim korte parbe.</p></div>
+ <div class="famSec"><div class="famBtnRow"><button class="alt" onclick="openFamily('home')">🔍 Onno Family</button>
+  <button class="alt" style="color:#d32f2f" onclick="leaveFamily(this)">🚪 Leave Family</button></div></div>`}
+function famListRowsHtml(){const q=famQuery.trim().toLowerCase();const mf=myFamily();
+ const list=famAllSorted().filter(f=>!q||f.name.toLowerCase().includes(q)||String(f.displayId||'').includes(q));
+ if(!list.length)return `<div class="famEmpty">Ekhono kono family nai.<br>Niche theke nijer family create koro, bondhura Join click korei join korte parbe.</div>`;
+ return list.map(f=>{const joined=mf&&mf.id===f.id;return `<div class="famListRow">${famLogoHtml(f)}
+  <div style="flex:1;min-width:0"><b>${esc(f.name)}</b> <span class="famRole leader">Lv.${famLevel(f)}</span>
+  <div class="muted" style="font-size:12.5px">👑 ${esc(f.leaderName||'Leader')} · 👥 ${famMemberCount(f)}/1800 · ID ${esc(String(f.displayId||''))}</div></div>
+  <button class="famJoinBtn ${joined?'joined':''}" onclick="${joined?`openFamily('mine')`:`joinFamily('${f.id}',this)`}">${joined?'Joined ✓':'Join'}</button></div>`}).join('')}
+function famHomeHtml(){const mf=myFamily();
+ return `<div class="famHead"><div class="famTopBar"><button class="famIconBtn" onclick="closeModal()">‹</button><b>Family</b><span style="width:38px"></span></div>
+  <div style="position:relative;z-index:2;margin-top:10px;font-size:15px;opacity:.95">👨‍👩‍👧 Family create koro, bondhuder join koraw</div></div>
+ ${mf?`<div class="famSec"><div class="famListRow" style="border:0">${famLogoHtml(mf)}
+   <div style="flex:1;min-width:0"><b>${esc(mf.name)}</b> <span class="famRole leader">Lv.${famLevel(mf)}</span>
+   <div class="muted" style="font-size:12.5px">Tumar family · 👥 ${famMemberCount(mf)}/1800</div></div>
+   <button class="famJoinBtn" onclick="openFamily('mine')">Open ›</button></div></div>`:''}
+ <div class="famSec"><div class="famSecHead"><b>➕ Create Family</b></div>
+  <div class="famLogoPick"><div class="famLogoPrev" id="famLogoPrev">${famLogoDraft?`<img src="${famLogoDraft}" alt="">`:'👑'}</div>
+   <div><label class="famUploadBtn">🖼️ Family Logo<input type="file" accept="image/*" onchange="onFamilyLogo(this)"></label>
+   <div class="muted" style="font-size:12.5px;margin-top:6px">Gallery theke logo dao, na dile 👑 crest thakbe.</div></div></div>
+  <input id="famCreateName" maxlength="24" placeholder="Family name (jemon: Freedom)">
+  <input id="famCreateNotice" maxlength="140" placeholder="Family notification (optional)">
+  <button onclick="createFamily(this)">👑 Create Family</button></div>
+ <div class="famSec"><div class="famSecHead"><b>🏆 Family List</b><span class="arr" onclick="syncFamily(true)">↻</span></div>
+  <input placeholder="🔍 Family name / ID diye search" value="${esc(famQuery)}" oninput="famQuery=this.value;document.getElementById('famListBox').innerHTML=famListRowsHtml()">
+  <div id="famListBox">${famListRowsHtml()}</div></div>`}
+function famMembersHtml(f){const mem=famSortedMembers(f);const isLeader=String(f.leaderId)===String(me.id);
+ return famHeadHtml(f,'Family Member','mine')+
+ `<div class="famSec"><div class="famSecHead"><b>Family Member&nbsp; <span class="cnt">${mem.length}</span>/1800</b></div>
+ ${mem.map(m=>{const r=famRole(f,m.id);return `<div class="famMemRow">
+   <span onclick="openUserProfile(${Number(m.id)})" style="cursor:pointer">${avatarHtml(famMemberName(m),avatarOf(m.id,profiles[m.id]),50)}</span>
+   <div style="flex:1;min-width:0"><b>${svipName(famMemberName(m),m.id)}</b>${svipBadge(m.id)}
+   <div class="muted" style="font-size:12.5px">ID ${100000+Number(m.id)}</div>${famRolePill(f,m)}</div>
+   ${isLeader&&String(m.id)!==String(me.id)?`<button class="famSmallBtn alt" onclick="famSetRole(${Number(m.id)},'${r==='Co-Leader'?'member':'co'}')">${r==='Co-Leader'?'Co-Leader Bad':'Co-Leader Koro'}</button>
+   <button class="famSmallBtn alt" style="color:#d32f2f" onclick="famKick(${Number(m.id)},this)">Kick</button>`:''}
+  </div>`}).join('')}
+ <div class="famBtnRow"><button onclick="famInvite()">✉️ Invite Bondhu</button></div></div>`}
+function famNoticeHtml(f){const canEdit=String(f.leaderId)===String(me.id)||(f.members[me.id]&&f.members[me.id].role==='co');
+ return famHeadHtml(f,'Family Notification','mine')+
+ `<div class="famSec"><div class="famSecHead"><b>Family Notification</b></div>
+  <div class="famNoticeText" style="padding-right:0">🔊 ${esc(f.notice||'Family te sobai ke welcome!')}</div>
+  ${canEdit?`<textarea id="famNoticeText" maxlength="140" rows="3" placeholder="Notun notification lekho">${esc(f.notice||'')}</textarea>
+  <button onclick="saveFamilyNotice()">💾 Notification Save</button>`:'<p class="muted">Notification Leader / Co-Leader bodlate parbe.</p>'}</div>`}
+function famEditHtml(f){return famHeadHtml(f,'Edit Family','mine')+
+ `<div class="famSec"><div class="famLogoPick"><div class="famLogoPrev" id="famLogoPrev">${(famLogoDraft||f.logo)?`<img src="${famLogoDraft||f.logo}" alt="">`:esc((f.name||'F')[0].toUpperCase())}</div>
+   <div><label class="famUploadBtn">🖼️ Logo Bodlao<input type="file" accept="image/*" onchange="onFamilyLogo(this)"></label></div></div>
+  <label>Family name</label><input id="famEditName" maxlength="24" value="${esc(f.name)}">
+  <label>Family notification</label><input id="famEditNotice" maxlength="140" value="${esc(f.notice||'')}">
+  <button onclick="saveFamilyEdit()">💾 Save</button>
+  <button class="alt" style="color:#d32f2f;margin-top:16px" onclick="disbandFamily(this)">🗑️ Family Disband (sob member ber hoye jabe)</button></div>`}
+function famMenuHtml(f){const isLeader=String(f.leaderId)===String(me.id);
+ return famHeadHtml(f,'My Family','mine')+
+ `<div class="famSec">
+  ${isLeader?`<button onclick="famLogoDraft='';openFamily('edit')">✏️ Edit Family (name/logo/notification)</button>`:''}
+  <button class="alt" onclick="openFamily('members')">👥 Family Member (${famMemberCount(f)})</button>
+  <button class="alt" onclick="openFamily('notice')">🔊 Family Notification</button>
+  <button class="alt" onclick="famInvite()">✉️ Invite Link Copy</button>
+  <button class="alt" onclick="openFamily('home')">🔍 Onno Family Dekho</button>
+  <button class="alt" style="color:#d32f2f" onclick="leaveFamily(this)">🚪 Leave Family</button></div>`}
+function openFamily(view,fromSync){if(!me)return;
+ if(!fromSync)syncFamily(false);
+ const mf=myFamily();
+ if(!view)view=mf?'mine':'home';
+ if(['mine','members','notice','edit','menu'].includes(view)&&!mf)view='home';
+ famConfirm={};
+ let html='';
+ if(view==='mine')html=famMineHtml(mf);
+ else if(view==='members')html=famMembersHtml(mf);
+ else if(view==='notice')html=famNoticeHtml(mf);
+ else if(view==='edit')html=famEditHtml(mf);
+ else if(view==='menu')html=famMenuHtml(mf);
+ else html=famHomeHtml();
+ openModal(`<div class="famPage">${html}</div>`);
+ const sh=document.getElementById('sheet');if(sh)sh.dataset.fam=view}
+function onFamilyLogo(input){const file=input.files&&input.files[0];if(!file)return;
+ const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const sc=Math.min(1,256/Math.max(im.width,im.height));
+  const c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);
+  c.getContext('2d').drawImage(im,0,0,c.width,c.height);famLogoDraft=c.toDataURL('image/jpeg',.85);
+  const prev=document.getElementById('famLogoPrev');if(prev)prev.innerHTML=`<img src="${famLogoDraft}" alt="">`};
+  im.onerror=()=>toast('Photo pora jay ni, onno photo dao');im.src=r.result};r.readAsDataURL(file)}
+async function createFamily(btn){const name=(document.getElementById('famCreateName')||{}).value?.trim()||'';
+ const notice=(document.getElementById('famCreateNotice')||{}).value?.trim()||'';
+ if(name.length<2)return toast('Family name kompokkhe 2 okkhor dao');
+ const mf=myFamily();
+ if(mf&&!famConfirm.create){famConfirm.create=true;if(btn)btn.textContent='⚠️ Ager family chere notun create korba? Abar chap dao';
+  return toast('Tumi ekhon "'+mf.name+'" family te acho. Abar chap dile ber hoye notun family hobe.')}
+ const famId='F'+me.id+'-'+Date.now().toString(36);
+ const displayId=120000000+(Date.now()%89999999);
+ await publishFamilyEvent({type:'create',famId:famId,displayId:displayId,name:name,logo:famLogoDraft||'',notice:notice,leaderId:me.id,leaderName:me.name,at:Date.now()});
+ famLogoDraft='';toast('👑 Family create hoyeche: '+name);openFamily('mine',true)}
+async function joinFamily(famId,btn){const f=famState.families[famId];if(!f)return toast('Family pawa jay ni, refresh koro');
+ if(famMemberCount(f)>=1800)return toast('Family full hoye geche (1800/1800)');
+ const mf=myFamily();
+ if(mf&&mf.id!==famId&&!famConfirm['join'+famId]){famConfirm['join'+famId]=true;if(btn)btn.textContent='Sure?';
+  return toast('Tumi "'+mf.name+'" family te acho. Abar Join chap dile oi family chere etay join hoba.')}
+ await publishFamilyEvent({type:'join',famId:famId,userId:me.id,userName:me.name,at:Date.now()});
+ toast('✅ '+f.name+' family te join korecho');openFamily('mine',true)}
+async function leaveFamily(btn){const mf=myFamily();if(!mf)return;
+ if(!famConfirm.leave){famConfirm.leave=true;if(btn)btn.textContent='⚠️ Sure? Abar chap dao';return toast('Family charte chaile abar chap dao')}
+ await publishFamilyEvent({type:'leave',famId:mf.id,userId:me.id,at:Date.now()});
+ toast('Family chere diyecho');openFamily('home',true)}
+async function disbandFamily(btn){const mf=myFamily();if(!mf||String(mf.leaderId)!==String(me.id))return;
+ if(!famConfirm.disband){famConfirm.disband=true;if(btn)btn.textContent='⚠️ Sure? Sob member ber hoye jabe, abar chap dao';return}
+ await publishFamilyEvent({type:'disband',famId:mf.id,by:me.id,at:Date.now()});
+ toast('Family disband hoyeche');openFamily('home',true)}
+async function famSetRole(uid,role){const mf=myFamily();if(!mf)return;
+ await publishFamilyEvent({type:'role',famId:mf.id,userId:uid,role:role,by:me.id,at:Date.now()});
+ toast(role==='co'?'⭐ Co-Leader banano hoyeche':'Co-Leader bad deya hoyeche');openFamily('members',true)}
+async function famKick(uid,btn){const mf=myFamily();if(!mf)return;
+ if(!famConfirm['kick'+uid]){famConfirm['kick'+uid]=true;if(btn)btn.textContent='Sure?';return toast('Kick korte abar chap dao')}
+ await publishFamilyEvent({type:'kick',famId:mf.id,userId:uid,by:me.id,at:Date.now()});
+ toast('Member kick kora hoyeche');openFamily('members',true)}
+async function saveFamilyNotice(){const mf=myFamily();if(!mf)return;
+ const notice=(document.getElementById('famNoticeText')||{}).value?.trim()||'';
+ await publishFamilyEvent({type:'update',famId:mf.id,notice:notice,by:me.id,at:Date.now()});
+ toast('🔊 Notification save hoyeche');openFamily('mine',true)}
+async function saveFamilyEdit(){const mf=myFamily();if(!mf)return;
+ const name=(document.getElementById('famEditName')||{}).value?.trim()||mf.name;
+ const notice=(document.getElementById('famEditNotice')||{}).value?.trim()||'';
+ const ev={type:'update',famId:mf.id,name:name,notice:notice,by:me.id,at:Date.now()};
+ if(famLogoDraft)ev.logo=famLogoDraft;
+ await publishFamilyEvent(ev);famLogoDraft='';
+ toast('✅ Family save hoyeche');openFamily('mine',true)}
+async function famSupport(){const mf=myFamily();if(!mf)return;
+ if(!await spend(10000))return;
+ await publishFamilyEvent({type:'support',famId:mf.id,sid:'S'+me.id+'-'+Date.now(),userId:me.id,userName:me.name,coins:10000,week:famWeekKey(),at:Date.now()});
+ toast('❤️ Family support diyecho 🪙 10K');openFamily('mine',true)}
+async function famClaimBonus(){const mf=myFamily();if(!mf||String(mf.leaderId)!==String(me.id))return;
+ const wk=famWeekKey();const bonus=Math.floor(famWeekSupport(mf)*0.01);
+ if(mf.bonusClaimed&&mf.bonusClaimed[wk])return toast('Ei week-er bonus already claim kora hoyeche');
+ if(bonus<=0)return toast('Bonus nai. Member-ra Support dile week-er 1% bonus hobe.');
+ await publishFamilyEvent({type:'bonus',famId:mf.id,week:wk,coins:bonus,by:me.id,at:Date.now()});
+ await earn(bonus);toast('🏆 Family bonus pele 🪙 '+fmt(bonus));openFamily('mine',true)}
+function famInvite(){const mf=myFamily();if(!mf)return toast('Age family create/join koro');
+ copyText('👨‍👩‍👧 Amar family "'+mf.name+'" (Family ID: '+mf.displayId+') te join koro!\nSH-Group Voice Chat Rooms app khule Family > search kore Join chap dao.\nApp: https://shk-squad-official.github.io/sh-group/');
+ toast('✉️ Invite link copy hoyeche')}
+async function openFamilyRanking(){syncFamily(false);
+ const list=famAllSorted();
+ const rows=list.map((f,i)=>`<div class="famListRow">${famLogoHtml(f)}
+  <div style="flex:1;min-width:0"><b>${i+1}. ${esc(f.name)}</b> <span class="famRole leader">Lv.${famLevel(f)}</span>
+  <div class="muted" style="font-size:12.5px">👑 ${esc(f.leaderName||'')} · 👥 ${famMemberCount(f)} · ❤️ 🪙 ${fmt(famSupportTotal(f))}</div></div>
+  <button class="famJoinBtn" onclick="openFamily()">Dekho ›</button></div>`).join('');
+ openModal(`<h3>🏆 Ranking</h3><div class="tabs">${[['gift','Gift Star'],['family','Family'],['friend','Friend Star']].map(t=>`<button class="${t[0]==='family'?'on':''}" onclick="openRanking('${t[0]}')">${t[1]}</button>`).join('')}</div>
+ <div class="event">🔴 Family Honor · This Week<br><b>Support diye family upore uthao</b></div>${rows||'<p class="muted">Ekhono kono family nai. Family create korlei ekhane dekhabe.</p>'}`)}
 function openCP(){openModal(`<div class="event"><h3>💞 CP / Friend</h3><p>CP Lv1-15 · Ring Gallery · Room Emoji · Profile · Broadcast · Frame & Theme</p></div>
  <p>${extra.cp?'CP: <b>'+esc(extra.cp)+'</b>':'Ekhono CP nai.'}</p>
  <input id="cpId" placeholder="Friend ID / Name">
@@ -4115,7 +4656,7 @@ setInterval(()=>{const ev=eventList().filter(e=>e.live!==false);if(!ev.length)re
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},4000);
-const SH_BUILD='2026-12-20-room-original-setup';
+const SH_BUILD='2026-12-20-rocket-banner-cover-go';
 try{const _qs=new URLSearchParams(location.search);
  if(!_qs.has('code')&&!location.hash.includes('access_token')){
   // GitHub Pages 10 minute cache rakhe: app bondho kore khulleo purono
