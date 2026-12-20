@@ -2634,6 +2634,19 @@ html.sh-smooth .slotTrack,html.sh-lite .slotTrack{transition-duration:.45s!impor
 .svipgold{background-image:linear-gradient(90deg,#b8860b,#ffbf00,#ffe082,#ff8f00,#ffd54f,#b8860b)!important;animation:none!important;font-weight:1000;filter:drop-shadow(0 1px 2px rgba(0,0,0,.65)) drop-shadow(0 0 6px rgba(255,191,0,.55))}
 #roomView .seat small .svipname,#roomView .seat small .normalname{display:inline-block;max-width:78px;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom;white-space:nowrap}
 .seat .seatsvip{display:none!important}
+<style id="sh195">
+/* 195 mute badge + locked seat + seat sheet (screenshot style) */
+.seat .locktag{display:none!important}
+.seat .avatarwrap{position:relative!important}
+.seat .muteBadge{position:absolute;right:-3px;bottom:-3px;z-index:7;width:19px;height:19px;border-radius:50%;background:#00bfa5;border:2px solid rgba(255,255,255,.92);box-shadow:0 2px 7px rgba(0,0,0,.5);display:grid;place-items:center;pointer-events:none;box-sizing:border-box}
+.seat.host .muteBadge{width:22px;height:22px;right:-2px;bottom:-2px}
+.seat .muteBadge svg{width:11px;height:11px;display:block}
+.seat.host .muteBadge svg{width:13px;height:13px}
+.seat.lockedseat .avatar{color:#cfd8dc!important}
+.seat .lockCentre{width:25px;height:25px;display:block;margin:auto;filter:drop-shadow(0 1px 3px rgba(0,0,0,.55))}
+.seat.host .lockCentre{width:30px;height:30px}
+#seatSheet .ssRow{padding:17px 12px;font-size:16.5px}
+#seatSheet .ssCancel{color:#9a9a9a;border-top:8px solid #f2f2f2}
 </style></head><body class="login-mode page-home">
 <noscript><div style="max-width:560px;margin:40px auto;padding:20px;font-family:system-ui,sans-serif;text-align:center"><h1>SH-Group Voice Chat Rooms</h1><p>Free live voice party chat app — create your own room, voice chat with friends, send gifts, play games and build a family.</p><p>Please turn on JavaScript to run the app. Devoloper By Shakib.</p></div></noscript>
 
@@ -3651,7 +3664,7 @@ let lastSeatHtml='',lastSeatSig='';function renderSeats(){if(typeof updateMagicB
  for(let i=0;i<=total;i++){const dispNo=i;const s=seats.find(x=>Number(x.seat_no)===i),p=s?profiles[s.profile_id]:null;
  const locked=(extra.lockedSeats[room.id]||[]).includes(i),c=palettes[i%palettes.length];const isMeSeat=!!(s&&me&&String(s.profile_id)===String(me.id));const _rawSkin=s?(isMeSeat?(extra.micSkin||''):((profileSnaps[s.profile_id]&&'micSkin' in profileSnaps[s.profile_id])?(profileSnaps[s.profile_id].micSkin||''):((p&&'micSkin' in p)?(p.micSkin||''):''))):'';const seatSkin=_rawSkin==='fire'?'':_rawSkin;const skinCls=s?(seatSkin?' mic-skin-'+seatSkin+(isMeSeat?' my-mic-skin':''):' no-mic-skin'):'';
  const seatStyle=`--seat-a:${c[0]};--seat-b:${c[1]};--seat-c:${c[2]};--seat-glow:${c[3]};--lvl:0`;
- h+=`<div class="seat ${i===0?'host':''} ${s?'occupied'+skinCls:'empty'} ${locked?'lockedseat':''} ${s&&s.muted?'mutedseat':''}" style="${seatStyle}" id="seat-${s?s.profile_id:''}" onclick="tapSeat(${dispNo})" onpointerdown="seatPressStart(event,${dispNo})" onpointerup="seatPressEnd()" onpointerleave="seatPressEnd()" onpointercancel="seatPressEnd()" oncontextmenu="return seatContextMenu(event,${dispNo})">${locked?'<span class="locktag">🔒</span>':''}<div class="avatarwrap"><span class="soundwaves"><i></i><i></i><i></i></span><span class="soundbars"><b></b><b></b><b></b><b></b><b></b></span><span class="soundfloat">♪</span><span class="liveEmojiSlot" data-live-emoji="${s?s.profile_id:''}">${s?liveEmojiHtml(s.profile_id):''}</span><div class="avatar ${s&&avatarOf(s.profile_id,p)?'hasphoto':''}">${s&&avatarOf(s.profile_id,p)?`<img class="seatDp" src="${String(avatarOf(s.profile_id,p)).replace(/"/g,'&quot;')}" alt="" onerror="this.remove()">`:s?esc((p?.name||'?')[0].toUpperCase()):(locked?'🔒':'<svg class="micglass" viewBox="0 0 24 24" aria-hidden="true"><path class="micbody" d="M12 2.8a3.2 3.2 0 0 1 3.2 3.2v5a3.2 3.2 0 0 1-6.4 0V6A3.2 3.2 0 0 1 12 2.8z"/><circle class="micdot" cx="12" cy="7" r="1"/><circle class="micdot" cx="12" cy="10" r="1"/><path class="micline" d="M5.4 11.2a6.6 6.6 0 0 0 13.2 0M12 17.8V21M8.6 21h6.8"/></svg>')}</div></div><small>${s?svipName(p?.name||('ID '+s.profile_id),s.profile_id)+(s.muted?' 🔇':'')+(room&&String(s.profile_id)===String(room.owner_id)?' 👑':''):(i===0?'Host':'No.'+dispNo)}</small></div>`}
+ h+=`<div class="seat ${i===0?'host':''} ${s?'occupied'+skinCls:'empty'} ${locked?'lockedseat':''} ${s&&s.muted?'mutedseat':''}" style="${seatStyle}" id="seat-${s?s.profile_id:''}" onclick="tapSeat(${dispNo})" onpointerdown="seatPressStart(event,${dispNo})" onpointerup="seatPressEnd()" onpointerleave="seatPressEnd()" onpointercancel="seatPressEnd()" oncontextmenu="return seatContextMenu(event,${dispNo})"><div class="avatarwrap"><span class="soundwaves"><i></i><i></i><i></i></span><span class="soundbars"><b></b><b></b><b></b><b></b><b></b></span><span class="soundfloat">♪</span><span class="liveEmojiSlot" data-live-emoji="${s?s.profile_id:''}">${s?liveEmojiHtml(s.profile_id):''}</span><div class="avatar ${s&&avatarOf(s.profile_id,p)?'hasphoto':''}">${s&&avatarOf(s.profile_id,p)?`<img class="seatDp" src="${String(avatarOf(s.profile_id,p)).replace(/"/g,'&quot;')}" alt="" onerror="this.remove()">`:s?esc((p?.name||'?')[0].toUpperCase()):(locked?'<svg class="lockCentre" viewBox="0 0 24 24" aria-hidden="true"><path fill="#d7dde3" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9zm3 4a2 2 0 0 1 1 3.73V19a1 1 0 1 1-2 0v-1.27A2 2 0 0 1 12 14z"/></svg>':'<svg class="micglass" viewBox="0 0 24 24" aria-hidden="true"><path class="micbody" d="M12 2.8a3.2 3.2 0 0 1 3.2 3.2v5a3.2 3.2 0 0 1-6.4 0V6A3.2 3.2 0 0 1 12 2.8z"/><circle class="micdot" cx="12" cy="7" r="1"/><circle class="micdot" cx="12" cy="10" r="1"/><path class="micline" d="M5.4 11.2a6.6 6.6 0 0 0 13.2 0M12 17.8V21M8.6 21h6.8"/></svg>')}</div>${s&&s.muted?'<span class="muteBadge" title="Muted"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zm7 8h-2a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z"/><path stroke="#fff" stroke-width="2.4" stroke-linecap="round" d="M4 4l16 16"/></svg></span>':''}</div><small>${s?svipName(p?.name||('ID '+s.profile_id),s.profile_id)+(room&&String(s.profile_id)===String(room.owner_id)?' 👑':''):(i===0?'Host':'No.'+dispNo)}</small></div>`}
  const box=document.getElementById('seats');if(h===lastSeatHtml&&box.children.length)return;lastSeatHtml=h;box.innerHTML=h;
  seats.forEach(x=>{if(Number(speakingLevels[x.profile_id]||0)>0.08)setSpeaking(x.profile_id,speakingLevels[x.profile_id])})}
 let seatMoveBusy=false,seatPressTimer=null,seatLongPressNo=null,seatLongPressAt=0;
@@ -3679,6 +3692,7 @@ async function tapSeat(no){no=Number(no);if(seatLongPressNo===no&&Date.now()-sea
  const s=seats.find(x=>Number(x.seat_no)===no);
  if(s){seatProfile(s);return}
  if(no===0&&!isOwner()){seatNotice('Host seat is for the room owner.');return}
+ if(no>=1&&isRoomAdmin()){if(seatMenuBypass===no)seatMenuBypass=null;else{openSeatSheet(no);return}}
  const locked=(extra.lockedSeats[room.id]||[]).includes(no);
  if(locked&&!isRoomAdmin()){seatNotice('Seat No.'+no+' is locked.');return}
  if(locked&&isRoomAdmin()){if(!await appConfirm('Seat is locked. Unlock it and sit there?'))return;extra.lockedSeats[room.id]=extra.lockedSeats[room.id].filter(x=>x!==no);saveExtra();if(typeof publishSeatLocks==='function')publishSeatLocks()}
@@ -3747,7 +3761,7 @@ function seatMenuOnMic(no){closeSeatSheet();let target=no;
  if(seatLocks().includes(Number(target)))setSeatLocks(seatLocks().filter(n=>n!==Number(target)));
  seatMenuBypass=Number(target);tapSeat(Number(target))}
 function seatMenuInvite(no){closeSeatSheet();if(!room)return;const link=location.origin+location.pathname;const t='SH-Group Room: '+room.name+'\nRoom ID: '+(roomDisplayId(room))+(no!=null?'\nSeat No.'+no+' is open — come on mic!':'\nCome on mic and chat together~')+'\n'+link;
- if(navigator.share)navigator.share({title:'SH-Group',text:t,url:link}).catch(()=>{});else copyText(t)}
+ if(navigator.share)navigator.share({title:'SH-Group',text:t,url:link}).catch(()=>copyText(t));else copyText(t)}
 function seatMenuLock(no){closeSeatSheet();if(!isRoomAdmin())return;let target=no;
  if(target==null){const locks=seatLocks();target=emptySeatNos().find(n=>!locks.includes(n));if(target==null)target=locks[0];if(target==null)return}
  const locks=seatLocks();setSeatLocks(locks.includes(Number(target))?locks.filter(n=>n!==Number(target)):[...locks,Number(target)])}
@@ -3755,8 +3769,11 @@ function seatMenuLockAll(){closeSeatSheet();if(!isRoomAdmin())return;const empty
  if(empty.length&&empty.every(n=>locks.includes(n)))setSeatLocks(locks.filter(n=>!empty.includes(n)));else setSeatLocks([...locks,...empty])}
 async function seatMenuMute(){closeSeatSheet();if(!isRoomAdmin()||!room)return;const others=(seats||[]).filter(x=>String(x.profile_id)!==String(room.owner_id));if(!others.length)return;
  const mute=!others.every(x=>x.muted);
- if(db){for(const st of others){if(!!st.muted!==mute){try{await db.from('seats').update({muted:mute}).eq('room_id',room.id).eq('profile_id',st.profile_id)}catch(e){}}}}
- else others.forEach(st=>st.muted=mute);
+ const needMute=others.filter(x=>!!x.muted!==mute);
+ others.forEach(st=>st.muted=mute);
+ if(mySeat&&others.some(x=>String(x.profile_id)===String(me.id))){muted=mute;muteSyncUntil=Date.now()+4000;applyMuteState();updateVoiceButtons()}
+ renderSeats();
+ if(db){for(const st of needMute){if(true){try{await db.from('seats').update({muted:mute}).eq('room_id',room.id).eq('profile_id',st.profile_id)}catch(e){}}}}
  refreshSeats()}
 
 /* MAGICBALL-START */
@@ -8215,7 +8232,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-20-name-white-svip-gold';
+const SH_BUILD='2026-12-20-mute-badge-seat-sheet-lock';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
