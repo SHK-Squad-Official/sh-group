@@ -1940,6 +1940,16 @@ html.sh-lite *{backdrop-filter:none!important;-webkit-backdrop-filter:none!impor
 html.sh-lite .card,html.sh-lite .listrow,html.sh-lite .sheet,html.sh-lite .glass{box-shadow:0 2px 8px #0002!important}
 html.sh-lite .seat.speaking .avatar{box-shadow:0 0 0 4px #00ffcc88!important}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* Effect overlay kokhono atke thakbe na: JS timer background/weak
+   phone-e throttle holeo CSS nijei somoy moto fade kore dibe. */
+@keyframes shFxLife{0%,82%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+.giftOverlay{animation:shFxLife 5.2s linear forwards!important}
+.rocketOverlay{animation:shFxLife 10.2s linear forwards!important}
+.entryOverlay{animation:shFxLife 5.6s linear forwards!important}
+#effect{animation:shFxLife 5.6s linear forwards}
+/* Lite phone-e boro ghurni rays halka: spin bondho, particle kom */
+html.sh-lite .giftRays,html.sh-lite .rocketRays{animation:none!important;width:110vmax;height:110vmax;opacity:.5}
+html.sh-lite .giftParticle:nth-child(even),html.sh-lite .entrySpark:nth-child(even){display:none}
 </style>
 <script>/* Lite mode detect: kom RAM/core ba data-saver hole heavy effect off */
 try{var _dm=navigator.deviceMemory||8,_hc=navigator.hardwareConcurrency||8,_sd=navigator.connection&&navigator.connection.saveData;
@@ -3147,7 +3157,7 @@ function showEffect(kind,preview){
  closeModal();if(kind==='rocket'){queueRocketLaunch({tier:5,preview:true,roomName:room?room.name:'SH-Group',roomId:room?room.id:null,roomDisplayId:room?roomDisplayId(room):'',roomCover:(room&&typeof rocketRoomCover==='function')?rocketRoomCover(room,null):''});return}const e=document.getElementById('effect');
  const data={svip:['🦌👑','SVIP ENTRY',esc(me.name)+' joined the room'],gift:['🚗💎','GIFT SHOW',esc(me.name)+' sent gift'],bag:['🧧','LUCKY BAG','Tap and win coins!']}[kind];
  e.innerHTML=`<div class="coinrain">${Array.from({length:24},(_,i)=>`<span style="left:${i*4.2}%;animation-delay:${(i%7)*.3}s">🪙</span>`).join('')}</div><div class="big">${data[0]}</div><h1>${data[1]}</h1><p>${data[2]}</p><p class="muted" style="color:#ccc">Tap to close</p>`;
- e.style.display='block';setTimeout(()=>e.style.display='none',4500)}
+ e.dataset.born=Date.now();e.style.display='block';setTimeout(()=>{e.style.display='none';e.innerHTML=''},4500)}
 // Contribution + Rocket
 function contribSenderName(c){const id=c&&c.senderId;const pr=id!=null?profiles[id]:null;const snap=id!=null&&typeof profileSnaps!=='undefined'?profileSnaps[id]:null;
  const nm=(me&&id!=null&&String(id)===String(me.id)&&me.name)||(pr&&pr.name)||(snap&&snap.name)||(c&&c.name&&String(c.name).trim()&&c.name!=='SH User'?c.name:'');
@@ -3386,7 +3396,7 @@ function showRocketLaunch(x){const tier=Math.max(1,Math.min(5,Number(x.tier)||1)
   return `<span style="--x:${Math.cos(a)*d}vw;--y:${Math.sin(a)*d*.72}vh;--r:${(i*47)%360}deg;animation-delay:${1.1+(i%6)*.05}s">${i%9===0?'💎':i%7===0?'⭐':'🪙'}</span>`}).join('');
  const rain=Array.from({length:14+tier*4},(_,i)=>`<span style="left:${(i*2.7)%98}%;animation-delay:${1+(i%9)*.18}s">${i%11===0?'💎':'🪙'}</span>`).join('');
  const stars=Array.from({length:16},(_,i)=>`<span class="rocketStar" style="left:${(i*29)%100}%;top:${(i*41)%82}%;font-size:${12+(i%3)*6}px;animation-delay:${(i%7)*.14}s">${i%5===0?'⭐':'✨'}</span>`).join('');
- const d=document.createElement('div');d.className='rocketOverlay lv'+tier;
+ const d=document.createElement('div');d.className='rocketOverlay lv'+tier;d.dataset.born=Date.now();
  d.innerHTML=`<div class="rocketRays"></div>${stars}<div class="rocketCoinRain">${rain}</div><div class="rocketCoinBurst">${burst}</div>
  <div class="rocketShipWrap"><div class="rocketFlame"></div><div class="rocketShip">🚀</div><div class="rocketSmoke">💨</div></div>
  <div class="rocketLaunchBanner">🚀 ROCKET Lv.${tier} ${['ORANGE','PINK','PURPLE','BLUE','GOLD'][tier-1]} LAUNCH!<div class="rocketLaunchRoom"><div class="rocketLaunchCover" ${x.roomCover?`style="background-image:url(${esc(x.roomCover)})"`:''}>${x.roomCover?'':'🎙️'}</div><span><small>🇧🇩 ${esc(x.roomName||'SH-Group')}</small><small>${x.roomDisplayId?'Room ID: '+esc(x.roomDisplayId):''}${x.threshold?' · 🎁 '+fmt(x.threshold)+' gift coins':''}</small></span></div><small>${x.preview?'Effects Preview · Coin Rain!':'🪙 First '+rocketReceiverLimit()+' claims · Highest 170K, earlier claim gets more'}</small></div>
@@ -3597,10 +3607,10 @@ function openGifts(tab){if(tab&&tab!==giftTab){giftTab=tab;giftSel=0}
  <div class="giftBottom"><span class="giftBal"><span class="coinIc">●</span>${Number(me.coins)||0}</span><button class="giftRecharge" onclick="openWallet('coins')">Recharge&gt;</button><span class="giftQty"><button onclick="giftQtyStep(-1)">−</button><b id="giftQtyVal">${giftQty}</b><button onclick="giftQtyStep(1)">+</button></span><button class="giftSend" onclick="sendGift(giftSel)">Send</button></div>
  </div>`)}
 let giftAnimQueue=[],giftAnimBusy=false;
-function showGiftAnimation(g,qty,to,sender){if(!roomEffectOn('gift'))return;giftAnimQueue.push({g,qty,to,sender:sender||me.name});if(giftAnimBusy)return;giftAnimBusy=true;
+function showGiftAnimation(g,qty,to,sender){if(!roomEffectOn('gift'))return;const _gi={g,qty,to,sender:sender||me.name};if(giftAnimQueue.length)giftAnimQueue=[_gi];else giftAnimQueue.push(_gi);if(giftAnimBusy)return;giftAnimBusy=true;
  const next=()=>{const x=giftAnimQueue.shift();if(!x){giftAnimBusy=false;return}
   const price=Number(x.g[2])||0,cls=/Car|Bike|Horse|Yacht|Deer|Unicorn|Lion|Tiger|Elephant|Leopard|Wolf/.test(x.g[1])?'drive':/Rocket|Dragon|Eagle|Bird|Butterfly|Galaxy|Planet|Star|Fireworks/.test(x.g[1])?'fly':'';
-  const d=document.createElement('div');d.className='giftOverlay';
+  const d=document.createElement('div');d.className='giftOverlay';d.dataset.born=Date.now();
   d.innerHTML='<div class="giftRays"></div>'+Array.from({length:34},(_,i)=>`<span class="giftParticle" style="left:${2+(i*2.9)%96}%;bottom:${4+(i%6)*5}%;animation-delay:${(i%9)*.22}s">${['✨','💖','⭐','🪙','💎','🎉'][i%6]}</span>`).join('')+`<div class="giftBig ${cls}">${x.g[0]}</div><div class="giftBanner">${esc(x.sender)} ➜ ${esc(x.to)}<small>${x.g[0]} ${esc(x.g[1])} x${x.qty} · 🪙 ${fmt(price*x.qty)} coins · 💎 ${fmt(price*x.qty)} diamonds</small></div>`;
   document.body.appendChild(d);try{navigator.vibrate&&navigator.vibrate([90,50,90])}catch(e){}
   setTimeout(()=>{d.remove();next()},price>=500000?4600:3900)};next()}
@@ -5152,7 +5162,7 @@ function useItem(n,force){const it=storeItem(n);extra.using=extra.using||{};
  if(it?.cat==='Mic Skin'){extra.micSkin=extra.using[n]?(n==='Free Fire Mic Skin'?'fire':extra.micSkin):'';syncMicSkinUsing()}saveExtra();if(it?.cat==='Theme'&&room){extra.roomTheme[room.id]=n;saveExtra();applyRoomTheme()}if(it?.cat==='Mic Skin'){if(room)applyRoomTheme();if(typeof publishMyProfile==='function')publishMyProfile(true)}
  if(it&&(it.cat==='Vehicle'||it.cat==='Entry'||it.cat==='Frame')&&extra.using[n])showEntryAnimation(it,true);renderMe();if(room)renderSeats();
  const _md=document.getElementById('modal');if(_md&&_md.style.display!=='none'){if(_md.innerHTML.includes('🎒 My Items'))openMyItems();else openStore(it?it.cat:storeTab)}toast(n+(extra.using[n]?' now in use ✅':' unused — removed'))}
-function showEntryAnimation(it,preview){if(!preview&&!roomEffectOn('entry'))return;const old=document.getElementById('entryOverlay');if(old)old.remove();const d=document.createElement('div');d.id='entryOverlay';d.className='entryOverlay';d.innerHTML=`<div class="giftRays"></div><div class="entryRing"></div><div class="entryRing" style="animation-delay:.7s"></div><div class="entryVehicle">${it.icon}</div><div class="entryName">${it.icon} ${esc(me.name)} entered the room</div>`+Array.from({length:38},(_,i)=>`<span class="entrySpark" style="left:${5+i*4.3}%;bottom:${8+(i%5)*7}%;animation-delay:${(i%7)*.18}s">${['✨','⭐','💎','🪙'][i%4]}</span>`).join('');document.body.appendChild(d);setTimeout(()=>d.remove(),4600)}
+function showEntryAnimation(it,preview){if(!preview&&!roomEffectOn('entry'))return;const old=document.getElementById('entryOverlay');if(old)old.remove();const d=document.createElement('div');d.id='entryOverlay';d.className='entryOverlay';d.dataset.born=Date.now();d.innerHTML=`<div class="giftRays"></div><div class="entryRing"></div><div class="entryRing" style="animation-delay:.7s"></div><div class="entryVehicle">${it.icon}</div><div class="entryName">${it.icon} ${esc(me.name)} entered the room</div>`+Array.from({length:38},(_,i)=>`<span class="entrySpark" style="left:${5+i*4.3}%;bottom:${8+(i%5)*7}%;animation-delay:${(i%7)*.18}s">${['✨','⭐','💎','🪙'][i%4]}</span>`).join('');document.body.appendChild(d);setTimeout(()=>d.remove(),4600)}
 function playRoomEntry(){const v=usingItem('Vehicle'),e=usingItem('Entry');const it=storeItem(v||e);if(it)setTimeout(()=>showEntryAnimation(it),350)}
 
 function openProfileDetail(){const u=Object.assign({},me,{avatar:extra.avatar,cover:extra.cover,bio:extra.bio,gender:extra.gender});const liveRoom=(room&&me&&(mySeat||(seats||[]).some(x=>String(x.profile_id)===String(me.id))))?room:null;openModal(profilePopupHtml(u,{isMe:true,room:ownRoom||null,liveRoom,live:!!liveRoom}))}
@@ -5787,24 +5797,58 @@ setInterval(()=>{if(document.hidden)return;const ev=eventList().filter(e=>e.live
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},4000);
-const SH_BUILD='2026-12-20-super-fast-smooth';
-try{const _qs=new URLSearchParams(location.search);
- const _bcAt=Number(localStorage.getItem('shg_buildcheck_at')||0);
- if(!_qs.has('code')&&!location.hash.includes('access_token')&&Date.now()-_bcAt>300000){
-  localStorage.setItem('shg_buildcheck_at',String(Date.now()));
-  const _bcRun=()=>{
-  // GitHub Pages 10 minute cache rakhe: app bondho kore khulleo purono
-  // version aste pare (voice relay purono version-e chilo na bole shona
-  // jacchilo na). Tai kholar somoy-i server-e notun build ache kina
-  // no-store diye check kore, thakle cache-bust kore reload.
-  fetch(location.pathname+'?buildcheck='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{
-   const m=t.match(/SH_BUILD='([^']+)'/);
-   if(m&&m[1]!==SH_BUILD&&sessionStorage.getItem('shg_upd')!==m[1]){
-    sessionStorage.setItem('shg_upd',m[1]);
-    location.replace(location.pathname+'?v='+Date.now()+location.hash)}
-  }).catch(()=>{})};
-  if(window.requestIdleCallback)requestIdleCallback(_bcRun,{timeout:4000});else setTimeout(_bcRun,2500);
- }}catch(e){}
+const SH_BUILD='2026-12-20-force-new-build-effect-unstuck';
+try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
+  GitHub Pages/APK cache-e purono version atke thakle no-store check
+  dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
+  Room-e thaka obosthay reload na (voice/seat katbe na); room theke
+  ber hole / app abar khulle tokhon-i update nibe. */
+ localStorage.removeItem('shg_buildcheck_at');
+ let _bcLast=0,_bcBusy=false;
+ const _bcRun=()=>{
+  if(_bcBusy||Date.now()-_bcLast<45000)return;
+  const _qs=new URLSearchParams(location.search);
+  if(_qs.has('code')||location.hash.includes('access_token'))return;
+  if(typeof room!=='undefined'&&room)return;
+  _bcBusy=true;_bcLast=Date.now();
+  const _go=t=>{
+   const m=String(t).match(/SH_BUILD='([^']+)'/);_bcBusy=false;
+   if(!m)return;
+   if(m[1]===SH_BUILD){try{localStorage.removeItem('shg_upd_try')}catch(e){}return}
+   let tr={};try{tr=JSON.parse(localStorage.getItem('shg_upd_try')||'{}')}catch(e){}
+   if(tr.b===m[1]&&(tr.n||0)>=3&&Date.now()-(tr.at||0)<600000)return;
+   try{localStorage.setItem('shg_upd_try',JSON.stringify({b:m[1],n:tr.b===m[1]?(tr.n||0)+1:1,at:Date.now()}))}catch(e){}
+   const q=new URLSearchParams(location.search);q.delete('buildcheck');q.set('v',Date.now());
+   location.replace(location.pathname+'?'+q.toString()+location.hash)};
+  fetch(location.pathname+'?buildcheck='+Date.now(),{cache:'no-store',headers:{Range:'bytes=-262144'}})
+   .then(r=>r.text()).then(t=>{if(/SH_BUILD='/.test(t))_go(t);
+     else return fetch(location.pathname+'?buildcheck='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(_go)})
+   .catch(()=>{_bcBusy=false})};
+ _bcRun();
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)_bcRun()});
+ window.addEventListener('focus',_bcRun);
+}catch(e){}
+/* Effect overlay watchdog: timer atke geleo purono overlay sorbe,
+   queue/busy reset hobe. App background-e gele sathe sathe clear
+   (WhatsApp call/screen-share-e timer throttle hoye atke jeto). */
+try{const _fxSweep=force=>{
+  const now=Date.now();let giftGone=false,rocketGone=false;
+  document.querySelectorAll('.giftOverlay,.rocketOverlay,#entryOverlay').forEach(el=>{
+   const born=+el.dataset.born||0;
+   const max=el.classList.contains('rocketOverlay')?10500:5800;
+   if(force||(born&&now-born>max)){
+    if(el.classList.contains('giftOverlay'))giftGone=true;
+    if(el.classList.contains('rocketOverlay'))rocketGone=true;
+    el.remove()}
+   else if(!born)el.dataset.born=now});
+  const ef=document.getElementById('effect');
+  if(ef&&ef.style.display==='block'&&(force||now-(+ef.dataset.born||now)>5800)){ef.style.display='none';ef.innerHTML=''}
+  if(giftGone){try{giftAnimQueue.length=0;giftAnimBusy=false}catch(e){}}
+  if(rocketGone){try{rocketLaunchQueue.length=0;rocketLaunchBusy=false}catch(e){}}};
+ setInterval(()=>_fxSweep(false),700);
+ document.addEventListener('visibilitychange',()=>_fxSweep(document.hidden));
+ window.addEventListener('pagehide',()=>_fxSweep(true));
+}catch(e){}
 applyLang();renderRememberedAccounts();
 if(!me&&(googleOAuthReturn||localStorage.getItem(SUPABASE_AUTH_KEY))){showRestoring(true);setTimeout(()=>showRestoring(false),9000)}
 showApp();checkGoogleSession();
