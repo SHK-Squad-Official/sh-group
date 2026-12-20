@@ -1545,6 +1545,20 @@ html.sh-ulite .rpRocket .rpFighter,html.sh-ulite .rpFlameSvg,html.sh-ulite .rpPl
 #ptrIndicator.spinning .ptrIcon{animation:ptrSpin .7s linear infinite}
 @keyframes ptrSpin{to{transform:rotate(360deg)}}
 body.ptrPulling{overscroll-behavior-y:none}
+/* 222 fast home: spinner header-er niche, tab dhakbe na */
+#ptrIndicator{top:78px;width:38px;height:38px;margin-left:-19px;transform:translateY(-130px)}
+#ptrIndicator .ptrIcon{width:20px;height:20px}
+body.page-home:not(.login-mode){background-color:#fff;background-repeat:no-repeat}
+.roomSkeleton{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 4px 14px #063b2e14}
+.roomSkeleton .skCover{height:118px;background:linear-gradient(100deg,#d9f6ec 40%,#f2fff9 50%,#d9f6ec 60%);background-size:200% 100%;animation:skShine 1.1s linear infinite}
+.roomSkeleton .skLine{height:13px;margin:10px;border-radius:99px;background:#dff5ec}
+.roomSkeleton .skLine.short{width:55%}
+@keyframes skShine{to{background-position:-200% 0}}
+body.sh-lite .roomSkeleton .skCover,body.sh-smooth .roomSkeleton .skCover{animation:none}
+#homeShortcuts .sa.empty{background:#ffffff38!important;border:2px dashed #ffffffaa;font-size:22px}
+#homeShortcuts .short .shortSub{font-size:11px;font-weight:700;opacity:.92;margin-top:2px;text-shadow:0 1px 3px #0002}
+.roomEmpty{grid-column:1/-1;text-align:center;padding:26px 14px;color:#4b6b62;font-weight:700;background:#f2fff9;border-radius:16px}
+
 
 /* ===== Home Popular screenshot exact ===== */
 body.page-home:not(.login-mode){background:linear-gradient(180deg,#0fd9a8 0,#2fe3b8 150px,#c9f8e8 235px,#ffffff 330px)}
@@ -3108,9 +3122,9 @@ html.sh-lite .svipname.svipredbluerun,html.sh-slow .svipname.svipredbluerun,html
 <section id="page-home">
 <div class="searchWrap" id="searchWrap"><input id="searchBox" placeholder="🔍 ID / Name search (Room ID = User ID)" inputmode="search" autocomplete="off" oninput="searchAll()" onkeydown="if(event.key==='Escape')closeSearchPanel()"><button id="searchClear" type="button" onclick="closeSearchPanel()" title="Close search" aria-label="Clear search">×</button><div id="searchResults"></div></div>
 <div class="shortcuts" id="homeShortcuts">
-<div class="short fam" onclick="openFamily()"><b>Family</b><div class="shortAvatars famAv" id="famAvatars"></div></div>
-<div class="short rank" onclick="openRanking()"><b>Ranking</b><div class="shortAvatars rankAv" id="rankAvatars"></div></div>
-<div class="short cp" onclick="openCP()"><b>CP / Friend</b><div class="shortAvatars cpAv" id="cpAvatars"></div></div>
+<div class="short fam" onclick="openFamily()"><b>👨‍👩‍👧 Family</b><span class="shortSub">My family</span><div class="shortAvatars famAv" id="famAvatars"></div></div>
+<div class="short rank" onclick="openRanking()"><b>🏆 Ranking</b><span class="shortSub">Top players</span><div class="shortAvatars rankAv" id="rankAvatars"></div></div>
+<div class="short cp" onclick="openCP()"><b>💚 CP / Friend</b><span class="shortSub">Find partner</span><div class="shortAvatars cpAv" id="cpAvatars"></div></div>
 </div>
 <div id="mineBox" style="display:none"></div>
 <div id="popularBox"><div class="rooms" id="rooms"></div></div>
@@ -3461,8 +3475,8 @@ function mergeProfileRow(x){if(!x||x.id==null)return false;const old=profiles[x.
 async function fetchProfiles(ids,force){if(!db)return false;ids=[...new Set((ids||[]).map(Number).filter(n=>isFinite(n)&&n>0))];if(!ids.length)return false;
  const now=Date.now();const want=(force?ids:ids.filter(id=>{const gap=now-(profileFetchAt[id]||0);const noDp=!avatarOf(id,profiles[id]);return gap>(noDp?8000:(shSlow()?90000:30000))})).slice(0,40);if(!want.length)return false;
  want.forEach(id=>profileFetchAt[id]=now);let changed=false;
- try{const q=await db.from('profiles').select('*').in('id',want);(q.data||[]).forEach(x=>{if(mergeProfileRow(x))changed=true})}catch(e){}
- try{const q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_PROFILE__').in('profile_id',want).order('id',{ascending:false}).limit(Math.min(240,Math.max(60,want.length*24)));
+ const _profQ=db.from('profiles').select('id,name,coins').in('id',want).then(q=>q).catch(()=>({data:[]}));
+ try{const q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_PROFILE__').in('profile_id',want).order('id',{ascending:false}).limit(Math.min(90,Math.max(30,want.length*4)));
   const seenSnap=new Set();(q.data||[]).forEach(m=>{try{const r=JSON.parse(m.text);const pid=Number(r.id||m.profile_id);if(!pid)return;
    if(adoptServerXp(pid,r.xp,r.giftCoins))changed=true;
    if(seenSnap.has(pid))return;seenSnap.add(pid);
@@ -3471,11 +3485,12 @@ async function fetchProfiles(ids,force){if(!db)return false;ids=[...new Set((ids
    if(mergeProfileRow({id:pid,name:r.name||undefined,avatar:r.avatar||'',cover:r.cover||'',bio:r.bio||'',gender:r.gender||'',birthday:r.birthday||'',profile_complete:!!(r.profile_complete||r.gender||r.birthday)}))changed=true;
    const pr=profiles[pid];if(pr){if(r.avatar)pr.avatar=r.avatar;if(r.cover)pr.cover=r.cover;if(r.bio!==undefined)pr.bio=r.bio;if(r.name)pr.name=r.name;if(r.gender)pr.gender=r.gender;if(r.birthday)pr.birthday=r.birthday;if('micSkin' in r){const _ms=(r.micSkin==='fire'||!r.micSkin)?'teal':r.micSkin;if(pr.micSkin!==_ms)changed=true;pr.micSkin=_ms}if(adoptServerXp(pid,r.xp,r.giftCoins))changed=true;if(r.profile_complete||r.gender||r.birthday)pr.profile_complete=true;roomHosts[pid]=pr.name}
   }catch(e){}})}catch(e){}
+ try{const _pq=await _profQ;(_pq.data||[]).forEach(x=>{if(mergeProfileRow(x))changed=true})}catch(e){}
  /* DP rescue: bulk snapshot-e ekjoner onek purono snapshot onner DP
     dheke dite pare — DP/naam na thakle oi ID-r latest snapshot alada
     kore ana hobe, jeno seat/chat/online/profile-e asol DP-i dekha jay */
- try{const miss=want.filter(id=>!avatarOf(id,profiles[id])||!(profiles[id]&&profiles[id].name)).slice(0,16);
-  await Promise.all(miss.map(async pid=>{try{const q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_PROFILE__').eq('profile_id',pid).order('id',{ascending:false}).limit(6);
+ try{const miss=want.filter(id=>!avatarOf(id,profiles[id])||!(profiles[id]&&profiles[id].name)).slice(0,8);
+  await Promise.all(miss.map(async pid=>{try{const q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_PROFILE__').eq('profile_id',pid).order('id',{ascending:false}).limit(3);
    for(const m of (q.data||[])){try{const r=JSON.parse(m.text);if(Number(r.id||m.profile_id)!==pid)continue;
     if(profileSnaps[pid]&&Number(profileSnaps[pid].at||0)>Number(r.at||0)&&profileSnaps[pid].avatar)break;
     r.xp=Math.max(Number(r.xp)||0,userXpOf(pid));r.level=Math.min(USER_LV_MAX,Math.max(Number(r.level)||1,levelFromXp(r.xp)));profileSnaps[pid]=r;
@@ -3489,7 +3504,7 @@ async function fetchProfiles(ids,force){if(!db)return false;ids=[...new Set((ids
     if(r.profile_complete||r.gender||r.birthday)pr.profile_complete=true;
     if(adoptServerXp(pid,r.xp,r.giftCoins))changed=true;
     if(r.avatar)break}catch(e){}}}catch(e){}}))}catch(e){}
- try{const q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_XP__').in('profile_id',want).order('id',{ascending:false}).limit(Math.min(60,Math.max(24,want.length*2)));
+ try{const q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_XP__').in('profile_id',want).order('id',{ascending:false}).limit(Math.min(40,Math.max(16,want.length)));
   (q.data||[]).forEach(m=>{try{const r=JSON.parse(m.text);const pid=Number(r.id||m.profile_id);
    if(pid&&String(pid)===String(m.profile_id)&&adoptServerXp(pid,r.xp,r.giftCoins))changed=true}catch(e){}})}catch(e){}
  return changed}
@@ -4085,37 +4100,64 @@ function homeList(kind,btn){homeListKind=kind;if(btn){btn.parentElement.querySel
  const list=kind==='recent'?allRooms.filter(r=>!ownRoom||String(r.id)!==String(ownRoom.id)).slice(0,30):allRooms.filter(r=>extra.following.includes('room:'+r.id));
  el.innerHTML=list.length?list.map(r=>mineRoomRow(r,false)).join(''):'<div class="mineEmpty">Nothing here yet.</div>'}
 function roomRow(r){return mineRoomRow(r,false)}
-function showPage(p){if(typeof closeGameModal==='function')closeGameModal();['home','message','me'].forEach(x=>{document.getElementById('page-'+x).style.display=x===p?'block':'none';document.getElementById('nav-'+x).classList.toggle('on',x===p);document.body.classList.toggle('page-'+x,x===p)});const homeHeader=document.getElementById('homeHeader');if(homeHeader)homeHeader.style.display=p==='home'?'':'none';window.scrollTo(0,0);if(p==='home'&&me&&!room&&typeof loadRooms==='function')loadRooms();if(p==='message'){if(typeof closeInboxThread==='function')closeInboxThread(true);renderMsgMenu()}if(p==='me'){renderMe();syncFollows(false);syncVisits(false)}}
+function showPage(p){if(typeof closeGameModal==='function')closeGameModal();['home','message','me'].forEach(x=>{document.getElementById('page-'+x).style.display=x===p?'block':'none';document.getElementById('nav-'+x).classList.toggle('on',x===p);document.body.classList.toggle('page-'+x,x===p)});const homeHeader=document.getElementById('homeHeader');if(homeHeader)homeHeader.style.display=p==='home'?'':'none';window.scrollTo(0,0);if(p==='home'&&me&&!room&&typeof loadRooms==='function'){if(!allRooms.length&&typeof homeCacheLoad==='function'&&homeCacheLoad())renderRooms();loadRooms()}if(p==='message'){if(typeof closeInboxThread==='function')closeInboxThread(true);renderMsgMenu()}if(p==='me'){renderMe();syncFollows(false);syncVisits(false)}}
 function setHomeTab(t){const hm=document.getElementById('headMine'),hp=document.getElementById('headPopular');if(hm)hm.classList.toggle('on',t==='mine');if(hp)hp.classList.toggle('on',t==='popular');
  document.getElementById('mineBox').style.display=t==='mine'?'block':'none';document.getElementById('popularBox').style.display=t==='popular'?'block':'none';const hs=document.getElementById('homeShortcuts');if(hs)hs.style.display=t==='popular'?'grid':'none'}
 function focusSearch(){showPage('home');setHomeTab('popular');document.getElementById('searchWrap')?.classList.add('open');setTimeout(()=>document.getElementById('searchBox')?.focus({preventScroll:true}),50)}
 function closeSearchPanel(){const b=document.getElementById('searchBox');if(b){b.value='';b.blur()}const w=document.getElementById('searchWrap');if(w)w.classList.remove('open','hasText');const r=document.getElementById('searchResults');if(r)r.innerHTML='';searchSeq++;clearTimeout(searchTimer);renderRooms()}
 function clearSearch(){closeSearchPanel()}
-async function loadRooms(){if(loadRooms._busy||document.hidden)return;loadRooms._busy=true;try{await loadRoomsInner()}finally{loadRooms._busy=false}}
+function shRace(promise,ms,fallback){return Promise.race([Promise.resolve(promise).catch(()=>fallback),new Promise(r=>setTimeout(()=>r(fallback),ms))])}
+function homeCacheSave(){try{const slim=(allRooms||[]).slice(0,60).map(r=>({id:r.id,owner_id:r.owner_id,name:r.name,announcement:r.announcement||'',cover:(r.cover&&String(r.cover).length<30000)?r.cover:''}));
+ localStorage.setItem('shg_home_cache_v1',JSON.stringify({at:Date.now(),rooms:slim,counts:roomCounts,hosts:roomHosts}))}catch(e){}}
+function homeCacheLoad(){try{const c=JSON.parse(localStorage.getItem('shg_home_cache_v1')||'null');
+ if(c&&Array.isArray(c.rooms)&&c.rooms.length){if(!allRooms.length)allRooms=c.rooms;roomCounts=Object.assign({},c.counts||{},roomCounts);roomHosts=Object.assign({},c.hosts||{},roomHosts);return true}}catch(e){}return false}
+function homeSkeleton(){const box=document.getElementById('rooms');if(!box||box.innerHTML.trim())return;
+ box.innerHTML=Array.from({length:6},()=>'<div class="roomSkeleton"><div class="skCover"></div><div class="skLine"></div><div class="skLine short"></div></div>').join('')}
+let _homeRenderTimer=null;
+function renderRoomsSoon(){if(_homeRenderTimer)return;_homeRenderTimer=setTimeout(()=>{_homeRenderTimer=null;renderRooms();renderMe()},120)}
+async function loadRooms(force){if(document.hidden&&!force)return;
+ if(loadRooms._busy){if(force)loadRooms._again=true;return}
+ /* Cache theke sathe sathe dekhao, network pore asuk — blank na */
+ if(!allRooms.length&&homeCacheLoad())renderRooms();
+ if(!allRooms.length)homeSkeleton();
+ loadRooms._busy=true;try{await loadRoomsInner()}finally{loadRooms._busy=false;
+  if(loadRooms._again){loadRooms._again=false;setTimeout(()=>loadRooms(true),80)}}}
 async function loadRoomsInner(){if(!db){if(me&&!allRooms.length)seedLocal();renderRooms();renderMe();return}
+ const _slow=(typeof shSlow==='function'&&shSlow());
  try{
-  /* Lakh user holeo: sob seats table namano hobe na. Sudhu last 30s-e
-     seat-e thaka manush (recent, cap 400) -> tader room-i Popular. */
-  const _since=new Date(Date.now()-30000).toISOString();
-  const sr=await db.from('seats').select('room_id,profile_id,updated_at').gte('updated_at',_since).order('updated_at',{ascending:false}).limit(400);
-  roomCounts={};const seenSeat=new Set(),seatedRoomIds=[];
+  const _since=new Date(Date.now()-45000).toISOString();
+  /* Parallel: seats + latest rooms ekshathe, sequential opekkha na */
+  const [sr,lr]=await Promise.all([
+   shRace(db.from('seats').select('room_id,profile_id,updated_at').gte('updated_at',_since).order('updated_at',{ascending:false}).limit(400),_slow?9000:6000,{data:null}),
+   shRace(db.from('rooms').select('id,owner_id,name,announcement').order('id',{ascending:false}).limit(30),_slow?9000:6000,{data:null})]);
+  if(!sr.data&&!lr.data)throw new Error('net');
+  const counts={},seenSeat=new Set(),seatedRoomIds=[];
   (sr.data||[]).forEach(x=>{const k=x.room_id+':'+x.profile_id;if(seenSeat.has(k))return;seenSeat.add(k);
-   if(!roomCounts[x.room_id])seatedRoomIds.push(x.room_id);
-   roomCounts[x.room_id]=(roomCounts[x.room_id]||0)+1});
-  let rooms=[];
-  if(seatedRoomIds.length){const rr=await db.from('rooms').select('*').in('id',seatedRoomIds.slice(0,60));rooms=rr.data||[]}
-  if(rooms.length<20){const lr=await db.from('rooms').select('*').order('id',{ascending:false}).limit(20);
-   (lr.data||[]).forEach(r=>{if(!rooms.some(x=>String(x.id)===String(r.id)))rooms.push(r)})}
+   if(!counts[x.room_id])seatedRoomIds.push(x.room_id);counts[x.room_id]=(counts[x.room_id]||0)+1});
+  let rooms=(lr.data||[]).slice();
+  const missing=seatedRoomIds.filter(id=>!rooms.some(r=>String(r.id)===String(id))).slice(0,60);
+  if(missing.length){const rr=await shRace(db.from('rooms').select('id,owner_id,name,announcement').in('id',missing),6000,{data:[]});
+   (rr.data||[]).forEach(r=>rooms.push(r))}
+  /* Ager cover/naam harabe na */
+  rooms=rooms.map(r=>{const old=allRooms.find(x=>String(x.id)===String(r.id));return old?Object.assign({},old,r,{cover:old.cover||r.cover}):r});
   if(ownRoom&&!rooms.some(r=>String(r.id)===String(ownRoom.id)))rooms.push(ownRoom);
-  allRooms=rooms;
+  if(rooms.length){allRooms=rooms;roomCounts=counts}
+  loadRooms._fails=0;homeCacheSave();
   const ids=[...new Set(allRooms.map(r=>r.owner_id))];
-  if(ids.length){const pr=await db.from('profiles').select('id,name').in('id',ids.slice(0,60));(pr.data||[]).forEach(x=>roomHosts[x.id]=x.name)}
-  fetchProfiles(ids).then(ch=>{if(ch){renderRooms();renderMe()}});
-  fetchRoomCovers(allRooms).then(ch=>{if(ch){renderRooms();renderMe();if(room)applyRoomTheme()}});
+  /* Naam/DP/cover background-e, room list atke thakbe na */
+  if(ids.length)shRace(db.from('profiles').select('id,name').in('id',ids.slice(0,60)),6000,{data:[]})
+    .then(pr=>{let ch=false;(pr.data||[]).forEach(x=>{if(roomHosts[x.id]!==x.name){roomHosts[x.id]=x.name;ch=true}});if(ch)renderRoomsSoon()});
+  fetchProfiles(ids).then(ch=>{if(ch)renderRoomsSoon()}).catch(()=>{});
+  fetchRoomCovers(allRooms).then(ch=>{if(ch){homeCacheSave();renderRoomsSoon();if(room)applyRoomTheme()}}).catch(()=>{});
   syncFollows(false);syncFamily(false);
- }catch(e){return}
+ }catch(e){
+  loadRooms._fails=(loadRooms._fails||0)+1;
+  if(!allRooms.length&&homeCacheLoad())renderRooms();
+  if(loadRooms._fails<=2&&navigator.onLine)setTimeout(()=>loadRooms(true),loadRooms._fails*1500);
+  if(!allRooms.length)homeSkeleton();
+  return}
  const _sig=JSON.stringify(allRooms.map(r=>[r.id,r.name,r.owner_id,roomCounts[r.id]||0]));
- if(_sig!==loadRooms._sig||!document.getElementById('rooms').innerHTML){loadRooms._sig=_sig;renderRooms();renderMe()}}
+ if(_sig!==loadRooms._sig||!document.getElementById('rooms').innerHTML||document.querySelector('.roomSkeleton')){loadRooms._sig=_sig;renderRooms();renderMe()}}
 let searchTimer=null,searchSeq=0;
 function searchAll(){const b=document.getElementById('searchBox');document.getElementById('searchWrap')?.classList.toggle('hasText',!!b?.value);renderRooms();clearTimeout(searchTimer);searchTimer=setTimeout(runSearch,350)}
 async function runSearch(){const box=document.getElementById('searchResults');if(!box)return;const q=(document.getElementById('searchBox')?.value||'').trim();const seq=++searchSeq;
@@ -4184,7 +4226,7 @@ function renderRooms(){renderHomeShortcuts();const q=(document.getElementById('s
  const list=allRooms.filter(r=>(roomCounts[r.id]||0)>0&&(!q||r.name.toLowerCase().includes(q)||String(roomDisplayId(r)).includes(q)||String(r.id)===q)).sort((a,b)=>(roomCounts[b.id]||0)-(roomCounts[a.id]||0)).slice(0,40);
  const covers=['linear-gradient(150deg,#4a148c,#d81b60,#ff8a00)','linear-gradient(150deg,#0d47a1,#00838f,#00c896)','linear-gradient(150deg,#311b92,#7b2ff7,#f107a3)','linear-gradient(150deg,#00695c,#26a69a,#ab47bc)','linear-gradient(150deg,#1a237e,#3949ab,#00acc1)','linear-gradient(150deg,#4e342e,#ad1457,#ffb300)'];
  const bars='<svg viewBox="0 0 16 12" fill="#fff"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="4.5" width="3" height="7.5" rx="1"/><rect x="9" y="2" width="3" height="10" rx="1"/><rect x="13" y="0" width="3" height="12" rx="1" opacity=".45"/></svg>';
- document.getElementById('rooms').innerHTML=list.map(r=>{const cv=roomCoverOf(r);const sv=svipOf(r.owner_id);
+ document.getElementById('rooms').innerHTML=list.map((r,_ri)=>{const cv=_ri<16?roomCoverOf(r):'';const sv=svipOf(r.owner_id);
   return `<div class="card room" onclick="enterRoom(${r.id})"><div class="roomFrame"><div class="roomcover" style="${cv?`background-image:url(${cv})`:`background:${covers[Math.abs(Number(r.id))%covers.length]}`}">${cv?'':'<span class="party">🧑‍🎤👩‍🎤</span>'}${sv?`<span class="roomSvip">SVIP${sv}</span>`:''}<span class="roomRocket">🚀</span><span class="listeners">${bars}${roomCounts[r.id]||0}</span></div></div><div class="roomNameLine"><span>🇧🇩</span><span class="rn">${esc(r.name)}</span>${extra.roomPass[r.id]?'<span>🔒</span>':''}</div><div style="padding:4px 2px 0">${typeof roomLvBadgeHtml==='function'?roomLvBadgeHtml(r.id):''}</div></div>`}).join('')||'<div class="roomEmpty">No one is seated in any room right now.<br>When someone takes a seat, the room will show in Popular.</div>';
  if(list.length&&typeof fetchRoomXp==='function')fetchRoomXp(list.map(r=>r.id))}
 async function dailyCheckin(){const today=new Date().toDateString();
@@ -8446,7 +8488,7 @@ function editProfile(){openModal(`<h3>✏️ Edit Profile</h3>
  <label>Birthday</label><input id="epBirth" type="date" value="${esc(extra.birthday)}">
  <label>Bio</label><textarea id="epBio" maxlength="160">${esc(extra.bio)}</textarea>
  <button onclick="saveProfile()">Save</button>`,{stack:true})}
-function shrinkImg(file,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const sc=Math.min(1,640/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.82))};im.onerror=()=>cb(r.result);im.src=r.result};r.readAsDataURL(file)}
+function shrinkImg(file,cb,maxPx){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const sc=Math.min(1,(maxPx||512)/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*sc));c.height=Math.max(1,Math.round(im.height*sc));c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.72))};im.onerror=()=>cb(r.result);im.src=r.result};r.readAsDataURL(file)}
 function readImg(input,key){const f=input.files[0];if(!f)return;shrinkImg(f,async url=>{extra[key]=url;saveExtra();profiles[me.id]=Object.assign({},profiles[me.id]||{},me,{avatar:extra.avatar});renderMe();if(room)renderSeats();refreshWalletUi();cacheProfile();publishMyProfile(true);toast('Photo saved — it will update everywhere');
  if(db&&key==='avatar'){try{await db.from('profiles').update({avatar:url}).eq('id',me.id)}catch(e){}}
  if(db&&key==='cover'){try{await db.from('profiles').update({cover:url}).eq('id',me.id)}catch(e){}}})}
@@ -8710,7 +8752,7 @@ function startAdminSync(){
  grantTimer=setInterval(()=>{if(document.hidden||!navigator.onLine)return;_syncStep=(_syncStep+1)%4;if(_syncStep!==0&&typeof isGameOpen==='function'&&isGameOpen())return;
   if(_syncStep===0)pollGrants();else if(_syncStep===1){if(typeof pollGiftWallet==='function')pollGiftWallet();if(typeof pollRocketLaunches==='function')pollRocketLaunches()}
   else if(_syncStep===2){if(typeof fetchPrivateMessages==='function')fetchPrivateMessages()}
-  else if(typeof pollInvite==='function')pollInvite()},shSlow()?6000:3500);
+  else if(typeof pollInvite==='function')pollInvite()},shSlow()?8000:4500);
  if(adminSyncTimer)clearInterval(adminSyncTimer);
  let _admTick=0;
  adminSyncTimer=setInterval(()=>{if(document.hidden||!navigator.onLine)return;_admTick++;
@@ -9177,7 +9219,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-20-vivid-glossy-live-emoji-video';
+const SH_BUILD='2026-12-20-fast-home-cache';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
@@ -9254,8 +9296,8 @@ document.addEventListener('visibilitychange',()=>{
 window.addEventListener('focus',()=>{if(!me)checkGoogleSession()});
 window.addEventListener('pagehide',leaveSeatOnClose);
 window.addEventListener('beforeunload',()=>{leaveSeatOnClose();if(me){try{localStorage.setItem('shg_me',JSON.stringify(me))}catch(e){}}});
-if(me){if(!db)seedLocal();showApp();ensureOwnRoom();loadRooms();startAdminSync()}
-let _roomTick=0;setInterval(()=>{if(me&&!room&&!document.hidden&&navigator.onLine&&document.body.classList.contains('page-home')&&!((window.__SH_ULITE||window.__SH_SLOWNET)&&(++_roomTick%2)))loadRooms()},20000);
+if(me){if(!db)seedLocal();if(typeof homeCacheLoad==='function')homeCacheLoad();showApp();if(allRooms.length)renderRooms();ensureOwnRoom();loadRooms();startAdminSync()}
+let _roomTick=0;setInterval(()=>{if(me&&!room&&!document.hidden&&navigator.onLine&&document.body.classList.contains('page-home')&&!((window.__SH_ULITE||window.__SH_SLOWNET)&&(++_roomTick%2)))loadRooms()},25000);
 
 // Android / browser Back button: step by step, never cut the app at once.
 // 1 dialog/overlay/banner -> 2 modal -> 3 chat/search -> 4 room Keep/Exit circles
@@ -9347,7 +9389,7 @@ try{
  }
  function setPull(d){
   dist=Math.max(0,Math.min(110,d));
-  const y=-64+Math.min(72,dist*.75);
+  const y=-130+Math.min(138,dist*1.15);
   ind.style.transform='translateY('+y+'px)';
   ind.style.opacity=dist>8?'1':'0';
   ind.classList.toggle('ready',dist>=70);
@@ -9356,22 +9398,22 @@ try{
  function reset(){
   pulling=false;dist=0;document.body.classList.remove('ptrPulling');
   ind.classList.remove('ready','spinning');
-  ind.style.transform='translateY(-64px)';ind.style.opacity='0';icon.style.transform='';
+  ind.style.transform='translateY(-130px)';ind.style.opacity='0';icon.style.transform='';
  }
  async function doRefresh(){
   if(roomOpen()){reset();return}
   refreshing=true;ind.classList.add('spinning','ready');
-  ind.style.transform='translateY(10px)';ind.style.opacity='1';icon.style.transform='';
+  ind.style.transform='translateY(0px)';ind.style.opacity='1';icon.style.transform='';
   const started=Date.now(),jobs=[];
   try{
    if(!roomOpen()){
-    if(typeof loadRooms==='function')jobs.push(loadRooms());
+    if(typeof loadRooms==='function')jobs.push(loadRooms(true));
     if(typeof pollAdminConfig==='function')jobs.push(pollAdminConfig());
     if(typeof refreshMyCoins==='function')jobs.push(refreshMyCoins());
     if(document.body.classList.contains('page-message')&&typeof renderMsgMenu==='function')renderMsgMenu();
     if(document.body.classList.contains('page-me')&&typeof renderMe==='function')renderMe();
    }
-   await Promise.race([Promise.allSettled(jobs),new Promise(r=>setTimeout(r,6000))]);
+   await Promise.race([Promise.allSettled(jobs),new Promise(r=>setTimeout(r,4500))]);
   }catch(e){}
   const wait=Math.max(0,700-(Date.now()-started));
   setTimeout(()=>{refreshing=false;reset()},wait);
