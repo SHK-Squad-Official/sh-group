@@ -1548,6 +1548,23 @@ body.page-home:not(.login-mode) main{padding:10px 10px 86px}
 .cpAv .sa{width:48px;height:48px;font-size:18px;border-color:#ffd76a;box-shadow:0 0 0 2px #ff8a00,0 4px 10px #0005}
 .cpAv .sa+ .sa{margin-left:-10px}
 .cpAv .cpHeart{align-self:center;font-size:17px;margin:0 -4px;z-index:2;filter:drop-shadow(0 2px 3px #0006)}
+.shortAvatars .sa.empty{background:#ffffff55!important;color:#fff;border-style:dashed;box-shadow:none}
+.rankPodium{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:12px 0 4px}
+.rankPod{text-align:center;width:30%;min-width:0;cursor:pointer}
+.rankPod .avatar{margin:0 auto;border:3px solid #cfd8dc}
+.rankPod.p1 .avatar{border-color:#ffb300;box-shadow:0 0 0 3px #ffe082}
+.rankPod.p2 .avatar{border-color:#90a4ae}.rankPod.p3 .avatar{border-color:#ff8a65}
+.rankPod .rpName{font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:5px}
+.rankPod .rpCoin{color:#b26a00;font-weight:900;font-size:13px}
+.rankPod .rpBase{margin-top:5px;border-radius:10px 10px 0 0;color:#fff;font-weight:1000;padding:5px 0}
+.rankPod.p1 .rpBase{background:linear-gradient(180deg,#ffb300,#ff8a00);padding:14px 0 6px}
+.rankPod.p2 .rpBase{background:linear-gradient(180deg,#90a4ae,#607d8b)}
+.rankPod.p3 .rpBase{background:linear-gradient(180deg,#ff8a65,#e64a19)}
+.cpPairCard{background:linear-gradient(120deg,#ff8fab,#ff5c8a 55%,#f06292);color:#fff;border-radius:16px;padding:16px 12px;text-align:center;margin:10px 0}
+.cpPairCard .cpFaces{display:flex;align-items:center;justify-content:center;gap:16px}
+.cpPairCard .avatar{border:2px solid #fff}
+.rankPod .famListLogo{margin:0 auto}
+.cpRowBtns{display:flex;gap:8px}.cpRowBtns button{width:auto;margin:0;padding:8px 14px}
 #popularBox .rooms{gap:14px 8px}
 #popularBox .room{margin:0;padding:0!important;border:0;border-radius:0;background:transparent;box-shadow:none;color:#123;min-height:0;overflow:visible}
 .roomFrame{position:relative;padding:5px;border-radius:7px;background:linear-gradient(145deg,#ffd76a,#b8860b 22%,#7b2ff7 48%,#f5b301 72%,#8e24aa);box-shadow:0 6px 16px #7b2ff733}
@@ -2496,7 +2513,7 @@ let me=JSON.parse(localStorage.getItem('shg_me')||'null');
 let lang='en';try{localStorage.setItem('shg_lang','en')}catch(e){}
 let room=null,allRooms=[],seats=[],profiles={},roomCounts={},roomHosts={},roomCat='All',timers=[],lastMsg=0,lastSignal=0,localStream=null,micFallback=false,silentCtx=null,peers={},muted=false,speakerOn=true,mySeat=null,ownRoom=null,wantSeatNo=null,lastAutoSeat=0,voiceChannel=null,seatChannel=null,micPromise=null,roomMinimized=false,chatGen=0,chatBaselineRoom=null,chatBaselinePromise=null;
 let lastProfileCreated=false,googleProfileMeta={},setupAvatarData='';
-const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',familyId:'',familyPending:[],famPlayPending:null,cp:'',items:[],using:{},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],followingIds:[],followerIds:[],followNames:{},followPending:[],visitors:[],blocked:[],contrib:[],giftRecord:[],giftReceived:[],giftSeen:[],diamondWallets:{},bagRecord:[],rocket:0,rocketXp:0,rocketXpSeen:[],rocketFreeGiftDay:'',rocketFrameClaimed:false,rocketClaimed:[],rocketRooms:{},lockedSeats:{},roomAdmins:{},roomAdminPending:[],kicked:{},roomPass:{},roomTheme:{},roomThemeImage:{},micSkin:'',superMic:{},roomBlocked:{},kickHistory:{},fireMicOffV1:false,listBorder:'golden',roomCover:{},seatCount:{},events:null,announcement:'',gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},rechargeRequests:[],apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance is in progress, please try again later.',updateNotice:'',coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:40,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},chatCleared:{},notifications:[],checkinStreak:0,inviteCount:0,inviteWallets:{},inviteBy:{},invitePending:[],inviteEligibleAt:{},magicBall:{},medals:['🥇','🥈','🥉','🏆','⭐','💎']};
+const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',familyId:'',familyPending:[],famPlayPending:null,playPending:null,cp:'',cpPartner:null,cpPending:[],cpSeen:[],items:[],using:{},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],followingIds:[],followerIds:[],followNames:{},followPending:[],visitors:[],blocked:[],contrib:[],giftRecord:[],giftReceived:[],giftSeen:[],diamondWallets:{},bagRecord:[],rocket:0,rocketXp:0,rocketXpSeen:[],rocketFreeGiftDay:'',rocketFrameClaimed:false,rocketClaimed:[],rocketRooms:{},lockedSeats:{},roomAdmins:{},roomAdminPending:[],kicked:{},roomPass:{},roomTheme:{},roomThemeImage:{},micSkin:'',superMic:{},roomBlocked:{},kickHistory:{},fireMicOffV1:false,listBorder:'golden',roomCover:{},seatCount:{},events:null,announcement:'',gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},rechargeRequests:[],apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance is in progress, please try again later.',updateNotice:'',coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:40,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},chatCleared:{},notifications:[],checkinStreak:0,inviteCount:0,inviteWallets:{},inviteBy:{},invitePending:[],inviteEligibleAt:{},magicBall:{},medals:['🥇','🥈','🥉','🏆','⭐','💎']};
 let _storedExtra={};try{_storedExtra=JSON.parse(localStorage.getItem('shg_extra')||'{}')||{}}catch(e){}
 let extra=Object.assign({},DEF,_storedExtra);
 extra.items=Array.isArray(extra.items)?extra.items:[];extra.using=extra.using&&typeof extra.using==='object'?extra.using:{};
@@ -2849,7 +2866,7 @@ function profilePopupHtml(u,opts){opts=opts||{};const pid=Number(u.id),isMe=!!op
  const visitors=isMe?extra.visitors.length:cnt(u.visitors_count??u.visitors);
  const bio=isMe?(extra.bio||''):(u.bio||'');
  const famObj=(typeof familyOfUser==='function')?familyOfUser(pid):null;const family=famObj?famObj.name:(isMe?extra.family:(u.family||''));
- const cp=isMe?extra.cp:(u.cp||'');
+ const cpPair=(typeof cpPartnerOf==='function')?cpPartnerOf(pid):null;const cp=cpPair?cpPair.name:'';
  const cover=isMe?(extra.cover||u.cover||''):(u.cover||'');
  const gender=isMe?(extra.gender||u.gender||''):(u.gender||'');
  const medalIcons=['🏆','👑','🎖️','💖','🦅','🌟','🍀','🔥'];
@@ -2885,10 +2902,10 @@ function profilePopupHtml(u,opts){opts=opts||{};const pid=Number(u.id),isMe=!!op
   <div class="profSec"><h4>Family</h4>
    <div class="profFamCard" onclick="openFamily()" style="cursor:pointer">${family?`👨‍👩‍👧 <b>${esc(family)}</b>${famObj?' · Lv.'+famLevel(famObj)+' · 👥 '+famMemberCount(famObj):''}`:'He/she hasn’t joined a family yet.'}${avatarHtml(u.name,avatarOf(pid,u),56)}<span class="liveTag">▥</span></div></div>
   <div class="profSec"><div class="profCpHead"><h4 style="margin:0">CP</h4><button onclick="openCP()">CP Center &gt;</button></div>
-   <div class="profCpCard">${avatarHtml(u.name,avatarOf(pid,u),64)}<span class="profCpHeart">💚</span>${cp?avatarHtml(cp,'',64):'<div class="profCpEmpty">+</div>'}<div class="profCpName">${cp?'💞 CP: '+esc(cp):'No CP yet — bind one from CP Center'}</div></div></div>
+   <div class="profCpCard" ${cpPair?`onclick="openUserProfile(${cpPair.id})" style="cursor:pointer"`:''}>${avatarHtml(u.name,avatarOf(pid,u),64)}<span class="profCpHeart">💚</span>${cpPair?avatarHtml(cpPair.name,avatarOf(cpPair.id,profiles[cpPair.id]),64):'<div class="profCpEmpty">+</div>'}<div class="profCpName">${cpPair?'💞 CP: '+esc(cpPair.name)+' · ID '+(100000+Number(cpPair.id)):'No CP yet — make one from CP Center'}</div></div></div>
   ${actions}
  </div></div>`}
-async function openUserProfile(pid){pid=Number(pid);await Promise.all([fetchProfiles([pid],true),syncFollows(false)]);const u=profiles[pid]||{id:pid,name:'SH User'};
+async function openUserProfile(pid){pid=Number(pid);await Promise.all([fetchProfiles([pid],true),syncFollows(false),(typeof syncCP==='function'?syncCP(false):Promise.resolve())]);const u=profiles[pid]||{id:pid,name:'SH User'};
  let rm=null,liveRoom=null;
  /* Ekhon je room-e seat-e ache (nijer hok ba onner) shudhu setai
     liveRoom. Seat purono/offline hole liveRoom null, Room button nai. */
@@ -3178,7 +3195,7 @@ function renderMe(){if(!me)return;syncMySvip(false);
   [ic.svip,'SVIP',(svipOf(me.id)?'SVIP'+svipOf(me.id)+' ›':'Join Now ›'),'openSVIP()'],
   [ic.medal,'Medal','›','openMedal()'],
   [ic.level,'Level','<span class="lvbadge">Lv.'+userLevelOf(me.id)+' · ⭐ '+fmt(userXpOf(me.id))+' XP</span> ›','openLevel()'],
-  [ic.cp,'CP/Friend','›','openCP()'],
+  [ic.cp,'CP/Friend',((typeof cpPartnerOf==='function'&&cpPartnerOf(me.id))?'💞 '+esc(cpPartnerOf(me.id).name||('ID '+(100000+Number(cpPartnerOf(me.id).id))))+' ›':'›'),'openCP()'],
   [ic.family,'Family',(extra.family?'<span class="famMeBadge">👨‍👩‍👧 '+esc(extra.family)+((typeof myFamily==='function'&&myFamily())?' · Lv.'+famLevel(myFamily()):'')+'</span> ›':'Join Now ›'),'openFamily()','famMenuRow'],
   [ic.store,'Store','›','openStore()'],
   [ic.items,'My Items','›','openMyItems()']
@@ -3280,16 +3297,20 @@ async function runSearch(){const box=document.getElementById('searchResults');if
 function shortAvatar(id,i,cls,label){const nm=(me&&String(id)===String(me.id))?me.name:(roomHosts[id]||(profiles[id]&&profiles[id].name)||'SH');const av=avatarOf(id,profiles[id]);const cols=['linear-gradient(150deg,#ff8a65,#e91e63)','linear-gradient(150deg,#4fc3f7,#2979ff)','linear-gradient(150deg,#ba68c8,#7b2ff7)','linear-gradient(150deg,#81c784,#00a67e)','linear-gradient(150deg,#ffb74d,#ff5722)'];
  return `<span class="sa ${cls||''}" ${av?`style="background-image:url(${av})"`:`style="background:${cols[i%cols.length]}"`}>${av?'':esc(String(nm||'S')[0].toUpperCase())}${label?`<em>${label}</em>`:''}</span>`}
 function renderHomeShortcuts(){const fam=document.getElementById('famAvatars');if(!fam)return;
- const live=[...allRooms].filter(r=>(roomCounts[r.id]||0)>0).sort((a,b)=>(roomCounts[b.id]||0)-(roomCounts[a.id]||0));
- let ids=[...new Set(live.map(r=>r.owner_id))];
- if(me&&!ids.some(x=>String(x)===String(me.id)))ids.unshift(me.id);
- if(!ids.length&&me)ids=[me.id];
- const pick=n=>{const out=[];for(let i=0;i<n;i++)out.push(ids.length?ids[i%ids.length]:null);return out};
- const _mf=(typeof myFamily==='function')?myFamily():null;const _fids=_mf?famSortedMembers(_mf).slice(0,5).map(m=>m.id):[];fam.innerHTML=(_fids.length?_fids:pick(5)).map((id,i)=>shortAvatar(id,i)).join('');
- const rk=document.getElementById('rankAvatars');const r3=pick(3);
- rk.innerHTML=shortAvatar(r3[1],1,'','TOP2')+shortAvatar(r3[0],0,'mid','TOP1')+shortAvatar(r3[2],2,'','TOP3');
- const cp=document.getElementById('cpAvatars');const c2=pick(2);
- cp.innerHTML=shortAvatar(c2[0],0)+'<span class="cpHeart">💚</span>'+shortAvatar(c2[1],1)}
+ const _mf=(typeof myFamily==='function')?myFamily():null;const _fids=_mf?famSortedMembers(_mf).slice(0,5).map(m=>m.id):[];
+ fam.innerHTML=_fids.length?_fids.map((id,i)=>shortAvatar(id,i)).join(''):'<span class="sa empty">👨‍👩‍👧</span>';
+ /* Ranking shortcut: shudhu real coin-play Top1/2/3, ek-i manush
+    ghure ghure tin jaygay na. Player kom thakle faka jayga faka-i. */
+ const rk=document.getElementById('rankAvatars');
+ const top=(typeof rankTopCache!=='undefined'&&rankTopCache)?rankTopCache.slice(0,3):[];
+ const slot=(r,i,cls,label)=>r?shortAvatar(r.id,i,cls,label):`<span class="sa empty ${cls||''}">🏆<em>${label}</em></span>`;
+ rk.innerHTML=slot(top[1],1,'','TOP2')+slot(top[0],0,'mid','TOP1')+slot(top[2],2,'','TOP3');
+ if(typeof maybeLoadRanking==='function')maybeLoadRanking();
+ /* CP shortcut: nijer real CP pair, na thakle faka heart. */
+ const cp=document.getElementById('cpAvatars');
+ const partner=(me&&typeof cpPartnerOf==='function')?cpPartnerOf(me.id):null;
+ cp.innerHTML=me?shortAvatar(me.id,0)+'<span class="cpHeart">💚</span>'+(partner?shortAvatar(partner.id,1):'<span class="sa empty">+</span>'):'';
+ if(typeof maybeSyncCP==='function')maybeSyncCP()}
 function renderRooms(){renderHomeShortcuts();const q=(document.getElementById('searchBox')?.value||'').toLowerCase();
  const list=allRooms.filter(r=>(roomCounts[r.id]||0)>0&&(!q||r.name.toLowerCase().includes(q)||String(roomDisplayId(r)).includes(q)||String(r.id)===q)).sort((a,b)=>(roomCounts[b.id]||0)-(roomCounts[a.id]||0)).slice(0,40);
  const covers=['linear-gradient(150deg,#4a148c,#d81b60,#ff8a00)','linear-gradient(150deg,#0d47a1,#00838f,#00c896)','linear-gradient(150deg,#311b92,#7b2ff7,#f107a3)','linear-gradient(150deg,#00695c,#26a69a,#ab47bc)','linear-gradient(150deg,#1a237e,#3949ab,#00acc1)','linear-gradient(150deg,#4e342e,#ad1457,#ffb300)'];
@@ -4202,6 +4223,7 @@ async function maybeBindPendingInvite(){if(!me||myInviterId()!=null)return false
 function recordGamePlay(amount,game,betId){amount=Math.floor(Number(amount)||0);
  if(!me||amount<=0||game==='Ludo')return false; /* Ludo-te bet nai, win coin-e commission na */
  try{if(typeof famRecordGamePlay==='function')famRecordGamePlay(amount,game,betId)}catch(e){}
+ try{if(typeof rankRecordPlay==='function')rankRecordPlay(amount,game)}catch(e){}
  const inviterId=myInviterId();if(inviterId==null||String(inviterId)===String(me.id))return false;
  const commission=Math.floor(amount*INVITE_COMMISSION_PCT/100);if(commission<=0)return false;
  const eventId='invcom-'+(betId||('g'+Date.now().toString(36)+Math.random().toString(36).slice(2,9)));
@@ -6066,11 +6088,190 @@ function openInvite(skipPoll){const w=inviteWallet();const inviterId=myInviterId
  if(!skipPoll)pollInvite()}
 function openMedal(){openModal('<h3>🏅 Medal</h3><div class="grid">'+extra.medals.concat(['🎖️','🌟']).map(m=>`<div class="tile"><span>${m}</span>Medal</div>`).join('')+'</div>')}
 function openLevel(){if(me)adoptServerXp(me.id,userXpOf(me.id));const li=typeof rocketLevelInfo==='function'?rocketLevelInfo():{level:userLevelOf(me&&me.id),xp:userXpOf(me&&me.id),left:100,next:100,pct:0};openModal(`<h3>📈 Level</h3><h1>Lv.${li.level}</h1><p><b>${fmt(li.xp)} XP</b> · ${fmt(li.left)} more XP for Next Lv.${li.level+1} (${fmt(li.next)} XP total to level up)</p><div class="progress" style="background:#eee"><i style="width:${li.pct}%"></i></div><p class="muted">🎁 Gift EXP: gift in ANY room — every full 50,000 gift coins gives +100 EXP (first 50K = Level 2). Small gifts add up. ⭐ Rocket EXP: TOP1/2/3 gifters in each rocket (minimum 50,000 gift) get EXP — Lv.1 +100, Lv.2 +200, Lv.3 +350, Lv.4 +550, Lv.5 +900, Lv.6 +1300. XP and Level never reset, they stay forever.</p><button class="gold" onclick="rocketPanel()">🚀 Rocket Panel</button>`)}
-async function openRanking(tab='gift'){if(tab==='family')return openFamilyRanking();let rows='';
- if(db){const {data}=await db.from('profiles').select('*').order('coins',{ascending:false}).limit(10);await fetchProfiles((data||[]).map(p=>p.id));
- rows=(data||[]).map((p,i)=>{const pp=profiles[p.id]||p;return `<div class="listrow"><b>${i+1}.</b>${avatarHtml(pp.name,avatarOf(p.id,pp),44)}<div class="grow"><b>${svipName(pp.name,p.id)}</b>${svipBadge(p.id)}<div class="muted">ID ${100000+Number(p.id)} · 🏅 Lv.${userLevelOf(p.id)} · ⭐ ${fmt(userXpOf(p.id))} XP</div></div><b>🪙 ${fmt(p.coins)}</b></div>`}).join('')}
- openModal(`<h3>🏆 Ranking</h3><div class="tabs">${[['gift','Gift Star'],['family','Family'],['friend','Friend Star']].map(t=>`<button class="${tab===t[0]?'on':''}" onclick="openRanking('${t[0]}')">${t[1]}</button>`).join('')}</div>
- <div class="event">👑 TOP 1 Poster<br><b>${esc(me.name)}</b></div>${rows||'<p>No ranking yet.</p>'}`)}
+/* ===== Coin-play Ranking + CP system (item 179) =====
+   Ranking = ke koto coin game-e kheleche (bet), balance na.
+   Notun play __SH_PLAY__ batched event-e jay (15s batch, family-r moto).
+   Purono Greedy/Crazy/Crash bet event cutoff-er ager gula-o count hoy,
+   cutoff-er porer gula na — na hole play batch-er shathe double hoto.
+   Lucky 777-r purono bet-er server record chilo na, ekhon theke count. */
+const RANK_PLAY_CUTOFF=1797768000000; /* 2026-12-20 18:00 Asia/Dhaka */
+let rankTopCache=null,rankFetchAt=0,rankFetching=false,_rankPlayTimer=null;
+function rankRecordPlay(amount,game){if(!me||!(amount>0))return false;
+ let pend=extra.playPending;
+ if(!pend||String(pend.userId)!==String(me.id)){
+  if(pend&&Number(pend.coins)>0)rankFlushPlay();
+  pend=extra.playPending={userId:me.id,userName:me.name||'',coins:0,count:0,
+   sid:'PL'+me.id+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),at:Date.now()}}
+ pend.coins=(Number(pend.coins)||0)+Math.floor(amount);pend.count=(Number(pend.count)||0)+1;
+ pend.game=game||pend.game||'Game';pend.at=Date.now();pend.userName=me.name||pend.userName;
+ /* Nijer pending sathe sathe nijer ranking-e jog, server-e 15s batch-e jabe */
+ if(rankTopCache){const mine=rankTopCache.find(r=>String(r.id)===String(me.id));
+  if(mine){mine.coins+=Math.floor(amount);mine.name=me.name||mine.name}
+  else rankTopCache.push({id:me.id,name:me.name||'',coins:Math.floor(amount)});
+  rankTopCache.sort((a,b)=>b.coins-a.coins||Number(a.id)-Number(b.id))}
+ saveExtra();
+ if(!_rankPlayTimer)_rankPlayTimer=setTimeout(()=>{_rankPlayTimer=null;rankFlushPlay()},15000);
+ return true}
+async function rankFlushPlay(){const pend=extra.playPending;
+ if(!pend||!me||Number(pend.coins)<=0)return false;
+ if(!db)return false; /* offline: pending thakbe, pore jabe */
+ try{const rid=(room&&room.id)||(ownRoom&&ownRoom.id)||await rechargeRoomId();if(!rid)return false;
+  const r=await db.from('messages').insert({room_id:rid,profile_id:me.id,name:'__SH_PLAY__',
+   text:JSON.stringify({sid:pend.sid,userId:me.id,userName:pend.userName||me.name||'',
+    coins:Math.floor(Number(pend.coins)||0),count:pend.count||1,game:pend.game||'Game',at:pend.at||Date.now()})});
+  if(r&&r.error)throw r.error;
+  if(extra.playPending&&extra.playPending.sid===pend.sid){extra.playPending=null;saveExtra()}
+  return true}catch(e){return false}}
+async function loadRanking(force){if(rankFetching)return rankTopCache;
+ if(!force&&rankTopCache&&Date.now()-rankFetchAt<(shSlow()?180000:90000))return rankTopCache;
+ if(!db)return rankTopCache;rankFetching=true;rankFetchAt=Date.now();
+ try{await rankFlushPlay();
+  const by={},seen=new Set();
+  const add=(uid,name,coins)=>{uid=Number(uid);coins=Math.floor(Number(coins)||0);
+   if(!uid||coins<=0)return;const k=String(uid);
+   if(!by[k])by[k]={id:uid,name:name||'',coins:0};
+   if(name)by[k].name=name;by[k].coins+=coins};
+  const grab=async(names,limit)=>{try{const q=await db.from('messages')
+   .select('id,profile_id,name,text').in('name',names).order('id',{ascending:false}).limit(limit);
+   return q.data||[]}catch(e){return[]}};
+  const [play,greedy,crazy,crash]=await Promise.all([
+   grab(['__SH_PLAY__'],500),grab(['__SH_GREEDY_BET__'],300),
+   grab(['__SH_CRAZY_BET__'],300),grab(['__SH_CRASH_BET__'],200)]);
+  play.forEach(m=>{try{const ev=JSON.parse(m.text);if(!ev||!ev.sid||seen.has(ev.sid))return;
+   if(String(ev.userId)!==String(m.profile_id))return;seen.add(ev.sid);
+   add(ev.userId,ev.userName,ev.coins)}catch(e){}});
+  [[greedy],[crazy],[crash]].forEach(([rows])=>rows.forEach(m=>{try{const ev=JSON.parse(m.text);
+   if(!ev||!ev.betId||seen.has(ev.betId))return;
+   if(Number(ev.at||0)>=RANK_PLAY_CUTOFF)return; /* notun bet play batch-e ache */
+   if(String(ev.userId)!=null&&String(ev.userId)!==String(m.profile_id))return;
+   seen.add(ev.betId);add(m.profile_id,ev.name,ev.amount)}catch(e){}}));
+  /* Nijer pending (server-e jayni) nijer total-e jog */
+  if(me&&extra.playPending&&Number(extra.playPending.coins)>0)
+   add(me.id,me.name,extra.playPending.coins);
+  rankTopCache=Object.values(by).sort((a,b)=>b.coins-a.coins||Number(a.id)-Number(b.id)).slice(0,50);
+  if(rankTopCache.length)await fetchProfiles(rankTopCache.slice(0,20).map(r=>r.id));
+ }catch(e){}finally{rankFetching=false}
+ if(typeof renderHomeShortcuts==='function')renderHomeShortcuts();
+ return rankTopCache}
+function maybeLoadRanking(){if(!me||document.hidden)return;
+ if(typeof isGameOpen==='function'&&isGameOpen())return;
+ if(rankFetchAt&&Date.now()-rankFetchAt<120000)return;
+ if(rankFetching)return;loadRanking(false)}
+function rankRowHtml(r,i){const pp=profiles[r.id];
+ const nm=(pp&&pp.name)||r.name||('ID '+(100000+Number(r.id)));
+ return `<div class="listrow" onclick="openUserProfile(${r.id})"><b>${i+1}.</b>${avatarHtml(nm,avatarOf(r.id,pp),44)}<div class="grow"><b>${svipName(nm,r.id)}</b>${svipBadge(r.id)}<div class="muted">ID ${100000+Number(r.id)} · 🏅 Lv.${userLevelOf(r.id)} · ⭐ ${fmt(userXpOf(r.id))} XP</div></div><b>🎮 🪙 ${fmt(r.coins)}</b></div>`}
+function rankPodiumHtml(list){const pod=(r,i)=>{if(!r)return `<div class="rankPod p${i+1}"><div class="avatar" style="width:${i===0?72:58}px;height:${i===0?72:58}px;background:#eceff1;color:#90a4ae">🏆</div><div class="rpName muted">Empty</div><div class="rpCoin">—</div><div class="rpBase">TOP ${i+1}</div></div>`;
+  const pp=profiles[r.id];const nm=(pp&&pp.name)||r.name||('ID '+(100000+Number(r.id)));
+  return `<div class="rankPod p${i+1}" onclick="openUserProfile(${r.id})">${i===0?'<div style="font-size:22px">👑</div>':''}${avatarHtml(nm,avatarOf(r.id,pp),i===0?72:58)}<div class="rpName">${svipName(nm,r.id)}</div><div class="rpCoin">🎮 🪙 ${fmt(r.coins)}</div><div class="rpBase">TOP ${i+1}</div></div>`};
+ return `<div class="rankPodium">${pod(list[1],1)}${pod(list[0],0)}${pod(list[2],2)}</div>`}
+function rankingTabs(tab){return `<div class="tabs">${[['gift','🎮 Coin Play'],['family','👨‍👩‍👧 Family'],['friend','💞 CP']].map(t=>`<button class="${tab===t[0]?'on':''}" onclick="openRanking('${t[0]}')">${t[1]}</button>`).join('')}</div>`}
+async function openRanking(tab='gift'){if(tab==='family')return openFamilyRanking();
+ if(tab==='friend')return openCP();
+ openModal(`<h3>🏆 Ranking</h3>${rankingTabs('gift')}<p class="muted">Loading coin-play ranking…</p>`);
+ const list=await loadRanking(true)||[];
+ const rows=list.map((r,i)=>rankRowHtml(r,i)).join('');
+ openModal(`<h3>🏆 Ranking</h3>${rankingTabs('gift')}
+ <div class="event">🎮 Coin Play Ranking<br><b>Who played the most coins in games</b></div>
+ ${list.length?rankPodiumHtml(list):''}
+ ${rows||'<p class="muted">No coin play yet. Play Greedy, Crazy Fruit, Crash Rocket or Lucky 777 and the Top 1 / 2 / 3 players will show here.</p>'}`)}
+/* ===== CP (couple) system: request -> accept/reject -> pair, break =====
+   Server event __SH_CP__, sender profile_id diye jachai. Ekjon-er ekta-i
+   CP; nijer shathe na; onner CP thakle request jabe na. Free. */
+let cpState={pairs:{},requests:{},loaded:false},cpFetching=false,cpFetchAt=0,cpCursor=0,cpSearchRows=null,cpBreakArm=false;
+function cpKey(a,b){return [String(a),String(b)].sort((x,y)=>Number(x)-Number(y)).join(':')}
+function cpPartnerOf(pid){if(pid==null)return null;
+ const pr=cpState.pairs[String(pid)];if(pr)return pr;
+ if(me&&String(pid)===String(me.id)&&extra.cpPartner&&extra.cpPartner.id)return extra.cpPartner;
+ return null}
+function cpIncoming(){if(!me)return[];return Object.values(cpState.requests)
+ .filter(r=>String(r.toId)===String(me.id)&&r.status==='pending')}
+function cpOutgoing(){if(!me)return[];return Object.values(cpState.requests)
+ .filter(r=>String(r.fromId)===String(me.id)&&r.status==='pending')}
+function applyCpEvent(ev,senderId){if(!ev||!ev.type||ev.fromId==null||ev.toId==null)return false;
+ if(String(ev.fromId)===String(ev.toId))return false;
+ if(senderId!=null&&String(senderId)!==String(ev.fromId))return false;
+ const k=cpKey(ev.fromId,ev.toId);
+ if(ev.type==='request'){
+  if(cpState.pairs[String(ev.fromId)]||cpState.pairs[String(ev.toId)])return false;
+  const old=cpState.requests[k];
+  if(old&&old.status==='pending')return false;
+  cpState.requests[k]={fromId:ev.fromId,toId:ev.toId,fromName:ev.fromName||'',toName:ev.toName||'',
+   status:'pending',at:Number(ev.at||Date.now())};return true}
+ if(ev.type==='accept'){
+  const req=cpState.requests[k];
+  if(!req||req.status!=='pending')return false;
+  if(String(req.toId)!==String(ev.fromId)||String(req.fromId)!==String(ev.toId))return false;
+  if(cpState.pairs[String(ev.fromId)]||cpState.pairs[String(ev.toId)])return false;
+  req.status='accepted';
+  cpState.pairs[String(req.fromId)]={id:req.toId,name:req.toName||'',since:Number(ev.at||Date.now())};
+  cpState.pairs[String(req.toId)]={id:req.fromId,name:req.fromName||'',since:Number(ev.at||Date.now())};
+  Object.values(cpState.requests).forEach(r=>{if(r.status==='pending'&&
+   [r.fromId,r.toId].some(x=>String(x)===String(req.fromId)||String(x)===String(req.toId)))r.status='closed'});
+  return true}
+ if(ev.type==='reject'||ev.type==='cancel'){
+  const req=cpState.requests[k];if(!req||req.status!=='pending')return false;
+  if(ev.type==='reject'&&String(req.toId)!==String(ev.fromId))return false;
+  if(ev.type==='cancel'&&String(req.fromId)!==String(ev.fromId))return false;
+  req.status=ev.type==='reject'?'rejected':'cancelled';return true}
+ if(ev.type==='break'){
+  const a=cpState.pairs[String(ev.fromId)],b=cpState.pairs[String(ev.toId)];
+  if(!a||String(a.id)!==String(ev.toId)||!b||String(b.id)!==String(ev.fromId))return false;
+  delete cpState.pairs[String(ev.fromId)];delete cpState.pairs[String(ev.toId)];
+  const req=cpState.requests[k];if(req)req.status='broken';return true}
+ return false}
+function cpAfterChange(notify){const partner=me?cpState.pairs[String(me.id)]:null;
+ extra.cpPartner=partner?{id:partner.id,name:partner.name,since:partner.since}:null;
+ extra.cp=partner?(partner.name||''):'';saveExtra();
+ if(notify&&me){extra.cpSeen=Array.isArray(extra.cpSeen)?extra.cpSeen:[];
+  const note=(key,icon,title,sub)=>{if(extra.cpSeen.includes(key))return;
+   extra.cpSeen.push(key);extra.cpSeen=extra.cpSeen.slice(-100);saveExtra();
+   if(typeof queueGrant==='function')queueGrant(icon,title,sub)};
+  cpIncoming().forEach(r=>note('req:'+cpKey(r.fromId,r.toId)+':'+r.at,'💞',
+   '💞 CP request from '+(r.fromName||('ID '+(100000+Number(r.fromId)))),
+   'Open CP / Friend to Accept or Reject'));
+  if(partner)note('pair:'+cpKey(me.id,partner.id)+':'+partner.since,'💞',
+   '💞 You are now CP with '+(partner.name||('ID '+(100000+Number(partner.id))))+'!',
+   'Your CP pair shows in Profile and Home')}
+ if(typeof renderHomeShortcuts==='function')renderHomeShortcuts();
+ const sh=document.getElementById('sheet');
+ if(sh&&document.getElementById('modal').style.display!=='none'&&sh.innerHTML.includes('CP / Friend')&&!(document.activeElement&&document.activeElement.id==='cpId'))openCP(true)}
+async function publishCpEvent(ev){const ok=applyCpEvent(ev,me&&me.id);cpAfterChange(false);
+ if(!db||!me)return ok;
+ try{const rid=(room&&room.id)||(ownRoom&&ownRoom.id)||await rechargeRoomId();if(!rid)throw new Error('no room');
+  const r=await db.from('messages').insert({room_id:rid,profile_id:me.id,name:'__SH_CP__',text:JSON.stringify(ev)});
+  if(r&&r.error)throw r.error;return true}
+ catch(e){extra.cpPending=Array.isArray(extra.cpPending)?extra.cpPending:[];
+  extra.cpPending.push(ev);extra.cpPending=extra.cpPending.slice(-50);saveExtra();return false}}
+async function syncCP(force){if(!db||!me||cpFetching)return false;
+ if(!force&&cpState.loaded&&Date.now()-cpFetchAt<(shSlow()?120000:60000))return false;
+ cpFetching=true;cpFetchAt=Date.now();let changed=false;
+ try{if(!cpCursor)cpCursor=shCursor('cp');const asc=!!(cpCursor&&cpState.loaded);
+  let q=db.from('messages').select('id,profile_id,text').eq('name','__SH_CP__');
+  if(asc)q=q.gt('id',cpCursor);
+  const res=await q.order('id',{ascending:asc}).limit(asc?100:500);
+  (res.data||[]).forEach(m=>{cpCursor=Math.max(cpCursor,Number(m.id)||0)});
+  shSetCursor('cp',cpCursor);
+  const rows=asc?(res.data||[]):(res.data||[]).slice().reverse();
+  if(!asc){cpState={pairs:{},requests:{},loaded:false}}
+  for(let i=0;i<rows.length;i++){try{const ev=JSON.parse(rows[i].text);
+   if(applyCpEvent(ev,rows[i].profile_id))changed=true}catch(e){}
+   if(i%100===99&&typeof shYield==='function')await shYield()}
+  cpState.loaded=true;
+  const pend=Array.isArray(extra.cpPending)?extra.cpPending.slice():[];extra.cpPending=[];
+  for(const ev of pend){applyCpEvent(ev,me.id);
+   try{const rid=await rechargeRoomId();
+    const r=await db.from('messages').insert({room_id:rid,profile_id:me.id,name:'__SH_CP__',text:JSON.stringify(ev)});
+    if(r&&r.error)extra.cpPending.push(ev)}catch(e){extra.cpPending.push(ev)}}
+  const ids=new Set();Object.values(cpState.pairs).forEach(p=>ids.add(Number(p.id)));
+  cpIncoming().concat(cpOutgoing()).forEach(r=>{ids.add(Number(r.fromId));ids.add(Number(r.toId))});
+  if(ids.size)fetchProfiles([...ids]).then(()=>cpAfterChange(false));
+  cpAfterChange(true);
+ }catch(e){}finally{cpFetching=false}
+ return changed}
+function maybeSyncCP(){if(!me||document.hidden)return;
+ if(typeof isGameOpen==='function'&&isGameOpen())return;
+ if(cpFetchAt&&Date.now()-cpFetchAt<90000)return;
+ syncCP(false)}
 // ===== Family system: create/logo/members/join/leader/co-leader/notification/support =====
 // Server sync: __SH_FAMILY__ event diye (follow/profile-er motoi), sob phone-e ek-i family dekhabe.
 let famState={families:{},loaded:false},famFetching=false,famFetchAt=0,famCursor=0,famLogoDraft='',famQuery='',famConfirm={};
@@ -6092,7 +6293,7 @@ function famWeekReward(f){const t=famWeekPlay(f);let r=0,next=null;
  return {play:t,reward:r,next:next,claimed:!!(f&&me&&f.weekRewardClaimed&&f.weekRewardClaimed[famWeekKey()+':'+me.id])}}
 function famLevel(f){const pts=(famSupportTotal(f)+famPlayTotal(f))/100000+famMemberCount(f)*2;return Math.max(1,Math.min(30,1+Math.floor(pts/10)))}
 function famWeekLevel(f){const s=famWeekSupport(f);const th=[100000,500000,1000000,5000000,10000000,25000000,50000000,100000000];let lv=0;th.forEach((t,i)=>{if(s>=t)lv=i+1});return lv}
-function famAllSorted(){return Object.values(famState.families).filter(f=>!f.disbanded).sort((a,b)=>(famSupportTotal(b)+famPlayTotal(b)+famMemberCount(b)*100000)-(famSupportTotal(a)+famPlayTotal(a)+famMemberCount(a)*100000))}
+function famAllSorted(){const wk=f=>famWeekPlay(f)+famWeekSupport(f);return Object.values(famState.families).filter(f=>!f.disbanded).sort((a,b)=>wk(b)-wk(a)||(famPlayTotal(b)+famSupportTotal(b))-(famPlayTotal(a)+famSupportTotal(a))||famMemberCount(b)-famMemberCount(a))}
 function famRank(f){const i=famAllSorted().findIndex(x=>x.id===f.id);return i<0?99:i+1}
 function myFamily(){if(!me)return null;return Object.values(famState.families).find(f=>!f.disbanded&&f.members&&f.members[me.id])||null}
 function familyOfUser(pid){return Object.values(famState.families).find(f=>!f.disbanded&&f.members&&f.members[pid])||null}
@@ -6349,21 +6550,107 @@ async function famClaimBonus(){const mf=myFamily();if(!mf||String(mf.leaderId)!=
 function famInvite(){const mf=myFamily();if(!mf)return toast('Please create or join a family first');
  copyText('👨‍👩‍👧 My family "'+mf.name+'" (Family ID: '+mf.displayId+')!\nOpen SH-Group Voice Chat Rooms, go to Family, search and tap Join.\nApp: https://shk-squad-official.github.io/sh-group/');
  toast('✉️ Invite link copied')}
-async function openFamilyRanking(){syncFamily(false);
+async function openFamilyRanking(){openModal(`<h3>🏆 Ranking</h3>${rankingTabs('family')}<p class="muted">Loading family ranking…</p>`);
+ await syncFamily(false);
  const list=famAllSorted();
- const rows=list.map((f,i)=>`<div class="famListRow">${famLogoHtml(f)}
+ const score=f=>famWeekPlay(f)+famWeekSupport(f);
+ const pod=(f,i)=>{if(!f)return `<div class="rankPod p${i+1}"><div class="avatar" style="width:${i===0?72:58}px;height:${i===0?72:58}px;background:#eceff1;color:#90a4ae">👨‍👩‍👧</div><div class="rpName muted">Empty</div><div class="rpCoin">—</div><div class="rpBase">TOP ${i+1}</div></div>`;
+  return `<div class="rankPod p${i+1}" onclick="openFamily()">${i===0?'<div style="font-size:22px">👑</div>':''}${famLogoHtml(f)}<div class="rpName">${esc(f.name)}</div><div class="rpCoin">🎮 🪙 ${fmt(score(f))} this week</div><div class="rpBase">TOP ${i+1}</div></div>`};
+ const rows=list.map((f,i)=>`<div class="famListRow" onclick="openFamily()">${famLogoHtml(f)}
   <div style="flex:1;min-width:0"><b>${i+1}. ${esc(f.name)}</b> <span class="famRole leader">Lv.${famLevel(f)}</span>
-  <div class="muted" style="font-size:12.5px">👑 ${esc(f.leaderName||'')} · 👥 ${famMemberCount(f)} · ❤️ 🪙 ${fmt(famSupportTotal(f))} · 🎮 Week 🪙 ${fmt(famWeekPlay(f))}</div></div>
-  <button class="famJoinBtn" onclick="openFamily()">Dekho ›</button></div>`).join('');
- openModal(`<h3>🏆 Ranking</h3><div class="tabs">${[['gift','Gift Star'],['family','Family'],['friend','Friend Star']].map(t=>`<button class="${t[0]==='family'?'on':''}" onclick="openRanking('${t[0]}')">${t[1]}</button>`).join('')}</div>
- <div class="event">🔴 Family Honor · This Week<br><b>Support your family and climb up</b></div>${rows||'<p class="muted">No families yet. Create a family and it will show here.</p>'}`)}
-function openCP(){const _cpStack=!document.getElementById('sheet').innerHTML.includes('CP / Friend');openModal(`<div class="event"><h3>💞 CP / Friend</h3><p>CP Lv1-15 · Ring Gallery · Room Emoji · Profile · Broadcast · Frame & Theme</p></div>
- <p>${extra.cp?'CP: <b>'+esc(extra.cp)+'</b>':'No CP yet.'}</p>
- <input id="cpId" placeholder="Friend ID / Name">
- <button onclick="bindCP()">CP Request / Bind (600K coins)</button>
- <p class="muted">Friend 0/9 invite · Privileges increase with level.</p>`,{stack:_cpStack})}
-async function bindCP(){const v=document.getElementById('cpId').value.trim();if(!v)return toast('Enter Friend ID');
- if(extra.cp!==v&&!await spend(600000))return;extra.cp=v;saveExtra();openCP();toast('CP bound 💞')}
+  <div class="muted" style="font-size:12.5px">👑 ${esc(f.leaderName||'')} · 👥 ${famMemberCount(f)} members · 🎮 Week play 🪙 ${fmt(famWeekPlay(f))} · ❤️ Support 🪙 ${fmt(famWeekSupport(f))}</div></div>
+  <b>🪙 ${fmt(score(f))}</b></div>`).join('');
+ openModal(`<h3>🏆 Ranking</h3>${rankingTabs('family')}
+ <div class="event">👨‍👩‍👧 Family Honor · This Week<br><b>Top family by member coin play + support</b></div>
+ ${list.length?`<div class="rankPodium">${pod(list[1],1)}${pod(list[0],0)}${pod(list[2],2)}</div>`:''}
+ ${rows||'<p class="muted">No families yet. Create a family, play coin games with members, and the top family will show here.</p>'}`)}
+function cpUserRow(u,btnHtml){const pp=profiles[u.id];
+ const nm=(pp&&pp.name)||u.name||('ID '+(100000+Number(u.id)));
+ return `<div class="listrow"><span onclick="openUserProfile(${u.id})">${avatarHtml(nm,avatarOf(u.id,pp),44)}</span><div class="grow" onclick="openUserProfile(${u.id})"><b>${svipName(nm,u.id)}</b>${svipBadge(u.id)}<div class="muted">ID ${100000+Number(u.id)} · 🏅 Lv.${userLevelOf(u.id)}</div></div>${btnHtml||''}</div>`}
+function cpSuggestions(){ensureFollowExtra();const ids=[];
+ const push=id=>{id=Number(id);if(id&&me&&String(id)!==String(me.id)&&!ids.includes(id))ids.push(id)};
+ (seats||[]).forEach(x=>push(x.profile_id));
+ extra.followingIds.forEach(push);extra.followerIds.forEach(push);
+ return ids.slice(0,12).map(id=>({id,name:(profiles[id]&&profiles[id].name)||extra.followNames[id]||''}))}
+async function openCP(fromSync){if(!me)return;
+ if(!fromSync){openModal(`<div class="event"><h3>💞 CP / Friend</h3><p>Loading CP…</p></div>`);
+  await Promise.all([syncCP(true),syncFollows(false)]);}
+ const partner=cpPartnerOf(me.id);
+ const incoming=cpIncoming(),outgoing=cpOutgoing();
+ const sugg=partner?[]:cpSuggestions().filter(u=>!cpPartnerOf(u.id)&&
+  !outgoing.some(r=>String(r.toId)===String(u.id)));
+ if(sugg.length)fetchProfiles(sugg.map(u=>u.id)).then(ch=>{if(ch)openCP(true)});
+ let html=`<div class="event"><h3>💞 CP / Friend</h3><p>Make CP with one person — they accept, then your pair shows in Profile and Home.</p></div>`;
+ if(partner){const pp=profiles[partner.id];const pnm=(pp&&pp.name)||partner.name||('ID '+(100000+Number(partner.id)));
+  html+=`<div class="cpPairCard"><div class="cpFaces"><span onclick="openUserProfile(${me.id})">${avatarHtml(me.name,extra.avatar,64)}</span><span style="font-size:26px">💚</span><span onclick="openUserProfile(${partner.id})">${avatarHtml(pnm,avatarOf(partner.id,pp),64)}</span></div>
+  <b>${esc(me.name)} 💞 ${esc(pnm)}</b><div>ID ${100000+Number(partner.id)}${partner.since?' · CP since '+new Date(partner.since).toLocaleDateString():''}</div></div>
+  <button class="alt" onclick="breakCP(this)">${cpBreakArm?'⚠️ Tap again to break CP':'💔 Break CP'}</button>`}
+ else{
+  if(incoming.length)html+=`<h4>💞 CP requests for you</h4>`+incoming.map(r=>cpUserRow({id:r.fromId,name:r.fromName},
+   `<span class="cpRowBtns"><button onclick="respondCP(${r.fromId},true)">Accept</button><button class="alt" onclick="respondCP(${r.fromId},false)">Reject</button></span>`)).join('');
+  if(outgoing.length)html+=`<h4>⏳ Request sent</h4>`+outgoing.map(r=>cpUserRow({id:r.toId,name:r.toName},
+   `<span class="cpRowBtns"><button class="alt" onclick="cancelCP(${r.toId})">Cancel</button></span>`)).join('');
+  html+=`<h4>🔍 Find a person</h4><input id="cpId" placeholder="User ID or name">
+  <button onclick="searchCP()">Search</button><div id="cpSearchBox">${cpSearchHtml()}</div>`;
+  if(sugg.length)html+=`<h4>👥 People you may know</h4>`+sugg.map(u=>cpUserRow(u,
+   `<span class="cpRowBtns"><button onclick="sendCPRequest(${u.id})">💞 CP Request</button></span>`)).join('');
+  if(!incoming.length&&!outgoing.length&&!sugg.length)
+   html+=`<p class="muted">No CP yet. Search by User ID or name and send a CP request.</p>`}
+ const _cpStack=!fromSync&&!document.getElementById('sheet').innerHTML.includes('CP / Friend');
+ openModal(html,{stack:_cpStack})}
+function cpSearchHtml(){if(!cpSearchRows)return '';
+ if(!cpSearchRows.length)return '<p class="muted">No user found. Check the ID or name.</p>';
+ return cpSearchRows.map(u=>{
+  if(String(u.id)===String(me.id))return cpUserRow(u,'<span class="muted">You</span>');
+  if(cpPartnerOf(u.id))return cpUserRow(u,'<span class="muted">Already has CP</span>');
+  if(cpOutgoing().some(r=>String(r.toId)===String(u.id)))return cpUserRow(u,'<span class="muted">⏳ Sent</span>');
+  if(cpIncoming().some(r=>String(r.fromId)===String(u.id)))
+   return cpUserRow(u,`<span class="cpRowBtns"><button onclick="respondCP(${u.id},true)">Accept</button></span>`);
+  return cpUserRow(u,`<span class="cpRowBtns"><button onclick="sendCPRequest(${u.id})">💞 CP Request</button></span>`)}).join('')}
+async function searchCP(){const v=(document.getElementById('cpId')||{}).value?.trim()||'';
+ if(!v)return toast('Enter a User ID or name');
+ cpSearchRows=null;const box=document.getElementById('cpSearchBox');
+ if(box)box.innerHTML='<p class="muted">Searching…</p>';
+ let rows=[];
+ try{if(db){const digits=v.replace(/\D/g,'');
+  if(digits&&digits.length>=3){const uid=Number(digits)>=100000?Number(digits)-100000:Number(digits);
+   const q=await db.from('profiles').select('id,name').eq('id',uid).limit(1);rows=q.data||[]}
+  if(!rows.length){const q=await db.from('profiles').select('id,name').ilike('name','%'+v.replace(/[%_]/g,'')+'%').limit(10);rows=q.data||[]}}}catch(e){}
+ rows.forEach(u=>{profiles[u.id]=Object.assign({},profiles[u.id]||{},u)});
+ cpSearchRows=rows;await syncCP(false);
+ if(rows.length)await fetchProfiles(rows.map(u=>u.id));
+ const b2=document.getElementById('cpSearchBox');if(b2)b2.innerHTML=cpSearchHtml();
+ else openCP(true)}
+async function sendCPRequest(pid){pid=Number(pid);if(!me||!pid)return;
+ if(String(pid)===String(me.id))return toast('You cannot make CP with yourself');
+ await syncCP(true);
+ if(cpPartnerOf(me.id))return toast('You already have a CP. Break it first.');
+ if(cpPartnerOf(pid))return toast('This person already has a CP');
+ if(cpOutgoing().some(r=>String(r.toId)===String(pid)))return toast('CP request already sent');
+ if(cpIncoming().some(r=>String(r.fromId)===String(pid)))return respondCP(pid,true);
+ const nm=(profiles[pid]&&profiles[pid].name)||'';
+ await publishCpEvent({type:'request',fromId:me.id,toId:pid,fromName:me.name||'',toName:nm,at:Date.now()});
+ toast('💞 CP request sent'+(nm?' to '+nm:'')+'. They can Accept from CP / Friend.');
+ openCP(true)}
+async function respondCP(pid,accept){pid=Number(pid);await syncCP(true);
+ const req=cpIncoming().find(r=>String(r.fromId)===String(pid));
+ if(!req)return toast('This CP request is no longer available');
+ if(accept&&cpPartnerOf(me.id))return toast('You already have a CP');
+ if(accept&&cpPartnerOf(pid))return toast('This person already has a CP');
+ await publishCpEvent({type:accept?'accept':'reject',fromId:me.id,toId:pid,
+  fromName:me.name||'',toName:req.fromName||'',at:Date.now()});
+ toast(accept?'💞 CP made! You are now a CP pair.':'CP request rejected');
+ openCP(true)}
+async function cancelCP(pid){pid=Number(pid);
+ await publishCpEvent({type:'cancel',fromId:me.id,toId:pid,fromName:me.name||'',at:Date.now()});
+ toast('CP request cancelled');openCP(true)}
+async function breakCP(btn){const partner=cpPartnerOf(me.id);if(!partner)return;
+ if(!cpBreakArm){cpBreakArm=true;if(btn)btn.textContent='⚠️ Tap again to break CP';
+  setTimeout(()=>{cpBreakArm=false},4000);return}
+ cpBreakArm=false;
+ await publishCpEvent({type:'break',fromId:me.id,toId:partner.id,fromName:me.name||'',toName:partner.name||'',at:Date.now()});
+ toast('💔 CP broken');openCP(true)}
+async function bindCP(){return searchCP()}
 
 const STORE={
 Frame:[['👑','Royal Gold Frame',500000,'linear-gradient(145deg,#f59e0b,#fde68a,#b45309)'],['💖','Pink Love Frame',120000,'linear-gradient(145deg,#ec4899,#fbcfe8,#be185d)'],['💎','Diamond Frame',800000,'linear-gradient(145deg,#06b6d4,#e0f2fe,#2563eb)'],['🔥','Fire Frame',300000,'linear-gradient(145deg,#ef4444,#f97316,#facc15)'],['🌙','Moon Frame',200000,'linear-gradient(145deg,#312e81,#818cf8,#e0e7ff)'],['🦋','Butterfly Frame',250000,'linear-gradient(145deg,#a855f7,#ec4899,#67e8f9)'],['🐉','Dragon Frame',1500000,'linear-gradient(145deg,#052e16,#16a34a,#facc15)'],['🌈','Rainbow Frame',600000,'linear-gradient(145deg,#ef4444,#facc15,#22c55e,#3b82f6,#a855f7)'],['🦁','Lion King Frame',1000000,'linear-gradient(145deg,#78350f,#f59e0b,#ef4444)'],['🌸','Sakura Frame',350000,'linear-gradient(145deg,#f9a8d4,#fff1f2,#f472b6)'],['⚡','Lightning Frame',700000,'linear-gradient(145deg,#111827,#facc15,#fff)'],['🦚','Peacock Frame',900000,'linear-gradient(145deg,#064e3b,#06b6d4,#a855f7)'],['🏰','Castle Frame',1200000,'linear-gradient(145deg,#1e1b4b,#7c3aed,#f59e0b)'],['💫','Galaxy Frame',2000000,'linear-gradient(145deg,#020617,#7c3aed,#ec4899,#22d3ee)']],
@@ -6643,6 +6930,7 @@ function startAdminSync(){
  setTimeout(()=>{if(!document.hidden&&typeof pollGiftWallet==='function')pollGiftWallet()},_stag*2);
  setTimeout(()=>{if(!document.hidden&&typeof pollInvite==='function')pollInvite()},_stag*3);
  setTimeout(()=>{if(!document.hidden){pollAdminConfig();refreshMyCoins()}},_stag*4);
+ setTimeout(()=>{if(!document.hidden&&typeof syncCP==='function')syncCP(false)},_stag*5);
  if(grantTimer)clearInterval(grantTimer);let _syncStep=0;
  grantTimer=setInterval(()=>{if(document.hidden||!navigator.onLine)return;_syncStep=(_syncStep+1)%4;if(_syncStep!==0&&typeof isGameOpen==='function'&&isGameOpen())return;
   if(_syncStep===0)pollGrants();else if(_syncStep===1){if(typeof pollGiftWallet==='function')pollGiftWallet()}
@@ -7048,7 +7336,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-20-profile-medal-swipe-step-back';
+const SH_BUILD='2026-12-20-ranking-cp-family-top';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
