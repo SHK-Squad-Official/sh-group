@@ -3899,7 +3899,6 @@ function greedyHtml(){const info=greedyInfo(),g=greedyBets(info.round),win=greed
  const pos=[[50,13],[76.2,23.8],[87,50],[76.2,76.2],[50,87],[23.8,76.2],[13,50],[23.8,23.8]];
  const label=info.phase==='bet'?'Bet Time':info.phase==='drawing'?'Drawing':'Show Time';
  let overlay='';
- if(info.phase==='bet'&&info.t<3)overlay='<div class="greedyBanner">🎉 Betting Started!</div>';
  if(info.phase==='show'){const prize=g.prize||0,total=greedyBetTotal(g);
   const wlabel=win==='fruit'?'🍎 Fruit':win==='pizza'?'🍕 Pizza':FOODS[win][0]+' '+FOODS[win][1];
   const topHtml=greedyTopListHtml(info.round,win);
@@ -4108,7 +4107,6 @@ function crazyHtml(){const info=crazyInfo(),g=crazyBets(info.round),win=crazyWin
  const label=info.phase==='bet'?'BET TIME':info.phase==='drawing'?'DRAWING':'SHOW TIME';
  const players=crazyOnlinePlayers();
  let overlay='';
- if(info.phase==='bet'&&info.t<3)overlay='<div class="greedyBanner">🎉 Betting Started!</div>';
  if(info.phase==='show'){const prize=g.prize||0,total=crazyBetTotal(g);
   const wlabel=win==='fruit'?'✨ Lucky':win==='outside'?'🌈 Super Lucky':FRUITS[win][0]+' '+FRUITS[win][1];
   const topHtml=crazyTopListHtml(info.round,win);
@@ -5796,7 +5794,7 @@ setInterval(()=>{if(document.hidden)return;const ev=eventList().filter(e=>e.live
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},4000);
-const SH_BUILD='2026-12-20-mine-screenshot-layout';
+const SH_BUILD='2026-12-20-no-betting-started-banner';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
