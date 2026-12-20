@@ -1842,6 +1842,8 @@ const SUPABASE_URL = "https://wnruelckvdcwhreykmio.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_YXKlX3xSXK4fW3yMUilBuw_2jeF4ohE";
 // ================================================================
 const googleOAuthReturn=/access_token|refresh_token|provider_token|[?&]code=/.test(location.hash+location.search);
+try{const _invP=new URLSearchParams(location.search).get('invite')||new URLSearchParams(String(location.hash||'').replace(/^#/,'')).get('invite');
+ if(_invP)localStorage.setItem('shg_pending_invite',String(_invP).replace(/\D/g,''))}catch(e){}
 const configured=!SUPABASE_ANON_KEY.includes("PASTE_");
 if(!configured)document.getElementById('setup').style.display='block';
 const SUPABASE_AUTH_KEY='sb-'+new URL(SUPABASE_URL).hostname.split('.')[0]+'-auth-token';
@@ -1851,7 +1853,7 @@ let me=JSON.parse(localStorage.getItem('shg_me')||'null');
 let lang=localStorage.getItem('shg_lang')||'en';
 let room=null,allRooms=[],seats=[],profiles={},roomCounts={},roomHosts={},roomCat='All',timers=[],lastMsg=0,lastSignal=0,localStream=null,micFallback=false,silentCtx=null,peers={},muted=false,speakerOn=true,mySeat=null,ownRoom=null,wantSeatNo=null,lastAutoSeat=0,voiceChannel=null,seatChannel=null,micPromise=null,roomMinimized=false,chatGen=0,chatBaselineRoom=null,chatBaselinePromise=null;
 let lastProfileCreated=false,googleProfileMeta={},setupAvatarData='';
-const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',familyId:'',familyPending:[],cp:'',items:['Free Fire Mic Skin'],using:{'Free Fire Mic Skin':true},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],followingIds:[],followerIds:[],followNames:{},followPending:[],visitors:[],blocked:[],contrib:[],giftRecord:[],giftReceived:[],giftSeen:[],diamondWallets:{},bagRecord:[],rocket:0,rocketXp:0,rocketXpSeen:[],rocketFreeGiftDay:'',rocketFrameClaimed:false,rocketClaimed:[],rocketRooms:{},lockedSeats:{},roomAdmins:[],kicked:{},roomPass:{},roomTheme:{},roomThemeImage:{},micSkin:'fire',listBorder:'golden',roomCover:{},seatCount:{},events:null,announcement:'',gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},rechargeRequests:[],apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance cholche, pore try koro.',updateNotice:'',coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:40,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},chatCleared:{},notifications:[],checkinStreak:0,inviteCount:0,medals:['🥇','🥈','🥉','🏆','⭐','💎']};
+const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',familyId:'',familyPending:[],cp:'',items:['Free Fire Mic Skin'],using:{'Free Fire Mic Skin':true},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],followingIds:[],followerIds:[],followNames:{},followPending:[],visitors:[],blocked:[],contrib:[],giftRecord:[],giftReceived:[],giftSeen:[],diamondWallets:{},bagRecord:[],rocket:0,rocketXp:0,rocketXpSeen:[],rocketFreeGiftDay:'',rocketFrameClaimed:false,rocketClaimed:[],rocketRooms:{},lockedSeats:{},roomAdmins:[],kicked:{},roomPass:{},roomTheme:{},roomThemeImage:{},micSkin:'fire',listBorder:'golden',roomCover:{},seatCount:{},events:null,announcement:'',gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},rechargeRequests:[],apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance cholche, pore try koro.',updateNotice:'',coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:40,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},chatCleared:{},notifications:[],checkinStreak:0,inviteCount:0,inviteWallets:{},inviteBy:{},invitePending:[],inviteEligibleAt:{},medals:['🥇','🥈','🥉','🏆','⭐','💎']};
 let _storedExtra={};try{_storedExtra=JSON.parse(localStorage.getItem('shg_extra')||'{}')||{}}catch(e){}
 let extra=Object.assign({},DEF,_storedExtra);
 extra.items=Array.isArray(extra.items)?extra.items:[];extra.using=extra.using&&typeof extra.using==='object'?extra.using:{};
@@ -2273,7 +2275,7 @@ async function createProfileId(){
   me.name=name;me.gender=gender;me.birthday=birthday;me.bio=bio;me.avatar=setupAvatarData||'';
   extra.avatar=setupAvatarData||'';extra.gender=gender;extra.birthday=birthday;extra.bio=bio;
   extra.profileOwnerId=me.id;extra.profileOwnerEmail=me.email||me.mobile||'';
-  saveExtra();markProfileComplete();lastProfileCreated=false;
+  saveExtra();markProfileComplete();lastProfileCreated=false;try{markInviteEligible()}catch(e){}
   const payload={name:name,gender:gender,birthday:birthday,bio:bio,profile_complete:true};
   if(setupAvatarData)payload.avatar=setupAvatarData;
   markProfileComplete();saveMe();
@@ -2306,6 +2308,7 @@ async function afterLogin(options){
  try{startAdminSync()}catch(e){}
  try{syncMyProfileFromServer().then(()=>publishMyProfile(false))}catch(e){}
  try{publishRoomCover(false);syncFollows(true);syncFamily(true)}catch(e){}
+ try{if(lastProfileCreated)markInviteEligible();maybeBindPendingInvite();pollInvite()}catch(e){}
  if(extra.updateNotice)toast(extra.updateNotice)
 }
 async function login(){const name=document.getElementById('name').value.trim(),gmail=document.getElementById('gmail').value.trim();
@@ -2809,7 +2812,112 @@ function roomContribTotal(tab){tab=tab||'monthly';return (extra.contrib||[]).fil
 /* Cup shudhu gift coin-er jonno: game khelle (Greedy/777/Crash/
    Ludo, bet ba win) cup-e kichui jog hobe na. Daily/Weekly/
    Monthly list-eo shudhu gift coin-i dekhabe. */
-function recordGamePlay(){return false}
+/* ===== Invite Friend: notun user join korle inviter 10M coin,
+   ar invited friend jot coin game khelbe (bet) tar 10% commission
+   inviter pabe. Server event __SH_INVITE__ diye sync, dedupe soho.
+   Game coin cup/rocket-e jog hobe na (ager niyom-i thaklo). ===== */
+const INVITE_JOIN_REWARD=10000000,INVITE_COMMISSION_PCT=10,INVITE_BIND_WINDOW=7*864e5;
+function inviteWallet(){extra.inviteWallets=extra.inviteWallets&&typeof extra.inviteWallets==='object'?extra.inviteWallets:{};
+ const k=String(me?me.id:'0');
+ if(!extra.inviteWallets[k]||typeof extra.inviteWallets[k]!=='object')
+  extra.inviteWallets[k]={seen:[],invitees:{},totalReward:0,totalCommission:0,totalPlayed:0,history:[]};
+ const w=extra.inviteWallets[k];w.seen=Array.isArray(w.seen)?w.seen:[];w.invitees=w.invitees||{};
+ w.history=Array.isArray(w.history)?w.history:[];
+ w.totalReward=Number(w.totalReward)||0;w.totalCommission=Number(w.totalCommission)||0;w.totalPlayed=Number(w.totalPlayed)||0;
+ return w}
+function myInviterId(){if(!me)return null;extra.inviteBy=extra.inviteBy||{};
+ const v=extra.inviteBy[String(me.id)];return v==null||v===''?null:v}
+function inviteLink(){return 'https://shk-squad-official.github.io/sh-group/?invite='+(100000+Number(me?me.id:0))}
+function markInviteEligible(){if(!me)return;extra.inviteEligibleAt=extra.inviteEligibleAt||{};
+ if(!extra.inviteEligibleAt[String(me.id)]){extra.inviteEligibleAt[String(me.id)]=Date.now();saveExtra()}}
+async function inviteCanBind(){if(!me||myInviterId()!=null)return false;
+ extra.inviteEligibleAt=extra.inviteEligibleAt||{};
+ const ts=Number(extra.inviteEligibleAt[String(me.id)])||0;
+ if(ts&&Date.now()-ts<INVITE_BIND_WINDOW)return true;
+ if(db){try{const q=await db.from('profiles').select('created_at').eq('id',me.id).maybeSingle();
+   const ca=q&&q.data&&q.data.created_at?Date.parse(q.data.created_at):NaN;
+   if(!isNaN(ca)&&Date.now()-ca<INVITE_BIND_WINDOW){extra.inviteEligibleAt[String(me.id)]=ca;saveExtra();return true}}catch(e){}}
+ return false}
+async function publishInviteEvent(ev){extra.invitePending=Array.isArray(extra.invitePending)?extra.invitePending:[];
+ if(db&&me){try{const rid=(typeof room!=='undefined'&&room&&room.id)||(typeof ownRoom!=='undefined'&&ownRoom&&ownRoom.id)||
+    (typeof rechargeRoomId==='function'?await rechargeRoomId():null);
+   if(rid){const r=await db.from('messages').insert({room_id:rid,profile_id:me.id,name:'__SH_INVITE__',text:JSON.stringify(ev)});
+    if(!r.error){extra.invitePending=extra.invitePending.filter(x=>x.eventId!==ev.eventId);saveExtra();return true}}}catch(e){}}
+ if(!extra.invitePending.some(x=>x.eventId===ev.eventId)){extra.invitePending.push(ev);extra.invitePending=extra.invitePending.slice(-200);saveExtra()}
+ return false}
+let inviteFlushing=false;
+async function flushInvitePending(){if(inviteFlushing||!db||!me)return;inviteFlushing=true;
+ try{const list=[...(extra.invitePending||[])];
+  for(const ev of list){if(String(ev.inviteeId)!==String(me.id))continue;await publishInviteEvent(ev)}}catch(e){}
+ inviteFlushing=false}
+async function bindInviter(displayId,quiet){if(!me)return false;
+ const digits=String(displayId||'').replace(/\D/g,'');if(!digits){if(!quiet)toast('Inviter-er ID dao');return false}
+ const inviterId=Number(digits)>=100000?Number(digits)-100000:Number(digits);
+ if(!inviterId||String(inviterId)===String(me.id)){if(!quiet)toast('Nijeke invite kora jabe na');return false}
+ if(myInviterId()!=null){if(!quiet)toast('Tomar inviter agei bosano ache, bodlano jabe na');return false}
+ if(!await inviteCanBind()){if(!quiet)toast('Invite shudhu notun ID-te bosbe (ID toirir 7 diner moddhe)');return false}
+ if(db){try{const q=await db.from('profiles').select('id,name').eq('id',inviterId).maybeSingle();
+   if(!q.data){if(!quiet)toast('Ei ID-r user paoa jay ni, ID thik kore dao');return false}}catch(e){}}
+ extra.inviteBy=extra.inviteBy||{};extra.inviteBy[String(me.id)]=inviterId;saveExtra();
+ try{localStorage.removeItem('shg_pending_invite')}catch(e){}
+ await publishInviteEvent({type:'join',eventId:'invite-join-'+me.id,inviterId,inviteeId:me.id,
+  inviteeName:me.name||'',reward:INVITE_JOIN_REWARD,at:Date.now()});
+ toast('🎉 Invite bondhu bosano hoyeche! Se 10M coin reward pabe, tumi game khelle se 10% commission pabe');
+ return true}
+async function maybeBindPendingInvite(){if(!me||myInviterId()!=null)return false;
+ let pending='';try{pending=localStorage.getItem('shg_pending_invite')||''}catch(e){}
+ if(!pending)return false;
+ if(!await inviteCanBind()){try{localStorage.removeItem('shg_pending_invite')}catch(e){}return false}
+ return bindInviter(pending,true)}
+function recordGamePlay(amount,game,betId){amount=Math.floor(Number(amount)||0);
+ if(!me||amount<=0||game==='Ludo')return false; /* Ludo-te bet nai, win coin-e commission na */
+ const inviterId=myInviterId();if(inviterId==null||String(inviterId)===String(me.id))return false;
+ const commission=Math.floor(amount*INVITE_COMMISSION_PCT/100);if(commission<=0)return false;
+ const eventId='invcom-'+(betId||('g'+Date.now().toString(36)+Math.random().toString(36).slice(2,9)));
+ publishInviteEvent({type:'commission',eventId,inviterId,inviteeId:me.id,inviteeName:me.name||'',
+  game:game||'Game',played:amount,commission,at:Date.now()});
+ return true}
+let invitePolling=false;
+async function pollInvite(){if(!db||!me||invitePolling)return;invitePolling=true;
+ try{await flushInvitePending();
+  const q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_INVITE__').order('id',{ascending:false}).limit(500);
+  if(q.error||!q.data){invitePolling=false;return}
+  const w=inviteWallet();let changed=false,credit=0;
+  q.data.slice().reverse().forEach(m=>{let ev=null;try{ev=JSON.parse(m.text)}catch(e){return}
+   if(!ev||ev.inviterId==null||ev.inviteeId==null||!ev.eventId)return;
+   /* Reinstall hole nijer inviter server theke fire asbe, commission bondho hobe na */
+   if(String(ev.inviteeId)===String(me.id)&&String(ev.inviterId)!==String(me.id)&&myInviterId()==null){
+    extra.inviteBy=extra.inviteBy||{};extra.inviteBy[String(me.id)]=ev.inviterId;changed=true}
+   if(String(ev.inviterId)!==String(me.id)||String(ev.inviteeId)===String(me.id))return;
+   if(w.seen.includes(ev.eventId))return;
+   w.seen.push(ev.eventId);w.seen=w.seen.slice(-3000);changed=true;
+   const key=String(ev.inviteeId);
+   if(!w.invitees[key])w.invitees[key]={id:ev.inviteeId,name:ev.inviteeName||'',joinedAt:ev.at||Date.now(),played:0,commission:0,reward:0};
+   const inv=w.invitees[key];if(ev.inviteeName)inv.name=ev.inviteeName;
+   if(ev.type==='join'&&!inv.reward){inv.reward=INVITE_JOIN_REWARD;inv.joinedAt=ev.at||inv.joinedAt;
+    w.totalReward+=INVITE_JOIN_REWARD;credit+=INVITE_JOIN_REWARD;
+    w.history.unshift({type:'join',inviteeId:ev.inviteeId,name:inv.name,amount:INVITE_JOIN_REWARD,at:ev.at||Date.now()});
+    if(typeof queueGrant==='function')queueGrant('✉️','Invite Friend theke 🪙 10M Coins pele! 🎉',
+     (inv.name||('ID '+(100000+Number(ev.inviteeId))))+' tomar invite-e notun ID khuleche · Join reward jog hoyeche')}
+   else if(ev.type==='commission'){const played=Math.max(0,Math.floor(Number(ev.played)||0));
+    const amt=Math.floor(played*INVITE_COMMISSION_PCT/100);if(amt<=0)return;
+    inv.played=(Number(inv.played)||0)+played;inv.commission=(Number(inv.commission)||0)+amt;
+    w.totalPlayed+=played;w.totalCommission+=amt;credit+=amt;
+    w.history.unshift({type:'commission',inviteeId:ev.inviteeId,name:inv.name,game:ev.game||'Game',
+     played,amount:amt,at:ev.at||Date.now()});
+    extra.notifications=extra.notifications||[];
+    extra.notifications.unshift('✉️ Invite commission +🪙 '+fmt(amt)+' — '+(inv.name||'Friend')+' '+(ev.game||'game')+' kheleche 🪙 '+fmt(played));
+    extra.notifications=extra.notifications.slice(0,50);
+    toast('✉️ Invite commission +🪙 '+fmt(amt)+' (friend game kheleche)')}});
+  w.history=w.history.slice(0,100);
+  extra.inviteCount=Object.keys(w.invitees).filter(k=>w.invitees[k].reward).length;
+  if(credit>0){me.coins=(Number(me.coins)||0)+credit;saveMe();syncCoins()}
+  if(changed){saveExtra();if(typeof renderMe==='function')renderMe();
+   const sheet=document.getElementById('sheet');
+   if(sheet&&sheet.dataset.invite==='1'&&document.getElementById('modal').style.display==='flex')openInvite(true)}
+ }catch(e){}
+ invitePolling=false}
+/* ===== Invite Friend end ===== */
 function updateContribLabel(){const el=document.getElementById('contrib');if(el)el.textContent=fmt(roomContribTotal())}
 let contribModalTab=null;
 function refreshContributionModal(){const modal=document.getElementById('modal'),sheet=document.getElementById('sheet');
@@ -3072,7 +3180,7 @@ async function bannerGo(){const rid=bannerRoom;hideBanner();if(!rid)return;
 <script>
 // ===== Coins / Gifts / Lucky Bag =====
 function openModal(html){if(String(html).includes('gameSheet')){const _t=document.getElementById('toast');if(_t)_t.style.display='none';clearTimeout(toastTimer)}document.getElementById('sheet').innerHTML=html+'<button class="alt" onclick="closeModal()">Close</button>';document.getElementById('modal').style.display='flex';const homeHeader=document.getElementById('homeHeader');if(homeHeader)homeHeader.style.display='none'}
-function closeModal(){if(typeof contribModalTab!=='undefined')contribModalTab=null;const _sh=document.getElementById('sheet');if(_sh){delete _sh.dataset.contrib;delete _sh.dataset.fam}if(typeof clearGameTimer==='function')clearGameTimer();document.getElementById('modal').style.display='none';const homeHeader=document.getElementById('homeHeader');if(homeHeader)homeHeader.style.display=document.body.classList.contains('page-home')&&!document.body.classList.contains('login-mode')?'':'none'}
+function closeModal(){if(typeof contribModalTab!=='undefined')contribModalTab=null;const _sh=document.getElementById('sheet');if(_sh){delete _sh.dataset.contrib;delete _sh.dataset.fam;delete _sh.dataset.invite}if(typeof clearGameTimer==='function')clearGameTimer();document.getElementById('modal').style.display='none';const homeHeader=document.getElementById('homeHeader');if(homeHeader)homeHeader.style.display=document.body.classList.contains('page-home')&&!document.body.classList.contains('login-mode')?'':'none'}
 async function spend(amount){if(me.coins<amount){toast('Coin kom ache. Wallet theke recharge koro.');if(typeof openWallet==='function')openWallet('coins');return false}
  me.coins-=amount;saveMe();syncCoins();toast('−🪙 '+fmt(amount));return true}
 function gameDayStamp(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
@@ -4347,10 +4455,37 @@ function openSVIP(){const prices=(extra.svipPrices&&extra.svipPrices.length===9?
  <h4>SVIP Settings</h4>${['Hide visitor records','Avoid disturbing','Hide online status'].map(x=>`<div class="menurow">${x}<em><input type="checkbox" style="width:auto"></em></div>`).join('')}`)}
 async function buySVIP(lv,price){if(svipOf(me.id)>=lv)return toast('Ei SVIP already ache');
  if(!await spend(price))return;extra.svip=lv;extra.svipGrants=extra.svipGrants||{};extra.svipGrants[me.id]=lv;extra.svipGrantAt=Date.now();saveExtra();renderMe();if(room)renderSeats();showEffect('svip');openSVIP()}
-function openInvite(){openModal(`<div class="event"><h3>✉️ Invite Friends</h3><p>1 friend invite korle <b>300,000 coins</b></p><p>Friend recharge 600,000 korle tumi 300,000 · Friend gift er 5%</p></div>
- <p><b>Tumar ID: ${100000+Number(me.id)}</b> · Invited: ${extra.inviteCount}</p>
- <button onclick="copyText(location.href)">Invite Link Copy</button>
- <button class="alt" onclick="extra.inviteCount++;saveExtra();earn(300000);openInvite()">Test: Friend Join Reward</button>`)}
+function inviteShare(){const t='🎙️ SH-Group Voice Chat Rooms-e amar invite-e join koro!\nNotun ID khullei amar invite hobe, ar tumi game khelle ami commission pabo.\nAmar ID: '+(100000+Number(me.id))+'\nLink: '+inviteLink();
+ if(navigator.share)navigator.share({title:'SH-Group Invite',text:t,url:inviteLink()}).catch(()=>{});
+ else copyText(t)}
+async function inviteBindManual(){const el=document.getElementById('inviteBindId');
+ const ok=await bindInviter(el?el.value:'');if(ok)openInvite(true)}
+function openInvite(skipPoll){const w=inviteWallet();const inviterId=myInviterId();
+ const list=Object.values(w.invitees).sort((a,b)=>(b.commission||0)-(a.commission||0));
+ openModal(`<div class="event" style="background:linear-gradient(135deg,#7c3aed,#db2777,#f59e0b);color:#fff">
+ <h3 style="color:#fff">✉️ Invite Friends</h3>
+ <p style="font-size:17px">🎁 Notun friend join korlei <b>🪙 10M Coins</b> reward</p>
+ <p>🎮 Friend jot coin game khelbe, tar <b>10% commission</b> tumi paba — prottek game-ei!</p></div>
+ <p><b>Tumar ID: ${100000+Number(me.id)}</b></p>
+ <div class="menurow" style="word-break:break-all">🔗 ${esc(inviteLink())}</div>
+ <div class="row"><button onclick="copyText(inviteLink())">📋 Invite Link Copy</button>
+ <button class="gold" onclick="inviteShare()">⤴ Share Koro</button></div>
+ <div class="row" style="text-align:center">
+  <div class="tile" style="flex:1"><span>👥</span><b>${list.filter(x=>x.reward).length}</b><br><small>Invited Friend</small></div>
+  <div class="tile" style="flex:1"><span>🎁</span><b>🪙 ${fmt(w.totalReward)}</b><br><small>Join Reward</small></div>
+  <div class="tile" style="flex:1"><span>💸</span><b>🪙 ${fmt(w.totalCommission)}</b><br><small>Commission</small></div>
+  <div class="tile" style="flex:1"><span>🎮</span><b>🪙 ${fmt(w.totalPlayed)}</b><br><small>Friend Kheleche</small></div></div>
+ <h4>👥 Amar Invited Friend</h4>
+ ${list.length?list.map(x=>`<div class="listrow" onclick="openUserProfile(${Number(x.id)})">${avatarHtml(x.name||'Friend','',44)}<div class="grow"><b>${svipName(x.name||'SH User',x.id)}</b>${svipBadge(x.id)}<div class="muted">ID ${100000+Number(x.id)} · Game kheleche 🪙 ${fmt(x.played||0)}</div></div><b>🪙 +${fmt((x.reward||0)+(x.commission||0))}</b></div>`).join(''):'<p class="muted">Ekhono keu tomar invite-e join kore ni. Link ta friend-ke pathao, se notun ID khullei 10M paba.</p>'}
+ <h4>🧾 Reward History</h4>
+ ${w.history.length?w.history.slice(0,10).map(h=>`<div class="menurow">${h.type==='join'?'🎁':'💸'} ${esc(h.name||('ID '+(100000+Number(h.inviteeId))))} ${h.type==='join'?'join koreche':'· '+esc(h.game||'Game')+' kheleche 🪙 '+fmt(h.played||0)}<em>🪙 +${fmt(h.amount)}</em></div>`).join(''):'<p class="muted">Reward history ekhono nai.</p>'}
+ ${inviterId!=null?`<p class="muted">✅ Tomake invite koreche: <b>ID ${100000+Number(inviterId)}</b> · Tumi game khelle se 10% commission pabe.</p>`
+ :`<h4>🆕 Notun ID hole</h4><p class="muted">Keu tomake invite kore thakle tar ID ekhane bosao (ID toirir 7 diner moddhe, ekbar-i bosbe). Se 10M reward pabe.</p>
+ <div class="row"><input id="inviteBindId" inputmode="numeric" placeholder="Inviter-er ID, jemon 100003" style="flex:1">
+ <button onclick="inviteBindManual()">Bosao</button></div>`}
+ <p class="muted">Niyom: nijeke invite kora jabe na · purono ID-te invite bosbe na, shudhu notun ID-te · reward/commission app khula thakle auto Wallet-e jog hobe, app bondho thakle porer bar khullei asbe.</p>`);
+ const sheet=document.getElementById('sheet');if(sheet)sheet.dataset.invite='1';
+ if(!skipPoll)pollInvite()}
 function openMedal(){openModal('<h3>🏅 Medal</h3><div class="grid">'+extra.medals.concat(['🎖️','🌟']).map(m=>`<div class="tile"><span>${m}</span>Medal</div>`).join('')+'</div>')}
 function openLevel(){const li=typeof rocketLevelInfo==='function'?rocketLevelInfo():{level:extra.level,xp:0,left:100,next:100,pct:0};openModal(`<h3>📈 Level</h3><h1>Lv.${li.level}</h1><p><b>${fmt(li.xp)} XP</b> · Next Lv.${li.level+1} pete aro ${fmt(li.left)} XP (${fmt(li.next)} XP holei level up)</p><div class="progress" style="background:#eee"><i style="width:${li.pct}%"></i></div><p class="muted">🚀 Rocket urlei XP paba: Lv.1 +100, Lv.2 +200, Lv.3 +350, Lv.4 +550, Lv.5 +900 XP. Ei XP diyei level up hobe.</p><button class="gold" onclick="rocketPanel()">🚀 Rocket Panel</button>`)}
 async function openRanking(tab='gift'){if(tab==='family')return openFamilyRanking();let rows='';
@@ -4818,7 +4953,7 @@ async function pollGrants(){if(!db||!me)return;try{
  if(latestSvip&&!fresh.includes(latestSvip)){extra.svip=Math.max(0,Math.min(9,Number(latestSvip.svip)||0));extra.svipGrants=extra.svipGrants||{};extra.svipGrants[me.id]=extra.svip;extra.svipGrantAt=Number(latestSvip.at||Date.now());saveExtra();if(latestSvip.bundle&&extra.svip)applyBundleItems(latestSvip.bundle.items);renderMe();if(room)renderSeats()}
  if(fresh.length){localStorage.setItem('shg_seen_grants',JSON.stringify(seen.slice(-300)));
   for(const g of fresh)await applyGrant(g)}}catch(e){}}
-function startAdminSync(){pollAdminConfig();refreshRechargeRequests();refreshMyCoins();pollGrants();if(grantTimer)clearInterval(grantTimer);grantTimer=setInterval(()=>{pollGrants();if(typeof pollGiftWallet==='function')pollGiftWallet()},3000);if(typeof pollGiftWallet==='function')pollGiftWallet();if(adminSyncTimer)clearInterval(adminSyncTimer);
+function startAdminSync(){pollAdminConfig();refreshRechargeRequests();refreshMyCoins();pollGrants();if(grantTimer)clearInterval(grantTimer);grantTimer=setInterval(()=>{pollGrants();if(typeof pollGiftWallet==='function')pollGiftWallet();if(typeof pollInvite==='function')pollInvite()},3000);if(typeof pollGiftWallet==='function')pollGiftWallet();if(typeof pollInvite==='function')pollInvite();if(adminSyncTimer)clearInterval(adminSyncTimer);
  adminSyncTimer=setInterval(()=>{pollAdminConfig();refreshRechargeRequests();refreshMyCoins();refreshSellerProfiles();syncMyProfileFromServer()},20000)}
 // ####################################################################
 // VOICE FREEZE (2026-12-19 21:36, user nije voice fix chaise bole
@@ -5214,7 +5349,7 @@ setInterval(()=>{const ev=eventList().filter(e=>e.live!==false);if(!ev.length)re
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},4000);
-const SH_BUILD='2026-12-20-rocket-xp-frame-freegift-level';
+const SH_BUILD='2026-12-20-invite-friend-10m-commission';
 try{const _qs=new URLSearchParams(location.search);
  if(!_qs.has('code')&&!location.hash.includes('access_token')){
   // GitHub Pages 10 minute cache rakhe: app bondho kore khulleo purono
