@@ -1396,6 +1396,34 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 .famMemRow .avatar{width:50px;height:50px;font-size:21px;flex:0 0 auto}
 .famSmallBtn{width:auto!important;padding:7px 13px!important;margin:0!important;border-radius:999px!important;font-size:12.5px;font-weight:800;flex:0 0 auto}
 .famEmpty{text-align:center;color:#999;padding:26px 10px;font-size:14.5px;line-height:1.6}
+/* ===== Family premium colour look (2026-12-20) ===== */
+.famPage{background:linear-gradient(180deg,#fff8e7,#fff 220px,#fdf6ff)}
+.famHead{background:radial-gradient(ellipse at 50% -8%,#ffd76a55,transparent 52%),radial-gradient(ellipse at 12% 20%,#e91e6355,transparent 45%),radial-gradient(ellipse at 88% 18%,#7b2ff755,transparent 45%),linear-gradient(180deg,#3b0a4a 0%,#6d1210 38%,#8a1a12 62%,#2a0618 100%);border-bottom:3px solid #f5b301;box-shadow:0 10px 28px #6d121055}
+.famCrest{filter:drop-shadow(0 10px 22px #000c) drop-shadow(0 0 18px #f5b30188)}
+.famNameRibbon{background:linear-gradient(90deg,#4a0d3a,#a4133c 28%,#f5b301 50%,#a4133c 72%,#4a0d3a);box-shadow:0 8px 20px #000a,0 0 16px #f5b30166}
+.famPill{background:#1d0526aa;border:1px solid #ffd76a88;color:#ffe9a8}
+.famSec{background:#fff;margin:12px;border:1px solid #f3d27a;border-radius:18px;box-shadow:0 8px 22px #8a1a1218}
+.famSupport{background:linear-gradient(120deg,#4a0d3a,#a4133c 45%,#e65100 78%,#f5b301);box-shadow:0 12px 28px #a4133c44;border:1.5px solid #ffd76a}
+.famWeekly{background:linear-gradient(135deg,#1d0526,#4a0d6e 45%,#8a1a12 80%,#b45309);border:1.5px solid #ffd76a;border-radius:16px;color:#fff;padding:15px;box-shadow:0 12px 28px #4a0d6e44}
+.famWeekly b{font-size:17px;color:#ffe082}.famWeekly .wk{opacity:.94;font-size:13px;margin-top:4px;line-height:1.5}
+.famTierRow{display:flex;gap:6px;margin-top:11px;flex-wrap:wrap}
+.famTier{flex:1 1 30%;min-width:86px;background:#ffffff1c;border:1px solid #ffd76a66;border-radius:11px;padding:7px 5px;text-align:center;font-size:11.5px;line-height:1.4}
+.famTier.done{background:linear-gradient(180deg,#ffe082,#f5b301);color:#5b2b00;border-color:#fff;font-weight:900}
+.famTier small{display:block;opacity:.85;font-size:10.5px}
+.famClaimBtn{width:100%;margin-top:12px;border:2px solid #fff;border-radius:99px;padding:12px;font-weight:1000;background:linear-gradient(90deg,#f5b301,#ff8a00);color:#4a1c00;cursor:pointer}
+.famClaimBtn:disabled{opacity:.55;cursor:default}
+.famListLogo{box-shadow:0 6px 16px #b4530955}
+#meMenu .menurow.famMenuRow{height:auto;min-height:52px;margin:6px 0;padding:8px 12px;border-radius:15px;color:#fff;font-weight:800;background:linear-gradient(100deg,#3b0a4a,#8a1a12 55%,#b45309);border:1.5px solid #f5b301;box-shadow:0 8px 20px #8a1a1233}
+#meMenu .menurow.famMenuRow em{color:#ffe9a8}
+.famMeBadge{display:inline-block;background:linear-gradient(180deg,#ffe082,#f5b301);color:#5b2b00;font-weight:1000;font-size:11.5px;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.profFamCard{background:linear-gradient(120deg,#3b0a4a,#8a1a12 58%,#b45309);border:1.5px solid #f5b301;color:#ffe9a8;box-shadow:0 10px 24px #8a1a1233}
+.profFamCard b{color:#fff}
+#homeShortcuts .short.fam{background:linear-gradient(155deg,#3b0a4a,#8a1a12 55%,#e65100);color:#ffe9a8;border:1.5px solid #f5b301;box-shadow:0 10px 24px #8a1a1244}
+.onlineFamily{background:linear-gradient(90deg,#4a0d3a,#a4133c 55%,#f5b301);border:1px solid #ffd76a88}
+/* Room long-press: no text select / copy popup (2026-12-20) */
+#roomView,#roomView *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
+#roomView input,#roomView textarea,#roomView [contenteditable="true"]{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}
+#roomView img{-webkit-user-drag:none}
 
 /* ===== Rocket room-only 9s Go + light animation (2026-12-20) =====
    Full rocket animation shudhu oi room-ei dekhabe. Onno jaygay
@@ -2353,7 +2381,7 @@ let me=JSON.parse(localStorage.getItem('shg_me')||'null');
 let lang='en';try{localStorage.setItem('shg_lang','en')}catch(e){}
 let room=null,allRooms=[],seats=[],profiles={},roomCounts={},roomHosts={},roomCat='All',timers=[],lastMsg=0,lastSignal=0,localStream=null,micFallback=false,silentCtx=null,peers={},muted=false,speakerOn=true,mySeat=null,ownRoom=null,wantSeatNo=null,lastAutoSeat=0,voiceChannel=null,seatChannel=null,micPromise=null,roomMinimized=false,chatGen=0,chatBaselineRoom=null,chatBaselinePromise=null;
 let lastProfileCreated=false,googleProfileMeta={},setupAvatarData='';
-const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',familyId:'',familyPending:[],cp:'',items:[],using:{},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],followingIds:[],followerIds:[],followNames:{},followPending:[],visitors:[],blocked:[],contrib:[],giftRecord:[],giftReceived:[],giftSeen:[],diamondWallets:{},bagRecord:[],rocket:0,rocketXp:0,rocketXpSeen:[],rocketFreeGiftDay:'',rocketFrameClaimed:false,rocketClaimed:[],rocketRooms:{},lockedSeats:{},roomAdmins:{},roomAdminPending:[],kicked:{},roomPass:{},roomTheme:{},roomThemeImage:{},micSkin:'',superMic:{},roomBlocked:{},kickHistory:{},fireMicOffV1:false,listBorder:'golden',roomCover:{},seatCount:{},events:null,announcement:'',gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},rechargeRequests:[],apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance is in progress, please try again later.',updateNotice:'',coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:40,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},chatCleared:{},notifications:[],checkinStreak:0,inviteCount:0,inviteWallets:{},inviteBy:{},invitePending:[],inviteEligibleAt:{},magicBall:{},medals:['🥇','🥈','🥉','🏆','⭐','💎']};
+const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',familyId:'',familyPending:[],famPlayPending:null,cp:'',items:[],using:{},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],followingIds:[],followerIds:[],followNames:{},followPending:[],visitors:[],blocked:[],contrib:[],giftRecord:[],giftReceived:[],giftSeen:[],diamondWallets:{},bagRecord:[],rocket:0,rocketXp:0,rocketXpSeen:[],rocketFreeGiftDay:'',rocketFrameClaimed:false,rocketClaimed:[],rocketRooms:{},lockedSeats:{},roomAdmins:{},roomAdminPending:[],kicked:{},roomPass:{},roomTheme:{},roomThemeImage:{},micSkin:'',superMic:{},roomBlocked:{},kickHistory:{},fireMicOffV1:false,listBorder:'golden',roomCover:{},seatCount:{},events:null,announcement:'',gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},rechargeRequests:[],apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance is in progress, please try again later.',updateNotice:'',coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:40,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},chatCleared:{},notifications:[],checkinStreak:0,inviteCount:0,inviteWallets:{},inviteBy:{},invitePending:[],inviteEligibleAt:{},magicBall:{},medals:['🥇','🥈','🥉','🏆','⭐','💎']};
 let _storedExtra={};try{_storedExtra=JSON.parse(localStorage.getItem('shg_extra')||'{}')||{}}catch(e){}
 let extra=Object.assign({},DEF,_storedExtra);
 extra.items=Array.isArray(extra.items)?extra.items:[];extra.using=extra.using&&typeof extra.using==='object'?extra.using:{};
@@ -2382,6 +2410,7 @@ function flushSaveExtra(){_saveExtraTimer=null;if(!_saveExtraDirty)return true;_
   localStorage.setItem('shg_extra',JSON.stringify(extra));return true}catch(e3){return false}}}
 function saveExtra(){_saveExtraDirty=true;if(!_saveExtraTimer)_saveExtraTimer=setTimeout(flushSaveExtra,300);return true}
 window.addEventListener('pagehide',()=>{try{flushSaveExtra()}catch(e){}});
+['contextmenu','selectstart','dragstart'].forEach(evName=>document.addEventListener(evName,e=>{const t=e.target;if(t&&t.closest&&t.closest('#roomView')&&!t.closest('input,textarea,[contenteditable="true"]'))e.preventDefault()},{capture:true}));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)try{flushSaveExtra()}catch(e){}});
 let loginProvider=localStorage.getItem('shg_login_provider')||'';
 function setLoginProvider(p){loginProvider=p||'';if(p)localStorage.setItem('shg_login_provider',p);else localStorage.removeItem('shg_login_provider')}
@@ -2939,10 +2968,10 @@ function renderMe(){if(!me)return;syncMySvip(false);
   [ic.medal,'Medal','›','openMedal()'],
   [ic.level,'Level','<span class="lvbadge">Lv.'+extra.level+'</span> ›','openLevel()'],
   [ic.cp,'CP/Friend','›','openCP()'],
-  [ic.family,'Family',(extra.family?esc(extra.family)+' ›':'Join Now ›'),'openFamily()'],
+  [ic.family,'Family',(extra.family?'<span class="famMeBadge">👨‍👩‍👧 '+esc(extra.family)+((typeof myFamily==='function'&&myFamily())?' · Lv.'+famLevel(myFamily()):'')+'</span> ›':'Join Now ›'),'openFamily()','famMenuRow'],
   [ic.store,'Store','›','openStore()'],
   [ic.items,'My Items','›','openMyItems()']
- ].map(m=>`<div class="menurow" onclick="${m[3]}"><div class="ic">${m[0]}</div>${m[1]}<em>${m[2]}</em></div>`).join('');
+ ].map(m=>`<div class="menurow ${m[4]||''}" onclick="${m[3]}"><div class="ic">${m[0]}</div>${m[1]}<em>${m[2]}</em></div>`).join('');
  document.getElementById('mineBox').innerHTML=mineRoomRow(ownRoom||{id:0,owner_id:me.id,name:me.name,announcement:"Welcome to my room, let's chat together!"},true)+
  `<div class="mineTabs"><button class="on" onclick="homeList('recent',this)">Recent</button><button onclick="homeList('followedRooms',this)">Followed Rooms</button><button onclick="homeList('followedUsers',this)">Followed Users</button></div><div id="mineList"></div>`;
  homeList('recent');
@@ -3924,6 +3953,7 @@ async function maybeBindPendingInvite(){if(!me||myInviterId()!=null)return false
  return bindInviter(pending,true)}
 function recordGamePlay(amount,game,betId){amount=Math.floor(Number(amount)||0);
  if(!me||amount<=0||game==='Ludo')return false; /* Ludo-te bet nai, win coin-e commission na */
+ try{if(typeof famRecordGamePlay==='function')famRecordGamePlay(amount,game,betId)}catch(e){}
  const inviterId=myInviterId();if(inviterId==null||String(inviterId)===String(me.id))return false;
  const commission=Math.floor(amount*INVITE_COMMISSION_PCT/100);if(commission<=0)return false;
  const eventId='invcom-'+(betId||('g'+Date.now().toString(36)+Math.random().toString(36).slice(2,9)));
@@ -5776,9 +5806,20 @@ function famMemberCount(f){return famMembers(f).length}
 function famSupportTotal(f){return ((f&&f.support)||[]).reduce((s,x)=>s+Number(x.coins||0),0)}
 function famWeekKey(t){const d=new Date(t||Date.now());const jan=new Date(d.getFullYear(),0,1);const wk=Math.ceil((((d-jan)/86400000)+jan.getDay()+1)/7);return d.getFullYear()+'-W'+wk}
 function famWeekSupport(f){const wk=famWeekKey();return ((f&&f.support)||[]).filter(x=>x.week===wk).reduce((s,x)=>s+Number(x.coins||0),0)}
-function famLevel(f){const pts=famSupportTotal(f)/100000+famMemberCount(f)*2;return Math.max(1,Math.min(30,1+Math.floor(pts/10)))}
+function famPlayTotal(f){return ((f&&f.play)||[]).reduce((s,x)=>s+Number(x.coins||0),0)}
+function famWeekPlay(f){const wk=famWeekKey();let t=((f&&f.play)||[]).filter(x=>x.week===wk).reduce((s,x)=>s+Number(x.coins||0),0);
+ const pend=(typeof extra!=='undefined')?extra.famPlayPending:null;
+ if(pend&&f&&String(pend.famId)===String(f.id)&&pend.week===wk)t+=Number(pend.coins||0);return t}
+function famMyWeekPlay(f){const wk=famWeekKey();let t=((f&&f.play)||[]).filter(x=>x.week===wk&&me&&String(x.userId)===String(me.id)).reduce((s,x)=>s+Number(x.coins||0),0);
+ const pend=(typeof extra!=='undefined')?extra.famPlayPending:null;
+ if(pend&&f&&me&&String(pend.famId)===String(f.id)&&pend.week===wk)t+=Number(pend.coins||0);return t}
+const FAM_WEEK_TIERS=[[100000,3000],[500000,12000],[1000000,30000],[5000000,120000],[10000000,300000]];
+function famWeekReward(f){const t=famWeekPlay(f);let r=0,next=null;
+ for(const tier of FAM_WEEK_TIERS){if(t>=tier[0])r=tier[1];else{next=tier;break}}
+ return {play:t,reward:r,next:next,claimed:!!(f&&me&&f.weekRewardClaimed&&f.weekRewardClaimed[famWeekKey()+':'+me.id])}}
+function famLevel(f){const pts=(famSupportTotal(f)+famPlayTotal(f))/100000+famMemberCount(f)*2;return Math.max(1,Math.min(30,1+Math.floor(pts/10)))}
 function famWeekLevel(f){const s=famWeekSupport(f);const th=[100000,500000,1000000,5000000,10000000,25000000,50000000,100000000];let lv=0;th.forEach((t,i)=>{if(s>=t)lv=i+1});return lv}
-function famAllSorted(){return Object.values(famState.families).filter(f=>!f.disbanded).sort((a,b)=>(famSupportTotal(b)+famMemberCount(b)*100000)-(famSupportTotal(a)+famMemberCount(a)*100000))}
+function famAllSorted(){return Object.values(famState.families).filter(f=>!f.disbanded).sort((a,b)=>(famSupportTotal(b)+famPlayTotal(b)+famMemberCount(b)*100000)-(famSupportTotal(a)+famPlayTotal(a)+famMemberCount(a)*100000))}
 function famRank(f){const i=famAllSorted().findIndex(x=>x.id===f.id);return i<0?99:i+1}
 function myFamily(){if(!me)return null;return Object.values(famState.families).find(f=>!f.disbanded&&f.members&&f.members[me.id])||null}
 function familyOfUser(pid){return Object.values(famState.families).find(f=>!f.disbanded&&f.members&&f.members[pid])||null}
@@ -5788,7 +5829,7 @@ function famTransferLeader(f){const rest=famSortedMembers(f);if(rest.length){f.l
 function famRemoveUserEverywhere(uid,exceptFamId){Object.values(famState.families).forEach(f=>{if(f.id!==exceptFamId&&f.members&&f.members[uid]){delete f.members[uid];if(String(f.leaderId)===String(uid))famTransferLeader(f)}})}
 function applyFamEvent(ev){if(!ev||!ev.type||!ev.famId)return false;const F=famState.families;let f=F[ev.famId];
  if(ev.type==='create'){if(f)return false;
-  F[ev.famId]={id:ev.famId,displayId:ev.displayId||'',name:ev.name||'Family',logo:ev.logo||'',notice:ev.notice||'',leaderId:ev.leaderId,leaderName:ev.leaderName||'',createdAt:ev.at||Date.now(),members:{},support:[],bonusClaimed:{},disbanded:false};
+  F[ev.famId]={id:ev.famId,displayId:ev.displayId||'',name:ev.name||'Family',logo:ev.logo||'',notice:ev.notice||'',leaderId:ev.leaderId,leaderName:ev.leaderName||'',createdAt:ev.at||Date.now(),members:{},support:[],play:[],bonusClaimed:{},weekRewardClaimed:{},disbanded:false};
   f=F[ev.famId];famRemoveUserEverywhere(ev.leaderId,ev.famId);
   f.members[ev.leaderId]={id:ev.leaderId,name:ev.leaderName||'',role:'leader',joinedAt:ev.at||Date.now()};return true}
  if(!f||f.disbanded)return false;
@@ -5804,6 +5845,12 @@ function applyFamEvent(ev){if(!ev||!ev.type||!ev.famId)return false;const F=famS
   if(ev.name&&isLeader)f.name=ev.name;if(ev.logo!==undefined&&isLeader)f.logo=ev.logo;if(ev.notice!==undefined)f.notice=ev.notice;return true}
  if(ev.type==='support'){if(!f.members[ev.userId])return false;if((f.support||[]).some(x=>x.sid===ev.sid))return false;
   f.support.push({sid:ev.sid,userId:ev.userId,userName:ev.userName||'',coins:Number(ev.coins||0),week:ev.week||famWeekKey(ev.at),at:ev.at||Date.now()});return true}
+ if(ev.type==='play'){if(!f.members[ev.userId])return false;f.play=f.play||[];
+  if(f.play.some(x=>x.sid===ev.sid))return false;
+  f.play.push({sid:ev.sid,userId:ev.userId,userName:ev.userName||'',coins:Math.max(0,Math.floor(Number(ev.coins)||0)),game:ev.game||'Game',week:ev.week||famWeekKey(ev.at),at:ev.at||Date.now()});return true}
+ if(ev.type==='weekreward'){if(!f.members[ev.userId])return false;f.weekRewardClaimed=f.weekRewardClaimed||{};
+  const k=(ev.week||famWeekKey(ev.at))+':'+ev.userId;if(f.weekRewardClaimed[k])return false;
+  f.weekRewardClaimed[k]=Math.max(0,Math.floor(Number(ev.coins)||0));return true}
  if(ev.type==='bonus'){if(String(ev.by)!==String(f.leaderId))return false;f.bonusClaimed=f.bonusClaimed||{};
   if(f.bonusClaimed[ev.week])return false;f.bonusClaimed[ev.week]=Number(ev.coins||0);return true}
  if(ev.type==='disband'){if(String(ev.by)!==String(f.leaderId))return false;f.disbanded=true;f.members={};return true}
@@ -5816,6 +5863,7 @@ async function publishFamilyEvent(ev){applyFamEvent(ev);famAfterChange();
  catch(e){extra.familyPending=Array.isArray(extra.familyPending)?extra.familyPending:[];extra.familyPending.push(ev);saveExtra();return false}}
 async function syncFamily(force){if(!db||!me||famFetching)return false;
  if(!force&&Date.now()-famFetchAt<10000)return false;famFetching=true;famFetchAt=Date.now();
+ try{if(extra.famPlayPending&&Number(extra.famPlayPending.coins)>0)await famFlushPlay()}catch(e){}
  try{const q=await db.from('messages').select('id,text').eq('name','__SH_FAMILY__').order('id',{ascending:false}).limit(1000);
   const rows=(q.data||[]).slice().reverse();
   famState.families={};rows.forEach(m=>{try{applyFamEvent(JSON.parse(m.text))}catch(e){}});
@@ -5854,6 +5902,11 @@ function famMineHtml(f){const mem=famSortedMembers(f);const wk=famWeekKey();
  <div class="famSec"><div class="famSecHead" onclick="openFamily('notice')"><b>Family Notification</b><span class="arr">›</span></div>
   <div class="famNoticeText">🔊 ${esc(f.notice||'Welcome everyone to the family! Hang out, gift and play games together.')}</div>
   <div class="famLeaderFloat">${avatarHtml(famMemberName(leaderM),avatarOf(leaderM.id,profiles[leaderM.id]),58)}<br><span class="bars">▂▄▆</span></div></div>
+ <div class="famSec"><div class="famWeekly"><b>🏆 Family Weekly Reward</b>
+   <div class="wk">Coins you play in room games add to your family. This week family played 🪙 ${fmt(famWeekPlay(f))} · Your play 🪙 ${fmt(famMyWeekPlay(f))}</div>
+   <div class="famTierRow">${FAM_WEEK_TIERS.map(t=>`<div class="famTier ${famWeekPlay(f)>=t[0]?'done':''}">🪙 ${fmt(t[0])}<small>Reward ${fmt(t[1])}</small></div>`).join('')}</div>
+   ${(()=>{const info=famWeekReward(f);return info.claimed?`<button class="famClaimBtn" disabled>Claimed ✓ · 🪙 ${fmt(info.reward)}</button>`:info.reward>0?`<button class="famClaimBtn" onclick="famClaimWeekReward()">🎁 Claim Weekly Reward · 🪙 ${fmt(info.reward)}</button>`:`<button class="famClaimBtn" disabled>Play 🪙 ${fmt(info.next?info.next[0]-info.play:0)} more to unlock 🪙 ${fmt(info.next?info.next[1]:0)}</button>`})()}
+   <div class="wk">Every member can claim once a week. Resets every week.</div></div></div>
  <div class="famSec"><div class="famSupport"><div style="flex:1"><b>Family Support</b>
    <div class="wk">This week level <span class="famWeekLv">LV${famWeekLevel(f)}</span> · 🪙 ${fmt(famWeekSupport(f))}</div>
    <div class="wk">Mot support 🪙 ${fmt(famSupportTotal(f))}</div></div>
@@ -5984,6 +6037,28 @@ async function saveFamilyEdit(){const mf=myFamily();if(!mf)return;
  if(famLogoDraft)ev.logo=famLogoDraft;
  await publishFamilyEvent(ev);famLogoDraft='';
  toast('✅ Family saved');openFamily('mine',true)}
+let _famPlayTimer=null;
+function famRecordGamePlay(amount,game,betId){const mf=myFamily();if(!mf||!me)return false;
+ const wk=famWeekKey();let pend=extra.famPlayPending;
+ if(!pend||String(pend.famId)!==String(mf.id)||pend.week!==wk){
+  if(pend&&Number(pend.coins)>0)famFlushPlay();
+  pend=extra.famPlayPending={famId:mf.id,coins:0,count:0,week:wk,sid:'P'+me.id+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),at:Date.now()}}
+ pend.coins=(Number(pend.coins)||0)+amount;pend.count=(Number(pend.count)||0)+1;pend.game=game||pend.game||'Game';pend.at=Date.now();
+ saveExtra();
+ if(!_famPlayTimer)_famPlayTimer=setTimeout(()=>{_famPlayTimer=null;famFlushPlay()},15000);
+ return true}
+async function famFlushPlay(){const pend=extra.famPlayPending;
+ if(!pend||!me||Number(pend.coins)<=0)return false;
+ extra.famPlayPending=null;saveExtra();
+ await publishFamilyEvent({type:'play',famId:pend.famId,sid:pend.sid,userId:me.id,userName:me.name,coins:Math.floor(Number(pend.coins)||0),game:pend.game||'Game',week:pend.week||famWeekKey(),at:pend.at||Date.now()});
+ return true}
+async function famClaimWeekReward(){const mf=myFamily();if(!mf)return;
+ await famFlushPlay();
+ const info=famWeekReward(mf);
+ if(info.claimed)return toast('This week family reward already claimed');
+ if(info.reward<=0)return toast('Play 🪙 100K in room games this week to unlock the family weekly reward');
+ await publishFamilyEvent({type:'weekreward',famId:mf.id,userId:me.id,userName:me.name,coins:info.reward,week:famWeekKey(),at:Date.now()});
+ await earn(info.reward);toast('🏆 Family weekly reward pele 🪙 '+fmt(info.reward));openFamily('mine',true)}
 async function famSupport(){const mf=myFamily();if(!mf)return;
  if(!await spend(10000))return;
  await publishFamilyEvent({type:'support',famId:mf.id,sid:'S'+me.id+'-'+Date.now(),userId:me.id,userName:me.name,coins:10000,week:famWeekKey(),at:Date.now()});
@@ -6001,7 +6076,7 @@ async function openFamilyRanking(){syncFamily(false);
  const list=famAllSorted();
  const rows=list.map((f,i)=>`<div class="famListRow">${famLogoHtml(f)}
   <div style="flex:1;min-width:0"><b>${i+1}. ${esc(f.name)}</b> <span class="famRole leader">Lv.${famLevel(f)}</span>
-  <div class="muted" style="font-size:12.5px">👑 ${esc(f.leaderName||'')} · 👥 ${famMemberCount(f)} · ❤️ 🪙 ${fmt(famSupportTotal(f))}</div></div>
+  <div class="muted" style="font-size:12.5px">👑 ${esc(f.leaderName||'')} · 👥 ${famMemberCount(f)} · ❤️ 🪙 ${fmt(famSupportTotal(f))} · 🎮 Week 🪙 ${fmt(famWeekPlay(f))}</div></div>
   <button class="famJoinBtn" onclick="openFamily()">Dekho ›</button></div>`).join('');
  openModal(`<h3>🏆 Ranking</h3><div class="tabs">${[['gift','Gift Star'],['family','Family'],['friend','Friend Star']].map(t=>`<button class="${t[0]==='family'?'on':''}" onclick="openRanking('${t[0]}')">${t[1]}</button>`).join('')}</div>
  <div class="event">🔴 Family Honor · This Week<br><b>Support your family and climb up</b></div>${rows||'<p class="muted">No families yet. Create a family and it will show here.</p>'}`)}
@@ -6678,7 +6753,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE)return;const ev=eventList
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},4000);
-const SH_BUILD='2026-12-20-comment-instant-no-sending';
+const SH_BUILD='2026-12-20-family-weekly-reward-no-text-select';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
