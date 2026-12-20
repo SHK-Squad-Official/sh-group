@@ -232,6 +232,48 @@ body{background:linear-gradient(180deg,#a9f5df,#eafff6 300px,#fbfffd)}
 .slotCell.winLine{outline:4px solid #00ffcc;box-shadow:0 0 24px #00ffcc}
 .paytable{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px;font-size:12.5px}
 .paytable div{background:#0007;border:1px solid #ffd76a88;border-radius:11px;padding:7px 9px}
+
+/* ===== Lucky 777 (screenshot magenta/gold) ===== */
+.modal:has(.slotBg){padding:6px}.sheet:has(.slotBg){max-width:430px;max-height:98dvh}.sheet:has(.slotBg)>button.alt:last-child{display:none}
+.gameSheet.slotBg{padding:8px;border:2px solid #ffd76a;border-radius:18px;background:radial-gradient(circle at 50% 0,#ff80ab88,transparent 42%),linear-gradient(175deg,#880e4f,#c2185b 48%,#4a148c);box-shadow:0 0 26px #d81b6088,inset 0 0 40px #0008;color:#fff}
+.slotWrap{display:flex;flex-direction:column;gap:7px}
+.slotTopRow{display:flex;align-items:center;gap:7px}
+.slotCoin{display:flex;align-items:center;gap:6px;background:#4a0030cc;border:2px solid #ffd76a;border-radius:99px;padding:4px 14px 4px 5px;font-weight:1000;font-size:16px}
+.slotCoin .cc{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 28%,#fff59d,#ffb300 65%,#e65100);font-size:14px}
+.slotTopRow .sp{flex:1}.slotIconBtn{width:34px;height:34px;flex:0 0 34px;margin:0;padding:0;border-radius:50%;background:radial-gradient(circle at 35% 28%,#7b1fa2,#4a148c 75%);border:2px solid #ffd76a;color:#fff;font-size:15px;font-weight:1000;box-shadow:0 0 10px #ffd76a66}
+.slotHead{display:flex;align-items:center;gap:8px;background:linear-gradient(180deg,#ad1457,#6a0036);border:2px solid #ffd76a;border-radius:14px;padding:6px 10px;box-shadow:inset 0 0 22px #0007}
+.slotTrophy{text-align:center;line-height:1}.slotTrophy .cup{font-size:34px;filter:drop-shadow(0 3px 5px #0009)}.slotTrophy b{color:#ffd76a;font-size:13px}
+.slotBigWin{flex:1;text-align:center;font-size:25px;font-weight:1000;line-height:.95;color:#ffe082;text-shadow:0 2px 0 #b25f00,0 0 16px #ffb300;letter-spacing:.5px}
+.slotBigWin small{display:block;font-size:11px;color:#fff;text-shadow:none;letter-spacing:2px}
+.slotOnline{text-align:center;font-size:12px;font-weight:900}.slotOnline .avs{display:flex;justify-content:center}.slotOnline .avs .avatar{margin-left:-7px;border:2px solid #ffd76a}.slotOnline .avs .avatar:first-child{margin-left:0}
+.slotFrame{position:relative;background:linear-gradient(180deg,#ffecb3,#ffb300 12%,#8d5a00 88%,#ffd76a);border:3px solid #6d3b00;border-radius:16px;padding:10px 22px;box-shadow:inset 0 0 0 3px #fff3,inset 0 0 26px #0008,0 8px 20px #0009}
+.slotFrame:before,.slotFrame:after{content:'● ● ● ● ● ●';position:absolute;top:50%;transform:translateY(-50%) rotate(90deg);color:#fff59d;font-size:11px;letter-spacing:16px;text-shadow:0 0 8px #ffd600;white-space:nowrap}
+.slotFrame:before{left:-38px}.slotFrame:after{right:-38px}
+.slotGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:linear-gradient(180deg,#fff,#fff8e1);border:3px solid #b8860b;border-radius:10px;padding:0;overflow:hidden;box-shadow:inset 0 0 30px #d81b6033}
+.slotCell{position:relative;min-height:92px;display:flex;align-items:center;justify-content:center;font-size:52px;background:linear-gradient(180deg,#ffffff,#fff3e0);border-right:10px solid #ffd600;border-bottom:1.5px solid #0003;box-shadow:inset 0 -12px 18px #d81b6022}
+.slotCell:nth-child(3n){border-right:0}.slotCell:nth-child(n+7){border-bottom:0}
+.slotCell.seven{color:#e65100;font-weight:1000;font-size:58px;text-shadow:0 3px 0 #ffd600,0 0 14px #ff6d00}
+.slotCell.winLine{background:radial-gradient(circle,#fff59d,#ffd54f);outline:3px solid #00e5ff;outline-offset:-3px;box-shadow:inset 0 0 24px #ffb300,0 0 18px #00e5ff;z-index:1}
+.slotCell.spinning{filter:blur(1px);transform:translateY(2px)}
+.slotLine5{position:absolute;top:50%;transform:translateY(-50%);background:linear-gradient(180deg,#ffd54f,#ff8f00);color:#5d2600;font-weight:1000;border:2px solid #6d3b00;border-radius:7px;padding:2px 5px;z-index:2}
+.slotLine5.l{left:1px}.slotLine5.r{right:1px}
+.slotStats{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:7px}
+.slotStat label{display:block;font-size:11.5px;font-weight:1000;letter-spacing:.4px;color:#ffe082}
+.slotStat div{background:#2a0018;border:1.5px solid #ffd76a88;border-radius:9px;padding:6px 8px;text-align:center;font-weight:1000;font-size:16px;color:#ffd76a;min-height:34px;box-shadow:inset 0 0 14px #000}
+.slotControls{display:grid;grid-template-columns:1fr 1fr 1fr 1.45fr;gap:8px;background:linear-gradient(180deg,#a15c2d,#6d3b16);border:2px solid #ffd76a66;border-radius:14px;padding:9px}
+.slotControls button{margin:0;padding:10px 2px;border-radius:12px;background:linear-gradient(180deg,#fff,#bfe9ff);color:#263238;border:3px solid #29b6f6;box-shadow:0 5px 0 #01579b,0 8px 14px #0008;font-weight:1000;font-size:16px}
+.slotControls button:active{transform:translateY(3px);box-shadow:0 2px 0 #01579b}
+.slotControls button.spin{font-size:21px;letter-spacing:1px}
+.slotControls button.autoOn{background:linear-gradient(180deg,#ffe082,#ffb300);border-color:#fff59d}
+.slotControls button:disabled{opacity:.55}
+.slotMiles{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;background:#0005;border:1.5px solid #ffd76a55;border-radius:13px;padding:7px 6px;text-align:center}
+.slotMiles div{font-size:12px;font-weight:1000;color:#ffe082}.slotMiles span{display:block;font-size:27px;filter:drop-shadow(0 3px 4px #0009)}
+.slotResult{min-height:20px;text-align:center;font-weight:1000;color:#ffe082;text-shadow:0 0 12px #ffb300}
+.slotPay{background:linear-gradient(180deg,#d81b60,#880e4f);border:2px solid #ffd76a;border-radius:16px;padding:14px;color:#fff}
+.slotPay h3{margin:2px 0 0;font-size:25px}.slotPay .lines{opacity:.9;margin-bottom:10px}
+.slotPayGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slotPayGrid div{background:#6a0036;border:1.5px solid #ffd76a66;border-radius:11px;padding:9px 7px;text-align:center;font-weight:1000;color:#ffe082;font-size:15px}
+@media(max-height:720px){.slotCell{min-height:72px;font-size:42px}.slotCell.seven{font-size:47px}.slotBigWin{font-size:21px}.slotTrophy .cup{font-size:27px}.slotControls button{padding:7px 2px}.slotMiles span{font-size:21px}}
 /* Other games */
 .crashBg{background:radial-gradient(circle at 50% 110%,#f107a366,transparent 48%),linear-gradient(180deg,#020b2e,#123a8c 58%,#4a148c)}
 .diceBg{background:radial-gradient(circle at 50% 0,#ffd76a66,transparent 42%),linear-gradient(170deg,#004d40,#00897b 52%,#1b5e20)}
@@ -1260,7 +1302,7 @@ body.homeSwiping #page-home,body.homeSwiping #homeHeader{-webkit-user-select:non
 <div class="roomside"><div class="sidebtn" onclick="openEvents()"><div class="evicon ev1" id="roomEventIcon">🎁</div>Event</div><div class="sidebtn" onclick="openLuckyBag()"><div class="evicon ev2">🧧</div>Lucky Bag</div><div class="sidebtn" onclick="rocketPanel()"><div class="evicon ev3">🚀</div>Rocket</div><div class="sidebtn" onclick="openContribution()"><div class="evicon ev4">🏆</div>Ranking</div></div><div id="roomCoverBanner"></div><div class="seats" id="seats"></div><div style="text-align:center"><span class="comemic">🎙️ Come on mic and chat together~</span></div>
 <div class="welcomebox">Welcome to SH-Group! Please respect each other and talk politely. Abusing, third-party advertising, fake official information and politically sensitive topics are strictly prohibited. Please report if you find these situations.</div><div class="getcoins" onclick="openWallet()"><div class="shield">🛡️</div><b>GET COINS!</b></div><div class="announcebox">Announcement: <span class="editpen" onclick="editAnnouncement()">✎</span><div id="roomAnnounce2"></div></div>
 <div id="chat"></div>
-<div id="roomGameMarquee" aria-label="Games"><div class="rgmTrack"><div class="rgmItem" onclick="openGame('greedy','GreedyBaby')"><span>🍎</span><small>Greedy</small></div><div class="rgmItem" onclick="openGame('ludo','Ludo')"><span>🎲</span><small>Ludo</small></div><div class="rgmItem" onclick="openGame('crash','CrashRocket')"><span>🚀</span><small>Crash</small></div><div class="rgmItem" onclick="openLuckyBag()"><span>🧧</span><small>Lucky Bag</small></div><div class="rgmItem" onclick="openEvents()"><span>🎁</span><small>Event</small></div><div class="rgmItem" onclick="openContribution()"><span>🏆</span><small>Ranking</small></div><div class="rgmItem" onclick="openGamesPanel()"><span>🎮</span><small>Games</small></div><div class="rgmItem" onclick="openGame('greedy','GreedyBaby')"><span>🍎</span><small>Greedy</small></div><div class="rgmItem" onclick="openGame('ludo','Ludo')"><span>🎲</span><small>Ludo</small></div><div class="rgmItem" onclick="openGame('crash','CrashRocket')"><span>🚀</span><small>Crash</small></div><div class="rgmItem" onclick="openLuckyBag()"><span>🧧</span><small>Lucky Bag</small></div><div class="rgmItem" onclick="openEvents()"><span>🎁</span><small>Event</small></div><div class="rgmItem" onclick="openContribution()"><span>🏆</span><small>Ranking</small></div><div class="rgmItem" onclick="openGamesPanel()"><span>🎮</span><small>Games</small></div></div></div>
+<div id="roomGameMarquee" aria-label="Games"><div class="rgmTrack"><div class="rgmItem" onclick="openGame('greedy','GreedyBaby')"><span>🍎</span><small>Greedy</small></div><div class="rgmItem" onclick="openGame('ludo','Ludo')"><span>🎲</span><small>Ludo</small></div><div class="rgmItem" onclick="openGame('crash','CrashRocket')"><span>🚀</span><small>Crash</small></div><div class="rgmItem" onclick="openGame('slot','Lucky777')"><span>7️⃣</span><small>Lucky 777</small></div><div class="rgmItem" onclick="openLuckyBag()"><span>🧧</span><small>Lucky Bag</small></div><div class="rgmItem" onclick="openEvents()"><span>🎁</span><small>Event</small></div><div class="rgmItem" onclick="openContribution()"><span>🏆</span><small>Ranking</small></div><div class="rgmItem" onclick="openGamesPanel()"><span>🎮</span><small>Games</small></div><div class="rgmItem" onclick="openGame('greedy','GreedyBaby')"><span>🍎</span><small>Greedy</small></div><div class="rgmItem" onclick="openGame('ludo','Ludo')"><span>🎲</span><small>Ludo</small></div><div class="rgmItem" onclick="openGame('crash','CrashRocket')"><span>🚀</span><small>Crash</small></div><div class="rgmItem" onclick="openGame('slot','Lucky777')"><span>7️⃣</span><small>Lucky 777</small></div><div class="rgmItem" onclick="openLuckyBag()"><span>🧧</span><small>Lucky Bag</small></div><div class="rgmItem" onclick="openEvents()"><span>🎁</span><small>Event</small></div><div class="rgmItem" onclick="openContribution()"><span>🏆</span><small>Ranking</small></div><div class="rgmItem" onclick="openGamesPanel()"><span>🎮</span><small>Games</small></div></div></div>
 <div class="glass" id="rocketBox"></div>
 </main><div class="toolbar"><button onclick="toggleSpeaker()" id="speakerBtn2" class="speakerBtn" title="Speaker">🔊</button><button onclick="toggleMute()" id="muteBtn2" class="micbtn" title="Mic mute/unmute">🎙️</button><button onclick="openCommentComposer()" title="Comment" aria-label="Comment">💬</button><button onclick="emojiPicker()" title="Emoji">😊</button><div class="gap"></div><button onclick="keepRoom('message')" title="Message">✉️<span class="msgbadge">36</span></button><button class="giftbtn" onclick="openGifts()" title="Gift">🎁</button><button class="gridbtn" onclick="morePanel()" title="More">▦<span class="reddot"></span></button></div></div>
 
@@ -2126,7 +2168,7 @@ async function saveRoomSettings(){const name=document.getElementById('rsName').v
  document.getElementById('roomAnnounce2').textContent=ann;applyRoomTheme();renderSeats();closeModal()}
 async function muteAll(mute){await db.from('seats').update({muted:mute}).eq('room_id',room.id);closeModal();refreshSeats()}
 function morePanel(){openModal(`<h3>▦ More</h3><div class="grid">
- ${[['🎮','Games','openGamesPanel()'],['🎲','Ludo','openGame(\'ludo\',\'Ludo\')'],['🚀','Crash Rocket','openGame(\'crash\',\'CrashRocket\')'],['🎁','Gift','openGifts()'],['🧧','Lucky Bag','openLuckyBag()'],['✨','Effects','effectsPreview()'],['🎵','Music','musicPanel()'],['🛍️','Shop','openStore()'],['👕','Outfit','openMyItems()'],['🏆','Contribution','openContribution()'],['🚀','Rocket','rocketPanel()'],['⚙️','Settings','roomSettings()'],['↗','Share','shareRoom()'],['🔊','Sound Test','soundTest()']].map(x=>`<div class="tile" onclick="${x[2]}"><span>${x[0]}</span>${x[1]}</div>`).join('')}
+ ${[['🎮','Games','openGamesPanel()'],['🎲','Ludo','openGame(\'ludo\',\'Ludo\')'],['🚀','Crash Rocket','openGame(\'crash\',\'CrashRocket\')'],['7️⃣','Lucky 777','openGame(\'slot\',\'Lucky777\')'],['🎁','Gift','openGifts()'],['🧧','Lucky Bag','openLuckyBag()'],['✨','Effects','effectsPreview()'],['🎵','Music','musicPanel()'],['🛍️','Shop','openStore()'],['👕','Outfit','openMyItems()'],['🏆','Contribution','openContribution()'],['🚀','Rocket','rocketPanel()'],['⚙️','Settings','roomSettings()'],['↗','Share','shareRoom()'],['🔊','Sound Test','soundTest()']].map(x=>`<div class="tile" onclick="${x[2]}"><span>${x[0]}</span>${x[1]}</div>`).join('')}
  </div>`)}
 function musicPanel(){openModal('<h3>🎵 Music</h3><p class="muted">Room music test system.</p>'+['🎹 Piano','🎸 Guitar','🥁 Beat','🎻 Violin'].map(m=>`<button class="alt" onclick="roomSay('🎵 ${m} bajche');closeModal()">${m}</button>`).join(''))}
 function effectsPreview(){openModal(`<h3>✨ Effects Preview</h3><p class="muted">Coin chara effect dekho.</p>
@@ -2407,10 +2449,10 @@ async function dropBag(a){if(!await spend(a))return;addContrib(a,'Lucky Bag',{no
    openModal(`<div class="profileSheet"><div style="font-size:70px">🧧</div><h3>You got</h3><h1 class="coin">🪙 ${fmt(win)}</h1><p>TOP1 ${esc(me.name)} · TOP2 —</p></div>`)}},900)}
 function bagRecord(){openModal('<h3>🧧 Lucky Bag Record</h3>'+(extra.bagRecord.slice().reverse().map(r=>`<div class="menurow">🧧 Lucky Bag<em>🪙 ${fmt(r.amount)}</em></div>`).join('')||'<p class="muted">Record nai.</p>'))}
 // ===== Games: main-app colorful systems =====
-const GAME_LIST=[['🍎','GreedyBaby','greedy'],['🍓','LuckyFruit','fruit'],['7️⃣','Lucky77 Pro','slot'],['🎡','GiftWheel','wheel'],['🚀','CrashRocket','crash'],['⭐','Greedy Star','greedy'],['💎','Super Gems','gems'],['🎰','Original 777','slot'],['🏆','MegaJackpot','slot'],['🐉','DragonVSTiger','dvt'],['🍀','Lucky777','slot'],['👑','SVIPGreedy','greedy'],['🃏','Teen Patti','cards'],['🌾','GreedyFarm','greedy'],['🍇','CrazyFruit','fruit'],['🎣','Fishing','fish'],['🔮','CrazyGems','gems'],['🏛️','GateOfOlympus','gems'],['🏮','FortuneLamp','wheel'],['🥇','LuckyWinnerPro','wheel'],['💰','GreedyTreasure','greedy'],['🍯','FortunePot','wheel'],['🚀','Rocket','crash'],['🎲','Dice','dice'],['🐲','Dragon Tiger','dvt'],['🎡','Party Wheel','wheel'],['🎲','Ludo','ludo']];
-/* Ekhon Greedy Baby + Ludo + Crash Rocket dekhabe. Baki game-er code niche lukano ache;
+const GAME_LIST=[['🍎','GreedyBaby','greedy'],['🍓','LuckyFruit','fruit'],['7️⃣','Lucky77 Pro','slot'],['🎡','GiftWheel','wheel'],['🚀','CrashRocket','crash'],['⭐','Greedy Star','greedy'],['💎','Super Gems','gems'],['🎰','Original 777','slot'],['🏆','MegaJackpot','slot'],['🐉','DragonVSTiger','dvt'],['7️⃣','Lucky777','slot'],['👑','SVIPGreedy','greedy'],['🃏','Teen Patti','cards'],['🌾','GreedyFarm','greedy'],['🍇','CrazyFruit','fruit'],['🎣','Fishing','fish'],['🔮','CrazyGems','gems'],['🏛️','GateOfOlympus','gems'],['🏮','FortuneLamp','wheel'],['🥇','LuckyWinnerPro','wheel'],['💰','GreedyTreasure','greedy'],['🍯','FortunePot','wheel'],['🚀','Rocket','crash'],['🎲','Dice','dice'],['🐲','Dragon Tiger','dvt'],['🎡','Party Wheel','wheel'],['🎲','Ludo','ludo']];
+/* Ekhon Greedy Baby + Ludo + Crash Rocket + Lucky 777 dekhabe. Baki game-er code niche lukano ache;
    pore user ekta ekta kore bolle sei game-er nam ei list-e add korlei panel-e ashbe. */
-const VISIBLE_GAMES=['GreedyBaby','Ludo','CrashRocket'];
+const VISIBLE_GAMES=['GreedyBaby','Ludo','CrashRocket','Lucky777'];
 let ludoTimer=null,ludoRollTimer=null;
 let bet=10000,selectedFood=0,gameBusy=false,currentGame='greedy',currentGameName='GreedyBaby',gameHistory=[],gameTimer=null,crashState=null,autoOn=false,wheelRot=0;
 const FOODS=[['🍎','Apple',5],['🍋','Lemon',5],['🍓','Strawberry',5],['🥭','Mango',5],['🐟','Fish',10],['🍔','Burger',15],['🍕','Pizza',25],['🍗','Chicken',45]];
@@ -2431,7 +2473,7 @@ function chipList(){const c=gameCfg(currentGameName);
  return currentGame==='crash'?[10000,100000,500000,1000000,5000000]:currentGame==='slot'?[5000,10000,30000,100000,200000,300000,500000,1000000,2000000,5000000]:currentGame==='greedy'?[10000,50000,100000,500000,1000000,5000000]:[10000,50000,100000,500000,1000000,5000000]}
 function chipsHtml(){return `<div class="gameChips">${chipList().map(x=>`<button class="${bet===x?'on':''}" onclick="setBet(${x})">${fmtShort(x)}</button>`).join('')}</div>`}
 function setBet(x){bet=x;document.querySelectorAll('.gameChips button').forEach(b=>b.classList.toggle('on',b.textContent===fmtShort(x)));document.querySelectorAll('.crashChip').forEach(b=>b.classList.toggle('on',Number(b.dataset.amt)===x));
- const tb=document.getElementById('totalBet');if(tb)tb.textContent='TOTAL BET 🪙 '+fmt(bet)}
+ const tb=document.getElementById('totalBet');if(tb)tb.textContent=fmt(bet)}
 function gameHead(icon){const c=gameCfg(currentGameName);
  if(currentGame==='greedy')return `<div class="greedyTopBar"><span class="gamePill coinNow" id="gameCoins">🪙 ${fmt(me.coins)}</span><b>🐘 GreedyBaby</b><button class="infoBtn" onclick="openGreedyInfo()" title="Greedy Info / History list">ℹ️ Info</button></div>`;
  return `<div class="gameTitleRow"><h3>${icon||'🎮'} ${esc(currentGameName)}</h3></div>
@@ -2446,9 +2488,9 @@ function openGamesPanel(){clearGameTimer();gameBusy=false;
  openModal(`<div class="gameSheet gamesHome"><h3>🎮 Lucky Games</h3>
  <div class="gameTop"><span class="gamePill coinNow">🪙 ${fmt(me.coins)}</span><span class="gamePill">TODAY'S WIN 🪙 ${fmt(extra.todayWin||0)}</span><span class="gamePill">Games Today: ${extra.gamesToday||0}</span></div>
  ${podiumHtml()}
- <div class="gameTiles" style="grid-template-columns:repeat(${Math.min(visible.length,3)},minmax(0,1fr));justify-content:center">${visible.map(([g,i])=>{const c=gameCfg(g[1]);const isGreedy=g[1]==='GreedyBaby';const nm=isGreedy?'GreedyBaby':g[1]==='CrashRocket'?'Crash Rocket':(c.name||g[1]);const off=!isGreedy&&c.on===false;
+ <div class="gameTiles" style="grid-template-columns:repeat(${visible.length<=3?visible.length:2},minmax(0,1fr));justify-content:center">${visible.map(([g,i])=>{const c=gameCfg(g[1]);const isGreedy=g[1]==='GreedyBaby';const nm=isGreedy?'GreedyBaby':g[1]==='CrashRocket'?'Crash Rocket':g[1]==='Lucky777'?'Lucky 777':(c.name||g[1]);const off=!isGreedy&&c.on===false;
   return `<div class="gameTile ${off?'off':''}" style="min-height:118px;font-size:16px;background:${c.color?esc(c.color):TILE_COLORS[i%TILE_COLORS.length]}"  onclick="${off?"toast('This game is off')":'openGameByIndex('+i+')'}"><span>${isGreedy?foodIcon(0):g[0]}</span>${esc(nm)}</div>`}).join('')}</div></div>`)}
-function openGameByIndex(i){const g=GAME_LIST[i];if(!VISIBLE_GAMES.includes(g[1]))return;openGame(g[2],g[1]==='GreedyBaby'?'GreedyBaby':(gameCfg(g[1]).name||g[1]))}
+function openGameByIndex(i){const g=GAME_LIST[i];if(!VISIBLE_GAMES.includes(g[1]))return;openGame(g[2],g[1]==='GreedyBaby'?'GreedyBaby':g[1]==='Lucky777'?'Lucky777':(gameCfg(g[1]).name||g[1]))}
 function roundPhase(){const t=Math.floor(Date.now()/1000)%45;
  if(t<30)return{label:'Bet Time',left:30-t};if(t<36)return{label:'Spin Time',left:36-t};return{label:'Show Time',left:45-t}}
 function startRoundClock(){clearGameTimer();const tick=()=>{const el=document.getElementById('roundCount');if(!el){clearGameTimer();return}
@@ -2469,15 +2511,58 @@ function wheelHtml(kind){const items=kind==='fruit'?FRUITS:FOODS;
  <div class="lightReadout" id="lightReadout">💡 Light now: —</div>
  <button class="gold" onclick="playWheel('${kind}')">▶ Bet & Play · 🪙 ${fmt(bet)}</button>`}
 function selectFood(i){selectedFood=i;document.querySelectorAll('.foodCircle').forEach((e,j)=>e.classList.toggle('sel',j===i))}
-function slotHtml(){const sym=['🍒','🍋','7️⃣','🍇','💎','🔔','🍉','🥭','🍓'];
- return `<div class="bigWinTicker">🏆 BIG WIN · 5 Lines · Online ${1200+Math.floor(Math.random()*800)}</div>${chipsHtml()}
- <div class="slotGrid" id="slotGrid">${sym.map(s=>`<div class="slotCell">${s}</div>`).join('')}</div>
- <div class="gameTop" style="margin-top:9px"><span class="gamePill" id="totalBet">TOTAL BET 🪙 ${fmt(bet)}</span><span class="gamePill">TODAY'S WIN 🪙 ${fmt(extra.todayWin||0)}</span><span class="gamePill" id="slotWin">WIN 🪙 0</span></div>
- <div class="resultBanner" id="resultBanner"></div>
- <div class="row"><button class="alt" onclick="slotBetStep(-1)">BET −</button><button class="gold" onclick="spinSlot()">🎰 SPIN</button><button class="alt" onclick="slotBetStep(1)">BET +</button><button class="purple" onclick="autoSlot()">${autoOn?'STOP AUTO':'AUTO'}</button></div>
- <div class="paytable"><div>7️⃣ 7️⃣ 7️⃣ = <b>200K</b></div><div>🔔 Bell x3 = <b>60K</b></div><div>💎 Diamond x3 = <b>20K</b></div><div>🍉 Watermelon x3 = <b>10K</b></div><div>🍇 Grapes x3 = <b>6K</b></div><div>🥭 Mango x3 = <b>3K</b></div><div>🍒 Cherry x3 = <b>1K</b></div><div>🍒🍒 ANY = <b>600</b></div></div>
- <p class="gameNote">Paytable 1,000 coin bet onujayi, bet barle prize o sei onupate barbe.</p>`}
-function slotBetStep(d){const list=chipList();let i=list.indexOf(bet);if(i<0)i=1;i=Math.max(0,Math.min(list.length-1,i+d));setBet(list[i]);openGame(currentGame,currentGameName)}
+function slotOnlineHtml(){const list=(typeof seats!=='undefined'?seats:[]).slice(0,4);
+ const avs=list.length?list.map(st=>{const pp=profiles[st.profile_id];return avatarHtml((pp&&pp.name)||st.name||'',avatarOf(st.profile_id,pp),30)}).join(''):avatarHtml(me.name,avatarOf(me.id,profiles[me.id]),30);
+ const count=list.length||1;return `<div class="avs">${avs}</div>Online: ${count}`}
+function slotCellHtml(sym){return `<div class="slotCell ${sym==='7️⃣'?'seven':''}">${sym==='7️⃣'?'7':sym}</div>`}
+function slotHtml(){const sym=['🔔','🔔','🔔','7️⃣','7️⃣','7️⃣','🍇','🍇','🍇'];
+ return `<div class="slotWrap">
+ <div class="slotTopRow"><span class="slotCoin"><span class="cc">🪙</span><span id="gameCoins">${fmt(me.coins)}</span></span>
+ <button class="slotIconBtn" onclick="openSlotInfo()" title="Info">i</button><span class="sp"></span>
+ <button class="slotIconBtn" onclick="openSlotInfo()" title="History">🕐</button>
+ <button class="slotIconBtn" id="slotSoundBtn" onclick="toggleSlotSound()" title="Sound">${extra.slotSound===false?'🔇':'🔊'}</button>
+ <button class="slotIconBtn" onclick="openSlotInfo()" title="Rules">?</button>
+ <button class="slotIconBtn" onclick="closeModal()" title="Close">✕</button></div>
+ <div class="slotHead"><div class="slotTrophy"><div class="cup">🏆</div><b>99+</b></div>
+ <div class="slotBigWin"><small>🏆 LUCKY 777</small>BIG WIN</div>
+ <div class="slotOnline">${slotOnlineHtml()}</div></div>
+ <div class="slotFrame"><span class="slotLine5 l">5</span><span class="slotLine5 r">5</span>
+ <div class="slotGrid" id="slotGrid">${sym.map(slotCellHtml).join('')}</div></div>
+ <div class="slotStats">
+  <div class="slotStat"><label>TOTAL BET</label><div id="totalBet">${fmt(bet)}</div></div>
+  <div class="slotStat"><label>TODAY'S WIN</label><div id="slotTodayWin">${fmt(extra.todayWin||0)}</div></div>
+  <div class="slotStat"><label>WIN</label><div id="slotWin">0</div></div>
+ </div>
+ <div class="slotResult" id="resultBanner"></div>
+ <div class="slotControls">
+  <button id="slotBetMinus" onclick="slotBetStep(-1)">BET<br>−</button>
+  <button id="slotBetPlus" onclick="slotBetStep(1)">BET<br>+</button>
+  <button id="slotAutoBtn" class="${autoOn?'autoOn':''}" onclick="autoSlot()">${autoOn?'STOP':'AUTO'}</button>
+  <button id="slotSpinBtn" class="spin" onclick="spinSlot()">SPIN</button>
+ </div>
+ <div class="slotMiles">${[['🧰','5M'],['🧰','50M'],['🧰','250M'],['🧰','500M'],['🧰','2500M']].map(x=>`<div><span>${x[0]}</span>${x[1]}</div>`).join('')}</div>
+ </div>`}
+function openSlotInfo(){openModal(`<div class="gameSheet slotPay">
+ <div style="display:flex;align-items:flex-start;gap:12px"><div style="font-size:30px;line-height:1.05">●─●─●<br>●─●─●<br>●─●─●</div>
+ <div style="flex:1"><h3>Classic Slot</h3><div class="lines">5 Lines · Lucky 777</div></div>
+ <button class="slotIconBtn" onclick="openGame('slot','Lucky777')">✕</button></div>
+ <div class="slotPayGrid">
+ <div>7️⃣ 7️⃣ 7️⃣ = 200K</div><div>🔔 🔔 🔔 = 60K</div>
+ <div>💎 💎 💎 = 20K</div><div>🍉 🍉 🍉 = 10K</div>
+ <div>🍇 🍇 🍇 = 6K</div><div>🥭 🥭 🥭 = 3K</div>
+ <div>🍒 🍒 🍒 = 1K</div><div>🍒 🍒 ANY = 600</div></div>
+ <p style="line-height:1.55">5-ta line: uporer row, majher row, nicher row ar 2-ta diagonal. Paytable 1,000 coin TOTAL BET onujayi — bet barle prize-o sei onupate barbe. Ek spin-e ekadhik line hit hole sob line-er prize jog hobe.</p>
+ <p><b>History:</b> ${gameHistory.slice(-8).join(' · ')||'—'}</p>
+ <button class="gold" onclick="openGame('slot','Lucky777')">← Lucky 777-e firo</button></div>`)}
+function slotBeep(freq){if(extra.slotSound===false)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+ slotBeep.ctx=slotBeep.ctx||new AC();const ctx=slotBeep.ctx;if(ctx.state==='suspended')ctx.resume();
+ const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=freq||660;
+ g.gain.setValueAtTime(.07,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.16);
+ o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.16)}catch(e){}}
+function toggleSlotSound(){extra.slotSound=extra.slotSound===false?true:false;saveExtra();
+ const b=document.getElementById('slotSoundBtn');if(b)b.textContent=extra.slotSound===false?'🔇':'🔊';
+ if(extra.slotSound!==false)slotBeep(880)}
+function slotBetStep(d){if(gameBusy)return;const list=chipList();let i=list.indexOf(bet);if(i<0)i=1;i=Math.max(0,Math.min(list.length-1,i+d));setBet(list[i]);slotBeep(d>0?760:520)}
 
 const GREEDY_CHIPS=[10000,50000,100000,500000,1000000,5000000];
 function greedyInfo(now){const sec=Math.floor((now||Date.now())/1000),round=Math.floor(sec/45),t=sec%45;
@@ -2763,14 +2848,14 @@ function openGame(kind,name){clearGameTimer();currentGame=kind;currentGameName=n
  if(kind==='ludo'){cls='ludoBg';icon='🎲';loadLudo();body='<div id="ludoBody">'+ludoHtml()+'</div>'}
  else if(kind==='greedy'){cls='greedyBg';icon='🐘';bet=100000;body='<div id="greedyBody">'+greedyHtml()+'</div>'}
  else if(kind==='fruit'){cls='fruitBg';icon='🍓';body=wheelHtml(kind)}
- else if(kind==='slot'){cls='slotBg';icon='7️⃣';body=slotHtml()}
+ else if(kind==='slot'){cls='slotBg';icon='7️⃣';if(!chipList().includes(bet))bet=5000;body='<div id="slotBody">'+slotHtml()+'</div>'}
  else if(kind==='crash'){cls='crashBg';icon='🚀';if(!CRASH_CHIPS.includes(bet))bet=10000;ensureCrashState();body='<div id="crashBody">'+crashHtml()+'</div>'}
  else if(kind==='dice'){cls='diceBg';icon='🎲';body=`${chipsHtml()}<div class="gameStage"><div class="stageBig" id="diceBox">🎲 🎲</div><div class="stageMult" id="diceSum">?</div></div><div class="resultBanner" id="resultBanner"></div><div class="row"><button onclick="playDice('low')">Low 2-6<br>x2</button><button class="gold" onclick="playDice('seven')">7<br>x5</button><button onclick="playDice('high')">High 8-12<br>x2</button></div>`}
  else if(kind==='dvt'){cls='dvtBg';icon='🐉';body=`${chipsHtml()}<div class="gameStage"><div class="stageBig" id="dvtBox">🐉 ⚔️ 🐅</div><p class="gameNote">Dragon na Tiger, konta boro card pabe?</p></div><div class="resultBanner" id="resultBanner"></div><div class="row"><button onclick="playDVT('dragon')">🐉 Dragon x2</button><button class="gold" onclick="playDVT('tie')">Tie x8</button><button onclick="playDVT('tiger')">🐅 Tiger x2</button></div>`}
  else if(kind==='wheel'){cls='wheelGameBg';icon='🎡';body=`${chipsHtml()}<div class="gameStage"><div class="spinWheel" id="giftWheel" style="transform:rotate(${wheelRot}deg)">🎁</div></div><div class="resultBanner" id="resultBanner"></div><button class="gold" onclick="playGiftWheel()">🎡 Spin Wheel</button>`}
  else{const icons={gems:'💎',cards:'🃏',fish:'🐠'};icon=icons[kind]||'🎮';
   body=`${chipsHtml()}<div class="gameStage"><div class="stageBig" id="genBox">${icon}</div><p class="gameNote">${esc(name)} · Win hole bet er 2x-10x coin</p></div><div class="resultBanner" id="resultBanner"></div><button class="gold" onclick="playGeneric()">▶ Play · 🪙 ${fmt(bet)}</button>`}
- openModal(`<div class="gameSheet ${cls}" id="gameSheet">${kind==='crash'?'':kind==='ludo'?'<h3>🎲 Ludo</h3><div class="gameTop"><span class="gamePill coinNow" id="gameCoins">🪙 '+fmt(me.coins)+'</span><span class="gamePill">4 Players</span></div>':gameHead(icon)}${body}${kind==='greedy'||kind==='ludo'||kind==='crash'?'':gameFoot()}</div>`);
+ openModal(`<div class="gameSheet ${cls}" id="gameSheet">${kind==='crash'||kind==='slot'?'':kind==='ludo'?'<h3>🎲 Ludo</h3><div class="gameTop"><span class="gamePill coinNow" id="gameCoins">🪙 '+fmt(me.coins)+'</span><span class="gamePill">4 Players</span></div>':gameHead(icon)}${body}${kind==='greedy'||kind==='ludo'||kind==='crash'||kind==='slot'?'':gameFoot()}</div>`);
  if(kind==='greedy')startGreedyClock();else if(kind==='crash')startCrashClock();else if(kind==='fruit')startRoundClock();else if(kind==='ludo'){const st=loadLudo();if(st.turn!==0&&st.winner<0)scheduleLudoAI(700)}}
 function floatCoin(amount,plus){const s=document.getElementById('gameSheet');if(!s)return;
  const e=document.createElement('div');e.className='floatCoin '+(plus?'plus':'minus');
@@ -2813,24 +2898,53 @@ async function playCategory(kind,side){if(!await gameSpend())return;const items=
   const slot=document.getElementById('winnerSlot');
   if(slot)slot.innerHTML=`<div class="winnerOverlay"><div class="bigFood">${side==='fruit'?foodIcon(0):foodIcon(6)}</div><h2>${special?label:'Normal round'}</h2><p>${prize>0?'🎉 Tumi 🪙 '+fmt(prize)+' pele!':'Special hit hoy ni'}</p></div>`;
   gameWin(prize,special?label:items[shown[0]][0]+' '+items[shown[0]][1],3200)},1900)}
-async function spinSlot(){if(gameBusy)return false;if(!await gameSpend())return false;
- const sym=['🍒','🍋','🍇','🍉','🥭','💎','🔔','7️⃣','🍓','🍊'];let n=0;
+const SLOT_SYMBOLS=[['🍒',38],['🥭',19],['🍇',16],['🍉',10],['💎',6],['🔔',4],['7️⃣',2],['🍋',2],['🍊',2],['🍓',1]];
+const SLOT_LINES=[[0,1,2],[3,4,5],[6,7,8],[0,4,8],[6,4,2]];
+function slotRandomSymbol(){let r=Math.random()*100;for(const [sym,w] of SLOT_SYMBOLS){if((r-=w)<0)return sym}return '🍒'}
+function slotLinePay(line){const pay={'7️⃣':200000,'🔔':60000,'💎':20000,'🍉':10000,'🍇':6000,'🥭':3000,'🍒':1000};
+ if(line[0]===line[1]&&line[1]===line[2])return pay[line[0]]||0;
+ if(line[0]==='🍒'&&line[1]==='🍒')return 600;return 0}
+function slotPrize(grid,totalBet){let per1000=0;const winLines=[];
+ SLOT_LINES.forEach((idx,li)=>{const p=slotLinePay(idx.map(i=>grid[i]));if(p>0){per1000+=p;winLines.push(li)}});
+ return{prize:Math.floor(totalBet/1000*per1000),per1000,winLines}}
+async function spinSlot(){if(gameBusy)return false;const spinBet=bet;
+ if(!await gameSpend())return false;
  const cells=()=>document.querySelectorAll('#slotGrid .slotCell');
- const iv=setInterval(()=>{cells().forEach(c=>c.textContent=sym[Math.floor(Math.random()*sym.length)]);n++},90);
- await new Promise(r=>setTimeout(r,1700));clearInterval(iv);
- const mid=[0,1,2].map(()=>sym[Math.floor(Math.random()*sym.length)]);
- const grid=[0,1,2].map(()=>sym[Math.floor(Math.random()*sym.length)]).concat(mid,[0,1,2].map(()=>sym[Math.floor(Math.random()*sym.length)]));
- cells().forEach((c,i)=>{c.textContent=grid[i];c.classList.toggle('winLine',i>=3&&i<=5)});
- let per1000=0;
- if(mid[0]===mid[1]&&mid[1]===mid[2])per1000=mid[0]==='7️⃣'?200000:mid[0]==='🔔'?60000:mid[0]==='💎'?20000:mid[0]==='🍉'?10000:mid[0]==='🍇'?6000:mid[0]==='🥭'?3000:mid[0]==='🍒'?1000:2000;
- else if(mid[0]==='🍒'&&mid[1]==='🍒')per1000=600;
- const prize=Math.floor(bet/1000*per1000);
- const w=document.getElementById('slotWin');if(w)w.textContent='WIN 🪙 '+fmt(prize);
- await gameWin(prize,mid.join(' '),2300);return true}
-async function autoSlot(){autoOn=!autoOn;toast(autoOn?'AUTO on':'AUTO off');
- if(!autoOn){openGame(currentGame,currentGameName);return}
- while(autoOn&&me.coins>=bet){const ok=await spinSlot();if(!ok)break;await new Promise(r=>setTimeout(r,2500))}
- autoOn=false}
+ const setCell=(c,sym)=>{c.textContent=sym==='7️⃣'?'7':sym;c.classList.toggle('seven',sym==='7️⃣')};
+ cells().forEach(c=>{c.classList.remove('winLine');c.classList.add('spinning')});
+ const w=document.getElementById('slotWin');if(w)w.textContent='0';
+ const rb=document.getElementById('resultBanner');if(rb)rb.textContent='';
+ ['slotSpinBtn','slotBetMinus','slotBetPlus'].forEach(id=>{const b=document.getElementById(id);if(b)b.disabled=true});
+ slotBeep(520);
+ const grid=Array.from({length:9},slotRandomSymbol);
+ const stopAt=[650,1050,1450],started=Date.now();
+ await new Promise(resolve=>{const iv=setInterval(()=>{const t=Date.now()-started;let done=true;
+  cells().forEach((c,i)=>{const col=i%3;if(t<stopAt[col]){done=false;setCell(c,slotRandomSymbol())}
+   else if(c.classList.contains('spinning')){c.classList.remove('spinning');setCell(c,grid[i]);slotBeep(700+col*160)}});
+  if(done||t>1900){clearInterval(iv);cells().forEach((c,i)=>{c.classList.remove('spinning');setCell(c,grid[i])});resolve()}},80)});
+ const{prize,winLines}=slotPrize(grid,spinBet);
+ const winCells=new Set();winLines.forEach(li=>SLOT_LINES[li].forEach(i=>winCells.add(i)));
+ cells().forEach((c,i)=>c.classList.toggle('winLine',winCells.has(i)));
+ const label=grid.slice(3,6).join(' ');
+ gameBusy=false;extra.prevWinner=label;gameHistory.push(label);
+ if(prize>0){extra.gameTop=extra.gameTop||[];extra.gameTop.push({name:me.name,prize});extra.gameTop=extra.gameTop.slice(-30)}
+ saveExtra();
+ if(prize>0){await earn(prize);floatCoin(prize,true);slotBeep(1180)}
+ if(w)w.textContent=fmt(prize);
+ const tw=document.getElementById('slotTodayWin');if(tw)tw.textContent=fmt(extra.todayWin||0);
+ const gc=document.getElementById('gameCoins');if(gc)gc.textContent=fmt(me.coins);
+ if(rb)rb.textContent=prize>0?'🎉 '+winLines.length+' line hit! WIN 🪙 '+fmt(prize):'Win hoy ni. Abar SPIN dao.';
+ ['slotSpinBtn','slotBetMinus','slotBetPlus'].forEach(id=>{const b=document.getElementById(id);if(b)b.disabled=false});
+ return true}
+async function autoSlot(){autoOn=!autoOn;
+ const btn=document.getElementById('slotAutoBtn');
+ if(btn){btn.textContent=autoOn?'STOP':'AUTO';btn.classList.toggle('autoOn',autoOn)}
+ toast(autoOn?'AUTO on':'AUTO off');if(!autoOn)return;
+ while(autoOn&&document.getElementById('slotGrid')&&me.coins>=bet){
+  const ok=await spinSlot();if(!ok)break;
+  await new Promise(r=>setTimeout(r,950))}
+ autoOn=false;const b2=document.getElementById('slotAutoBtn');
+ if(b2){b2.textContent='AUTO';b2.classList.remove('autoOn')}}
 // ===== Crash Rocket: screenshot system (Place Bet -> fly -> collect/crash) =====
 const CRASH_CHIPS=[10000,100000,500000,1000000,5000000];
 let crashBetEvents={map:{},fetchAt:0,fetching:false};
@@ -3819,7 +3933,7 @@ setInterval(()=>{const ev=eventList().filter(e=>e.live!==false);if(!ev.length)re
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},4000);
-const SH_BUILD='2026-12-20-coin-m-format';
+const SH_BUILD='2026-12-20-lucky-777';
 try{const _qs=new URLSearchParams(location.search);
  if(!_qs.has('code')&&!location.hash.includes('access_token')){
   // GitHub Pages 10 minute cache rakhe: app bondho kore khulleo purono
