@@ -1065,6 +1065,27 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 .sellerCard .sbtns button.wa{background:#00bfa5}
 .walletSmall{display:flex;gap:8px;margin-top:9px}.walletSmall button{margin:0;padding:8px;font-size:12.5px}
 @media(max-height:700px){.coinCard{min-height:88px;padding:10px 13px}.coinCard h2{font-size:25px}.sellerCard{padding:8px}.sellerCard .avatar{width:46px;height:46px}}
+/* Diamond exchange screenshot page */
+.sheet:has(.diaExPage){padding:0;border-radius:18px;max-height:96dvh;background:#fff}
+.sheet:has(.diaExPage)>button.alt:last-child{display:none}
+.diaExPage{color:#111;background:#fff;padding:8px 18px 16px;font-size:15px}
+.diaExHead{display:flex;align-items:center;gap:14px;padding:8px 0 14px;border-bottom:1px solid #f0f0f0}
+.diaExHead button{width:auto;margin:0;background:none;color:#111;padding:2px 6px;font-size:30px;line-height:1;font-weight:400}
+.diaExHead b{font-size:19px}
+.diaExCurrent{display:flex;align-items:center;justify-content:space-between;border:1px solid #e4e4e4;border-radius:12px;padding:16px 14px;margin:18px 0 20px}
+.diaExCurrent span{color:#666;font-size:15px}
+.diaExCurrent b{font-size:24px;letter-spacing:.2px}
+.diaExCurrent b i{font-style:normal;color:#29b6f6;font-size:19px;margin-right:2px}
+.diaExPage h4{margin:0 0 6px;font-size:17px;color:#111}
+.diaExRow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 2px;border-bottom:1px solid #efefef}
+.diaExCoin{font-size:20px;font-weight:600;display:flex;align-items:center;gap:9px}
+.diaExCoin i{font-style:normal;width:25px;height:25px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff59d,#ffc107 55%,#ff8f00);display:inline-flex;align-items:center;justify-content:center;font-size:14px;color:#b26a00;box-shadow:inset 0 0 0 2px #ffe082}
+.diaExRow button{width:auto;flex:0 0 auto;margin:0;background:#d9f2ff;color:#1597d6;border-radius:99px;padding:10px 20px;font-size:15px;font-weight:600}
+.diaExRow button:disabled{background:#f1f1f1;color:#aaa;opacity:1}
+.diaExNote{color:#888;font-size:12.5px;line-height:1.45;margin:14px 2px 2px}
+/* ID tap -> profile (sob jaygay) */
+.idtap{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;-webkit-tap-highlight-color:transparent}
+.idtap:active{opacity:.55}
 
 /* Profile popup screenshot style */
 .modal:has(.profPop){padding:8px}.sheet:has(.profPop){padding:0;max-width:430px;width:100%;height:min(97dvh,920px);max-height:97dvh;border-radius:16px;overflow:auto;background:#f6f6f6;scrollbar-width:none}.sheet:has(.profPop)::-webkit-scrollbar{display:none}.sheet:has(.profPop)>button.alt:last-child{display:none}
@@ -1862,7 +1883,7 @@ html:has(#roomView[style*="display: block"]),body:has(#roomView[style*="display:
 </nav></div>
 
 <div id="roomView"><main>
-<div class="glass roomtop"><div class="grow"><div class="roomidbox" onclick="copyRoomId()" title="Tap kore Room ID copy"><div id="roomCoverThumb">🎙️</div><div><b id="roomName"></b><span class="badge" id="roomMeta"></span></div></div>
+<div class="glass roomtop"><div class="grow"><div class="roomidbox" onclick="copyRoomId()" title="ID-te tap korle profile, baki jaygay tap korle Room ID copy"><div id="roomCoverThumb">🎙️</div><div><b id="roomName"></b><span class="badge" id="roomMeta"></span></div></div>
 <div id="announce"></div><button class="trophybtn" onclick="openContribution()">🏆 <span id="contrib">0</span> ›</button></div>
 <div class="topbtns"><button class="rtSettings" onclick="roomSettings()" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8.2A3.8 3.8 0 1 0 12 15.8 3.8 3.8 0 0 0 12 8.2Z" fill="#fff"/><path d="M19.4 13.5c.1-.5.1-1 0-1.5l2-1.6-2-3.4-2.4 1a8 8 0 0 0-1.3-.8L15.3 4h-4l-.4 2.6a8 8 0 0 0-1.3.8l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 1.5l-2 1.6 2 3.4 2.4-1c.4.3.8.6 1.3.8l.4 2.6h4l.4-2.6c.5-.2.9-.5 1.3-.8l2.4 1 2-3.4-2-1.6Z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/></svg></button><button class="rtShare" onclick="shareRoom()" title="Share" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.3 10.8 15.2 6.7M8.3 13.2l6.9 4.1" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/><circle cx="5.8" cy="12" r="3" fill="#fff"/><circle cx="18" cy="5.5" r="3" fill="#fff"/><circle cx="18" cy="18.5" r="3" fill="#fff"/><circle cx="5.8" cy="12" r="1.15" fill="#079b72"/><circle cx="18" cy="5.5" r="1.15" fill="#079b72"/><circle cx="18" cy="18.5" r="1.15" fill="#079b72"/></svg></button><button class="rtExit" onclick="confirmLeave()" title="Exit" aria-label="Exit"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M6.7 6.2a8 8 0 1 0 10.6 0" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></button></div></div>
 <p id="voiceNote"></p>
@@ -3394,7 +3415,7 @@ async function sendGift(i){const g=giftItems()[i];const total=g[2]*giftQty;
  roomSay(`🎁 ${g[0]} ${g[1]} x${giftQty} gift pathiyeche ${rec.name} ke · ${fmt(total)} coins · 💎 ${fmt(total)} diamonds`)}
 function giftRecord(){const w=myDiamondWallet();
  openModal('<h3>🎁 Gift Record</h3><p class="coin">💎 My Diamonds: '+fmt(w.balance)+'</p><h4>Peyechi (Wallet-e jog hoyeche)</h4>'+
- (w.received.map(r=>`<div class="menurow">${r.icon||'🎁'} ${esc(r.gift)} x${r.qty} · ${esc(r.from)} theke<em>💎 +${fmt(r.diamonds||r.total)}</em></div>`).join('')||'<p class="muted">Ekhono gift pao ni.</p>')+
+ (w.received.map(r=>`<div class="menurow">${r.icon||'🎁'} ${esc(r.gift)} x${r.qty} · ${esc(r.from)}${r.fromId!=null?' · ID '+(100000+Number(r.fromId)):''} theke<em>💎 +${fmt(r.diamonds||r.total)}</em></div>`).join('')||'<p class="muted">Ekhono gift pao ni.</p>')+
  '<h4>Pathiyechi</h4>'+
  (extra.giftRecord.slice().reverse().map(r=>`<div class="menurow">${r.icon||'🎁'} ${esc(r.gift)} x${r.qty} → ${esc(r.to)}<em>🪙 ${fmt(r.total)}</em></div>`).join('')||'<p class="muted">Record nai.</p>'))}
 function openLuckyBag(){openModal(`<h3>🧧 Lucky Bag</h3><p>Bag dile room er sobai tap kore coin pete parbe. Prothom jon beshi pabe.</p>
@@ -4447,9 +4468,9 @@ function openWallet(tab,skipPoll){if(tab)walletTab=tab;walletOpen=true;refreshRe
  <div class="walletSmall"><button class="alt" onclick="openMyItems()">🎒 Inventory</button><button class="alt" onclick="walletHistory()">🧾 Amar Recharge Request</button></div>`
  :`
  <div class="coinCard" style="background:linear-gradient(120deg,#29b6f6,#1565c0)"><small>My Diamonds</small><h2>💎 ${fmt(myDiamonds())}</h2><small>Gift pelei ekhane jog hobe · 1 gift coin = 1 diamond · 1000 diamonds = 330 coins</small><div class="bigcoin">💎</div></div>
- <div class="walletSmall"><button class="gold" onclick="exchangeDiamonds()">Exchange Diamonds</button><button class="alt" onclick="openMyItems()">🎒 Inventory</button></div>
+ <div class="walletSmall"><button class="gold" onclick="openDiamondExchange()">Exchange Diamonds ›</button><button class="alt" onclick="openMyItems()">🎒 Inventory</button></div>
  <h4>🎁 Gift theke pawa Diamonds</h4>
- ${myDiamondWallet().received.slice(0,20).map(r=>`<div class="menurow">${r.icon||'🎁'} ${esc(r.gift)} x${r.qty} · ${esc(r.from)} theke<em>💎 +${fmt(r.diamonds||r.total)}</em></div>`).join('')||'<p class="muted">Ekhono gift pao ni. Keu gift dile ekhane dekhabe.</p>'}`}
+ ${myDiamondWallet().received.slice(0,20).map(r=>`<div class="menurow">${r.icon||'🎁'} ${esc(r.gift)} x${r.qty} · ${esc(r.from)}${r.fromId!=null?' · ID '+(100000+Number(r.fromId)):''} theke<em>💎 +${fmt(r.diamonds||r.total)}</em></div>`).join('')||'<p class="muted">Ekhono gift pao ni. Keu gift dile ekhane dekhabe.</p>'}`}
  </div>`)}
 function rechargeMethod(method){if(method==='seller'){toast('Niche seller list theke Chat koro');return}
  const packs=(extra.coinPackages||[]).filter(x=>x[2]!==false).map(x=>[Number(x[0]),Number(x[1])]);
@@ -4522,14 +4543,32 @@ async function submitManualRecharge(method){const amount=Math.floor(Number(docum
 async function confirmPay(coins,bdt){if(document.getElementById('payOtp').value.trim()!=='123456')return toast('OTP vul. Test OTP: 123456');
  await earn(coins);extra.giftRecord.push({gift:'Recharge ৳'+bdt,to:'Wallet',qty:1,total:coins,at:Date.now()});saveExtra();
  openWallet();toast('🪙 '+fmt(coins)+' coins jog hoyeche (test).')}
-async function exchangeDiamonds(){const w=myDiamondWallet();
- if(w.balance<1000)return toast('Diamond kom ache. Gift pele Diamond barbe.');
+const DIA_EX_ROWS=[[330,1000],[3300,10000],[33000,100000],[330000,1000000],[3300000,10000000],[33000000,100000000],[330000000,1000000000]];
+function openDiamondExchange(){walletOpen=false;const bal=myDiamonds();
+ openModal(`<div class="diaExPage">
+ <div class="diaExHead"><button onclick="openWallet('diamonds')" title="Back" aria-label="Back">‹</button><b>Exchange diamonds to coins</b></div>
+ <div class="diaExCurrent"><span>Current Diamonds</span><b><i>💎</i>${bal.toFixed(1)}</b></div>
+ <h4>Exchange Diamonds to Coins</h4>
+ ${DIA_EX_ROWS.map(r=>`<div class="diaExRow"><span class="diaExCoin"><i>🪙</i>${r[0]}</span><button ${bal>=r[1]?'':'disabled'} onclick="exchangeDiamonds(${r[1]})">${r[1]} Diamonds</button></div>`).join('')}
+ <p class="diaExNote">1000 Diamonds = 330 Coins. Joto Diamond ache, toto porjonto exchange korte parba — pill-e tap korlei coin Wallet-e jog hobe. Diamond kom thakle oi pill bondho (grey) thakbe, gift pele Diamond barbe.</p>
+ </div>`)}
+let diaExBusy=false;
+async function exchangeDiamonds(amount){amount=Math.floor(Number(amount)||1000);
+ if(diaExBusy)return;
+ const row=DIA_EX_ROWS.find(r=>r[1]===amount);if(!row)return toast('Exchange amount thik nai');
+ const w=myDiamondWallet();
+ if((Number(w.balance)||0)<amount)return toast('💎 Diamond kom ache — ekhon ache '+fmt(w.balance)+', lagbe '+fmt(amount)+'. Gift pele Diamond barbe.');
+ diaExBusy=true;
+ const coins=row[0];
  const eventId='dia'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
- w.balance-=1000;w.seen.push(eventId);saveDiamondWallet();
+ w.balance=(Number(w.balance)||0)-amount;w.seen.push(eventId);w.seen=w.seen.slice(-2000);saveDiamondWallet();
+ extra.diamondExchanges=[{diamonds:amount,coins,at:Date.now()},...(extra.diamondExchanges||[])].slice(0,100);saveExtra();
  if(db){try{const rid=await rechargeRoomId();
-  if(rid)await db.from('messages').insert({room_id:rid,profile_id:me.id,name:'__SH_DIAMOND__',text:JSON.stringify({eventId,userId:me.id,amount:-1000,reason:'exchange',at:Date.now()})})}catch(e){}}
- await earn(330);openWallet('diamonds')}
-function walletHistory(){refreshRechargeRequests(true);openModal('<h3>🧾 History / Record</h3><h4>Recharge Request</h4>'+myRechargeHtml()+'<h4>🎁 Gift peyechi (💎 Diamonds)</h4>'+(myDiamondWallet().received.map(r=>`<div class="menurow">${r.icon||'🎁'} ${esc(r.gift)} · ${esc(r.from)} theke<em>💎 +${fmt(r.diamonds||r.total)}</em></div>`).join('')||'<p class="muted">Gift pao ni.</p>')+'<h4>Gift pathiyechi / Recharge</h4>'+(extra.giftRecord.slice().reverse().map(r=>`<div class="menurow">${esc(r.gift)}<em>🪙 ${fmt(r.total)} · Successful</em></div>`).join('')||'<p class="muted">Record nai.</p>')+'<button class="alt" onclick="openWallet()">← Wallet</button>')}
+  if(rid)await db.from('messages').insert({room_id:rid,profile_id:me.id,name:'__SH_DIAMOND__',text:JSON.stringify({eventId,userId:me.id,amount:-amount,reason:'exchange',coins,at:Date.now()})})}catch(e){}}
+ await earn(coins);diaExBusy=false;
+ openDiamondExchange();
+ toast('✅ '+fmt(amount)+' Diamonds exchange hoyeche · +🪙 '+fmt(coins)+' coins Wallet-e jog hoyeche')}
+function walletHistory(){refreshRechargeRequests(true);openModal('<h3>🧾 History / Record</h3><h4>Recharge Request</h4>'+myRechargeHtml()+'<h4>🎁 Gift peyechi (💎 Diamonds)</h4>'+(myDiamondWallet().received.map(r=>`<div class="menurow">${r.icon||'🎁'} ${esc(r.gift)} · ${esc(r.from)}${r.fromId!=null?' · ID '+(100000+Number(r.fromId)):''} theke<em>💎 +${fmt(r.diamonds||r.total)}</em></div>`).join('')||'<p class="muted">Gift pao ni.</p>')+((extra.diamondExchanges||[]).length?'<h4>💎 Diamond Exchange</h4>'+extra.diamondExchanges.slice(0,20).map(r=>`<div class="menurow">💎 ${fmt(r.diamonds)} Diamonds exchange<em>🪙 +${fmt(r.coins)}</em></div>`).join(''):'')+'<h4>Gift pathiyechi / Recharge</h4>'+(extra.giftRecord.slice().reverse().map(r=>`<div class="menurow">${esc(r.gift)}<em>🪙 ${fmt(r.total)} · Successful</em></div>`).join('')||'<p class="muted">Record nai.</p>')+'<button class="alt" onclick="openWallet()">← Wallet</button>')}
 function sellerWa(num){let d=String(num||'').replace(/\D/g,'');if(d.startsWith('01'))d='88'+d;return d}
 function sellerInternalId(s){const d=Number(String((s&&s.id)||'').replace(/\D/g,''));return d>=100000?d-100000:d}
 function sellerListHtml(type){const list=(extra.sellers||[]).map((s,i)=>({s,i})).filter(x=>x.s&&x.s.on!==false&&((x.s.type||'main')===type));
@@ -5490,7 +5529,7 @@ setInterval(()=>{const ev=eventList().filter(e=>e.live!==false);if(!ev.length)re
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},4000);
-const SH_BUILD='2026-12-20-profile-message-inbox-notify';
+const SH_BUILD='2026-12-20-id-tap-profile-diamond-exchange';
 try{const _qs=new URLSearchParams(location.search);
  if(!_qs.has('code')&&!location.hash.includes('access_token')){
   // GitHub Pages 10 minute cache rakhe: app bondho kore khulleo purono
@@ -5843,4 +5882,57 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&!/;\s*wv\)/.test(
  window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
 }
 updateInstallBar();setInterval(updateInstallBar,1500);
-</script></body></html>
+</script>
+<script>
+/* ===== ID tap -> profile, sob jaygay, sob user-er jonno =====
+   Jekhane "ID: 100003" / "Room ID: 100003" / "🆔 100003" lekha ache,
+   sekhane ID-te tap korlei oi user-er profile khulbe (nijer ID hole nijer
+   profile). Room ID = owner-er User ID, tai room ID tap-eo owner profile.
+   Copy button / copy icon alada ache, segulo copy-i korbe. */
+(function(){
+ var ID_RE=/(?:\b(?:User\s+ID|Room\s+ID|Main\s+ID|ID|Id)\s*[:：]?\s*|🆔\s*)(1\d{5})\b/g;
+ function skipEl(el){
+  if(!el||el.nodeType!==1)return true;
+  if(el.closest('button,input,textarea,select,option,a,script,style,.idtap,.profId,.copyic,.famPill,#profileSetup,[contenteditable="true"],[data-no-idtap]'))return true;
+  return false;
+ }
+ function wrapText(node){
+  var text=node.nodeValue;if(!text||text.indexOf('1')<0)return;
+  ID_RE.lastIndex=0;var first=ID_RE.exec(text);if(!first)return;
+  if(/Family\s*$/.test(text.slice(0,first.index)))return;
+  var frag=document.createDocumentFragment(),last=0,m;
+  ID_RE.lastIndex=0;
+  while((m=ID_RE.exec(text))){
+   if(m.index>last)frag.appendChild(document.createTextNode(text.slice(last,m.index)));
+   var span=document.createElement('span');
+   span.className='idtap';span.dataset.pid=String(Number(m[1])-100000);
+   span.title='Tap kore profile dekho';span.textContent=m[0];
+   frag.appendChild(span);last=m.index+m[0].length;
+  }
+  if(last<text.length)frag.appendChild(document.createTextNode(text.slice(last)));
+  node.parentNode.replaceChild(frag,node);
+ }
+ function enhance(root){
+  if(!root||!document.body)return;
+  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+   if(!n.nodeValue||!/ID|Id|🆔/.test(n.nodeValue))return NodeFilter.FILTER_REJECT;
+   return skipEl(n.parentElement)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;
+  }});
+  var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(wrapText);
+ }
+ var timer=null;
+ function schedule(){clearTimeout(timer);timer=setTimeout(function(){enhance(document.body)},200)}
+ document.addEventListener('click',function(e){
+  var t=e.target&&e.target.closest?e.target.closest('.idtap'):null;
+  if(!t)return;
+  e.preventDefault();e.stopPropagation();
+  var pid=Number(t.dataset.pid);if(!pid||pid<1||typeof me==='undefined'||!me)return;
+  if(String(pid)===String(me.id)){if(typeof openProfileDetail==='function')openProfileDetail()}
+  else if(typeof openUserProfile==='function')openUserProfile(pid);
+ },true);
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',schedule);else schedule();
+ try{new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true})}catch(e){}
+})();
+</script>
+</body></html>
