@@ -2542,6 +2542,81 @@ html.sh-lite .nameScroll>i,html.sh-slow .nameScroll>i{animation:none!important;t
 .pkRow .grow{flex:1;min-width:0}
 @media(max-width:420px){.slotCard{right:6px;width:82px}#rocketBox{right:6px!important;width:82px!important;max-width:82px!important}#roomView .seat .avatarwrap{width:56px!important;height:56px!important}#roomView .seat.host .avatarwrap{width:70px!important;height:70px!important}.gmIcon{width:58px;height:58px;font-size:32px}}
 html.sh-smooth .slotArt,html.sh-lite .slotArt{transition:none!important}
+
+/* ===== 191 Room reference size fix: no overflow, small fixed slots ===== */
+#roomView{overflow:hidden!important}
+#roomView main{width:min(430px,100vw)!important;max-width:430px!important;margin:0 auto!important;padding:6px 10px calc(72px + env(safe-area-inset-bottom))!important;box-sizing:border-box!important;overflow:hidden!important}
+#roomView .roomtop{display:flex!important;align-items:flex-start!important;gap:6px!important;width:100%!important;box-sizing:border-box!important}
+#roomView .roomtop .grow{flex:1 1 auto!important;min-width:0!important}
+.roomidbox{display:flex!important;align-items:center!important;gap:8px!important;max-width:100%!important;box-sizing:border-box!important;background:rgba(2,20,31,.72)!important;border-radius:8px 99px 99px 8px!important;padding:4px 16px 4px 4px!important;overflow:hidden!important}
+#roomCoverThumb{width:42px!important;height:42px!important;flex:0 0 42px!important;border-radius:7px!important}
+#roomName{display:block!important;font-size:16px!important;line-height:1.15!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:190px!important}
+#roomMeta{font-size:12px!important;white-space:nowrap!important}
+.roomLvBadge{font-size:10.5px!important;padding:1px 7px!important;white-space:nowrap!important}
+.trophybtn{margin-top:3px!important;padding:2px 10px 2px 6px!important;font-size:14px!important;background:rgba(2,20,31,.72)!important;color:#ffcf3f!important;border-radius:0 0 10px 0!important;width:auto!important}
+#roomView .topbtns{display:flex!important;gap:10px!important;flex:0 0 auto!important;padding-top:8px!important}
+#roomView .topbtns button{width:34px!important;height:34px!important;flex:0 0 34px!important;border-radius:50%!important;background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.35)!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:0!important;margin:0!important;display:grid!important;place-items:center!important}
+#roomView .topbtns button:before{display:none!important}
+#roomView .topbtns svg{width:21px!important;height:21px!important;filter:drop-shadow(0 1px 3px #000)!important}
+#magicBallBtn{right:max(10px,calc(50vw - 205px))!important;top:76px!important;width:48px!important;height:56px!important;z-index:24!important}
+#magicBallBtn .mbOrb{width:42px!important;height:42px!important}
+#roomView .seats{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:10px 4px!important;width:100%!important;margin:2px 0 4px!important;padding:0!important;box-sizing:border-box!important}
+#roomView .seat{min-height:78px!important;min-width:0!important;overflow:visible!important}
+#roomView .seat.host{grid-column:1/-1!important;justify-self:center!important;width:120px!important;min-height:90px!important}
+#roomView .seat .avatarwrap{width:54px!important;height:54px!important;margin:0 auto!important}
+#roomView .seat.host .avatarwrap{width:66px!important;height:66px!important}
+#roomView .seat .avatar{width:100%!important;height:100%!important;border-radius:50%!important;background:rgba(120,150,165,.34)!important;border:1px solid rgba(255,255,255,.42)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 12px rgba(0,0,0,.35)!important;color:#eaf6ff!important}
+#roomView .seat.occupied .avatar.hasphoto{background-size:cover!important;background-position:center!important}
+#roomView .seat small{display:block!important;font-size:12.5px!important;line-height:16px!important;margin-top:4px!important;color:#fff!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important;text-shadow:0 1px 4px #000!important}
+#roomView .seat.host small{font-size:13px!important;letter-spacing:1px!important}
+#roomView .seat .seatsvip{font-size:9px!important;padding:0 5px!important;margin-left:3px!important;vertical-align:1px!important}
+#roomView .welcomebox,#roomView .announceWrap,#roomView #chat{width:calc(100% - 92px)!important;max-width:calc(100% - 92px)!important;box-sizing:border-box!important}
+#roomView .welcomebox{background:rgba(3,32,46,.62)!important;color:#7ef0d4!important;border-radius:10px!important;font-size:13px!important;line-height:1.4!important;padding:9px 11px!important;margin:4px 0!important;overflow:hidden!important}
+#roomView .announceWrap{height:62px!important;margin:6px 0!important}
+#roomView .announcebox{background:rgba(3,32,46,.68)!important;border-radius:10px!important;font-size:13px!important;padding:8px 11px!important;box-sizing:border-box!important}
+#roomView #chat{overflow-y:auto!important;overflow-x:hidden!important}
+.slotCard{position:fixed!important;right:max(8px,calc(50vw - 207px))!important;width:76px!important;max-width:76px!important;height:102px!important;z-index:25!important;overflow:hidden!important;text-align:center!important;color:#fff!important;cursor:pointer;touch-action:none!important;user-select:none;-webkit-user-select:none;box-sizing:border-box!important;background:transparent!important;border:0!important;box-shadow:none!important;mask-image:none!important;-webkit-mask-image:none!important}
+#roomEventMarquee{bottom:calc(248px + env(safe-area-inset-bottom))!important}
+#roomGameMarquee{bottom:calc(142px + env(safe-area-inset-bottom))!important}
+.slotView{width:76px!important;height:76px!important;overflow:hidden!important;border-radius:12px!important;position:relative!important}
+.slotTrack{display:flex!important;width:200%!important;height:76px!important;transform:translateX(0)}
+.slotTrack.go{transform:translateX(-50%);transition:transform .45s ease}
+.slotTrack.back{transform:translateX(0);transition:transform .45s ease}
+.slotArt{flex:0 0 76px!important;width:76px!important;height:76px!important;border-radius:12px!important;display:grid!important;place-items:center!important;font-size:36px!important;border:2px solid #ffd76a!important;box-sizing:border-box!important;box-shadow:inset 0 0 20px rgba(255,255,255,.22)!important;position:relative!important;overflow:hidden!important}
+.slotLabel{position:absolute!important;left:2px!important;right:2px!important;bottom:4px!important;display:block!important;margin:0!important;font-size:10px!important;font-weight:1000!important;line-height:1.1!important;color:#fff!important;text-shadow:0 1px 4px #000,0 0 8px #000!important;white-space:normal!important}
+.slotDots{display:flex!important;gap:4px!important;justify-content:center!important;margin-top:5px!important}
+.slotDots i{width:5px!important;height:5px!important;border-radius:50%!important;background:rgba(255,255,255,.45)!important}
+.slotDots i.on{background:#fff!important}
+#rocketBox{position:fixed!important;right:max(8px,calc(50vw - 207px))!important;bottom:calc(76px + env(safe-area-inset-bottom))!important;width:76px!important;max-width:76px!important;height:62px!important;z-index:26!important;overflow:hidden!important;text-align:center!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;box-sizing:border-box!important}
+#rocketBox .rocketWidget{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+#rocketBox .rocketWidgetIcon{font-size:38px!important;line-height:1.05!important;animation:none!important;filter:drop-shadow(0 6px 8px rgba(0,0,0,.7))!important}
+#rocketBox .rocketCoinPill{display:block!important;margin:0 auto!important;width:max-content!important;max-width:76px!important;padding:1px 6px!important;font-size:9.5px!important;line-height:1.3!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;border-radius:999px!important;background:rgba(59,29,0,.9)!important;border:1px solid #ffd76a!important;color:#ffe082!important}
+#rocketBox .rocketCoinPill small{display:none!important}
+#roomView .toolbar{width:min(430px,100vw)!important;max-width:430px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;padding:7px 10px calc(7px + env(safe-area-inset-bottom))!important;gap:5px!important;box-sizing:border-box!important;background:linear-gradient(180deg,transparent,rgba(2,20,31,.72) 40%)!important;backdrop-filter:none!important}
+#roomView .toolbar button{width:40px!important;height:40px!important;flex:0 0 40px!important;font-size:19px!important;padding:0!important;margin:0!important}
+#roomView .toolbar .gap{flex:1 1 auto!important;min-width:4px!important}
+#roomView .toolbar .giftbtn{font-size:30px!important}
+.modal{box-sizing:border-box!important;overflow:hidden!important}
+.modal .sheet{max-width:min(430px,calc(100vw - 12px))!important;box-sizing:border-box!important}
+@media(max-width:390px){
+ .slotCard{width:70px!important;max-width:70px!important;right:6px!important;height:96px!important}
+ .slotView{width:70px!important;height:70px!important}.slotTrack{height:70px!important}.slotArt{flex-basis:70px!important;width:70px!important;height:70px!important;font-size:33px!important}
+ #rocketBox{width:70px!important;max-width:70px!important;right:6px!important}
+ #roomView .welcomebox,#roomView .announceWrap,#roomView #chat{width:calc(100% - 84px)!important;max-width:calc(100% - 84px)!important}
+ #roomView .seat .avatarwrap{width:50px!important;height:50px!important}#roomView .seat.host .avatarwrap{width:62px!important;height:62px!important}
+ #roomName{max-width:150px!important}
+}
+@media(max-height:720px){
+ #roomView .seat{min-height:70px!important}#roomView .seat.host{min-height:82px!important}
+ #roomView .seat .avatarwrap{width:48px!important;height:48px!important}#roomView .seat.host .avatarwrap{width:58px!important;height:58px!important}
+ #roomView .welcomebox{font-size:12px!important;line-height:1.32!important;padding:7px 10px!important}
+ .slotCard{height:88px!important}.slotView{height:64px!important}.slotTrack{height:64px!important}.slotArt{height:64px!important;font-size:30px!important}
+ #roomEventMarquee{bottom:calc(216px + env(safe-area-inset-bottom))!important}
+ #roomGameMarquee{bottom:calc(124px + env(safe-area-inset-bottom))!important}
+ #rocketBox{bottom:calc(72px + env(safe-area-inset-bottom))!important;height:50px!important}
+ #rocketBox .rocketWidgetIcon{font-size:30px!important}
+}
+html.sh-smooth .slotTrack,html.sh-lite .slotTrack{transition-duration:.45s!important}
 </style>
 </head><body class="login-mode page-home">
 <noscript><div style="max-width:560px;margin:40px auto;padding:20px;font-family:system-ui,sans-serif;text-align:center"><h1>SH-Group Voice Chat Rooms</h1><p>Free live voice party chat app — create your own room, voice chat with friends, send gifts, play games and build a family.</p><p>Please turn on JavaScript to run the app. Devoloper By Shakib.</p></div></noscript>
@@ -3559,10 +3634,11 @@ let lastSeatHtml='',lastSeatSig='';function renderSeats(){if(typeof updateMagicB
  const _sig=total+'|'+(room?room.id:'')+'|'+(((room&&extra.lockedSeats[room.id])||[]).join(','))+'|'+seats.map(x=>{const pp=profiles[x.profile_id],av=avatarOf(x.profile_id,pp)||'',em=liveEmojis[String(x.profile_id)];return x.seat_no+':'+x.profile_id+':'+(x.muted?1:0)+':'+((pp&&pp.name)||'')+':'+svipOf(x.profile_id)+':'+av.length+':'+av.slice(-24)+':'+((profileSnaps[x.profile_id]&&profileSnaps[x.profile_id].micSkin)||(pp&&pp.micSkin)||'')+':'+(em?em.emoji+em.at:'')}).join('|')+'|'+(extra.micSkin||'');
  const _box0=document.getElementById('seats');if(_sig===lastSeatSig&&_box0&&_box0.children.length)return;lastSeatSig=_sig;let h='';
  const palettes=[['#ffe082','#ff7eb6','#7b2ff7','#ffb30099'],['#69f0ae','#00c896','#0077b6','#00ffcc88'],['#64d8ff','#2979ff','#7b2ff7','#64d8ff88'],['#ff9e80','#ff4081','#8e24aa','#ff408188'],['#ffd54f','#ff8f00','#d84315','#ffb30088'],['#80cbc4','#00897b','#283593','#00ffcc77'],['#ea80fc','#7b2ff7','#303f9f','#ea80fc88'],['#a7ffeb','#00bfa5','#00695c','#00ffcc88'],['#90caf9','#1976d2','#6a1b9a','#64d8ff88'],['#f48fb1','#d81b60','#6a1b9a','#ff7eb688']];
- for(let i=0;i<=total;i++){const s=seats.find(x=>x.seat_no===i),p=s?profiles[s.profile_id]:null;
+ const _ownSeat=room?seats.find(x=>String(x.profile_id)===String(room.owner_id)):null;const _swapNo=(_ownSeat&&_ownSeat.seat_no!==0&&!seats.some(x=>x.seat_no===0))?_ownSeat.seat_no:null;
+ for(let i=0;i<=total;i++){const dispNo=i===0&&_swapNo!==null?_swapNo:(i===_swapNo?0:i);const s=seats.find(x=>x.seat_no===dispNo),p=s?profiles[s.profile_id]:null;
  const locked=(extra.lockedSeats[room.id]||[]).includes(i),c=palettes[i%palettes.length];const isMeSeat=!!(s&&me&&String(s.profile_id)===String(me.id));const _rawSkin=s?(isMeSeat?(extra.micSkin||''):((profileSnaps[s.profile_id]&&'micSkin' in profileSnaps[s.profile_id])?(profileSnaps[s.profile_id].micSkin||''):((p&&'micSkin' in p)?(p.micSkin||''):''))):'';const seatSkin=_rawSkin==='fire'?'':_rawSkin;const skinCls=s?(seatSkin?' mic-skin-'+seatSkin+(isMeSeat?' my-mic-skin':''):' no-mic-skin'):'';
  const seatStyle=`--seat-a:${c[0]};--seat-b:${c[1]};--seat-c:${c[2]};--seat-glow:${c[3]};--lvl:0`;
- h+=`<div class="seat ${i===0?'host':''} ${s?'occupied'+skinCls:'empty'} ${locked?'lockedseat':''} ${s&&s.muted?'mutedseat':''}" style="${seatStyle}" id="seat-${s?s.profile_id:''}" onclick="tapSeat(${i})">${locked?'<span class="locktag">🔒</span>':''}<div class="avatarwrap"><span class="soundwaves"><i></i><i></i><i></i></span><span class="soundbars"><b></b><b></b><b></b><b></b><b></b></span><span class="soundfloat">♪</span><span class="liveEmojiSlot" data-live-emoji="${s?s.profile_id:''}">${s?liveEmojiHtml(s.profile_id):''}</span><div class="avatar ${s&&avatarOf(s.profile_id,p)?'hasphoto':''}" ${s&&avatarOf(s.profile_id,p)?`style="background-image:url(${avatarOf(s.profile_id,p)})"`:''}>${s?(avatarOf(s.profile_id,p)?'':esc((p?.name||'?')[0].toUpperCase())):(locked?'🔒':'<svg class="micglass" viewBox="0 0 24 24" aria-hidden="true"><path class="micbody" d="M12 2.8a3.2 3.2 0 0 1 3.2 3.2v5a3.2 3.2 0 0 1-6.4 0V6A3.2 3.2 0 0 1 12 2.8z"/><circle class="micdot" cx="12" cy="7" r="1"/><circle class="micdot" cx="12" cy="10" r="1"/><path class="micline" d="M5.4 11.2a6.6 6.6 0 0 0 13.2 0M12 17.8V21M8.6 21h6.8"/></svg>')}</div></div><small>${s?svipName(p?.name||('ID '+s.profile_id),s.profile_id)+(s.muted?' 🔇':'')+(i===0?' 👑':'')+svipBadge(s.profile_id,'seatsvip'):(i===0?'Host':'No.'+i)}</small></div>`}
+ h+=`<div class="seat ${i===0?'host':''} ${s?'occupied'+skinCls:'empty'} ${locked?'lockedseat':''} ${s&&s.muted?'mutedseat':''}" style="${seatStyle}" id="seat-${s?s.profile_id:''}" onclick="tapSeat(${dispNo})">${locked?'<span class="locktag">🔒</span>':''}<div class="avatarwrap"><span class="soundwaves"><i></i><i></i><i></i></span><span class="soundbars"><b></b><b></b><b></b><b></b><b></b></span><span class="soundfloat">♪</span><span class="liveEmojiSlot" data-live-emoji="${s?s.profile_id:''}">${s?liveEmojiHtml(s.profile_id):''}</span><div class="avatar ${s&&avatarOf(s.profile_id,p)?'hasphoto':''}" ${s&&avatarOf(s.profile_id,p)?`style="background-image:url(${avatarOf(s.profile_id,p)})"`:''}>${s?(avatarOf(s.profile_id,p)?'':esc((p?.name||'?')[0].toUpperCase())):(locked?'🔒':'<svg class="micglass" viewBox="0 0 24 24" aria-hidden="true"><path class="micbody" d="M12 2.8a3.2 3.2 0 0 1 3.2 3.2v5a3.2 3.2 0 0 1-6.4 0V6A3.2 3.2 0 0 1 12 2.8z"/><circle class="micdot" cx="12" cy="7" r="1"/><circle class="micdot" cx="12" cy="10" r="1"/><path class="micline" d="M5.4 11.2a6.6 6.6 0 0 0 13.2 0M12 17.8V21M8.6 21h6.8"/></svg>')}</div></div><small>${s?svipName(p?.name||('ID '+s.profile_id),s.profile_id)+(s.muted?' 🔇':'')+(dispNo===_swapNo||i===0?' 👑':'')+svipBadge(s.profile_id,'seatsvip'):(i===0?'Host':'No.'+dispNo)}</small></div>`}
  const box=document.getElementById('seats');if(h===lastSeatHtml&&box.children.length)return;lastSeatHtml=h;box.innerHTML=h;
  seats.forEach(x=>{if(Number(speakingLevels[x.profile_id]||0)>0.08)setSpeaking(x.profile_id,speakingLevels[x.profile_id])})}
 async function tapSeat(no){const s=seats.find(x=>x.seat_no===no);
@@ -4261,32 +4337,37 @@ async function pkChallenge(pid){const pp=profiles[pid]||{};const nm=pp.name||('I
 /* 190 swipe slots: event card + rocket/games same fixed slot */
 const SLOT_EVENTS=[['⭐','Customized Gift Star','openGifts()','linear-gradient(160deg,#3b1d00,#b8860b 55%,#ffd76a)'],['🎁','Event','openEvents()','linear-gradient(160deg,#7b2ff7,#f107a3)'],['🧧','Lucky Bag','openLuckyBag()','linear-gradient(160deg,#ff7043,#d81b60)'],['🏆','Ranking','openContribution()','linear-gradient(160deg,#2979ff,#00bfae)']];
 const SLOT_GAMES=[['🍎','GreedyBaby',"openGame('greedy','GreedyBaby')",'linear-gradient(160deg,#7b2ff7,#f107a3)'],['🍇','CrazyFruit',"openGame('crazy','CrazyFruit')",'linear-gradient(160deg,#ff7a00,#ff2e7e)'],['7️⃣','Lucky777',"openGame('slot','Lucky777')",'linear-gradient(160deg,#ff2e7e,#ffb300)'],['🚀','Crash Rocket',"openGame('crash','CrashRocket')",'linear-gradient(160deg,#2979ff,#7b2ff7)']];
-let slotEvIdx=0,slotGameIdx=-1,slotTimer=null;
-function slotHtml(item,idx,total){return `<div class="slotArt" style="background:${item[3]}">${item[0]}</div><span class="slotLabel">${item[1]}</span><div class="slotDots">${Array.from({length:total},(_,i)=>`<i class="${i===idx?'on':''}"></i>`).join('')}</div>`}
+let slotEvIdx=0,slotGameIdx=0,slotTimer=null,slotPrevEv=null,slotPrevGame=null,slotDir=1;
+function slotArtHtml(item){return `<div class="slotArt" style="background:${item[3]}">${item[0]}<span class="slotLabel">${item[1]}</span></div>`}
+function slotHtml(item,idx,total,prev,dir){const track=prev?`<div class="slotTrack ${dir<0?'back':'go'}" style="transform:translateX(${dir<0?'-50%':'0'})">${dir<0?slotArtHtml(item)+slotArtHtml(prev):slotArtHtml(prev)+slotArtHtml(item)}</div>`:`<div class="slotTrack">${slotArtHtml(item)}</div>`;
+ return `<div class="slotView">${track}</div><div class="slotDots">${Array.from({length:total},(_,i)=>`<i class="${i===idx?'on':''}"></i>`).join('')}</div>`}
 function renderSlots(){const ev=document.getElementById('roomEventMarquee'),gm=document.getElementById('roomGameMarquee'),rk=document.getElementById('rocketBox');
- if(ev)ev.innerHTML=slotHtml(SLOT_EVENTS[slotEvIdx],slotEvIdx,SLOT_EVENTS.length);
- if(gm){if(slotGameIdx<0){gm.style.display='none';if(rk)rk.style.display=''}else{gm.style.display='';gm.innerHTML=slotHtml(SLOT_GAMES[slotGameIdx],slotGameIdx,SLOT_GAMES.length);if(rk)rk.style.display='none'}}}
+ if(ev)ev.innerHTML=slotHtml(SLOT_EVENTS[slotEvIdx],slotEvIdx,SLOT_EVENTS.length,slotPrevEv,slotDir);
+ if(gm)gm.innerHTML=slotHtml(SLOT_GAMES[slotGameIdx],slotGameIdx,SLOT_GAMES.length,slotPrevGame,slotDir);
+ if(rk)rk.style.display='';
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{document.querySelectorAll('.slotTrack.go').forEach(t=>t.style.transform='translateX(-50%)');document.querySelectorAll('.slotTrack.back').forEach(t=>t.style.transform='translateX(0)')}));
+ slotPrevEv=null;slotPrevGame=null}
 function slotSwipe(el,onSwipe,onTap){if(!el||el._slotBound)return;el._slotBound=true;let x0=null,y0=null;
  el.addEventListener('touchstart',e=>{const t=e.changedTouches[0];x0=t.clientX;y0=t.clientY},{passive:true});
  el.addEventListener('touchend',e=>{if(x0==null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
-  if(Math.abs(dx)>28&&Math.abs(dx)>Math.abs(dy))onSwipe(dx<0?1:-1);else if(Math.abs(dx)<10&&Math.abs(dy)<10)onTap()},{passive:true});
+  if(Math.abs(dx)>24&&Math.abs(dx)>Math.abs(dy))onSwipe(dx<0?1:-1);else if(Math.abs(dx)<10&&Math.abs(dy)<10)onTap()},{passive:true});
  el.addEventListener('mousedown',e=>{x0=e.clientX;y0=e.clientY});
  el.addEventListener('mouseup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;
-  if(Math.abs(dx)>28&&Math.abs(dx)>Math.abs(dy))onSwipe(dx<0?1:-1);else if(Math.abs(dx)<10&&Math.abs(dy)<10)onTap()})}
+  if(Math.abs(dx)>24&&Math.abs(dx)>Math.abs(dy))onSwipe(dx<0?1:-1);else if(Math.abs(dx)<10&&Math.abs(dy)<10)onTap()})}
 function initSlots(){const ev=document.getElementById('roomEventMarquee'),gm=document.getElementById('roomGameMarquee'),rk=document.getElementById('rocketBox');
- slotSwipe(ev,d=>{slotEvIdx=(slotEvIdx+d+SLOT_EVENTS.length)%SLOT_EVENTS.length;renderSlots()},()=>eval(SLOT_EVENTS[slotEvIdx][2]));
- slotSwipe(gm,d=>{slotGameIdx+=d;if(slotGameIdx>=SLOT_GAMES.length)slotGameIdx=-1;if(slotGameIdx<-1)slotGameIdx=SLOT_GAMES.length-1;renderSlots()},()=>{if(slotGameIdx>=0)eval(SLOT_GAMES[slotGameIdx][2])});
+ slotSwipe(ev,d=>{slotDir=d;slotPrevEv=SLOT_EVENTS[slotEvIdx];slotEvIdx=(slotEvIdx+d+SLOT_EVENTS.length)%SLOT_EVENTS.length;renderSlots()},()=>eval(SLOT_EVENTS[slotEvIdx][2]));
+ slotSwipe(gm,d=>{slotDir=d;slotPrevGame=SLOT_GAMES[slotGameIdx];slotGameIdx=(slotGameIdx+d+SLOT_GAMES.length)%SLOT_GAMES.length;renderSlots()},()=>eval(SLOT_GAMES[slotGameIdx][2]));
  if(rk&&!rk._slotBound){rk._slotBound=true;let x0=null;
   rk.addEventListener('touchstart',e=>{x0=e.changedTouches[0].clientX},{passive:true});
-  rk.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(dx<-28){rk._slotSwiped=Date.now();slotGameIdx=0;renderSlots()}},{passive:true});
+  rk.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>24){rk._slotSwiped=Date.now();slotDir=dx<0?1:-1;slotPrevGame=SLOT_GAMES[slotGameIdx];slotGameIdx=(slotGameIdx+slotDir+SLOT_GAMES.length)%SLOT_GAMES.length;renderSlots()}},{passive:true});
   rk.addEventListener('mousedown',e=>{x0=e.clientX});
-  rk.addEventListener('mouseup',e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(dx<-28){rk._slotSwiped=Date.now();slotGameIdx=0;renderSlots()}});
+  rk.addEventListener('mouseup',e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>24){rk._slotSwiped=Date.now();slotDir=dx<0?1:-1;slotPrevGame=SLOT_GAMES[slotGameIdx];slotGameIdx=(slotGameIdx+slotDir+SLOT_GAMES.length)%SLOT_GAMES.length;renderSlots()}});
   rk.addEventListener('click',e=>{if(rk._slotSwiped&&Date.now()-rk._slotSwiped<600){e.stopPropagation();e.preventDefault()}},true)}
  renderSlots();
  if(!slotTimer)slotTimer=setInterval(()=>{const rv=document.getElementById('roomView');if(document.hidden||!rv||rv.style.display!=='block')return;
   if(document.querySelector('#modal .gameSheet'))return;
-  slotEvIdx=(slotEvIdx+1)%SLOT_EVENTS.length;
-  slotGameIdx++;if(slotGameIdx>=SLOT_GAMES.length)slotGameIdx=-1;
+  slotDir=1;slotPrevEv=SLOT_EVENTS[slotEvIdx];slotPrevGame=SLOT_GAMES[slotGameIdx];
+  slotEvIdx=(slotEvIdx+1)%SLOT_EVENTS.length;slotGameIdx=(slotGameIdx+1)%SLOT_GAMES.length;
   renderSlots()},4200)}
 document.addEventListener('DOMContentLoaded',()=>setTimeout(initSlots,300));
 setTimeout(initSlots,800);
@@ -8101,7 +8182,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-20-room-screenshot-slots-grid-menu';
+const SH_BUILD='2026-12-20-room-reference-size-slot-fix';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
