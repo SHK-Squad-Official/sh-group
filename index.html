@@ -3436,9 +3436,9 @@ body:not(.login-mode) .loginSparkles,body:not(.login-mode) .loginLightSweep{disp
 </div>
 </main>
 <nav class="bottomnav" id="bottomNav" style="display:none">
-<button id="nav-home" class="on" onclick="showPage('home')"><span class="fireIcon"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5M6.5 10v9h11v-9M10 19v-5h4v5"/></svg></span>Home</button>
-<button id="nav-message" class="mid" onclick="showPage('message')"><span class="fireIcon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span>Message<em class="navbadge">30</em></button>
-<button id="nav-me" onclick="showPage('me')"><span class="fireIcon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.4-3.6 4-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></span>Me</button>
+<button id="nav-home" class="on" onclick="showPage('home')" aria-label="Home"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6 3.8 10.8c-.3.3-.5.7-.5 1.1v7.3c0 .9.7 1.6 1.6 1.6h4.2v-6.2h6v6.2h4.2c.9 0 1.6-.7 1.6-1.6v-7.3c0-.4-.2-.8-.5-1.1L12 3.6Z"/></svg></span><span class="navLabel">Home</span></button>
+<button id="nav-message" class="mid" onclick="showPage('message')" aria-label="Message"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.2c4.9 0 8.8 3.2 8.8 7.2s-3.9 7.2-8.8 7.2c-.9 0-1.8-.1-2.6-.3L4.6 20v-3.2C3.6 15.4 3.2 13.5 3.2 11.4c0-4 3.9-7.2 8.8-7.2Z"/><circle class="navDot" cx="8.2" cy="11.4" r="1.25"/><circle class="navDot" cx="12" cy="11.4" r="1.25"/><circle class="navDot" cx="15.8" cy="11.4" r="1.25"/></svg></span><span class="navLabel">Message</span><em class="navbadge">30</em></button>
+<button id="nav-me" onclick="showPage('me')" aria-label="Me"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.6" r="3.4"/><path d="M5.2 20.2c.7-3.4 3.3-5.2 6.8-5.2s6.1 1.8 6.8 5.2H5.2Z"/></svg></span><span class="navLabel">Me</span></button>
 </nav></div>
 <div id="roomView"><main>
 <div class="glass roomtop"><div class="grow"><div class="roomidbox" onclick="openRoomMembers()" title="Room ID and people in this room"><div id="roomCoverThumb">🎙️</div><div><b id="roomName"></b><span class="badge" id="roomMeta"></span> <span class="roomLvBadge" id="roomLvBadge" onclick="event.stopPropagation();openRoomLevel()" title="Room Level">🏠 Room Lv.1</span></div></div>
@@ -9650,7 +9650,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
 evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-21-followers-list-screenshot';
+const SH_BUILD='2026-12-21-bottom-nav-premium-balanced';
 /* Permanent quota safeguard: throttled self-cleanup (once/day/phone, background, silent).
    Deletes only transient rows; profiles/rooms/coins/family/follow/invite/admin config never touched. */
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
@@ -10189,14 +10189,20 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 
-<style id="premiumFireIcons">
-.bottomnav .fireIcon,#homeHeader .iconbtn{position:relative;overflow:visible}
-.bottomnav .fireIcon{display:flex!important;align-items:center;justify-content:center;width:48px;height:48px;margin:-15px auto 1px;border-radius:50%;background:radial-gradient(circle at 32% 24%,#fff,#ffe9b8 28%,#ffb347 58%,#ff5a1f 100%);box-shadow:inset 0 2px 3px #fff,inset 0 -6px 10px #b91c1c66,0 10px 22px #ff6a003d;transition:transform .18s}
-.bottomnav button:not(.on) .fireIcon{background:radial-gradient(circle at 32% 24%,#fff,#e8fff6 35%,#8fe8cd 70%,#14b98a);box-shadow:inset 0 2px 3px #fff,0 8px 18px #079b7d33}
-.bottomnav .fireIcon svg{width:27px;height:27px;fill:none;stroke:#fff;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 3px #7c2d12aa)}
-.bottomnav button:not(.on) .fireIcon svg{stroke:#047857}
-.bottomnav button:active .fireIcon,#homeHeader .iconbtn:active{transform:scale(.92)}
-#homeHeader .iconbtn{background:radial-gradient(circle at 32% 24%,#fff8,#ffb34766 45%,#ff5a1f55)!important;border:1px solid #ffd28a!important;box-shadow:inset 0 1px 0 #fff,0 8px 20px #ff6a0044!important}
+<style id="premiumNavIcons">
+.bottomnav{height:74px;align-items:stretch;padding:7px 10px calc(7px + env(safe-area-inset-bottom));box-sizing:border-box;background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(238,250,245,.96));border-top:1px solid rgba(255,255,255,.9);box-shadow:0 -12px 32px rgba(6,78,59,.16),inset 0 1px 0 #fff}
+.bottomnav button{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;margin:0;padding:2px 0;border-radius:18px;background:none;color:#7b948c;font-size:12px;line-height:1}
+.bottomnav .navIcon{display:flex;align-items:center;justify-content:center;width:42px;height:42px;flex:0 0 42px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 24%,#fff,#e9fff6 42%,#c9f5e4);box-shadow:inset 0 1px 0 #fff,inset 0 -3px 7px rgba(7,155,125,.14),0 5px 13px rgba(7,155,125,.14);transition:transform .16s,background .16s,box-shadow .16s}
+.bottomnav .navIcon svg{display:block;width:24px;height:24px;flex:0 0 24px;aspect-ratio:1;fill:#079b7d;stroke:none}
+.bottomnav .navIcon .navDot{fill:#fff}
+.bottomnav button.on{color:#047857;font-weight:800}
+.bottomnav button.on .navIcon{background:radial-gradient(circle at 32% 24%,#d9fff2,#35d6ae 48%,#079b7d);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -5px 10px rgba(4,120,87,.35),0 9px 20px rgba(7,155,125,.34)}
+.bottomnav button.on .navIcon svg{fill:#fff}
+.bottomnav button.on .navIcon .navDot{fill:#079b7d}
+.bottomnav .navLabel{display:block;font-size:12px;line-height:14px;letter-spacing:.1px}
+.bottomnav button:active .navIcon{transform:scale(.93)}
+.bottomnav .navbadge{top:1px;right:calc(50% - 27px)}
+#homeHeader .iconbtn{background:radial-gradient(circle at 32% 24%,#fff,#e9fff6 45%,#bdf0dc)!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:inset 0 1px 0 #fff,0 7px 17px rgba(7,155,125,.20)!important}
 </style>
 
 <style id="horseEntryStyle">
