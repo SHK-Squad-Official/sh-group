@@ -2416,6 +2416,28 @@ html.sh-lite .card,html.sh-lite .listrow,html.sh-lite .sheet{box-shadow:0 1px 5p
 .modal:has(.visPage){padding:0;align-items:stretch;background:#fff}
 .sheet:has(.visPage){max-width:430px;width:100%;height:100dvh;max-height:100dvh;padding:0;border-radius:0;overflow:hidden;background:#fff;color:#222;animation:none}
 .sheet:has(.visPage)>button.alt:last-child{display:none}
+
+.folPage{background:#fff;color:#222;height:100%;display:flex;flex-direction:column;box-sizing:border-box}
+.sheet:has(.folPage){max-width:430px;width:100%;height:100dvh;max-height:100dvh;padding:0;border-radius:0;overflow:hidden;background:#fff;color:#222;animation:none}
+.sheet:has(.folPage)>button.alt:last-child{display:none}
+.modal:has(.folPage){padding:0;align-items:stretch;background:#fff}
+.folHead{position:relative;flex:0 0 auto;padding:16px 16px 14px;text-align:center;background:#fff}
+.folBack{position:absolute;left:8px;top:8px;width:40px;height:40px;margin:0;padding:0;border:0;background:transparent;color:#222;font-size:30px;line-height:1;cursor:pointer}
+.folHead h3{margin:2px 0;font-size:19px;font-weight:800;color:#111}
+.folCount{flex:0 0 auto;background:#f7f7f7;color:#9a9a9a;text-align:center;font-size:13px;padding:9px 10px}
+.folList{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding:2px 18px calc(14px + env(safe-area-inset-bottom));scrollbar-width:none}
+.folList::-webkit-scrollbar{display:none}
+.folRow{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid #f2f2f2;cursor:pointer}
+.folRow:active{background:#fafafa}
+.folAv{flex:0 0 56px;width:56px;height:56px;border-radius:50%;background:linear-gradient(145deg,#5b6ee1,#7b4fd0) center/cover no-repeat;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;overflow:hidden}
+.folAv img{width:100%;height:100%;object-fit:cover;display:block}
+.folInfo{flex:1;min-width:0}
+.folNm{font-size:16.5px;font-weight:600;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.folBio{font-size:13px;color:#9a9a9a;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.folBtn{flex:0 0 auto;min-width:82px;margin:0;padding:9px 18px;border:0;border-radius:999px;background:#3fd0b8;color:#fff;font-size:15px;font-weight:600;cursor:pointer;box-shadow:none}
+.folBtn.on{background:#eef7f5;color:#12a58c;border:1px solid #3fd0b8;padding:8px 14px}
+.folEmpty{text-align:center;color:#999;padding:44px 20px;font-size:14px;line-height:1.6}
+
 .visPage{background:#fff;color:#222;height:100%;display:flex;flex-direction:column;box-sizing:border-box}
 .visHead{position:relative;flex:0 0 auto;padding:14px 16px 12px;text-align:center;background:#fff}
 .visBack{position:absolute;left:8px;top:6px;width:40px;height:40px;margin:0;padding:0;border:0;background:transparent;color:#222;font-size:30px;line-height:1;cursor:pointer}
@@ -3975,7 +3997,7 @@ await syncFollows(false);
 const on=!isFollowing(pid);
 const ev={fromId:me.id,toId:pid,fromName:me.name,toName:name||(profiles[pid]&&profiles[pid].name)||extra.followNames[pid]||'',on:on,at:Date.now()};
 applyFollowPair(ev);saveExtra();renderMe();
-if(btn){btn.textContent=on?'Following ✓':'Follow';btn.classList.toggle('alt',!on)}
+if(btn){if(btn.classList.contains('folBtn')){btn.textContent=on?'Following':'Follow';btn.classList.toggle('on',on)}else{btn.textContent=on?'Following ✓':'Follow';btn.classList.toggle('alt',!on)}}
 const fc=document.getElementById('profFollowersCount');if(fc)fc.textContent=followCounts(pid).followers;
 const ok=await publishFollowEvent(ev);
 if(!ok){ensureFollowExtra();extra.followPending.push(ev);saveExtra()}
@@ -8955,10 +8977,13 @@ openModal(`<div class="visPage"><div class="visHead"><button class="visBack" onc
 const sh=document.getElementById('sheet');if(sh)sh.dataset.people=kind;return}
 const ids=followLoaded?followIdsFor(me.id,kind):(kind==='followers'?extra.followerIds:extra.followingIds).slice();
 if(ids.length)fetchProfiles(ids).then(ch=>{if(ch)rerender()});
-openModal(`<h3>${kind==='followers'?'Followers':'Following'}</h3>`+
-(ids.length?ids.map(id=>{const n=(profiles[id]&&profiles[id].name)||extra.followNames[id]||('ID '+(100000+Number(id)));
-return `<div class="listrow">${avatarHtml(n,avatarOf(id,profiles[id]))}<div class="grow"><b>${svipName(n,id)}</b>${svipBadge(id)}<div class="muted">ID: ${100000+Number(id)}</div></div><button onclick="openUserProfile(${id})">Profile</button>${followBtnHtml(id,n)}<button onclick="privateChat('${esc(n)} (ID ${100000+Number(id)})')">Chat</button></div>`}).join('')
-:'<p class="muted">'+(kind==='followers'?'No followers yet.':'You are not following anyone yet. Follow someone from their profile.')+'</p>'),{stack:_pplStack});
+const title=kind==='followers'?'Followers':'Following';
+const rows=ids.map(id=>{const pr=profiles[id]||{},snap=(typeof profileSnaps!=='undefined'&&profileSnaps[id])||{};
+const n=pr.name||snap.name||extra.followNames[id]||('ID '+(100000+Number(id)));
+const av=avatarOf(id,pr),bio=pr.bio||snap.bio||'Adding Information can gain more followers';
+const on=isFollowing(id),self=String(id)===String(me.id);
+return `<div class="folRow" onclick="openUserProfile(${id})"><div class="folAv">${av?`<img decoding="async" loading="lazy" src="${String(av).replace(/"/g,'&quot;')}" alt="" onerror="this.remove()">`:esc(String(n)[0].toUpperCase())}</div><div class="folInfo"><div class="folNm">${svipName(n,id)}</div><div class="folBio">${esc(bio)}</div></div>${self?'':`<button class="folBtn${on?' on':''}" onclick="event.stopPropagation();toggleFollow(${Number(id)},'${esc(n).replace(/'/g,"\\'")}',this)">${on?'Following':'Follow'}</button>`}</div>`}).join('');
+openModal(`<div class="folPage"><div class="folHead"><button class="folBack" onclick="modalBack()" aria-label="Back">‹</button><h3>${title}</h3></div><div class="folCount">- ${ids.length} ${title} -</div><div class="folList">${rows||'<div class="folEmpty">'+(kind==='followers'?'No followers yet.':'You are not following anyone yet.<br>Follow someone from their profile.')+'</div>'}</div></div>`,{stack:_pplStack});
 const sh=document.getElementById('sheet');if(sh)sh.dataset.people=kind}
 let inboxOpenKey=null,pmBannerKey=null,pmBannerTimer=null,pmAudioCtx=null,pmInitDone=false;
 function pmParseKey(key){const m=String(key||'').match(/^(.*)\s*\(ID ([^)]+)\)$/);if(!m)return{name:String(key||''),displayId:'',pid:0};const d=m[2].trim();return{name:m[1].trim(),displayId:d,pid:/^\d+$/.test(d)?Number(d)-100000:0}}
@@ -9625,7 +9650,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
 evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-21-wallet-checkout-scroll-fix';
+const SH_BUILD='2026-12-21-followers-list-screenshot';
 /* Permanent quota safeguard: throttled self-cleanup (once/day/phone, background, silent).
    Deletes only transient rows; profiles/rooms/coins/family/follow/invite/admin config never touched. */
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
