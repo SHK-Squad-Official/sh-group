@@ -3126,7 +3126,7 @@ html.sh-lite #roomView[data-theme="vipgold"] .seat .avatarwrap:before,html.sh-li
 #roomView[data-theme="blaze"] .toolbar .micbtn{transform:scale(1.22);background:radial-gradient(circle at 50% 38%,#ffe082,#ff8f00 52%,#bf360c)!important;border:2px solid #ffd54f!important;color:#2a0d00!important;box-shadow:0 0 0 4px rgba(255,106,0,.35),0 0 26px rgba(255,111,0,.9)!important}
 #roomView[data-theme="blaze"] .toolbar .micbtn.muted{background:radial-gradient(circle at 34% 26%,#ff8a8a,#c62828)!important;border-color:#ffcdd2!important;color:#fff!important;box-shadow:0 0 14px rgba(198,40,40,.7)!important}
 html.sh-lite #roomView[data-theme="blaze"] .seat.speaking .avatarwrap:before{animation:none}
-</style></head><body class="login-mode page-home">
+</style><style id="sh245">.modal:has(.shareSheet){padding:0;align-items:flex-end}.shareSheet{width:min(100%,430px);background:#fff;color:#222;border-radius:18px 18px 0 0;padding:18px 18px 26px;box-shadow:0 -8px 30px #0006}.shareHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.shareHead b{font-size:20px;font-weight:600}.shareHead button{background:none;border:0;color:#999;font-size:14px}.shareGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 8px}.shareGrid button{background:none;border:0;color:#888;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:8px}.shareIc{position:relative;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:30px;font-weight:800;box-shadow:0 4px 12px #0003}.shareIc i{position:absolute;right:-3px;top:-3px;width:19px;height:19px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff59d,#ffb300);color:#8d5a00;font-size:12px;font-style:normal;display:grid;place-items:center;border:1.5px solid #fff}.shareIc.wa{background:linear-gradient(145deg,#35e065,#12b76a);border-radius:50% 50% 50% 8px}.shareIc.fb{background:linear-gradient(145deg,#4da3ff,#1877f2);font-family:Arial}.shareIc.imo{background:linear-gradient(145deg,#35c4f3,#1597d6);font-size:20px}.shareIc.cp{background:linear-gradient(145deg,#ffb74d,#fb8c00);font-size:27px}.shareIc.fr{background:linear-gradient(145deg,#ff9a7a,#ff6f4d);font-size:27px}.shareIc.mo{background:linear-gradient(145deg,#ff8a65,#f4511e);font-size:24px;letter-spacing:2px}</style></head><body class="login-mode page-home">
 <noscript><div style="max-width:560px;margin:40px auto;padding:20px;font-family:system-ui,sans-serif;text-align:center"><h1>SH-Group Voice Chat Rooms</h1><p>Free live voice party chat app — create your own room, voice chat with friends, send gifts, play games and build a family.</p><p>Please turn on JavaScript to run the app. Devoloper By Shakib.</p></div></noscript>
 
 <div id="installBar" role="banner" aria-label="Install SH-Group app"><img class="ibLogo" src="icon-192.png" alt="SH"><div class="ibText"><b>SH-Group App</b><small id="installSub">Install on your phone · Free</small></div><button class="ibBtn" id="installBtn" onclick="installApp()">📲 Install</button><button class="ibClose" onclick="dismissInstallBar()" aria-label="Close">×</button></div>
@@ -4922,9 +4922,22 @@ ${rows}${listenerRows||(rows?'':'<div class="onlineEmpty">No one is in the room 
 </div>`,{stack:true})}
 let emojiCat=0;
 function emojiPicker(cat){if(Number.isInteger(cat))emojiCat=Math.max(0,Math.min(LIVE_EMOJI_CATS.length-1,cat));const c=LIVE_EMOJI_CATS[emojiCat];openModal(`<div class="emojiSheet"><div class="emojiCats">${LIVE_EMOJI_CATS.map((x,i)=>`<button class="emojiCat ${i===emojiCat?'active':''}" onclick="emojiPicker(${i})" aria-label="Emoji category ${i+1}">${x.label==='YES'?`<b>YES</b>`:x.icon}${x.label==='SVIP'?'<small>SVIP</small>':''}</button>`).join('')}</div><div class="emojiScroll"><div class="emojiGrid218">${c.items.map(e=>`<button class="emojiTile" onclick="closeModal();sendLiveEmoji('${e}')" aria-label="Send emoji ${e}">${liveEmojiArt(e)}</button>`).join('')}</div></div></div>`)}
-function shareRoom(){const t='SH-Group Room: '+room.name+'\nRoom ID: '+(roomDisplayId(room))+'\n'+location.href;
-if(navigator.share)navigator.share({title:'SH-Group',text:t,url:location.href}).catch(()=>{});
-else{copyText(t)}}
+function shareText245(){const link=inviteLink()+(room?'&room='+roomDisplayId(room):'');return{text:'🎙️ Join my SH-Group room: '+(room?room.name:'')+'\nRoom ID: '+(room?roomDisplayId(room):'')+'\nCreate a new ID with my invite and get coins!\nMy ID: '+(100000+Number(me?me.id:0))+'\nLink: '+link,link}}
+function shareGo245(kind){const d=shareText245(),t=d.text,link=d.link;
+if(kind==='whatsapp'){window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}
+else if(kind==='facebook'){window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(link)+'&quote='+encodeURIComponent(t),'_blank')}
+else if(kind==='imo'){copyText(t);toast('Invite copied — paste it in imo');setTimeout(()=>window.open('https://imo.im/','_blank'),350)}
+else if(kind==='copy'){copyText(link);toast('Invite link copied')}
+else if(kind==='friend'){closeModal();if(typeof openInvite==='function')openInvite()}
+else{if(navigator.share)navigator.share({title:'SH-Group Invite',text:t,url:link}).catch(()=>copyText(t));else copyText(t)}}
+function shareRoom(){if(!room)return;openModal(`<div class="shareSheet"><div class="shareHead"><b>Share</b><button onclick="closeModal();openInvite()">Invite friends to get coins &gt;</button></div><div class="shareGrid">
+<button onclick="shareGo245('whatsapp')"><span class="shareIc wa">✆<i>$</i></span>WhatsApp</button>
+<button onclick="shareGo245('facebook')"><span class="shareIc fb">f<i>$</i></span>FaceBook</button>
+<button onclick="shareGo245('imo')"><span class="shareIc imo">imo<i>$</i></span>imo</button>
+<button onclick="shareGo245('copy')"><span class="shareIc cp">🔗<i>$</i></span>Copy Link</button>
+<button onclick="shareGo245('friend')"><span class="shareIc fr">👥</span>Friend</button>
+<button onclick="shareGo245('more')"><span class="shareIc mo">•••<i>$</i></span>More</button>
+</div></div>`)}
 function confirmLeave(){if(!room)return;const w=document.getElementById('keepExitWrap');if(w)w.classList.add('open')}
 function closeKeepExit(){const w=document.getElementById('keepExitWrap');if(w)w.classList.remove('open')}
 function chooseKeepRoom(){closeKeepExit();keepRoom('home')}
@@ -9303,7 +9316,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
 evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-21-blaze-vip-lounge';
+const SH_BUILD='2026-12-21-share-popup';
 /* Permanent quota safeguard: throttled self-cleanup (once/day/phone, background, silent).
    Deletes only transient rows; profiles/rooms/coins/family/follow/invite/admin config never touched. */
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
