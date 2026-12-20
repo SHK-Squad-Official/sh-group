@@ -34,7 +34,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://wnruelckvdcwhreykmio.supabase.co" crossorigin><link rel="dns-prefetch" href="https://cdn.jsdelivr.net"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://idqcmrqgezxqrownnpmb.supabase.co" crossorigin><link rel="dns-prefetch" href="https://cdn.jsdelivr.net"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(180deg,#b8f7e3,#eafff6 260px,#f7fffc);color:#123;padding-bottom:78px}
 header{background:linear-gradient(135deg,#00e0aa,#00b8d9);color:#fff;padding:14px;position:sticky;top:0;z-index:8;box-shadow:0 4px 18px #00a67e44}
@@ -3034,8 +3034,8 @@ html.sh-lite #roomView[data-theme="vipgold"] .seat .avatarwrap:before,html.sh-li
 <div id="audios"></div>
 <script>
 
-const SUPABASE_URL = "https://wnruelckvdcwhreykmio.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_YXKlX3xSXK4fW3yMUilBuw_2jeF4ohE";
+const SUPABASE_URL = "https://idqcmrqgezxqrownnpmb.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_WT7BscDNvsEcXGAfeokuIQ_yUHsUpTw";
 
 const googleOAuthReturn=/access_token|refresh_token|provider_token|[?&]code=|error=|error_description=/.test(location.hash+location.search);
 try{const _invP=new URLSearchParams(location.search).get('invite')||new URLSearchParams(String(location.hash||'').replace(/^#/,'')).get('invite');
@@ -3044,6 +3044,7 @@ const configured=!SUPABASE_ANON_KEY.includes("PASTE_");
 if(!configured)document.getElementById('setup').style.display='block';
 const SUPABASE_AUTH_KEY='sb-'+new URL(SUPABASE_URL).hostname.split('.')[0]+'-auth-token';
 const db=configured?supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
+try{const _ref=new URL(SUPABASE_URL).hostname.split('.')[0];if(localStorage.getItem('shg_supabase_ref')!==_ref){const _hadOld=!!localStorage.getItem('shg_me')||!!localStorage.getItem('shg_supabase_ref');if(_hadOld){localStorage.removeItem('shg_me');localStorage.removeItem('shg_cached_profiles');localStorage.removeItem('shg_rooms_fallback_v1');localStorage.removeItem('shg_seen_grants');Object.keys(localStorage).forEach(k=>{if(k.startsWith('shg_cur_')||k.startsWith('shg_profile_sig_')||k.startsWith('shg_room_sig_')||(k.startsWith('shg_profile_complete_')&&!k.startsWith('shg_profile_complete_email_')))localStorage.removeItem(k)});try{const _acc=JSON.parse(localStorage.getItem('shg_remembered_accounts')||'[]');if(Array.isArray(_acc))localStorage.setItem('shg_remembered_accounts',JSON.stringify(_acc.map(a=>({name:a.name,email:a.email,avatar:a.avatar||'',provider:a.provider||'gmail',lastUsed:a.lastUsed||0}))))}catch(e){}try{const _ex=JSON.parse(localStorage.getItem('shg_extra')||'{}');['contrib','giftRecord','giftReceived','giftSeen','diamondWallets','bagRecord','rocket','rocketXp','rocketXpSeen','rocketClaimed','rocketRooms','lockedSeats','roomAdmins','roomAdminPending','kicked','roomPass','roomTheme','roomThemeImage','superMic','roomBlocked','kickHistory','roomCover','seatCount','family','familyId','familyPending','famPlayPending','playPending','cp','cpPartner','cpPending','cpSeen','followers','following','followingIds','followerIds','followNames','followPending','visitors','visitorList','visitPending','blocked','privateChats','chatCleared','notifications','inviteCount','inviteWallets','inviteBy','invitePending','inviteEligibleAt','magicBall','svip','level','todayWin','gamesToday','diamonds','profileAt','profileOwnerId','xpPending','giftCoins'].forEach(k=>delete _ex[k]);localStorage.setItem('shg_extra',JSON.stringify(_ex))}catch(e){}}localStorage.setItem('shg_supabase_ref',_ref)}}catch(e){}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 let me=JSON.parse(localStorage.getItem('shg_me')||'null');
 let lang='en';try{localStorage.setItem('shg_lang','en')}catch(e){}
@@ -3309,11 +3310,11 @@ next.level=Math.min(USER_LV_MAX,Math.max(Number(old.level)||1,Number(x.level)||1
 const changed=old.name!==next.name||old.avatar!==next.avatar||old.bio!==next.bio||old.cover!==next.cover||old.micSkin!==next.micSkin||old.level!==next.level||old.xp!==next.xp;
 profiles[x.id]=next;if(next.name)roomHosts[x.id]=next.name;return changed}
 async function fetchProfiles(ids,force){if(!db)return false;ids=[...new Set((ids||[]).map(Number).filter(n=>isFinite(n)&&n>0))];if(!ids.length)return false;
-const now=Date.now();const want=(force?ids:ids.filter(id=>{const gap=now-(profileFetchAt[id]||0);const noDp=!avatarOf(id,profiles[id]);return gap>(noDp?8000:(shSlow()?90000:30000))})).slice(0,40);if(!want.length)return false;
+const now=Date.now();const want=(force?ids:ids.filter(id=>{const gap=now-(profileFetchAt[id]||0);const noDp=!avatarOf(id,profiles[id]);return gap>(noDp?30000:600000)})).slice(0,40);if(!want.length)return false;
 want.forEach(id=>profileFetchAt[id]=now);let changed=false;
-const _profQ=db.from('profiles').select('id,name,coins').in('id',want).then(q=>q).catch(()=>({data:[]}));
+const _profQ=db.from('profiles').select('id,name,coins,avatar,cover,bio,gender,birthday,profile_complete,svip,created_at').in('id',want).then(q=>q).catch(()=>({data:[]}));
 const _xpQ=db.from('messages').select('id,profile_id,text').eq('name','__SH_XP__').in('profile_id',want).order('id',{ascending:false}).limit(Math.min(40,Math.max(16,want.length))).then(q=>q).catch(()=>({data:[]}));
-try{const q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_PROFILE__').in('profile_id',want).order('id',{ascending:false}).limit(240);
+try{const q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_PROFILE__').in('profile_id',want).order('id',{ascending:false}).limit(60);
 const seenSnap=new Set();(q.data||[]).forEach(m=>{try{const r=JSON.parse(m.text);const pid=Number(r.id||m.profile_id);if(!pid)return;
 if(adoptServerXp(pid,r.xp,r.giftCoins))changed=true;
 if(seenSnap.has(pid))return;seenSnap.add(pid);
@@ -3326,8 +3327,8 @@ try{const _pq=await _profQ;(_pq.data||[]).forEach(x=>{if(mergeProfileRow(x))chan
 /* DP rescue: bulk snapshot-e ekjoner onek purono snapshot onner DP
 dheke dite pare — DP/naam na thakle oi ID-r latest snapshot alada
 kore ana hobe, jeno seat/chat/online/profile-e asol DP-i dekha jay */
-try{const miss=want.filter(id=>!avatarOf(id,profiles[id])||!(profiles[id]&&profiles[id].name)).slice(0,16);
-await Promise.all(miss.map(async pid=>{try{const q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_PROFILE__').eq('profile_id',pid).order('id',{ascending:false}).limit(3);
+try{const miss=want.filter(id=>!avatarOf(id,profiles[id])||!(profiles[id]&&profiles[id].name)).slice(0,8);
+await Promise.all(miss.map(async pid=>{try{const q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_PROFILE__').eq('profile_id',pid).order('id',{ascending:false}).limit(1);
 for(const m of (q.data||[])){try{const r=JSON.parse(m.text);if(Number(r.id||m.profile_id)!==pid)continue;
 if(profileSnaps[pid]&&Number(profileSnaps[pid].at||0)>Number(r.at||0)&&profileSnaps[pid].avatar)break;
 r.xp=Math.max(Number(r.xp)||0,userXpOf(pid));r.level=Math.min(USER_LV_MAX,Math.max(Number(r.level)||1,levelFromXp(r.xp)));profileSnaps[pid]=r;
@@ -3349,10 +3350,10 @@ let _li=(typeof rocketLevelInfo==='function')?rocketLevelInfo():{xp:Number(extra
 const _serverXp=userXpOf(me.id);
 if(_serverXp>_li.xp){adoptServerXp(me.id,_serverXp);_li=(typeof rocketLevelInfo==='function')?rocketLevelInfo():{xp:_serverXp,level:levelFromXp(_serverXp)}}
 const _gw=(typeof rocketXpWallet==='function')?rocketXpWallet():{};
-const snap={id:me.id,name:me.name,avatar:extra.avatar||'',cover:extra.cover||'',bio:extra.bio||'',gender:extra.gender||me.gender||'',birthday:String(extra.birthday||me.birthday||'').slice(0,10),profile_complete:!!(me.profile_complete||me.profileComplete||((extra.gender||me.gender)&&(extra.birthday||me.birthday))),micSkin:extra.micSkin||'',xp:_li.xp,level:Math.min(USER_LV_MAX,Math.max(_li.level,levelFromXp(_li.xp))),giftCoins:Number(_gw.giftCoins)||0,at:Date.now()};
-const sig=snap.name+'|'+roomSnapSig(snap.avatar)+'|'+roomSnapSig(snap.cover)+'|'+snap.bio+'|'+snap.gender+'|'+snap.birthday+'|'+(snap.profile_complete?1:0)+'|'+snap.micSkin+'|'+snap.xp+'|'+snap.level;
+const snap={id:me.id,name:me.name,bio:extra.bio||'',gender:extra.gender||me.gender||'',birthday:String(extra.birthday||me.birthday||'').slice(0,10),profile_complete:!!(me.profile_complete||me.profileComplete||((extra.gender||me.gender)&&(extra.birthday||me.birthday))),micSkin:extra.micSkin||'',xp:_li.xp,level:Math.min(USER_LV_MAX,Math.max(_li.level,levelFromXp(_li.xp))),giftCoins:Number(_gw.giftCoins)||0,at:Date.now()};
+const sig=snap.name+'|'+roomSnapSig(extra.avatar||'')+'|'+roomSnapSig(extra.cover||'')+'|'+snap.bio+'|'+snap.gender+'|'+snap.birthday+'|'+(snap.profile_complete?1:0)+'|'+snap.micSkin+'|'+snap.xp+'|'+snap.level;
 try{if(!force&&localStorage.getItem('shg_profile_sig_'+me.id)===sig)return false}catch(e){}
-extra.profileAt=snap.at;saveExtra();profileSnaps[me.id]=snap;mergeProfileRow(snap);
+extra.profileAt=snap.at;saveExtra();profileSnaps[me.id]=snap;mergeProfileRow(Object.assign({},snap,{avatar:extra.avatar||'',cover:extra.cover||''}));try{await db.from('profiles').update({name:me.name,avatar:extra.avatar||null,cover:extra.cover||null,bio:extra.bio||null,gender:extra.gender||me.gender||null,birthday:(extra.birthday||me.birthday||null)||null,profile_complete:!!snap.profile_complete}).eq('id',me.id)}catch(e){}
 try{const rid=await rechargeRoomId();if(!rid)return false;
 const r=await db.from('messages').insert({room_id:rid,profile_id:me.id,name:'__SH_PROFILE__',text:JSON.stringify(snap)});
 if(!r.error){try{localStorage.setItem('shg_profile_sig_'+me.id,sig)}catch(e){}return true}}catch(e){}
@@ -3361,8 +3362,8 @@ async function syncMyProfileFromServer(){if(!db||!me)return;const changed=await 
 const snap=profileSnaps[me.id];const snapAt=Number((snap&&snap.at)||0);
 if(snap&&snapAt>Number(extra.profileAt||0)){let dirty=false;
 if(snap.name&&snap.name!==me.name){me.name=snap.name;dirty=true}
-if((snap.avatar||'')!==(extra.avatar||'')){extra.avatar=snap.avatar||'';dirty=true}
-if((snap.cover||'')!==(extra.cover||'')){extra.cover=snap.cover||'';dirty=true}
+if(snap.avatar&&snap.avatar!==(extra.avatar||'')){extra.avatar=snap.avatar;dirty=true}
+if(snap.cover&&snap.cover!==(extra.cover||'')){extra.cover=snap.cover;dirty=true}
 if((snap.bio||'')!==(extra.bio||'')){extra.bio=snap.bio||'';dirty=true}
 if('micSkin' in snap){const _ms=(snap.micSkin==='fire'||!snap.micSkin)?'teal':snap.micSkin;if(_ms!==(extra.micSkin||'teal')||snap.micSkin==='fire'){extra.micSkin=_ms;extra.using=extra.using||{};delete extra.using['Free Fire Mic Skin'];dirty=true}}
 if(snap.gender&&snap.gender!==extra.gender){extra.gender=snap.gender;dirty=true}
@@ -3395,7 +3396,8 @@ const list=(roomsList||[]).filter(r=>r&&r.id!=null&&r.owner_id!=null);if(!list.l
 const now=Date.now();const want=(force?list:list.filter(r=>now-(roomSnapFetchAt[r.id]||0)>(shSlow()?120000:45000))).slice(0,30);if(!want.length)return false;
 want.forEach(r=>roomSnapFetchAt[r.id]=now);roomSnapFetching=true;let changed=false;
 try{const ownerIds=[...new Set(want.map(r=>Number(r.owner_id)).filter(Boolean))];
-const q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_ROOM__').in('profile_id',ownerIds).order('id',{ascending:false}).limit(Math.min(34,Math.max(18,ownerIds.length+8)));
+try{const cq=await db.from('rooms').select('id,cover').in('id',want.map(r=>r.id));(cq.data||[]).forEach(rr=>{if(rr.cover&&applyRoomSnap({roomId:rr.id,cover:rr.cover,at:Date.now()}))changed=true})}catch(e){}
+const q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_ROOM__').in('profile_id',ownerIds).order('id',{ascending:false}).limit(Math.min(18,Math.max(10,ownerIds.length+4)));
 const seen=new Set();(q.data||[]).forEach(m=>{try{const r=JSON.parse(m.text);if(!r||r.roomId==null||seen.has(String(r.roomId)))return;seen.add(String(r.roomId));
 if(applyRoomSnap(r))changed=true}catch(e){}});
 if(changed)saveExtra();
@@ -3406,8 +3408,10 @@ const r=(room&&String(room.owner_id)===String(me.id))?room:ownRoom;if(!r||String
 const cover=roomCoverOf(r);const theme=(extra.roomTheme&&extra.roomTheme[r.id])||'';const themeImage=theme==='custom'?((extra.roomThemeImage&&extra.roomThemeImage[r.id])||''):'';if(!cover&&!theme)return false;
 const sig=roomSnapSig(cover)+'|'+theme+'|'+roomSnapSig(themeImage);
 try{if(!force&&localStorage.getItem('shg_room_sig_'+r.id)===sig)return false}catch(e){}
-const snap={roomId:r.id,ownerId:me.id,cover:cover,theme:theme,themeImage:themeImage,at:Date.now()};
-applyRoomSnap(snap);saveExtra();
+const snap={roomId:r.id,ownerId:me.id,theme:theme,at:Date.now()};
+applyRoomSnap({roomId:r.id,cover:cover,theme:theme,themeImage:themeImage,at:snap.at});saveExtra();
+try{await db.from('rooms').update({cover:cover||null}).eq('id',r.id)}catch(e){}
+if(!theme){try{localStorage.setItem('shg_room_sig_'+r.id,sig)}catch(e){}return true}
 try{const ins=await db.from('messages').insert({room_id:r.id,profile_id:me.id,name:'__SH_ROOM__',text:JSON.stringify(snap)});
 if(!ins.error){try{localStorage.setItem('shg_room_sig_'+r.id,sig)}catch(e){}return true}}catch(e){}
 return false}
@@ -3463,8 +3467,8 @@ return rows.map(x=>kind==='followers'?x.fromId:x.toId)}
 async function fetchFollowRowsFor(pid){if(!db||!pid)return null;
 const cols='id,profile_id,text';
 const [a,b]=await Promise.all([
-db.from('messages').select(cols).eq('name','__SH_FOLLOW__').eq('profile_id',pid).order('id',{ascending:false}).limit(500),
-db.from('messages').select(cols).eq('name','__SH_FOLLOW__').ilike('text','%"toId":'+Number(pid)+',%').order('id',{ascending:false}).limit(500)]);
+db.from('messages').select(cols).eq('name','__SH_FOLLOW__').eq('profile_id',pid).order('id',{ascending:false}).limit(100),
+db.from('messages').select(cols).eq('name','__SH_FOLLOW__').ilike('text','%"toId":'+Number(pid)+',%').order('id',{ascending:false}).limit(100)]);
 if(a.error&&b.error)return null;
 const map={};[...(a.data||[]),...(b.data||[])].forEach(m=>{map[m.id]=m});
 return Object.values(map).sort((x,y)=>x.id-y.id)}
@@ -3521,7 +3525,7 @@ kora (toId=me) event alada kore ano, tahole count/list thik thakbe. */
 let targetedOk=false;
 if(!followLoaded){const trows=await fetchFollowRowsFor(me.id);
 if(trows){targetedOk=true;trows.forEach(m=>{followCursor=Math.max(followCursor,Number(m.id)||0);if(applyFollowRow(m))changed=true})}}
-if(!followCursor)followCursor=shCursor('follow');const _fqAsc=!!followCursor;let _fq=db.from('messages').select('id,profile_id,text').eq('name','__SH_FOLLOW__');if(followCursor)_fq=_fq.gt('id',followCursor);const q=await _fq.order('id',{ascending:!!followCursor}).limit(followCursor?100:300);(q.data||[]).forEach(m=>{followCursor=Math.max(followCursor,Number(m.id)||0)});shSetCursor('follow',followCursor);
+if(!followCursor)followCursor=shCursor('follow');const _fqAsc=!!followCursor;let _fq=db.from('messages').select('id,profile_id,text').eq('name','__SH_FOLLOW__');if(followCursor)_fq=_fq.gt('id',followCursor);const q=await _fq.order('id',{ascending:!!followCursor}).limit(followCursor?100:100);(q.data||[]).forEach(m=>{followCursor=Math.max(followCursor,Number(m.id)||0)});shSetCursor('follow',followCursor);
 const rows=_fqAsc?(q.data||[]):(q.data||[]).slice().reverse();
 rows.forEach(m=>{if(applyFollowRow(m))changed=true});
 followLoaded=true;
@@ -3603,12 +3607,12 @@ let rm=null,liveRoom=null;
 /* Ekhon je room-e seat-e ache (nijer hok ba onner) shudhu setai
 liveRoom. Seat purono/offline hole liveRoom null, Room button nai. */
 if(room&&(seats||[]).some(x=>String(x.profile_id)===String(pid)))liveRoom=room;
-try{if(db){const r=await db.from('rooms').select('id,owner_id,name,announcement').eq('owner_id',pid).limit(1).maybeSingle();rm=r.data||null;
+try{if(db){const r=await db.from('rooms').select('id,owner_id,name,announcement,cover').eq('owner_id',pid).limit(1).maybeSingle();rm=r.data||null;
 const sr=await db.from('seats').select('room_id,updated_at').eq('profile_id',pid).order('updated_at',{ascending:false}).limit(1);
 const seat=(sr.data||[])[0];
 if(seat&&Date.now()-Date.parse(seat.updated_at||0)<=30000){
 if(rm&&String(rm.id)===String(seat.room_id))liveRoom=rm;
-else{const rr=await db.from('rooms').select('id,owner_id,name,announcement').eq('id',seat.room_id).maybeSingle();liveRoom=rr.data||liveRoom}}
+else{const rr=await db.from('rooms').select('id,owner_id,name,announcement,cover').eq('id',seat.room_id).maybeSingle();liveRoom=rr.data||liveRoom}}
 else if(!liveRoom||String(liveRoom.id)!==String(seat&&seat.room_id))liveRoom=(room&&(seats||[]).some(x=>String(x.profile_id)===String(pid)))?room:null;
 }}catch(e){}
 if(rm){await fetchRoomCovers([rm],true);if(typeof fetchRoomXp==='function')await fetchRoomXp([rm.id],true)}
@@ -3657,7 +3661,7 @@ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))throw new Error('Enter a valid emai
 if(!db)throw new Error('Database is not connected');
 const find=async()=>{
 for(const col of ['email','mobile']){
-const q=await withTimeout(db.from('profiles').select('*').eq(col,email).maybeSingle(),9000,'Finding profile');
+const q=await withTimeout(db.from('profiles').select('id,name,mobile,email,coins,avatar,cover,gender,birthday,bio,profile_complete,svip,banned,created_at').eq(col,email).maybeSingle(),9000,'Finding profile');
 if(q&&q.data)return q.data;
 }
 return null};
@@ -3852,7 +3856,7 @@ showRestoring(false);
 try{return await restoringSession}finally{restoringSession=null}
 }
 async function ensureOwnRoom(){if(!me)return null;if(!db){if(!ownRoom)seedLocal();return ownRoom}
-let {data}=await db.from('rooms').select('id,owner_id,name,announcement').eq('owner_id',me.id).order('id').limit(1).maybeSingle();
+let {data}=await db.from('rooms').select('id,owner_id,name,announcement,cover').eq('owner_id',me.id).order('id').limit(1).maybeSingle();
 if(!data){const r=await db.from('rooms').insert({owner_id:me.id,name:me.name+"'s Room"}).select().single();if(!r.error)data=r.data}
 ownRoom=data;renderMe();return data}
 async function logout(){explicitLogout=true;try{if(room)await leaveRoom()}catch(e){}try{if(db)await db.auth.signOut()}catch(e){}me=null;localStorage.removeItem('shg_me');setLoginProvider('');location.reload()}
@@ -3913,7 +3917,7 @@ if(db){const since=new Date(Date.now()-30000).toISOString();
 const sr=await db.from('seats').select('room_id,profile_id,updated_at').in('profile_id',ids.slice(0,100)).gte('updated_at',since).order('updated_at',{ascending:false}).limit(200);
 (sr.data||[]).forEach(x=>{if(next[x.profile_id]==null)next[x.profile_id]=x.room_id});
 const rids=[...new Set(Object.values(next))];
-if(rids.length){const rr=await db.from('rooms').select('id,owner_id,name,announcement').in('id',rids.slice(0,60));(rr.data||[]).forEach(r=>{rooms[r.id]=r;if(!allRooms.some(x=>String(x.id)===String(r.id)))allRooms.push(r)})}
+if(rids.length){const rr=await db.from('rooms').select('id,owner_id,name,announcement,cover').in('id',rids.slice(0,60));(rr.data||[]).forEach(r=>{rooms[r.id]=r;if(!allRooms.some(x=>String(x.id)===String(r.id)))allRooms.push(r)})}
 }else if(room){seats.forEach(x=>{if(ids.map(String).includes(String(x.profile_id)))next[x.profile_id]=room.id});rooms[room.id]=room}
 followLiveCache=next;followLiveRooms=rooms;followLiveAt=Date.now();
 }catch(e){}
@@ -3957,7 +3961,7 @@ async function loadRoomsInner(){_homeFallbackLoad();renderRooms();
 if(!db){if(me&&!allRooms.length)seedLocal();renderRooms();renderMe();return}
 try{
 const _since=new Date(Date.now()-45000).toISOString();
-const _res=await Promise.all([_qTimeout(db.from('seats').select('room_id,profile_id,updated_at').gte('updated_at',_since).order('updated_at',{ascending:false}).limit(200),4000),_qTimeout(db.from('rooms').select('id,owner_id,name,announcement').order('id',{ascending:false}).limit(30),4000)]);
+const _res=await Promise.all([_qTimeout(db.from('seats').select('room_id,profile_id,updated_at').gte('updated_at',_since).order('updated_at',{ascending:false}).limit(200),4000),_qTimeout(db.from('rooms').select('id,owner_id,name,announcement,cover').order('id',{ascending:false}).limit(30),4000)]);
 const sr=_res[0],lr=_res[1];
 if(sr.error&&lr.error)throw new Error('server-timeout');
 _homeServerDown=false;
@@ -3966,7 +3970,7 @@ const counts={},seenSeat=new Set(),seatedRoomIds=[];
 if(!counts[x.room_id])seatedRoomIds.push(x.room_id);counts[x.room_id]=(counts[x.room_id]||0)+1});
 let rooms=(lr.data||[]).slice();
 const missing=seatedRoomIds.filter(id=>!rooms.some(r=>String(r.id)===String(id))).slice(0,60);
-if(missing.length){const rr=await _qTimeout(db.from('rooms').select('id,owner_id,name,announcement').in('id',missing),4000);
+if(missing.length){const rr=await _qTimeout(db.from('rooms').select('id,owner_id,name,announcement,cover').in('id',missing),4000);
 (rr.data||[]).forEach(r=>rooms.push(r))}
 rooms=rooms.map(r=>{const old=allRooms.find(x=>String(x.id)===String(r.id));return old?Object.assign({},old,r,{cover:old.cover||r.cover}):r});
 if(ownRoom&&!rooms.some(r=>String(r.id)===String(ownRoom.id)))rooms.push(ownRoom);
@@ -3989,13 +3993,13 @@ const digits=q.replace(/\D/g,'');let rooms=[],users=[];
 const ownMatch=!!(me&&((digits&&(Number(digits)===100000+Number(me.id)||Number(digits)===Number(me.id)))||q.toLowerCase()===String(me.name||'').toLowerCase()||q.toLowerCase()===String(me.email||'').toLowerCase()));
 try{
 if(db){
-if(digits&&Number(digits)>=1100000){const r=await db.from('rooms').select('id,owner_id,name,announcement').eq('id',Number(digits)-1100000);rooms=r.data||[];const u=await db.from('profiles').select('*').eq('id',Number(digits)-1100000);users=u.data||[]}
-else if(digits&&Number(digits)>=100000){const u=await db.from('profiles').select('*').eq('id',Number(digits)-100000);users=u.data||[];const r=await db.from('rooms').select('id,owner_id,name,announcement').eq('owner_id',Number(digits)-100000);rooms=r.data||[]}
-else if(digits){const r=await db.from('rooms').select('id,owner_id,name,announcement').eq('id',Number(digits));rooms=r.data||[];const u=await db.from('profiles').select('*').eq('id',Number(digits));users=u.data||[]}
-else{const like='%'+q.replace(/[%_\\]/g,'')+'%';const r=await db.from('rooms').select('id,owner_id,name,announcement').ilike('name',like).limit(10);rooms=r.data||[];
-const u=await db.from('profiles').select('*').ilike('name',like).limit(10);users=u.data||[]}
-if(users.length){const ids=[...new Set(users.map(u=>u.id))];const r=await db.from('rooms').select('id,owner_id,name,announcement').in('owner_id',ids);rooms=rooms.concat(r.data||[])}
-if(rooms.length){const ids=[...new Set(rooms.map(r=>r.owner_id))];const u=await db.from('profiles').select('*').in('id',ids);users=users.concat(u.data||[])}
+if(digits&&Number(digits)>=1100000){const r=await db.from('rooms').select('id,owner_id,name,announcement,cover').eq('id',Number(digits)-1100000);rooms=r.data||[];const u=await db.from('profiles').select('id,name,mobile,email,coins,avatar,cover,gender,birthday,bio,profile_complete,svip,banned,created_at').eq('id',Number(digits)-1100000);users=u.data||[]}
+else if(digits&&Number(digits)>=100000){const u=await db.from('profiles').select('id,name,mobile,email,coins,avatar,cover,gender,birthday,bio,profile_complete,svip,banned,created_at').eq('id',Number(digits)-100000);users=u.data||[];const r=await db.from('rooms').select('id,owner_id,name,announcement,cover').eq('owner_id',Number(digits)-100000);rooms=r.data||[]}
+else if(digits){const r=await db.from('rooms').select('id,owner_id,name,announcement,cover').eq('id',Number(digits));rooms=r.data||[];const u=await db.from('profiles').select('id,name,mobile,email,coins,avatar,cover,gender,birthday,bio,profile_complete,svip,banned,created_at').eq('id',Number(digits));users=u.data||[]}
+else{const like='%'+q.replace(/[%_\\]/g,'')+'%';const r=await db.from('rooms').select('id,owner_id,name,announcement,cover').ilike('name',like).limit(10);rooms=r.data||[];
+const u=await db.from('profiles').select('id,name,mobile,email,coins,avatar,cover,gender,birthday,bio,profile_complete,svip,banned,created_at').ilike('name',like).limit(10);users=u.data||[]}
+if(users.length){const ids=[...new Set(users.map(u=>u.id))];const r=await db.from('rooms').select('id,owner_id,name,announcement,cover').in('owner_id',ids);rooms=rooms.concat(r.data||[])}
+if(rooms.length){const ids=[...new Set(rooms.map(r=>r.owner_id))];const u=await db.from('profiles').select('id,name,mobile,email,coins,avatar,cover,gender,birthday,bio,profile_complete,svip,banned,created_at').in('id',ids);users=users.concat(u.data||[])}
 }else{rooms=allRooms.filter(r=>r.name.toLowerCase().includes(q.toLowerCase())||String(roomDisplayId(r))===digits||String(100000+Number(r.owner_id))===digits);users=allRooms.filter(r=>String(roomDisplayId(r))===digits).map(r=>({id:r.owner_id,name:roomHosts[r.owner_id]||r.name}))}
 }catch(e){}
 if(seq!==searchSeq)return;
@@ -4015,7 +4019,7 @@ if(_rids.length)_queries.push(db.from('seats').select('room_id,profile_id,update
 const _srs=await Promise.all(_queries);
 _srs.forEach(sr=>(sr.data||[]).forEach(x=>{const k=x.room_id+':'+x.profile_id;if(seen.has(k))return;seen.add(k);liveCounts[x.room_id]=(liveCounts[x.room_id]||0)+1;if(_uids.map(String).includes(String(x.profile_id)))userRoom[x.profile_id]=x.room_id}));
 const extraRoomIds=[...new Set(users.map(u=>userRoom[u.id]).filter(id=>id&&!rooms.some(r=>String(r.id)===String(id))))];
-if(extraRoomIds.length){const r=await db.from('rooms').select('id,owner_id,name,announcement').in('id',extraRoomIds);rooms=rooms.concat(r.data||[])}}}catch(e){}
+if(extraRoomIds.length){const r=await db.from('rooms').select('id,owner_id,name,announcement,cover').in('id',extraRoomIds);rooms=rooms.concat(r.data||[])}}}catch(e){}
 if(seq!==searchSeq)return;
 rooms.forEach(r=>{if(!allRooms.some(x=>String(x.id)===String(r.id)))allRooms.push(r);roomCounts[r.id]=liveCounts[r.id]||0});
 await Promise.all([fetchProfiles([...users.map(u=>u.id),...rooms.map(r=>r.owner_id)],true),fetchRoomCovers(rooms,true),syncFollows(false)]);
@@ -4067,7 +4071,7 @@ const kickedUntil=extra.kicked[id];if(kickedUntil&&Date.now()<kickedUntil)return
 if(extra.roomPass[id]&&(!ownRoom||ownRoom.id!==id)){const p=await appPrompt('Enter room password (4 digits)','password');if(p!==extra.roomPass[id])return toast('Wrong password, you cannot enter.')}
 stopVoice();muted=true;speakerOn=true;roomPresence={};updateVoiceButtons();wantSeatNo=null;
 let data=allRooms.find(r=>String(r.id)===String(id))||(ownRoom&&String(ownRoom.id)===String(id)?ownRoom:null);
-if(db){const rq=await db.from('rooms').select('id,owner_id,name,announcement').eq('id',id).single();
+if(db){const rq=await db.from('rooms').select('id,owner_id,name,announcement,cover').eq('id',id).single();
 if(rq.error)return toast(rq.error.message||'Room not found');data=rq.data}
 if(!data)return toast('Room not found');
 seats=[];mySeat=null;lastSeatSig='';
@@ -4084,7 +4088,7 @@ document.getElementById('chat').innerHTML=(typeof roomEffectOn==='function'&&!ro
 profiles[me.id]=Object.assign({},profiles[me.id]||{},me,{avatar:extra.avatar});applyRoomTheme();renderRocket();updateContribLabel();
 fetchRoomCovers([room],true).then(ch=>{if(ch&&room&&String(room.id)===String(data.id)){applyRoomTheme();renderRooms()}});fetchProfiles([room.owner_id],true).then(ch=>{if(ch&&room)renderSeats()});
 const _seatP=refreshSeats();loadChat();setTimeout(()=>{if(room&&String(room.id)===String(data.id)&&typeof fetchRoomContrib==='function')fetchRoomContrib(room.id)},700);
-timers.forEach(clearInterval);timers=[setInterval(refreshSeats,1200),setInterval(loadChat,2500),setInterval(pollSignals,300),setInterval(syncPeers,1000),setInterval(seatHeartbeat,5000)];seatHeartbeat();
+timers.forEach(clearInterval);timers=[setInterval(refreshSeats,2500),setInterval(loadChat,4000),setInterval(pollSignals,600),setInterval(syncPeers,1000),setInterval(seatHeartbeat,15000)];seatHeartbeat();
 playRoomEntry();if(typeof publishRoomEntry==='function')publishRoomEntry();
 
 Promise.resolve(_seatP).catch(()=>{}).then(()=>{if(room&&String(room.id)===String(data.id))return autoSeat()}).then(()=>{syncPeers();updateRoomPeopleMeta()}).catch(()=>{});
@@ -4105,7 +4109,7 @@ if(img){rv.style.backgroundImage=`linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,
 else{rv.style.background=bg[t]||bg.aurora;rv.style.backgroundSize='';rv.style.backgroundPosition='';rv.style.backgroundRepeat=''}}
 function seatTotal(){return Number(extra.seatCount[room?.id]||8)}
 let lastSeatBeat=0;
-async function seatHeartbeat(){if(!db||!room||!me||!mySeat)return;const now=Date.now();if(now-lastSeatBeat<4000)return;lastSeatBeat=now;
+async function seatHeartbeat(){if(!db||!room||!me||!mySeat)return;const now=Date.now();if(now-lastSeatBeat<14000)return;lastSeatBeat=now;
 try{await db.from('seats').update({updated_at:new Date().toISOString()}).eq('id',mySeat.id).eq('profile_id',me.id)}catch(e){}}
 let seatSeenStamp={};
 function freshSeats(rows){const now=Date.now(),seenP=new Set(),seenNo=new Set(),out=[],stale=[];
@@ -4537,7 +4541,7 @@ let chatChannel=null,chatChannelRoom=null,chatRtTimer=null,chatFastTimer=null,ch
 function ensureChatRealtime(rid){if(!db||rid==null)return;
 if(!chatFastTimer||String(chatFastRoom)!==String(rid)){if(chatFastTimer)clearInterval(chatFastTimer);chatFastRoom=rid;
 let _chatTick=0;chatFastTimer=setInterval(()=>{if(document.hidden)return;if(shSlow()&&(++_chatTick%2))return;if(!room||String(room.id)!==String(rid)){clearInterval(chatFastTimer);chatFastTimer=null;chatFastRoom=null;return}
-if(chatFastBusy)return;chatFastBusy=true;try{Promise.resolve(loadChat()).catch(()=>{}).finally(()=>{chatFastBusy=false})}catch(e){chatFastBusy=false}},1800)}
+if(chatFastBusy)return;chatFastBusy=true;try{Promise.resolve(loadChat()).catch(()=>{}).finally(()=>{chatFastBusy=false})}catch(e){chatFastBusy=false}},4000)}
 if(!db.channel)return;if(chatChannel&&String(chatChannelRoom)===String(rid))return;
 try{if(chatChannel)db.removeChannel(chatChannel)}catch(e){}
 chatChannel=null;chatChannelRoom=rid;
@@ -4546,7 +4550,7 @@ try{chatChannel=db.channel('sh-chat-'+rid+'-'+(me?me.id:0))
 .subscribe()}catch(e){chatChannel=null;chatChannelRoom=null}}
 let loadChatBusy=false,loadChatAgain=false,lastLoadChatAt=0,_loadChatQueued=false;
 async function loadChat(force){if(!room||!db||document.hidden)return;
-if(!force){const _now=Date.now(),_gap=(typeof isGameOpen==='function'&&isGameOpen())?4500:1600;
+if(!force){const _now=Date.now(),_gap=(typeof isGameOpen==='function'&&isGameOpen())?4500:4000;
 if(_now-lastLoadChatAt<_gap){if(!_loadChatQueued){_loadChatQueued=true;setTimeout(()=>{_loadChatQueued=false;loadChat()},_gap-(_now-lastLoadChatAt))}return}}
 lastLoadChatAt=Date.now();
 if(loadChatBusy){loadChatAgain=true;return}loadChatBusy=true;
@@ -4555,7 +4559,7 @@ async function loadChatInner(){if(!room||!db)return;const rid=room.id,gen=chatGe
 if(typeof fetchRoomAdmins==='function')fetchRoomAdmins(false).then(_ach=>{if(_ach&&room&&String(room.id)===String(rid)&&typeof renderSeats==='function')renderSeats()}).catch(()=>{});
 if(typeof fetchSeatLocks==='function')fetchSeatLocks(false).catch(()=>{});
 await initChatBaseline(rid);if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;
-const {data}=await db.from('messages').select('id,room_id,profile_id,name,text').eq('room_id',rid).gt('id',Math.max(lastMsg,chatClearedThrough(rid))).order('id').limit(40);if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;await fetchProfiles((data||[]).map(m=>m.profile_id).filter(Boolean));if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;
+const {data}=await db.from('messages').select('id,room_id,profile_id,name,text').eq('room_id',rid).gt('id',Math.max(lastMsg,chatClearedThrough(rid))).order('id').limit(25);if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;await fetchProfiles((data||[]).map(m=>m.profile_id).filter(Boolean));if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;
 const _chatBox=document.getElementById('chat'),_stick=chatNearBottom(_chatBox);for(const m of (data||[])){lastMsg=Math.max(lastMsg,m.id);if(String(m.name||'').startsWith('__SH_')&&!['__SH_EMOJI__','__SH_GIFT__','__SH_ENTER__','__SH_SEATDOWN__','__SH_KICK__','__SH_ROOMADMIN__','__SH_SEATLOCK__','__SH_PHOTO__'].includes(m.name))continue;if(m.name==='__SH_EMOJI__'){try{const ev=JSON.parse(m.text);if(String(m.profile_id)!==String(me.id))showLiveEmoji(m.profile_id,ev.emoji,ev.at)}catch(e){}continue}if(m.name==='__SH_ENTER__'){try{if(typeof applyRoomEntryEvent==='function')applyRoomEntryEvent(JSON.parse(m.text),m)}catch(e){}continue}if(m.name==='__SH_GIFT__'){try{const gv=JSON.parse(m.text);if(typeof recordGiftEvent==='function')recordGiftEvent(gv,m);if(String(m.profile_id)!==String(me.id)&&Date.now()-(gv.at||0)<30000&&typeof showGiftAnimation==='function'&&!(typeof isGameOpen==='function'&&isGameOpen()))showGiftAnimation([gv.icon,gv.name,gv.price],gv.qty||1,gv.to||'All',gv.sender||'SH User')}catch(e){}continue}if(m.name==='__SH_SEATDOWN__'){try{const ev=JSON.parse(m.text);if(moderationSenderOk(m.profile_id,ev.pid)){if(me&&String(ev.pid)===String(me.id)){wantSeatNo=null;await leaveSeat();
 const _sdMsg='⬇ You were removed from the seat by '+(String(m.profile_id)===String(room.owner_id)?'the room owner':'a Room Admin')+'. You can sit again on a free seat.';
 if(typeof isGameOpen==='function'&&isGameOpen())gameNotice(_sdMsg);else toast(_sdMsg)}else refreshSeats()}}catch(e){}continue}if(m.name==='__SH_KICK__'){try{const ev=JSON.parse(m.text);const _senderOk=ev.blocked||!ev.until?String(m.profile_id)===String(room.owner_id):moderationSenderOk(m.profile_id,ev.pid);if(_senderOk&&me&&String(ev.pid)===String(me.id)&&String(m.profile_id)!==String(me.id)){extra.kicked=extra.kicked||{};if(ev.until&&ev.until>Date.now()){
@@ -4582,13 +4586,13 @@ try{fi.value=''}catch(e){}
 try{fi.click()}catch(e){toast('Gallery could not be opened. Please try again.')}}
 function shrinkCommentPhoto(file){return new Promise((resolve,reject)=>{
 const done=(img,w,h)=>{try{
-let max=720,q=.8,url='';
+let max=480,q=.6,url='';
 for(let t=0;t<5;t++){const sc=Math.min(1,max/Math.max(w,h,1));
 const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*sc));c.height=Math.max(1,Math.round(h*sc));
 const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);
 url=c.toDataURL('image/jpeg',q);
-if(url.length<430000)break;max=Math.round(max*.72);q=Math.max(.5,q-.12)}
-if(!url||url.length>=490000)reject(new Error('too-big'));else resolve(url)}catch(e){reject(e)}};
+if(url.length<180000)break;max=Math.round(max*.72);q=Math.max(.5,q-.12)}
+if(!url||url.length>=240000)reject(new Error('too-big'));else resolve(url)}catch(e){reject(e)}};
 const viaImage=()=>{let obj='';try{obj=URL.createObjectURL(file)}catch(e){}
 const im=new Image();
 im.onload=()=>{done(im,im.naturalWidth||im.width,im.naturalHeight||im.height);if(obj)try{URL.revokeObjectURL(obj)}catch(e){}};
@@ -4618,7 +4622,7 @@ function updateCommentSend(){const i=document.getElementById('commentInput'),b=d
 function toggleCommentEmoji(){const s=document.getElementById('commentEmojiStrip');if(!s)return;if(!s.children.length)s.innerHTML=LIVE_EMOJIS.slice(0,24).map(e=>`<button onclick="insertCommentEmoji('${e}')" aria-label="Emoji ${e}">${e}</button>`).join('');s.classList.toggle('open')}
 function insertCommentEmoji(e){const i=document.getElementById('commentInput');if(!i)return;const a=i.selectionStart==null?i.value.length:i.selectionStart,b=i.selectionEnd==null?a:i.selectionEnd;i.value=(i.value.slice(0,a)+e+i.value.slice(b)).slice(0,300);i.focus();try{i.setSelectionRange(a+e.length,a+e.length)}catch(x){}updateCommentSend()}
 function closeCommentBar(){const bar=document.getElementById('commentBarBottom');if(bar)bar.hidden=true;const s=document.getElementById('commentEmojiStrip');if(s)s.classList.remove('open');const i=document.getElementById('commentInput');if(i){i.value='';i.blur()}clearCommentPhoto()}
-async function roomSayPhoto(img,cap){if(!room||!img)return;if(img.length>=490000)return toast('Photo is too large. Please choose a smaller photo.');const at=Date.now(),c=document.getElementById('chat');let pend=null;
+async function roomSayPhoto(img,cap){if(!room||!img)return;if(img.length>=240000)return toast('Photo is too large. Please choose a smaller photo.');const at=Date.now(),c=document.getElementById('chat');let pend=null;
 if(c){pend=document.createElement('div');pend.className='msg pending photomsg';pend.dataset.pendingPhoto=String(at);pend.innerHTML=chatPhotoHtml(me.id,me.name,extra.avatar,img,cap,true);c.appendChild(pend);while(c.children.length>80)c.firstElementChild.remove();chatScrollBottom(true)}
 if(!db){if(pend){pend.classList.remove('pending');const sd=pend.querySelector('.sending');if(sd)sd.remove()}return}
 try{const r=await db.from('messages').insert({room_id:room.id,profile_id:me.id,name:'__SH_PHOTO__',text:JSON.stringify({img,cap:cap||'',sender:me.name,at})});
@@ -5307,7 +5311,7 @@ return true}
 let invitePolling=false;
 let _invCursor=0;async function pollInvite(){if(!db||!me||invitePolling||document.hidden)return;invitePolling=true;
 try{await flushInvitePending();if(!_invCursor)_invCursor=shCursor('invite');
-const _invAsc=!!_invCursor;let _q=db.from('messages').select('id,profile_id,text').eq('name','__SH_INVITE__');if(_invCursor)_q=_q.gt('id',_invCursor);const q=await _q.order('id',{ascending:!!_invCursor}).limit(_invCursor?50:200);(q.data||[]).forEach(m=>{_invCursor=Math.max(_invCursor,Number(m.id)||0)});shSetCursor('invite',_invCursor);
+const _invAsc=!!_invCursor;let _q=db.from('messages').select('id,profile_id,text').eq('name','__SH_INVITE__');if(_invCursor)_q=_q.gt('id',_invCursor);const q=await _q.order('id',{ascending:!!_invCursor}).limit(_invCursor?50:50);(q.data||[]).forEach(m=>{_invCursor=Math.max(_invCursor,Number(m.id)||0)});shSetCursor('invite',_invCursor);
 if(q.error||!q.data){invitePolling=false;return}
 const w=inviteWallet();let changed=false;
 (_invAsc?q.data:q.data.slice().reverse()).forEach(m=>{let ev=null;try{ev=JSON.parse(m.text)}catch(e){return}
@@ -5527,7 +5531,7 @@ async function refreshRocketBanner(rid,tier,retry){
 if(!db)return;
 try{
 let target=(allRooms||[]).find(r=>String(r.id)===String(rid));
-if(!target){const q=await db.from('rooms').select('id,owner_id,name,announcement').eq('id',rid).maybeSingle();
+if(!target){const q=await db.from('rooms').select('id,owner_id,name,announcement,cover').eq('id',rid).maybeSingle();
 if(q&&q.data){target=q.data;if(!(allRooms||[]).some(r=>String(r.id)===String(rid)))allRooms.push(target)}}
 if(!target)return;
 await fetchRoomCovers([target],true);
@@ -6151,7 +6155,7 @@ queueGrant(gv.icon||'🎁',(gv.sender||'SH User')+' sent you a gift! 🎉',
 if(typeof refreshWalletUi==='function')refreshWalletUi();renderMe()}}
 return changed}
 let _contribBusy=false,_contribAt={};async function fetchRoomContrib(rid,force){if(!db||!rid||_contribBusy)return false;if(!force&&Date.now()-(_contribAt[rid]||0)<30000)return false;_contribAt[rid]=Date.now();_contribBusy=true;let changed=false;const senderIds=[];
-try{const q=await db.from('messages').select('id,room_id,profile_id,text').eq('name','__SH_GIFT__').eq('room_id',rid).order('id',{ascending:false}).limit(300);
+try{const q=await db.from('messages').select('id,room_id,profile_id,text').eq('name','__SH_GIFT__').eq('room_id',rid).order('id',{ascending:false}).limit(80);
 (q.data||[]).slice().reverse().forEach(m=>{try{const gv=JSON.parse(m.text);const sid=gv.senderId||m.profile_id;if(sid!=null)senderIds.push(sid);
 if(recordGiftEvent(gv,m))changed=true}catch(e){}})}catch(e){}
 if(senderIds.length&&typeof fetchProfiles==='function'){try{if(await fetchProfiles(senderIds,true))changed=true}catch(e){}}
@@ -8197,7 +8201,7 @@ function editProfile(){openModal(`<h3>✏️ Edit Profile</h3>
 <label>Birthday</label><input id="epBirth" type="date" value="${esc(extra.birthday)}">
 <label>Bio</label><textarea id="epBio" maxlength="160">${esc(extra.bio)}</textarea>
 <button onclick="saveProfile()">Save</button>`,{stack:true})}
-function shrinkImg(file,cb,maxPx){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const sc=Math.min(1,(maxPx||512)/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*sc));c.height=Math.max(1,Math.round(im.height*sc));c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.72))};im.onerror=()=>cb(r.result);im.src=r.result};r.readAsDataURL(file)}
+function shrinkImg(file,cb,maxPx){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const sc=Math.min(1,(maxPx||480)/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*sc));c.height=Math.max(1,Math.round(im.height*sc));c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.72))};im.onerror=()=>cb(r.result);im.src=r.result};r.readAsDataURL(file)}
 function readImg(input,key){const f=input.files[0];if(!f)return;shrinkImg(f,async url=>{extra[key]=url;saveExtra();profiles[me.id]=Object.assign({},profiles[me.id]||{},me,{avatar:extra.avatar});renderMe();if(room)renderSeats();refreshWalletUi();cacheProfile();publishMyProfile(true);toast('Photo saved — it will update everywhere');
 if(db&&key==='avatar'){try{await db.from('profiles').update({avatar:url}).eq('id',me.id)}catch(e){}}
 if(db&&key==='cover'){try{await db.from('profiles').update({cover:url}).eq('id',me.id)}catch(e){}}})}
@@ -8299,7 +8303,7 @@ fetchPrivateMessages(true).then(()=>{if(inboxOpenKey===name){pmMarkRead(name);re
 setTimeout(()=>{const i=document.getElementById('pcInput');if(i)i.focus({preventScroll:true})},80)}
 let pmFetching=false,pmLastFetch=0;
 async function fetchPrivateMessages(force){if(!db||!me||pmFetching||(!force&&Date.now()-pmLastFetch<3500))return;pmFetching=true;pmLastFetch=Date.now();let added=false;const incoming=[];
-try{if(!window._pmCursor)window._pmCursor=shCursor('pm');window._pmAsc=!!window._pmCursor;let _q=db.from('messages').select('id,text').eq('name','__SH_PM__');if(window._pmCursor)_q=_q.gt('id',window._pmCursor);const q=await _q.order('id',{ascending:!!window._pmCursor}).limit(window._pmCursor?50:200);(q.data||[]).forEach(m=>{window._pmCursor=Math.max(window._pmCursor||0,Number(m.id)||0)});shSetCursor('pm',window._pmCursor);
+try{if(!window._pmCursor)window._pmCursor=shCursor('pm');window._pmAsc=!!window._pmCursor;let _q=db.from('messages').select('id,text').eq('name','__SH_PM__');if(window._pmCursor)_q=_q.gt('id',window._pmCursor);const q=await _q.order('id',{ascending:!!window._pmCursor}).limit(window._pmCursor?50:50);(q.data||[]).forEach(m=>{window._pmCursor=Math.max(window._pmCursor||0,Number(m.id)||0)});shSetCursor('pm',window._pmCursor);
 const myDisplay=String(100000+Number(me.id||0));
 (window._pmAsc?(q.data||[]):(q.data||[]).slice().reverse()).forEach(m=>{try{const r=JSON.parse(m.text);if(!r||!r.pmId)return;
 const mine=String(r.fromDisplay)===myDisplay,toMe=String(r.toId)===myDisplay;if(!mine&&!toMe)return;
@@ -8448,7 +8452,7 @@ if(it&&it.cat==='Theme'&&room){extra.roomTheme=extra.roomTheme||{};extra.roomThe
 if(it&&(it.cat==='Vehicle'||it.cat==='Entry'||it.cat==='Frame')&&typeof showEntryAnimation==='function')showEntryAnimation(it);
 renderMe();queueGrant(g.icon||(it&&it.icon)||'🎁','Admin sent '+(g.item)+'! 🎁🎉',(g.cat||(it&&it.cat)||'Gift')+' · Added to My Items and auto-used')}}
 let _grCursor=0;async function pollGrants(){if(!db||!me||document.hidden)return;try{
-if(!_grCursor)_grCursor=shCursor('grant');const _grAsc=!!_grCursor;let _q=db.from('messages').select('id,text').eq('name','__SH_GRANT__');if(_grCursor)_q=_q.gt('id',_grCursor);const q=await _q.order('id',{ascending:_grAsc}).limit(_grCursor?30:60);(q.data||[]).forEach(m=>{_grCursor=Math.max(_grCursor,Number(m.id)||0)});shSetCursor('grant',_grCursor);
+if(!_grCursor)_grCursor=shCursor('grant');const _grAsc=!!_grCursor;let _q=db.from('messages').select('id,text').eq('name','__SH_GRANT__');if(_grCursor)_q=_q.gt('id',_grCursor);const q=await _q.order('id',{ascending:_grAsc}).limit(_grCursor?30:30);(q.data||[]).forEach(m=>{_grCursor=Math.max(_grCursor,Number(m.id)||0)});shSetCursor('grant',_grCursor);
 if(q.error||!q.data)return;
 let seen=[];try{seen=JSON.parse(localStorage.getItem('shg_seen_grants')||'[]')}catch(e){}
 const fresh=[];let latestSvip=null;
@@ -8781,7 +8785,7 @@ updateVoiceButtons();setVoiceNote()}finally{syncingPeers=false}}
 let pollingSignals=false;
 async function pollSignals(){if(!room||!me||pollingSignals)return;pollingSignals=true;try{await pollSignalsInner()}finally{pollingSignals=false}}
 async function pollSignalsInner(){if(!room||!me)return;
-let data;try{const r=await db.from('voice_signals').select('*').eq('room_id',room.id)
+let data;try{const r=await db.from('voice_signals').select('id,room_id,sender_id,receiver_id,type,payload,created_at').eq('room_id',room.id)
 .eq('receiver_id',me.id).gt('id',lastSignal).order('id').limit(120);data=r.data}catch(e){return}
 let refreshed=false;
 for(const m of data||[]){lastSignal=Math.max(lastSignal,m.id);
@@ -8914,7 +8918,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
 evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-20-home-server-fallback-retry';
+const SH_BUILD='2026-12-20-new-supabase-singapore-egress-lite';
 try{ 
 localStorage.removeItem('shg_buildcheck_at');
 let _bcLast=0,_bcBusy=false;
@@ -8986,7 +8990,7 @@ window.addEventListener('focus',()=>{if(!me)checkGoogleSession()});
 window.addEventListener('pagehide',leaveSeatOnClose);
 window.addEventListener('beforeunload',()=>{leaveSeatOnClose();if(me){try{localStorage.setItem('shg_me',JSON.stringify(me))}catch(e){}}});
 if(me){if(!db)seedLocal();showApp();loadRooms();ensureOwnRoom();startAdminSync()}
-setInterval(()=>{if(me&&!room&&!document.hidden&&navigator.onLine&&document.body.classList.contains('page-home'))loadRooms()},20000);
+setInterval(()=>{if(me&&!room&&!document.hidden&&navigator.onLine&&document.body.classList.contains('page-home'))loadRooms()},45000);
 
 let shLastHomeBack=0,shBackExiting=false;
 function shVisible(el){return !!(el&&el.style.display!=='none'&&getComputedStyle(el).display!=='none'&&getComputedStyle(el).visibility!=='hidden')}

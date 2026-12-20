@@ -62,8 +62,8 @@ button{background:#00c896;color:#fff;border:0;font-weight:700;cursor:pointer}but
 <div id="toast"></div>
 <script>
 // ===== SH-Group separate Admin app: controls client via Supabase config =====
-const SUPABASE_URL = "https://wnruelckvdcwhreykmio.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_YXKlX3xSXK4fW3yMUilBuw_2jeF4ohE"; // publishable key, secret na
+const SUPABASE_URL = "https://idqcmrqgezxqrownnpmb.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_WT7BscDNvsEcXGAfeokuIQ_yUHsUpTw"; // publishable key, secret na
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let me = {id:null,name:'Owner',coins:0};
 const DEF={events:null,announcement:'',gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},loginConnect:{},turnCfg:{},maintenance:false,maintenanceMsg:'App maintenance cholche, pore try koro.',updateNotice:'',coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:30,rocketBanner:true,adminLog:[],adminSync:'local',apiKey:'',configVersion:1,rechargeRequests:[]};
@@ -107,7 +107,7 @@ const ROCKET_TIERS=[3000000,6000000,9000000,15000000,22000000];
 function rocketTiers(){const t=(extra.rocketTiers||[]).map(Number).filter(x=>x>0);return t.length?t:ROCKET_TIERS}
 let allRooms=[],roomHosts={},roomCounts={};
 async function loadRooms(){allRooms=[];roomHosts={};roomCounts={};
- try{const q=await db.from('rooms').select('*').order('id');allRooms=q.data||[]}catch(e){}
+ try{const q=await db.from('rooms').select('id,owner_id,name,announcement,cover,created_at').order('id');allRooms=q.data||[]}catch(e){}
  try{const p=await db.from('profiles').select('id,name');(p.data||[]).forEach(u=>roomHosts[u.id]=u.name)}catch(e){}
  try{const st=await db.from('seats').select('room_id');(st.data||[]).forEach(x=>roomCounts[x.room_id]=(roomCounts[x.room_id]||0)+1)}catch(e){}
  return allRooms}
