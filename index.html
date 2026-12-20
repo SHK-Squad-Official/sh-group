@@ -1452,6 +1452,35 @@ body.page-home:not(.login-mode) main{padding:10px 10px 86px}
 #nav-me span:after{content:"";position:absolute;top:1px;right:-5px;width:9px;height:9px;border-radius:50%;background:#ff1744;border:1.5px solid #fff}
 @media(max-width:380px){#homeShortcuts .short b{font-size:13.5px}.famAv{width:80px}.cpAv .sa{width:42px;height:42px}}
 
+
+/* ===== Home Mine screenshot layout ===== */
+#mineBox{padding-top:2px}
+.mineOwn{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:8px 12px 8px 8px;margin:2px 0 6px;box-shadow:0 4px 16px #063b2e14;cursor:pointer;min-height:102px}
+.mineCoverWrap{flex:0 0 auto;padding:3px;border-radius:16px;background:linear-gradient(145deg,#ffe082,#d4af37 30%,#a87b00 55%,#f5d76e 80%,#8e6b00);box-shadow:0 3px 10px #b8860b33}
+.mineOwn .mineCoverWrap{padding:0;background:none;box-shadow:none;border-radius:14px}
+.mineCover{width:88px;height:88px;border-radius:13px;background:linear-gradient(150deg,#2fe3b8,#0b8f73);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font-size:36px;color:#fff;overflow:hidden}
+.mineOwn .mineCover{width:86px;height:86px;border-radius:14px}
+.mineInfo{flex:1;min-width:0}
+.mineName{font-size:17px;font-weight:600;color:#263238;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
+.mineMeta{display:flex;align-items:center;gap:7px;margin-top:7px;min-height:22px}
+.bdFlag{width:26px;height:17px;border-radius:2px;background:#006a4e;position:relative;flex:0 0 auto;box-shadow:0 1px 3px #0003}
+.bdFlag:after{content:"";position:absolute;left:8px;top:3.5px;width:10px;height:10px;border-radius:50%;background:#f42a41}
+.mineOwnerAv{width:22px;height:22px;border-radius:50%;background:linear-gradient(150deg,#2fe3b8,#0b8f73);background-size:cover;background-position:center;color:#fff;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.mineCount{margin-left:auto;color:#263238;font-size:14px;font-weight:700;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.mineCount svg{width:16px;height:12px}
+.mineAnn{margin-top:7px;color:#8a9a94;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mineTabs{display:flex;gap:24px;padding:8px 8px 2px;overflow-x:auto;scrollbar-width:none}
+.mineTabs::-webkit-scrollbar{display:none}
+.mineTabs button{margin:0;background:transparent;color:#5f6f6a;font-size:16.5px;font-weight:700;padding:6px 2px 11px;position:relative;white-space:nowrap;border-radius:0;width:auto}
+.mineTabs button.on{color:#00b894}
+.mineTabs button.on:after{content:"";position:absolute;left:50%;bottom:3px;transform:translateX(-50%);width:22px;height:4px;border-radius:99px;background:#00c896}
+.mineRow{display:flex;gap:13px;align-items:center;border-radius:16px;padding:8px 12px 8px 8px;margin:10px 0;box-shadow:0 3px 12px #063b2e10;cursor:pointer;min-height:104px}
+.mineRow .mineAnn{margin-top:9px}
+.mineEmpty{background:#fff;border-radius:16px;padding:22px 14px;margin:10px 0;color:#789;text-align:center}
+.mineUserBtns{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
+.mineUserBtns button{margin:0;width:auto;padding:7px 13px;border-radius:99px;font-size:13px}
+@media(max-width:380px){.mineCover{width:76px;height:76px}.mineOwn .mineCover{width:74px;height:74px}.mineTabs{gap:15px}.mineTabs button{font-size:15px}.mineName{font-size:15.5px}}
+
 /* ===== Home Mine/Popular press-and-drag swipe ===== */
 #page-home,#homeHeader{touch-action:pan-y}
 #page-home{will-change:transform;cursor:grab}
@@ -2615,19 +2644,22 @@ function renderMe(){if(!me)return;syncMySvip(false);
   [ic.store,'Store','›','openStore()'],
   [ic.items,'My Items','›','openMyItems()']
  ].map(m=>`<div class="menurow" onclick="${m[3]}"><div class="ic">${m[0]}</div>${m[1]}<em>${m[2]}</em></div>`).join('');
- document.getElementById('mineBox').innerHTML=`<div class="card room" onclick="enterOwnRoom()"><div class="roomcover" ${ownRoom&&roomCoverOf(ownRoom)?`style="background-image:url(${roomCoverOf(ownRoom)});background-size:cover;background-position:center"`:''}><span class="party">🧑‍🎤👩‍🎤🕺👩‍🎧</span><span class="livebadge">● LIVE</span><span class="badge" style="position:absolute;left:8px;top:8px">My room</span></div><div class="roombody"><b>🇧🇩 ${esc(ownRoom?ownRoom.name:me.name+"'s Room")}</b><div class="muted">Room ID: ${ownRoom?roomDisplayId(ownRoom):'—'} · Permanent</div><div>${esc(ownRoom?ownRoom.announcement:'')}</div></div></div>
- <div class="tabs"><button class="on" onclick="homeList('recent',this)">Recent</button><button onclick="homeList('followedRooms',this)">Followed Rooms</button><button onclick="homeList('followedUsers',this)">Followed Users</button></div><div id="mineList"></div>`;
+ document.getElementById('mineBox').innerHTML=mineRoomRow(ownRoom||{id:0,owner_id:me.id,name:me.name,announcement:"Welcome to my room, let's chat together!"},true)+
+ `<div class="mineTabs"><button class="on" onclick="homeList('recent',this)">Recent</button><button onclick="homeList('followedRooms',this)">Followed Rooms</button><button onclick="homeList('followedUsers',this)">Followed Users</button></div><div id="mineList"></div>`;
  homeList('recent');
 }
 async function copyText(t){t=String(t);let ok=false;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);ok=true}}catch(e){}
  if(!ok){try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.left='-9999px';ta.style.top='0';document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,t.length);ok=document.execCommand('copy');ta.remove()}catch(e){}}
  toast(ok?('Copied: '+t+' — now press Ctrl+V / Paste'):('Copy failed, select the ID and press Ctrl+C: '+t));return ok}
+function mineBars(){return '<svg viewBox="0 0 16 12" fill="#12cfa5"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="4.5" width="3" height="7.5" rx="1"/><rect x="9" y="2" width="3" height="10" rx="1"/><rect x="13" y="0" width="3" height="12" rx="1" opacity=".45"/></svg>'}
+function mineRoomRow(r,own){const cv=roomCoverOf(r)||avatarOf(r.owner_id,profiles[r.owner_id])||(own?extra.avatar:'');const tints=['#fff7e8','#f3eaff','#ffffff','#e8fff6','#ffeef5','#eaf4ff'];const cnt=Math.max(roomCounts[r.id]||0,(room&&String(room.id)===String(r.id))?seats.length:0);const oav=avatarOf(r.owner_id,profiles[r.owner_id])||(own?extra.avatar:'');const oname=(profiles[r.owner_id]&&profiles[r.owner_id].name)||roomHosts[r.owner_id]||r.name||'S';
+ return `<div class="${own?'mineOwn':'mineRow'}" ${own?'':`style="background:${tints[Math.abs(Number(r.id)||0)%tints.length]}"`} onclick="${own?'enterOwnRoom()':`enterRoom(${r.id})`}"><div class="mineCoverWrap"><div class="mineCover" ${cv?`style="background-image:url(${cv})"`:''}>${cv?'':'🎙️'}</div></div><div class="mineInfo"><div class="mineName">${svipName(r.name||'SH Room',r.owner_id)}${extra.roomPass[r.id]?' 🔒':''}</div><div class="mineMeta"><span class="bdFlag"></span>${own?`<span class="mineOwnerAv" ${oav?`style="background-image:url(${oav})"`:''}>${oav?'':esc(String(oname)[0].toUpperCase())}</span>`:''}<span class="mineCount">${mineBars()}${cnt}</span></div><div class="mineAnn">${esc(r.announcement||"Welcome to my room, let's chat together!")}</div></div></div>`}
 function homeList(kind,btn){if(btn){btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on'));btn.classList.add('on')}
  const el=document.getElementById('mineList');if(!el)return;
- if(kind==='followedUsers'){ensureFollowExtra();const ids=extra.followingIds.slice();el.innerHTML=ids.length?ids.map(id=>{const n=(profiles[id]&&profiles[id].name)||extra.followNames[id]||('ID '+(100000+Number(id)));return `<div class="listrow">${avatarHtml(n,avatarOf(id,profiles[id]))}<div class="grow"><b>${esc(n)}</b><div class="muted">ID: ${100000+Number(id)}</div></div><button onclick="openUserProfile(${id})">Profile</button><button onclick="privateChat('${esc(n)} (ID ${100000+Number(id)})')">Chat</button></div>`}).join(''):'<div class="card muted">No followed users yet. Follow someone from their profile.</div>';if(ids.length)fetchProfiles(ids).then(ch=>{if(ch)homeList('followedUsers')});return}
- const list=kind==='recent'?allRooms.slice(0,5):allRooms.filter(r=>extra.following.includes('room:'+r.id));
- el.innerHTML=list.length?list.map(r=>roomRow(r)).join(''):'<div class="card muted">Nothing here yet.</div>'}
-function roomRow(r){const cv=roomCoverOf(r);return `<div class="listrow" onclick="enterRoom(${r.id})"><div class="avatar" ${cv?`style="background-image:url(${cv})"`:''}>${cv?'':'🎙️'}</div><div class="grow"><b>🇧🇩 ${esc(r.name)}</b><div class="muted">ID: ${roomDisplayId(r)} · ${esc(r.announcement||'')}</div></div><span>›</span></div>`}
+ if(kind==='followedUsers'){ensureFollowExtra();const ids=extra.followingIds.slice();const tints=['#fff7e8','#f3eaff','#ffffff','#e8fff6','#ffeef5','#eaf4ff'];el.innerHTML=ids.length?ids.map((id,i)=>{const n=(profiles[id]&&profiles[id].name)||extra.followNames[id]||('ID '+(100000+Number(id)));const av=avatarOf(id,profiles[id]);return `<div class="mineRow" style="background:${tints[i%tints.length]}" onclick="openUserProfile(${id})"><div class="mineCoverWrap"><div class="mineCover" ${av?`style="background-image:url(${av})"`:''}>${av?'':esc(String(n)[0].toUpperCase())}</div></div><div class="mineInfo"><div class="mineName">${svipName(n,id)}</div><div class="mineMeta"><span class="bdFlag"></span></div><div class="mineAnn">ID: ${100000+Number(id)}</div></div><div class="mineUserBtns"><button onclick="event.stopPropagation();openUserProfile(${id})">Profile</button><button class="alt" onclick="event.stopPropagation();privateChat('${esc(n)} (ID ${100000+Number(id)})')">Chat</button></div></div>`}).join(''):'<div class="mineEmpty">No followed users yet. Follow someone from their profile.</div>';if(ids.length)fetchProfiles(ids).then(ch=>{if(ch)homeList('followedUsers')});return}
+ const list=kind==='recent'?allRooms.filter(r=>!ownRoom||String(r.id)!==String(ownRoom.id)).slice(0,30):allRooms.filter(r=>extra.following.includes('room:'+r.id));
+ el.innerHTML=list.length?list.map(r=>mineRoomRow(r,false)).join(''):'<div class="mineEmpty">Nothing here yet.</div>'}
+function roomRow(r){return mineRoomRow(r,false)}
 function showPage(p){['home','message','me'].forEach(x=>{document.getElementById('page-'+x).style.display=x===p?'block':'none';document.getElementById('nav-'+x).classList.toggle('on',x===p);document.body.classList.toggle('page-'+x,x===p)});const homeHeader=document.getElementById('homeHeader');if(homeHeader)homeHeader.style.display=p==='home'?'':'none';window.scrollTo(0,0);if(p==='message'){if(typeof closeInboxThread==='function')closeInboxThread(true);renderMsgMenu()}}
 function setHomeTab(t){const hm=document.getElementById('headMine'),hp=document.getElementById('headPopular');if(hm)hm.classList.toggle('on',t==='mine');if(hp)hp.classList.toggle('on',t==='popular');
  document.getElementById('mineBox').style.display=t==='mine'?'block':'none';document.getElementById('popularBox').style.display=t==='popular'?'block':'none';const hs=document.getElementById('homeShortcuts');if(hs)hs.style.display=t==='popular'?'grid':'none'}
@@ -5764,7 +5796,7 @@ setInterval(()=>{if(document.hidden)return;const ev=eventList().filter(e=>e.live
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},4000);
-const SH_BUILD='2026-12-20-remove-get-coins';
+const SH_BUILD='2026-12-20-mine-screenshot-layout';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
