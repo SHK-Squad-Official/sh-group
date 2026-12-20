@@ -1,7 +1,7 @@
 {
  "name": "SH-Group Voice Chat Rooms",
  "short_name": "SH-Group",
- "description": "SH-Group Voice Chat Rooms — Devoloper By Shakib",
+ "description": "SH-Group Voice Chat Rooms — free live voice party chat app. Room khule bondhuder sathe voice chat, gift, games ar family. Devoloper By Shakib.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
@@ -21,5 +21,11 @@
    "type": "image/png",
    "purpose": "any maskable"
   }
+ ],
+ "id": "./",
+ "lang": "bn",
+ "categories": [
+  "social",
+  "entertainment"
  ]
 }
