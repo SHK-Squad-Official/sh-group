@@ -3291,6 +3291,52 @@ html.sh-smooth .loginSparkles i:nth-child(n+6){display:none!important}
 @media(prefers-reduced-motion:reduce){.loginSparkles,.loginLightSweep{display:none!important}body.login-mode .loginSlide{animation:none!important;opacity:0}body.login-mode .loginSlide.s1{opacity:1}}
 body:not(.login-mode) .loginSparkles,body:not(.login-mode) .loginLightSweep{display:none!important}
 </style>
+<style id="sh265">
+.sheet:has(.payPage){padding:0!important;border-radius:20px;overflow:hidden;max-height:97dvh}
+.payPage{--pay:#e2136e;--pay2:#c40e5c;text-align:left;color:#1c1c22;background:#f4f5f7;font-size:14px}
+.payPage.nagad{--pay:#ee4023;--pay2:#d81f26}
+.payTop{display:flex;align-items:center;gap:10px;background:#fff;padding:13px 14px;border-bottom:1px solid #eceef1}
+.payTop button{width:34px;height:34px;margin:0;padding:0;border:0;border-radius:50%;background:#f1f2f5;color:#222;font-size:24px;line-height:1;box-shadow:none}
+.payTop b{flex:1;text-align:center;font-size:16.5px;letter-spacing:.2px}
+.payTop span{width:34px}
+.payBrand{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;padding:14px 16px 12px}
+.payLang{display:flex;border:1.5px solid var(--pay);border-radius:7px;overflow:hidden;font-size:12px;font-weight:900}
+.payLang i{font-style:normal;padding:4px 8px;color:var(--pay);background:#fff}
+.payLang i.on{background:var(--pay);color:#fff}
+.payLogo{font-size:31px;font-weight:1000;letter-spacing:-1.5px;color:#222}
+.payLogo em{font-style:normal;color:var(--pay)}
+.payLogo small{display:block;font-size:9.5px;letter-spacing:2.5px;color:#8a8f98;text-align:center;font-weight:900}
+.paySafe{color:var(--pay);font-size:12px;font-weight:1000;white-space:nowrap}
+.payOrder{display:flex;align-items:center;gap:12px;background:#fff;border-top:1px solid #eceef1;padding:13px 16px}
+.payOrder .cart{width:42px;height:42px;border-radius:50%;border:1.5px solid #e4e6ea;display:grid;place-items:center;font-size:19px;background:#fafbfc}
+.payOrder .oi{flex:1;min-width:0}
+.payOrder .oi b{font-size:15.5px}
+.payOrder .oi small{display:block;color:#7c828c;margin-top:2px;font-size:12px;word-break:break-all}
+.payOrder .amt{text-align:right}
+.payOrder .amt b{font-size:21px;white-space:nowrap}
+.payOrder .amt small{display:block;color:#b26a00;font-weight:900;margin-top:2px;white-space:nowrap}
+.payBody{background:linear-gradient(165deg,var(--pay),var(--pay2));color:#fff;padding:22px 18px 18px;text-align:center}
+.payBody h3{margin:0 0 4px;color:#fff;font-size:19px}
+.payBody .sub{opacity:.92;font-size:12.5px;line-height:1.45}
+.payNum{margin:14px auto 4px;background:#ffffff22;border:1.5px dashed #ffffff88;border-radius:14px;padding:11px 10px;max-width:340px}
+.payNum small{display:block;opacity:.9;font-weight:800;letter-spacing:.4px}
+.payNum b{display:block;font-size:27px;letter-spacing:1.5px;margin:3px 0 8px;word-break:break-all}
+.payNum button{margin:0;width:auto;padding:8px 18px;border:0;border-radius:99px;background:#fff;color:var(--pay2);font-weight:1000;box-shadow:0 4px 14px #0003}
+.payBody label{display:block;text-align:left;font-weight:900;font-size:13px;margin:15px 2px 6px}
+.payBody input{width:100%;box-sizing:border-box;margin:0;padding:14px 13px;border:0;border-radius:9px;background:#fff;color:#222;font-size:16px;text-align:center;box-shadow:inset 0 0 0 1px #0001}
+.payBody input:focus{outline:3px solid #ffffff66}
+.payPrev{margin-top:7px;font-size:12.5px;font-weight:800;opacity:.95}
+.payTerms{margin:13px 2px 0;font-size:12.5px;opacity:.95}
+.payTerms u{text-underline-offset:2px}
+.payPin{margin:13px 0 0;background:#0000002b;border:1px solid #ffffff55;border-radius:11px;padding:10px 12px;font-size:12.5px;line-height:1.5;font-weight:800}
+.payBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#fff;padding:14px 14px 16px}
+.payBtns button{margin:0;padding:14px 8px;border:0;border-radius:9px;font-size:15px;font-weight:1000;box-shadow:none}
+.payBtns .cancel{background:#eef0f2;color:#555}
+.payBtns .confirm{background:linear-gradient(120deg,var(--pay),var(--pay2));color:#fff;box-shadow:0 7px 18px #e2136e44}
+.payBtns .confirm:disabled{opacity:.45;box-shadow:none}
+.payFoot{background:#fff;text-align:center;color:#8a8f98;font-size:11.5px;padding:0 14px 14px;line-height:1.5}
+@media(max-width:380px){.payLogo{font-size:26px}.payOrder .amt b{font-size:18px}.payNum b{font-size:23px}}
+</style>
 </head><body class="login-mode page-home">
 <noscript><div style="max-width:560px;margin:40px auto;padding:20px;font-family:system-ui,sans-serif;text-align:center"><h1>SH-Group Voice Chat Rooms</h1><p>Free live voice party chat app — create your own room, voice chat with friends, send gifts, play games and build a family.</p><p>Please turn on JavaScript to run the app. Devoloper By Shakib.</p></div></noscript>
 
@@ -7912,21 +7958,27 @@ openModal(`<h3>Checkout</h3><p><b>🪙 ${fmt(coins)} coins · ৳${fmt(bdt)}</b>
 <button onclick="confirmPay(${coins},${bdt})">Confirm</button><button class="alt" onclick="openWallet()">Cancel</button>`)}
 function payNumber(method){const pn=extra.payNumbers||{},ps=extra.paySettings||{};return String(pn[method]||ps[method]||ps[method+'Number']||'').trim()}
 let manualState=null;
-function refreshPayUi(){const sheet=document.getElementById('sheet');if(!sheet||!manualState||!sheet.innerHTML.includes('Manual Recharge'))return;const keep={};['payAmount','paySender','payTrx'].forEach(id=>{const e=document.getElementById(id);if(e)keep[id]=e.value});manualCheckout(manualState.method,manualState.coins,manualState.bdt,true);Object.keys(keep).forEach(id=>{const e=document.getElementById(id);if(e&&keep[id])e.value=keep[id]})}
-function manualCheckout(method,coins,bdt,skipPoll){manualState={method,coins,bdt};if(!skipPoll&&typeof pollAdminConfig==='function')pollAdminConfig().then(c=>{if(c)refreshPayUi()}).catch(()=>{});const num=payNumber(method),label=method==='bkash'?'💗 bKash':'🧡 Nagad',accName=String((extra.payNumbers||{})[method+'Name']||'').trim();
-openModal(`<h3>${label} Manual Recharge</h3>
-<div class="card" style="text-align:center;background:${method==='bkash'?'#ffe3ef':'#fff0e0'}">
-<div class="muted"><b>Send Money</b> to this number</div>
-${num?`<h2 style="letter-spacing:1px;margin:8px 0">${esc(num)}</h2>${accName?`<div class="muted">${esc(accName)}</div>`:''}<button class="alt" onclick="copyText('${esc(num)}')">📋 Number Copy</button>`:'<p><b>Admin has not added a number yet.</b><br>It will show here when Admin adds a number.</p>'}
-</div>
-<p><b>Package: 🪙 ${Math.floor(coins)} coins · ${Number(bdt).toFixed(1)} BDT</b></p>
-<label>How much did you send (BDT)</label><input id="payAmount" type="number" value="${bdt}" min="1" oninput="document.getElementById('payCoinPrev').textContent='🪙 '+fmt(Math.floor((Number(this.value)||0)*(extra.coinRate||1000)))+' coins (after Admin approval)'">
-<div id="payCoinPrev" class="muted">🪙 ${fmt(coins)} coins (after Admin approval)</div>
-<label>Number you sent from</label><input id="paySender" placeholder="01XXXXXXXXX" inputmode="tel" maxlength="14">
+function refreshPayUi(){const sheet=document.getElementById('sheet');if(!sheet||!manualState||!sheet.innerHTML.includes('payPage'))return;const keep={};['payAmount','paySender','payTrx'].forEach(id=>{const e=document.getElementById(id);if(e)keep[id]=e.value});manualCheckout(manualState.method,manualState.coins,manualState.bdt,true);Object.keys(keep).forEach(id=>{const e=document.getElementById(id);if(e&&keep[id])e.value=keep[id]})}
+function manualInvoice(method){return (method==='bkash'?'BK':'NG')+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,7).toUpperCase()}
+function manualCheckout(method,coins,bdt,skipPoll){const keepInv=(manualState&&manualState.method===method&&manualState.invoice)?manualState.invoice:manualInvoice(method);manualState={method,coins,bdt,invoice:keepInv};if(!skipPoll&&typeof pollAdminConfig==='function')pollAdminConfig().then(c=>{if(c)refreshPayUi()}).catch(()=>{});const num=payNumber(method),isBk=method==='bkash',label=isBk?'bKash':'Nagad',accName=String((extra.payNumbers||{})[method+'Name']||'').trim();
+openModal(`<div class="payPage ${isBk?'bkash':'nagad'}">
+<div class="payTop"><button onclick="openWallet('coins',true)" aria-label="Back">‹</button><b>SH-Group</b><span></span></div>
+<div class="payBrand"><span class="payLang"><i>বাং</i><i class="on">Eng</i></span><span class="payLogo">${isBk?'<em>b</em>Kash':'<em>Na</em>gad'}<small>MANUAL RECHARGE</small></span><span class="paySafe">🔒 Safe</span></div>
+<div class="payOrder"><span class="cart">🛒</span><span class="oi"><b>SH-Group Coins</b><small>Invoice: ${esc(keepInv)}</small></span><span class="amt"><b>৳ ${fmtFull(bdt)}</b><small>🪙 ${fmtFull(coins)} coins</small></span></div>
+<div class="payBody">
+<h3>Send Money to this ${label} number</h3>
+<div class="sub">Open your own ${label} app, choose <b>Send Money</b>, and send the amount to the number below. Then enter your sender number and TrxID here.</div>
+${num?`<div class="payNum"><small>${label} NUMBER${accName?' · '+esc(accName):''}</small><b>${esc(num)}</b><button onclick="copyText('${esc(num)}')">📋 Copy Number</button></div>`:'<div class="payNum"><b style="font-size:16px;letter-spacing:0">Admin has not added a number yet</b><small>It will show here when Admin adds a number.</small></div>'}
+<label>Amount you sent (BDT)</label><input id="payAmount" type="number" value="${bdt}" min="1" inputmode="numeric" oninput="document.getElementById('payCoinPrev').textContent='🪙 '+fmtFull(Math.floor((Number(this.value)||0)*(extra.coinRate||1000)))+' coins after Admin approval'">
+<div id="payCoinPrev" class="payPrev">🪙 ${fmtFull(coins)} coins after Admin approval</div>
+<label>Your ${label} number (sent from)</label><input id="paySender" placeholder="e.g. 01XXXXXXXXX" inputmode="tel" maxlength="14">
 <label>Transaction ID (TrxID)</label><input id="payTrx" placeholder="e.g. 9HX7K2M4P1" autocapitalize="characters">
-<p class="muted">After sending money, you will get a TrxID by SMS/app. Enter it here. Admin checks the payment and approves, then coins are added automatically. Never share your PIN/OTP with anyone.</p>
-<button ${num?'':'disabled style="opacity:.5"'} onclick="submitManualRecharge('${method}')">✅ Submit TrxID</button>
-<button class="alt" onclick="rechargeMethod('${method}')">← Package</button><button class="alt" onclick="openWallet()">Wallet</button>`)}
+<p class="payTerms">Confirm, and proceed <u>terms &amp; conditions</u></p>
+<div class="payPin">🔐 We will <b>never</b> ask for your ${label} PIN or OTP. Do not enter your PIN here or share it with anyone. Coins are added only after Admin checks your TrxID and approves.</div>
+</div>
+<div class="payBtns"><button class="cancel" onclick="openWallet('coins',true)">Cancel</button><button class="confirm" ${num?'':'disabled'} onclick="submitManualRecharge('${method}')">Confirm</button></div>
+<div class="payFoot">Manual Recharge · Invoice ${esc(keepInv)}<br>Keep your TrxID safe until coins arrive.</div>
+</div>`)}
 let rechargeAll=[],rechargeFetching=false,rechargeLastFetch=0;
 function rechargeKey(r){return String(r.method||'')+':'+String(r.trx||'').trim().toUpperCase()}
 async function rechargeRoomId(){if(ownRoom&&ownRoom.id)return ownRoom.id;
@@ -7962,7 +8014,7 @@ if(sender.length<11)return toast('Enter the correct sender number');
 if(trx.length<6)return toast('Enter a valid TrxID');
 await refreshRechargeRequests(true);
 if(rechargeAll.some(r=>rechargeKey(r)===method+':'+trx))return toast('This TrxID was already submitted');
-const req={reqId:'rq'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),method,amount,coins:amount*(extra.coinRate||1000),sender,trx,userId:me.id,userName:me.name,status:'pending',at:Date.now()};
+const req={reqId:'rq'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),invoice:(manualState&&manualState.invoice)||'',method,amount,coins:amount*(extra.coinRate||1000),sender,trx,userId:me.id,userName:me.name,status:'pending',at:Date.now()};
 const sent=await insertRechargeEvent(req);
 extra.rechargeRequests=[req,...(extra.rechargeRequests||[])].slice(0,100);saveExtra();
 openWallet('coins');toast(sent?'✅ Request sent. Coins will be added after Admin approval.':'Request saved, Admin will see it when you are online.')}
@@ -9563,7 +9615,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
 evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-21-login-no-dev-text';
+const SH_BUILD='2026-12-21-wallet-manual-checkout-premium';
 /* Permanent quota safeguard: throttled self-cleanup (once/day/phone, background, silent).
    Deletes only transient rows; profiles/rooms/coins/family/follow/invite/admin config never touched. */
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
