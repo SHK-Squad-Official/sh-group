@@ -1129,14 +1129,8 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 .profActions{display:flex;gap:10px;margin-top:20px}.profActions button{margin:0;border-radius:99px;padding:12px}
 @media(max-height:700px){.profCover{min-height:392px;padding-bottom:16px}.profHead{margin-top:20px}.profHead .avatar{width:74px;height:74px}.profMedal{flex-basis:42px;height:47px}.profStats{margin-top:13px}}
 
-#roomFloat{display:none;position:fixed;right:14px;bottom:92px;z-index:35;align-items:center;gap:9px;max-width:min(78vw,320px);padding:9px 11px 9px 10px;border:2px solid #ffffffcc;border-radius:999px;background:linear-gradient(135deg,#00a884,#0077b6);color:#fff;box-shadow:0 10px 28px #0007;cursor:pointer;user-select:none}
-#roomFloat .rfIcon{flex:0 0 auto;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#ffffff2b;font-size:22px;box-shadow:inset 0 0 0 2px #ffffff55}
-#roomFloat .rfText{min-width:0;line-height:1.15;text-align:left}
-#roomFloat .rfText b{display:block;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
-#roomFloat .rfText small{display:block;font-size:11px;font-weight:800;opacity:.95}
-#roomFloat .rfLive{color:#b8ffd9}
-#roomFloat button{flex:0 0 auto;width:38px;height:38px;margin:0;padding:0;border-radius:50%;background:#ffffff;color:#00775f;font-size:18px;box-shadow:0 3px 10px #0004}
-#roomFloat button.rfExit{background:#ff4757;color:#fff}
+#roomFloat{display:none;position:fixed;right:max(16px,calc(50vw - 199px));bottom:90px;z-index:35;width:54px;height:54px;border-radius:50%;border:3px solid #00d9a5;background:linear-gradient(145deg,#00c896,#123a5c);background-size:cover;background-position:center;color:#fff;font-size:24px;align-items:center;justify-content:center;box-shadow:0 8px 22px #0008,0 0 0 3px #ffffffcc;cursor:pointer;user-select:none;animation:rfPulse 1.8s ease-in-out infinite}
+@keyframes rfPulse{0%,100%{box-shadow:0 8px 22px #0008,0 0 0 3px #ffffffcc,0 0 0 5px #00d9a555}50%{box-shadow:0 8px 22px #0008,0 0 0 3px #ffffffcc,0 0 0 9px #00d9a522}}
 /* ===== Crash Rocket (screenshot style) ===== */
 .modal:has(.crashBg){padding:6px}.sheet:has(.crashBg){max-width:430px;max-height:98dvh}
 .sheet:has(.crashBg)>button.alt:last-child{display:none}
@@ -1967,7 +1961,7 @@ html:has(#roomView[style*="display: block"]),body:has(#roomView[style*="display:
 <div id="restoringLogin" aria-live="polite"><div class="box"><div class="spin">🎙️</div><b>আগের Gmail দিয়ে ঢুকছো…</b><p>একটু অপেক্ষা করো, তোমার আগের ID আর profile ফিরিয়ে আনা হচ্ছে।</p></div></div>
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet" id="sheet"></div></div>
 <div id="effect" onclick="this.style.display='none'"></div>
-<div id="roomFloat" role="button" aria-label="Room-e fire jao" onclick="returnRoom()"><div class="rfIcon" id="roomFloatIcon">🎙️</div><div class="rfText"><b id="roomFloatName">Room</b><small><span class="rfLive">● LIVE</span> · <span id="roomFloatState">Voice cholche · Tap kore room-e jao</span></small></div><button type="button" id="roomFloatMute" title="Mic mute/unmute" onclick="event.stopPropagation();toggleMute()">🎙️</button><button type="button" class="rfExit" title="Exit room" onclick="event.stopPropagation();confirmLeave()">⏻</button></div>
+<div id="roomFloat" role="button" aria-label="Room-e fire jao" title="Room-e fire jao" onclick="returnRoom()">🎙️</div>
 <div id="audios"></div>
 <script>
 // ===== CONFIG: Publishable key ekhane bosao (secret key na) =====
@@ -2816,8 +2810,8 @@ function emojiPicker(){openModal('<h3>😊 Live Emoji</h3><p class="muted">Emoji
 function shareRoom(){const t='SH-Group Room: '+room.name+'\nRoom ID: '+(roomDisplayId(room))+'\n'+location.href;
  if(navigator.share)navigator.share({title:'SH-Group',text:t,url:location.href}).catch(()=>{});
  else{copyText(t)}}
-function confirmLeave(){openModal('<h3>Room theke ber hoba?</h3><p class="muted">Keep চাপলে homepage-এ যাবা, কিন্তু room-এর ভিতরেই থাকবা — voice শোনা আর কথা বলা চলতে থাকবে। Floating button চাপলেই room-এ ফিরতে পারবা।</p><div class="row"><button class="danger" onclick="closeModal();leaveRoom()">Exit</button><button class="alt" onclick="closeModal();keepRoom(\'home\')">Keep · Homepage</button></div>')}
-function updateRoomFloat(){const f=document.getElementById('roomFloat');if(!f)return;const show=!!(room&&roomMinimized&&me);f.style.display=show?'flex':'none';if(!show)return;document.getElementById('roomFloatName').textContent=room.name||'Room';document.getElementById('roomFloatIcon').textContent=muted?'🔇':'🎙️';document.getElementById('roomFloatMute').textContent=muted?'🔇':'🎙️';document.getElementById('roomFloatState').textContent=muted?'Mic mute · Voice shunchho · Tap kore room-e jao':'Voice cholche · Tap kore room-e jao'}
+function confirmLeave(){openModal('<h3>Room theke ber hoba?</h3><p class="muted">Keep চাপলে homepage-এ যাবা, কিন্তু room-এর ভিতরেই থাকবা — voice শোনা আর কথা বলা চলতে থাকবে। নিচের room logo-তে চাপলেই room-এ ফিরতে পারবা।</p><div class="row"><button class="danger" onclick="closeModal();leaveRoom()">Exit</button><button class="alt" onclick="closeModal();keepRoom(\'home\')">Keep · Homepage</button></div>')}
+function updateRoomFloat(){const f=document.getElementById('roomFloat');if(!f)return;const show=!!(room&&roomMinimized&&me);f.style.display=show?'flex':'none';if(!show)return;const logo=(typeof roomCoverOf==='function'?roomCoverOf(room):'')||((typeof profiles!=='undefined'&&profiles[room.owner_id])?profiles[room.owner_id].avatar:'')||'';f.style.backgroundImage=logo?`url(${logo})`:'';f.textContent=logo?'':'🎙️';f.title=(room.name||'Room')+' — tap kore room-e jao'}
 function keepRoom(page){if(!room){showPage(page||'home');return}roomMinimized=true;document.getElementById('roomView').style.display='none';showPage(page||'home');updateRoomFloat();ensureAudioCtx();playAllRemote()}
 function returnRoom(){if(!room)return;roomMinimized=false;updateRoomFloat();document.getElementById('roomView').style.display='block';ensureAudioCtx();playAllRemote();refreshSeats();loadChat();pollSignals();syncPeers()}
 function leaveSeatOnClose(){if(!db||!room||!me||!mySeat)return;const seatId=mySeat.id,profileId=me.id;wantSeatNo=null;
@@ -5589,7 +5583,7 @@ setInterval(()=>{const ev=eventList().filter(e=>e.live!==false);if(!ev.length)re
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},4000);
-const SH_BUILD='2026-12-20-room-comment-visible-scroll';
+const SH_BUILD='2026-12-20-keep-live-small-logo';
 try{const _qs=new URLSearchParams(location.search);
  if(!_qs.has('code')&&!location.hash.includes('access_token')){
   // GitHub Pages 10 minute cache rakhe: app bondho kore khulleo purono
