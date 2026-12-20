@@ -34,7 +34,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://wnruelckvdcwhreykmio.supabase.co" crossorigin><link rel="dns-prefetch" href="https://cdn.jsdelivr.net"><link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.min.js"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.min.js"></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://wnruelckvdcwhreykmio.supabase.co" crossorigin><link rel="dns-prefetch" href="https://cdn.jsdelivr.net"><link rel="preconnect" href="https://accounts.google.com" crossorigin><link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.min.js"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.min.js"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(180deg,#b8f7e3,#eafff6 260px,#f7fffc);color:#123;padding-bottom:78px}
 header{background:linear-gradient(135deg,#00e0aa,#00b8d9);color:#fff;padding:14px;position:sticky;top:0;z-index:8;box-shadow:0 4px 18px #00a67e44}
@@ -2921,7 +2921,7 @@ background-size:auto,auto,auto,auto,auto,72px 92px,auto,auto!important}
 #roomView[data-theme="vipgold"] .toolbar .giftbtn{border-color:#ffd76a!important}
 html.sh-lite #roomView[data-theme="vipgold"] .seat .avatarwrap:before,html.sh-lite #roomView[data-theme="vipgold"] .seat .avatarwrap:after{display:none!important}
 </style>
-<style id="sh209">.cfResult{margin-top:2px}</style></head><body class="login-mode page-home">
+<style id="sh209">.cfResult{margin-top:2px}</style><style id="sh229">button,a,.card,.seat,.rememberedRow{touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:active,.card:active,.rememberedRow:active{transform:scale(.97)}button,.card,.rememberedRow{transition:transform .08s ease}html.sh-lite button:active,html.sh-lite .card:active{transform:none}</style></head><body class="login-mode page-home">
 <noscript><div style="max-width:560px;margin:40px auto;padding:20px;font-family:system-ui,sans-serif;text-align:center"><h1>SH-Group Voice Chat Rooms</h1><p>Free live voice party chat app — create your own room, voice chat with friends, send gifts, play games and build a family.</p><p>Please turn on JavaScript to run the app. Devoloper By Shakib.</p></div></noscript>
 
 <div id="installBar" role="banner" aria-label="Install SH-Group app"><img class="ibLogo" src="icon-192.png" alt="SH"><div class="ibText"><b>SH-Group App</b><small id="installSub">Install on your phone · Free</small></div><button class="ibBtn" id="installBtn" onclick="installApp()">📲 Install</button><button class="ibClose" onclick="dismissInstallBar()" aria-label="Close">×</button></div>
@@ -2992,6 +2992,9 @@ html.sh-lite #roomView[data-theme="vipgold"] .seat .avatarwrap:before,html.sh-li
 </nav></div>
 <script> 
 try{(function(){var me=null;try{me=JSON.parse(localStorage.getItem('shg_me')||'null')}catch(e){}
+if(!me&&!localStorage.getItem('shg_logged_out')){try{var _tk=null;for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('-auth-token')>0){_tk=localStorage.getItem(k);break}}
+if(_tk){var _acc=JSON.parse(localStorage.getItem('shg_remembered_accounts')||'[]'),_cp=JSON.parse(localStorage.getItem('shg_cached_profiles')||'{}');
+for(var j=0;j<_acc.length;j++){var c=_cp[String(_acc[j].email||'').toLowerCase()];if(c&&c.id){me=c;localStorage.setItem('shg_me',JSON.stringify(c));break}}}}catch(e){}}
 if(!me)return;document.body.classList.remove('login-mode');
 var lc=document.getElementById('loginCard');if(lc)lc.style.display='none';
 var ap=document.getElementById('appPages');if(ap)ap.style.display='block';
@@ -3173,7 +3176,7 @@ setLoginProvider(acc.provider||'gmail');me=await profileForEmail(acc.name,acc.em
 showRestoring(false);
 }
 function showRestoring(on){const el=document.getElementById('restoringLogin');if(el)el.classList.toggle('open',!!on)}
-function saveMe(){if(me)localStorage.setItem('shg_me',JSON.stringify(me));cacheProfile();rememberAccount();renderMe()}
+function saveMe(){if(me){localStorage.setItem('shg_me',JSON.stringify(me));try{localStorage.removeItem('shg_logged_out')}catch(e){}}cacheProfile();rememberAccount();renderMe()}
 let toastTimer=null;const TOAST_EN={'Age khali seat e bosho, tarpor mic on hobe':'Please take an empty seat first, then the mic will turn on','Mic Allow dao ni':'Mic permission not allowed','🎙️ Mic on hoyeche':'🎙️ Mic is on','🔇 Mic mute — awaz jabe na':'🔇 Mic muted — your voice will not go out','🎙️ Mic on — ekhon kotha bolo':'🎙️ Mic on — you can talk now','🔊 Speaker on — onner awaz shunba':'🔊 Speaker on — you will hear others','🔇 Speaker off — onner awaz shunba na':'🔇 Speaker off — you will not hear others'};function toast(x){x=TOAST_EN[x]||x;const rv=document.getElementById('roomView');const md=document.getElementById('modal');const gameOpen=!!(md&&md.style.display==='flex'&&md.querySelector('.gameSheet'));if((rv&&rv.style.display==='block')||gameOpen){const old=document.getElementById('toast');if(old)old.style.display='none';clearTimeout(toastTimer);return}const t=document.getElementById('toast');if(!t)return;t.textContent=String(x);t.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display='none',3600)}
 let appDialogResolve=null;
 function appDialog(msg,inputType){return new Promise(res=>{appDialogResolve=res;const old=document.getElementById('appDialog');if(old)old.remove();
@@ -3849,23 +3852,24 @@ function loginTerms(x){toast(x+' — SH-Group Voice Chat Rooms');return false}
 async function fbLogin(){const name=document.getElementById('fbName').value.trim(),email=document.getElementById('fbEmail').value.trim();
 if(!name||!email)return toast('Enter your Facebook name and email. Do not enter your password.');
 if(!db)return localLogin(name,email);try{setLoginProvider('facebook');me=await profileForEmail(name,email);await afterLogin();toast('Facebook email test login successful')}catch(e){toast(e.message)}}
-async function googleLogin(emailHint){if(!db){toggleTestLogin(true);return}
+function googleLogin(emailHint){
 setLoginProvider('google');
-/* Google page theke Back dile jeno soja app bondho na hoye login screen-e
-fire ashe: OAuth-e jawar age ekta guard history entry rekhe dao. */
 try{history.pushState({shBackGuard:1,shLoginGuard:1},'',location.href)}catch(e){}
-try{sessionStorage.setItem('sh_oauth_pending','1')}catch(e){}
-const qp={prompt:'select_account'};if(emailHint)qp.login_hint=emailHint;
+try{sessionStorage.setItem('sh_oauth_pending','1');localStorage.removeItem('shg_logged_out')}catch(e){}
 toast('Opening Google page… select your Gmail');
-try{const {error}=await withTimeout(db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:qp}}),12000,'Google login');
-if(error)throw error}catch(e){toggleTestLogin(true);toast('Google login khulte problem: '+(e.message||e)+'\nYou can sign in with Gmail below and create an ID.')}}
+/* Direct authorize redirect: signInWithOAuth-er async PKCE/storage step slow
+net/WebView-e atke toast jhule thakto. URL baniye soja assign = instant. */
+const q=new URLSearchParams({provider:'google',redirect_to:location.origin+location.pathname,prompt:'select_account'});
+if(emailHint)q.set('login_hint',emailHint);
+location.assign(SUPABASE_URL+'/auth/v1/authorize?'+q.toString());
+}
 let restoringSession=null,explicitLogout=false;
 async function checkGoogleSession(force){
 if(!db){showRestoring(false);return}
 if(restoringSession)return restoringSession;
 restoringSession=(async()=>{
 try{
-const {data}=await withTimeout(db.auth.getSession(),9000,'Gmail session');
+let _gs;try{_gs=await withTimeout(db.auth.getSession(),5000,'Gmail session')}catch(e){if(!googleOAuthReturn)throw e;_gs=await withTimeout(db.auth.getSession(),5000,'Gmail session')}const {data}=_gs;
 const u=data&&data.session&&data.session.user;
 if(!u||!u.email){try{sessionStorage.removeItem('sh_oauth_pending')}catch(e){}showRestoring(false);return} // cached profile thakle login screen e ferot pathabo na
 try{sessionStorage.removeItem('sh_oauth_pending')}catch(e){}
@@ -3903,7 +3907,7 @@ async function ensureOwnRoom(){if(!me)return null;if(!db){if(!ownRoom)seedLocal(
 let {data}=await db.from('rooms').select('id,owner_id,name,announcement').eq('owner_id',me.id).order('id').limit(1).maybeSingle();
 if(!data){const r=await db.from('rooms').insert({owner_id:me.id,name:me.name+"'s Room"}).select().single();if(!r.error)data=r.data}
 ownRoom=data;renderMe();return data}
-async function logout(){explicitLogout=true;try{if(room)await leaveRoom()}catch(e){}try{if(db)await db.auth.signOut()}catch(e){}me=null;localStorage.removeItem('shg_me');setLoginProvider('');location.reload()}
+async function logout(){explicitLogout=true;try{if(room)await leaveRoom()}catch(e){}try{if(db)await db.auth.signOut()}catch(e){}me=null;try{localStorage.setItem('shg_logged_out','1')}catch(e){}localStorage.removeItem('shg_me');setLoginProvider('');location.reload()}
 function showApp(){document.body.classList.toggle('login-mode',!me);const currentPage=['home','message','me'].find(x=>document.getElementById('page-'+x)?.style.display!=='none')||'home';['home','message','me'].forEach(x=>document.body.classList.toggle('page-'+x,x===currentPage));const homeHeader=document.getElementById('homeHeader');if(homeHeader)homeHeader.style.display=me&&currentPage==='home'?'':'none';document.getElementById('loginCard').style.display=me?'none':'block';
 document.getElementById('appPages').style.display=me?'block':'none';
 document.getElementById('bottomNav').style.display=me?'flex':'none';renderMe();renderMsgMenu();renderCats()}
@@ -9012,12 +9016,13 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
 evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-20-net-fire-fast-slim';
+const SH_BUILD='2026-12-20-login-instant-smooth-tap';
 try{ 
 localStorage.removeItem('shg_buildcheck_at');
 let _bcLast=0,_bcBusy=false;
 const _bcRun=()=>{
 if(_bcBusy||window.__SH_SLOWNET||Date.now()-_bcLast<600000)return;
+if(typeof me==='undefined'||!me)return;try{if(sessionStorage.getItem('sh_oauth_pending'))return}catch(e){}
 const _qs=new URLSearchParams(location.search);
 if(_qs.has('code')||location.hash.includes('access_token'))return;
 if(typeof room!=='undefined'&&room)return;
@@ -9035,7 +9040,7 @@ fetch(location.pathname+'?buildcheck='+Date.now(),{cache:'no-store',headers:{Ran
 .then(r=>r.text()).then(t=>{if(/SH_BUILD='/.test(t))_go(t);
 else return fetch(location.pathname+'?buildcheck='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(_go)})
 .catch(()=>{_bcBusy=false})};
-setTimeout(_bcRun,4000);
+setTimeout(_bcRun,20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(_bcRun,1500)});
 window.addEventListener('focus',_bcRun);
 }catch(e){}
@@ -9066,7 +9071,8 @@ document.querySelectorAll('.giftOverlay,.rocketOverlay,#entryOverlay').forEach(e
 try{giftAnimQueue.length=0;giftAnimBusy=false;rocketLaunchQueue.length=0;rocketLaunchBusy=false}catch(e){}
 },1000)}catch(e){}
 applyLang();renderRememberedAccounts();
-if(!me&&(googleOAuthReturn||localStorage.getItem(SUPABASE_AUTH_KEY))){showRestoring(true);setTimeout(()=>showRestoring(false),9000)}
+if(!me&&(googleOAuthReturn||localStorage.getItem(SUPABASE_AUTH_KEY))){showRestoring(true);setTimeout(()=>showRestoring(false),6000)}
+window.addEventListener('pageshow',()=>{if(!googleOAuthReturn){showRestoring(false);const t=document.getElementById('toast');if(t)t.style.display='none'}});
 showApp();checkGoogleSession();
 if(db&&db.auth.onAuthStateChange){db.auth.onAuthStateChange((event,session)=>{
 if(event==='SIGNED_OUT'){if(!explicitLogout&&me){ }return}
