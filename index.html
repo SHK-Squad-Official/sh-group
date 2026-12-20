@@ -3221,6 +3221,21 @@ html.sh-lite .card,html.sh-lite .bottomnav,html.sh-lite #homeHeader,html.sh-smoo
 #meMenu .menurow:last-child{border-bottom:none!important}
 #meMenu .menurow .ic{background:linear-gradient(145deg,#fff,#eefaf4);border:1px solid #e0f2e8;border-radius:13px;box-shadow:0 5px 14px rgba(0,90,70,.10),inset 0 1px 0 #fff;padding:5px}
 .lvbadge{color:#fff!important;border-radius:999px!important;padding:4px 11px!important;font-size:12.5px!important;font-weight:900!important;letter-spacing:.2px;box-shadow:0 6px 16px rgba(0,0,0,.18),inset 0 1px 0 #ffffff88;text-shadow:0 1px 2px #0006}
+.famHead{background:radial-gradient(ellipse at 50% -10%,#ffd76a55,transparent 55%),linear-gradient(180deg,#2b1745,#171126 55%,#0d0a18)!important}
+.famHonor{position:relative;overflow:hidden;text-align:center;color:#fff;padding:22px 14px 16px;background:radial-gradient(circle at 50% 18%,#ff4fd855,transparent 42%),linear-gradient(180deg,#3b1470,#1b0f4d 58%,#0a1238)}
+.famHonor:before{content:"⚡";position:absolute;left:8px;top:54px;font-size:54px;color:#42e8ff;text-shadow:0 0 18px #42e8ff;transform:rotate(-18deg)}
+.famHonor:after{content:"⚡";position:absolute;right:8px;top:54px;font-size:54px;color:#ff4fd8;text-shadow:0 0 18px #ff4fd8;transform:rotate(18deg)}
+.famHonor h2{margin:0;font-size:38px;line-height:1.02;letter-spacing:1px;color:#ffe45c;text-shadow:0 3px 0 #b45309,0 0 22px #ffb300}
+.famHonorCircles{position:relative;height:178px;margin-top:12px}
+.famHonorCircles .hc{position:absolute;width:74px;text-align:center;font-size:11px;font-weight:800}
+.famHonorCircles .avatar{margin:0 auto;border:3px solid #67e8f9;box-shadow:0 0 18px #22d3ee}
+.famHonorTabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}
+.famHonorTabs button{margin:0!important;padding:11px 4px!important;border-radius:10px!important;background:linear-gradient(180deg,#38bdf8,#2563eb)!important;color:#fff!important;font-weight:900;box-shadow:0 5px 14px #2563eb66}
+.famTopRooms{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.famTopRoom{border-radius:14px;padding:14px 6px;text-align:center;font-weight:900;color:#555}
+.famTopRoom:nth-child(1){background:linear-gradient(180deg,#fff7cc,#fde68a)}.famTopRoom:nth-child(2){background:linear-gradient(180deg,#e0f2fe,#bae6fd)}.famTopRoom:nth-child(3){background:linear-gradient(180deg,#ffe4e6,#fecdd3)}
+.famCongrats{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 50% 35%,#14532d,#052e16 65%,#02120a);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+.famCongrats h2{color:#ffe45c;font-size:34px;margin:0 0 24px}.famCongrats .avatar{border:5px solid #facc15;box-shadow:0 0 34px #facc15}
 </style></head><body class="login-mode page-home">
 <noscript><div style="max-width:560px;margin:40px auto;padding:20px;font-family:system-ui,sans-serif;text-align:center"><h1>SH-Group Voice Chat Rooms</h1><p>Free live voice party chat app — create your own room, voice chat with friends, send gifts, play games and build a family.</p><p>Please turn on JavaScript to run the app. Devoloper By Shakib.</p></div></noscript>
 
@@ -8396,6 +8411,7 @@ return famHeadHtml(f,'My Family','')+
 <div class="famSec"><div class="famSecHead" onclick="openFamily('notice')"><b>Family Notification</b><span class="arr">›</span></div>
 <div class="famNoticeText">🔊 ${esc(f.notice||'Welcome everyone to the family! Hang out, gift and play games together.')}</div>
 <div class="famLeaderFloat">${avatarHtml(famMemberName(leaderM),avatarOf(leaderM.id,profiles[leaderM.id]),58)}<br><span class="bars">▂▄▆</span></div></div>
+<div class="famSec"><div class="famSecHead"><b>Member Room</b></div><div class="famTopRooms">${[0,1,2].map(i=>{const m=mem[i];return `<div class="famTopRoom" ${m?`onclick="openUserProfile(${Number(m.id)})"`:''}>${m?avatarHtml(famMemberName(m),avatarOf(m.id,profiles[m.id]),58):'<div style="font-size:42px">👤</div>'}<div>Top ${i+1}</div><small>${m?esc(famMemberName(m)):''}</small></div>`}).join('')}</div></div>
 <div class="famSec"><div class="famWeekly"><b>🏆 Family Weekly Reward</b>
 <div class="wk">Coins you play in room games add to your family. This week family played 🪙 ${fmt(famWeekPlay(f))} · Your play 🪙 ${fmt(famMyWeekPlay(f))}</div>
 <div class="famTierRow">${FAM_WEEK_TIERS.map(t=>`<div class="famTier ${famWeekPlay(f)>=t[0]?'done':''}">🪙 ${fmt(t[0])}<small>Reward ${fmt(t[1])}</small></div>`).join('')}</div>
@@ -8420,6 +8436,7 @@ return list.map(f=>{const joined=mf&&mf.id===f.id;return `<div class="famListRow
 function famHomeHtml(){const mf=myFamily();
 return `<div class="famHead"><div class="famTopBar"><button class="famIconBtn" onclick="modalBack()">‹</button><b>Family</b><span style="width:38px"></span></div>
 <div style="position:relative;z-index:2;margin-top:10px;font-size:15px;opacity:.95">👨‍👩‍👧 Create a family, invite your friends to join</div></div>
+${(()=>{const top=famAllSorted()[0];const mem=top?famSortedMembers(top).slice(0,5):[];const pos=['left:42%;top:0','left:8%;top:58px','right:8%;top:58px','left:2%;top:112px','right:2%;top:112px'];return `<div class="famHonor"><h2>FAMILY<br>HONOR</h2><div class="famHonorCircles">${mem.map((m,i)=>`<div class="hc" style="${pos[i]}" onclick="openUserProfile(${Number(m.id)})">${avatarHtml(famMemberName(m),avatarOf(m.id,profiles[m.id]),i===0?82:64)}<div>${esc(famMemberName(m))}</div></div>`).join('')||'<div style="padding-top:70px">👨‍👩‍👧</div>'}</div><div style="font-weight:900;color:#67e8f9">THIS WEEK TOP1</div><div style="font-size:20px;font-weight:900">‹‹ ${top?esc(top.name):'No family yet'} ››</div><div class="famHonorTabs"><button onclick="openRanking('family')">This Week Ranking</button><button onclick="openRanking('family')">Last Week Ranking</button><button onclick="openFamily('${mf?'mine':'home'}')">Reward</button></div></div>`})()}
 ${mf?`<div class="famSec"><div class="famListRow" style="border:0">${famLogoHtml(mf)}
 <div style="flex:1;min-width:0"><b>${esc(mf.name)}</b> <span class="famRole leader">Lv.${famLevel(mf)}</span>
 <div class="muted" style="font-size:12.5px">Your family · 👥 ${famMemberCount(mf)}/1800</div></div>
@@ -8504,7 +8521,8 @@ const mf=myFamily();
 if(mf&&mf.id!==famId&&!famConfirm['join'+famId]){famConfirm['join'+famId]=true;if(btn)btn.textContent='Sure?';
 return toast('You are in "'+mf.name+'" family. Tap Join again to leave it and join this one.')}
 await publishFamilyEvent({type:'join',famId:famId,userId:me.id,userName:me.name,at:Date.now()});
-toast('✅ '+f.name+' joined the family');openFamily('mine',true)}
+openFamily('mine',true);famCongrats(f)}
+function famCongrats(f){const d=document.createElement('div');d.className='famCongrats';d.innerHTML=`<h2>Congratulations</h2>${famLogoHtml(f)}<div class="famNameRibbon" style="margin:18px">◆ ${esc(f.name)}</div><p>Successfully joined family</p><button onclick="this.parentNode.remove()" style="max-width:220px">OK</button>`;document.body.appendChild(d)}
 async function leaveFamily(btn){const mf=myFamily();if(!mf)return;
 if(!famConfirm.leave){famConfirm.leave=true;if(btn)btn.textContent='⚠️ Sure? Tap again';return toast('Tap again to leave the family')}
 await publishFamilyEvent({type:'leave',famId:mf.id,userId:me.id,at:Date.now()});
@@ -9424,7 +9442,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
 evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-21-me-premium-white-level';
+const SH_BUILD='2026-12-21-family-video-honor';
 /* Permanent quota safeguard: throttled self-cleanup (once/day/phone, background, silent).
    Deletes only transient rows; profiles/rooms/coins/family/follow/invite/admin config never touched. */
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
