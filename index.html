@@ -5535,7 +5535,7 @@ const c=document.getElementById('chat');
 if(c){const stick=typeof chatNearBottom==='function'?chatNearBottom(c):true;
 c.insertAdjacentHTML('beforeend',`<div class="msg sys">👋 ⭐ Lv.${level} ${esc(name)} joined the room</div>`);
 if(stick&&typeof chatScrollBottom==='function')chatScrollBottom(false)}}
-if(ev.vehicle&&ev.vehicle.icon)showVehicleEffectFor(name,ev.vehicle.icon);
+if(ev.vehicle&&ev.vehicle.icon)showVehicleEffectFor(name,ev.vehicle.icon,ev.vehicle.name,ev.pid,svip);
 showEntryStrip(name,level,svip,ev.entry&&ev.entry.icon);
 return true}
 
@@ -7929,14 +7929,14 @@ const SVIP_META=[
 {animal:'🐘',name:'Elephant',c1:'#90a4ae',c2:'#263238',glow:'#90a4ae66',points:240000000,frame:'Castle Frame',vehicle:'Royal Elephant',bubble:'Neon Bubble',mic:'ice'},
 {animal:'🐉',name:'Dragon',c1:'#00c853',c2:'#003d1a',glow:'#00c85366',points:480000000,frame:'Dragon Frame',vehicle:'Dragon',bubble:'Neon Bubble',mic:'emerald'},
 {animal:'🦄',name:'Unicorn',c1:'#ec407a',c2:'#6a1b9a',glow:'#ec407a66',points:960000000,frame:'Rainbow Frame',vehicle:'Unicorn',bubble:'Love Bubble',mic:'rainbow'},
-{animal:'👑',name:'King',c1:'#ffd54f',c2:'#8d5a00',glow:'#ffd54f77',points:1800000000,frame:'Royal Gold Frame',vehicle:'Royal Carriage',bubble:'Love Bubble',mic:'golden'},
+{animal:'👑',name:'King',c1:'#ffd54f',c2:'#8d5a00',glow:'#ffd54f77',points:1800000000,frame:'Royal Gold Frame',vehicle:'Royal Horse',bubble:'Love Bubble',mic:'golden'},
 {animal:'💎',name:'Diamond',c1:'#4dd0e1',c2:'#123a6d',glow:'#4dd0e177',points:3600000000,frame:'Galaxy Frame',vehicle:'Rocket Vehicle',bubble:'Neon Bubble',mic:'galaxy'}];
 function svipPrices(){return (extra.svipPrices&&extra.svipPrices.length===9?extra.svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000]).map(Number)}
 function svipPoints(){return Math.max(0,Number(extra.svipPoints)||0)}
 function svipPrivileges(lv){const base=[['👁️','View visitor records','visitor'],['⬆️','Room online list on top','online'],['🖼️','Send Room Pictures','picture'],['🪪','Profile background','background'],['🎲','Ludo Dice Skin','ludo'],['🔄','Ludo dice refresh','ludo'],['😀','SVIP Emoji','emoji'],['📷','Send Message Pictures','message'],['🎁','SVIP Gifts','gift']];
 if(lv>=2)base.push(['🗂️','Multiple profile backgrounds','background'],['👑','Golden name','name'],['🚀','EXP*120% Speed up','exp'],['🙈','Hide visit records','hide']);
 if(lv>=3)base.push(['🛡️','Avoid disturbing','disturb'],['👻','Hide online status','onlinehide'],['💬','Exclusive chat bubble','bubble']);
-if(lv>=4)base.push(['🎤','Exclusive mic wave','mic'],['🚗','Exclusive vehicle','vehicle'],['✨','Grand entry effect','entry']);
+if(lv>=4)base.push(['🎤','Exclusive mic wave','mic'],['🚗','Exclusive vehicle','vehicle'],['🐎','Horse entry ride','horse'],['✨','Grand entry effect','entry']);
 return base}
 function openSVIP(tab){const mine=svipOf(me.id);svipTab=tab||svipTab||mine||1;const lv=svipTab,m=SVIP_META[lv-1],prices=svipPrices(),pts=svipPoints(),pct=Math.min(100,pts/m.points*100),owned=mine>=lv;
 const items=[['🪙','SVIP Coins Reward','coins'],['🏷️','SVIP Title','title'],['🏅','SVIP Medal','medal'],['🎴','Daily Treasure','treasure'],['🖼️','SVIP Frame','frame'],['💳','Room Card','card'],['💬','Room Chat Bubble','bubble'],['🎙️','Mic Wave','mic'],['🚗','Vehicle','vehicle']];
@@ -7969,6 +7969,7 @@ if(kind==='emoji'){closeModal();if(room&&typeof emojiPicker==='function')return 
 if(kind==='picture'||kind==='message'){closeModal();return toast(room?'Tap 💬 in room to send a picture':'Enter a room, tap 💬 to send a picture')}
 if(kind==='gift'){closeModal();if(room&&typeof openGifts==='function')return openGifts();return toast('Enter a room to send SVIP gifts')}
 if(kind==='mic')return svipMicPopup(lv);
+if(kind==='horse'){svipEquip('Vehicle','Royal Horse');if(typeof showEntryAnimation==='function'&&typeof storeItem==='function')showEntryAnimation(storeItem('Royal Horse'),true);return}
 if(kind==='vehicle')return svipItem('vehicle',lv);
 if(kind==='bubble')return svipItem('bubble',lv);
 if(['hide','disturb','onlinehide'].includes(kind))return svipSettings();
@@ -8727,7 +8728,7 @@ async function bindCP(){return searchCP()}
 const STORE={
 Frame:[['👑','Royal Gold Frame',500000,'linear-gradient(145deg,#f59e0b,#fde68a,#b45309)'],['💖','Pink Love Frame',120000,'linear-gradient(145deg,#ec4899,#fbcfe8,#be185d)'],['💎','Diamond Frame',800000,'linear-gradient(145deg,#06b6d4,#e0f2fe,#2563eb)'],['🔥','Fire Frame',300000,'linear-gradient(145deg,#ef4444,#f97316,#facc15)'],['🌙','Moon Frame',200000,'linear-gradient(145deg,#312e81,#818cf8,#e0e7ff)'],['🦋','Butterfly Frame',250000,'linear-gradient(145deg,#a855f7,#ec4899,#67e8f9)'],['🐉','Dragon Frame',1500000,'linear-gradient(145deg,#052e16,#16a34a,#facc15)'],['🌈','Rainbow Frame',600000,'linear-gradient(145deg,#ef4444,#facc15,#22c55e,#3b82f6,#a855f7)'],['🦁','Lion King Frame',1000000,'linear-gradient(145deg,#78350f,#f59e0b,#ef4444)'],['🌸','Sakura Frame',350000,'linear-gradient(145deg,#f9a8d4,#fff1f2,#f472b6)'],['⚡','Lightning Frame',700000,'linear-gradient(145deg,#111827,#facc15,#fff)'],['🦚','Peacock Frame',900000,'linear-gradient(145deg,#064e3b,#06b6d4,#a855f7)'],['🏰','Castle Frame',1200000,'linear-gradient(145deg,#1e1b4b,#7c3aed,#f59e0b)'],['💫','Galaxy Frame',2000000,'linear-gradient(145deg,#020617,#7c3aed,#ec4899,#22d3ee)']],
 Theme:[['🌌','Aurora Theme',100000,'linear-gradient(180deg,#082f49,#0f766e,#581c87)'],['🏰','Castle Theme',200000,'linear-gradient(180deg,#111827,#334155,#7c3aed)'],['🌸','Garden Theme',150000,'linear-gradient(180deg,#831843,#db2777,#86efac)'],['👑','Royal Palace Theme',400000,'linear-gradient(180deg,#2e1065,#7c3aed,#f59e0b)'],['🌊','Ocean Theme',180000,'linear-gradient(180deg,#0c4a6e,#0284c7,#22d3ee)'],['🌅','Sunset Theme',220000,'linear-gradient(180deg,#7c2d12,#ea580c,#facc15)'],['❄️','Snow Theme',160000,'linear-gradient(180deg,#0f172a,#38bdf8,#f8fafc)'],['💜','Neon Theme',350000,'linear-gradient(180deg,#090014,#7c3aed,#ec4899)']],
-Vehicle:[['🚗','Sports Car',500000,'linear-gradient(145deg,#dc2626,#f97316,#111827)'],['🏎️','Formula Racer',900000,'linear-gradient(145deg,#111827,#ef4444,#facc15)'],['🦌','Golden Deer',800000,'linear-gradient(145deg,#92400e,#f59e0b,#fef3c7)'],['🐎','Royal Carriage',1000000,'linear-gradient(145deg,#581c87,#db2777,#f59e0b)'],['🦄','Unicorn',1200000,'linear-gradient(145deg,#ec4899,#a855f7,#67e8f9)'],['🐉','Dragon',2000000,'linear-gradient(145deg,#052e16,#16a34a,#facc15)'],['🚀','Rocket Vehicle',1500000,'linear-gradient(145deg,#020617,#2563eb,#f97316)'],['🛸','UFO Vehicle',1800000,'linear-gradient(145deg,#111827,#22c55e,#a3e635)'],['🦁','Lion Vehicle',1100000,'linear-gradient(145deg,#78350f,#f59e0b,#ef4444)'],['🐘','Royal Elephant',700000,'linear-gradient(145deg,#334155,#94a3b8,#f59e0b)']],
+Vehicle:[['🐎','Royal Horse',1000000,'linear-gradient(145deg,#2b1055,#7c3aed,#f59e0b,#fff7cc)'],['🚗','Sports Car',500000,'linear-gradient(145deg,#dc2626,#f97316,#111827)'],['🏎️','Formula Racer',900000,'linear-gradient(145deg,#111827,#ef4444,#facc15)'],['🦌','Golden Deer',800000,'linear-gradient(145deg,#92400e,#f59e0b,#fef3c7)'],['🐎','Royal Carriage',1000000,'linear-gradient(145deg,#581c87,#db2777,#f59e0b)'],['🦄','Unicorn',1200000,'linear-gradient(145deg,#ec4899,#a855f7,#67e8f9)'],['🐉','Dragon',2000000,'linear-gradient(145deg,#052e16,#16a34a,#facc15)'],['🚀','Rocket Vehicle',1500000,'linear-gradient(145deg,#020617,#2563eb,#f97316)'],['🛸','UFO Vehicle',1800000,'linear-gradient(145deg,#111827,#22c55e,#a3e635)'],['🦁','Lion Vehicle',1100000,'linear-gradient(145deg,#78350f,#f59e0b,#ef4444)'],['🐘','Royal Elephant',700000,'linear-gradient(145deg,#334155,#94a3b8,#f59e0b)']],
 Entry:[['✨','Sparkle Entry',100000,'linear-gradient(145deg,#7c3aed,#ec4899)'],['🎆','Fireworks Entry',300000,'linear-gradient(145deg,#111827,#ef4444,#facc15)'],['👼','Angel Wings Entry',600000,'linear-gradient(145deg,#e0f2fe,#fff,#facc15)'],['⚡','Lightning Entry',400000,'linear-gradient(145deg,#111827,#facc15,#fff)'],['🐉','Dragon Entry',2000000,'linear-gradient(145deg,#052e16,#16a34a,#facc15)'],['👑','King Entry',1500000,'linear-gradient(145deg,#78350f,#f59e0b,#fff7cc)'],['🦄','Unicorn Entry',1200000,'linear-gradient(145deg,#ec4899,#a855f7,#67e8f9)'],['🌈','Rainbow Entry',800000,'linear-gradient(145deg,#ef4444,#facc15,#22c55e,#3b82f6)'],['💎','Diamond Entry',1000000,'linear-gradient(145deg,#06b6d4,#e0f2fe,#2563eb)'],['🎆','Grand Fireworks Entry',600000,'linear-gradient(145deg,#111827,#ec4899,#facc15)']],
 'Chat Bubble':[['💬','Neon Bubble',80000,'linear-gradient(145deg,#06b6d4,#2563eb)'],['💗','Love Bubble',100000,'linear-gradient(145deg,#ec4899,#fda4af)']],
 'Mic Skin':[['🎙️','Teal Wave Mic Skin',0,'linear-gradient(145deg,#00897b,#00ffcc,#64d8ff)'],['👑','Golden Mic Skin',0,'linear-gradient(145deg,#b45309,#f59e0b,#fde68a)'],['🌈','Rainbow Mic Skin',0,'linear-gradient(90deg,#ef4444,#facc15,#22c55e,#3b82f6,#a855f7)'],['💗','Pink Mic Skin',0,'linear-gradient(145deg,#ad1457,#ec407a,#f8bbd0)'],['💜','Purple Mic Skin',0,'linear-gradient(145deg,#4a148c,#8e24aa,#ea80fc)'],['🔷','Blue Crystal Mic Skin',0,'linear-gradient(145deg,#01579b,#00b0ff,#84ffff)'],['💚','Emerald Mic Skin',0,'linear-gradient(145deg,#1b5e20,#00c853,#69f0ae)'],['❤️','Ruby Mic Skin',0,'linear-gradient(145deg,#7f0000,#e53935,#ff8a80)'],['💎','Diamond Mic Skin',0,'linear-gradient(145deg,#0369a1,#22d3ee,#e0f2fe)'],['🌌','Galaxy Mic Skin',0,'linear-gradient(145deg,#12002f,#651fff,#00e5ff)'],['🌸','Rose Mic Skin',0,'linear-gradient(145deg,#9d174d,#f472b6,#fbcfe8)'],['⚡','Neon Mic Skin',0,'linear-gradient(145deg,#263238,#00e5ff,#d500f9)'],['🌅','Sunset Mic Skin',0,'linear-gradient(145deg,#bf360c,#ff7043,#ffd54f)'],['❄️','Ice Mic Skin',0,'linear-gradient(145deg,#4fc3f7,#b3e5fc,#ffffff)'],['🔥','Fire Mic Wave Skin',0,'linear-gradient(145deg,#7f0000,#f4511e,#ff9100,#ffd54f)']],
@@ -8737,7 +8738,7 @@ function storeItem(name){for(const c in STORE){const x=STORE[c].find(i=>i[1]===n
 function usingItem(cat){return Object.keys(extra.using||{}).find(n=>extra.using[n]&&storeItem(n)?.cat===cat)}
 function openStore(tab){if(tab)storeTab=tab;
 openModal(`<h3>🛍️ Store</h3><p class="muted">Animated Theme · Frame · Vehicle · Entry · Mic Skin gives your seat a coloured ring.</p><div class="tabs">${Object.keys(STORE).map(t=>`<button class="${storeTab===t?'on':''}" onclick="openStore('${t}')">${t}</button>`).join('')}</div>
-<div class="storeGrid">${STORE[storeTab].map(x=>{const owned=extra.items.includes(x[1])||x[2]===0,using=(storeTab==='Mic Skin'&&MIC_SKIN_NAME[x[1]]===extra.micSkin)||extra.using[x[1]];return `<div class="storeCard"><div class="storePreview" style="background:${x[3]}">${storeTab==='Frame'?`<div class="framePreview">${extra.avatar?`<img src="${extra.avatar}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`:esc((me.name||'?')[0])}</div>`:`<span>${x[0]}</span>`}</div><b>${x[1]}</b><br>${x[2]===0?'🆓 FREE · All users can use it':'🪙 '+fmt(x[2])+' · 30 Days'}<br>${using?'✅ Using<br>':''}<button class="alt" onclick="previewStoreItem('${x[1]}')">▶ Preview</button><button onclick="${owned?`useItem('${x[1]}')`:`buyItem('${x[1]}',${x[2]})`}">${using?'Unuse':owned?'Use':'Buy'}</button></div>`}).join('')}</div>
+<div class="storeGrid">${STORE[storeTab].map(x=>{const owned=extra.items.includes(x[1])||x[2]===0,using=(storeTab==='Mic Skin'&&MIC_SKIN_NAME[x[1]]===extra.micSkin)||extra.using[x[1]];return `<div class="storeCard"><div class="storePreview" style="background:${x[3]}">${storeTab==='Frame'?`<div class="framePreview">${extra.avatar?`<img src="${extra.avatar}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`:esc((me.name||'?')[0])}</div>`:`<span>${x[0]}</span>`}</div><b>${x[1]}</b><br>${x[1]==='Royal Horse'?'🐎 SVIP4+ FREE privilege · or 🪙 '+fmt(x[2])+' · 30 Days':x[2]===0?'🆓 FREE · All users can use it':'🪙 '+fmt(x[2])+' · 30 Days'}<br>${using?'✅ Using<br>':''}<button class="alt" onclick="previewStoreItem('${x[1]}')">▶ Preview</button><button onclick="${owned?`useItem('${x[1]}')`:`buyItem('${x[1]}',${x[2]})`}">${using?'Unuse':owned?'Use':'Buy'}</button></div>`}).join('')}</div>
 <button class="alt" onclick="openMyItems()">🎒 My Items</button>`)}
 function previewStoreItem(name){const it=storeItem(name);if(!it)return;if(it.cat==='Vehicle'||it.cat==='Entry'||it.cat==='Frame')return showEntryAnimation(it,true);openModal(`<h3>${it.icon} ${it.name}</h3><div class="storePreview" style="height:240px;background:${it.bg}">${it.cat==='Frame'?`<div class="framePreview" style="width:130px;height:130px;font-size:64px">👤</div>`:(it.cat==='Mic Skin'||it.cat==='Mic Wave')?micWavePreviewHtml((MIC_SKIN_NAME[it.name]||({'Rainbow Mic Wave':'rainbow','Teal Mic Wave':'teal','Golden Mic Wave':'golden','Galaxy Mic Wave':'galaxy'})[it.name]||'teal'),it.icon)+'<div style="color:#fff;font-weight:900;text-shadow:0 2px 6px #000">Speaking preview</div>':`<span style="font-size:110px">${it.icon}</span>`}</div><p>${it.price===0?'🆓 FREE · All users can use it':'🪙 '+fmt(it.price)+' · 30 Days'}</p><button onclick="${extra.items.includes(it.name)?`useItem('${it.name}')`:`buyItem('${it.name}',${it.price})`}">${extra.using[it.name]?'Unuse':extra.items.includes(it.name)?'Use':'Buy'}</button><button class="alt" onclick="openStore('${it.cat}')">Back</button>`)}
 async function buyItem(name,price){if(name==='Free Fire Mic Skin')return;if(Number(price)===0){if(!extra.items.includes(name))extra.items.push(name);saveExtra();return useItem(name,true)}if(extra.items.includes(name))return useItem(name,true);
@@ -8752,7 +8753,7 @@ if(it?.cat==='Mic Skin'||it?.cat==='Mic Wave'){const _skinMap=Object.assign({},M
 if(it&&(it.cat==='Vehicle'||it.cat==='Entry'||it.cat==='Frame')&&extra.using[n])showEntryAnimation(it,true);renderMe();if(room)renderSeats();
 const _md=document.getElementById('modal');if(_md&&_md.style.display!=='none'){if(_md.innerHTML.includes('🎒 My Items'))openMyItems();else openStore(it?it.cat:storeTab)}toast(n+(extra.using[n]?' now in use ✅':' unused — removed'))}
 function showEntryAnimation(it,preview){if(document.hidden)return;if(!preview&&(!roomEffectOn(it&&it.cat==='Vehicle'?'vehicle':'entry')||document.querySelector('.giftOverlay,.rocketOverlay')))return;const old=document.getElementById('entryOverlay');if(old)old.remove();const d=document.createElement('div');d.id='entryOverlay';d.className='entryOverlay';d.dataset.born=Date.now();d.innerHTML=`<div class="giftRays"></div><div class="entryRing"></div><div class="entryRing" style="animation-delay:.7s"></div><div class="entryVehicle">${it.icon}</div><div class="entryName">${it.icon} ${esc(me.name)} entered the room</div>`+Array.from({length:12},(_,i)=>`<span class="entrySpark" style="left:${5+i*4.3}%;bottom:${8+(i%5)*7}%;animation-delay:${(i%7)*.18}s">${['✨','⭐','💎','🪙'][i%4]}</span>`).join('');document.body.appendChild(d);setTimeout(()=>d.remove(),3000)}
-function playRoomEntry(){const v=roomEffectOn('vehicle')?usingItem('Vehicle'):null,e=roomEffectOn('entry')?usingItem('Entry'):null;const vi=storeItem(v),ei=storeItem(e);setTimeout(()=>{if(vi&&typeof showVehicleEffectFor==='function')showVehicleEffectFor(me.name,vi.icon);else if(ei)showEntryAnimation(ei);if(typeof showEntryStrip==='function')showEntryStrip(me.name,typeof userLevelOf==='function'?userLevelOf(me.id):1,typeof svipOf==='function'?svipOf(me.id):0,ei?ei.icon:'')},350)}
+function playRoomEntry(){const v=roomEffectOn('vehicle')?usingItem('Vehicle'):null,e=roomEffectOn('entry')?usingItem('Entry'):null;const vi=storeItem(v),ei=storeItem(e);setTimeout(()=>{if(vi&&typeof showVehicleEffectFor==='function')showVehicleEffectFor(me.name,vi.icon,vi.name,me.id,typeof svipOf==='function'?svipOf(me.id):0);else if(ei)showEntryAnimation(ei);if(typeof showEntryStrip==='function')showEntryStrip(me.name,typeof userLevelOf==='function'?userLevelOf(me.id):1,typeof svipOf==='function'?svipOf(me.id):0,ei?ei.icon:'')},350)}
 
 function openProfileDetail(opts){const u=Object.assign({},me,{avatar:extra.avatar,cover:extra.cover,bio:extra.bio,gender:extra.gender});const liveRoom=(room&&me&&(mySeat||(seats||[]).some(x=>String(x.profile_id)===String(me.id))))?room:null;openModal(profilePopupHtml(u,{isMe:true,room:ownRoom||null,liveRoom,live:!!liveRoom}),{stack:!(opts&&opts.replace)})}
 function editProfile(){openModal(`<h3>✏️ Edit Profile</h3>
@@ -9480,7 +9481,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
 evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-21-water-ripple-theme';
+const SH_BUILD='2026-12-21-horse-entry-ride';
 /* Permanent quota safeguard: throttled self-cleanup (once/day/phone, background, silent).
    Deletes only transient rows; profiles/rooms/coins/family/follow/invite/admin config never touched. */
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
@@ -10028,4 +10029,113 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .bottomnav button:active .fireIcon,#homeHeader .iconbtn:active{transform:scale(.92)}
 #homeHeader .iconbtn{background:radial-gradient(circle at 32% 24%,#fff8,#ffb34766 45%,#ff5a1f55)!important;border:1px solid #ffd28a!important;box-shadow:inset 0 1px 0 #fff,0 8px 20px #ff6a0044!important}
 </style>
+
+<style id="horseEntryStyle">
+.entryOverlay.horseEntry{background:radial-gradient(ellipse at 50% 68%,rgba(255,214,120,.20),transparent 46%),linear-gradient(180deg,rgba(10,6,28,.06),rgba(10,6,28,.38));animation:none!important;place-items:center}
+.horseScene{position:relative;width:min(94vw,440px);aspect-ratio:360/252;pointer-events:none;animation:horseRideIn 4.6s cubic-bezier(.22,.75,.25,1) forwards;filter:drop-shadow(0 22px 26px rgba(0,0,0,.45))}
+.horseScene svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.horseBob{animation:horseBob .46s ease-in-out infinite alternate;transform-origin:50% 60%}
+.horseLegA{animation:horseGallopA .46s ease-in-out infinite alternate}
+.horseLegB{animation:horseGallopB .46s ease-in-out infinite alternate}
+.horseTail{animation:horseFlow 1.15s ease-in-out infinite alternate;transform-origin:96px 96px}
+.horseMane{animation:horseFlow .9s ease-in-out infinite alternate-reverse;transform-origin:238px 58px}
+.horseDpWrap{position:absolute;left:43.5%;top:-4%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;z-index:3;animation:horseRiderBob .46s ease-in-out infinite alternate}
+.horseNamePill{max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:linear-gradient(90deg,#3b1470,#7c3aed,#db2777,#f59e0b);color:#fff;font-weight:1000;font-size:14px;padding:5px 14px;border-radius:99px;border:1.5px solid #ffe9a8;box-shadow:0 8px 22px rgba(124,58,237,.55),inset 0 1px 0 #fff9;margin-bottom:5px}
+.horseDp{position:relative;width:76px;height:76px;border-radius:50%;padding:3px;background:conic-gradient(from 210deg,#fff7cc,#f59e0b,#fff,#b45309,#fde68a,#f59e0b,#fff7cc);box-shadow:0 0 0 2px #fff8,0 0 28px #fbbf24cc,0 14px 26px rgba(0,0,0,.45)}
+.horseDp img,.horseDp .horseInitial{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;object-fit:cover;background:linear-gradient(145deg,#7c3aed,#db2777);color:#fff;font-size:34px;font-weight:1000}
+.horseCrown{position:absolute;top:-17px;right:-8px;font-size:24px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5));transform:rotate(14deg)}
+.horseSaddleGlow{position:absolute;left:43.5%;top:31%;width:92px;height:26px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,#fde68acc,transparent 70%);filter:blur(3px);z-index:1}
+.horseDust{position:absolute;bottom:9%;width:54px;height:20px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,240,200,.75),transparent 70%);filter:blur(4px);animation:horseDust 1.05s ease-out infinite}
+.horseSpark{position:absolute;color:#ffe9a8;text-shadow:0 0 12px #f59e0b,0 0 22px #db2777;animation:horseSpark 1.5s ease-in-out infinite}
+.horseGround{position:absolute;left:12%;right:8%;bottom:5.5%;height:22px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.5),transparent 68%);filter:blur(5px);animation:horseGround .46s ease-in-out infinite alternate}
+@keyframes horseRideIn{0%{transform:translateX(-108vw) translateY(3vh) scale(.82);opacity:0}7%{opacity:1}34%{transform:translateX(-4vw) translateY(0) scale(1)}46%{transform:translateX(0) translateY(-1.2vh) scale(1.04)}58%{transform:translateX(1.5vw) translateY(0) scale(1.04)}84%{transform:translateX(2vw) translateY(0) scale(1.04);opacity:1}100%{transform:translateX(7vw) translateY(-2vh) scale(1.02);opacity:0}}
+@keyframes horseBob{from{transform:translateY(2px) rotate(-.5deg)}to{transform:translateY(-6px) rotate(.7deg)}}
+@keyframes horseRiderBob{from{transform:translateX(-50%) translateY(3px)}to{transform:translateX(-50%) translateY(-6px)}}
+@keyframes horseGallopA{from{transform:rotate(17deg)}to{transform:rotate(-21deg)}}
+@keyframes horseGallopB{from{transform:rotate(-20deg)}to{transform:rotate(18deg)}}
+@keyframes horseFlow{from{transform:rotate(-2.4deg) skewX(-2deg)}to{transform:rotate(3deg) skewX(3deg)}}
+@keyframes horseDust{0%{transform:translateX(26px) scale(.55);opacity:.85}100%{transform:translateX(-72px) translateY(-12px) scale(1.65);opacity:0}}
+@keyframes horseSpark{0%,100%{transform:translateY(6px) scale(.75);opacity:.35}50%{transform:translateY(-12px) scale(1.2);opacity:1}}
+@keyframes horseGround{from{transform:scaleX(.92);opacity:.75}to{transform:scaleX(1.05);opacity:1}}
+html.sh-lite .horseSpark:nth-child(even),html.sh-lite .horseDust{display:none}
+@media(max-width:380px){.horseDp{width:64px;height:64px}.horseNamePill{font-size:12px;max-width:150px}}
+</style>
+
+<script id="horseEntryScript">
+(function(){
+var HORSE='Royal Horse';
+function horseSvg(){
+return `<svg viewBox="0 0 360 252" aria-hidden="true"><defs>
+<linearGradient id="hBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".38" stop-color="#f6ead8"/><stop offset=".72" stop-color="#d9bd96"/><stop offset="1" stop-color="#a97c50"/></linearGradient>
+<linearGradient id="hShade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".55" stop-color="#e8cf9f" stop-opacity=".25"/><stop offset="1" stop-color="#7c4a21" stop-opacity=".55"/></linearGradient>
+<linearGradient id="hMane" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#f59e0b"/><stop offset=".78" stop-color="#db2777"/><stop offset="1" stop-color="#6d28d9"/></linearGradient>
+<linearGradient id="hSaddle" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset=".55" stop-color="#5b21b6"/><stop offset="1" stop-color="#2e1065"/></linearGradient>
+<radialGradient id="hGlow" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="#fde68a" stop-opacity=".55"/><stop offset="1" stop-color="#fde68a" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="185" cy="126" rx="168" ry="104" fill="url(#hGlow)"/>
+<g class="horseBob">
+<g class="horseTail" fill="url(#hMane)" opacity=".96">
+<path d="M98 92 C58 84 30 104 14 142 C34 132 48 136 34 162 C62 146 84 128 98 112 Z"/>
+<path d="M100 104 C66 112 44 138 38 176 C58 150 82 134 104 126 Z" opacity=".82"/>
+<path d="M96 84 C64 66 34 70 12 92 C42 90 70 98 94 108 Z" opacity=".75"/></g>
+<g fill="url(#hBody)" stroke="#8a5a2b" stroke-opacity=".35" stroke-width="1.4">
+<g class="horseLegB" style="transform-origin:118px 146px"><path d="M106 140 C100 168 92 190 76 210 L88 218 C104 198 114 176 122 150 Z"/><path d="M74 208 L92 216 L88 226 L68 220 Z" fill="#4a2c14"/></g>
+<g class="horseLegA" style="transform-origin:238px 142px"><path d="M228 138 C236 164 250 186 270 202 L260 214 C240 198 226 174 218 148 Z"/><path d="M258 202 L276 210 L270 221 L250 214 Z" fill="#4a2c14"/></g>
+<path d="M88 112 C96 84 140 70 190 74 C228 77 254 94 252 120 C250 146 220 160 176 162 L126 160 C98 158 82 140 88 112 Z"/>
+<path d="M202 92 C216 62 238 40 268 27 L292 43 C276 62 266 86 262 116 C259 140 246 154 228 151 C208 148 196 122 202 92 Z"/>
+<path d="M262 34 C278 19 304 15 324 27 L340 47 C345 57 338 67 324 67 L296 64 C276 62 262 50 262 34 Z"/>
+<path d="M270 28 L262 6 L282 20 Z"/><path d="M290 22 L290 2 L304 18 Z" opacity=".9"/>
+<g class="horseLegA" style="transform-origin:126px 148px"><path d="M114 142 C118 170 112 194 98 216 L112 222 C126 200 132 176 132 150 Z"/><path d="M96 214 L116 220 L112 231 L90 226 Z" fill="#3b2110"/></g>
+<g class="horseLegB" style="transform-origin:230px 144px"><path d="M218 140 C214 166 218 190 232 210 L246 202 C234 182 230 162 232 142 Z"/><path d="M230 208 L250 202 L254 213 L234 220 Z" fill="#3b2110"/></g>
+</g>
+<path d="M96 104 C128 82 196 78 238 100 C206 90 140 92 104 118 Z" fill="url(#hShade)" opacity=".8"/>
+<path d="M112 146 C150 158 214 156 244 128 C236 152 206 164 168 164 C138 164 118 158 112 146 Z" fill="#8a5a2b" opacity=".28"/>
+<path d="M214 96 C226 72 242 54 264 42 C248 66 240 92 240 120 C228 116 218 108 214 96 Z" fill="#fff" opacity=".55"/>
+<g class="horseMane" fill="url(#hMane)">
+<path d="M270 22 C240 34 218 62 206 104 C224 78 244 56 272 40 Z"/>
+<path d="M252 42 C228 58 212 84 204 118 C222 92 240 70 260 54 Z" opacity=".88"/>
+<path d="M282 18 C262 24 246 38 234 58 C254 44 272 34 290 30 Z" opacity=".9"/>
+<path d="M226 74 C210 92 200 112 196 136 C212 114 226 96 240 84 Z" opacity=".72"/></g>
+<path d="M132 82 L196 78 L208 104 L190 124 L138 122 L122 102 Z" fill="url(#hSaddle)" stroke="#fbbf24" stroke-width="3"/>
+<path d="M138 122 L190 124 L184 148 L146 148 Z" fill="#db2777" opacity=".92"/>
+<path d="M146 148 L152 160 L160 148 L168 160 L176 148 L184 148 L178 166 L152 166 Z" fill="#f59e0b"/>
+<ellipse cx="164" cy="82" rx="34" ry="10" fill="#fbbf24"/><ellipse cx="164" cy="80" rx="27" ry="7" fill="#7c2d12"/>
+<path d="M196 92 C228 76 262 58 306 52" fill="none" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<path d="M286 34 L300 64 M300 64 L330 58" fill="none" stroke="#92400e" stroke-width="3" stroke-linecap="round"/>
+<circle cx="302" cy="64" r="5" fill="#fbbf24" stroke="#92400e"/>
+<circle cx="296" cy="40" r="4.6" fill="#241105"/><circle cx="297.6" cy="38.4" r="1.5" fill="#fff"/>
+<ellipse cx="330" cy="56" rx="4" ry="2.6" fill="#7c4a21" transform="rotate(24 330 56)"/>
+<path d="M318 66 C326 68 333 64 337 57" fill="none" stroke="#8a5a2b" stroke-width="2" stroke-linecap="round"/>
+<circle cx="164" cy="102" r="9" fill="#fde68a" stroke="#b45309" stroke-width="2"/><text x="164" y="107" text-anchor="middle" font-size="11" font-weight="900" fill="#7c2d12">SH</text>
+</g></svg>`}
+function showHorseEntry(name,pid,avatar,preview,svip){
+if(document.hidden)return;
+if(!preview&&!roomEffectOn('vehicle'))return;
+if(!preview&&document.querySelector('.giftOverlay,.rocketOverlay'))return;
+var old=document.getElementById('entryOverlay');if(old)old.remove();
+var av=avatar||'';
+if(!av&&pid!=null&&typeof avatarOf==='function'){try{av=avatarOf(pid,(typeof profiles!=='undefined'&&profiles)?profiles[pid]:null)||''}catch(e){}}
+var nm=String(name||'SH User').slice(0,40);
+var d=document.createElement('div');d.id='entryOverlay';d.className='entryOverlay horseEntry';d.dataset.born=Date.now();
+var sparks=Array.from({length:10},function(_,i){return '<span class="horseSpark" style="left:'+(6+i*8.6)+'%;bottom:'+(16+(i%4)*13)+'%;animation-delay:'+((i%5)*.22)+'s;font-size:'+(15+(i%3)*7)+'px">'+['✦','✧','◆','✦'][i%4]+'</span>'}).join('');
+d.innerHTML='<div class="horseScene"><div class="horseGround"></div>'+sparks+
+'<span class="horseDust" style="left:16%"></span><span class="horseDust" style="left:34%;animation-delay:.34s"></span><span class="horseDust" style="left:58%;animation-delay:.62s"></span>'+
+horseSvg()+'<div class="horseSaddleGlow"></div>'+
+'<div class="horseDpWrap"><div class="horseNamePill">'+(svip?'👑 SVIP'+svip+' · ':'')+esc(nm)+'</div>'+
+'<div class="horseDp"><span class="horseCrown">👑</span>'+(av?'<img alt="" src="'+esc(av)+'">':'<span class="horseInitial">'+esc((nm[0]||'S').toUpperCase())+'</span>')+'</div></div></div>'+
+'<div class="entryName">🐎 '+esc(nm)+' entered the room</div>';
+document.body.appendChild(d);
+if(!av&&pid!=null&&typeof fetchProfiles==='function'){try{fetchProfiles([pid]).then(function(){var a='';try{a=avatarOf(pid,profiles[pid])||''}catch(e){}var box=d.querySelector('.horseDp');if(a&&box&&d.isConnected)box.innerHTML='<span class="horseCrown">👑</span><img alt="" src="'+esc(a)+'">'}).catch(function(){})}catch(e){}}
+setTimeout(function(){d.remove()},4700)}
+window.showHorseEntry=showHorseEntry;
+var _origVehicle=window.showVehicleEffectFor;
+window.showVehicleEffectFor=function(name,icon,vehicleName,pid,svip){
+if(vehicleName===HORSE)return showHorseEntry(name,pid,'',false,svip);
+return _origVehicle(name,icon)};
+var _origAnim=window.showEntryAnimation;
+window.showEntryAnimation=function(it,preview){
+if(it&&it.name===HORSE)return showHorseEntry(me.name,me.id,(typeof extra!=='undefined'&&extra)?extra.avatar:'',!!preview,typeof svipOf==='function'?svipOf(me.id):0);
+return _origAnim(it,preview)};
+})();
+</script>
 </body></html>
