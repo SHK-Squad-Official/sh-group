@@ -1523,6 +1523,7 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 .rocketLaunchPlatform{margin:-18px auto 0;width:82%}
 html.sh-ulite .rpRocket .rpFighter,html.sh-ulite .rpFlameSvg,html.sh-ulite .rpPlatform:after{animation:none!important}
 @media(prefers-reduced-motion:reduce){.rpRocket .rpFighter,.rpFlameSvg,.rpPlatform:after{animation:none}}
+
 </style><style id="ptrStyle">
 #ptrIndicator{position:fixed;top:8px;left:50%;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px #0003;display:flex;align-items:center;justify-content:center;z-index:9998;transform:translateY(-64px);opacity:0;pointer-events:none;transition:transform .18s ease,opacity .18s ease}
 #ptrIndicator .ptrIcon{width:24px;height:24px;color:#00a67e;display:block}
@@ -2493,6 +2494,54 @@ html.sh-lite .nameScroll>i,html.sh-slow .nameScroll>i{animation:none!important;t
 .cfChip:active,.greedyChips button:active{transform:scale(1.05)!important}
 .cfChip.on:active,.greedyChips button.on:active{transform:scale(1.22) translateY(-4px)!important}
 @media(max-height:700px){.cfTile .cfFruit{width:76%}.cfResult .cfResultIcons .foodImg{width:23px;height:23px}}
+/* ===== 190 Room screenshot colour/size + swipe slots + grid menu ===== */
+#roomView{background:radial-gradient(ellipse 90% 42% at 50% -8%,#19e3b155,transparent 62%),radial-gradient(ellipse 55% 38% at 18% 22%,#00bfae33,transparent 65%),radial-gradient(ellipse 55% 40% at 86% 18%,#2979ff30,transparent 65%),linear-gradient(180deg,#02182e 0%,#03344d 26%,#045e63 48%,#07806b 66%,#045064 82%,#02182e 100%)!important}
+#roomView:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:repeating-linear-gradient(97deg,transparent 0 46px,#00ffcc12 54px,transparent 72px),radial-gradient(circle at 22% 12%,#fff9 0 1px,transparent 2px),radial-gradient(circle at 74% 9%,#fff8 0 1px,transparent 2px),radial-gradient(circle at 58% 30%,#b9f6e466 0 1px,transparent 2px)}
+#roomView main{max-width:430px!important;padding:8px 12px calc(74px + env(safe-area-inset-bottom))!important}
+.roomidbox{background:#02141fd9!important;border-radius:8px 99px 99px 8px!important;padding:4px 18px 4px 4px!important}
+#roomCoverThumb{width:44px!important;height:44px!important;flex-basis:44px!important;border-radius:7px!important}
+#roomName{font-size:17px!important;letter-spacing:.4px;color:#fff}
+.trophybtn{background:#02141fd9!important;color:#ffcf3f!important;border-radius:0 0 10px 0!important}
+#roomView .seats{gap:12px 6px!important;margin:4px 0 2px!important;padding:2px 2px 0!important}
+#roomView .seat .avatarwrap{width:60px!important;height:60px!important;margin:auto}
+#roomView .seat.host .avatarwrap{width:74px!important;height:74px!important}
+#roomView .seat .avatar{width:100%!important;height:100%!important;border:1.5px solid #ffffff66!important;box-shadow:inset 0 0 16px #ffffff2b,0 4px 12px #0007!important}
+#roomView .seat.empty .avatar{background:radial-gradient(circle at 38% 30%,#ffffff40,#5b7a8a55 55%,#233f4f66)!important;color:#e8f6ff!important;font-size:24px!important;backdrop-filter:none!important}
+#roomView .seat small{font-size:13px!important;color:#fff!important;text-shadow:0 1px 4px #000!important;margin-top:4px!important}
+#roomView .welcomebox,.announceWrap,#chat{width:calc(100% - 96px)!important}
+#roomView .welcomebox{background:#03202eb8!important;color:#7ef0d4!important;border-radius:10px!important;font-size:14px!important;padding:10px 12px!important}
+#roomView .announcebox{background:#03202ec4!important;backdrop-filter:none!important;border-radius:10px!important}
+#chat .msg{background:#02141f99!important;border-color:#ffffff2b!important}
+.comemic{display:none!important}
+.slotCard{position:fixed;right:max(6px,calc(50vw - 209px));width:86px;z-index:25;text-align:center;color:#fff;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+#roomEventMarquee{bottom:calc(238px + env(safe-area-inset-bottom))!important;height:104px!important;background:transparent!important;border:0!important;box-shadow:none!important;mask-image:none!important;-webkit-mask-image:none!important;overflow:visible!important}
+#roomGameMarquee{bottom:calc(104px + env(safe-area-inset-bottom))!important;height:118px!important;background:transparent!important;border:0!important;box-shadow:none!important;mask-image:none!important;-webkit-mask-image:none!important;overflow:visible!important}
+.slotArt{height:82px;border-radius:12px;display:grid;place-items:center;font-size:44px;border:2px solid #ffd76a;box-shadow:0 8px 20px #000a,inset 0 0 22px #ffffff33;transition:transform .18s ease,opacity .18s ease}
+.slotCard:active .slotArt{transform:scale(.96)}
+.slotLabel{display:block;margin-top:3px;font-size:11.5px;font-weight:1000;text-shadow:0 2px 5px #000;line-height:1.15}
+.slotDots{display:flex;gap:5px;justify-content:center;margin-top:4px}.slotDots i{width:6px;height:6px;border-radius:50%;background:#ffffff66}.slotDots i.on{background:#fff;box-shadow:0 0 7px #fff}
+#rocketBox{right:max(6px,calc(50vw - 209px))!important;bottom:calc(104px + env(safe-area-inset-bottom))!important;width:86px!important;max-width:86px!important;z-index:26}
+#rocketBox .rocketWidgetIcon{font-size:58px!important;filter:drop-shadow(0 8px 10px #000c)!important;animation:none!important}
+#rocketBox .rocketCoinPill{font-size:10px!important;max-width:86px!important}
+#roomView .toolbar{background:linear-gradient(180deg,transparent,#02141fb8 38%)!important}
+#roomView .toolbar button{color:#fff!important;text-shadow:0 2px 6px #000}
+#roomView .toolbar .giftbtn{font-size:34px!important}
+.modal:has(.gridMenu){padding:0;align-items:flex-end;background:rgba(0,0,0,.42)}
+.sheet:has(.gridMenu){max-width:430px;width:100%;height:62dvh;max-height:62dvh;border-radius:18px 18px 0 0;padding:0;overflow-y:auto;background:#fff;scrollbar-width:none;animation:none}
+.sheet:has(.gridMenu)::-webkit-scrollbar{display:none}
+.sheet:has(.gridMenu)>button.alt:last-child{display:none}
+.gridMenu{padding:20px 18px 30px;color:#222;text-align:left}
+.gridMenu h3{font-size:19px;font-weight:800;margin:6px 0 16px;color:#222}
+.gridMenu h3:not(:first-child){margin-top:26px}
+.gmGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 8px}
+.gmItem{text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gmIcon{width:62px;height:62px;margin:auto;border-radius:16px;display:grid;place-items:center;font-size:34px;color:#fff;box-shadow:0 6px 16px #0003,inset 0 0 18px #ffffff33;border:2px solid #ffffffcc}
+.gmItem:active .gmIcon{transform:scale(.94)}
+.gmItem small{display:block;margin-top:7px;font-size:13.5px;color:#666;line-height:1.2}
+.pkRow{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid #eee}
+.pkRow .grow{flex:1;min-width:0}
+@media(max-width:420px){.slotCard{right:6px;width:82px}#rocketBox{right:6px!important;width:82px!important;max-width:82px!important}#roomView .seat .avatarwrap{width:56px!important;height:56px!important}#roomView .seat.host .avatarwrap{width:70px!important;height:70px!important}.gmIcon{width:58px;height:58px;font-size:32px}}
+html.sh-smooth .slotArt,html.sh-lite .slotArt{transition:none!important}
 </style>
 </head><body class="login-mode page-home">
 <noscript><div style="max-width:560px;margin:40px auto;padding:20px;font-family:system-ui,sans-serif;text-align:center"><h1>SH-Group Voice Chat Rooms</h1><p>Free live voice party chat app — create your own room, voice chat with friends, send gifts, play games and build a family.</p><p>Please turn on JavaScript to run the app. Devoloper By Shakib.</p></div></noscript>
@@ -2572,8 +2621,8 @@ html.sh-lite .nameScroll>i,html.sh-slow .nameScroll>i{animation:none!important;t
 <button id="magicBallBtn" style="display:none" onclick="openMagicBall()" title="Magic Ball" aria-label="Magic Ball"><span class="mbOrb"></span></button><div class="roomside"><div class="sidebtn" onclick="openEvents()"><div class="evicon ev1" id="roomEventIcon">🎁</div>Event</div><div class="sidebtn" onclick="openLuckyBag()"><div class="evicon ev2">🧧</div>Lucky Bag</div><div class="sidebtn" onclick="rocketPanel()"><div class="evicon ev3">🚀</div>Rocket</div><div class="sidebtn" onclick="openContribution()"><div class="evicon ev4">🏆</div>Ranking</div></div><div id="roomCoverBanner"></div><div class="seats" id="seats"></div><div style="text-align:center"><span class="comemic">🎙️ Come on mic and chat together~</span></div>
 <div class="welcomebox">Welcome to SH-Group! Please respect each other and talk politely. Abusing, third-party advertising, fake official information and politically sensitive topics are strictly prohibited. Please report if you find these situations.</div><div class="announceWrap"><div class="announcebox" id="announceBox" onclick="toggleAnnouncement(event)" title="Announcement"><div class="announceHead"><span>Announcement</span><span class="editpen" onclick="event.stopPropagation();editAnnouncement()">✎</span><span class="announceToggle">⌃</span></div><div id="roomAnnounce2"></div></div></div>
 <div id="chat"></div>
-<div id="roomEventMarquee" aria-label="Events"><div class="rgmTrack"><div class="rgmItem" onclick="openEvents()"><span>🎁</span><small>Event</small></div><div class="rgmItem" onclick="openLuckyBag()"><span>🧧</span><small>Lucky Bag</small></div><div class="rgmItem" onclick="openContribution()"><span>🏆</span><small>Ranking</small></div><div class="rgmItem" onclick="openEvents()"><span>🎉</span><small>Events</small></div><div class="rgmItem" onclick="openEvents()"><span>🎁</span><small>Event</small></div><div class="rgmItem" onclick="openLuckyBag()"><span>🧧</span><small>Lucky Bag</small></div><div class="rgmItem" onclick="openContribution()"><span>🏆</span><small>Ranking</small></div><div class="rgmItem" onclick="openEvents()"><span>🎉</span><small>Events</small></div></div></div>
-<div id="roomGameMarquee" aria-label="Games"><div class="rgmTrack"><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r1">🚀</span><small>Rocket Lv.1</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r2">🚀</span><small>Rocket Lv.2</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r3">🚀</span><small>Rocket Lv.3</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r4">🚀</span><small>Rocket Lv.4</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r5">🚀</span><small>Rocket Lv.5</small></div><div class="rgmItem" onclick="openGame('greedy','GreedyBaby')"><span>🍎</span><small>Greedy</small></div><div class="rgmItem" onclick="openGame('ludo','Ludo')"><span>🎲</span><small>Ludo</small></div><div class="rgmItem" onclick="openGame('crash','CrashRocket')"><span>🚀</span><small>Crash</small></div><div class="rgmItem" onclick="openGame('slot','Lucky777')"><span>7️⃣</span><small>Lucky 777</small></div><div class="rgmItem" onclick="openGame('crazy','CrazyFruit')"><span>🍇</span><small>Crazy Fruit</small></div><div class="rgmItem" onclick="openGamesPanel()"><span>🎮</span><small>Games</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r1">🚀</span><small>Rocket Lv.1</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r2">🚀</span><small>Rocket Lv.2</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r3">🚀</span><small>Rocket Lv.3</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r4">🚀</span><small>Rocket Lv.4</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r5">🚀</span><small>Rocket Lv.5</small></div><div class="rgmItem" onclick="openGame('greedy','GreedyBaby')"><span>🍎</span><small>Greedy</small></div><div class="rgmItem" onclick="openGame('ludo','Ludo')"><span>🎲</span><small>Ludo</small></div><div class="rgmItem" onclick="openGame('crash','CrashRocket')"><span>🚀</span><small>Crash</small></div><div class="rgmItem" onclick="openGame('slot','Lucky777')"><span>7️⃣</span><small>Lucky 777</small></div><div class="rgmItem" onclick="openGame('crazy','CrazyFruit')"><span>🍇</span><small>Crazy Fruit</small></div><div class="rgmItem" onclick="openGamesPanel()"><span>🎮</span><small>Games</small></div></div></div>
+<div id="roomEventMarquee" class="slotCard" aria-label="Events"></div>
+<div id="roomGameMarquee" class="slotCard" aria-label="Games"></div>
 <div class="glass" id="rocketBox"></div>
 </main><div class="toolbar"><button onclick="toggleSpeaker()" id="speakerBtn2" class="speakerBtn" title="Speaker">🔊</button><button onclick="toggleMute()" id="muteBtn2" class="micbtn" title="Mic mute/unmute">🎙️</button><button onclick="openCommentComposer()" title="Comment" aria-label="Comment">💬</button><button onclick="emojiPicker()" title="Emoji">😊</button><div class="gap"></div><button onclick="keepRoom('message')" title="Message">✉️<span class="msgbadge">36</span></button><button class="giftbtn" onclick="openGifts()" title="Gift">🎁</button><button class="gridbtn" onclick="morePanel()" title="More">▦<span class="reddot"></span></button></div><div id="commentBarBottom" hidden><button class="cbClose" onclick="closeCommentBar()" title="Close" aria-label="Close comment">✕</button><div id="commentPhotoPreview"></div><div id="commentEmojiStrip"></div><div class="cbRow"><input type="text" id="commentInput" placeholder="Type a message..." maxlength="300" autocomplete="off" enterkeyhint="send" oninput="updateCommentSend()" onkeydown="if(event.key==='Enter')sendChat();else if(event.key==='Escape')closeCommentBar()"><button class="cbIcon" onclick="toggleCommentEmoji()" title="Emoji" aria-label="Emoji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.6" cy="10" r=".6" fill="currentColor" stroke="none"/><circle cx="15.4" cy="10" r=".6" fill="currentColor" stroke="none"/><path d="M7.6 14.2c1.1 1.7 2.7 2.6 4.4 2.6s3.3-.9 4.4-2.6"/></svg></button><button type="button" class="cbIcon" onclick="openCommentPhoto()" title="Send photo from gallery" aria-label="Send photo from gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.4" cy="9.4" r="1.5"/><path d="m4.5 18 5-5.2 3.4 3.5 2.6-2.7 4 4.4"/></svg></button><input id="commentPhotoInput" type="file" accept="image/*" onchange="commentPhotoPicked(this)"><button class="cbSend" id="commentSendBtn" onclick="sendChat()">Send</button></div></div></div>
 
@@ -4182,9 +4231,66 @@ function rsKickHistory(){const list=((extra.kickHistory&&extra.kickHistory[room.
   :'<div class="rsEmpty">No kick history yet.</div>'}</div>`)}
 async function saveRoomSettings(){roomSettings()}
 async function muteAll(mute){if(db)await db.from('seats').update({muted:mute}).eq('room_id',room.id);closeModal();refreshSeats()}
-function morePanel(){openModal(`<h3>▦ More</h3><div class="grid">
- ${[['🎮','Games','openGamesPanel()'],['🎲','Ludo','openGame(\'ludo\',\'Ludo\')'],['🚀','Crash Rocket','openGame(\'crash\',\'CrashRocket\')'],['7️⃣','Lucky 777','openGame(\'slot\',\'Lucky777\')'],['🍇','Crazy Fruit','openGame(\'crazy\',\'CrazyFruit\')'],['🎁','Gift','openGifts()'],['🧧','Lucky Bag','openLuckyBag()'],['✨','Effects',"effectsPreview('more')"],['🎨','Room Theme',"roomThemePage('Rooms','more')"],['🎵','Music','musicPanel()'],['🛍️','Shop','openStore()'],['👕','Outfit','openMyItems()'],['🏆','Contribution','openContribution()'],['🧹','Clear Chat','clearRoomChatConfirm()'],['🚀','Rocket','rocketPanel()'],['⚙️','Settings','roomSettings()'],['↗','Share','shareRoom()'],['🔊','Sound Test','soundTest()']].map(x=>`<div class="tile" onclick="${x[2]}"><span>${x[0]}</span>${x[1]}</div>`).join('')}
- </div>`)}
+function gmItem(icon,label,action,bg){return `<div class="gmItem" onclick="${action}"><div class="gmIcon" style="background:${bg}">${icon}</div><small>${label}</small></div>`}
+function morePanel(){openModal(`<div class="gridMenu">
+<h3>Lucky Games</h3><div class="gmGrid">
+${gmItem('🍎','GreedyBaby',"openGame('greedy','GreedyBaby')",'linear-gradient(145deg,#7b2ff7,#f107a3)')}
+${gmItem('7️⃣','Lucky777',"openGame('slot','Lucky777')",'linear-gradient(145deg,#ff2e7e,#ffb300)')}
+${gmItem('🍇','CrazyFruit',"openGame('crazy','CrazyFruit')",'linear-gradient(145deg,#ff7a00,#ff2e7e)')}
+${gmItem('🚀','Crash Rocket',"openGame('crash','CrashRocket')",'linear-gradient(145deg,#2979ff,#7b2ff7)')}
+</div>
+<h3>Party Game</h3><div class="gmGrid">
+${gmItem('🧧','Lucky Bag','openLuckyBag()','linear-gradient(145deg,#ff7043,#d81b60)')}
+${gmItem('⚔️','PK','pkPanel()','linear-gradient(145deg,#2979ff,#ff2e7e)')}
+${gmItem('🎬','Video/Music','musicPanel()','linear-gradient(145deg,#7b2ff7,#2979ff)')}
+${gmItem('🎲','Ludo',"openGame('ludo','Ludo')",'linear-gradient(145deg,#ffb300,#ff7043)')}
+</div>
+<h3>Tools</h3><div class="gmGrid">
+${gmItem('🎵','Music','musicPanel()','linear-gradient(145deg,#5e35b1,#00bfae)')}
+${gmItem('🏪','Store','openStore()','linear-gradient(145deg,#ff8a65,#f48fb1)')}
+${gmItem('✨','Effect',"effectsPreview('more')",'linear-gradient(145deg,#69f0ae,#00bfae)')}
+${gmItem('👕','My Items','openMyItems()','linear-gradient(145deg,#64b5f6,#2979ff)')}
+${gmItem('🧹','Clean Chat','clearRoomChatConfirm()','linear-gradient(145deg,#4fc3f7,#00bfae)')}
+</div></div>`)}
+function pkPanel(){const others=(seats||[]).filter(x=>String(x.profile_id)!==String(me.id));
+ openModal('<h3>⚔️ PK Challenge</h3><p class="muted">Challenge a seated user to a gift PK. They get your challenge in room chat — most gift coins in 3 minutes wins.</p>'+(others.length?others.map(x=>{const pp=profiles[x.profile_id]||{};const nm=pp.name||x.name||('ID '+(100000+Number(x.profile_id)));return `<div class="pkRow"><div class="grow"><b>${esc(nm)}</b><br><small class="muted">ID: ${100000+Number(x.profile_id)} · Seat ${x.seat_no}</small></div><button onclick="pkChallenge(${x.profile_id})">⚔️ Challenge</button></div>`}).join(''):'<p class="muted">No other user is seated yet. Invite someone to sit on a mic, then challenge them.</p>'))}
+async function pkChallenge(pid){const pp=profiles[pid]||{};const nm=pp.name||('ID '+(100000+Number(pid)));
+ closeModal();const i=document.getElementById('commentInput');
+ if(i){i.value='⚔️ PK Challenge to '+nm+' (ID:'+(100000+Number(pid))+') — 3 minutes, most gift coins wins!';await sendChat();i.value=''}
+ toast('PK challenge sent to '+nm)}
+/* 190 swipe slots: event card + rocket/games same fixed slot */
+const SLOT_EVENTS=[['⭐','Customized Gift Star','openGifts()','linear-gradient(160deg,#3b1d00,#b8860b 55%,#ffd76a)'],['🎁','Event','openEvents()','linear-gradient(160deg,#7b2ff7,#f107a3)'],['🧧','Lucky Bag','openLuckyBag()','linear-gradient(160deg,#ff7043,#d81b60)'],['🏆','Ranking','openContribution()','linear-gradient(160deg,#2979ff,#00bfae)']];
+const SLOT_GAMES=[['🍎','GreedyBaby',"openGame('greedy','GreedyBaby')",'linear-gradient(160deg,#7b2ff7,#f107a3)'],['🍇','CrazyFruit',"openGame('crazy','CrazyFruit')",'linear-gradient(160deg,#ff7a00,#ff2e7e)'],['7️⃣','Lucky777',"openGame('slot','Lucky777')",'linear-gradient(160deg,#ff2e7e,#ffb300)'],['🚀','Crash Rocket',"openGame('crash','CrashRocket')",'linear-gradient(160deg,#2979ff,#7b2ff7)']];
+let slotEvIdx=0,slotGameIdx=-1,slotTimer=null;
+function slotHtml(item,idx,total){return `<div class="slotArt" style="background:${item[3]}">${item[0]}</div><span class="slotLabel">${item[1]}</span><div class="slotDots">${Array.from({length:total},(_,i)=>`<i class="${i===idx?'on':''}"></i>`).join('')}</div>`}
+function renderSlots(){const ev=document.getElementById('roomEventMarquee'),gm=document.getElementById('roomGameMarquee'),rk=document.getElementById('rocketBox');
+ if(ev)ev.innerHTML=slotHtml(SLOT_EVENTS[slotEvIdx],slotEvIdx,SLOT_EVENTS.length);
+ if(gm){if(slotGameIdx<0){gm.style.display='none';if(rk)rk.style.display=''}else{gm.style.display='';gm.innerHTML=slotHtml(SLOT_GAMES[slotGameIdx],slotGameIdx,SLOT_GAMES.length);if(rk)rk.style.display='none'}}}
+function slotSwipe(el,onSwipe,onTap){if(!el||el._slotBound)return;el._slotBound=true;let x0=null,y0=null;
+ el.addEventListener('touchstart',e=>{const t=e.changedTouches[0];x0=t.clientX;y0=t.clientY},{passive:true});
+ el.addEventListener('touchend',e=>{if(x0==null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
+  if(Math.abs(dx)>28&&Math.abs(dx)>Math.abs(dy))onSwipe(dx<0?1:-1);else if(Math.abs(dx)<10&&Math.abs(dy)<10)onTap()},{passive:true});
+ el.addEventListener('mousedown',e=>{x0=e.clientX;y0=e.clientY});
+ el.addEventListener('mouseup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;
+  if(Math.abs(dx)>28&&Math.abs(dx)>Math.abs(dy))onSwipe(dx<0?1:-1);else if(Math.abs(dx)<10&&Math.abs(dy)<10)onTap()})}
+function initSlots(){const ev=document.getElementById('roomEventMarquee'),gm=document.getElementById('roomGameMarquee'),rk=document.getElementById('rocketBox');
+ slotSwipe(ev,d=>{slotEvIdx=(slotEvIdx+d+SLOT_EVENTS.length)%SLOT_EVENTS.length;renderSlots()},()=>eval(SLOT_EVENTS[slotEvIdx][2]));
+ slotSwipe(gm,d=>{slotGameIdx+=d;if(slotGameIdx>=SLOT_GAMES.length)slotGameIdx=-1;if(slotGameIdx<-1)slotGameIdx=SLOT_GAMES.length-1;renderSlots()},()=>{if(slotGameIdx>=0)eval(SLOT_GAMES[slotGameIdx][2])});
+ if(rk&&!rk._slotBound){rk._slotBound=true;let x0=null;
+  rk.addEventListener('touchstart',e=>{x0=e.changedTouches[0].clientX},{passive:true});
+  rk.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(dx<-28){rk._slotSwiped=Date.now();slotGameIdx=0;renderSlots()}},{passive:true});
+  rk.addEventListener('mousedown',e=>{x0=e.clientX});
+  rk.addEventListener('mouseup',e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(dx<-28){rk._slotSwiped=Date.now();slotGameIdx=0;renderSlots()}});
+  rk.addEventListener('click',e=>{if(rk._slotSwiped&&Date.now()-rk._slotSwiped<600){e.stopPropagation();e.preventDefault()}},true)}
+ renderSlots();
+ if(!slotTimer)slotTimer=setInterval(()=>{const rv=document.getElementById('roomView');if(document.hidden||!rv||rv.style.display!=='block')return;
+  if(document.querySelector('#modal .gameSheet'))return;
+  slotEvIdx=(slotEvIdx+1)%SLOT_EVENTS.length;
+  slotGameIdx++;if(slotGameIdx>=SLOT_GAMES.length)slotGameIdx=-1;
+  renderSlots()},4200)}
+document.addEventListener('DOMContentLoaded',()=>setTimeout(initSlots,300));
+setTimeout(initSlots,800);
+
 let musicQueue=[],musicIndex=-1,musicAudio=null;
 function ensureMusicAudio(){if(musicAudio)return musicAudio;const a=document.createElement('audio');a.id='phoneMusicAudio';a.preload='metadata';a.style.display='none';document.body.appendChild(a);musicAudio=a;
  a.addEventListener('ended',()=>{if(musicQueue.length>1)playMusic((musicIndex+1)%musicQueue.length);else updateMusicUi()});
@@ -7995,7 +8101,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-20-crazy-fruit-original-colours-chip-select';
+const SH_BUILD='2026-12-20-room-screenshot-slots-grid-menu';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
