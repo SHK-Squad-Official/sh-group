@@ -3956,7 +3956,7 @@ async function enterRoom(id){if(typeof closeGameModal==='function')closeGameModa
  let data=allRooms.find(r=>r.id===id);
  const rq=db?await db.from('rooms').select('*').eq('id',id).single():{data};
  if(rq.error)return toast(rq.error.message);data=rq.data;if(!data)return toast('Room not found');
- room=data;const _isOwnRoom=String(data.owner_id)===String(me.id);muted=!_isOwnRoom;if(!_isOwnRoom)recordVisit(data.owner_id,data.id);chatGen++;lastMsg=chatClearedThrough(data.id);initChatBaseline(data.id);lastSignal=0;const roomMic=_isOwnRoom?startMic():Promise.resolve(false);subscribeVoiceRealtime();if(typeof ensureRelayChannel==='function')ensureRelayChannel();loadTurnCredentials();updateVoiceButtons();
+ room=data;const _isOwnRoom=String(data.owner_id)===String(me.id);muted=false;if(!_isOwnRoom)recordVisit(data.owner_id,data.id);chatGen++;lastMsg=chatClearedThrough(data.id);initChatBaseline(data.id);lastSignal=0;const roomMic=startMic();subscribeVoiceRealtime();if(typeof ensureRelayChannel==='function')ensureRelayChannel();loadTurnCredentials();updateVoiceButtons();
  const sigPromise=(async()=>{try{if(db){const q=await db.from('voice_signals').select('id').eq('room_id',room.id).eq('receiver_id',me.id).order('id',{ascending:false}).limit(1);if(q.data&&q.data[0])lastSignal=q.data[0].id}}catch(e){}})();
  roomMinimized=false;updateRoomFloat();document.getElementById('roomView').style.display='block';
  document.getElementById('roomName').textContent=room.name;
@@ -3971,7 +3971,7 @@ async function enterRoom(id){if(typeof closeGameModal==='function')closeGameModa
  fetchRoomCovers([room],true).then(ch=>{if(ch&&room&&String(room.id)===String(data.id)){applyRoomTheme();renderRooms()}});fetchProfiles([room.owner_id],true).then(ch=>{if(ch&&room)renderSeats()});
  await refreshSeats();loadChat();if(typeof fetchRoomContrib==='function')fetchRoomContrib(room.id);
  timers.forEach(clearInterval);timers=[setInterval(refreshSeats,1200),setInterval(loadChat,2500),setInterval(pollSignals,300),setInterval(syncPeers,1000),setInterval(seatHeartbeat,5000)];seatHeartbeat();
- playRoomEntry();if(typeof publishRoomEntry==='function')publishRoomEntry();await roomMic;if(_isOwnRoom)await autoSeat();else toast('👂 You are listening — tap an empty seat to join the mic');await sigPromise;pollSignals();syncPeers();updateRoomPeopleMeta();
+ playRoomEntry();if(typeof publishRoomEntry==='function')publishRoomEntry();await roomMic;await autoSeat();await sigPromise;pollSignals();syncPeers();updateRoomPeopleMeta();
 }
 function copyRoomId(){copyText(String(roomDisplayId(room)))}
 function editAnnouncement(){if(isOwner())roomSettings()}
@@ -4078,7 +4078,7 @@ async function tapSeat(no){no=Number(no);if(seatLongPressNo===no&&Date.now()-sea
   syncPeers();refreshSeats();
   if(micPromise)await micPromise.then(()=>syncPeers());
  }finally{seatMoveBusy=false}}
-async function autoSeat(reseat){if(!room||!me||mySeat||seatMoveBusy)return false;if(!reseat&&!isOwner())return false; /* listener auto-seat na, khali seat tap kore bosbe */const now=Date.now();if(now-lastAutoSeat<300)return false;lastAutoSeat=now;
+async function autoSeat(reseat){if(!room||!me||mySeat||seatMoveBusy)return false;const now=Date.now();if(now-lastAutoSeat<300)return false;lastAutoSeat=now;
  const total=seatTotal(),locked=extra.lockedSeats[room.id]||[];
  let no=null;
  if(wantSeatNo!==null&&!(Number(wantSeatNo)===0&&!isOwner())&&!seats.some(x=>Number(x.seat_no)===Number(wantSeatNo))&&!locked.includes(Number(wantSeatNo)))no=Number(wantSeatNo);
@@ -8445,7 +8445,9 @@ function startAdminSync(){
 // VOICE FREEZE (2026-12-19 21:36, user nije voice fix chaise bole
 // ei ekbar-i bodlano holo; 2026-12-20 21:36 user nije dure theke
 // porishkar shonar jonno mic sensitivity/gain bodlate bolay shudhu
-// mic capture/gain/level bodlano holo, signaling/seat order na):
+// mic capture/gain/level bodlano holo, signaling/seat order na;
+// 2026-12-20 21:52 user ager voice system firay dite bolay
+// gain chain baad, raw mic direct, auto-seat entry ferot):
 // ekhon theke niche-r voice block
 // (mic on/off, speaker, WebRTC offer/answer/ICE, signaling, audio
 // relay) PORIBORTON KORA JABE NA - kotha bola/shona kokhono bodlabe
@@ -8454,7 +8456,7 @@ function startAdminSync(){
 // ===== Free WebRTC voice: seat = mic on, mute = no audio sent =====
 let audioCtx=null,voiceStatus={},peerMeta={},pendingIce={},levelTimers=[],muteSyncUntil=0,speakingLevels={},lastLevelSent=0,lastLevelState=false,peerBytes={},peerCand={},peerPath={};
 let voiceSession=Math.random().toString(36).slice(2)+Date.now().toString(36);
-let rawMicStream=null,micBoostNodes=null,micLevelPct=0,micStartPromise=null,micTestRestoreMuted=null,micTestTimer=null;
+let micLevelPct=0,micStartPromise=null,micTestRestoreMuted=null,micTestTimer=null;
 function newVoiceSession(){voiceSession=Math.random().toString(36).slice(2)+Date.now().toString(36)}
 function ensureAudioCtx(){try{if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
  if(audioCtx.state==='suspended')audioCtx.resume()}catch(e){}return audioCtx}
@@ -8475,58 +8477,33 @@ function updateVoiceButtons(){const m=document.getElementById('muteBtn');
  if(m)m.textContent=!mySeat?'🎙️ Tap a seat to talk':muted?'🔇 Mic Off (Mute)':'🎙️ Mic On';
  const m2=document.getElementById('muteBtn2');if(m2){m2.textContent=muted?'🔇':'🎙️';m2.classList.toggle('muted',muted)}
  document.querySelectorAll('.speakerBtn').forEach(b=>b.textContent=speakerOn?'🔊':'🔇')}
-function applyMuteState(){if(rawMicStream)rawMicStream.getAudioTracks().forEach(t=>t.enabled=!muted);
- if(localStream)localStream.getAudioTracks().forEach(t=>t.enabled=!muted);
+function applyMuteState(){if(localStream)localStream.getAudioTracks().forEach(t=>t.enabled=!muted);
  if(muted){setSpeaking(me.id,0);if(db&&room&&mySeat)seats.filter(x=>String(x.profile_id)!==String(me.id)).forEach(x=>signal(x.profile_id,'level',{level:0}))}
  updateVoiceButtons();setVoiceNote()}
 function setVoiceNote(){const el=document.getElementById('voiceNote');if(el){el.style.display='none';el.textContent=''}return}
-function stopMicBoost(keepRaw){if(micBoostNodes){try{micBoostNodes.src.disconnect();micBoostNodes.hp.disconnect();
-  micBoostNodes.gain.disconnect();micBoostNodes.comp.disconnect();micBoostNodes.limiter.disconnect()}catch(e){}
-  micBoostNodes=null}
- if(rawMicStream&&rawMicStream!==keepRaw){rawMicStream.getTracks().forEach(t=>{try{t.stop()}catch(e){}})}
- if(rawMicStream!==keepRaw)rawMicStream=null}
-function buildMicBoost(raw){const ctx=ensureAudioCtx();if(!ctx){rawMicStream=raw;return raw}
- try{/* ROOT CAUSE FIX (216): age rawMicStream=raw bosiye stopMicBoost()
-     daka hoto, ar stopMicBoost sei notun raw track-i stop kore dito —
-     tai boosted stream, analyser wave, WebRTC ar relay sob silent chilo.
-     Ekhon notun raw rekhe shudhu purono chain/raw bondho hobe. */
-  stopMicBoost(raw);rawMicStream=raw;
-  const src=ctx.createMediaStreamSource(raw),hp=ctx.createBiquadFilter(),gain=ctx.createGain(),
-   comp=ctx.createDynamicsCompressor(),limiter=ctx.createDynamicsCompressor(),
-   dest=ctx.createMediaStreamDestination();
-  hp.type='highpass';hp.frequency.value=70;hp.Q.value=.7;
-  gain.gain.value=1.8;
-  comp.threshold.value=-20;comp.knee.value=18;comp.ratio.value=4;
-  comp.attack.value=.003;comp.release.value=.25;
-  limiter.threshold.value=-3;limiter.knee.value=0;limiter.ratio.value=20;
-  limiter.attack.value=.001;limiter.release.value=.12;
-  src.connect(hp);hp.connect(gain);gain.connect(comp);comp.connect(limiter);limiter.connect(dest);
-  /* destination shudhu MediaStreamDestination: nijer awaz speaker-e
-     jabe na, tai feedback/echo hobe na. WebRTC + relay ei boosted
-     stream-i pabe. */
-  micBoostNodes={src,hp,gain,comp,limiter,dest};return dest.stream}
- catch(e){rawMicStream=raw;micBoostNodes=null;return raw}}
 async function startMic(){ensureAudioCtx();
  if(micStartPromise)return micStartPromise;
  micStartPromise=(async()=>{
   const ctx=ensureAudioCtx();
   if(ctx&&ctx.state==='suspended'){try{await ctx.resume()}catch(e){}}
   const _live=st=>!!(st&&st.getAudioTracks().some(t=>t.readyState==='live'));
-  if(localStream&&!micFallback&&_live(localStream)&&(!rawMicStream||_live(rawMicStream))){
+  if(localStream&&!micFallback&&_live(localStream)){
    applyMuteState();watchLevel(localStream,me.id);
    Object.values(peers).forEach(pc=>{try{ensureTracks(pc)}catch(e){}});
    try{startRelayCapture();ensureRelayChannel()}catch(e){}return true}
   if(localStream&&!micFallback&&!_live(localStream)){localStream=null}
-  if(rawMicStream&&!_live(rawMicStream))rawMicStream=null;
   try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('no mic');
    const raw=await navigator.mediaDevices.getUserMedia({audio:{
     echoCancellation:{ideal:true},noiseSuppression:{ideal:true},autoGainControl:{ideal:true},
     channelCount:{ideal:1},sampleRate:{ideal:48000}}});
    if(ctx&&ctx.state==='suspended'){try{await ctx.resume()}catch(e){}}
-   localStream=buildMicBoost(raw);
+   /* 217: ager voice system ferot — raw mic track sorasori
+      WebRTC/relay-te jabe, majhe WebAudio gain chain nai.
+      Dur theke shonar jonno capture-e autoGainControl /
+      noiseSuppression / echoCancellation on thaklo. */
+   localStream=raw;
    micFallback=false;
-   if(rawMicStream)rawMicStream.getAudioTracks().forEach(t=>{t.enabled=!muted;t.onended=()=>{voiceStatus={};setVoiceNote()}});
-   localStream.getAudioTracks().forEach(t=>{t.enabled=!muted});
+   localStream.getAudioTracks().forEach(t=>{t.enabled=!muted;t.onended=()=>{voiceStatus={};setVoiceNote()}});
    watchLevel(localStream,me.id);startRelayCapture();ensureRelayChannel();
    Object.values(peers).forEach(pc=>{try{ensureTracks(pc)}catch(e){}});
    applyMuteState();return true}
@@ -8534,7 +8511,7 @@ async function startMic(){ensureAudioCtx();
     if(c2.state==='suspended'){try{await c2.resume()}catch(_){}}
     const dest=c2.createMediaStreamDestination(),osc=c2.createOscillator(),g=c2.createGain();
     osc.frequency.value=440;g.gain.value=0;osc.connect(g);g.connect(dest);osc.start();
-    stopMicBoost();localStream=dest.stream;micFallback=true;
+    localStream=dest.stream;micFallback=true;
     localStream.getAudioTracks().forEach(t=>{t.enabled=!muted});
     Object.values(peers).forEach(pc=>{try{ensureTracks(pc)}catch(_){}});
     applyMuteState();return true}catch(_){localStream=null;updateVoiceButtons();setVoiceNote();return false}}
@@ -8569,7 +8546,7 @@ function watchLevel(stream,pid){const key=String(pid)+':'+(stream&&stream.id||''
   if(String(pid)===String(me.id))broadcastLevel(muted?0:level)},140);
  levelTimers.push(timer)}catch(e){}}
 async function toggleMute(){ensureAudioCtx();
- if(!mySeat){toast('👂 You are listening — tap an empty seat to join the mic');return}
+ if(!mySeat){toast('🎙️ Tap an empty seat to talk');return}
  if(!localStream){muted=false;const ok=await startMic();if(!ok){toast('Mic Allow dao ni');return}
   muteSyncUntil=Date.now()+4000;await db.from('seats').update({muted:false}).eq('id',mySeat.id);
   toast('🎙️ Mic on hoyeche');syncPeers();return}
@@ -8596,9 +8573,6 @@ function beepTest(){const ctx=ensureAudioCtx();if(!ctx)return;
  o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+0.75);
  const el=document.getElementById('soundResult');if(el)el.textContent='Beep bajlo. Shunte na pele speaker/PC/MuMu volume dekho.'}
 async function micTest(){const wasMuted=muted;
- if(mySeat&&wasMuted){const el0=document.getElementById('soundResult');
-  if(el0)el0.textContent='Seat-e mute ache — age Mic On kore tarpor Mic Test dao, na hole awaz jabe na.';
-  return}
  if(micTestTimer){clearTimeout(micTestTimer);micTestTimer=null}
  micTestRestoreMuted=wasMuted;muted=false;applyMuteState();
  const ok=await startMic();applyMuteState();
@@ -8617,13 +8591,13 @@ async function remoteTest(){ensureAudioCtx();speakerOn=true;updateVoiceButtons()
 function closePeer(pid){try{peers[pid]&&peers[pid].close()}catch(e){}
  delete peers[pid];delete peerMeta[pid];delete pendingIce[pid];delete voiceStatus[pid];delete peerBytes[pid];delete peerPath[pid];
  const a=document.getElementById('audio-'+pid);if(a){a.srcObject=null;a.remove()}}
-function becomeListener(){/* seat theke namle room-e listener: mic bondho, kintu shona cholbe */
+function becomeListener(){/* seat theke namle mic/peer bondho, abar seat-e boslei voice chalu */
  Object.keys(peers).forEach(closePeer);voiceStatus={};peerMeta={};pendingIce={};peerBytes={};peerCand={};peerPath={};
  if(relayCapture){try{relayCapture.node.onaudioprocess=null;relayCapture.node.disconnect();relayCapture.src.disconnect()}catch(e){}relayCapture=null}
  levelTimers.forEach(clearInterval);levelTimers=[];speakingLevels={};if(typeof watchedLevels!=='undefined')watchedLevels.clear();
  document.querySelectorAll('.seat.speaking').forEach(e=>e.classList.remove('speaking'));
  if(localStream){localStream.getTracks().forEach(t=>{try{t.stop()}catch(e){}});localStream=null}
- stopMicBoost();micLevelPct=0;muted=true;if(micTestTimer){clearTimeout(micTestTimer);micTestTimer=null}micTestRestoreMuted=null;updateVoiceButtons();
+ micLevelPct=0;muted=true;if(micTestTimer){clearTimeout(micTestTimer);micTestTimer=null}micTestRestoreMuted=null;updateVoiceButtons();
  if(room){ensureRelayChannel();lastPresenceSent=0;setTimeout(()=>{syncPeers()},60)}}
 function sendRoomPresence(){if(!room||!me||!relayChannel||!relayJoined)return;const now=Date.now();
  if(now-lastPresenceSent<4000)return;lastPresenceSent=now;
@@ -8633,10 +8607,10 @@ function noteRoomPresence(p){if(!p||!room||!me||String(p.f)===String(me.id))retu
  roomPresence[String(pid)]={at:Date.now(),name:String(p.name||'').slice(0,40),seat:!!p.seat};
  if(p.name&&!profiles[pid])profiles[pid]={id:pid,name:String(p.name).slice(0,40)};
  updateRoomPeopleMeta();
- if(mySeat&&!p.seat&&!seats.some(x=>String(x.profile_id)===String(pid))&&(wasNew||!peers[pid]))syncPeers()}
+}
 function stopVoice(){stopRelay();Object.keys(peers).forEach(closePeer);voiceStatus={};peerMeta={};pendingIce={};peerBytes={},peerCand={};peerPath={};
  levelTimers.forEach(clearInterval);levelTimers=[];speakingLevels={};if(typeof watchedLevels!=='undefined')watchedLevels.clear();document.querySelectorAll('.seat.speaking').forEach(e=>e.classList.remove('speaking'));
- if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null}stopMicBoost();micLevelPct=0;
+ if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null}micLevelPct=0;
  if(micTestTimer){clearTimeout(micTestTimer);micTestTimer=null}micTestRestoreMuted=null;stopMicTest();const box=document.getElementById('audios');if(box)box.innerHTML='';
  updateVoiceButtons();setVoiceNote()}
 async function signal(to,type,data,session){if(!room||!me)return;
@@ -8674,7 +8648,7 @@ function subscribeVoiceRealtime(){unsubscribeVoiceRealtime();if(!db||!db.channel
   .on('postgres_changes',{event:'INSERT',schema:'public',table:'voice_signals',filter:'receiver_id=eq.'+me.id},()=>pollSignals())
   .subscribe()}catch(e){voiceChannel=null}}
 function unsubscribeVoiceRealtime(){try{if(voiceChannel&&db)db.removeChannel(voiceChannel)}catch(e){}voiceChannel=null}
-function ensureTracks(pc){if(!pc||!mySeat)return 0;let added=0; /* listener mic pathabe na */
+function ensureTracks(pc){if(!pc||!mySeat)return 0;let added=0;
  if(localStream)localStream.getAudioTracks().forEach(t=>{if(t.readyState!=='live')return;
   if(pc.getSenders().some(x=>x.track===t))return;
   const snd=pc.getSenders().find(x=>!x.track||x.track.kind==='audio');
@@ -8746,13 +8720,11 @@ async function sendOffer(pid,force){if(!room)return;if(mySeat&&!localStream)awai
  finally{meta.makingOffer=false}}
 let syncingPeers=false;
 async function syncPeers(){if(room){ensureRelayChannel();sendRoomPresence();if(mySeat&&localStream&&!micFallback)startRelayCapture()}
- if(!room){Object.keys(peers).forEach(closePeer);return}if(syncingPeers)return;syncingPeers=true;
+ if(!room||!mySeat){Object.keys(peers).forEach(closePeer);return}if(syncingPeers)return;syncingPeers=true;
  try{
  if(mySeat&&!localStream)await startMic();
  loadTurnCredentials();
- const _seatedOthers=seats.filter(s=>String(s.profile_id)!==String(me.id));
- const _listenerOthers=mySeat?roomListenerIds().filter(id=>String(id)!==String(me.id)).map(id=>({profile_id:id})):[];
- const others=[..._seatedOthers,..._listenerOthers.filter(x=>!_seatedOthers.some(s=>String(s.profile_id)===String(x.profile_id)))];
+ const others=seats.filter(s=>String(s.profile_id)!==String(me.id));
  for(const s of others){makePeer(s.profile_id);let pc=peers[s.profile_id],meta=peerMeta[s.profile_id];
   const iOffer=Number(me.id)<Number(s.profile_id),now=Date.now();
   const connected=pc.connectionState==='connected'||pc.iceConnectionState==='connected'||pc.iceConnectionState==='completed';
@@ -8798,8 +8770,7 @@ async function pollSignalsInner(){if(!room||!me)return;
   if(wrapped&&Date.now()-Number(m.payload.ts||0)>120000)continue; // purono signal bad
   if(!seats.some(s=>String(s.profile_id)===String(m.sender_id))&&!refreshed){refreshed=true;await refreshSeats()}
   const _senderSeated=seats.some(s=>String(s.profile_id)===String(m.sender_id));
-  if(!mySeat&&!_senderSeated)continue; /* listener shudhu seated-der awaz nibe */
-  if(mySeat&&!_senderSeated)noteRoomPresence({f:m.sender_id,seat:false}); /* listener offer */
+  if(!mySeat||!_senderSeated)continue; /* ager system: seat-e bosha manush-i kotha bolbe/shunbe */
   if(mySeat&&!localStream)await startMic();
   let pc=makePeer(m.sender_id),meta=peerMeta[m.sender_id];
   const desc=payload&&payload.desc?payload.desc:payload,offerMode=payload&&payload.mode;
@@ -8878,7 +8849,7 @@ function startRelayCapture(){try{
  const ratio=ctx.sampleRate/16000;let acc=[],accSum=0,accN=0,frac=0;
  node.onaudioprocess=e=>{try{
    if(!room||!mySeat||muted||!relayChannel||!relayJoined)return;
-   if(!seats.some(x=>String(x.profile_id)!==String(me.id))&&!roomListenerIds().length&&!Object.keys(peers).length){acc=[];return}
+   if(!seats.some(x=>String(x.profile_id)!==String(me.id))&&!Object.keys(peers).length){acc=[];return}
    const inp=e.inputBuffer.getChannelData(0);
    for(let i=0;i<inp.length;i++){accSum+=inp[i];accN++;frac+=1;
     if(frac>=ratio){acc.push(accSum/Math.max(1,accN));accSum=0;accN=0;frac-=ratio}}
@@ -8897,7 +8868,7 @@ function startRelayCapture(){try{
  node.connect(sink);sink.connect(ctx.destination);
  relayCapture={src,node,stream:localStream}}catch(e){}}
 function playRelayChunk(p){try{
- if(!p||!room||String(p.f)===String(me.id)||!p.d)return; /* listener-o relay shunbe */
+ if(!p||!room||String(p.f)===String(me.id)||!p.d)return;
  /* sender muted hole capture dik thekei chunk ashe na; stale seats
     list diye ekhane awaz atkano jabe na */
  relayReceivedAt[p.f]=Date.now();relayCount[p.f]=(relayCount[p.f]||0)+1;
@@ -8930,7 +8901,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-20-mic-wave-voice-fix';
+const SH_BUILD='2026-12-20-voice-pre214-restore';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
