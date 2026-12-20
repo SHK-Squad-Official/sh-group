@@ -2413,6 +2413,29 @@ html.sh-smooth .foodCard,html.sh-smooth .cfTile{transition:opacity .16s ease,tra
 html.sh-smooth .listrow,html.sh-smooth .menurow{content-visibility:auto;contain-intrinsic-size:auto 56px}
 html.sh-smooth #chat,html.sh-smooth .seatName,html.sh-smooth .welcomeBox,html.sh-smooth .announceBox{text-shadow:0 1px 3px #000c!important}
 </style>
+<style id="shNameScroll">
+/* 186: lomba user name nijer text area-r bhitore smooth scroll.
+   Shudhu 14 character-er beshi name-e, transform-only (kom load),
+   SVIP rong eki, layout jump nai. Lite/slow/reduced-motion-e bondho,
+   game khola thakle pichoner room-er name ager niyomei paused. */
+.nameScroll{display:inline-block;max-width:100%;overflow:hidden;white-space:nowrap;vertical-align:bottom;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+ mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.nameScroll>i{display:inline-block;font-style:normal;white-space:nowrap;
+ animation:nameScrollRun var(--ndur,9s) linear infinite}
+.nameScrollGap{display:inline-block;padding:0 .55em;opacity:.55;font-size:.72em;vertical-align:middle}
+@keyframes nameScrollRun{0%,12%{transform:translateX(0)}88%,100%{transform:translateX(-50%)}}
+.seat small .nameScroll{max-width:78px}
+#chat .chatHead>b .nameScroll{max-width:100%}
+.profName .nameScroll{max-width:min(76vw,330px)}
+.onlineNameLine .nm{min-width:0}
+.onlineNameLine .nameScroll,.listrow .grow .nameScroll,.gTopWho .nameScroll{max-width:100%}
+.rankPod .rpName .nameScroll,.rpPodName .nameScroll{max-width:100%}
+.gPlayer .gName .nameScroll{max-width:100%}
+.mename,.mineName,.famMemName,.sname,.gTopWho,.listrow .grow{min-width:0;overflow:hidden}
+html.sh-lite .nameScroll>i,html.sh-slow .nameScroll>i{animation:none!important;transform:none!important}
+@media(prefers-reduced-motion:reduce){.nameScroll>i{animation:none!important;transform:none!important}}
+</style>
 </head><body class="login-mode page-home">
 <noscript><div style="max-width:560px;margin:40px auto;padding:20px;font-family:system-ui,sans-serif;text-align:center"><h1>SH-Group Voice Chat Rooms</h1><p>Free live voice party chat app — create your own room, voice chat with friends, send gifts, play games and build a family.</p><p>Please turn on JavaScript to run the app. Devoloper By Shakib.</p></div></noscript>
 
@@ -3204,7 +3227,11 @@ function renderCats(){const el=document.getElementById('roomCats');if(!el)return
  el.innerHTML=cats.map(c=>`<button class="${roomCat===c[0]?'on':''}" onclick="roomCat='${c[0]}';renderCats();renderRooms()">${c[1]} ${c[0]}</button>`).join('')}
 function svipOf(id){const g=extra.svipGrants||{};if(id!=null&&Object.prototype.hasOwnProperty.call(g,id))return Math.max(0,Math.min(9,Number(g[id])||0));if(me&&String(id)===String(me.id))return Math.max(0,Math.min(9,Number(extra.svip)||0));const pr=(typeof profiles!=='undefined'&&profiles)?profiles[id]:null;return Math.max(0,Math.min(9,Number(pr&&pr.svip)||0))}
 function svipBadge(id,cls){const lv=svipOf(id);return lv?'<span class="svipbadge lv'+lv+' '+(cls||'')+'">👑SVIP'+lv+'</span>':''}
-function svipName(name,id,cls){const lv=svipOf(id);const n=esc(name||'SH User');return lv?'<span class="svipname svipname'+lv+' '+(cls||'')+'">'+n+'</span>':n}
+function svipName(name,id,cls){const lv=svipOf(id);const raw=String(name||'SH User');const n=esc(raw);
+ const inner=lv?'<span class="svipname svipname'+lv+' '+(cls||'')+'">'+n+'</span>':n;
+ const len=[...raw].length;if(len<=14)return inner;
+ const dur=Math.max(7,Math.min(15,Math.round(len*0.45)));
+ return '<span class="nameScroll" style="--ndur:'+dur+'s" title="'+n+'"><i>'+inner+'<span class="nameScrollGap">✦</span>'+inner+'<span class="nameScrollGap">✦</span></i></span>'}
 function syncMySvip(render){if(!me)return false;const g=extra.svipGrants||{};if(!Object.prototype.hasOwnProperty.call(g,me.id))return false;const lv=Math.max(0,Math.min(9,Number(g[me.id])||0));const changed=Number(extra.svip||0)!==lv;extra.svip=lv;if(changed){saveExtra();if(render!==false){renderMe();if(room)renderSeats()}}return changed}
 function renderMe(){if(!me)return;syncMySvip(false);
  const vis=extra.visitors.length;
@@ -5298,7 +5325,7 @@ function slotOnlineHtml(){const list=(typeof seats!=='undefined'?seats:[]).slice
  const avs=list.length?list.map(st=>{const pp=profiles[st.profile_id];return avatarHtml((pp&&pp.name)||st.name||'',avatarOf(st.profile_id,pp),30)}).join(''):avatarHtml(me.name,avatarOf(me.id,profiles[me.id]),30);
  const count=list.length||1;return `<div class="avs">${avs}</div>Online: ${count}`}
 function slotCellHtml(sym){return `<div class="slotCell ${sym==='7️⃣'?'seven':''}">${sym==='7️⃣'?'7':sym}</div>`}
-function slotHtml(){const sym=['🔔','🔔','🔔','7️⃣','7️⃣','7️⃣','🍇','🍇','🍇'];
+function slotHtml(){const sym=['🔔','🔔','🔔','7️⃣','7️⃣','7️⃣','🍇','🍇','🍇'];setTimeout(()=>{slotBoostWarm().then(slotNewLuckBadge).catch(()=>{})},0);
  return `<div class="slotWrap"><div class="slotLightHalo" id="slotLightHalo"></div>
  <div class="slotTopRow"><span class="slotCoin"><span class="cc">🪙</span><span id="gameCoins">${fmtFull(me.coins)}</span></span>
  <button class="slotIconBtn" onclick="openSlotInfo()" title="Info">i</button><span class="sp"></span>
@@ -5317,6 +5344,7 @@ function slotHtml(){const sym=['🔔','🔔','🔔','7️⃣','7️⃣','7️⃣
   <div class="slotStat"><label>TODAY'S WIN</label><div id="slotTodayWin">${fmt(gameTodayWin('slot'))}</div></div>
   <div class="slotStat"><label>WIN</label><div id="slotWin">0</div></div>
  </div>
+ <div id="slotNewLuck" style="text-align:center;font-size:11px;font-weight:800;color:#ffe082;min-height:14px"></div>
  <div class="slotResult" id="resultBanner"></div>
  <div class="slotControls">
   <button id="slotBetMinus" onclick="slotBetStep(-1)">BET<br>−</button>
@@ -5326,6 +5354,10 @@ function slotHtml(){const sym=['🔔','🔔','🔔','7️⃣','7️⃣','7️⃣
  </div>
  <div class="slotMiles">${[['🧰','5M'],['🧰','50M'],['🧰','250M'],['🧰','500M'],['🧰','2500M']].map(x=>`<div><span>${x[0]}</span>${x[1]}</div>`).join('')}</div>
  </div>`}
+function slotNewLuckBadge(){const el=document.getElementById('slotNewLuck');if(!el||!me)return;
+ const st=slotBoostState(),ca=slotBoostCreatedAt(st);
+ const left=ca&&Date.now()-ca<7*864e5?Math.max(0,30-(Number(st.spins)||0)):0;
+ el.textContent=left>0?'🍀 New Player Luck active · '+left+' boosted spins left':''}
 function openSlotInfo(){openModal(`<div class="gameSheet slotPay">
  <div style="display:flex;align-items:flex-start;gap:12px"><div style="font-size:30px;line-height:1.05">●─●─●<br>●─●─●<br>●─●─●</div>
  <div style="flex:1"><h3>Classic Slot</h3><div class="lines">5 Lines · Lucky 777</div></div>
@@ -5335,9 +5367,9 @@ function openSlotInfo(){openModal(`<div class="gameSheet slotPay">
  <div>💎 💎 💎 = 20K</div><div>🍉 🍉 🍉 = 10K</div>
  <div>🍇 🍇 🍇 = 6,000</div><div>🥭 🥭 🥭 = 3,000</div>
  <div>🍒 🍒 🍒 = 1,000</div><div>🍒 🍒 ANY = 600</div></div>
- <p style="line-height:1.55"><b>🏆 Win tier:</b> 6x bet or more = <b>BIG WIN</b>, 10x or more = <b>MEGA WIN</b>, 20x or more = <b>SUPER WIN</b>, 60x or more = <b>GRAND WIN</b> — the banner floats above the game and the speaker announces 'Big Win' / 'Mega Win' / 'Super Win' / 'Grand Win' and a light gradient glow shines around the whole game (turn sound 🔇 off to mute the voice too).<br>5 lines: top row, middle row, bottom row and 2 diagonals. Paytable is for 1,000 coins TOTAL BET — bigger bets win proportionally more. Multiple line hits in one spin add up.</p>
+ <p style="line-height:1.55"><b>🏆 Win tier:</b> 6x bet or more = <b>BIG WIN</b>, 10x or more = <b>MEGA WIN</b>, 20x or more = <b>SUPER WIN</b>, 60x or more = <b>GRAND WIN</b> — the banner floats above the game and the speaker announces 'Big Win' / 'Mega Win' / 'Super Win' / 'Grand Win' and a light gradient glow shines around the whole game (turn sound 🔇 off to mute the voice too).<br>5 lines: top row, middle row, bottom row and 2 diagonals. Paytable is for 1,000 coins TOTAL BET — bigger bets win proportionally more. Multiple line hits in one spin add up.<br><b>🍀 New Player Luck:</b> new IDs get extra win chance on their first 30 Lucky 777 spins within 7 days of ID creation. The boost is strongest in the first 10 spins and tapers to normal after spin 30.</p>
  <p><b>History:</b> ${gameHistory.slice(-8).join(' · ')||'—'}</p>
- <button class="gold" onclick="openGame('slot','Lucky777')">← Lucky 777-e firo</button></div>`)}
+ <button class="gold" onclick="openGame('slot','Lucky777')">← Back to Lucky 777</button></div>`)}
 function slotBeep(freq){if(extra.slotSound===false)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
  slotBeep.ctx=slotBeep.ctx||new AC();const ctx=slotBeep.ctx;if(ctx.state==='suspended')ctx.resume();
  const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=freq||660;
@@ -5966,6 +5998,70 @@ function showSlotWinTier(tier,prize){const head=document.querySelector('.slotHea
    if(k>=1)clearInterval(slotWinCountTimer)};
   tick();slotWinCountTimer=setInterval(tick,window.__SH_ULITE?160:100)}
  slotWinTimer=setTimeout(()=>{glow.classList.remove('show');if(halo)halo.classList.remove('show')},dur+80)}
+/* ===== Lucky 777 New Player Luck (item 185) =====
+   New ID (account age < 7 days) + first 30 spins only.
+   Rescue chance when natural prize < bet: spins 1-10 = 45%,
+   11-20 = 30%, 21-30 = 18%; pity guarantee after 2 (phase 1)
+   or 3 (phase 2-3) straight no-win spins. Forced line is a
+   modest symbol (mostly cherry/mango), never forced 777/bell,
+   total forced prize capped at 20x bet and 3,000,000 coins.
+   Natural wins/prizes are never reduced. State is per user ID
+   in extra (phone-local); account age comes from server
+   profiles.created_at when available. */
+function slotBoostState(){extra.slotNewBoost=extra.slotNewBoost&&typeof extra.slotNewBoost==='object'?extra.slotNewBoost:{};
+ const k=String(me?me.id:'0');
+ if(!extra.slotNewBoost[k]||typeof extra.slotNewBoost[k]!=='object')
+  extra.slotNewBoost[k]={spins:0,sinceWin:0,createdAt:0,checkedAt:0};
+ const st=extra.slotNewBoost[k];
+ st.spins=Math.max(0,Number(st.spins)||0);st.sinceWin=Math.max(0,Number(st.sinceWin)||0);
+ st.createdAt=Number(st.createdAt)||0;st.checkedAt=Number(st.checkedAt)||0;return st}
+function slotBoostCreatedAt(st){
+ const cand=[st&&st.createdAt,me&&me.created_at,
+  (typeof profiles!=='undefined'&&profiles&&me&&profiles[me.id])?profiles[me.id].created_at:0,
+  (extra.inviteEligibleAt&&me)?extra.inviteEligibleAt[String(me.id)]:0];
+ let best=0;for(const c of cand){const t=typeof c==='number'?c:Date.parse(c||'');
+  if(isFinite(t)&&t>0&&(!best||t<best))best=t}
+ if(best&&st&&st.createdAt!==best)st.createdAt=best;
+ return best}
+async function slotBoostWarm(){if(!me)return 0;const st=slotBoostState();
+ let ca=slotBoostCreatedAt(st);
+ if(!ca&&typeof db!=='undefined'&&db&&Date.now()-st.checkedAt>60000){
+  st.checkedAt=Date.now();
+  try{const q=await db.from('profiles').select('created_at').eq('id',me.id).maybeSingle();
+   const t=q&&q.data&&q.data.created_at?Date.parse(q.data.created_at):NaN;
+   if(isFinite(t)&&t>0){st.createdAt=t;ca=t;saveExtra()}}catch(e){}}
+ return ca}
+async function slotBoostSpinNo(){if(!me)return 0;const st=slotBoostState();
+ if(st.spins>=30)return 0;
+ const ca=await slotBoostWarm();
+ if(!ca)return 0;
+ const age=Date.now()-ca;
+ if(age<0||age>=7*864e5)return 0;
+ return st.spins+1}
+function slotBoostGrid(grid,spinBet,spinNo,sinceWin){
+ const natural=slotPrize(grid,spinBet).prize;
+ if(natural>=spinBet)return grid;
+ const phase=spinNo<=10?0:spinNo<=20?1:2;
+ const chance=[0.45,0.30,0.18][phase];
+ const pity=sinceWin>=(phase===0?2:3);
+ if(!pity&&Math.random()>=chance)return grid;
+ const dist=phase===0?[['🍒',65],['🥭',25],['🍇',8],['🍉',2]]
+                     :[['🍒',75],['🥭',20],['🍇',5]];
+ const cap=Math.min(spinBet*20,3000000);
+ const pick=()=>{let r=Math.random()*100;for(const[sym,w]of dist){if((r-=w)<0)return sym}return '🍒'};
+ for(let tries=0;tries<12;tries++){
+  const ng=grid.slice(),line=SLOT_LINES[Math.floor(Math.random()*SLOT_LINES.length)],sym=pick();
+  line.forEach(i=>ng[i]=sym);
+  const p=slotPrize(ng,spinBet).prize;
+  if(p>natural&&p<=cap)return ng}
+ /* fallback: cherry line, or cherry-cherry for very big bets */
+ for(let tries=0;tries<12;tries++){
+  const ng=grid.slice(),line=SLOT_LINES[Math.floor(Math.random()*SLOT_LINES.length)];
+  if(spinBet<=cap){line.forEach(i=>ng[i]='🍒')}
+  else{ng[line[0]]='🍒';ng[line[1]]='🍒';ng[line[2]]='🍋'}
+  const p=slotPrize(ng,spinBet).prize;
+  if(p>natural&&p<=cap)return ng}
+ return grid}
 async function spinSlot(){if(gameBusy)return false;const spinBet=bet;
  if(!await gameSpend())return false;
  const cells=()=>document.querySelectorAll('#slotGrid .slotCell');
@@ -5975,13 +6071,18 @@ async function spinSlot(){if(gameBusy)return false;const spinBet=bet;
  const rb=document.getElementById('resultBanner');if(rb)rb.textContent='';showSlotWinTier({key:'',label:'BIG WIN',x:0},0);
  ['slotSpinBtn','slotBetMinus','slotBetPlus'].forEach(id=>{const b=document.getElementById(id);if(b)b.disabled=true});
  slotBeep(520);
- const grid=Array.from({length:9},slotRandomSymbol);
+ const boostSpin=await slotBoostSpinNo();
+ const boostState=boostSpin?slotBoostState():null;
+ const grid=boostSpin?slotBoostGrid(Array.from({length:9},slotRandomSymbol),spinBet,boostSpin,boostState.sinceWin)
+                     :Array.from({length:9},slotRandomSymbol);
  const stopAt=[650,1050,1450],started=Date.now();
  const _cells=[...cells()];await new Promise(resolve=>{const iv=setInterval(()=>{const t=Date.now()-started;let done=true;
   _cells.forEach((c,i)=>{const col=i%3;if(t<stopAt[col]){done=false;setCell(c,slotRandomSymbol())}
    else if(c.classList.contains('spinning')){c.classList.remove('spinning');setCell(c,grid[i]);slotBeep(700+col*160)}});
   if(done||t>1900){clearInterval(iv);_cells.forEach((c,i)=>{c.classList.remove('spinning');setCell(c,grid[i])});resolve()}},100)});
  const{prize,winLines}=slotPrize(grid,spinBet);
+ if(boostSpin&&boostState){boostState.spins=boostSpin;
+  boostState.sinceWin=prize>0?0:boostState.sinceWin+1;saveExtra();slotNewLuckBadge()}
  const winCells=new Set();winLines.forEach(li=>SLOT_LINES[li].forEach(i=>winCells.add(i)));
  cells().forEach((c,i)=>c.classList.toggle('winLine',winCells.has(i)));
  const label=grid.slice(3,6).join(' ');
@@ -7685,7 +7786,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-20-game-records-crazy-lucky-super';
+const SH_BUILD='2026-12-20-lucky777-new-luck-name-scroll';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
