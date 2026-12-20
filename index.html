@@ -1981,6 +1981,15 @@ html.sh-lite .seat.speaking .avatar{box-shadow:0 0 0 4px #00ffcc88!important}
 /* Lite phone-e boro ghurni rays halka: spin bondho, particle kom */
 html.sh-lite .giftRays,html.sh-lite .rocketRays{animation:none!important;width:110vmax;height:110vmax;opacity:.5}
 html.sh-lite .giftParticle:nth-child(even),html.sh-lite .entrySpark:nth-child(even){display:none}
+/* Gorom/slow komano: sobsomoy chola sajano animation halka.
+   Speaking ring, game winner, rocket launch ager motoi thakbe. */
+.svipname{animation-duration:5s!important;filter:brightness(1.22) saturate(1.3) drop-shadow(0 1px 2px rgba(0,0,0,.55))!important}
+html.sh-lite .svipname,html.sh-lite .svipbadge.lv8,html.sh-lite .svipbadge.lv9,html.sh-lite .giftTile span,html.sh-lite .giftPanel .giftTile span,html.sh-lite #rocketBox .rocketWidgetIcon,html.sh-lite .rgmItem span,html.sh-lite .storePreview:before,html.sh-lite .storePreview span,html.sh-lite .giftTile:before,html.sh-lite .loginSlide,html.sh-lite .loginSparkles i,html.sh-lite #roomFloat,html.sh-lite .toolbar .giftbtn,html.sh-lite .roomside .evicon,html.sh-lite #roomView .roomside .evicon,html.sh-lite .framePreview:before,html.sh-lite .framePreview:after,html.sh-lite .avatar.framed:after{animation:none!important}
+html.sh-lite .rgmTrack{animation-duration:22s!important}
+html.sh-lite #roomView:before{animation:none!important}
+html.sh-lite *{box-shadow:none!important}
+html.sh-lite .seat.speaking .avatar{box-shadow:0 0 0 4px #00ffcc88!important}
+html.sh-lite .card,html.sh-lite .listrow,html.sh-lite .sheet{box-shadow:0 1px 5px #0002!important}
 </style>
 
 <style id="shRoomChatShot">
@@ -2134,7 +2143,7 @@ html.sh-lite .giftParticle:nth-child(even),html.sh-lite .entrySpark:nth-child(ev
 </style>
 <script>/* Lite mode detect: kom RAM/core ba data-saver hole heavy effect off */
 try{var _dm=navigator.deviceMemory||8,_hc=navigator.hardwareConcurrency||8,_sd=navigator.connection&&navigator.connection.saveData;
-if(_dm<=4||_hc<=4||_sd)document.documentElement.classList.add('sh-lite');
+if(_dm<=6||_hc<=6||_sd)document.documentElement.classList.add('sh-lite');
 document.addEventListener('visibilitychange',function(){document.body&&document.body.classList.toggle('sh-hidden',document.hidden)});}catch(e){}
 </script>
 </head><body class="login-mode page-home">
@@ -3830,9 +3839,9 @@ function recordGamePlay(amount,game,betId){amount=Math.floor(Number(amount)||0);
   game:game||'Game',played:amount,commission,at:Date.now()});
  return true}
 let invitePolling=false;
-async function pollInvite(){if(!db||!me||invitePolling)return;invitePolling=true;
+let _invCursor=0;async function pollInvite(){if(!db||!me||invitePolling||document.hidden)return;invitePolling=true;
  try{await flushInvitePending();
-  const q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_INVITE__').order('id',{ascending:false}).limit(500);
+  let _q=db.from('messages').select('id,profile_id,text').eq('name','__SH_INVITE__');if(_invCursor)_q=_q.gt('id',_invCursor);const q=await _q.order('id',{ascending:false}).limit(_invCursor?100:500);(q.data||[]).forEach(m=>{_invCursor=Math.max(_invCursor,Number(m.id)||0)});
   if(q.error||!q.data){invitePolling=false;return}
   const w=inviteWallet();let changed=false,credit=0;
   q.data.slice().reverse().forEach(m=>{let ev=null;try{ev=JSON.parse(m.text)}catch(e){return}
@@ -4396,9 +4405,9 @@ async function pollRoomGiftsFast(){if(roomGiftPolling||!db||!me||!room||document
   if(changed){updateContribLabel();refreshContributionModal();
    if(room&&String(room.id)===String(rid))renderRocket()}}catch(e){}
  roomGiftPolling=false}
-setInterval(()=>{if(room&&me)pollRoomGiftsFast()},700);
-async function pollGiftWallet(){if(!db||!me||giftPolling)return;giftPolling=true;
- try{const q=await db.from('messages').select('id,room_id,profile_id,text').in('name',['__SH_GIFT__','__SH_DIAMOND__']).order('id',{ascending:false}).limit(300);
+setInterval(()=>{if(room&&me&&!document.hidden)pollRoomGiftsFast()},1200);
+let _gwCursor=0;async function pollGiftWallet(){if(!db||!me||giftPolling||document.hidden)return;giftPolling=true;
+ try{let _q=db.from('messages').select('id,room_id,profile_id,text').in('name',['__SH_GIFT__','__SH_DIAMOND__']);if(_gwCursor)_q=_q.gt('id',_gwCursor);const q=await _q.order('id',{ascending:false}).limit(_gwCursor?100:300);(q.data||[]).forEach(m=>{_gwCursor=Math.max(_gwCursor,Number(m.id)||0)});
   (q.data||[]).slice().reverse().forEach(m=>{try{const gv=JSON.parse(m.text);
    if(m.name==='__SH_GIFT__')recordGiftEvent(gv,m);
    else if(gv&&String(gv.userId)===String(me.id)&&gv.eventId){const w=myDiamondWallet();
@@ -5990,7 +5999,7 @@ function privateChat(name){
  setTimeout(()=>{const i=document.getElementById('pcInput');if(i)i.focus({preventScroll:true})},80)}
 let pmFetching=false,pmLastFetch=0;
 async function fetchPrivateMessages(force){if(!db||!me||pmFetching||(!force&&Date.now()-pmLastFetch<3500))return;pmFetching=true;pmLastFetch=Date.now();let added=false;const incoming=[];
- try{const q=await db.from('messages').select('id,text').eq('name','__SH_PM__').order('id',{ascending:true}).limit(500);
+ try{let _q=db.from('messages').select('id,text').eq('name','__SH_PM__');if(window._pmCursor)_q=_q.gt('id',window._pmCursor);const q=await _q.order('id',{ascending:true}).limit(window._pmCursor?100:500);(q.data||[]).forEach(m=>{window._pmCursor=Math.max(window._pmCursor||0,Number(m.id)||0)});
   const myDisplay=String(100000+Number(me.id||0));
   (q.data||[]).forEach(m=>{try{const r=JSON.parse(m.text);if(!r||!r.pmId)return;
    const mine=String(r.fromDisplay)===myDisplay,toMe=String(r.toId)===myDisplay;if(!mine&&!toMe)return;
@@ -6138,8 +6147,8 @@ async function applyGrant(g){if(!g||!me||String(g.toId)!==String(me.id))return;
   if(it&&it.cat==='Theme'&&room){extra.roomTheme=extra.roomTheme||{};extra.roomTheme[room.id]=g.item;saveExtra();applyRoomTheme()}
   if(it&&(it.cat==='Vehicle'||it.cat==='Entry'||it.cat==='Frame')&&typeof showEntryAnimation==='function')showEntryAnimation(it);
   renderMe();queueGrant(g.icon||(it&&it.icon)||'🎁','Admin sent '+(g.item)+'! 🎁🎉',(g.cat||(it&&it.cat)||'Gift')+' · Added to My Items and auto-used')}}
-async function pollGrants(){if(!db||!me)return;try{
- const q=await db.from('messages').select('id,text').eq('name','__SH_GRANT__').order('id',{ascending:false}).limit(60);
+let _grCursor=0;async function pollGrants(){if(!db||!me||document.hidden)return;try{
+ let _q=db.from('messages').select('id,text').eq('name','__SH_GRANT__');if(_grCursor)_q=_q.gt('id',_grCursor);const q=await _q.order('id',{ascending:false}).limit(_grCursor?30:60);(q.data||[]).forEach(m=>{_grCursor=Math.max(_grCursor,Number(m.id)||0)});
  if(q.error||!q.data)return;
  let seen=[];try{seen=JSON.parse(localStorage.getItem('shg_seen_grants')||'[]')}catch(e){}
  const fresh=[];let latestSvip=null;
@@ -6149,8 +6158,8 @@ async function pollGrants(){if(!db||!me)return;try{
  if(latestSvip&&!fresh.includes(latestSvip)){extra.svip=Math.max(0,Math.min(9,Number(latestSvip.svip)||0));extra.svipGrants=extra.svipGrants||{};extra.svipGrants[me.id]=extra.svip;extra.svipGrantAt=Number(latestSvip.at||Date.now());saveExtra();if(latestSvip.bundle&&extra.svip)applyBundleItems(latestSvip.bundle.items);renderMe();if(room)renderSeats()}
  if(fresh.length){localStorage.setItem('shg_seen_grants',JSON.stringify(seen.slice(-300)));
   for(const g of fresh)await applyGrant(g)}}catch(e){}}
-function startAdminSync(){pollAdminConfig();refreshRechargeRequests();refreshMyCoins();pollGrants();if(grantTimer)clearInterval(grantTimer);grantTimer=setInterval(()=>{if(document.hidden)return;pollGrants();if(typeof pollGiftWallet==='function')pollGiftWallet();if(typeof pollInvite==='function')pollInvite();if(typeof fetchPrivateMessages==='function')fetchPrivateMessages()},3000);if(typeof fetchPrivateMessages==='function')fetchPrivateMessages(true);if(typeof pollGiftWallet==='function')pollGiftWallet();if(typeof pollInvite==='function')pollInvite();if(adminSyncTimer)clearInterval(adminSyncTimer);
- adminSyncTimer=setInterval(()=>{if(document.hidden)return;pollAdminConfig();refreshRechargeRequests();refreshMyCoins();refreshSellerProfiles();syncMyProfileFromServer()},20000)}
+function startAdminSync(){pollAdminConfig();refreshRechargeRequests();refreshMyCoins();pollGrants();if(grantTimer)clearInterval(grantTimer);let _syncStep=0;grantTimer=setInterval(()=>{if(document.hidden)return;_syncStep=(_syncStep+1)%4;if(_syncStep===0)pollGrants();else if(_syncStep===1){if(typeof pollGiftWallet==='function')pollGiftWallet()}else if(_syncStep===2){if(typeof fetchPrivateMessages==='function')fetchPrivateMessages()}else if(typeof pollInvite==='function')pollInvite()},2500);if(typeof fetchPrivateMessages==='function')fetchPrivateMessages(true);if(typeof pollGiftWallet==='function')pollGiftWallet();if(typeof pollInvite==='function')pollInvite();if(adminSyncTimer)clearInterval(adminSyncTimer);
+ adminSyncTimer=setInterval(()=>{if(document.hidden)return;pollAdminConfig();refreshRechargeRequests();refreshMyCoins();refreshSellerProfiles();syncMyProfileFromServer()},45000)}
 // ####################################################################
 // VOICE FREEZE (2026-12-19 21:36, user nije voice fix chaise bole
 // ei ekbar-i bodlano holo): ekhon theke niche-r voice block
@@ -6545,7 +6554,7 @@ setInterval(()=>{if(document.hidden)return;const ev=eventList().filter(e=>e.live
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},4000);
-const SH_BUILD='2026-12-20-gift-cup-game-guard-50k-exp';
+const SH_BUILD='2026-12-20-phone-slow-heat-optimize';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
@@ -6554,7 +6563,7 @@ try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
  localStorage.removeItem('shg_buildcheck_at');
  let _bcLast=0,_bcBusy=false;
  const _bcRun=()=>{
-  if(_bcBusy||Date.now()-_bcLast<45000)return;
+  if(_bcBusy||Date.now()-_bcLast<180000)return;
   const _qs=new URLSearchParams(location.search);
   if(_qs.has('code')||location.hash.includes('access_token'))return;
   if(typeof room!=='undefined'&&room)return;
@@ -6593,7 +6602,7 @@ try{const _fxSweep=force=>{
   if(ef&&ef.style.display==='block'&&(force||now-(+ef.dataset.born||now)>5800)){ef.style.display='none';ef.innerHTML=''}
   if(giftGone){try{giftAnimQueue.length=0;giftAnimBusy=false}catch(e){}}
   if(rocketGone){try{rocketLaunchQueue.length=0;rocketLaunchBusy=false}catch(e){}}};
- setInterval(()=>_fxSweep(false),700);
+ setInterval(()=>{if(!document.hidden)_fxSweep(false)},1500);
  document.addEventListener('visibilitychange',()=>_fxSweep(document.hidden));
  window.addEventListener('pagehide',()=>_fxSweep(true));
 }catch(e){}
@@ -6615,7 +6624,7 @@ window.addEventListener('focus',()=>{if(!me)checkGoogleSession()});
 window.addEventListener('pagehide',leaveSeatOnClose);
 window.addEventListener('beforeunload',()=>{leaveSeatOnClose();if(me){try{localStorage.setItem('shg_me',JSON.stringify(me))}catch(e){}}});
 if(me){if(!db)seedLocal();showApp();ensureOwnRoom();loadRooms();startAdminSync()}
-setInterval(()=>{if(me&&!room&&!document.hidden)loadRooms()},10000);
+setInterval(()=>{if(me&&!room&&!document.hidden)loadRooms()},20000);
 
 // Android / browser Back button: step by step, never cut the app at once.
 // 1 dialog/overlay/banner -> 2 modal -> 3 chat/search -> 4 room Keep/Exit circles
@@ -6943,7 +6952,7 @@ async function installApp(){
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/;\s*wv\)/.test(navigator.userAgent||'')){
  window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
 }
-updateInstallBar();setInterval(()=>{if(!document.hidden)updateInstallBar()},4000);
+updateInstallBar();setInterval(()=>{if(!document.hidden)updateInstallBar()},20000);
 </script>
 <script>
 /* ===== ID tap -> profile, sob jaygay, sob user-er jonno =====
