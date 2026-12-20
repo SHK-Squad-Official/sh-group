@@ -1890,6 +1890,33 @@ html.sh-lite .seat.speaking .avatar{box-shadow:0 0 0 4px #00ffcc88!important}
 html.sh-lite .giftRays,html.sh-lite .rocketRays{animation:none!important;width:110vmax;height:110vmax;opacity:.5}
 html.sh-lite .giftParticle:nth-child(even),html.sh-lite .entrySpark:nth-child(even){display:none}
 </style>
+
+<style id="shRoomChatShot">
+/* Room chat screenshot style: seats-er niche transparent flow, message
+   ektar por ekta niche jome, upore scroll kore purono dekha jay.
+   Boxed chat container/border nai, room theme pichone dekha jabe. */
+#roomView .seats{flex:0 0 auto!important}
+#roomView .welcomebox{flex:0 1 auto!important;width:calc(100% - 96px)!important;max-height:none!important;margin:4px 0 6px!important;padding:10px 12px!important;background:rgba(3,20,38,.62)!important;border:0!important;border-radius:12px!important;box-shadow:none!important;color:#7ff0d4!important;font-size:13.5px!important;line-height:1.42!important;text-shadow:0 1px 3px #000}
+#roomView .announceWrap{flex:0 0 auto!important;width:calc(100% - 96px)!important;height:58px!important;margin:0 0 4px!important}
+#roomView .announcebox{background:rgba(3,20,38,.62)!important;border:0!important;border-radius:12px!important;box-shadow:none!important;color:#fff!important;text-shadow:0 1px 3px #000}
+#roomView .announcebox.expanded{background:rgba(3,20,38,.92)!important;box-shadow:0 -14px 34px #000b!important}
+#chat{flex:1 1 auto!important;min-height:64px!important;width:calc(100% - 96px)!important;margin:0!important;padding:4px 2px 8px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:none!important;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 20px);mask-image:linear-gradient(180deg,transparent 0,#000 20px)}
+#chat::-webkit-scrollbar{display:none!important;width:0!important}
+#chat .msg{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:5px 2px!important;margin:2px 0!important;color:#fff!important;font-size:14.5px!important;line-height:1.4!important;text-shadow:0 1px 4px #000,0 0 8px #0008}
+#chat .msg.sys{display:inline-block!important;width:fit-content;max-width:96%;background:rgba(0,0,0,.38)!important;border-radius:9px!important;padding:5px 10px!important;font-size:13px!important;color:#e8fff8!important}
+#chat .chatHead{display:flex;align-items:center;gap:6px;min-height:34px}
+#chat .chatava{width:34px!important;height:34px!important;flex:0 0 34px;margin:0!important;border:2px solid #ffffffcc!important;box-shadow:0 2px 8px #0009}
+#chat .chatHead>b{color:#fff;font-size:15px;font-weight:1000;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46%}
+#chat .chatOwner{flex:0 0 auto;background:linear-gradient(90deg,#ff3b30,#ff7a59);color:#fff;border-radius:99px;padding:2px 8px;font-size:11px;font-weight:1000;box-shadow:0 2px 8px #0008}
+#chat .chatId{background:rgba(0,0,0,.32)!important;border:0!important;color:#ffe082!important;padding:2px 7px!important}
+#chat .chatText{display:inline-block;margin:1px 0 0 40px;max-width:calc(100% - 44px);background:rgba(8,18,36,.56);border:1px solid rgba(255,255,255,.20);border-radius:4px 13px 13px 13px;padding:6px 11px;color:#fff;word-break:break-word;box-shadow:0 3px 10px #0005}
+#chat .msg.pending .chatText{opacity:.82}
+#chat .msg.failed .chatText{border-color:#ff8a80;background:rgba(90,10,10,.55)}
+#chat .sending{display:block;font-size:11px;color:#b9f6e4;margin-top:2px}
+#commentBar{width:calc(100% - 96px)!important;background:rgba(0,0,0,.40)!important;border:1px solid rgba(255,255,255,.28)!important;box-shadow:0 6px 18px #0007!important}
+@media(max-width:420px){#roomView .welcomebox,#roomView .announceWrap,#chat,#commentBar{width:calc(100% - 92px)!important}}
+@media(max-height:700px){#roomView .welcomebox{max-height:46px!important;overflow:hidden!important;font-size:12.5px!important;padding:7px 10px!important}#roomView .announceWrap{height:50px!important}#roomView .announcebox{max-height:50px!important}#chat{min-height:52px!important}}
+</style>
 <script>/* Lite mode detect: kom RAM/core ba data-saver hole heavy effect off */
 try{var _dm=navigator.deviceMemory||8,_hc=navigator.hardwareConcurrency||8,_sd=navigator.connection&&navigator.connection.saveData;
 if(_dm<=4||_hc<=4||_sd)document.documentElement.classList.add('sh-lite');
@@ -2840,7 +2867,7 @@ function chatNearBottom(c){return !c||!c.children.length||c.scrollTop+c.clientHe
 function chatScrollBottom(smooth){const c=document.getElementById('chat');if(!c)return;const go=()=>{try{c.scrollTo({top:c.scrollHeight,behavior:smooth?'smooth':'auto'})}catch(e){c.scrollTop=c.scrollHeight}};requestAnimationFrame(go);setTimeout(go,70)}
 function toggleAnnouncement(ev){if(ev)ev.stopPropagation();const b=document.getElementById('announceBox');if(b)b.classList.toggle('expanded')}
 function openChatProfile(pid){pid=Number(pid);if(!pid)return;if(me&&String(pid)===String(me.id))openProfileDetail();else openUserProfile(pid)}
-function chatPersonHtml(pid,name,av){const id=Number(pid)||0;const click=id?` onclick="openChatProfile(${id})"`:'';return `<span class="chatava chatPerson"${click} ${av?`style="background-image:url(${av})"`:''}>${av?'':esc((name||'?')[0].toUpperCase())}</span><b class="chatPerson"${click}>${svipName(name,id)}</b>${svipBadge(id)}${id?`<span class="chatId"${click}>ID ${100000+id}</span>`:''}`}
+function chatPersonHtml(pid,name,av){const id=Number(pid)||0;const click=id?` onclick="openChatProfile(${id})"`:'';const owner=(room&&id&&String(room.owner_id)===String(id))?'<span class="chatOwner">Owner</span>':'';return `<div class="chatHead"><span class="chatava chatPerson"${click} ${av?`style="background-image:url(${av})"`:''}>${av?'':esc((name||'?')[0].toUpperCase())}</span>${owner}<b class="chatPerson"${click}>${svipName(name,id)}</b>${svipBadge(id)}${id?`<span class="chatId"${click}>ID ${100000+id}</span>`:''}</div>`}
 function chatClearKey(rid){return String((me&&me.id)||0)+':'+String(rid)}
 function chatClearedThrough(rid){try{return Math.max(0,Number((extra.chatCleared||{})[chatClearKey(rid)]||0))}catch(e){return 0}}
 function saveChatCleared(rid,through){if(rid==null)return;extra.chatCleared=extra.chatCleared&&typeof extra.chatCleared==='object'?extra.chatCleared:{};const k=chatClearKey(rid);extra.chatCleared[k]=Math.max(chatClearedThrough(rid),Number(through||0));const keys=Object.keys(extra.chatCleared);if(keys.length>120)keys.slice(0,keys.length-120).forEach(x=>delete extra.chatCleared[x]);saveExtra()}
@@ -2864,9 +2891,9 @@ async function clearRoomChat(){if(!room)return;const rid=room.id;chatGen++;let t
 async function loadChat(){if(!room||!db)return;const rid=room.id,gen=chatGen;await initChatBaseline(rid);if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;const {data}=await db.from('messages').select('*').eq('room_id',rid).gt('id',Math.max(lastMsg,chatClearedThrough(rid))).order('id').limit(60);if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;await fetchProfiles((data||[]).map(m=>m.profile_id).filter(Boolean));if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;
  const _chatBox=document.getElementById('chat'),_stick=chatNearBottom(_chatBox);(data||[]).forEach(m=>{lastMsg=Math.max(lastMsg,m.id);if(m.name==='__SH_EMOJI__'){try{const ev=JSON.parse(m.text);if(String(m.profile_id)!==String(me.id))showLiveEmoji(m.profile_id,ev.emoji,ev.at)}catch(e){}return}if(m.name==='__SH_GIFT__'){try{const gv=JSON.parse(m.text);if(typeof recordGiftEvent==='function')recordGiftEvent(gv,m);if(String(m.profile_id)!==String(me.id)&&Date.now()-(gv.at||0)<30000&&typeof showGiftAnimation==='function')showGiftAnimation([gv.icon,gv.name,gv.price],gv.qty||1,gv.to||'All',gv.sender||'SH User')}catch(e){}return}if(m.name==='__SH_KICK__'){try{const ev=JSON.parse(m.text);if(me&&String(ev.pid)===String(me.id)&&String(m.profile_id)!==String(me.id)){extra.kicked=extra.kicked||{};if(ev.until&&ev.until>Date.now()){extra.kicked[rid]=ev.until;saveExtra();toast(ev.blocked?'You are blocked from this room.':'You were removed from this room. You can join again later.');leaveRoom()}else{delete extra.kicked[rid];saveExtra()}}}catch(e){}return}if(m.name==='__SH_ROOMADMIN__'){try{const ev=JSON.parse(m.text);if(room&&String(m.profile_id)===String(room.owner_id)&&typeof applyRoomAdminEvent==='function')applyRoomAdminEvent(rid,ev)}catch(e){}return}if(String(m.name||'').startsWith('__SH_'))return;if(me&&String(m.profile_id)===String(me.id)){const _pend=document.querySelector('#chat .msg.pending[data-pending-text="'+encodeURIComponent(String(m.text))+'"]');if(_pend){_pend.classList.remove('pending');_pend.removeAttribute('data-pending-text');const _sd=_pend.querySelector('.sending');if(_sd)_sd.remove();return}}const d=document.createElement('div');
  d.className='msg'+(/gift|Lucky Bag|🚀/.test(m.text)?' giftmsg':'');
- const cp=profiles[m.profile_id],cname=(cp&&cp.name)||m.name;const av=avatarOf(m.profile_id,cp);d.innerHTML=chatPersonHtml(m.profile_id,cname,av)+`<b>:</b> ${esc(m.text)}`;const c=document.getElementById('chat');c.appendChild(d);while(c.children.length>80)c.firstElementChild.remove()});if(_stick)chatScrollBottom(true)}
+ const cp=profiles[m.profile_id],cname=(cp&&cp.name)||m.name;const av=avatarOf(m.profile_id,cp);d.innerHTML=chatPersonHtml(m.profile_id,cname,av)+`<span class="chatText">${esc(m.text)}</span>`;const c=document.getElementById('chat');c.appendChild(d);while(c.children.length>80)c.firstElementChild.remove()});if(_stick)chatScrollBottom(true)}
 async function roomSay(text){if(!room)return;const c=document.getElementById('chat');let pend=null;
- if(c){pend=document.createElement('div');pend.className='msg pending';pend.dataset.pendingText=encodeURIComponent(String(text));pend.innerHTML=chatPersonHtml(me.id,me.name,extra.avatar)+`<b>:</b> ${esc(text)}<span class="sending">Sending…</span>`;c.appendChild(pend);while(c.children.length>80)c.firstElementChild.remove();chatScrollBottom(true)}
+ if(c){pend=document.createElement('div');pend.className='msg pending';pend.dataset.pendingText=encodeURIComponent(String(text));pend.innerHTML=chatPersonHtml(me.id,me.name,extra.avatar)+`<span class="chatText">${esc(text)}<span class="sending">Sending…</span></span>`;c.appendChild(pend);while(c.children.length>80)c.firstElementChild.remove();chatScrollBottom(true)}
  if(!db){if(pend){pend.classList.remove('pending');const sd=pend.querySelector('.sending');if(sd)sd.remove()}return}
  try{const r=await db.from('messages').insert({room_id:room.id,profile_id:me.id,name:me.name,text});
   if(r&&r.error)throw r.error;
@@ -5748,7 +5775,7 @@ setInterval(()=>{if(document.hidden)return;const ev=eventList().filter(e=>e.live
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},4000);
-const SH_BUILD='2026-12-20-fire-mic-removed';
+const SH_BUILD='2026-12-20-room-chat-screenshot-transparent';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
