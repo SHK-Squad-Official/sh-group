@@ -2916,6 +2916,65 @@ html.sh-lite .sheet:has(.gameSheet),html.sh-slow .sheet:has(.gameSheet){animatio
 .rechargeNow{position:sticky;bottom:8px;z-index:5;width:100%;margin:14px 0 2px;padding:15px;border:0;border-radius:99px;background:#00c896;color:#fff;font-size:16.5px;font-weight:1000;box-shadow:0 8px 22px rgba(0,200,150,.4)}
 .rechargeNow:active{transform:scale(.985)}
 @media(max-width:380px){.packCoins{font-size:13.5px}.packBonus{font-size:11px}.packCard{min-height:122px}}
+</style><style id="sh208">
+/* 208: Crazy Fruit result row scroll charai uporei dekha jabe.
+   Result chips-er niche, milestone-er upore bosano (JS order) +
+   board/chips/milestone compact jeno 76dvh sheet-e sob main
+   ek screen-e dhore, internal scroll lagbe na. Greedy history-o
+   milestone-er upore compact. Voice freeze: shudhu layout. */
+.gameSheet.crazyBg,.gameSheet.greedyBg:not(.crazyBg){overflow:hidden!important}
+.gameSheet.crazyBg{padding:5px 6px 6px!important}
+.cfTop{margin-bottom:3px!important}.cfIconBtn{width:31px!important;height:31px!important;flex-basis:31px!important}
+.cfFrame{padding:0 7px 5px!important}
+.cfHead{padding:2px 2px 3px!important;margin-bottom:4px!important}
+.cfTitle{font-size:clamp(21px,6.4vw,26px)!important;line-height:1!important}
+.cfTrophy .cup{font-size:22px!important}.cfDrop .dropIcon{font-size:20px!important}
+.cfBoard{width:min(100%,282px,35dvh)!important;gap:5px!important;padding:6px!important}
+.cfTile .cfFruit{width:68%!important}.cfTile small{font-size:12px!important;min-width:29px!important;padding:0 6px!important}
+.cfCount b{font-size:clamp(26px,8vw,36px)!important}.cfCount small{font-size:9px!important}
+.cfLucky{font-size:15px!important}.cfSuper{font-size:13px!important}
+.cfToday{margin:4px 2px 0!important;gap:7px!important}.cfToday label{font-size:12.5px!important}
+.cfToday .cfTodayBox{font-size:14px!important;padding:2px 8px!important}
+.cfSelect{flex-wrap:nowrap!important;margin:3px 2px 0!important;font-size:11px!important;gap:5px!important}
+.cfSelect .cfSelectText{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cfSelected{font-size:10.5px!important;padding:1px 7px!important}.cfMyBet{font-size:10.5px!important;white-space:nowrap}
+.cfChips{padding:7px 7px 6px!important;gap:9px!important}
+.cfChip{flex-basis:42px!important;width:42px!important;height:42px!important;font-size:12px!important}
+.cfResult{margin-top:2px!important;padding:4px 8px 3px!important;border-radius:11px!important}
+.cfResult label{font-size:12px!important}
+.cfResult .cfResultIcons span{font-size:16px!important}
+.cfResult .cfResultIcons .foodImg{width:19px!important;height:19px!important}
+.cfResult .cfResultIcons span em{top:-9px!important;font-size:8.5px!important}
+.mileWrap{margin:3px 0 0!important}.mileHead{font-size:9px!important;margin-bottom:2px!important}
+.cfChest{padding:4px 6px 3px!important;margin:0!important;gap:3px!important}
+button.mileBox{padding:3px 1px!important;font-size:9.5px!important;border-radius:10px!important}
+button.mileBox b{font-size:15px!important}button.mileBox small,button.mileBox .mileState{font-size:8px!important}
+/* Greedy history-o scroll chara */
+.gameSheet.greedyBg:not(.crazyBg) .greedyWheel{width:min(70%,228px,30dvh)!important}
+.greedyPlayers{padding:2px 6px 3px!important;margin:0 0 2px!important}
+.gPlayer{flex-basis:38px!important;width:38px!important}.gPlayer .avatar{width:24px!important;height:24px!important}
+.catBet .catIcon{font-size:21px!important}.todayWin{padding:3px!important;font-size:11px!important}
+.lightReadout{min-height:12px!important;font-size:10px!important}
+.chipScrollWrap{padding:7px 3px 4px!important}
+.greedyChips button{flex-basis:40px!important;width:40px!important;height:40px!important}
+.greedyHistory{margin-top:2px!important;padding:2px 4px!important}
+.greedyHistory span{font-size:13px!important;padding:2px 0!important}
+.greedyHistory .foodImg{width:18px!important;height:18px!important}
+.greedyMiles{padding:3px 5px 2px!important;margin-top:2px!important}
+@media(max-height:760px){
+ .cfBoard{width:min(100%,256px,33dvh)!important}
+ .cfChip{flex-basis:39px!important;width:39px!important;height:39px!important}
+ .gameSheet.greedyBg:not(.crazyBg) .greedyWheel{width:min(66%,208px,28dvh)!important}
+}
+@media(max-height:640px){
+ .cfHead{display:flex!important}
+ .cfBoard{width:min(100%,228px,31dvh)!important}
+ .cfTop{display:none!important}
+ .cfChip{flex-basis:36px!important;width:36px!important;height:36px!important}
+ .cfResult .cfResultIcons .foodImg{width:16px!important;height:16px!important}
+ .greedyPlayers{display:none!important}
+ .gameSheet.greedyBg:not(.crazyBg) .greedyWheel{width:min(62%,188px,26dvh)!important}
+}
 </style></head><body class="login-mode page-home">
 <noscript><div style="max-width:560px;margin:40px auto;padding:20px;font-family:system-ui,sans-serif;text-align:center"><h1>SH-Group Voice Chat Rooms</h1><p>Free live voice party chat app — create your own room, voice chat with friends, send gifts, play games and build a family.</p><p>Please turn on JavaScript to run the app. Devoloper By Shakib.</p></div></noscript>
 
@@ -6596,8 +6655,8 @@ function crazyHtml(){const info=crazyInfo(),g=crazyBets(info.round),win=crazyWin
   </div>
   <div class="cfToday"><label>TODAY'S WIN</label><div class="cfTodayBox">${fmt(gameTodayWin('crazy'))}</div></div>
   ${crazyChipsHtml(g)}
-  ${mileHtml('crazy','cfChest')}
   ${crazyHistoryHtml(info.round)}
+  ${mileHtml('crazy','cfChest')}
  </div></div>`}
 async function placeCrazyBet(target){if(target==='fruit'||target==='outside')return;const info=crazyInfo();
  if(info.phase!=='bet'){toast('Bet Time is over. Bet in the next round.');return}
@@ -8770,7 +8829,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-20-wallet-recharge-options';
+const SH_BUILD='2026-12-20-crazy-result-visible';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
