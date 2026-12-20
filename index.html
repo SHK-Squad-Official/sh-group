@@ -1432,6 +1432,56 @@ html.sh-ulite .rpRocket .rpFighter,html.sh-ulite .rpFlameSvg,html.sh-ulite .rpPl
 .gmItem span,.gameTile span,.foodCard span,.cfTile span,.slotCell,.greedyHistory span,.catIcon{filter:saturate(1.65) contrast(1.12) brightness(1.06) drop-shadow(0 3px 5px rgba(0,0,0,.45))!important}
 .foodCard img,.cfTile img,.gmItem img{filter:saturate(1.7) contrast(1.15) brightness(1.05)!important}
 .greedyBg .foodCard.dim,.cfTile.dim{filter:brightness(.92) saturate(1.25)!important}
+
+.sheet:has(.cupPop){padding:0;border-radius:14px 14px 0 0;max-width:430px;max-height:88dvh;overflow:hidden;background:#fff}
+.sheet:has(.cupPop)>button.alt{display:none}
+.modal:has(.cupPop){align-items:flex-end;padding:0}
+.cupPop{background:#fff;color:#222;font-family:inherit}
+.cupHead{position:relative;text-align:center;padding:16px 48px 13px;font-size:19px;font-weight:600;color:#333;border-bottom:1px solid #eee}
+.cupX{position:absolute;right:10px;top:8px;width:38px;height:38px;border:0;background:none;font-size:25px;color:#555;cursor:pointer}
+.cupTabs{display:flex;border-bottom:1px solid #f0f0f0}
+.cupTabs button{flex:1;border:0;background:#fff;padding:13px 0 11px;font-size:16px;font-weight:700;color:#9aa0a6;cursor:pointer;position:relative}
+.cupTabs button.on{color:#00bfa5}
+.cupTabs button.on:after{content:'';position:absolute;left:50%;bottom:4px;transform:translateX(-50%);width:20px;height:4px;border-radius:99px;background:#00bfa5}
+.cupBody{overflow-y:auto;max-height:calc(88dvh - 118px);scrollbar-width:none}
+.cupBody::-webkit-scrollbar{display:none}
+.cupTop{position:relative;text-align:center;padding:18px 14px 16px;border-bottom:1px solid #f0f0f0;cursor:pointer}
+.cupTotal{position:absolute;left:0;top:14px;display:flex;align-items:center;gap:4px;background:linear-gradient(90deg,#fff3d6,#fffaf0);color:#5d4037;font-weight:800;font-size:17px;padding:4px 12px 4px 8px;border-radius:0 6px 6px 0}
+.cupTotal i{font-style:normal;font-size:20px}
+.cupFrame{position:relative;width:118px;height:118px;margin:2px auto 8px}
+.cupFrame:before,.cupFrame:after{content:'🌿';position:absolute;bottom:2px;font-size:52px;filter:sepia(1) saturate(4) hue-rotate(5deg);z-index:2}
+.cupFrame:before{left:-24px;transform:scaleX(-1) rotate(24deg)}
+.cupFrame:after{right:-24px;transform:rotate(24deg)}
+.cupFrame .cupDp{width:104px;height:104px;margin:auto;border-radius:50%;border:4px solid #ffb300;box-shadow:0 0 0 3px #ffe082,0 4px 14px #ffb30066;background:radial-gradient(circle at 35% 30%,#ffe082,#ff8f00);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:800;color:#fff}
+.cupCrown{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:30px;z-index:3;filter:drop-shadow(0 2px 2px #0003)}
+.cupTop1Tag{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);z-index:3;background:linear-gradient(180deg,#ffb300,#e65100);color:#fff;font-weight:900;font-size:14px;padding:2px 18px;border-radius:4px;box-shadow:0 2px 6px #0003;letter-spacing:.5px}
+.cupTopName{font-size:16px;font-weight:600;color:#333;margin-top:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cupTopName .normalname{color:#333;text-shadow:none}
+.cupMedals{display:flex;align-items:center;justify-content:center;gap:3px;flex-wrap:nowrap;overflow:hidden;margin-top:6px}
+.cupLv{color:#fff;font-weight:800;font-size:12px;padding:2px 9px;border-radius:5px;white-space:nowrap;box-shadow:inset 0 1px 0 #fff7}
+.cupMedal{width:23px;height:23px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:0 0 auto;box-shadow:inset 0 1px 0 #fff8,0 1px 3px #0002}
+.cupCoin{color:#555;font-size:15px;margin-top:7px}
+.cupCoin b{color:#444;font-weight:600}
+.cupGoldCoin{display:inline-flex;width:19px;height:19px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff59d,#ffb300 65%,#e65100);color:#fff8e1;align-items:center;justify-content:center;font-size:12px;font-weight:900;vertical-align:-4px;box-shadow:inset 0 0 0 2px #ffe082}
+.cupRow{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid #f2f2f2;cursor:pointer;background:#fff}
+.cupRank{flex:0 0 38px;text-align:center;font-size:15px;color:#555;font-weight:600}
+.cupRankBadge{width:36px;height:36px;margin:auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;color:#fff;box-shadow:inset 0 2px 0 #fff9,0 2px 5px #0003;position:relative}
+.cupRankBadge.r2{background:radial-gradient(circle at 35% 30%,#b3e5fc,#42a5f5 60%,#1565c0)}
+.cupRankBadge.r3{background:radial-gradient(circle at 35% 30%,#ffccbc,#ff7043 60%,#bf360c)}
+.cupRankBadge.rn{background:radial-gradient(circle at 35% 30%,#eceff1,#90a4ae 60%,#546e7a);font-size:13px}
+.cupRowDp{position:relative;flex:0 0 auto}
+.cupRowDp .avatar{border:2px solid #b3e5fc}
+.cupOnline{position:absolute;right:0;bottom:0;width:13px;height:13px;border-radius:50%;background:#22c55e;border:2px solid #fff}
+.cupWho{flex:1;min-width:0}
+.cupWhoName{font-size:15px;font-weight:700;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cupWhoName .normalname{color:#333;text-shadow:none}
+.cupWho .cupMedals{justify-content:flex-start;margin-top:4px}
+.cupAmt{flex:0 0 auto;text-align:right;color:#555;font-size:15px}
+.cupAmt .cupGoldCoin{display:flex;margin:0 0 3px auto}
+.cupActs{display:flex;gap:4px;margin-top:4px;justify-content:flex-end}
+.cupActs button{border:0;background:#f5f5f5;color:#00897b;border-radius:99px;padding:2px 8px;font-size:11px;font-weight:700;cursor:pointer}
+.cupEmpty{text-align:center;color:#999;padding:38px 24px;font-size:14px;line-height:1.6}
+.cupEmpty .big{font-size:44px;display:block;margin-bottom:8px}
 </style><style id="ptrStyle">
 #ptrIndicator{position:fixed;top:8px;left:50%;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px #0003;display:flex;align-items:center;justify-content:center;z-index:9998;transform:translateY(-64px);opacity:0;pointer-events:none;transition:transform .18s ease,opacity .18s ease}
 #ptrIndicator .ptrIcon{width:24px;height:24px;color:#00a67e;display:block}
@@ -5387,22 +5437,60 @@ if(me&&String(pid)===String(me.id))return toast('You cannot gift yourself. Tap s
 const u=cupPerson(pid);giftPreselect={id:Number(pid),name:u.name,avatar:u.avatar||''};
 giftAll=false;giftToId=Number(pid);giftTo=u.name;openGifts(null,true);
 toast('🎁 Gift to '+u.name+' · ID '+(100000+Number(pid)))}
+function cupFmt(n){n=Number(n)||0;const a=Math.abs(n);
+if(a>=1e6){const v=n/1e6;return (Math.round(v*10)/10).toString().replace(/\.0$/,'')+'M'}
+if(a>=1e3){const v=n/1e3;return (Math.round(v*10)/10).toString().replace(/\.0$/,'')+'K'}
+return String(Math.trunc(n))}
+function cupLvPill(pid){const lv=pid!=null&&typeof userLevelOf==='function'?userLevelOf(pid):1;
+const g=lv>=100?'linear-gradient(90deg,#d32f2f,#ff7043)':lv>=50?'linear-gradient(90deg,#7b1fa2,#ba68c8)':lv>=20?'linear-gradient(90deg,#1565c0,#42a5f5)':'linear-gradient(90deg,#00897b,#26a69a)';
+return `<span class="cupLv" style="background:${g}">◆ Lv.${lv}</span>`}
+function cupMedalsHtml(pid){if(pid==null)return cupLvPill(null);let h=cupLvPill(pid);
+const sv=typeof svipOf==='function'?svipOf(pid):0;
+if(sv)h+=`<span class="cupMedal" title="SVIP${sv}" style="background:linear-gradient(160deg,#6a1b9a,#ffb300)">👑</span>`;
+if(room&&String(room.owner_id)===String(pid))h+=`<span class="cupMedal" title="Owner" style="background:linear-gradient(160deg,#c62828,#ffd54f)">🎖️</span>`;
+else if(typeof roomAdminIds==='function'&&roomAdminIds().map(String).includes(String(pid)))h+=`<span class="cupMedal" title="Admin" style="background:linear-gradient(160deg,#4527a0,#9575cd)">🛡️</span>`;
+try{const f=typeof familyOfUser==='function'?familyOfUser(Number(pid)):null;
+if(f)h+=`<span class="cupMedal" title="Family" style="background:linear-gradient(160deg,#ad1457,#ff8a65)">💖</span>`}catch(e){}
+return h}
+function cupDpHtml(nm,av,size){return avatarHtml(nm,av,size)}
 function openContribution(tab='monthly',skipFetch){contribModalTab=tab;
 if(!skipFetch&&room){const jobs=[];if(typeof fetchRoomContrib==='function')jobs.push(fetchRoomContrib(room.id));
 const ids=[...new Set((extra.contrib||[]).filter(c=>String(c.room)===String(room.id)&&isGiftContrib(c)).map(c=>c.senderId).filter(x=>x!=null))];
 if(ids.length&&typeof fetchProfiles==='function')jobs.push(fetchProfiles(ids,true));
 if(jobs.length)Promise.all(jobs).then(()=>{if(contribModalTab===tab)openContribution(tab,true)}).catch(()=>{})}
-const now=Date.now(),today=new Date().toDateString();
 const rows=(extra.contrib||[]).filter(c=>room&&String(c.room)===String(room.id)&&isGiftContrib(c)&&contribInPeriod(c,tab));
 const by={};rows.forEach(c=>{const key=c.senderId!=null&&c.senderId!==''?'id:'+c.senderId:'name:'+(contribSenderName(c)||'SH User');
 if(!by[key])by[key]={id:c.senderId!=null&&c.senderId!==''?c.senderId:null,total:0,last:c};
 by[key].total+=Number(c.amount)||0;if((c.at||0)>=(by[key].last.at||0))by[key].last=c});
 const list=Object.values(by).sort((a,b)=>b.total-a.total);
+const total=rows.reduce((a,c)=>a+(Number(c.amount)||0),0);
 const onlineIds=new Set((typeof seats!=='undefined'?seats:[]).map(x=>String(x.profile_id)));
-openModal(`<h3>🏆 Contribution</h3>${room&&typeof roomLvBoxHtml==='function'?roomLvBoxHtml(room.id):''}<p class="muted">Tap a name/ID for profile · <b>@ Mention</b> writes their name below in comment · <b>🎁 Gift</b> opens gift panel for them.</p><div class="tabs">${['daily','weekly','monthly'].map(t=>`<button class="${tab===t?'on':''}" onclick="openContribution('${t}')">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>
-<p class="coin">Total: 🪙 ${fmt(rows.reduce((a,c)=>a+(Number(c.amount)||0),0))}</p>
-${list.length?list.map((x,i)=>{const nm=contribSenderName(x.last),av=contribSenderAvatar(x.last),online=x.id!=null&&onlineIds.has(String(x.id));
-return `<div class="listrow" ${x.id!=null?`onclick="openUserProfile(${Number(x.id)})"`:''}><b>${i+1}.</b><span style="position:relative;flex:0 0 auto">${avatarHtml(nm,av,52)}${online?'<span style="position:absolute;right:1px;bottom:1px;width:13px;height:13px;border-radius:50%;background:#22c55e;border:2px solid #fff"></span>':''}</span><div class="grow"><b>${x.id!=null?svipName(nm,x.id):esc(nm)}</b>${x.id!=null?svipBadge(x.id):''}<div class="muted">${x.id!=null?'ID: '+(100000+Number(x.id))+' · ':''}${online?'🟢 Online':'🎁 Gift'}</div></div><b>🪙 ${fmt(x.total)}</b>${x.id!=null?`<span class="cupActions"><button class="alt" onclick="cupMention(event,${Number(x.id)})" title="Mention in comment">@ Mention</button><button onclick="cupGift(event,${Number(x.id)})" title="Send gift">🎁 Gift</button></span>`:''}</div>`}).join(''):'<p class="muted">No gift coins yet. Send someone a gift and it will show here. Game coins do not add to the cup.</p>'}`);
+const tabs=['daily','weekly','monthly'].map(t=>`<button class="${tab===t?'on':''}" onclick="openContribution('${t}')">${t[0].toUpperCase()+t.slice(1)}</button>`).join('');
+let body='';
+if(!list.length){body=`<div class="cupEmpty"><span class="big">🏆</span>No gift coins yet.<br>Send someone a gift and it will show here.<br>Game coins do not add to the cup.</div>`}
+else{const top=list[0],tnm=contribSenderName(top.last),tav=contribSenderAvatar(top.last);
+body=`<div class="cupTop" ${top.id!=null?`onclick="openUserProfile(${Number(top.id)})"`:''}>
+<div class="cupTotal"><i>🏆</i>${cupFmt(total)}</div>
+<div class="cupFrame"><span class="cupCrown">👑</span><div class="cupDp" ${tav?`style="background-image:url(&quot;${String(tav).replace(/"/g,'%22')}&quot;)"`:''}>${tav?'':esc((tnm||'?')[0].toUpperCase())}</div><span class="cupTop1Tag">TOP1</span></div>
+<div class="cupTopName">${top.id!=null?svipName(tnm,top.id):esc(tnm)}</div>
+<div class="cupMedals">${cupMedalsHtml(top.id)}</div>
+<div class="cupCoin"><span class="cupGoldCoin">$</span> <b>${cupFmt(top.total)}</b></div></div>`;
+body+=list.slice(1).map((x,i)=>{const rank=i+2,nm=contribSenderName(x.last),av=contribSenderAvatar(x.last),online=x.id!=null&&onlineIds.has(String(x.id));
+return `<div class="cupRow" ${x.id!=null?`onclick="openUserProfile(${Number(x.id)})"`:''}>
+<div class="cupRank"><span class="cupRankBadge ${rank===2?'r2':rank===3?'r3':'rn'}">${rank}</span></div>
+<span class="cupRowDp">${cupDpHtml(nm,av,54)}${online?'<span class="cupOnline"></span>':''}</span>
+<div class="cupWho"><div class="cupWhoName">${x.id!=null?svipName(nm,x.id):esc(nm)}</div>
+<div class="cupMedals">${cupMedalsHtml(x.id)}</div></div>
+<div class="cupAmt"><span class="cupGoldCoin">$</span>${cupFmt(x.total)}${x.id!=null?`<span class="cupActs"><button onclick="cupMention(event,${Number(x.id)})" title="Mention in comment">@</button><button onclick="cupGift(event,${Number(x.id)})" title="Send gift">🎁</button></span>`:''}</div></div>`}).join('');
+const myIdx=me?list.findIndex(x=>x.id!=null&&String(x.id)===String(me.id)):-1;
+if(me&&myIdx<0){const mnm=me.name||'Me',mav=(typeof avatarOf==='function'?avatarOf(me.id,profiles[me.id]):'')||extra.avatar||'';
+body+=`<div class="cupRow" onclick="openUserProfile(${Number(me.id)})">
+<div class="cupRank">99+</div>
+<span class="cupRowDp">${cupDpHtml(mnm,mav,54)}</span>
+<div class="cupWho"><div class="cupWhoName">${svipName(mnm,me.id)}</div>
+<div class="cupMedals">${cupMedalsHtml(me.id)}</div></div>
+<div class="cupAmt"><span class="cupGoldCoin">$</span>0</div></div>`}}
+openModal(`<div class="cupPop"><div class="cupHead">Contribution<button class="cupX" onclick="closeModal()" title="Close" aria-label="Close">✕</button></div><div class="cupTabs">${tabs}</div><div class="cupBody">${body}</div></div>`);
 const sheet=document.getElementById('sheet');if(sheet)sheet.dataset.contrib=tab}
 const ROCKET_TIERS=[3000000,6000000,9000000,15000000,22000000,30000000];
 const ROCKET_COLORS=[['#ff1744','#ff8a80','#fff'],['#ff2e9e','#c77dff','#ffe082'],['#7b2ff7','#e040fb','#ffd600'],['#ffb300','#ff7a00','#fff59d'],['#1267e8','#35b6ff','#ffd600'],['#00c853','#69f0ae','#ffd600']];
@@ -8922,7 +9010,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
 evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-21-vivid-icons-room-coin-play';
+const SH_BUILD='2026-12-21-cup-contribution-popup';
 /* Permanent quota safeguard: throttled self-cleanup (once/day/phone, background, silent).
    Deletes only transient rows; profiles/rooms/coins/family/follow/invite/admin config never touched. */
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
