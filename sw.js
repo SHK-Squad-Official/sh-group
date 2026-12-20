@@ -1,18 +1,9 @@
-// SH-Group service worker: stale-while-revalidate — cache theke instant
-// open, background-e notun build cache-e ashe, porer open-e update.
-const CACHE='sh-group-v2';
+// SH-Group: service worker removed (restore 6-8pm era network behaviour).
+// Clear old caches and unregister; network only from now on.
 self.addEventListener('install',e=>{self.skipWaiting()});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
-self.addEventListener('fetch',e=>{
- const u=new URL(e.request.url);
- if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.endsWith('.apk'))return;
- if(u.search.includes('buildcheck'))return; // update check always network
- e.respondWith(caches.open(CACHE).then(async cache=>{
-  const cached=await cache.match(e.request,{ignoreSearch:e.request.mode==='navigate'});
-  const net=fetch(e.request).then(r=>{
-   if(r&&r.ok)cache.put(e.request,r.clone()).catch(()=>{});
-   return r;
-  }).catch(()=>cached);
-  return cached||net;
- }));
-});
+self.addEventListener('activate',e=>{e.waitUntil((async()=>{
+ try{const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(_){}
+ try{await self.registration.unregister()}catch(_){}
+ try{const cs=await self.clients.matchAll({type:'window'});cs.forEach(c=>{try{c.navigate(c.url)}catch(_){}})}catch(_){}
+})())});
+self.addEventListener('fetch',()=>{});
