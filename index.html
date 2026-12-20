@@ -2051,6 +2051,41 @@ html.sh-lite .giftParticle:nth-child(even),html.sh-lite .entrySpark:nth-child(ev
 #seatSheet .ssCancel{color:#9a9a9a;border-top:8px solid #f2f2f2;margin-top:4px;padding-top:15px}
 #seatSheet .ssHead{display:flex;align-items:center;justify-content:center;gap:9px;padding:13px 12px 7px;font-size:17px;font-weight:800;color:#3b0764}
 #seatSheet .ssHead .mbMini{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff 0 7%,#f5d0fe 16%,#c084fc 38%,#7b2ff7 66%,#2b1055 100%);box-shadow:0 0 12px #a855f7aa,inset -5px -6px 10px #1e1b4bcc}
+
+/* ===== Magic Ball daily tasks page (2026-12-20) ===== */
+#magicBallPage{position:fixed;inset:0;z-index:80;display:none;background:#2a0650}
+#magicBallPage.open{display:block}
+#magicBallPage .mbScroll{position:relative;max-width:430px;height:100dvh;margin:0 auto;overflow-y:auto;overflow-x:hidden;color:#fff;padding:14px 14px calc(26px + env(safe-area-inset-bottom));background:radial-gradient(circle at 18% 6%,#f0abfc55,transparent 26%),radial-gradient(circle at 84% 14%,#facc1555,transparent 22%),radial-gradient(circle at 50% 38%,#a855f766,transparent 42%),linear-gradient(180deg,#3b0764 0%,#581c87 34%,#6d28d9 68%,#4c1d95 100%)}
+#magicBallPage .mbScroll:before{content:"✦  ·  ✧   ·    ✦  ·   ✧   ·  ✦";position:absolute;top:64px;left:0;right:0;text-align:center;color:#fde68a;opacity:.75;font-size:15px;letter-spacing:14px;pointer-events:none}
+.mbHead{position:relative;display:flex;align-items:center;justify-content:space-between;margin:2px 0 8px}
+.mbRoundBtn{width:42px;height:42px;flex:0 0 42px;border:2px solid #c084fc;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a855f7,#4c1d95);color:#fff;font-size:21px;font-weight:900;cursor:pointer;box-shadow:0 4px 14px #0007}
+.mbTitle{font-family:"Brush Script MT","Segoe Script",cursive;font-size:47px;line-height:1;font-weight:900;color:#fde047;text-shadow:0 2px 0 #b45309,0 4px 0 #92400e,0 7px 16px #000a;letter-spacing:1px;text-align:center}
+.mbBonus{position:relative;z-index:1;width:min(300px,86%);margin:16px auto 0;padding:13px 16px 11px;text-align:center;background:linear-gradient(180deg,#7e22ce,#4c1d95);border:2px solid #facc15;border-radius:14px;box-shadow:0 0 22px #facc1566,0 10px 24px #0008}
+.mbBonus:after{content:"";position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);border:6px solid transparent;border-top:8px solid #facc15;border-bottom:0}
+.mbBonus b{display:block;font-size:36px;line-height:1.05;color:#fde047;text-shadow:0 2px 8px #0009}
+.mbBonus span{display:block;font-size:14.5px;line-height:1.3;color:#fff}
+.mbChest{text-align:center;font-size:104px;line-height:1.12;margin:2px 0 -4px;filter:drop-shadow(0 0 24px #facc15aa) drop-shadow(0 12px 16px #0009)}
+.mbChestCoins{text-align:center;font-size:21px;letter-spacing:9px;margin:-16px 0 6px}
+.mbBanner{margin:4px 2px 16px;padding:10px 14px;text-align:center;font-size:16.5px;font-weight:700;line-height:1.35;background:linear-gradient(90deg,transparent,#a855f7cc 16%,#c026d3cc 50%,#a855f7cc 84%,transparent)}
+.mbNote{margin:0 2px 12px;padding:9px 12px;border:1px solid #facc1588;border-radius:12px;background:#2e1065aa;font-size:13.5px;line-height:1.45;text-align:center}
+.mbHelp{display:none;margin:0 2px 12px;padding:11px 13px;border:1px solid #c084fc;border-radius:12px;background:#2e1065cc;font-size:13.5px;line-height:1.55}
+.mbHelp.open{display:block}
+.mbTasksBox{position:relative;border:2px solid #e9d5ff;border-radius:16px;padding:26px 10px 12px;background:linear-gradient(180deg,#6d28d9,#5b21b6);box-shadow:inset 0 0 0 2px #7e22ce,0 12px 28px #0007}
+.mbTasksTitle{position:absolute;top:-19px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:7px 30px;background:linear-gradient(180deg,#a855f7,#6d28d9);border:2px solid #facc15;border-radius:8px;color:#fde047;font-size:20px;font-weight:900;box-shadow:0 5px 14px #0008;clip-path:polygon(7% 0,93% 0,100% 50%,93% 100%,7% 100%,0 50%)}
+.mbDayLine{text-align:center;font-size:14px;color:#f3e8ff;margin:0 0 12px}
+.mbTask{display:flex;align-items:center;gap:11px;padding:12px 11px;margin:0 0 11px;border:1.5px solid #c084fc99;border-radius:13px;background:linear-gradient(180deg,#7e22ce88,#5b21b688)}
+.mbTaskIcon{width:52px;height:52px;flex:0 0 52px;display:flex;align-items:center;justify-content:center;border:2px solid #facc15;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a855f7,#4c1d95);font-size:25px;box-shadow:0 0 12px #facc1544}
+.mbTaskMain{flex:1;min-width:0}
+.mbTaskMain b{display:block;font-size:16px;line-height:1.32;font-weight:600}
+.mbReward{display:inline-block;margin-top:6px;padding:2px 11px;border-radius:99px;background:#4c1d95;color:#fde047;font-size:14.5px;font-weight:800}
+.mbGo,.mbClaim,.mbClaimed,.mbProg{flex:0 0 auto;min-width:82px;padding:9px 13px;border-radius:99px;border:0;text-align:center;font-size:15px;font-weight:800}
+.mbGo{background:linear-gradient(180deg,#e879f9,#a21caf);color:#fff;box-shadow:0 4px 12px #0007;cursor:pointer}
+.mbClaim{background:linear-gradient(180deg,#fde047,#f59e0b);color:#451a03;box-shadow:0 0 16px #facc1599;cursor:pointer;animation:mbClaimPulse 1.1s ease-in-out infinite}
+@keyframes mbClaimPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.mbClaimed{background:#14532d;color:#bbf7d0}
+.mbProg{background:linear-gradient(180deg,#f5d0fe,#d8b4fe);color:#6d28d9}
+.mbProg small{color:#9333ea;font-weight:700}
+@media(max-width:360px){.mbTitle{font-size:39px}.mbTaskMain b{font-size:14.5px}.mbGo,.mbClaim,.mbClaimed,.mbProg{min-width:70px;padding:8px 9px;font-size:13.5px}.mbTaskIcon{width:44px;height:44px;flex-basis:44px;font-size:21px}}
 @media(max-height:640px){#magicBallBtn{top:66px;transform:scale(.88);transform-origin:top right}#seatSheet .ssRow{padding:13px 12px;font-size:15.5px}}
 </style>
 <script>/* Lite mode detect: kom RAM/core ba data-saver hole heavy effect off */
@@ -2167,7 +2202,7 @@ document.addEventListener('visibilitychange',function(){document.body&&document.
 </section>
 
 <div id="restoringLogin" aria-live="polite"><div class="box"><div class="spin">🎙️</div><b>Signing in with Previous Gmail…</b><p>Please wait, restoring your old ID and profile.</p></div></div>
-<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet" id="sheet"></div></div><div id="seatSheetWrap" onclick="if(event.target===this)closeSeatSheet()"><div id="seatSheet"></div></div>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet" id="sheet"></div></div><div id="magicBallPage" role="dialog" aria-label="Magic Ball"></div><div id="seatSheetWrap" onclick="if(event.target===this)closeSeatSheet()"><div id="seatSheet"></div></div>
 <div id="effect" onclick="this.style.display='none'"></div>
 <div id="roomFloat" role="button" tabindex="0" aria-label="Back to Room" title="Tap: back to room · Drag: move anywhere">🎙️</div>
 <div id="keepExitWrap" role="dialog" aria-label="Keep or Exit" onclick="if(event.target===this)closeKeepExit()"><div class="keepExitCol"><button class="keepExitBtn" onclick="chooseKeepRoom()" aria-label="Keep"><span class="keCircle"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M6.5 9.5 12 4l5.5 5.5"/><path d="M6 19.5h12"/></svg></span><span class="keLabel">Keep</span></button><button class="keepExitBtn" onclick="chooseExitRoom()" aria-label="Exit"><span class="keCircle"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 3.5v8"/><path d="M6.6 6.8a8 8 0 1 0 10.8 0"/></svg></span><span class="keLabel">Exit</span></button></div></div>
@@ -2189,7 +2224,7 @@ let me=JSON.parse(localStorage.getItem('shg_me')||'null');
 let lang='en';try{localStorage.setItem('shg_lang','en')}catch(e){}
 let room=null,allRooms=[],seats=[],profiles={},roomCounts={},roomHosts={},roomCat='All',timers=[],lastMsg=0,lastSignal=0,localStream=null,micFallback=false,silentCtx=null,peers={},muted=false,speakerOn=true,mySeat=null,ownRoom=null,wantSeatNo=null,lastAutoSeat=0,voiceChannel=null,seatChannel=null,micPromise=null,roomMinimized=false,chatGen=0,chatBaselineRoom=null,chatBaselinePromise=null;
 let lastProfileCreated=false,googleProfileMeta={},setupAvatarData='';
-const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',familyId:'',familyPending:[],cp:'',items:[],using:{},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],followingIds:[],followerIds:[],followNames:{},followPending:[],visitors:[],blocked:[],contrib:[],giftRecord:[],giftReceived:[],giftSeen:[],diamondWallets:{},bagRecord:[],rocket:0,rocketXp:0,rocketXpSeen:[],rocketFreeGiftDay:'',rocketFrameClaimed:false,rocketClaimed:[],rocketRooms:{},lockedSeats:{},roomAdmins:{},roomAdminPending:[],kicked:{},roomPass:{},roomTheme:{},roomThemeImage:{},micSkin:'',superMic:{},roomBlocked:{},kickHistory:{},fireMicOffV1:false,listBorder:'golden',roomCover:{},seatCount:{},events:null,announcement:'',gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},rechargeRequests:[],apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance is in progress, please try again later.',updateNotice:'',coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:40,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},chatCleared:{},notifications:[],checkinStreak:0,inviteCount:0,inviteWallets:{},inviteBy:{},invitePending:[],inviteEligibleAt:{},medals:['🥇','🥈','🥉','🏆','⭐','💎']};
+const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',familyId:'',familyPending:[],cp:'',items:[],using:{},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],followingIds:[],followerIds:[],followNames:{},followPending:[],visitors:[],blocked:[],contrib:[],giftRecord:[],giftReceived:[],giftSeen:[],diamondWallets:{},bagRecord:[],rocket:0,rocketXp:0,rocketXpSeen:[],rocketFreeGiftDay:'',rocketFrameClaimed:false,rocketClaimed:[],rocketRooms:{},lockedSeats:{},roomAdmins:{},roomAdminPending:[],kicked:{},roomPass:{},roomTheme:{},roomThemeImage:{},micSkin:'',superMic:{},roomBlocked:{},kickHistory:{},fireMicOffV1:false,listBorder:'golden',roomCover:{},seatCount:{},events:null,announcement:'',gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},rechargeRequests:[],apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance is in progress, please try again later.',updateNotice:'',coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:40,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},chatCleared:{},notifications:[],checkinStreak:0,inviteCount:0,inviteWallets:{},inviteBy:{},invitePending:[],inviteEligibleAt:{},magicBall:{},medals:['🥇','🥈','🥉','🏆','⭐','💎']};
 let _storedExtra={};try{_storedExtra=JSON.parse(localStorage.getItem('shg_extra')||'{}')||{}}catch(e){}
 let extra=Object.assign({},DEF,_storedExtra);
 extra.items=Array.isArray(extra.items)?extra.items:[];extra.using=extra.using&&typeof extra.using==='object'?extra.using:{};
@@ -2405,6 +2440,7 @@ function applyFollowPair(ev){if(!ev||ev.fromId==null||ev.toId==null)return false
   extra.followerIds=extra.followerIds.filter(x=>String(x)!==String(ev.fromId));
   if(ev.on)extra.followerIds.push(ev.fromId);
   if(ev.fromName){extra.followers=extra.followers.filter(n=>n!==ev.fromName);if(ev.on)extra.followers.push(ev.fromName)}}
+ if(typeof magicOnFollowEvent==='function')magicOnFollowEvent(ev);
  return true}
 async function publishFollowEvent(ev){if(!db||!me)return false;
  try{const rid=await rechargeRoomId();if(!rid)return false;
@@ -3001,7 +3037,7 @@ function seatSheetHtml(no,head){const locks=seatLocks(),empty=emptySeatNos(),all
  h+=`<button class="ssRow ssCancel" onclick="closeSeatSheet()">Cancel</button>`;return h}
 function showSeatSheet(no,head){seatSheetNo=no;const w=document.getElementById('seatSheetWrap'),sh=document.getElementById('seatSheet');if(!w||!sh)return;sh.innerHTML=seatSheetHtml(no,head);w.classList.add('open')}
 function openSeatSheet(no){showSeatSheet(Number(no),false)}
-function openMagicBall(){if(!room)return;showSeatSheet(null,true)}
+function openMagicBall(){if(!room||!me)return;magicRender();const p=document.getElementById('magicBallPage');if(p)p.classList.add('open')}
 function closeSeatSheet(){const w=document.getElementById('seatSheetWrap');if(w)w.classList.remove('open');seatSheetNo=null}
 function seatMenuOnMic(no){closeSeatSheet();let target=no;
  if(target==null){if(mySeat)return;const locks=seatLocks();target=emptySeatNos().find(n=>!locks.includes(n));if(target==null){if(isOwner()&&!seats.some(x=>Number(x.seat_no)===0))target=0;else return}}
@@ -3019,6 +3055,161 @@ async function seatMenuMute(){closeSeatSheet();if(!isRoomAdmin()||!room)return;c
  if(db){for(const st of others){if(!!st.muted!==mute){try{await db.from('seats').update({muted:mute}).eq('room_id',room.id).eq('profile_id',st.profile_id)}catch(e){}}}}
  else others.forEach(st=>st.muted=mute);
  refreshSeats()}
+
+/* MAGICBALL-START */
+/* ===== Magic Ball: Room Daily Tasks + host 5% bonus (2026-12-20) =====
+   Screenshot-er purple page: upore cumulative bonus, niche sob daily
+   task. Task complete hole Claim chaple coin wallet-e jog hobe.
+   Nijer room-e onno keu gift korle host 5% bonus pabe.
+   Voice code-e hat pore ni, shudhu seat/gift/follow dekha hoy. */
+const MAGIC_TASKS=[
+ {id:'mic1',icon:'🎙️',title:'Successfully invited 1 user on mic.',reward:3000,target:1,go:'room'},
+ {id:'mic10',icon:'🎙️',title:'Successfully invited 10 users on mic.',reward:12000,target:10,go:'room'},
+ {id:'micNew3',icon:'🧢',title:'Successfully invited 3 new users on mic.',reward:12000,target:3,go:'room'},
+ {id:'gift1',icon:'🎁',title:'Send gift once.',reward:3000,target:1,go:'gift'},
+ {id:'gift10',icon:'🎁',title:'Send gifts for 10 times.',reward:12000,target:10,go:'gift'},
+ {id:'giftNew3',icon:'🎁',title:'Send gifts to 3 new users.',reward:12000,target:3,go:'gift'},
+ {id:'roomGift5',icon:'🎁',title:'5 users send gifts in the room.',reward:30000,target:5,go:'room'},
+ {id:'roomGiftNew3',icon:'🎁',title:'3 new users send gifts in the room.',reward:30000,target:3,go:'room'},
+ {id:'fol1',icon:'👤',title:'1 new follower.',reward:3000,target:1,go:'invite'},
+ {id:'fol10',icon:'🧢',title:'10 new followers.',reward:12000,target:10,go:'invite'},
+ {id:'folNew3',icon:'🧢',title:'3 new followers from new users.',reward:12000,target:3,go:'invite'},
+ {id:'shareWa',icon:'➡️',title:'Successfully shared room link to WhatsApp.',reward:12000,target:1,go:'whatsapp'},
+ {id:'shareFb',icon:'➡️',title:'Successfully shared room link to Facebook.',reward:12000,target:1,go:'facebook'},
+ {id:'enter10',icon:'👤',title:'10 users enter the room.',reward:3000,target:10,go:'room'},
+ {id:'enterNew3',icon:'👤',title:'3 new users enter the room.',reward:12000,target:3,go:'room'},
+ {id:'enter2day',icon:'👤',title:'More than 5 users enter your room for 2 consecutive days.',reward:30000,target:5,go:'room'},
+ {id:'trio1',icon:'🎙️',title:'3 users on mic at the same time for 1 minute.',reward:3000,target:1,go:'room'},
+ {id:'trio10',icon:'🎙️',title:'3 users on mic at the same time for 10 minutes.',reward:12000,target:10,go:'room'},
+ {id:'trioNew5',icon:'🎙️',title:'3 new users on mic at the same time for 5 minutes.',reward:30000,target:5,go:'room'},
+ {id:'onmic10',icon:'🎙️',title:'On mic for 10 minutes',reward:3000,target:10,go:'room'},
+ {id:'onmic30',icon:'🎙️',title:'On mic for 30 minutes',reward:12000,target:30,go:'room'},
+ {id:'onmic60',icon:'🎙️',title:'On mic for 60 minutes',reward:30000,target:60,go:'room'}];
+function magicDayKey(d){d=d||new Date();try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dhaka',year:'numeric',month:'2-digit',day:'2-digit'}).format(d)}catch(e){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}}
+function magicWallet(){extra.magicBall=extra.magicBall&&typeof extra.magicBall==='object'?extra.magicBall:{};
+ extra.magicBall.wallets=extra.magicBall.wallets&&typeof extra.magicBall.wallets==='object'?extra.magicBall.wallets:{};
+ const k=String(me?me.id:'0');
+ if(!extra.magicBall.wallets[k])extra.magicBall.wallets[k]={total:0,since:Date.now(),giftSeen:[],days:{}};
+ const w=extra.magicBall.wallets[k];
+ w.total=Number(w.total)||0;w.since=Number(w.since)||Date.now();
+ w.giftSeen=Array.isArray(w.giftSeen)?w.giftSeen:[];w.days=w.days&&typeof w.days==='object'?w.days:{};
+ return w}
+function magicDay(key){const w=magicWallet();key=key||magicDayKey();
+ if(!w.days[key])w.days[key]={micInvited:[],newMicInvited:[],giftSent:0,giftToNew:[],roomGifters:[],roomNewGifters:[],newFollowers:[],newFollowersNew:[],sharedWhatsApp:false,sharedFacebook:false,entered:[],newEntered:[],micSec:0,trioSec:0,trioNewSec:0,claimed:[]};
+ const d=w.days[key];
+ ['micInvited','newMicInvited','giftToNew','roomGifters','roomNewGifters','newFollowers','newFollowersNew','entered','newEntered','claimed'].forEach(f=>{d[f]=Array.isArray(d[f])?d[f]:[]});
+ d.giftSent=Number(d.giftSent)||0;d.micSec=Number(d.micSec)||0;d.trioSec=Number(d.trioSec)||0;d.trioNewSec=Number(d.trioNewSec)||0;
+ const keys=Object.keys(w.days).sort();while(keys.length>8)delete w.days[keys.shift()];
+ return d}
+function magicAdd(list,id){if(id==null)return false;const v=String(id);if(list.includes(v))return false;list.push(v);return true}
+function magicIsNew(id){const pr=(typeof profiles!=='undefined'&&profiles)?profiles[id]:null;
+ const ca=pr&&pr.created_at?Date.parse(pr.created_at):NaN;
+ return isFinite(ca)&&(Date.now()-ca)<7*864e5&&(Date.now()-ca)>-864e5}
+function magicAddNew(day,field,id){if(id==null)return;
+ if(magicIsNew(id)){if(magicAdd(day[field],id)){saveExtra();magicRerender()}return}
+ const pr=(typeof profiles!=='undefined'&&profiles)?profiles[id]:null;
+ if((!pr||!pr.created_at)&&typeof fetchProfiles==='function'){
+  fetchProfiles([id]).then(()=>{if(magicIsNew(id)&&magicAdd(day[field],id)){saveExtra();magicRerender()}}).catch(()=>{})}}
+function magicYesterdayKey(){return magicDayKey(new Date(Date.now()-864e5))}
+function magicProgress(){const d=magicDay(),w=magicWallet(),y=w.days[magicYesterdayKey()];
+ const min=(sec,t)=>Math.min(t,Math.floor(sec/60));
+ const out={
+  mic1:d.micInvited.length,mic10:d.micInvited.length,micNew3:d.newMicInvited.length,
+  gift1:d.giftSent,gift10:d.giftSent,giftNew3:d.giftToNew.length,
+  roomGift5:d.roomGifters.length,roomGiftNew3:d.roomNewGifters.length,
+  fol1:d.newFollowers.length,fol10:d.newFollowers.length,folNew3:d.newFollowersNew.length,
+  shareWa:d.sharedWhatsApp?1:0,shareFb:d.sharedFacebook?1:0,
+  enter10:d.entered.length,enterNew3:d.newEntered.length,
+  enter2day:Math.min(5,d.entered.length),
+  trio1:min(d.trioSec,1),trio10:min(d.trioSec,10),trioNew5:min(d.trioNewSec,5),
+  onmic10:min(d.micSec,10),onmic30:min(d.micSec,30),onmic60:min(d.micSec,60)};
+ out._done={enter2day:!!(d.entered.length>5&&y&&Array.isArray(y.entered)&&y.entered.length>5)};
+ return out}
+function magicTaskDone(t,prog){if(prog._done&&t.id in prog._done)return !!prog._done[t.id];return (prog[t.id]||0)>=t.target}
+function magicClaim(id){if(!me)return;const t=MAGIC_TASKS.find(x=>x.id===id);if(!t)return;
+ const d=magicDay(),w=magicWallet();
+ if(d.claimed.includes(id))return;
+ if(!magicTaskDone(t,magicProgress()))return toast('Task is not complete yet');
+ d.claimed.push(id);w.total+=t.reward;me.coins+=t.reward;
+ saveExtra();saveMe();syncCoins();magicRender();
+ if(typeof queueGrant==='function')queueGrant('🔮','Magic Ball task reward +🪙 '+fmtFull(t.reward)+' coins! 🎉',t.title+' · Balance: 🪙 '+fmtFull(me.coins));
+ else toast('🔮 +🪙 '+fmtFull(t.reward)+' coins')}
+function magicShareLink(){const link=location.origin+location.pathname;
+ return 'SH-Group Room: '+(room?room.name:'')+'\nRoom ID: '+(room?roomDisplayId(room):'')+'\nCome on mic and chat together~\n'+link}
+function magicShare(kind){const d=magicDay(),text=magicShareLink(),link=location.origin+location.pathname;
+ if(kind==='whatsapp'){d.sharedWhatsApp=true;saveExtra();magicRender();window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank')}
+ else{d.sharedFacebook=true;saveExtra();magicRender();window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(link),'_blank')}}
+function magicGo(kind){if(kind==='whatsapp'||kind==='facebook')return magicShare(kind);
+ closeMagicBall();
+ if(kind==='gift'){if(room&&typeof openGifts==='function')openGifts();return}
+ if(kind==='invite'){if(typeof openInvite==='function')openInvite();return}
+ if(room&&!isOwner()&&typeof enterOwnRoom==='function')enterOwnRoom()}
+function closeMagicBall(){const p=document.getElementById('magicBallPage');if(p)p.classList.remove('open')}
+function magicToggleHelp(){const h=document.getElementById('mbHelp');if(h)h.classList.toggle('open')}
+function magicRender(){const page=document.getElementById('magicBallPage');if(!page||!me)return;
+ const sc=page.querySelector('.mbScroll'),keepTop=sc?sc.scrollTop:0;
+ const w=magicWallet(),d=magicDay(),prog=magicProgress(),own=isOwner();
+ const rows=MAGIC_TASKS.map(t=>{const cur=Math.min(prog[t.id]||0,t.target),done=magicTaskDone(t,prog),claimed=d.claimed.includes(t.id);
+  const btn=claimed?'<span class="mbClaimed">Claimed ✓</span>'
+   :done?`<button class="mbClaim" onclick="magicClaim('${t.id}')">Claim</button>`
+   :t.target<=1?`<button class="mbGo" onclick="magicGo('${t.go}')">Go finish</button>`
+   :`<span class="mbProg">${cur}<small>/${t.target}</small></span>`;
+  return `<div class="mbTask"><span class="mbTaskIcon">${t.icon}</span><span class="mbTaskMain"><b>${esc(t.title)}</b><span class="mbReward">🪙 +${t.reward}</span></span>${btn}</div>`}).join('');
+ page.innerHTML=`<div class="mbScroll">
+  <div class="mbHead"><button class="mbRoundBtn" onclick="closeMagicBall()" aria-label="Back">←</button><div class="mbTitle">Magic Ball</div><button class="mbRoundBtn" onclick="magicToggleHelp()" aria-label="Help">?</button></div>
+  <div class="mbBonus"><b>+${fmtFull(w.total)}</b><span>Cumulatively obtained coin<br>bonus</span></div>
+  <div class="mbChest">🧰</div><div class="mbChestCoins">🪙 ✨ 🪙 ✨ 🪙</div>
+  <div class="mbBanner">Magic Ball can help host get 5% bonus of<br>room rewarded coins</div>
+  ${own?'':'<div class="mbNote">🏠 Room Daily Tasks are for your own room host. Tap <b>Go finish</b> to go to your room — sitting on mic and sending gifts count anywhere.</div>'}
+  <div class="mbHelp" id="mbHelp">🔮 <b>How Magic Ball works</b><br>• Someone gifts in your room → you (host) get <b>5% bonus coins</b> automatically.<br>• Finish a daily task → <b>Claim</b> button will glow → tap it, coins go to your Wallet.<br>• Tasks reset every day at 12:00 AM (Bangladesh time).<br>• “New user” means an ID created within the last 7 days.<br>• On-mic minutes count while you sit on a seat in the room.</div>
+  <div class="mbTasksBox"><div class="mbTasksTitle">◇ Room Daily Tasks ◇</div>
+  <p class="mbDayLine">GMT+6 (12:00AM - 12:00AM the next day)</p>${rows}</div>
+ </div>`;
+ const sc2=page.querySelector('.mbScroll');if(sc2&&keepTop)sc2.scrollTop=keepTop}
+function magicRerender(){const p=document.getElementById('magicBallPage');if(p&&p.classList.contains('open'))magicRender()}
+function magicOnGift(gv,m){try{if(!gv||!me)return;
+ const total=Number(gv.total)||(Number(gv.price)||0)*(Number(gv.qty)||1);if(!total)return;
+ const giftId=gv.giftId||('msg'+(m&&m.id));const w=magicWallet();
+ if(w.giftSeen.includes(giftId))return;
+ w.giftSeen.push(giftId);w.giftSeen=w.giftSeen.slice(-2000);
+ const at=Number(gv.at)||Date.now(),senderId=gv.senderId||(m&&m.profile_id);
+ let ownerId=gv.roomOwnerId;
+ if(ownerId==null&&room&&gv.roomId!=null&&String(gv.roomId)===String(room.id))ownerId=room.owner_id;
+ if(magicDayKey(new Date(at))===magicDayKey()){
+  const d=magicDay();
+  if(String(senderId)===String(me.id)){d.giftSent++;if(gv.toId!=null)magicAddNew(d,'giftToNew',gv.toId)}
+  if(ownerId!=null&&String(ownerId)===String(me.id)&&senderId!=null){
+   magicAdd(d.roomGifters,senderId);magicAddNew(d,'roomNewGifters',senderId)}}
+ if(ownerId!=null&&String(ownerId)===String(me.id)&&String(senderId)!==String(me.id)&&at>=w.since-60000){
+  const bonus=Math.floor(total*0.05);
+  if(bonus>0){w.total+=bonus;me.coins+=bonus;saveMe();syncCoins();
+   if(Date.now()-at<120000&&typeof queueGrant==='function')
+    queueGrant('🔮','Magic Ball host bonus +🪙 '+fmtFull(bonus)+' coins! 🎉','5% of 🪙 '+fmtFull(total)+' gift coins in your room · Balance: 🪙 '+fmtFull(me.coins))}}
+ saveExtra();magicRerender()}catch(e){}}
+function magicOnFollowEvent(ev){try{if(!ev||!me||!ev.on)return;
+ if(String(ev.toId)!==String(me.id))return;
+ const at=Number(ev.at)||0;
+ if(!at||magicDayKey(new Date(at))!==magicDayKey())return;
+ const d=magicDay();
+ if(magicAdd(d.newFollowers,ev.fromId)){saveExtra();magicRerender()}
+ magicAddNew(d,'newFollowersNew',ev.fromId)}catch(e){}}
+function magicTick(){try{if(!me||!room||document.hidden)return;
+ const d=magicDay();let changed=false;
+ const seated=(seats||[]).filter(x=>x&&x.profile_id!=null);
+ if(seated.some(x=>String(x.profile_id)===String(me.id))){d.micSec+=5;changed=true}
+ if(seated.length>=3){d.trioSec+=5;changed=true}
+ const newSeated=seated.filter(x=>String(x.profile_id)!==String(me.id)&&magicIsNew(x.profile_id));
+ if(newSeated.length>=3){d.trioNewSec+=5;changed=true}
+ if(isOwner()){
+  seated.forEach(x=>{if(String(x.profile_id)===String(me.id))return;
+   if(magicAdd(d.micInvited,x.profile_id))changed=true;
+   if(magicAdd(d.entered,x.profile_id))changed=true;
+   if(magicIsNew(x.profile_id)){
+    if(magicAdd(d.newMicInvited,x.profile_id))changed=true;
+    if(magicAdd(d.newEntered,x.profile_id))changed=true}})}
+ if(changed){saveExtra();magicRerender()}}catch(e){}}
+setInterval(magicTick,5000);
+/* MAGICBALL-END */
 function seatProfile(s){const p=profiles[s.profile_id]||{name:'ID '+s.profile_id};const mine=s.profile_id===me.id;
  const adminBtns=isOwner()&&!mine?`<div class="row"><button class="alt" onclick="toggleRoomAdmin(${s.profile_id})">Room Admin ${(roomAdminIds().map(String).includes(String(s.profile_id)))?'Remove':'Give'}</button><button class="danger" onclick="kickUser(${s.profile_id})">Kick</button></div>
  <div class="row"><button class="alt" onclick="ownerMute(${s.profile_id},${s.muted?'false':'true'})">${s.muted?'Unmute':'Mute'} Seat</button><button class="alt" onclick="lockSeat(${s.seat_no})">Lock Seat</button></div>`:
@@ -3944,6 +4135,7 @@ function saveDiamondWallet(){const w=myDiamondWallet();extra.diamonds=Number(w.b
 function giftTotalOf(gv){return Number(gv.total)||(Number(gv.price)||0)*(Number(gv.qty)||1)}
 function recordGiftEvent(gv,m){if(!gv||!me)return false;
  const total=giftTotalOf(gv);if(!total)return false;
+ if(typeof magicOnGift==='function')magicOnGift(gv,m);
  const giftId=gv.giftId||('msg'+(m&&m.id));
  const senderId=gv.senderId||(m&&m.profile_id);
  const roomId=gv.roomId||(m&&m.room_id);
@@ -3997,6 +4189,7 @@ async function sendGift(i){const g=giftItems()[i];const total=g[2]*giftQty;
    if(r.error)sent=false}catch(e){sent=false}}
  if(!sent){extra.contrib=(extra.contrib||[]).filter(c=>c.giftId!==giftId);saveExtra();updateContribLabel();refreshContributionModal();renderRocket();me.coins+=total;saveMe();syncCoins();toast('Gift failed, coins were refunded. Check your internet and try again.');return}
  addRocketGift(total,gv.roomId,giftId,gv);
+ if(typeof magicOnGift==='function')magicOnGift(gv,null);
  toast('🎁 Gift sent · '+rec.name+' er Wallet-e 💎 '+fmt(total)+' Diamonds will be added');
  roomSay(`🎁 ${g[0]} ${g[1]} x${giftQty} sent gift ${rec.name} to · ${fmt(total)} coins · 💎 ${fmt(total)} diamonds`)}
 function giftRecord(){const w=myDiamondWallet();
@@ -6114,7 +6307,7 @@ setInterval(()=>{if(document.hidden)return;const ev=eventList().filter(e=>e.live
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},4000);
-const SH_BUILD='2026-12-20-keep-exit-teal-circles';
+const SH_BUILD='2026-12-20-magic-ball-daily-tasks';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
@@ -6209,6 +6402,8 @@ window.__shHandleBack=function(){
   if(shVisible(banner)){hideBanner();return 'handled'}
   const kew=document.getElementById('keepExitWrap');
   if(kew&&kew.classList.contains('open')){closeKeepExit();return 'handled'}
+  const mbp=document.getElementById('magicBallPage');
+  if(mbp&&mbp.classList.contains('open')){closeMagicBall();return 'handled'}
   const ssw=document.getElementById('seatSheetWrap');
   if(ssw&&ssw.classList.contains('open')){closeSeatSheet();return 'handled'}
   const modal=document.getElementById('modal');
