@@ -2783,7 +2783,8 @@ html.sh-lite .fireflames i:nth-child(even),html.sh-slow .fireflames i:nth-child(
 /* 199: SVIP4-9 name golden gradient running inside letters.
    SVIP2-3 static deep gold, SVIP1 pale, normal white (sh194).
    Animation only SVIP4-9 names; lite/slow/ulite/reduced static. */
-.svipname.svipredbluerun{background-image:linear-gradient(90deg,#d50000 0%,#ff1744 14%,#ff5c8a 25%,#7b2ff7 38%,#2979ff 50%,#00b0ff 62%,#7b2ff7 75%,#ff1744 87%,#d50000 100%)!important;background-size:200% auto!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;font-weight:1000;animation:redBlueNameRun 2.6s linear infinite!important;filter:drop-shadow(0 1px 2px rgba(0,0,0,.65)) drop-shadow(0 0 7px rgba(255,23,68,.45)) drop-shadow(0 0 7px rgba(41,121,255,.45))}
+.svipname.svipredbluerun{color:#ff2e63!important;-webkit-text-fill-color:#ff2e63!important;font-weight:1000;animation:redBlueNameRun 2.6s linear infinite!important;filter:drop-shadow(0 1px 2px rgba(0,0,0,.75)) drop-shadow(0 0 6px rgba(255,23,68,.55)) drop-shadow(0 0 6px rgba(41,121,255,.55))}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){.svipname.svipredbluerun{background-image:linear-gradient(90deg,#ff1744 0%,#ff5c8a 16%,#ff8a80 25%,#b388ff 38%,#2979ff 50%,#40c4ff 62%,#b388ff 75%,#ff5c8a 87%,#ff1744 100%)!important;background-size:200% auto!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}}
 .svipname.svipredbluerun.svipname4{animation-duration:3.2s!important}
 .svipname.svipredbluerun.svipname5{animation-duration:2.9s!important}
 .svipname.svipredbluerun.svipname6{animation-duration:2.6s!important}
@@ -3583,7 +3584,7 @@ function renderCats(){const el=document.getElementById('roomCats');if(!el)return
 function svipOf(id){const g=extra.svipGrants||{};if(id!=null&&Object.prototype.hasOwnProperty.call(g,id))return Math.max(0,Math.min(9,Number(g[id])||0));if(me&&String(id)===String(me.id))return Math.max(0,Math.min(9,Number(extra.svip)||0));const pr=(typeof profiles!=='undefined'&&profiles)?profiles[id]:null;return Math.max(0,Math.min(9,Number(pr&&pr.svip)||0))}
 function svipBadge(id,cls){const lv=svipOf(id);return lv?'<span class="svipbadge lv'+lv+' '+(cls||'')+'">👑SVIP'+lv+'</span>':''}
 function svipName(name,id,cls){const lv=svipOf(id);const raw=String(name||'SH User');const n=esc(raw);
- const inner=lv>=4?'<span class="svipname svipredbluerun svipname'+lv+' '+(cls||'')+'">':lv>=2?'<span class="svipname svipgold svipname'+lv+' '+(cls||'')+'">'+n+'</span>':lv===1?'<span class="svipname svipname1 '+(cls||'')+'">'+n+'</span>':'<span class="normalname '+(cls||'')+'">'+n+'</span>';
+ const inner=lv>=4?'<span class="svipname svipredbluerun svipname'+lv+' '+(cls||'')+'">'+n+'</span>':lv>=2?'<span class="svipname svipgold svipname'+lv+' '+(cls||'')+'">'+n+'</span>':lv===1?'<span class="svipname svipname1 '+(cls||'')+'">'+n+'</span>':'<span class="normalname '+(cls||'')+'">'+n+'</span>';
  const len=[...raw].length;if(len<=14)return inner;
  const dur=Math.max(7,Math.min(15,Math.round(len*0.45)));
  return '<span class="nameScroll" style="--ndur:'+dur+'s" title="'+n+'"><i>'+inner+'<span class="nameScrollGap">✦</span>'+inner+'<span class="nameScrollGap">✦</span></i></span>'}
@@ -8544,7 +8545,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-20-seat-visible-immediately';
+const SH_BUILD='2026-12-20-svip-name-visible-fix';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
