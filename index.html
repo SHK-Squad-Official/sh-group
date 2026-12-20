@@ -268,7 +268,7 @@ body{background:linear-gradient(180deg,#a9f5df,#eafff6 300px,#fbfffd)}
 .slotControls button:disabled{opacity:.55}
 .slotMiles{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;background:#0005;border:1.5px solid #ffd76a55;border-radius:13px;padding:7px 6px;text-align:center}
 .slotMiles div{font-size:12px;font-weight:1000;color:#ffe082}.slotMiles span{display:block;font-size:27px;filter:drop-shadow(0 3px 4px #0009)}
-.slotResult{min-height:20px;text-align:center;font-weight:1000;color:#ffe082;text-shadow:0 0 12px #ffb300}
+.slotResult{height:20px;min-height:20px;overflow:hidden;text-align:center;font-weight:1000;color:#ffe082;text-shadow:0 0 12px #ffb300}
 .slotWrap{position:relative}
 .slotBigWin{transition:all .25s}
 .slotBigWin.win-normal{color:#fff;text-shadow:0 2px 0 #880e4f,0 0 14px #ff80ab}
@@ -293,14 +293,14 @@ body{background:linear-gradient(180deg,#a9f5df,#eafff6 300px,#fbfffd)}
 @keyframes slotFrameGlowMega{from{box-shadow:inset 0 0 0 3px #fff3,0 0 22px #e879f9}to{box-shadow:inset 0 0 0 3px #fff9,0 0 54px #d946ef,0 0 88px #f59e0b88}}
 @keyframes slotFrameGlowSuper{from{box-shadow:inset 0 0 0 3px #fff3,0 0 24px #22d3ee}to{box-shadow:inset 0 0 0 3px #fff9,0 0 58px #0891b2,0 0 96px #ec489999}}
 @keyframes slotFrameGlowGrand{from{box-shadow:inset 0 0 0 3px #fff6,0 0 28px #ffb300}to{box-shadow:inset 0 0 0 3px #fff,0 0 66px #ff4081,0 0 118px #00e5ffaa}}
-.slotWinGlow{--dur:3.2s;position:absolute;left:50%;top:126px;width:min(94%,350px);transform:translate(-50%,-50%) scale(.7);z-index:40;pointer-events:none;text-align:center;font-weight:1000;letter-spacing:1px;padding:16px 20px 14px;border-radius:24px;border:3px solid #fff59d;background:radial-gradient(circle at 50% 0,#fffc,#0000 58%),linear-gradient(180deg,#ff8f00,#d81b60 58%,#4a148c);color:#fff;box-shadow:0 0 34px #ffb300,0 0 72px #ff4081,0 18px 34px #000a;opacity:0;isolation:isolate}
-.slotWinGlow.show{animation:slotGlowFloat var(--dur) ease forwards}
+.slotWinGlow{--dur:3.2s;position:absolute;left:50%;top:126px;width:min(94%,350px);transform:translate(-50%,-50%) scale(.7);z-index:40;pointer-events:none;text-align:center;font-weight:1000;letter-spacing:1px;padding:16px 20px 14px;border-radius:24px;border:3px solid #fff9c4;background:radial-gradient(circle at 50% 0,#fffd,#0000 58%),linear-gradient(120deg,#ffd54f,#ff8a65 38%,#ec407a 72%,#ffd54f);background-size:220% 100%;color:#fff;box-shadow:0 0 38px #ffd54f,0 0 82px #ff8a65,0 18px 34px #000a;opacity:0;isolation:isolate}
+.slotWinGlow.show{animation:slotGlowFloat var(--dur) ease forwards,slotGrand 1.6s linear infinite}
 .slotWinGlow b{position:relative;z-index:2;display:block;font-size:42px;line-height:1.02;text-shadow:0 3px 0 #7f0000,0 0 22px #fff59d,0 0 42px #ffb300}
 .slotWinGlow span{position:relative;z-index:2;display:block;margin-top:5px;font-size:19px;color:#ffe082;text-shadow:0 2px 0 #6d0036,0 0 14px #ffb300}
 .slotWinGlow.normal{width:min(82%,290px);padding:11px 16px}.slotWinGlow.normal b{font-size:31px}.slotWinGlow.normal span{font-size:16px}
-.slotWinGlow.mega{background:radial-gradient(circle at 50% 0,#fffd,#0000 58%),linear-gradient(135deg,#f59e0b,#d946ef 55%,#6d28d9);border-color:#f5d0fe;box-shadow:0 0 40px #e879f9,0 0 86px #f59e0b}
-.slotWinGlow.super{background:radial-gradient(circle at 50% 0,#fffb,#0000 58%),linear-gradient(180deg,#0891b2,#7c3aed 60%,#880e4f);border-color:#a5f3fc;box-shadow:0 0 42px #22d3ee,0 0 92px #ec4899}
-.slotWinGlow.grand{background:radial-gradient(circle at 50% 0,#fffd,#0000 58%),linear-gradient(120deg,#ff8f00,#ff4081,#7c4dff,#00b0ff,#00c853);background-size:220% 100%;border-color:#fff;box-shadow:0 0 48px #fff59d,0 0 104px #ff4081,0 0 140px #00e5ff}
+.slotWinGlow.mega{background:radial-gradient(circle at 50% 0,#fffd,#0000 58%),linear-gradient(120deg,#f9a8d4,#c084fc 42%,#fbbf24 76%,#f9a8d4);background-size:220% 100%;border-color:#fae8ff;box-shadow:0 0 44px #f0abfc,0 0 94px #fbbf24}
+.slotWinGlow.super{background:radial-gradient(circle at 50% 0,#fffd,#0000 58%),linear-gradient(120deg,#67e8f9,#818cf8 42%,#f472b6 76%,#67e8f9);background-size:220% 100%;border-color:#cffafe;box-shadow:0 0 46px #67e8f9,0 0 100px #f472b6}
+.slotWinGlow.grand{background:radial-gradient(circle at 50% 0,#fffd,#0000 58%),linear-gradient(120deg,#fde68a,#f9a8d4 28%,#c4b5fd 52%,#67e8f9 76%,#86efac,#fde68a);background-size:220% 100%;border-color:#fff;box-shadow:0 0 52px #fde68a,0 0 112px #f9a8d4,0 0 150px #67e8f9}
 .slotWinGlow.grand.show{animation:slotGlowFloat var(--dur) ease forwards,slotGrand 1.1s linear infinite}
 .slotWinGlow.grand b{font-size:48px}
 .slotWinRays{position:absolute;left:50%;top:50%;width:430px;height:430px;transform:translate(-50%,-50%);border-radius:50%;z-index:-1;opacity:0;background:repeating-conic-gradient(from 0deg,#fff59d99 0 7deg,transparent 7deg 18deg);-webkit-mask-image:radial-gradient(circle,#000 0 34%,transparent 68%);mask-image:radial-gradient(circle,#000 0 34%,transparent 68%)}
@@ -312,6 +312,14 @@ body{background:linear-gradient(180deg,#a9f5df,#eafff6 300px,#fbfffd)}
 @keyframes slotRaysSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
 @keyframes slotCoinBurst{0%{opacity:0;transform:translate(-50%,-50%) scale(.5) rotate(0)}18%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.25) rotate(300deg)}}
 @keyframes slotGlowFloat{0%{opacity:0;transform:translate(-50%,-28%) scale(.55) rotate(-3deg)}10%{opacity:1;transform:translate(-50%,-54%) scale(1.1) rotate(1.5deg)}17%{transform:translate(-50%,-50%) scale(1) rotate(0)}30%{transform:translate(-50%,-57%) scale(1.03)}45%{transform:translate(-50%,-49%) scale(1)}60%{transform:translate(-50%,-56%) scale(1.03)}75%{opacity:1;transform:translate(-50%,-50%) scale(1)}88%{opacity:1}100%{opacity:0;transform:translate(-50%,-78%) scale(1.04)}}
+
+/* Win gradient light: puro game-er charpashe light colour alo jole othe */
+.slotLightHalo{--dur:3.2s;position:absolute;inset:-7px;border-radius:22px;pointer-events:none;z-index:35;opacity:0;padding:4px;background:linear-gradient(120deg,#fff59d,#ffb74d,#ff8a80,#fff59d);background-size:240% 240%;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;filter:drop-shadow(0 0 10px #ffd54f) drop-shadow(0 0 26px #ff8a65)}
+.slotLightHalo.mega{background:linear-gradient(120deg,#fbcfe8,#e879f9,#fbbf24,#fbcfe8);background-size:240% 240%;filter:drop-shadow(0 0 11px #f0abfc) drop-shadow(0 0 30px #fbbf24)}
+.slotLightHalo.super{background:linear-gradient(120deg,#a5f3fc,#67e8f9,#a5b4fc,#f9a8d4,#a5f3fc);background-size:240% 240%;filter:drop-shadow(0 0 11px #67e8f9) drop-shadow(0 0 32px #f472b6)}
+.slotLightHalo.grand{background:linear-gradient(120deg,#fef9c3,#fde68a,#f9a8d4,#c4b5fd,#67e8f9,#86efac,#fef9c3);background-size:260% 260%;filter:drop-shadow(0 0 13px #fde68a) drop-shadow(0 0 36px #f9a8d4) drop-shadow(0 0 54px #67e8f9)}
+.slotLightHalo.show{animation:slotHaloGlow var(--dur) ease forwards,slotGrand 1.5s linear infinite}
+@keyframes slotHaloGlow{0%{opacity:0}8%{opacity:1}22%{opacity:.55}36%{opacity:1}52%{opacity:.6}68%{opacity:1}84%{opacity:.85}100%{opacity:0}}
 .slotPay{background:linear-gradient(180deg,#d81b60,#880e4f);border:2px solid #ffd76a;border-radius:16px;padding:14px;color:#fff}
 .slotPay h3{margin:2px 0 0;font-size:25px}.slotPay .lines{opacity:.9;margin-bottom:10px}
 .slotPayGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -327,7 +335,7 @@ body{background:linear-gradient(180deg,#a9f5df,#eafff6 300px,#fbfffd)}
 .gameStage .stageBig{font-size:76px;line-height:1.05;filter:drop-shadow(0 10px 14px #0009)}
 .gameStage .stageMult{font-size:46px;font-weight:1000;color:#ffe082;text-shadow:0 0 24px #ffb300}
 .spinWheel{width:220px;height:220px;border-radius:50%;border:10px solid #ffd76a;background:conic-gradient(#f44336 0 45deg,#ff9800 45deg 90deg,#ffd600 90deg 135deg,#00c853 135deg 180deg,#00b0ff 180deg 225deg,#7b2ff7 225deg 270deg,#f107a3 270deg 315deg,#ff7043 315deg);display:flex;align-items:center;justify-content:center;font-size:58px;box-shadow:0 16px 38px #0009,inset 0 0 0 14px #ffffff33;transition:transform 2.4s cubic-bezier(.12,.8,.16,1)}
-.resultBanner{text-align:center;font-weight:1000;font-size:18px;color:#fff59d;text-shadow:0 0 16px #ffb300;min-height:28px;margin:7px 0}
+.resultBanner{text-align:center;font-weight:1000;font-size:18px;color:#fff59d;text-shadow:0 0 16px #ffb300;height:28px;min-height:28px;overflow:hidden;margin:7px 0}
 @media(max-width:420px){.sideBet{flex-basis:45px;width:45px}.gameTiles{gap:7px}.gameTile{min-height:78px;font-size:10.5px}.gameTile span{font-size:26px}.sideBet{width:47px;min-height:100px;font-size:11px}.slotCell{min-height:64px;font-size:36px}.paytable{font-size:11.5px}}
 
 
@@ -1467,7 +1475,7 @@ async function useRemembered(email){
 }
 function showRestoring(on){const el=document.getElementById('restoringLogin');if(el)el.classList.toggle('open',!!on)}
 function saveMe(){if(me)localStorage.setItem('shg_me',JSON.stringify(me));cacheProfile();rememberAccount();renderMe()}
-let toastTimer=null;function toast(x){const rv=document.getElementById('roomView');if(rv&&rv.style.display==='block'){const old=document.getElementById('toast');if(old)old.style.display='none';clearTimeout(toastTimer);return}const t=document.getElementById('toast');if(!t)return;t.textContent=String(x);t.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display='none',3600)}
+let toastTimer=null;function toast(x){const rv=document.getElementById('roomView');const md=document.getElementById('modal');const gameOpen=!!(md&&md.style.display==='flex'&&md.querySelector('.gameSheet'));if((rv&&rv.style.display==='block')||gameOpen){const old=document.getElementById('toast');if(old)old.style.display='none';clearTimeout(toastTimer);return}const t=document.getElementById('toast');if(!t)return;t.textContent=String(x);t.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display='none',3600)}
 let appDialogResolve=null;
 function appDialog(msg,inputType){return new Promise(res=>{appDialogResolve=res;const old=document.getElementById('appDialog');if(old)old.remove();
  const d=document.createElement('div');d.id='appDialog';d.style.cssText='position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px';
@@ -2367,7 +2375,7 @@ function bannerGo(){hideBanner();if(bannerRoom)enterRoom(bannerRoom)}
 </script>
 <script>
 // ===== Coins / Gifts / Lucky Bag =====
-function openModal(html){document.getElementById('sheet').innerHTML=html+'<button class="alt" onclick="closeModal()">Close</button>';document.getElementById('modal').style.display='flex';const homeHeader=document.getElementById('homeHeader');if(homeHeader)homeHeader.style.display='none'}
+function openModal(html){if(String(html).includes('gameSheet')){const _t=document.getElementById('toast');if(_t)_t.style.display='none';clearTimeout(toastTimer)}document.getElementById('sheet').innerHTML=html+'<button class="alt" onclick="closeModal()">Close</button>';document.getElementById('modal').style.display='flex';const homeHeader=document.getElementById('homeHeader');if(homeHeader)homeHeader.style.display='none'}
 function closeModal(){if(typeof contribModalTab!=='undefined')contribModalTab=null;const _sh=document.getElementById('sheet');if(_sh)delete _sh.dataset.contrib;if(typeof clearGameTimer==='function')clearGameTimer();document.getElementById('modal').style.display='none';const homeHeader=document.getElementById('homeHeader');if(homeHeader)homeHeader.style.display=document.body.classList.contains('page-home')&&!document.body.classList.contains('login-mode')?'':'none'}
 async function spend(amount){if(me.coins<amount){toast('Coin kom ache. Wallet theke recharge koro.');if(typeof openWallet==='function')openWallet('coins');return false}
  me.coins-=amount;saveMe();syncCoins();toast('−🪙 '+fmt(amount));return true}
@@ -2574,7 +2582,7 @@ function slotOnlineHtml(){const list=(typeof seats!=='undefined'?seats:[]).slice
  const count=list.length||1;return `<div class="avs">${avs}</div>Online: ${count}`}
 function slotCellHtml(sym){return `<div class="slotCell ${sym==='7️⃣'?'seven':''}">${sym==='7️⃣'?'7':sym}</div>`}
 function slotHtml(){const sym=['🔔','🔔','🔔','7️⃣','7️⃣','7️⃣','🍇','🍇','🍇'];
- return `<div class="slotWrap">
+ return `<div class="slotWrap"><div class="slotLightHalo" id="slotLightHalo"></div>
  <div class="slotTopRow"><span class="slotCoin"><span class="cc">🪙</span><span id="gameCoins">${fmt(me.coins)}</span></span>
  <button class="slotIconBtn" onclick="openSlotInfo()" title="Info">i</button><span class="sp"></span>
  <button class="slotIconBtn" onclick="openSlotInfo()" title="History">🕐</button>
@@ -2610,7 +2618,7 @@ function openSlotInfo(){openModal(`<div class="gameSheet slotPay">
  <div>💎 💎 💎 = 20K</div><div>🍉 🍉 🍉 = 10K</div>
  <div>🍇 🍇 🍇 = 6K</div><div>🥭 🥭 🥭 = 3K</div>
  <div>🍒 🍒 🍒 = 1K</div><div>🍒 🍒 ANY = 600</div></div>
- <p style="line-height:1.55"><b>🏆 Win tier:</b> bet-er 6 gun+ = <b>BIG WIN</b>, 10 gun+ = <b>MEGA WIN</b>, 20 gun+ = <b>SUPER WIN</b>, 60 gun+ = <b>GRAND WIN</b> — banner game-er upore vese uthbe, charpashe alo, rays ar coin choriye jabe.<br>5-ta line: uporer row, majher row, nicher row ar 2-ta diagonal. Paytable 1,000 coin TOTAL BET onujayi — bet barle prize-o sei onupate barbe. Ek spin-e ekadhik line hit hole sob line-er prize jog hobe.</p>
+ <p style="line-height:1.55"><b>🏆 Win tier:</b> bet-er 6 gun+ = <b>BIG WIN</b>, 10 gun+ = <b>MEGA WIN</b>, 20 gun+ = <b>SUPER WIN</b>, 60 gun+ = <b>GRAND WIN</b> — banner game-er upore vese uthbe, speaker-e sundor kore 'Big Win' / 'Mega Win' / 'Super Win' / 'Grand Win' bolbe, ar puro game-er charpashe light gradient ronger alo jole uthbe (sound button 🔇 korle voice-o bondho thakbe).<br>5-ta line: uporer row, majher row, nicher row ar 2-ta diagonal. Paytable 1,000 coin TOTAL BET onujayi — bet barle prize-o sei onupate barbe. Ek spin-e ekadhik line hit hole sob line-er prize jog hobe.</p>
  <p><b>History:</b> ${gameHistory.slice(-8).join(' · ')||'—'}</p>
  <button class="gold" onclick="openGame('slot','Lucky777')">← Lucky 777-e firo</button></div>`)}
 function slotBeep(freq){if(extra.slotSound===false)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
@@ -2619,6 +2627,7 @@ function slotBeep(freq){if(extra.slotSound===false)return;try{const AC=window.Au
  g.gain.setValueAtTime(.07,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.16);
  o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.16)}catch(e){}}
 function toggleSlotSound(){extra.slotSound=extra.slotSound===false?true:false;saveExtra();
+ if(extra.slotSound===false){clearTimeout(slotVoiceTimer);try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
  const b=document.getElementById('slotSoundBtn');if(b)b.textContent=extra.slotSound===false?'🔇':'🔊';
  if(extra.slotSound!==false)slotBeep(880)}
 function slotBetStep(d){if(gameBusy)return;const list=chipList();let i=list.indexOf(bet);if(i<0)i=1;i=Math.max(0,Math.min(list.length-1,i+d));setBet(list[i]);slotBeep(d>0?760:520)}
@@ -2931,7 +2940,7 @@ async function gameWin(prize,label,delay){gameBusy=false;extra.prevWinner=label;
  saveExtra();
  if(prize>0){await earn(prize,currentGame);floatCoin(prize,true)}
  const rb=document.getElementById('resultBanner');
- if(rb)rb.textContent=prize>0?'🎉 '+label+' hit! Tumi 🪙 '+fmt(prize)+' pele!':label+' hit hoyeche. Win hoy ni.';
+ if(rb)rb.textContent='';
  setTimeout(()=>{if(document.getElementById('gameSheet'))openGame(currentGame,currentGameName)},delay||2100)}
 function lightTiles(indexes,items){document.querySelectorAll('.foodCircle').forEach((e,j)=>{
   e.classList.toggle('lit',indexes.includes(j));e.classList.toggle('dim',!indexes.includes(j))});
@@ -2976,20 +2985,37 @@ function slotWinTier(prize,spinBet){const x=spinBet>0?prize/spinBet:0;
  if(x>=6)return{key:'big',label:'BIG WIN',x};
  if(prize>0)return{key:'normal',label:'WIN',x};
  return{key:'',label:'BIG WIN',x:0}}
-let slotWinTimer=null,slotWinCountTimer=null,slotWinHold=950;
+let slotWinTimer=null,slotWinCountTimer=null,slotWinHold=950,slotVoiceTimer=null;
+function slotWinVoice(tier){clearTimeout(slotVoiceTimer);
+ if(extra.slotSound===false||!tier||['big','mega','super','grand'].indexOf(tier.key)<0)return;
+ slotVoiceTimer=setTimeout(()=>{try{const synth=window.speechSynthesis;
+  if(!synth||!window.SpeechSynthesisUtterance)return;synth.cancel();
+  const say=(text,rate,pitch)=>{const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;u.pitch=pitch;u.volume=1;
+   const vs=synth.getVoices?synth.getVoices():[];
+   const v=vs.find(x=>/^en[-_]/i.test(x.lang)&&/female|zira|samantha|aria|jenny|google us english/i.test(x.name))||vs.find(x=>/^en[-_]/i.test(x.lang));
+   if(v)u.voice=v;synth.speak(u)};
+  if(tier.key==='grand'){say('Grand Win!',.84,1.32);say('Grand Win!',.88,1.38)}
+  else if(tier.key==='super')say('Super Win!',.88,1.26);
+  else if(tier.key==='mega')say('Mega Win!',.9,1.22);
+  else say('Big Win!',.92,1.18);
+ }catch(e){}},260)}
+function slotWinVoiceStop(){clearTimeout(slotVoiceTimer);try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
 function showSlotWinTier(tier,prize){const head=document.querySelector('.slotHead'),title=document.getElementById('slotWinTitle'),
- frame=document.querySelector('.slotFrame'),label=document.getElementById('slotWinTier'),glow=document.getElementById('slotWinGlow');
+ frame=document.querySelector('.slotFrame'),label=document.getElementById('slotWinTier'),glow=document.getElementById('slotWinGlow'),halo=document.getElementById('slotLightHalo');
  const keys=['win-normal','win-big','win-mega','win-super','win-grand'];
  [head,title,frame].forEach(el=>{if(el)el.classList.remove(...keys)});
  if(label)label.textContent=tier.label;
  if(tier.key){[head,title,frame].forEach(el=>{if(el)el.classList.add('win-'+tier.key)})}
  clearTimeout(slotWinTimer);clearInterval(slotWinCountTimer);slotWinHold=950;
+ if(halo)halo.classList.remove('show','normal','big','mega','super','grand');
  if(!glow)return;
  glow.classList.remove('show','normal','big','mega','super','grand');
- if(!tier.key||prize<=0)return;
+ if(!tier.key||prize<=0){slotWinVoiceStop();return}
  const dur={normal:2200,big:3200,mega:3800,super:4400,grand:5200}[tier.key]||3200;
  slotWinHold=tier.key==='normal'?950:Math.round(dur*.62);
  glow.style.setProperty('--dur',(dur/1000)+'s');
+ if(halo){halo.style.setProperty('--dur',(dur/1000)+'s');void halo.offsetWidth;halo.classList.add('show',tier.key)}
+ slotWinVoice(tier);
  const gt=document.getElementById('slotGlowTier'),ga=document.getElementById('slotGlowAmt');
  if(gt)gt.textContent='🏆 '+tier.label;
  void glow.offsetWidth;
@@ -2999,7 +3025,7 @@ function showSlotWinTier(tier,prize){const head=document.querySelector('.slotHea
    ga.textContent='🪙 +'+fmt(Math.round(prize*e))+' · '+tier.x.toFixed(tier.x>=10?0:1)+'x';
    if(k>=1)clearInterval(slotWinCountTimer)};
   tick();slotWinCountTimer=setInterval(tick,40)}
- slotWinTimer=setTimeout(()=>glow.classList.remove('show'),dur+80)}
+ slotWinTimer=setTimeout(()=>{glow.classList.remove('show');if(halo)halo.classList.remove('show')},dur+80)}
 async function spinSlot(){if(gameBusy)return false;const spinBet=bet;
  if(!await gameSpend())return false;
  const cells=()=>document.querySelectorAll('#slotGrid .slotCell');
@@ -3030,7 +3056,7 @@ async function spinSlot(){if(gameBusy)return false;const spinBet=bet;
  if(w)w.textContent=fmt(prize);
  const tw=document.getElementById('slotTodayWin');if(tw)tw.textContent=fmt(gameTodayWin('slot'));
  const gc=document.getElementById('gameCoins');if(gc)gc.textContent=fmt(me.coins);
- if(rb)rb.textContent=prize>0?'🎉 '+tier.label+'! '+winLines.length+' line hit · WIN 🪙 '+fmt(prize):'Win hoy ni. Abar SPIN dao.';
+ if(rb)rb.textContent='';
  ['slotSpinBtn','slotBetMinus','slotBetPlus'].forEach(id=>{const b=document.getElementById(id);if(b)b.disabled=false});
  return true}
 async function autoSlot(){autoOn=!autoOn;
@@ -4035,7 +4061,7 @@ setInterval(()=>{const ev=eventList().filter(e=>e.live!==false);if(!ev.length)re
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},4000);
-const SH_BUILD='2026-12-20-777-floating-win';
+const SH_BUILD='2026-12-20-game-no-bottom-toast';
 try{const _qs=new URLSearchParams(location.search);
  if(!_qs.has('code')&&!location.hash.includes('access_token')){
   // GitHub Pages 10 minute cache rakhe: app bondho kore khulleo purono
