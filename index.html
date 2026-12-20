@@ -1761,6 +1761,26 @@ html:has(#roomView[style*="display: block"]),body:has(#roomView[style*="display:
 @media(max-height:640px){.cfTile .cfFruit{font-size:clamp(26px,8.5vw,36px)}.cfCount b{font-size:32px}.cfChip{flex-basis:44px;width:44px;height:44px;font-size:12px}.cfChest{padding:6px 10px 5px}.cfChest span b{font-size:21px}.cfChest span{font-size:11.5px}.cfResult{padding:7px 9px 5px}.cfResult .cfResultIcons span{font-size:17px}.cfIconBtn{width:33px;height:33px;flex-basis:33px;font-size:15px}.cfSelect{font-size:12.5px;margin-top:4px}}
 
 
+/* Private message inbox + top notification */
+#pmBanner{display:none;position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);z-index:410;width:min(94vw,520px);background:linear-gradient(120deg,#06283d,#008f73 55%,#7b2ff7);color:#fff;border:2px solid #a9f5df;border-radius:20px;padding:11px 13px;box-shadow:0 16px 44px #000a;align-items:center;gap:11px;cursor:pointer;animation:grantDrop .45s cubic-bezier(.2,1.6,.4,1)}
+#pmBanner b{font-size:15.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pmBanner small{display:block;opacity:.94;font-weight:600;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pmBanner .pmReply{flex:0 0 auto;background:#ffd76a;color:#5b2c00;border-radius:99px;padding:7px 12px;font-weight:1000;font-size:13px}
+#pmBanner .pmClose{width:28px;height:28px;flex:0 0 28px;margin:0;padding:0;border-radius:50%;background:#ffffff2e;color:#fff;font-size:15px;line-height:1}
+#pmBanner .avatar{flex:0 0 auto;border:2px solid #ffd76a}
+.inboxHead{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid #eef4f1}
+.inboxHead .grow{flex:1;min-width:0}.inboxHead b{font-size:16.5px}.inboxHead small{display:block;color:#789}
+.inboxBack{width:40px;height:40px;flex:0 0 40px;margin:0;padding:0;border-radius:50%;background:#e6fff5;color:#008f73;font-size:22px;font-weight:1000}
+.inboxMsgs{max-height:52dvh;overflow-y:auto;padding:10px 2px;display:flex;flex-direction:column;gap:7px;-webkit-overflow-scrolling:touch}
+.pmBubble{max-width:82%;padding:9px 12px;border-radius:17px;font-size:14.5px;line-height:1.4;word-break:break-word;box-shadow:0 2px 8px #0001}
+.pmBubble.me{align-self:flex-end;background:linear-gradient(135deg,#00c896,#00a8cc);color:#fff;border-bottom-right-radius:5px}
+.pmBubble.them{align-self:flex-start;background:#f1f5f3;color:#123;border-bottom-left-radius:5px}
+.pmBubble small{display:block;font-size:10.5px;opacity:.75;margin-top:3px;text-align:right}
+.pmUnread{flex:0 0 auto;background:#ff1744;color:#fff;border-radius:99px;padding:2px 8px;font-size:11.5px;font-weight:1000}
+.pmRowTime{flex:0 0 auto;color:#9ab;font-size:11.5px;text-align:right}
+.inboxBar{display:flex;gap:8px;align-items:center;padding-top:9px;border-top:1px solid #eef4f1}
+.inboxBar input{flex:1;margin:0}.inboxBar button{flex:0 0 82px;margin:0}
+
 /* Website top Install App bar (browser only, APK/standalone-e lukano) */
 #installBar{display:none;position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);z-index:65;width:min(94vw,520px);align-items:center;gap:10px;padding:9px 10px;border-radius:18px;color:#fff;background:linear-gradient(120deg,#00a67e,#00b8d9 55%,#7b2ff7);box-shadow:0 12px 32px #0007;border:1px solid #ffffff66;animation:pop .25s}
 #installBar.show{display:flex}
@@ -1776,6 +1796,7 @@ html:has(#roomView[style*="display: block"]),body:has(#roomView[style*="display:
 <div id="installBar" role="banner" aria-label="Install SH-Group app"><img class="ibLogo" src="icon-192.png" alt="SH"><div class="ibText"><b>SH-Group App</b><small id="installSub">Phone-e install kore nao · Free</small></div><button class="ibBtn" id="installBtn" onclick="installApp()">📲 Install</button><button class="ibClose" onclick="dismissInstallBar()" aria-label="Close">×</button></div>
 
 <button id="rocketClaimPill" onclick="claimRocket()"></button><div id="globalBanner"><div style="flex:1;min-width:0" id="bannerText"></div><button class="rocketGoBtn" onclick="bannerGo()">Go</button><button onclick="hideBanner()">×</button></div>
+<div id="pmBanner" role="alert" onclick="openPmBanner()"><div id="pmBannerAva"></div><div style="flex:1;min-width:0" id="pmBannerText"></div><span class="pmReply">Reply ›</span><button class="pmClose" onclick="event.stopPropagation();hidePmBanner()" aria-label="Close">×</button></div>
 <div id="grantBanner"><div class="gIcon" id="grantIcon">🎁</div><div style="flex:1" id="grantText"></div><button onclick="hideGrantBanner()">OK</button></div>
 <div id="toast"></div>
 <div id="homeView">
@@ -1824,7 +1845,8 @@ html:has(#roomView[style*="display: block"]),body:has(#roomView[style*="display:
 </section>
 
 <section id="page-message" style="display:none">
-<div class="card"><h3 style="text-align:center">Message ✓</h3><div id="msgMenu"></div><h4>Private Chats</h4><div id="privateChats"></div></div>
+<div class="card" id="msgListCard"><h3 style="text-align:center">Message ✓</h3><div id="msgMenu"></div><h4>Private Chats</h4><div id="privateChats"></div></div>
+<div class="card" id="inboxThread" style="display:none"></div>
 </section>
 
 <section id="page-me" style="display:none">
@@ -2464,7 +2486,7 @@ function homeList(kind,btn){if(btn){btn.parentElement.querySelectorAll('button')
  const list=kind==='recent'?allRooms.slice(0,5):allRooms.filter(r=>extra.following.includes('room:'+r.id));
  el.innerHTML=list.length?list.map(r=>roomRow(r)).join(''):'<div class="card muted">Ekhono kichu nai.</div>'}
 function roomRow(r){const cv=roomCoverOf(r);return `<div class="listrow" onclick="enterRoom(${r.id})"><div class="avatar" ${cv?`style="background-image:url(${cv})"`:''}>${cv?'':'🎙️'}</div><div class="grow"><b>🇧🇩 ${esc(r.name)}</b><div class="muted">ID: ${roomDisplayId(r)} · ${esc(r.announcement||'')}</div></div><span>›</span></div>`}
-function showPage(p){['home','message','me'].forEach(x=>{document.getElementById('page-'+x).style.display=x===p?'block':'none';document.getElementById('nav-'+x).classList.toggle('on',x===p);document.body.classList.toggle('page-'+x,x===p)});const homeHeader=document.getElementById('homeHeader');if(homeHeader)homeHeader.style.display=p==='home'?'':'none';window.scrollTo(0,0);if(p==='message')renderMsgMenu()}
+function showPage(p){['home','message','me'].forEach(x=>{document.getElementById('page-'+x).style.display=x===p?'block':'none';document.getElementById('nav-'+x).classList.toggle('on',x===p);document.body.classList.toggle('page-'+x,x===p)});const homeHeader=document.getElementById('homeHeader');if(homeHeader)homeHeader.style.display=p==='home'?'':'none';window.scrollTo(0,0);if(p==='message'){if(typeof closeInboxThread==='function')closeInboxThread(true);renderMsgMenu()}}
 function setHomeTab(t){const hm=document.getElementById('headMine'),hp=document.getElementById('headPopular');if(hm)hm.classList.toggle('on',t==='mine');if(hp)hp.classList.toggle('on',t==='popular');
  document.getElementById('mineBox').style.display=t==='mine'?'block':'none';document.getElementById('popularBox').style.display=t==='popular'?'block':'none';const hs=document.getElementById('homeShortcuts');if(hs)hs.style.display=t==='popular'?'grid':'none'}
 function focusSearch(){showPage('home');setHomeTab('popular');document.getElementById('searchWrap')?.classList.add('open');setTimeout(()=>document.getElementById('searchBox')?.focus({preventScroll:true}),50)}
@@ -2826,7 +2848,7 @@ function clearRoomEffectPopups(key){
  if(all||key==='gift'){document.querySelectorAll('.giftOverlay').forEach(e=>e.remove());try{giftAnimQueue.length=0;giftAnimBusy=false}catch(e){}}
  if(all||key==='lucky'){if(typeof hideBanner==='function'&&!bannerMeta)hideBanner();const e=document.getElementById('effect');if(e)e.style.display='none'}
  if(all||key==='entry'){const e=document.getElementById('entryOverlay');if(e)e.remove();const f=document.getElementById('effect');if(f)f.style.display='none'}
- if(all||key==='popup'||key==='gift'){try{grantQueue.length=0}catch(e){}try{grantShowing=false;const g=document.getElementById('grantBanner');if(g)g.style.display='none'}catch(e){}}
+ if(all||key==='popup'||key==='gift'){try{grantQueue.length=0}catch(e){}try{grantShowing=false;const g=document.getElementById('grantBanner');if(g)g.style.display='none'}catch(e){}try{if(typeof hidePmBanner==='function')hidePmBanner()}catch(e){}}
 }
 function toggleRoomEffect(key){const e=roomEffectsState();const now=key==='all'?e.all===false:!roomEffectOn(key);if(now&&key!=='all')e.all=true;e[key]=now;saveExtra();if(!now)clearRoomEffectPopups(key);effectsPreview()}
 function effectSwitchRow(key,icon,title,sub){const on=key==='all'?roomEffectsState().all!==false:roomEffectOn(key);const own=roomEffectsState()[key]!==false;
@@ -4866,40 +4888,87 @@ function openPeople(kind){ensureFollowExtra();syncFollows(false).then(ch=>{if(!c
    return `<div class="listrow">${avatarHtml(n,avatarOf(id,profiles[id]))}<div class="grow"><b>${esc(n)}</b><div class="muted">ID: ${100000+Number(id)}</div></div><button onclick="openUserProfile(${id})">Profile</button>${kind==='following'?followBtnHtml(id,n):''}<button onclick="privateChat('${esc(n)} (ID ${100000+Number(id)})')">Chat</button></div>`}).join('')
   :'<p class="muted">'+(kind==='followers'?'Ekhono keu follow kore ni.':'Ekhono kauke follow koro ni. Karo profile theke Follow dao.')+'</p>'));
  const sh=document.getElementById('sheet');if(sh)sh.dataset.people=kind}
-function renderMsgMenu(){const el=document.getElementById('msgMenu');if(!el||!me)return;fetchPrivateMessages();
+let inboxOpenKey=null,pmBannerKey=null,pmBannerTimer=null,pmAudioCtx=null,pmInitDone=false;
+function pmParseKey(key){const m=String(key||'').match(/^(.*)\s*\(ID ([^)]+)\)$/);if(!m)return{name:String(key||''),displayId:'',pid:0};const d=m[2].trim();return{name:m[1].trim(),displayId:d,pid:/^\d+$/.test(d)?Number(d)-100000:0}}
+function pmUnreadCount(key){const seen=((extra.pmRead||{})[key])||0;return (extra.privateChats[key]||[]).filter(x=>!x.me&&(x.at||0)>seen).length}
+function pmTotalUnread(){return Object.keys(extra.privateChats||{}).reduce((a,k)=>a+pmUnreadCount(k),0)}
+function updatePmBadges(){const t=pmTotalUnread();const nb=document.querySelector('#nav-message .navbadge');if(nb){nb.textContent=t>99?'99+':t;nb.style.display=t?'':'none'}const tb=document.querySelector('.toolbar .msgbadge');if(tb){tb.textContent=t>99?'99+':t;tb.style.display=t?'flex':'none'}}
+function pmMarkRead(key){extra.pmRead=extra.pmRead||{};extra.pmRead[key]=Date.now();saveExtra();updatePmBadges()}
+function pmTime(at){if(!at)return'';const d=new Date(at);return d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
+function playPmSound(){try{if(typeof roomEffectOn==='function'&&!roomEffectOn('popup'))return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;pmAudioCtx=pmAudioCtx||new AC();const ctx=pmAudioCtx;if(ctx.state==='suspended')ctx.resume();const t0=ctx.currentTime+0.02;[[1318.5,0],[1760,0.14],[2637,0.28]].forEach(([f,off],i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;const st=t0+off,peak=i===2?0.05:0.16;g.gain.setValueAtTime(0.0001,st);g.gain.exponentialRampToValueAtTime(peak,st+0.03);g.gain.exponentialRampToValueAtTime(0.0001,st+0.42);o.connect(g);g.connect(ctx.destination);o.start(st);o.stop(st+0.46)});try{navigator.vibrate&&navigator.vibrate(90)}catch(e){}}catch(e){}}
+function hidePmBanner(){const b=document.getElementById('pmBanner');if(b)b.style.display='none';pmBannerKey=null;clearTimeout(pmBannerTimer)}
+function showPmBanner(key,text){
+ if(typeof roomEffectOn==='function'&&!roomEffectOn('popup'))return;
+ if(inboxOpenKey===key&&document.body.classList.contains('page-message'))return;
+ const info=pmParseKey(key),b=document.getElementById('pmBanner');if(!b)return;
+ pmBannerKey=key;
+ document.getElementById('pmBannerAva').innerHTML=avatarHtml(info.name,info.pid?avatarOf(info.pid,profiles[info.pid]):'',46);
+ document.getElementById('pmBannerText').innerHTML='<b>💬 '+esc(info.name)+(info.displayId?' · ID '+esc(info.displayId):'')+'</b><small>'+esc(text||'Notun message eseche')+'</small>';
+ b.style.display='flex';playPmSound();
+ clearTimeout(pmBannerTimer);pmBannerTimer=setTimeout(hidePmBanner,6500)}
+function openPmBanner(){const k=pmBannerKey;hidePmBanner();if(k)privateChat(k)}
+function closeInboxThread(silent){inboxOpenKey=null;const th=document.getElementById('inboxThread'),lc=document.getElementById('msgListCard');if(th)th.style.display='none';if(lc)lc.style.display='';if(!silent)renderMsgMenu()}
+function renderInboxThread(name){
+ const th=document.getElementById('inboxThread'),lc=document.getElementById('msgListCard');if(!th)return;
+ if(lc)lc.style.display='none';th.style.display='';
+ const info=pmParseKey(name),ms=extra.privateChats[name]||[];
+ const followBtn=info.pid?`<button class="alt" style="width:auto;padding:7px 12px;margin:0" onclick="followUser('${esc(info.name)}',this)">${isFollowing(info.pid)?'Following ✓':'Follow'}</button>`:'';
+ th.innerHTML=`<div class="inboxHead"><button class="inboxBack" onclick="closeInboxThread()" title="Back" aria-label="Back">‹</button>${avatarHtml(info.name,info.pid?avatarOf(info.pid,profiles[info.pid]):'',46)}<div class="grow"><b>${info.pid?svipName(info.name,info.pid):esc(info.name)}</b>${info.pid?svipBadge(info.pid):''}<small>${info.displayId?'ID: '+esc(info.displayId)+' · ':''}Inbox</small></div>${followBtn}</div>
+ <div class="inboxMsgs" id="inboxMsgs">${ms.map(m=>`<div class="pmBubble ${m.me?'me':'them'}">${esc(m.text)}<small>${pmTime(m.at)}</small></div>`).join('')||'<p class="muted" style="text-align:center">Message nai. Niche likhe Send koro.</p>'}</div>
+ <div class="inboxBar"><input id="pcInput" placeholder="Message..." maxlength="500" autocomplete="off" enterkeyhint="send" onkeydown="if(event.key==='Enter')sendPrivate('${esc(name)}')"><button onclick="sendPrivate('${esc(name)}')">Send</button></div>`;
+ const box=document.getElementById('inboxMsgs');if(box)box.scrollTop=box.scrollHeight}
+function renderMsgMenu(){const el=document.getElementById('msgMenu');if(!el||!me)return;fetchPrivateMessages();updatePmBadges();
  el.innerHTML=[['🔔','Notifications','Room, gift ar system khobor','#2196f3','openNotifications()',extra.notifications.length],['🚩','Event <span class="badge">LIVE</span>','Family Honor Week cholche','#ff7a00','openEvents()',1],['👨‍👩‍👧','Family',extra.family||'Family te join koro','#ffb300','openFamily()',0],['💬','Feedback','Problem janaw, help paba','#00a67e','feedbackPanel()',0],['👋','Say Hi','Notun bondhu ke hi bolo','#7b2ff7','sayHiPanel()',0]]
  .map(m=>`<div class="msgrow" onclick="${m[4]}"><div class="ic" style="background:${m[3]}">${m[0]}</div><div class="grow"><b>${m[1]}</b><small>${esc(m[2])}</small></div>${m[5]?`<span class="redbadge">${m[5]}</span>`:''}<time>›</time></div>`).join('');
- const chats=Object.keys(extra.privateChats);
- document.getElementById('privateChats').innerHTML=chats.length?chats.map(n=>{const ms=extra.privateChats[n];const last=ms[ms.length-1];
-  return `<div class="listrow" onclick="privateChat('${esc(n)}')">${avatarHtml(n,'',46)}<div class="grow"><b>${esc(n)}</b><div class="muted">${esc(last?last.text:'')}</div></div><span>›</span></div>`}).join(''):'<p class="muted">Private chat nai. Room e karo profile theke Message dao.</p>'}
+ const chats=Object.keys(extra.privateChats).sort((a,b)=>{const la=(extra.privateChats[a]||[]).slice(-1)[0],lb=(extra.privateChats[b]||[]).slice(-1)[0];return ((lb&&lb.at)||0)-((la&&la.at)||0)});
+ document.getElementById('privateChats').innerHTML=chats.length?chats.map(n=>{const ms=extra.privateChats[n],last=ms[ms.length-1],info=pmParseKey(n),un=pmUnreadCount(n);
+  return `<div class="listrow" onclick="privateChat('${esc(n)}')">${avatarHtml(info.name,info.pid?avatarOf(info.pid,profiles[info.pid]):'',46)}<div class="grow"><b>${info.pid?svipName(info.name,info.pid):esc(info.name)}</b>${info.displayId?`<div class="muted">ID: ${esc(info.displayId)}</div>`:''}<div class="muted" style="${un?'font-weight:900;color:#008f73':''}">${esc(last?last.text:'')}</div></div>${un?`<span class="pmUnread">${un>99?'99+':un}</span>`:''}<span class="pmRowTime">${pmTime(last&&last.at)}<br>›</span></div>`}).join(''):'<p class="muted">Private chat nai. Room e karo profile theke Message dao.</p>'}
 function openNotifications(){openModal('<h3>🔔 Notifications</h3>'+(extra.notifications.slice().reverse().map(n=>`<div class="menurow">${esc(n)}</div>`).join('')||'<p class="muted">Notun notification nai.</p>'))}
 function feedbackPanel(){openModal(`<h3>💬 Feedback</h3><select id="fbCat"><option>App problem</option><option>Coin problem</option><option>Room problem</option><option>Other</option></select><textarea id="fbText" placeholder="Problem likho"></textarea><button onclick="extra.notifications.push('Feedback pathano hoyeche: '+document.getElementById('fbCat').value);saveExtra();closeModal();toast('Feedback pathano hoyeche')">Send</button>`)}
 function sayHiPanel(){openModal('<h3>👋 Say Hi</h3><p class="muted">Notun bondhu ke hi bolo.</p><button onclick="privateChat(\'SH Friend\')">👋 Say Hi</button>')}
-function privateChat(name){extra.privateChats[name]=extra.privateChats[name]||[];saveExtra();
- const ms=extra.privateChats[name];
- openModal(`<h3>${esc(name)} <button class="alt" style="width:auto;padding:4px 10px;margin:0" onclick="followUser('${esc(name)}',this)">${(()=>{const m=String(name).match(/\(ID (\d+)\)$/);return m&&isFollowing(Number(m[1])-100000)?'Following ✓':'Follow'})()}</button></h3>
- <div class="card">🎙️ I'm having fun in this room</div>
- <div style="max-height:300px;overflow:auto">${ms.map(m=>`<div class="msg" style="background:${m.me?'#d9fbe9':'#f1f5f3'};color:#123"><b>${m.me?esc(me.name):esc(name)}:</b> ${esc(m.text)}</div>`).join('')||'<p class="muted">Message nai.</p>'}</div>
- <div class="row"><input id="pcInput" placeholder="Message..." onkeydown="if(event.key==='Enter')sendPrivate('${esc(name)}')"><button style="flex:0 0 76px" onclick="sendPrivate('${esc(name)}')">Send</button></div>`)}
+// Profile/seat/search theke Chat chaplei soja Message inbox-e thread khulbe,
+// majhkhane popup na. Room-e thakle Keep hoye jabe — seat/voice thakbe.
+function privateChat(name){
+ extra.privateChats[name]=extra.privateChats[name]||[];saveExtra();
+ hidePmBanner();closeModal();
+ const rv=document.getElementById('roomView');
+ if(room&&!roomMinimized&&rv&&rv.style.display==='block')keepRoom('message');else showPage('message');
+ inboxOpenKey=name;pmMarkRead(name);renderInboxThread(name);
+ fetchPrivateMessages(true).then(()=>{if(inboxOpenKey===name){pmMarkRead(name);renderInboxThread(name)}});
+ setTimeout(()=>{const i=document.getElementById('pcInput');if(i)i.focus({preventScroll:true})},80)}
 let pmFetching=false,pmLastFetch=0;
-async function fetchPrivateMessages(force){if(!db||!me||pmFetching||(!force&&Date.now()-pmLastFetch<8000))return;pmFetching=true;pmLastFetch=Date.now();let added=false;
+async function fetchPrivateMessages(force){if(!db||!me||pmFetching||(!force&&Date.now()-pmLastFetch<3500))return;pmFetching=true;pmLastFetch=Date.now();let added=false;const incoming=[];
  try{const q=await db.from('messages').select('id,text').eq('name','__SH_PM__').order('id',{ascending:true}).limit(500);
   const myDisplay=String(100000+Number(me.id||0));
   (q.data||[]).forEach(m=>{try{const r=JSON.parse(m.text);if(!r||!r.pmId)return;
    const mine=String(r.fromDisplay)===myDisplay,toMe=String(r.toId)===myDisplay;if(!mine&&!toMe)return;
    const key=mine?r.toName+' (ID '+r.toId+')':r.fromName+' (ID '+r.fromDisplay+')';
    extra.privateChats[key]=extra.privateChats[key]||[];
-   if(!extra.privateChats[key].some(x=>x.pmId===r.pmId)){extra.privateChats[key].push({me:mine,text:r.text,at:r.at,pmId:r.pmId});extra.privateChats[key].sort((a,b)=>(a.at||0)-(b.at||0));added=true}
+   if(!extra.privateChats[key].some(x=>x.pmId===r.pmId)){extra.privateChats[key].push({me:mine,text:r.text,at:r.at,pmId:r.pmId});extra.privateChats[key].sort((a,b)=>(a.at||0)-(b.at||0));added=true;if(toMe&&!mine)incoming.push({key,text:r.text,at:r.at||0})}
   }catch(e){}})}catch(e){}
- pmFetching=false;if(added){saveExtra();renderMsgMenu();const sheet=document.getElementById('sheet');if(sheet&&document.getElementById('modal').style.display==='flex'&&document.getElementById('pcInput')){const h=sheet.querySelector('h3');/* keep open chat; user reopen/refresh sees new */}}}
-async function sendPrivate(name){const i=document.getElementById('pcInput'),t=i.value.trim();if(!t)return;
+ pmFetching=false;
+ const wasInit=pmInitDone;pmInitDone=true;
+ if(added){saveExtra();updatePmBadges();
+  if(wasInit&&incoming.length){
+   const fresh=incoming.filter(x=>Date.now()-x.at<300000);
+   const forOpen=fresh.filter(x=>x.key===inboxOpenKey&&document.body.classList.contains('page-message'));
+   if(forOpen.length){pmMarkRead(inboxOpenKey);renderInboxThread(inboxOpenKey)}
+   const others=fresh.filter(x=>!(x.key===inboxOpenKey&&document.body.classList.contains('page-message')));
+   if(others.length){const last=others[others.length-1];showPmBanner(last.key,last.text)}
+  }else if(inboxOpenKey&&document.body.classList.contains('page-message'))renderInboxThread(inboxOpenKey);
+  if(!inboxOpenKey)renderMsgMenu()}}
+async function sendPrivate(name){const i=document.getElementById('pcInput'),t=i?i.value.trim():'';if(!t)return;
  const pmId='pm'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
- extra.privateChats[name].push({me:true,text:t,at:Date.now(),pmId});saveExtra();privateChat(name);
+ extra.privateChats[name]=extra.privateChats[name]||[];
+ extra.privateChats[name].push({me:true,text:t,at:Date.now(),pmId});pmMarkRead(name);renderInboxThread(name);
+ setTimeout(()=>{const n=document.getElementById('pcInput');if(n)n.focus({preventScroll:true})},30);
  const m=name.match(/\(ID ([^)]+)\)$/);
  if(m&&db){const toId=m[1].trim(),toName=name.replace(/\s*\(ID [^)]+\)$/,'');
   try{const rid=await rechargeRoomId();if(rid)await db.from('messages').insert({room_id:rid,profile_id:me.id,name:'__SH_PM__',text:JSON.stringify({pmId,toId,toName,fromDisplay:String(100000+Number(me.id||0)),fromName:me.name,text:t,at:Date.now()})})}catch(e){}
   return}
- setTimeout(()=>{extra.privateChats[name].push({me:false,text:'👋 Hello! Room e asho, kotha boli.',at:Date.now()});saveExtra();renderMsgMenu()},1200)}
+ setTimeout(()=>{const reply='👋 Hello! Room e asho, kotha boli.';extra.privateChats[name].push({me:false,text:reply,at:Date.now()});saveExtra();updatePmBadges();
+  if(inboxOpenKey===name&&document.body.classList.contains('page-message')){pmMarkRead(name);renderInboxThread(name)}
+  else{showPmBanner(name,reply);renderMsgMenu()}},1200)}
 </script>
 <script>
 // ===== Events / Settings / Owner =====
@@ -5025,7 +5094,7 @@ async function pollGrants(){if(!db||!me)return;try{
  if(latestSvip&&!fresh.includes(latestSvip)){extra.svip=Math.max(0,Math.min(9,Number(latestSvip.svip)||0));extra.svipGrants=extra.svipGrants||{};extra.svipGrants[me.id]=extra.svip;extra.svipGrantAt=Number(latestSvip.at||Date.now());saveExtra();if(latestSvip.bundle&&extra.svip)applyBundleItems(latestSvip.bundle.items);renderMe();if(room)renderSeats()}
  if(fresh.length){localStorage.setItem('shg_seen_grants',JSON.stringify(seen.slice(-300)));
   for(const g of fresh)await applyGrant(g)}}catch(e){}}
-function startAdminSync(){pollAdminConfig();refreshRechargeRequests();refreshMyCoins();pollGrants();if(grantTimer)clearInterval(grantTimer);grantTimer=setInterval(()=>{pollGrants();if(typeof pollGiftWallet==='function')pollGiftWallet();if(typeof pollInvite==='function')pollInvite()},3000);if(typeof pollGiftWallet==='function')pollGiftWallet();if(typeof pollInvite==='function')pollInvite();if(adminSyncTimer)clearInterval(adminSyncTimer);
+function startAdminSync(){pollAdminConfig();refreshRechargeRequests();refreshMyCoins();pollGrants();if(grantTimer)clearInterval(grantTimer);grantTimer=setInterval(()=>{pollGrants();if(typeof pollGiftWallet==='function')pollGiftWallet();if(typeof pollInvite==='function')pollInvite();if(typeof fetchPrivateMessages==='function')fetchPrivateMessages()},3000);if(typeof fetchPrivateMessages==='function')fetchPrivateMessages(true);if(typeof pollGiftWallet==='function')pollGiftWallet();if(typeof pollInvite==='function')pollInvite();if(adminSyncTimer)clearInterval(adminSyncTimer);
  adminSyncTimer=setInterval(()=>{pollAdminConfig();refreshRechargeRequests();refreshMyCoins();refreshSellerProfiles();syncMyProfileFromServer()},20000)}
 // ####################################################################
 // VOICE FREEZE (2026-12-19 21:36, user nije voice fix chaise bole
@@ -5421,7 +5490,7 @@ setInterval(()=>{const ev=eventList().filter(e=>e.live!==false);if(!ev.length)re
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},4000);
-const SH_BUILD='2026-12-20-seo-google-search';
+const SH_BUILD='2026-12-20-profile-message-inbox-notify';
 try{const _qs=new URLSearchParams(location.search);
  if(!_qs.has('code')&&!location.hash.includes('access_token')){
   // GitHub Pages 10 minute cache rakhe: app bondho kore khulleo purono
@@ -5469,12 +5538,15 @@ window.__shHandleBack=function(){
   if(gift){gift.remove();try{giftAnimQueue.length=0}catch(e){}return 'handled'}
   const entry=document.getElementById('entryOverlay');
   if(entry){entry.remove();return 'handled'}
+  const pmb=document.getElementById('pmBanner');
+  if(shVisible(pmb)){hidePmBanner();return 'handled'}
   const grant=document.getElementById('grantBanner');
   if(shVisible(grant)){hideGrantBanner();return 'handled'}
   const banner=document.getElementById('globalBanner');
   if(shVisible(banner)){hideBanner();return 'handled'}
   const modal=document.getElementById('modal');
   if(modal&&modal.style.display==='flex'){closeModal();return 'handled'}
+  if(typeof inboxOpenKey!=='undefined'&&inboxOpenKey&&document.body.classList.contains('page-message')){closeInboxThread();return 'handled'}
   const setup=document.getElementById('profileSetup');
   if(setup&&setup.classList.contains('open'))return 'handled';
   const sw=document.getElementById('searchWrap');
