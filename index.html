@@ -3329,7 +3329,7 @@ body:not(.login-mode) .loginSparkles,body:not(.login-mode) .loginLightSweep{disp
 <button onclick="login()">Login with Gmail (Test)</button>
 <p class="muted">No mobile number needed. Sign in with Gmail and get your own room.</p>
 </div>
-<div class="loginTerms">Log In means you agree to <a href="#" onclick="return loginTerms('Term of Service')">Term of Service</a>, <a href="#" onclick="return loginTerms('Privacy Policy')">Privacy Policy</a><div class="loginDev">Devoloper By Shakib</div></div>
+<div class="loginTerms">Log In means you agree to <a href="#" onclick="return loginTerms('Term of Service')">Term of Service</a>, <a href="#" onclick="return loginTerms('Privacy Policy')">Privacy Policy</a></div>
 </div>
 </div>
 </section>
@@ -9563,7 +9563,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
 evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-21-login-live-people-bg';
+const SH_BUILD='2026-12-21-login-no-dev-text';
 /* Permanent quota safeguard: throttled self-cleanup (once/day/phone, background, silent).
    Deletes only transient rows; profiles/rooms/coins/family/follow/invite/admin config never touched. */
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
