@@ -1511,6 +1511,59 @@ html.sh-ulite .rpRocket .rpFighter,html.sh-ulite .rpFlameSvg,html.sh-ulite .rpPl
 .profFriendEmpty{color:#999;font-size:13px;margin-top:8px}
 body.sh-lite .cpHeartLv,body.sh-slow .cpHeartLv{animation:none}
 @media(prefers-reduced-motion:reduce){.cpHeartLv{animation:none}}
+
+.sheet:has(.lvPage){padding:0;border-radius:16px 16px 0 0;max-width:430px;max-height:94dvh;overflow:hidden;background:#07303a}
+.sheet:has(.lvPage)>button.alt{display:none}
+.modal:has(.lvPage){align-items:flex-end;padding:0}
+.lvPage{background:linear-gradient(180deg,#0a3d47,#062830 45%,#05222a);color:#fff;max-height:94dvh;overflow-y:auto;scrollbar-width:none}
+.lvPage::-webkit-scrollbar{display:none}
+.lvHead{position:relative;text-align:center;padding:16px 48px 10px;font-size:20px;font-weight:800}
+.lvBack{position:absolute;left:8px;top:8px;width:40px;height:40px;border:0;background:none;color:#fff;font-size:28px;cursor:pointer}
+.lvRangePill{display:flex;justify-content:center;margin:2px 0 14px}
+.lvRangePill span{background:#00000055;border-radius:99px;padding:4px;display:flex;gap:4px}
+.lvRangePill b{padding:6px 22px;border-radius:99px;font-size:14px;color:#fff}
+.lvRangePill b.on{background:linear-gradient(90deg,#ffb74d,#ffe0b2);color:#5d4037}
+.lvRangePill i{background:#e53935;color:#fff;font-style:normal;font-size:10px;border-radius:6px;padding:1px 5px;vertical-align:2px}
+.lvXpCard{margin:0 14px;border-radius:18px;background:linear-gradient(120deg,#e0f7f1,#a7e8d8 55%,#4fc3a1);color:#234;padding:18px 16px;position:relative;overflow:hidden;box-shadow:0 8px 22px #0006}
+.lvXpTop{display:flex;align-items:center;gap:12px}
+.lvXpTop .avatar{border:2px solid #fff}
+.lvXpName{font-weight:800;font-size:17px;color:#263238}
+.lvCrownShield{position:absolute;right:10px;top:8px;width:104px;text-align:center}
+.lvCrownShield .shield{font-size:64px;line-height:1;filter:drop-shadow(0 5px 8px #b8860b88)}
+.lvCrownShield .tag{display:inline-block;margin-top:-14px;background:linear-gradient(180deg,#ffca28,#ef6c00);color:#fff;font-weight:900;border-radius:8px;padding:3px 18px;box-shadow:0 3px 8px #0004;position:relative}
+.lvXpNum{display:inline-block;background:#ffffffd9;border-radius:99px;padding:4px 14px;font-size:13px;color:#455a64;margin-top:16px;font-weight:600}
+.lvBarRow{display:flex;align-items:center;gap:10px;margin-top:10px;max-width:68%}
+.lvBar{flex:1;height:7px;background:#ffffff99;border-radius:99px;position:relative}
+.lvBar i{position:absolute;left:0;top:0;bottom:0;background:#2e7d6b;border-radius:99px}
+.lvBar i:after{content:'';position:absolute;right:-6px;top:50%;transform:translateY(-50%);width:13px;height:13px;border-radius:50%;background:#2e7d6b;border:2px solid #fff}
+.lvNext{color:#2e7d6b;font-weight:800;font-size:14px}
+.lvNeed{font-size:12.5px;color:#37474f;margin-top:10px}
+.lvHow{margin-top:10px;border:0;background:#2e7d6b;color:#fff;border-radius:99px;padding:7px 16px;font-weight:700;cursor:pointer}
+.lvHowBox{margin-top:10px;background:#ffffffcc;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.55;color:#37474f}
+.lvSecTitle{text-align:center;font-size:18px;font-weight:800;margin:24px 0 12px}
+.lvSecTitle:before,.lvSecTitle:after{content:'—';color:#ffffff55;margin:0 12px}
+.lvRanges{display:flex;gap:6px;overflow-x:auto;padding:2px 14px 8px;scrollbar-width:none}
+.lvRanges::-webkit-scrollbar{display:none}
+.lvRange{flex:0 0 auto;text-align:center;min-width:76px}
+.lvRange small{display:block;color:#b0bec5;font-size:12.5px;margin-bottom:8px}
+.lvRange .dot{width:7px;height:7px;border-radius:50%;background:#ffffff66;margin:0 auto 8px}
+.lvPill{display:inline-flex;align-items:center;gap:3px;color:#fff;font-weight:900;font-size:12.5px;border-radius:8px;padding:3px 10px 3px 5px;box-shadow:inset 0 1px 0 #fff8,0 2px 6px #0005}
+.lvPill.cur{outline:2px solid #ffd54f;outline-offset:2px}
+.lvMedalGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 14px 22px}
+.lvMedalCard{background:linear-gradient(180deg,#0d4450,#08303c);border-radius:16px;padding:14px 8px 16px;text-align:center;position:relative;overflow:hidden}
+.lvMedalCard.locked{opacity:.55;filter:saturate(.55)}
+.lvMedalTag{position:absolute;left:0;top:0;background:#ffffff2b;color:#cfd8dc;font-size:12px;font-weight:700;border-radius:0 0 10px 0;padding:3px 10px}
+.lvMedalGot{position:absolute;right:8px;top:8px;background:#00c853;color:#fff;font-size:11px;font-weight:900;border-radius:99px;padding:2px 8px}
+.lvShield{position:relative;width:104px;height:104px;margin:8px auto 4px}
+.lvShield svg{width:100%;height:100%;filter:drop-shadow(0 6px 10px #0007)}
+.lvShield b{position:absolute;inset:34px 0 0;text-align:center;font-size:30px;color:#fff;text-shadow:0 2px 4px #0009}
+.lvShield .crown{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:26px;z-index:2}
+.lvShield .wingL,.lvShield .wingR{position:absolute;bottom:8px;font-size:34px;filter:sepia(1) saturate(4) hue-rotate(5deg)}
+.lvShield .wingL{left:-14px;transform:scaleX(-1) rotate(18deg)}
+.lvShield .wingR{right:-14px;transform:rotate(18deg)}
+.lvStars{color:#ffb300;font-size:14px;letter-spacing:2px;text-shadow:0 1px 3px #000}
+.lvMedalName{color:#b0bec5;font-size:14px;margin-top:4px}
+.lvMiniMedal{display:inline-flex;align-items:center;gap:2px;color:#fff;font-weight:900;font-size:11px;border-radius:7px;padding:2px 7px;box-shadow:inset 0 1px 0 #fff8;vertical-align:middle}
 </style><style id="ptrStyle">
 #ptrIndicator{position:fixed;top:8px;left:50%;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px #0003;display:flex;align-items:center;justify-content:center;z-index:9998;transform:translateY(-64px);opacity:0;pointer-events:none;transition:transform .18s ease,opacity .18s ease}
 #ptrIndicator .ptrIcon{width:24px;height:24px;color:#00a67e;display:block}
@@ -4506,7 +4559,7 @@ const family=famObj?famObj.name:(mine?extra.family:(p.family||''));
 const bio=mine?(extra.bio||''):(p.bio||'');
 const sv=svipOf(pid),lv=userLevelOf(pid),fc=followCounts(pid);
 const hasFrame=mine&&typeof usingItem==='function'&&!!usingItem('Frame');
-const medalDefs=[['🏆','Lv.'+lv,'linear-gradient(160deg,#00897b,#ffd54f)']];
+const _slm=typeof lvMedalOf==='function'?lvMedalOf(lv):null;const medalDefs=[['🛡️',_slm?'Lv '+_slm[0]+' '+'★'.repeat(_slm[3]):'Lv.'+lv,_slm?'linear-gradient(160deg,'+_slm[1]+','+_slm[2]+')':'linear-gradient(160deg,#00897b,#ffd54f)']];
 if(sv)medalDefs.push(['👑','SVIP'+sv,'linear-gradient(160deg,#6a1b9a,#ffb300)']);
 if(targetOwner)medalDefs.push(['🎖️','Owner','linear-gradient(160deg,#c62828,#ffd54f)']);
 else if(targetAdmin)medalDefs.push(['🛡️','Admin','linear-gradient(160deg,#4527a0,#9575cd)']);
@@ -7641,12 +7694,37 @@ ${inviterId!=null?`<p class="muted">✅ Invited by: <b>ID ${100000+Number(invite
 <p class="muted">Rules: you cannot invite yourself · invite works only for new IDs, not old IDs · reward/commission waits as Pending inside Invite Friends — no outside notification. Tap Collect to add it to your Wallet.</p>`);
 const sheet=document.getElementById('sheet');if(sheet)sheet.dataset.invite='1';
 if(!skipPoll)pollInvite()}
-function openMedal(){openModal('<h3>🏅 Medal</h3><div class="grid">'+extra.medals.concat(['🎖️','🌟']).map(m=>`<div class="tile"><span>${m}</span>Medal</div>`).join('')+'</div>')}
-function openLevel(){if(me)adoptServerXp(me.id,userXpOf(me.id));const li=typeof rocketLevelInfo==='function'?rocketLevelInfo():{level:userLevelOf(me&&me.id),xp:userXpOf(me&&me.id),left:100,next:100,pct:0};openModal(`<h3>📈 User Level</h3><h1>User Lv.${li.level}</h1><p><b>${fmt(li.xp)} XP</b> · ${li.maxed?'🏆 Highest User Level reached (max 130)':fmt(li.left)+' more XP for Next Lv.'+(li.level+1)+' ('+fmt(li.next)+' XP total to level up)'}</p><div class="progress" style="background:#eee"><i style="width:${li.pct}%"></i></div><p class="muted">🎁 Gift EXP: gift in ANY room — every full 50,000 gift coins gives +100 EXP (first 50K = Level 2). Small gifts add up. ⭐ Rocket EXP: TOP1/2/3 gifters in each rocket (minimum 50,000 gift) get EXP — Lv.1 +100, Lv.2 +200, Lv.3 +350, Lv.4 +550, Lv.5 +900, Lv.6 +1300. XP and Level never reset, they stay forever. Highest User Level is <b>130</b>.</p>${(room||ownRoom)&&typeof roomLvBoxHtml==='function'?roomLvBoxHtml((room||ownRoom).id):''}
-<p class="muted">🏠 <b>Room Level</b> is separate, highest <b>113</b>. Gift in a room (5,000 coins = +1 Room XP), coin play in a room (25,000 bet coins = +1 Room XP) and rocket launches (+50 to +520 Room XP) level that room up. One room can earn at most 15,000 Room XP per day, so high Room Levels take about 2–3 months of heavy play.</p>
-<button class="gold" onclick="rocketPanel()">🚀 Rocket Panel</button>
-<button class="alt" onclick="openRoomLevel()">🏠 Room Level</button>`)}
-
+const LV_MEDALS=[[10,'#aeea00','#33691e',1],[20,'#84ffff','#00838f',2],[30,'#82b1ff','#283593',2],[40,'#ea80fc','#6a1b9a',3],[50,'#ff80ab','#ad1457',3],[60,'#ff8a80','#b71c1c',3],[70,'#ffd180','#e65100',4],[80,'#ff8a80','#c62828',4],[90,'#ffe57f','#8d6e00',4],[100,'#fff59d','#4e342e',5],[110,'#ffcc80','#bf360c',5],[120,'#f8bbd0','#880e4f',5],[130,'#82b1ff','#1a237e',5]];
+function lvMedalOf(level){let m=null;LV_MEDALS.forEach(x=>{if(level>=x[0])m=x});return m}
+function lvShieldHtml(m,size){const lv=m[0];
+return `<div class="lvShield" ${size?`style="width:${size}px;height:${size}px"`:''}><span class="crown">👑</span><span class="wingL">🌿</span><span class="wingR">🌿</span><svg viewBox="0 0 100 100"><defs><linearGradient id="lvm${lv}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${m[1]}"/><stop offset="1" stop-color="${m[2]}"/></linearGradient></defs><path d="M50 6 L86 18 V48 C86 72 70 86 50 96 C30 86 14 72 14 48 V18 Z" fill="url(#lvm${lv})" stroke="#ffd54f" stroke-width="4"/><path d="M50 14 L78 24 V48 C78 67 66 79 50 87 C34 79 22 67 22 48 V24 Z" fill="none" stroke="#ffffff88" stroke-width="2"/></svg><b ${size?`style="inset:${Math.round(size*.33)}px 0 0;font-size:${Math.round(size*.29)}px"`:''}>${lv}</b></div>`}
+function lvMiniMedalHtml(pid){const lv=userLevelOf(pid),m=lvMedalOf(lv);
+if(!m)return `<span class="lvMiniMedal" style="background:linear-gradient(90deg,#ffb300,#ef6c00)">🛡️ Lv.${lv}</span>`;
+return `<span class="lvMiniMedal" title="Lv ${m[0]} Medal" style="background:linear-gradient(90deg,${m[1]},${m[2]})">🛡️ ${m[0]} ${'★'.repeat(m[3])}</span>`}
+let lvHowOpen=false;
+function toggleLvHow(){lvHowOpen=!lvHowOpen;openLevel(true)}
+function openLevel(keep){if(me)adoptServerXp(me.id,userXpOf(me.id));
+const li=typeof rocketLevelInfo==='function'?rocketLevelInfo():{level:userLevelOf(me&&me.id),xp:userXpOf(me&&me.id),left:100,next:100,pct:0,maxed:false};
+const ranges=[[1,9],[10,19],[20,29],[30,39],[40,49],[50,59],[60,69],[70,79],[80,89],[90,99],[100,109],[110,119],[120,129],[130,130]];
+const rangeHtml=ranges.map(r=>{const m=lvMedalOf(r[0])||[r[0],'#ffe57f','#ef6c00',0];
+const cur=li.level>=r[0]&&li.level<=r[1];
+return `<div class="lvRange"><small>Lv(${r[0]}${r[1]>r[0]?'~'+r[1]:''})</small><div class="dot"></div><span class="lvPill ${cur?'cur':''}" style="background:linear-gradient(90deg,${m[1]},${m[2]})">🛡️ Lv.${r[0]}</span></div>`}).join('');
+const medalHtml=LV_MEDALS.map(m=>{const got=li.level>=m[0];
+return `<div class="lvMedalCard ${got?'':'locked'}"><span class="lvMedalTag">Lv.${m[0]}</span>${got?'<span class="lvMedalGot">✓ Got</span>':''}${lvShieldHtml(m)}<div class="lvStars">${'★'.repeat(m[3])}</div><div class="lvMedalName">Lv ${m[0]} Medal</div></div>`}).join('');
+openModal(`<div class="lvPage"><div class="lvHead"><button class="lvBack" onclick="modalBack()" title="Back">‹</button>Level</div>
+<div class="lvRangePill"><span><b class="on">0~129</b><b>130 <i>MAX</i></b></span></div>
+<div class="lvXpCard"><div class="lvCrownShield"><div class="shield">👑</div><span class="tag">Lv.${li.level}</span></div>
+<div class="lvXpTop">${avatarHtml(me?me.name:'Me',extra.avatar,52)}<span class="lvXpName">${esc(me?me.name:'Me')}</span></div>
+<span class="lvXpNum">${fmtFull(li.xp)} / ${fmtFull(li.maxed?li.xp:li.next)}</span>
+<div class="lvBarRow"><div class="lvBar"><i style="width:${li.maxed?100:Math.max(2,Math.min(100,li.pct))}%"></i></div>${li.maxed?'':`<span class="lvNext">Lv.${li.level+1}</span>`}</div>
+<div class="lvNeed">${li.maxed?'🏆 Highest User Level reached (max 130)':'Need '+fmtFull(li.left)+' EXP to reach the next level'}</div>
+<button class="lvHow" onclick="toggleLvHow()">How to upgrade? 🪙</button>
+${lvHowOpen?`<div class="lvHowBox">🎁 Gift EXP: gift in ANY room — every full 50,000 gift coins = +100 EXP. Small gifts add up.<br>⭐ Rocket EXP: TOP1/2/3 gifters (min 50,000 gift) get +100 to +1300 EXP by rocket level.<br>XP and Level never reset. Highest level is <b>130</b> — Lv.130 Medal is the last medal.</div>`:''}
+</div>
+<div class="lvSecTitle">Level</div><div class="lvRanges">${rangeHtml}</div>
+<div class="lvSecTitle">Medal</div><div class="lvMedalGrid">${medalHtml}</div>
+</div>`,{stack:!keep})}
+function openMedal(){openLevel()}
 const RANK_PLAY_CUTOFF=1797768000000;  
 let rankTopCache=null,rankFetchAt=0,rankFetching=false,_rankPlayTimer=null;
 function rankRecordPlay(amount,game){if(!me||!(amount>0))return false;
@@ -9034,7 +9112,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
 evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-21-cp-friend-profile-cards';
+const SH_BUILD='2026-12-21-level-medal-page';
 /* Permanent quota safeguard: throttled self-cleanup (once/day/phone, background, silent).
    Deletes only transient rows; profiles/rooms/coins/family/follow/invite/admin config never touched. */
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
