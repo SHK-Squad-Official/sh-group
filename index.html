@@ -1613,6 +1613,121 @@ html:has(#roomView[style*="display: block"]),body:has(#roomView[style*="display:
  #rocketBox{width:66px;max-width:66px;bottom:calc(82px + env(safe-area-inset-bottom))}
  #roomView .getcoins{bottom:calc(224px + env(safe-area-inset-bottom))}
 }
+
+
+/* ===== Rocket panel screenshot: XP/frame/free gift/level (2026-12-20) ===== */
+.sheet:has(.rocketPanelWrap){max-width:430px;padding:8px;background:#07164a}
+.rocketPanelWrap{color:#fff;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 18%,#2f7bff66,transparent 38%),linear-gradient(180deg,#102b7a,#07164a 58%,#050f38);border:2px solid #2f7bff;box-shadow:inset 0 0 34px #000a,0 10px 28px #000a;padding:10px}
+.rpHead{display:flex;align-items:center;gap:8px}.rpHead h3{flex:1;margin:0;text-align:center;font-size:24px;color:#ffe082;text-shadow:0 2px 8px #000}
+.rpRecord{background:#1683ff;color:#fff;border:0;border-radius:8px;padding:7px 10px;font-weight:900;width:auto;margin:0}
+.rpStage{display:grid;grid-template-columns:58px 1fr 44px;gap:6px;align-items:center;margin-top:8px}
+.rpRail{display:flex;flex-direction:column-reverse;gap:5px}
+.rpRailItem{text-align:center;font-size:25px;line-height:1;padding:5px 2px;border-radius:10px;background:#ffffff14;border:1px solid #ffffff33}
+.rpRailItem small{display:block;font-size:10px;font-weight:1000;background:#3155d4;border-radius:5px;padding:2px;margin-top:2px}
+.rpRailItem.on{border-color:#ffe082;box-shadow:0 0 14px #ffd600aa;background:#ffd60033}
+.rpRailItem .r1{filter:hue-rotate(-18deg) saturate(1.6)}.rpRailItem .r2{filter:hue-rotate(-55deg) saturate(1.7)}.rpRailItem .r3{filter:hue-rotate(50deg) saturate(1.6)}.rpRailItem .r4{filter:hue-rotate(130deg) saturate(1.6)}.rpRailItem .r5{filter:hue-rotate(15deg) saturate(2) drop-shadow(0 0 7px #ffd600)}
+.rpRocket{text-align:center;position:relative;padding:4px 0 0}
+.rpRocket .big{font-size:118px;line-height:1.05;display:block;filter:drop-shadow(0 16px 18px #000c) drop-shadow(0 0 26px var(--rpc,#00e5ff));animation:rocketBob 1.6s ease-in-out infinite}
+.rpRocket.lv1{--rpc:#ff7a00}.rpRocket.lv2{--rpc:#ff2e7e}.rpRocket.lv3{--rpc:#9d4dff}.rpRocket.lv4{--rpc:#00b0ff}.rpRocket.lv5{--rpc:#ffd600}
+.rpRocket.lv1 .big{filter:hue-rotate(-18deg) saturate(1.6) drop-shadow(0 0 24px #ff7a00)}.rpRocket.lv2 .big{filter:hue-rotate(-55deg) saturate(1.7) drop-shadow(0 0 24px #ff2e7e)}.rpRocket.lv3 .big{filter:hue-rotate(50deg) saturate(1.6) drop-shadow(0 0 24px #9d4dff)}.rpRocket.lv4 .big{filter:hue-rotate(130deg) saturate(1.6) drop-shadow(0 0 24px #00b0ff)}.rpRocket.lv5 .big{filter:hue-rotate(15deg) saturate(2) drop-shadow(0 0 30px #ffd600)}
+.rpPlatform{height:34px;margin:-14px 8px 0;border-radius:50%;background:radial-gradient(ellipse at center,#b3e5fc 0 18%,#2196f3 42%,#0d2a6b 72%,transparent 74%);box-shadow:0 0 26px #2196f3aa}
+.rpReset{font-weight:900;text-shadow:0 2px 5px #000}.rpReset b{background:#03122e;border:1px solid #4fc3f7;border-radius:6px;padding:2px 6px;color:#ffe082}
+.rpPct{text-align:center}.rpPct .bar{height:150px;width:24px;margin:auto;background:#ffffff2b;border:1px solid #ffffff66;border-radius:99px;display:flex;align-items:flex-end;overflow:hidden}.rpPct .bar i{display:block;width:100%;background:linear-gradient(180deg,#ffe082,#ff7a00)}
+.rpPct b{display:block;background:#1683ff;border-radius:7px;padding:3px 1px;margin-top:5px;font-size:12px}
+.rpXp{margin-top:10px;background:#0a2470;border:1.5px solid #3d7bff;border-radius:14px;padding:10px}
+.rpXpTop{display:flex;justify-content:space-between;gap:8px;font-weight:1000}.rpXp .progress{height:13px;background:#03122e;border:1px solid #ffffff55;margin:7px 0}.rpXp .progress i{background:linear-gradient(90deg,#00e5ff,#7b2ff7,#ff2e7e,#ffd600)}
+.rpCards{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
+.rpCard{background:linear-gradient(180deg,#1c3fae,#0a2470);border:1.5px solid #4fc3f7;border-radius:13px;padding:8px 4px;text-align:center;min-height:112px;box-sizing:border-box}
+.rpCard h4{margin:0 0 5px;color:#7ee7ff;font-size:13px}.rpCard .ic{font-size:38px;line-height:1.15;display:block}.rpCard small{display:block;color:#fff3c4;font-weight:800;line-height:1.25}.rpCard button{width:100%;margin:6px 0 0;padding:7px 2px;border-radius:9px;border:0;background:linear-gradient(180deg,#ffe082,#ffb300);color:#5b2b00;font-weight:1000;cursor:pointer}.rpCard button:disabled{opacity:.55}
+.rpRank{margin-top:10px;background:#0a2470;border:1.5px solid #3d7bff;border-radius:14px;padding:10px;text-align:center}.rpRank h4{margin:0;color:#fff;font-size:19px}.rpRank .top{display:flex;justify-content:space-around;margin-top:7px;font-weight:1000;color:#ffe082}
+.rpNote{font-size:12.5px;color:#dbeafe;line-height:1.45}
+@media(max-width:380px){.rpRocket .big{font-size:96px}.rpCards{grid-template-columns:repeat(2,1fr)}.rpStage{grid-template-columns:50px 1fr 38px}}
+
+/* ===== Comment bottom bar: majhkhane popup na, nichei comment (2026-12-20) ===== */
+#commentBar{flex:0 0 auto;width:calc(100% - 104px);display:flex;gap:7px;align-items:center;margin:6px 0 0;padding:6px;background:#031826d9;border:1.5px solid #ffffff55;border-radius:99px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 8px 22px #0009;box-sizing:border-box;z-index:35}
+#commentBar input{flex:1;min-width:0;margin:0;padding:10px 13px;border:0;border-radius:99px;background:#fff;color:#102a43;font-size:14.5px;outline:none;box-sizing:border-box}
+#commentBar input:focus{box-shadow:0 0 0 3px #00c89688}
+#commentBar button{flex:0 0 auto;width:auto;margin:0;padding:10px 15px;border-radius:99px;background:linear-gradient(145deg,#00d69a,#009b72);color:#fff;font-weight:1000;border:1.5px solid #b8ffe9;cursor:pointer}
+#commentBar,#commentBar *{touch-action:manipulation!important}
+@media(max-width:420px){#commentBar{width:calc(100% - 98px)}#commentBar input{font-size:13.5px;padding:9px 11px}#commentBar button{padding:9px 11px}}
+
+/* ===== Crazy Fruit screenshot layout: golden frame + blue grid (2026-12-20) ===== */
+.modal:has(.crazyBg){padding:6px}.sheet:has(.crazyBg){max-width:430px;max-height:98dvh}
+.sheet:has(.crazyBg)>button.alt:last-child{display:none}
+.gameSheet.crazyBg{padding:7px 8px 8px;border-radius:18px;border:2px solid #c9971c;background:radial-gradient(circle at 50% -8%,#3d63b866,transparent 42%),linear-gradient(180deg,#101d42,#0a1736 55%,#071128);box-shadow:0 0 0 2px #5c4300,0 0 28px #ffb30055,inset 0 0 44px #000a;color:#fff}
+.cfWrap{position:relative}
+.cfTop{display:flex;align-items:center;gap:7px;margin:0 1px 7px}
+.cfCoin{display:flex;align-items:center;gap:6px;background:#0a1736;border:2px solid #c9971c;border-radius:99px;padding:3px 4px 3px 10px;font-weight:1000;color:#fff;box-shadow:inset 0 0 12px #000a}
+.cfCoin .cc{font-size:17px}
+.cfCoin button{width:27px;height:27px;margin:0;padding:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe082,#ffb300);color:#5d2600;font-size:19px;font-weight:1000;border:1.5px solid #fff3c4;cursor:pointer;line-height:1}
+.cfTop .sp{flex:1}
+.cfIconBtn{width:38px;height:38px;flex:0 0 38px;margin:0;padding:0;border-radius:50%;background:radial-gradient(circle at 35% 28%,#2a4a8f,#101d42);color:#fff;font-size:18px;font-weight:1000;border:2px solid #c9971c;box-shadow:0 4px 10px #000a,inset 0 2px 5px #ffffff44;cursor:pointer}
+.cfFrame{position:relative;border:3px solid #d9a51f;border-radius:16px;padding:0 10px 9px;background:linear-gradient(180deg,#162c5e,#0d1f47 60%,#0a1736);box-shadow:inset 0 0 0 2px #5c4300,inset 0 0 34px #000c,0 8px 22px #000a}
+.cfFrame:before,.cfFrame:after{content:"";position:absolute;top:34px;bottom:12px;width:7px;border-radius:99px;background:repeating-linear-gradient(180deg,#ffe082 0 7px,#b97e06 7px 14px);box-shadow:0 0 9px #ffb30088;pointer-events:none}
+.cfFrame:before{left:2px}.cfFrame:after{right:2px}
+.cfHead{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;padding:5px 2px 7px;border-bottom:2.5px solid #d9a51f;margin:0 -4px 9px}
+.cfTrophy{text-align:center;line-height:1;min-width:52px}
+.cfTrophy .cup{font-size:34px;filter:drop-shadow(0 4px 5px #000a)}
+.cfTrophy b{display:block;color:#fff;font-size:14px;text-shadow:0 2px 4px #000}
+.cfTitle{flex:1;text-align:center;font-size:clamp(29px,8.6vw,38px);font-weight:1000;font-style:italic;letter-spacing:.2px;line-height:1.05;background:linear-gradient(180deg,#fff7ae 8%,#ffd61a 42%,#ff9d00 78%,#c96a00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #6d3d00) drop-shadow(0 5px 7px #000a)}
+.cfDrop{position:relative;min-width:52px;text-align:center;background:none;border:0;margin:0;padding:0;color:#fff;cursor:pointer;font-weight:1000;font-size:13px;text-shadow:0 2px 4px #000}
+.cfDrop .dropIcon{display:block;font-size:31px;line-height:1.05;filter:drop-shadow(0 4px 5px #000a)}
+.cfDrop .dropBadge{position:absolute;top:-3px;right:2px;min-width:19px;height:19px;padding:0 4px;border-radius:99px;background:#ff2d55;color:#fff;font-size:11px;display:grid;place-items:center;border:2px solid #fff;box-sizing:border-box}
+.cfBoard{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:9px;background:#0a1736;border:2px solid #2a4a8f;border-radius:13px;box-shadow:inset 0 0 26px #000d}
+.cfBoard:before{content:"";position:absolute;inset:3px;border-radius:10px;pointer-events:none;background:radial-gradient(circle,#ffe082 1.6px,transparent 2.2px) 0 0/26px 26px;opacity:.55}
+.cfTile{position:relative;z-index:2;aspect-ratio:.98;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px;background:linear-gradient(180deg,#2c4f96,#1a3570 58%,#12265a);border:2px solid #3d63b8;box-shadow:inset 0 2px 7px #ffffff33,inset 0 -9px 14px #0007,0 5px 11px #0008;cursor:pointer;transition:transform .22s ease,filter .25s ease,box-shadow .25s ease;-webkit-tap-highlight-color:transparent;user-select:none}
+.cfTile .cfFruit{font-size:clamp(37px,11vw,52px);line-height:1.04;filter:drop-shadow(0 5px 5px #0009)}
+.cfTile small{color:#ffc61a;font-weight:1000;font-size:17px;line-height:1.1;text-shadow:0 2px 3px #000}
+.cfTile.hasBet{border-color:#00ffcc;box-shadow:0 0 0 2.5px #00e676,0 0 20px #00e67699,inset 0 -9px 14px #0007}
+.cfTile .betLabel{top:-11px;font-size:11.5px;padding:1.5px 8px}
+.cfTile.dim{filter:brightness(.78) saturate(.85)}
+.cfTile.trail{filter:brightness(1.08);box-shadow:0 0 0 2.5px #fff8,0 0 16px #ffd60077,inset 0 -9px 14px #0007}
+.cfTile.lit{transform:scale(1.06);filter:brightness(1.22);border-color:#fff;box-shadow:0 0 0 3.5px #fff,0 0 26px #ffd600,0 0 44px #ff7a0088,inset 0 -9px 14px #0007;z-index:5}
+.cfTile.winner{transform:scale(1.09);border-color:#fff;box-shadow:0 0 0 4px #fff,0 0 34px #ffd600,0 0 58px #00e5ff88;animation:greedyWin .95s ease-in-out infinite alternate;z-index:6}
+.cfTile:active{transform:scale(.96)}
+.cfLucky,.cfSuper{font-style:italic;font-weight:1000;text-align:center;padding:4px 2px}
+.cfLucky{background:linear-gradient(160deg,#b388ff,#7b2ff7 55%,#4a148c);border-color:#d1b3ff;color:#ffe082;font-size:clamp(19px,5.6vw,25px);text-shadow:0 2px 0 #b25f00,0 4px 7px #000a;cursor:default}
+.cfSuper{background:linear-gradient(150deg,#69f0ae,#00b0ff 34%,#b388ff 62%,#ff5f9e);border-color:#fff;color:#fff7ae;font-size:clamp(17px,5vw,22px);line-height:1.12;text-shadow:0 2px 0 #8e24aa,0 4px 7px #000a;cursor:default}
+.cfLucky.glow,.cfSuper.glow{filter:brightness(1.3);border-color:#fff;box-shadow:0 0 0 4px #fff,0 0 34px #ffd600,0 0 58px #ff7a00;transform:scale(1.07);animation:catGlow .8s ease-in-out infinite alternate}
+.cfCount{grid-column:span 2;position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px;background:#050505;border:2.5px solid #8a8a8a;box-shadow:inset 0 0 22px #000,0 0 0 2px #222,0 5px 11px #0008;overflow:hidden}
+.cfCount:before{content:"";position:absolute;inset:4px;border-radius:8px;background:radial-gradient(circle,#fff 1.7px,transparent 2.4px) 0 0/22px 22px;opacity:.9;pointer-events:none}
+.cfCount b{position:relative;font-family:"Courier New",monospace;font-size:clamp(42px,12.5vw,58px);font-weight:1000;letter-spacing:5px;color:#ffb300;text-shadow:0 0 14px #ff8f00,0 0 30px #ff6d0088;line-height:1}
+.cfCount small{position:relative;color:#ffe082;font-weight:1000;font-size:10.5px;letter-spacing:2.5px;margin-top:2px}
+.cfBoard .youWin{inset:7px;z-index:22;border-radius:16px;background:radial-gradient(circle at 50% 38%,#fff59d88,transparent 36%),repeating-conic-gradient(from 0deg,#ffd60044 0 7deg,transparent 7deg 16deg),linear-gradient(180deg,#162c5ee8,#0a1736f2)}
+.cfBoard .greedyBanner{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:21;background:linear-gradient(145deg,#ffd54f,#ff7a00);color:#4a1c00;font-weight:1000;border:2.5px solid #fff;border-radius:99px;padding:7px 18px;box-shadow:0 8px 22px #000a;white-space:nowrap;animation:pop .35s}
+.cfToday{display:flex;align-items:center;gap:10px;margin:10px 2px 2px}
+.cfToday label{color:#ffc61a;font-weight:1000;font-size:16px;letter-spacing:.4px;text-shadow:0 2px 4px #000;white-space:nowrap}
+.cfToday .cfTodayBox{flex:1;background:#0a1736;border:2px solid #2a4a8f;border-radius:9px;padding:5px 12px;text-align:center;color:#ffc61a;font-weight:1000;font-size:19px;box-shadow:inset 0 0 16px #000c}
+.cfSelect{display:flex;align-items:center;gap:8px;margin:7px 2px 3px;color:#dbe7ff;font-weight:800;font-size:14.5px}
+.cfSelect .cfSelectText{flex:1;text-align:center}
+.cfMyBet{background:#0a1736;border:1.5px solid #c9971c;color:#ffe082;border-radius:99px;padding:2px 9px;font-size:11.5px;font-weight:1000;white-space:nowrap}
+.cfChips{display:flex;gap:11px;overflow-x:auto;overflow-y:hidden;padding:9px 4px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x;cursor:grab;user-select:none}
+.cfChips::-webkit-scrollbar{display:none}
+.cfChip{flex:0 0 58px;width:58px;height:58px;margin:0;padding:0;border-radius:50%;color:#fff;font-weight:1000;font-size:15px;border:4px dashed #ffffffd9;box-shadow:inset 0 0 0 4px #0003,inset 0 7px 11px #ffffff55,0 6px 12px #000a;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+.cfChip.c0{background:radial-gradient(circle,#e0f7fa 0 34%,#26a6b8 36% 72%,#0d7285);color:#06333d}
+.cfChip.c1{background:radial-gradient(circle,#69f0ae 0 30%,#00a651 36% 72%,#00693a)}
+.cfChip.c2{background:radial-gradient(circle,#82b1ff 0 30%,#2962ff 36% 72%,#0d2f9e)}
+.cfChip.c3{background:radial-gradient(circle,#ffd180 0 30%,#ff8f00 36% 72%,#b25f00)}
+.cfChip.c4{background:radial-gradient(circle,#ff8a80 0 30%,#e53935 36% 72%,#8e1414)}
+.cfChip.c5{background:radial-gradient(circle,#ea80fc 0 30%,#8e24aa 36% 72%,#4a148c)}
+.cfChip.c6{background:radial-gradient(circle,#9e9e9e 0 30%,#37474f 36% 72%,#10181c);color:#ffd600}
+.cfChip.c7{background:radial-gradient(circle,#fff59d 0 30%,#ffb300 36% 72%,#a86a00);color:#5d2600}
+.cfChip.c8{background:radial-gradient(circle,#ff80ab 0 30%,#d81b60 36% 72%,#7a0c36)}
+.cfChip.on{transform:scale(1.18);border-color:#fff;box-shadow:0 0 0 3.5px #ffd600,0 0 26px #ffd600,0 8px 16px #000a}
+.cfChest{position:relative;display:flex;justify-content:space-between;gap:5px;background:#0d1f47;border:2px solid #2a4a8f;border-radius:13px;padding:9px 12px 7px;margin:2px 0 8px;box-shadow:inset 0 0 20px #000a}
+.cfChest:before{content:"";position:absolute;left:34px;right:34px;top:27px;height:7px;border-radius:99px;background:linear-gradient(90deg,#5c4300,#c9971c);opacity:.75}
+.cfChest span{position:relative;flex:1;text-align:center;color:#fff;font-weight:1000;font-size:13.5px;text-shadow:0 2px 4px #000}
+.cfChest span b{display:block;font-size:31px;line-height:1.08;filter:drop-shadow(0 5px 6px #000a)}
+.cfResult{display:flex;align-items:center;gap:7px;background:#0d1f47;border:2px solid #2a4a8f;border-radius:13px;padding:9px 11px 7px;box-shadow:inset 0 0 20px #000a}
+.cfResult label{color:#dbe7ff;font-weight:800;font-size:15px;white-space:nowrap}
+.cfResult .cfResultIcons{flex:1;display:flex;justify-content:space-between;gap:2px}
+.cfResult .cfResultIcons span{position:relative;font-size:24px;line-height:1.15}
+.cfResult .cfResultIcons span em{position:absolute;top:-13px;left:50%;transform:translateX(-50%);color:#69f0ae;font-style:normal;font-size:11px;font-weight:1000;text-shadow:0 2px 4px #000}
+.cfPlayersPop{position:absolute;top:52px;right:0;z-index:40;width:min(92%,340px);background:#0a1736f5;border:2px solid #c9971c;border-radius:16px;padding:7px;box-shadow:0 16px 38px #000c}
+.cfPlayersPop .greedyPlayers{margin:0}
+@media(max-height:760px){.cfTile .cfFruit{font-size:clamp(31px,9.5vw,43px)}.cfTile small{font-size:14.5px}.cfCount b{font-size:clamp(34px,10.5vw,47px)}.cfTitle{font-size:clamp(25px,7.6vw,32px)}.cfTrophy .cup{font-size:28px}.cfDrop .dropIcon{font-size:26px}.cfChip{flex-basis:50px;width:50px;height:50px;font-size:13.5px}.cfChest span b{font-size:25px}.cfResult .cfResultIcons span{font-size:20px}.cfTop{margin-bottom:5px}.cfHead{padding-bottom:5px;margin-bottom:7px}.cfToday{margin-top:7px}.cfToday .cfTodayBox{font-size:16px;padding:3px 10px}}
+@media(max-height:640px){.cfTile .cfFruit{font-size:clamp(26px,8.5vw,36px)}.cfCount b{font-size:32px}.cfChip{flex-basis:44px;width:44px;height:44px;font-size:12px}.cfChest{padding:6px 10px 5px}.cfChest span b{font-size:21px}.cfChest span{font-size:11.5px}.cfResult{padding:7px 9px 5px}.cfResult .cfResultIcons span{font-size:17px}.cfIconBtn{width:33px;height:33px;flex-basis:33px;font-size:15px}.cfSelect{font-size:12.5px;margin-top:4px}}
+
 </style></head><body class="login-mode page-home">
 <button id="rocketClaimPill" onclick="claimRocket()"></button><div id="globalBanner"><div style="flex:1;min-width:0" id="bannerText"></div><button class="rocketGoBtn" onclick="bannerGo()">Go</button><button onclick="hideBanner()">×</button></div>
 <div id="grantBanner"><div class="gIcon" id="grantIcon">🎁</div><div style="flex:1" id="grantText"></div><button onclick="hideGrantBanner()">OK</button></div>
@@ -1685,7 +1800,7 @@ html:has(#roomView[style*="display: block"]),body:has(#roomView[style*="display:
 <p id="voiceNote"></p>
 <div class="roomside"><div class="sidebtn" onclick="openEvents()"><div class="evicon ev1" id="roomEventIcon">🎁</div>Event</div><div class="sidebtn" onclick="openLuckyBag()"><div class="evicon ev2">🧧</div>Lucky Bag</div><div class="sidebtn" onclick="rocketPanel()"><div class="evicon ev3">🚀</div>Rocket</div><div class="sidebtn" onclick="openContribution()"><div class="evicon ev4">🏆</div>Ranking</div></div><div id="roomCoverBanner"></div><div class="seats" id="seats"></div><div style="text-align:center"><span class="comemic">🎙️ Come on mic and chat together~</span></div>
 <div class="welcomebox">Welcome to SH-Group! Please respect each other and talk politely. Abusing, third-party advertising, fake official information and politically sensitive topics are strictly prohibited. Please report if you find these situations.</div><div class="getcoins" onclick="openWallet()"><div class="shield">🛡️</div><b>GET COINS!</b></div><div class="announceWrap"><div class="announcebox" id="announceBox" onclick="toggleAnnouncement(event)" title="Announcement"><div class="announceHead"><span>Announcement</span><span class="editpen" onclick="event.stopPropagation();editAnnouncement()">✎</span><span class="announceToggle">⌃</span></div><div id="roomAnnounce2"></div></div></div>
-<div id="chat"></div>
+<div id="chat"></div><div id="commentBar"><input id="commentInput" placeholder="Write a comment..." maxlength="300" autocomplete="off" enterkeyhint="send" onkeydown="if(event.key==='Enter')sendChat()" onfocus="chatScrollBottom(true)"><button onclick="sendChat()" title="Send comment">➤ Send</button></div>
 <div id="roomEventMarquee" aria-label="Events"><div class="rgmTrack"><div class="rgmItem" onclick="openEvents()"><span>🎁</span><small>Event</small></div><div class="rgmItem" onclick="openLuckyBag()"><span>🧧</span><small>Lucky Bag</small></div><div class="rgmItem" onclick="openContribution()"><span>🏆</span><small>Ranking</small></div><div class="rgmItem" onclick="openEvents()"><span>🎉</span><small>Events</small></div><div class="rgmItem" onclick="openEvents()"><span>🎁</span><small>Event</small></div><div class="rgmItem" onclick="openLuckyBag()"><span>🧧</span><small>Lucky Bag</small></div><div class="rgmItem" onclick="openContribution()"><span>🏆</span><small>Ranking</small></div><div class="rgmItem" onclick="openEvents()"><span>🎉</span><small>Events</small></div></div></div>
 <div id="roomGameMarquee" aria-label="Games"><div class="rgmTrack"><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r1">🚀</span><small>Rocket Lv.1</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r2">🚀</span><small>Rocket Lv.2</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r3">🚀</span><small>Rocket Lv.3</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r4">🚀</span><small>Rocket Lv.4</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r5">🚀</span><small>Rocket Lv.5</small></div><div class="rgmItem" onclick="openGame('greedy','GreedyBaby')"><span>🍎</span><small>Greedy</small></div><div class="rgmItem" onclick="openGame('ludo','Ludo')"><span>🎲</span><small>Ludo</small></div><div class="rgmItem" onclick="openGame('crash','CrashRocket')"><span>🚀</span><small>Crash</small></div><div class="rgmItem" onclick="openGame('slot','Lucky777')"><span>7️⃣</span><small>Lucky 777</small></div><div class="rgmItem" onclick="openGame('crazy','CrazyFruit')"><span>🍇</span><small>Crazy Fruit</small></div><div class="rgmItem" onclick="openGamesPanel()"><span>🎮</span><small>Games</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r1">🚀</span><small>Rocket Lv.1</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r2">🚀</span><small>Rocket Lv.2</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r3">🚀</span><small>Rocket Lv.3</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r4">🚀</span><small>Rocket Lv.4</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r5">🚀</span><small>Rocket Lv.5</small></div><div class="rgmItem" onclick="openGame('greedy','GreedyBaby')"><span>🍎</span><small>Greedy</small></div><div class="rgmItem" onclick="openGame('ludo','Ludo')"><span>🎲</span><small>Ludo</small></div><div class="rgmItem" onclick="openGame('crash','CrashRocket')"><span>🚀</span><small>Crash</small></div><div class="rgmItem" onclick="openGame('slot','Lucky777')"><span>7️⃣</span><small>Lucky 777</small></div><div class="rgmItem" onclick="openGame('crazy','CrazyFruit')"><span>🍇</span><small>Crazy Fruit</small></div><div class="rgmItem" onclick="openGamesPanel()"><span>🎮</span><small>Games</small></div></div></div>
 <div class="glass" id="rocketBox"></div>
@@ -1736,7 +1851,7 @@ let me=JSON.parse(localStorage.getItem('shg_me')||'null');
 let lang=localStorage.getItem('shg_lang')||'en';
 let room=null,allRooms=[],seats=[],profiles={},roomCounts={},roomHosts={},roomCat='All',timers=[],lastMsg=0,lastSignal=0,localStream=null,micFallback=false,silentCtx=null,peers={},muted=false,speakerOn=true,mySeat=null,ownRoom=null,wantSeatNo=null,lastAutoSeat=0,voiceChannel=null,seatChannel=null,micPromise=null,roomMinimized=false,chatGen=0,chatBaselineRoom=null,chatBaselinePromise=null;
 let lastProfileCreated=false,googleProfileMeta={},setupAvatarData='';
-const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',familyId:'',familyPending:[],cp:'',items:['Free Fire Mic Skin'],using:{'Free Fire Mic Skin':true},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],followingIds:[],followerIds:[],followNames:{},followPending:[],visitors:[],blocked:[],contrib:[],giftRecord:[],giftReceived:[],giftSeen:[],diamondWallets:{},bagRecord:[],rocket:0,rocketClaimed:[],rocketRooms:{},lockedSeats:{},roomAdmins:[],kicked:{},roomPass:{},roomTheme:{},roomThemeImage:{},micSkin:'fire',listBorder:'golden',roomCover:{},seatCount:{},events:null,announcement:'',gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},rechargeRequests:[],apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance cholche, pore try koro.',updateNotice:'',coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:40,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},chatCleared:{},notifications:[],checkinStreak:0,inviteCount:0,medals:['🥇','🥈','🥉','🏆','⭐','💎']};
+const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',familyId:'',familyPending:[],cp:'',items:['Free Fire Mic Skin'],using:{'Free Fire Mic Skin':true},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],followingIds:[],followerIds:[],followNames:{},followPending:[],visitors:[],blocked:[],contrib:[],giftRecord:[],giftReceived:[],giftSeen:[],diamondWallets:{},bagRecord:[],rocket:0,rocketXp:0,rocketXpSeen:[],rocketFreeGiftDay:'',rocketFrameClaimed:false,rocketClaimed:[],rocketRooms:{},lockedSeats:{},roomAdmins:[],kicked:{},roomPass:{},roomTheme:{},roomThemeImage:{},micSkin:'fire',listBorder:'golden',roomCover:{},seatCount:{},events:null,announcement:'',gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},rechargeRequests:[],apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance cholche, pore try koro.',updateNotice:'',coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:40,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},chatCleared:{},notifications:[],checkinStreak:0,inviteCount:0,medals:['🥇','🥈','🥉','🏆','⭐','💎']};
 let _storedExtra={};try{_storedExtra=JSON.parse(localStorage.getItem('shg_extra')||'{}')||{}}catch(e){}
 let extra=Object.assign({},DEF,_storedExtra);
 extra.items=Array.isArray(extra.items)?extra.items:[];extra.using=extra.using&&typeof extra.using==='object'?extra.using:{};
@@ -2402,7 +2517,7 @@ async function enterRoom(id){if(!me)return toast('Age login koro');
  document.getElementById('roomMeta').textContent='ID: '+(roomDisplayId(room));
  document.getElementById('announce').textContent='Announcement: '+(room.announcement||'');
  document.getElementById('roomAnnounce2').textContent=room.announcement||'';const _ab=document.getElementById('announceBox');if(_ab)_ab.classList.remove('expanded');
- document.getElementById('chat').innerHTML='<div class="msg sys">👋 '+esc(me.name)+' joined the room</div>';
+ document.getElementById('chat').innerHTML='<div class="msg sys">👋 '+esc(me.name)+' joined the room</div>';chatScrollBottom(false);
  profiles[me.id]=Object.assign({},profiles[me.id]||{},me,{avatar:extra.avatar});applyRoomTheme();renderRocket();updateContribLabel();
  fetchRoomCovers([room],true).then(ch=>{if(ch&&room&&String(room.id)===String(data.id)){applyRoomTheme();renderRooms()}});fetchProfiles([room.owner_id],true).then(ch=>{if(ch&&room)renderSeats()});
  await refreshSeats();loadChat();if(typeof fetchRoomContrib==='function')fetchRoomContrib(room.id);
@@ -2512,6 +2627,8 @@ function toggleRoomAdmin(pid){extra.roomAdmins[room.id]=extra.roomAdmins[room.id
 async function ownerMute(pid,mute){await db.from('seats').update({muted:mute}).eq('room_id',room.id).eq('profile_id',pid);closeModal();refreshSeats()}
 function lockSeat(no){extra.lockedSeats[room.id]=extra.lockedSeats[room.id]||[];
  const a=extra.lockedSeats[room.id];const i=a.indexOf(no);if(i>=0)a.splice(i,1);else a.push(no);saveExtra();closeModal();renderSeats()}
+function chatNearBottom(c){return !c||!c.children.length||c.scrollTop+c.clientHeight>=c.scrollHeight-90}
+function chatScrollBottom(smooth){const c=document.getElementById('chat');if(!c)return;try{c.scrollTo({top:c.scrollHeight,behavior:smooth?'smooth':'auto'})}catch(e){c.scrollTop=c.scrollHeight}}
 function toggleAnnouncement(ev){if(ev)ev.stopPropagation();const b=document.getElementById('announceBox');if(b)b.classList.toggle('expanded')}
 function openChatProfile(pid){pid=Number(pid);if(!pid)return;if(me&&String(pid)===String(me.id))openProfileDetail();else openUserProfile(pid)}
 function chatPersonHtml(pid,name,av){const id=Number(pid)||0;const click=id?` onclick="openChatProfile(${id})"`:'';return `<span class="chatava chatPerson"${click} ${av?`style="background-image:url(${av})"`:''}>${av?'':esc((name||'?')[0].toUpperCase())}</span><b class="chatPerson"${click}>${svipName(name,id)}</b>${svipBadge(id)}${id?`<span class="chatId"${click}>ID ${100000+id}</span>`:''}`}
@@ -2533,15 +2650,16 @@ function clearRoomChatConfirm(){if(!room)return;openModal('<h3>🧹 Clear Chat L
 async function clearRoomChat(){if(!room)return;const rid=room.id;chatGen++;let through=Math.max(lastMsg,chatClearedThrough(rid));
  if(db){try{const q=await db.from('messages').select('id').eq('room_id',rid).order('id',{ascending:false}).limit(1);if(q&&q.data&&q.data[0])through=Math.max(through,Number(q.data[0].id)||0)}catch(e){}}
  through=Math.max(through,lastMsg,chatClearedThrough(rid));saveChatCleared(rid,through);
- if(room&&String(room.id)===String(rid)){lastMsg=Math.max(lastMsg,through);const c=document.getElementById('chat');if(c){c.innerHTML='<div class="msg sys">🧹 Chat cleared</div>';c.scrollTop=0}}
+ if(room&&String(room.id)===String(rid)){lastMsg=Math.max(lastMsg,through);const c=document.getElementById('chat');if(c){c.innerHTML='<div class="msg sys">🧹 Chat cleared</div>';c.scrollTop=c.scrollHeight}}
  closeModal()}
 async function loadChat(){if(!room||!db)return;const rid=room.id,gen=chatGen;await initChatBaseline(rid);if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;const {data}=await db.from('messages').select('*').eq('room_id',rid).gt('id',Math.max(lastMsg,chatClearedThrough(rid))).order('id').limit(60);if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;await fetchProfiles((data||[]).map(m=>m.profile_id).filter(Boolean));if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;
- (data||[]).forEach(m=>{lastMsg=Math.max(lastMsg,m.id);if(m.name==='__SH_GIFT__'){try{const gv=JSON.parse(m.text);if(typeof recordGiftEvent==='function')recordGiftEvent(gv,m);if(String(m.profile_id)!==String(me.id)&&Date.now()-(gv.at||0)<30000&&typeof showGiftAnimation==='function')showGiftAnimation([gv.icon,gv.name,gv.price],gv.qty||1,gv.to||'All',gv.sender||'SH User')}catch(e){}return}if(String(m.name||'').startsWith('__SH_'))return;const d=document.createElement('div');
+ const _chatBox=document.getElementById('chat'),_stick=chatNearBottom(_chatBox);(data||[]).forEach(m=>{lastMsg=Math.max(lastMsg,m.id);if(m.name==='__SH_GIFT__'){try{const gv=JSON.parse(m.text);if(typeof recordGiftEvent==='function')recordGiftEvent(gv,m);if(String(m.profile_id)!==String(me.id)&&Date.now()-(gv.at||0)<30000&&typeof showGiftAnimation==='function')showGiftAnimation([gv.icon,gv.name,gv.price],gv.qty||1,gv.to||'All',gv.sender||'SH User')}catch(e){}return}if(String(m.name||'').startsWith('__SH_'))return;const d=document.createElement('div');
  d.className='msg'+(/gift|Lucky Bag|🚀/.test(m.text)?' giftmsg':'');
- const cp=profiles[m.profile_id],cname=(cp&&cp.name)||m.name;const av=avatarOf(m.profile_id,cp);d.innerHTML=chatPersonHtml(m.profile_id,cname,av)+`<b>:</b> ${esc(m.text)}`;const c=document.getElementById('chat');c.prepend(d);while(c.children.length>80)c.lastElementChild.remove();c.scrollTop=0})}
-async function roomSay(text){if(!room)return;if(!db){const c=document.getElementById('chat');const d=document.createElement('div');d.className='msg';d.innerHTML=chatPersonHtml(me.id,me.name,extra.avatar)+`<b>:</b> ${esc(text)}`;c.prepend(d);while(c.children.length>80)c.lastElementChild.remove();c.scrollTop=0;return}await db.from('messages').insert({room_id:room.id,profile_id:me.id,name:me.name,text});loadChat()}
-async function sendChat(){const i=document.getElementById('commentInput'),t=i?i.value.trim():'';if(!t)return;i.value='';closeModal();roomSay(t)}
-function openCommentComposer(){openModal('<h3>💬 Comment</h3><div class="commentComposer"><input id="commentInput" placeholder="Write a comment..." maxlength="300" onkeydown="if(event.key===\'Enter\')sendChat()"><button onclick="sendChat()">➤ Send</button></div>');setTimeout(()=>{const i=document.getElementById('commentInput');if(i)i.focus()},60)}
+ const cp=profiles[m.profile_id],cname=(cp&&cp.name)||m.name;const av=avatarOf(m.profile_id,cp);d.innerHTML=chatPersonHtml(m.profile_id,cname,av)+`<b>:</b> ${esc(m.text)}`;const c=document.getElementById('chat');c.appendChild(d);while(c.children.length>80)c.firstElementChild.remove()});if(_stick)chatScrollBottom(true)}
+async function roomSay(text){if(!room)return;if(!db){const c=document.getElementById('chat');const d=document.createElement('div');d.className='msg';d.innerHTML=chatPersonHtml(me.id,me.name,extra.avatar)+`<b>:</b> ${esc(text)}`;c.appendChild(d);while(c.children.length>80)c.firstElementChild.remove();chatScrollBottom(true);return}await db.from('messages').insert({room_id:room.id,profile_id:me.id,name:me.name,text});loadChat()}
+async function sendChat(){const i=document.getElementById('commentInput'),t=i?i.value.trim():'';if(!t){if(i)i.focus();return}i.value='';roomSay(t);chatScrollBottom(true);setTimeout(()=>{const n=document.getElementById('commentInput');if(n)n.focus()},30)}
+function focusCommentBar(){chatScrollBottom(true);setTimeout(()=>{const i=document.getElementById('commentInput');if(i)i.focus()},40)}
+function openCommentComposer(){focusCommentBar()}
 function emojiPicker(){openModal('<h3>😊 Emoji</h3><div class="grid">'+['😀','😂','😍','🥰','😎','🤔','😴','🥳','❤️','🔥','👏','🎉','🌹','💎','👑','🚀'].map(e=>`<div class="tile" onclick="roomSay('${e}');closeModal()"><span>${e}</span></div>`).join('')+'</div>')}
 function shareRoom(){const t='SH-Group Room: '+room.name+'\nRoom ID: '+(roomDisplayId(room))+'\n'+location.href;
  if(navigator.share)navigator.share({title:'SH-Group',text:t,url:location.href}).catch(()=>{});
@@ -2843,7 +2961,7 @@ function launchRocket(tier,rid,gv,cycle,threshold){
   st.claims.push(claim);st.claims=st.claims.slice(-30);saveExtra()}
  if(room&&String(room.id)===String(rid)){
   /* Full rocket shudhu ei room-ei, 9 second. */
-  queueRocketLaunch({tier,roomId:rid,roomName,roomDisplayId:roomDisplay,roomCover,threshold,claimKey:key});
+  queueRocketLaunch({tier,roomId:rid,roomName,roomDisplayId:roomDisplay,roomCover,threshold,claimKey:key});awardRocketXp(key,tier);
   renderRocketClaimPill();
  }else if(extra.rocketBanner!==false){
   /* Onno room/home-e full animation na, shudhu upore chhoto banner,
@@ -2853,16 +2971,56 @@ function launchRocket(tier,rid,gv,cycle,threshold){
   showBanner(rocketBannerHtml(tier,roomName,roomDisplay,roomCover,ROCKET_GO_SECONDS),rid,ROCKET_GO_SECONDS,{tier,roomName});
   if(!targetRoom||!roomCover||!roomDisplay)refreshRocketBanner(rid,tier)}
  if(room&&String(room.id)===String(rid))renderRocket()}
-function rocketPanel(){const rid=room?room.id:null,info=rocketProgressInfo(rid);
+
+/* Rocket XP: rocket urlei XP, XP diyei level up (2026-12-20) */
+const ROCKET_XP=[100,200,350,550,900];
+const LEVEL_XP=[0,100,300,600,1000,1600,2400,3500,5000,7000];
+function levelNeed(lv){return lv<=LEVEL_XP.length?LEVEL_XP[lv-1]:7000+(lv-10)*3000}
+function rocketLevelInfo(){const xp=Math.max(0,Number(extra.rocketXp)||0);let lv=1;while(xp>=levelNeed(lv+1))lv++;
+ const cur=levelNeed(lv),next=levelNeed(lv+1);return{xp,level:lv,cur,next,left:next-xp,pct:Math.min(100,Math.round((xp-cur)/(next-cur)*100))}}
+function awardRocketXp(key,tier){if(!key)return 0;extra.rocketXpSeen=Array.isArray(extra.rocketXpSeen)?extra.rocketXpSeen:[];
+ if(extra.rocketXpSeen.includes(key))return 0;extra.rocketXpSeen.push(key);extra.rocketXpSeen=extra.rocketXpSeen.slice(-300);
+ const before=rocketLevelInfo().level,gain=ROCKET_XP[Math.max(1,Math.min(5,Number(tier)||1))-1];
+ extra.rocketXp=(Number(extra.rocketXp)||0)+gain;const info=rocketLevelInfo();extra.level=info.level;saveExtra();
+ toast('🚀 Rocket Lv.'+tier+' urlo · +'+gain+' XP · Mot '+fmt(info.xp)+' XP'+(info.level>before?' · 🎉 LEVEL UP! Lv.'+info.level:''));
+ if(typeof renderMe==='function')renderMe();return gain}
+async function claimRocketFreeGift(){const today=typeof gameDayStamp==='function'?gameDayStamp():new Date().toDateString();
+ if(extra.rocketFreeGiftDay===today)return toast('Ajker free gift neoa hoyeche. Kal abar paba.');
+ extra.rocketFreeGiftDay=today;saveExtra();await earn(10000);toast('🎁 Rocket free gift · 10K coins pele!');rocketPanel()}
+function claimRocketFrame(){const info=rocketLevelInfo();
+ if(info.level<3)return toast('Galaxy Frame pete Level 3 lagbe. Rocket urlei XP paba, ekhon Lv.'+info.level);
+ if(!extra.items.includes('Galaxy Frame'))extra.items.push('Galaxy Frame');extra.rocketFrameClaimed=true;saveExtra();
+ if(typeof useItem==='function')useItem('Galaxy Frame',true);toast('💫 Galaxy Frame free pele, use hocche!');rocketPanel()}
+function rocketResetText(){const now=new Date(),end=new Date(now);end.setHours(24,0,0,0);let s=Math.max(0,Math.floor((end-now)/1000));
+ const h=String(Math.floor(s/3600)).padStart(2,'0'),m=String(Math.floor(s%3600/60)).padStart(2,'0'),x=String(s%60).padStart(2,'0');
+ return h+' : '+m+' : '+x}
+function rocketPanel(){const rid=room?room.id:null,info=rocketProgressInfo(rid),li=rocketLevelInfo();
  const st=rid==null?{claims:[]}:rocketRoomState(rid),now=Date.now();
  const claims=(st.claims||[]).filter(c=>!c.claimed&&now-(c.at||0)<ROCKET_CLAIM_WINDOW_MS);
- openModal(`<h3>🚀 Rocket</h3>
- <p>🎁 Gift progress: <b>${fmt(info.progress)}</b> / <b>${fmt(info.next)}</b> coins</p>
- <p class="muted">Only gift coins fill this rocket. Game coins and Lucky Bag do not count. Next launch: <b>Lv.${info.nextTier}</b> · ${fmt(info.remaining)} gift coins left${info.cycle?' · Cycle '+(info.cycle+1):''}</p>
- ${info.tiers.map((t,i)=>`<div class="menurow">🚀 Lv.${i+1}<em>${fmt(t)} gift coins ${info.progress>=t?'✅':i+1===info.nextTier?'⬅️ Next':''}</em></div>`).join('')}
- <p class="muted">Rocket launches only in this room for 9 seconds. Other places get a small top banner with Go for 9 seconds. First ${rocketReceiverLimit()} people in the room who claim get coins: 1st 170K, then 150K, 130K, 110K, 100K, 90K, 80K and less for later arrivals.</p>
- ${claims.length?claims.map(c=>`<button class="gold" onclick="claimRocket('${c.key}')">🪙 Claim Lv.${c.tier} Coin Rain · First ${rocketReceiverLimit()} · Up to 170K · ${Math.max(0,Math.ceil((ROCKET_CLAIM_WINDOW_MS-(now-c.at))/1000))}s left</button>`).join(''):'<p class="muted">No coin rain to claim now. Send gifts in this room to launch the rocket.</p>'}
- <button class="alt" onclick="showEffect('rocket')">🚀 Effects Preview</button>`)}
+ const today=typeof gameDayStamp==='function'?gameDayStamp():'',freeDone=extra.rocketFreeGiftDay===today;
+ const frameOwned=extra.items.includes('Galaxy Frame');
+ openModal(`<div class="rocketPanelWrap">
+ <div class="rpHead"><button class="rpRecord" onclick="rocketPanel()">Record ›</button><h3>🚀 Rocket</h3><span style="width:74px"></span></div>
+ <div class="rpStage">
+  <div class="rpRail">${[1,2,3,4,5].map(n=>`<div class="rpRailItem ${n===info.nextTier?'on':''}"><span class="r${n}">🚀</span><small>LV.${n}</small></div>`).join('')}</div>
+  <div class="rpRocket lv${info.nextTier}"><span class="big">🚀</span><div class="rpPlatform"></div>
+   <div class="rpReset">Reset countdown <b>${rocketResetText()}</b></div>
+   <div class="rpNote">🎁 Gift ${fmt(info.progress)} / ${fmt(info.next)} · Next Lv.${info.nextTier} · ${fmt(info.remaining)} left</div></div>
+  <div class="rpPct"><div class="bar"><i style="height:${info.pct}%"></i></div><b>${info.pct}%</b></div>
+ </div>
+ <div class="rpXp"><div class="rpXpTop"><span>⭐ Level ${li.level}</span><span>${fmt(li.xp)} XP</span></div>
+  <div class="progress"><i style="width:${li.pct}%"></i></div>
+  <div class="rpNote">Next Level ${li.level+1} pete aro <b>${fmt(li.left)} XP</b> lagbe (${fmt(li.next)} XP holei level up).<br>
+  🚀 Rocket urlei XP: Lv.1 +100 · Lv.2 +200 · Lv.3 +350 · Lv.4 +550 · Lv.5 +900 XP. Ei XP diyei level up hobe.</div></div>
+ <div class="rpCards">
+  <div class="rpCard"><h4>TOP 1</h4><span class="ic">🎁</span><small>Free Gift<br>10K Coins</small><button ${freeDone?'disabled':''} onclick="claimRocketFreeGift()">${freeDone?'✅ Claimed':'Claim Free'}</button></div>
+  <div class="rpCard"><h4>TOP 2</h4><span class="ic">⭐</span><small>EXP<br>${fmt(li.xp)} XP</small><button onclick="openLevel()">Level ${li.level}</button></div>
+  <div class="rpCard"><h4>TOP 3</h4><span class="ic">💫</span><small>Galaxy Frame<br>Level 3 e free</small><button onclick="claimRocketFrame()">${frameOwned?'Use Frame':'Get Frame'}</button></div>
+  <div class="rpCard"><h4>IN ROOM</h4><span class="ic">🪙</span><small>Coin Rain<br>First ${rocketReceiverLimit()} · 170K</small><button onclick="claimRocket('${claims[0]?claims[0].key:''}')" ${claims.length?'':'disabled'}>${claims.length?'Claim Coin':'No Rain Now'}</button></div>
+ </div>
+ <div class="rpRank"><h4>Ranking</h4><div class="top"><span>🥇 Top 1<br>170K</span><span>🥈 Top 2<br>150K</span><span>🥉 Top 3<br>130K</span></div>
+ <p class="rpNote">Only gift coins fill this rocket. Game/Lucky Bag coin count hobe na. Rocket shudhu ei room-e 9 second urbe, onno jaygay Go banner jabe.</p>
+ <button class="alt" onclick="showEffect('rocket')">🚀 Effects Preview</button></div></div>`)}
 const rocketClaiming=new Set();
 async function claimRocket(key){if(!room)return toast('Age room-e dhuko');
  const st=rocketRoomState(room.id),now=Date.now();
@@ -2888,7 +3046,7 @@ async function claimRocket(key){if(!room)return toast('Age room-e dhuko');
   claim.claimed=true;claim.rank=rank;saveExtra();renderRocketClaimPill();
   if(rank>rocketReceiverLimit()){toast('Rocket coin rain sesh: first '+rocketReceiverLimit()+' jon peye geche.');return}
   const win=rocketClaimAmount(rank);claim.amount=win;saveExtra();
-  await earn(win);toast('🚀 Rocket Lv.'+claim.tier+' · '+rank+' number claim · '+fmt(win)+' coins pele!');
+  await earn(win);awardRocketXp(claim.key,claim.tier);toast('🚀 Rocket Lv.'+claim.tier+' · '+rank+' number claim · '+fmt(win)+' coins pele!');
   const modal=document.getElementById('modal');
   if(modal&&modal.style.display!=='none'&&document.getElementById('sheet').innerHTML.includes('🚀 Rocket'))rocketPanel();
  }catch(e){toast('Claim ekhon holo na, abar Claim button-e click koro.')}
@@ -3074,7 +3232,7 @@ function podiumHtml(){const info=greedyInfo();if(info.phase!=='show')return '';
   return `<span>${medal[i]} ${avatarHtml(nm,avatarOf(x.id,pp),28)}${esc(nm)} · ID ${100000+Number(x.id)} <b class="podiumCoin">🪙 ${fmt(x.prize)}</b></span>`}).join('')}</div>`}
 function chipList(){const c=gameCfg(currentGameName);
  if(c.chips){const x=c.chips.split(',').map(v=>Number(v.trim())).filter(Boolean);if(x.length)return x}
- return currentGame==='crash'?[10000,100000,500000,1000000,5000000]:currentGame==='slot'?[5000,10000,30000,100000,200000,300000,500000,1000000,2000000,5000000]:(currentGame==='greedy'||currentGame==='crazy')?[10000,50000,100000,500000,1000000,5000000]:[10000,50000,100000,500000,1000000,5000000]}
+ return currentGame==='crash'?[10000,100000,500000,1000000,5000000]:currentGame==='slot'?[5000,10000,30000,100000,200000,300000,500000,1000000,2000000,5000000]:currentGame==='crazy'?[100,1000,5000,10000,50000,100000,500000,1000000,5000000]:currentGame==='greedy'?[10000,50000,100000,500000,1000000,5000000]:[10000,50000,100000,500000,1000000,5000000]}
 function chipsHtml(){return `<div class="gameChips">${chipList().map(x=>`<button class="${bet===x?'on':''}" onclick="setBet(${x})">${fmtShort(x)}</button>`).join('')}</div>`}
 function setBet(x){bet=x;document.querySelectorAll('.gameChips button').forEach(b=>b.classList.toggle('on',b.textContent===fmtShort(x)));document.querySelectorAll('.crashChip').forEach(b=>b.classList.toggle('on',Number(b.dataset.amt)===x));
  const tb=document.getElementById('totalBet');if(tb)tb.textContent=fmt(bet)}
@@ -3372,7 +3530,7 @@ function startGreedyClock(){clearGameTimer();greedyLastPhase='';settleStaleGreed
 /* Fruit group = Orange/Lemon/Grapes/Cherry x5 sob hit; Outside group =
    Strawberry x45 / Mango x25 / Watermelon x15 / Apple x10 nijer multiplier-e hit.
    Side Fruit/Outside indicator only, side bet na. Cup/rocket-e game coin jog hobe na. */
-const CRAZY_CHIPS=[10000,50000,100000,500000,1000000,5000000];
+const CRAZY_CHIPS=[100,1000,5000,10000,50000,100000,500000,1000000,5000000];
 function crazyInfo(now){const sec=Math.floor((now||Date.now())/1000),round=Math.floor(sec/45),t=sec%45;
  return{round,t,phase:t<30?'bet':t<35?'drawing':'show',left:t<30?30-t:t<35?35-t:45-t}}
 function crazyWinner(round){let x=(((round^0x9e3779b9)>>>0)*2654435761)>>>0;x^=x>>13;x=(x*1274126177)>>>0;x^=x>>16;
@@ -3380,23 +3538,20 @@ function crazyWinner(round){let x=(((round^0x9e3779b9)>>>0)*2654435761)>>>0;x^=x
 function crazyBets(round){const g=extra.crazyRound;
  if(!g||g.round!==round)return{round,bets:{},settled:false};return g}
 function crazyBetTotal(g){return Object.entries(g.bets||{}).filter(([k])=>k!=='fruit'&&k!=='outside').reduce((a,[,v])=>a+(v||0),0)}
-function crazyChipsHtml(){return `<div class="chooseWager">Choose the amount wager → Choose fruit</div>
-<div class="chipScrollWrap"><button class="chipArrow left" onclick="scrollCrazyChips(-1)" title="Previous chips">◀</button><div class="chipFade left"></div>
-<div class="greedyChips" id="crazyChips" onwheel="crazyChipWheel(event)" onpointerdown="crazyChipDragStart(event)" onpointermove="crazyChipDragMove(event)" onpointerup="crazyChipDragEnd(event)" onpointercancel="crazyChipDragEnd(event)">${CRAZY_CHIPS.map((x,i)=>`<button data-chip="${x}" class="${bet===x?'on':''}" style="background:${TILE_COLORS[i%TILE_COLORS.length]}" onclick="setCrazyBet(${x})">${chipLabel(x)}</button>`).join('')}</div>
-<div class="chipFade right"></div><button class="chipArrow right" onclick="scrollCrazyChips(1)" title="More chips: 5M">▶</button></div>
-<div class="chipHint">Drag left for 5M</div>`}
+function crazyChipsHtml(g){return `<div class="cfSelect"><span class="cfSelectText">Select Amount -&gt; Choose Fruit</span><span class="cfMyBet">My Bet 🪙 ${fmt(crazyBetTotal(g||{bets:{}}))}</span></div>
+<div class="cfChips" id="crazyChips" onwheel="crazyChipWheel(event)" onpointerdown="crazyChipDragStart(event)" onpointermove="crazyChipDragMove(event)" onpointerup="crazyChipDragEnd(event)" onpointercancel="crazyChipDragEnd(event)">${CRAZY_CHIPS.map((x,i)=>`<button data-chip="${x}" class="cfChip c${i} ${bet===x?'on':''}" onclick="setCrazyBet(${x})">${chipLabel(x)}</button>`).join('')}</div>`}
 function scrollCrazyChips(d){const e=document.getElementById('crazyChips');if(e)e.scrollBy({left:d*230,behavior:'smooth'})}
 function crazyChipWheel(ev){const e=document.getElementById('crazyChips');if(!e||e.scrollWidth<=e.clientWidth)return;if(Math.abs(ev.deltaY)>Math.abs(ev.deltaX)){ev.preventDefault();e.scrollLeft+=ev.deltaY}}
 let crazyChipDrag=null;
 function crazyChipDragStart(ev){const e=document.getElementById('crazyChips');if(!e)return;crazyChipDrag={x:ev.clientX,sl:e.scrollLeft,moved:false};e.setPointerCapture&&ev.pointerId!==undefined&&e.setPointerCapture(ev.pointerId)}
 function crazyChipDragMove(ev){const e=document.getElementById('crazyChips');if(!e||!crazyChipDrag)return;const dx=ev.clientX-crazyChipDrag.x;if(Math.abs(dx)>4)crazyChipDrag.moved=true;if(crazyChipDrag.moved)e.scrollLeft=crazyChipDrag.sl-dx}
 function crazyChipDragEnd(ev){const e=document.getElementById('crazyChips');if(crazyChipDrag&&crazyChipDrag.moved&&e){const block=clickEv=>{clickEv.stopPropagation();clickEv.preventDefault()};e.addEventListener('click',block,{capture:true,once:true})}crazyChipDrag=null}
-function setCrazyBet(x){bet=x;document.querySelectorAll('#crazyChips button').forEach(b=>b.classList.toggle('on',Number(b.dataset.chip)===x))}
+function setCrazyBet(x){bet=x;document.querySelectorAll('#crazyChips .cfChip').forEach(b=>b.classList.toggle('on',Number(b.dataset.chip)===x))}
 function renderCrazyBody(){const old=document.getElementById('crazyChips');const sl=old?old.scrollLeft:0;const e=document.getElementById('crazyBody');if(!e)return;e.innerHTML=crazyHtml();const n=document.getElementById('crazyChips');if(n)n.scrollLeft=sl}
-function crazyHistoryHtml(round){const start=crazyInfo().phase==='show'?0:1;return `<div class="greedyHistory">${[0,1,2,3,4,5,6,7].map(i=>{const n=start+i,w=crazyWinner(round-n);
- const icon=w==='fruit'?'🍊':w==='outside'?'🍉':FRUITS[w][0];
- const label=w==='fruit'?'Fruit':w==='outside'?'Outside':FRUITS[w][1];
- return `<span class="${i===0?'new':''}" title="${label}">${i===0?'<em>New</em>':''}${icon}</span>`}).join('')}</div>`}
+function crazyHistoryHtml(round){const start=crazyInfo().phase==='show'?0:1;return `<div class="cfResult"><label>Result:</label><div class="cfResultIcons">${[0,1,2,3,4,5,6,7,8,9].map(i=>{const n=start+i,w=crazyWinner(round-n);
+ const icon=w==='fruit'?'🍊':w==='outside'?'🍓':FRUITS[w][0];
+ const label=w==='fruit'?'Lucky':w==='outside'?'Super Lucky':FRUITS[w][1];
+ return `<span title="${label}">${i===0?'<em>New</em>':''}${icon}</span>`}).join('')}</div></div>`}
 function crazyOnlinePlayers(){const seen=new Set(),out=[];
  (seats||[]).slice().sort((a,b)=>Number(a.seat_no)-Number(b.seat_no)).forEach(x=>{const pid=x&&x.profile_id;if(pid==null||seen.has(String(pid)))return;seen.add(String(pid));out.push({id:pid,seatNo:Number(x.seat_no)})});
  if(me&&me.id!=null&&!seen.has(String(me.id)))out.unshift({id:me.id,seatNo:null});
@@ -3451,30 +3606,55 @@ async function fetchCrazyBets(round){if(!db||crazyBetEvents.fetching)return;
   const ids=[...new Set(Object.values(crazyBetEvents.map).map(e=>e.userId).filter(x=>x!=null))];
   if(ids.length&&typeof fetchProfiles==='function')fetchProfiles(ids).then(()=>{if(document.getElementById('crazyBody')&&crazyInfo().phase==='show')renderCrazyBody()}).catch(()=>{});
   if(crazyInfo().phase==='show')renderCrazyBody()}}
+function crazyTileHtml(g,i){const b=(g.bets||{})[i]||0;return `<div class="cfTile ${b?'hasBet':''}" id="gtile${i}" onclick="placeCrazyBet('${i}')" title="${FRUITS[i][1]} x${FRUITS[i][2]}">${b?`<em class="betLabel">🪙 ${fmt(b)}</em>`:''}<span class="cfFruit">${FRUITS[i][0]}</span><small>x${FRUITS[i][2]}</small></div>`}
+function toggleCrazyPlayers(){const old=document.getElementById('cfPlayersPop');if(old){old.remove();return}
+ const wrap=document.querySelector('.cfWrap');if(!wrap)return;const info=crazyInfo(),g=crazyBets(info.round);
+ const d=document.createElement('div');d.className='cfPlayersPop';d.id='cfPlayersPop';
+ d.innerHTML=crazyPlayersHtml(g)+'<button class="alt" style="margin-top:6px;padding:7px" onclick="toggleCrazyPlayers()">Close</button>';wrap.appendChild(d)}
+function crazyBeep(freq){if(extra.crazySound===false)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+ crazyBeep.ctx=crazyBeep.ctx||new AC();const ctx=crazyBeep.ctx;if(ctx.state==='suspended')ctx.resume();
+ const o=ctx.createOscillator(),gn=ctx.createGain();o.frequency.value=freq||660;
+ gn.gain.setValueAtTime(.06,ctx.currentTime);gn.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.16);
+ o.connect(gn);gn.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.16)}catch(e){}}
+function toggleCrazySound(){extra.crazySound=extra.crazySound===false?true:false;saveExtra();
+ const b=document.getElementById('cfSoundBtn');if(b)b.textContent=extra.crazySound===false?'🔇':'🔊';if(extra.crazySound!==false)crazyBeep(880)}
 function crazyHtml(){const info=crazyInfo(),g=crazyBets(info.round),win=crazyWinner(info.round);
- const pos=[[50,13],[76.2,23.8],[87,50],[76.2,76.2],[50,87],[23.8,76.2],[13,50],[23.8,23.8]];
- const label=info.phase==='bet'?'Bet Time':info.phase==='drawing'?'Drawing':'Show Time';
+ const label=info.phase==='bet'?'BET TIME':info.phase==='drawing'?'DRAWING':'SHOW TIME';
+ const players=crazyOnlinePlayers();
  let overlay='';
  if(info.phase==='bet'&&info.t<3)overlay='<div class="greedyBanner">🎉 Betting Started!</div>';
  if(info.phase==='show'){const prize=g.prize||0,total=crazyBetTotal(g);
-  const wlabel=win==='fruit'?'🍊 Fruit':win==='outside'?'🍉 Outside':FRUITS[win][0]+' '+FRUITS[win][1];
+  const wlabel=win==='fruit'?'✨ Lucky':win==='outside'?'🌈 Super Lucky':FRUITS[win][0]+' '+FRUITS[win][1];
   const topHtml=crazyTopListHtml(info.round,win);
-  overlay=`<div class="youWin${topHtml?' hasTops':''}"><div class="bigFood">${win==='fruit'?'🍊':win==='outside'?'🍉':FRUITS[win][0]}</div>
+  overlay=`<div class="youWin${topHtml?' hasTops':''}"><div class="bigFood">${win==='fruit'?'🍊':win==='outside'?'🍓':FRUITS[win][0]}</div>
   <h2>${prize>0?'YOU WIN':total>0?wlabel+' hit':'You did not bet'}</h2>
   <p>${wlabel}${typeof win==='number'?' x'+FRUITS[win][2]:''}</p>
   <p>${prize>0?'🪙 +'+fmt(prize):total>0?'Bet 🪙 '+fmt(total):'Bet in the next round'}</p>
   ${topHtml}</div>`}
- crazyPlayersSig='';return `${crazyPlayersHtml(g)}<div class="greedyStage"><div class="greedyTrophy">🏆<small>99+</small></div><div class="greedyWheel" id="crazyWheel">
- ${FRUITS.map((f,i)=>{const b=g.bets[i]||0;return `<div class="foodCard ${b?'hasBet':''}" id="gtile${i}" style="left:${pos[i][0]}%;top:${pos[i][1]}%" onclick="placeCrazyBet('${i}')">${b?`<em class="betLabel">🪙 ${fmt(b)}</em>`:''}<span>${FRUITS[i][0]}</span><small>x${f[2]}</small></div>`}).join('')}
- <div class="greedyCenter"><div class="cat">🍇</div><b id="roundLabel">${label}</b><div class="count" id="roundCount">${info.left}s</div></div>
- ${overlay}</div>
- <div class="catBetRow"><div class="catBet catIndicator fruit ${info.phase==='show'&&win==='fruit'?'glow':''}" id="catFruit" aria-label="Fruit group indicator"><span class="catIcon">${'🍊'}</span><span class="catLabel">Fruit</span><small>x5 all hit</small></div>
- <div class="todayWin">TODAY'S WIN <b>${fmt(gameTodayWin('crazy'))}</b></div>
- <div class="catBet catIndicator pizza ${info.phase==='show'&&win==='outside'?'glow':''}" id="catOutside" aria-label="Outside group indicator"><span class="catIcon">${'🍉'}</span><span class="catLabel">Outside</span><small>all hit</small></div></div>
- <div class="lightReadout" id="lightReadout">${info.phase==='drawing'?'💡 Drawing...':'💡 Light now: —'}</div>
- ${crazyChipsHtml()}
- ${crazyHistoryHtml(info.round)}
- <div class="greedyMiles"><div class="mileTrack"><i></i></div>${[['🧰','5M'],['💚','50M'],['💙','250M'],['❤️','500M'],['💜','2500M']].map(x=>`<span><b>${x[0]}</b>${x[1]}</span>`).join('')}</div></div>`}
+ crazyPlayersSig='';return `<div class="cfWrap">
+ <div class="cfTop"><span class="cfCoin"><span class="cc">🪙</span><span id="gameCoins">${fmt(me.coins)}</span><button onclick="openWallet()" title="Coins">+</button></span>
+ <button class="cfIconBtn" onclick="openCrazyInfo()" title="Info">i</button><span class="sp"></span>
+ <button class="cfIconBtn" onclick="openCrazyInfo()" title="History">🕐</button>
+ <button class="cfIconBtn" id="cfSoundBtn" onclick="toggleCrazySound()" title="Sound">${extra.crazySound===false?'🔇':'🔊'}</button>
+ <button class="cfIconBtn" onclick="openCrazyInfo()" title="Rules">?</button>
+ <button class="cfIconBtn" onclick="closeModal()" title="Close">✕</button></div>
+ <div class="cfFrame">
+  <div class="cfHead"><div class="cfTrophy"><div class="cup">🏆</div><b>99+</b></div>
+  <div class="cfTitle">Crazy Fruit</div>
+  <button class="cfDrop" onclick="toggleCrazyPlayers()" title="Online Players"><span class="dropBadge">${players.length}</span><span class="dropIcon">🍇</span>Drop</button></div>
+  <div class="cfBoard" id="crazyBoard">
+   ${[0,1,2,3].map(i=>crazyTileHtml(g,i)).join('')}
+   <div class="cfTile cfLucky ${info.phase==='show'&&win==='fruit'?'glow':''}" id="catFruit" aria-label="Lucky: Orange Lemon Grapes Cherry all hit x5">Lucky</div>
+   <div class="cfCount"><b id="roundCount">${String(info.left).padStart(2,'0')}</b><small id="roundLabel">${label}</small></div>
+   <div class="cfTile cfSuper ${info.phase==='show'&&win==='outside'?'glow':''}" id="catOutside" aria-label="Super Lucky: Strawberry Mango Watermelon Apple all hit">Super<br>Lucky</div>
+   ${[4,5,6,7].map(i=>crazyTileHtml(g,i)).join('')}
+   ${overlay}
+  </div>
+  <div class="cfToday"><label>TODAY'S WIN</label><div class="cfTodayBox">${fmt(gameTodayWin('crazy'))}</div></div>
+  ${crazyChipsHtml(g)}
+  <div class="cfChest">${[['🧰','1M'],['🧰','10M'],['🧰','50M'],['🧰','100M'],['🧰','500M']].map(x=>`<span><b>${x[0]}</b>${x[1]}</span>`).join('')}</div>
+  ${crazyHistoryHtml(info.round)}
+ </div></div>`}
 async function placeCrazyBet(target){if(target==='fruit'||target==='outside')return;const info=crazyInfo();
  if(info.phase!=='bet'){toast('Bet Time is over. Bet in the next round.');return}
  const amount=bet;if(!await spend(amount))return;
@@ -3484,16 +3664,17 @@ async function placeCrazyBet(target){if(target==='fruit'||target==='outside')ret
  recordGamePlay(amount,'Crazy Fruit','gamebet:'+gev.betId);
  if(crazyBetEvents.round!==info.round)crazyBetEvents={round:info.round,map:{},fetchAt:0,fetching:false};
  crazyBetEvents.map[gev.betId]=gev;publishCrazyBet(gev);
- floatCoin(amount,false);
+ floatCoin(amount,false);crazyBeep(740);
  renderCrazyBody();crazyTick()}
-function crazyWinLabel(win){return win==='fruit'?'🍊 Fruit':win==='outside'?'🍉 Outside':FRUITS[win][0]+' '+FRUITS[win][1]}
+function crazyWinLabel(win){return win==='fruit'?'✨ Lucky':win==='outside'?'🌈 Super Lucky':FRUITS[win][0]+' '+FRUITS[win][1]}
 function crazyFinalCards(win){return win==='fruit'?[0,1,2,3]:win==='outside'?[4,5,6,7]:[win]}
+const CF_LIGHT_ORDER=[0,1,2,3,7,6,5,4]; /* grid-er charpashe ghora: uporer row -> Super Lucky pas -> nicher row ulto -> Lucky pas */
 function crazyLightState(round,elapsed){const win=crazyWinner(round),target=typeof win==='number'?win:win==='fruit'?0:4;
- /* Visual order = FRUITS order clockwise from top: 0 Apple,1 Lemon,2 Strawberry,3 Mango,4 Fish,5 Burger,6 Outside,7 Chicken.
-    Light advances exactly +1 card per step; final step totalSteps%8===target, so it stops ON the winner card. */
- const totalSteps=40+target,lockAt=4.6,p=Math.max(0,Math.min(1,elapsed/lockAt)),eased=1-Math.pow(1-p,1.6);
- const step=elapsed>=lockAt?totalSteps:Math.min(totalSteps-1,Math.floor(eased*totalSteps)),idx=step%8,locked=elapsed>=lockAt;
- return{win,target,step,totalSteps,idx:locked?target:idx,locked,finalCards:crazyFinalCards(win)}}
+ const targetPos=CF_LIGHT_ORDER.indexOf(target);
+ const totalSteps=24+targetPos,lockAt=4.6,p=Math.max(0,Math.min(1,elapsed/lockAt)),eased=1-Math.pow(1-p,1.35);
+ const step=elapsed>=lockAt?totalSteps:Math.min(totalSteps-1,Math.floor(eased*totalSteps)),locked=elapsed>=lockAt;
+ const idx=locked?target:CF_LIGHT_ORDER[step%8],trailIdx=CF_LIGHT_ORDER[(step+7)%8];
+ return{win,target,step,totalSteps,idx,trailIdx,locked,finalCards:crazyFinalCards(win)}}
 function crazyPrizeCalc(g,win){
  if(win==='fruit')return [0,1,2,3].reduce((a,i)=>a+(g.bets[i]||0)*5,0);
  if(win==='outside')return [4,5,6,7].reduce((a,i)=>a+(g.bets[i]||0)*FRUITS[i][2],0);
@@ -3509,7 +3690,7 @@ async function settleCrazy(info){let g=crazyBets(info.round);
  g.settled=true;g.prize=prize;extra.crazyRound=g;
  extra.prevWinner=crazyWinLabel(win);
  recordCrazyHistory(g,prize);
- saveExtra();if(prize>0){await earn(prize,'crazy');floatCoin(prize,true)}}
+ saveExtra();if(prize>0){await earn(prize,'crazy');floatCoin(prize,true);crazyBeep(1180)}}
 async function settleStaleCrazy(){const g=extra.crazyRound;
  if(g&&g.round<crazyInfo().round&&!g.settled)await settleCrazy({round:g.round})}
 let crazyLastPhase='';
@@ -3519,22 +3700,22 @@ function crazyTick(){const body=document.getElementById('crazyBody');if(!body){c
  if(key!==crazyLastPhase){crazyLastPhase=key;
   if(info.phase==='show')settleCrazy(info).then(()=>renderCrazyBody());
   renderCrazyBody()}
- const c=document.getElementById('roundCount');if(c)c.textContent=info.left+'s';
- const lb=document.getElementById('roundLabel');if(lb)lb.textContent=info.phase==='bet'?'Bet Time':info.phase==='drawing'?'Drawing':'Show Time';
+ const c=document.getElementById('roundCount');if(c)c.textContent=String(info.left).padStart(2,'0');
+ const lb=document.getElementById('roundLabel');if(lb)lb.textContent=info.phase==='bet'?'BET TIME':info.phase==='drawing'?'DRAWING':'SHOW TIME';
  if(info.phase==='drawing'){const elapsed=(Date.now()/1000)%45-30,st=crazyLightState(info.round,elapsed);
-  document.querySelectorAll('.foodCard').forEach((e,j)=>{const on=st.locked?st.finalCards.includes(j):j===st.idx;
-   e.classList.toggle('lit',on);e.classList.toggle('winner',st.locked&&on);e.classList.toggle('dim',!on)});
+  document.querySelectorAll('#crazyBoard .cfTile[id^="gtile"]').forEach(e=>{const j=Number(e.id.slice(5)),on=st.locked?st.finalCards.includes(j):j===st.idx;
+   e.classList.toggle('lit',on);e.classList.toggle('winner',st.locked&&on);e.classList.toggle('dim',!on);e.classList.toggle('trail',!st.locked&&j===st.trailIdx)});
   const r=document.getElementById('lightReadout');
   const cf=document.getElementById('catFruit'),cp=document.getElementById('catOutside');if(cf)cf.classList.toggle('glow',st.locked&&st.win==='fruit');if(cp)cp.classList.toggle('glow',st.locked&&st.win==='outside');
   if(r)r.textContent=st.locked?'💡 Light stopped on: '+crazyWinLabel(st.win):'💡 Light now: '+FRUITS[st.idx][0]+' x'+FRUITS[st.idx][2]}
  if(info.phase==='show'){const win=crazyWinner(info.round),shown=crazyFinalCards(win);
-  document.querySelectorAll('.foodCard').forEach((e,j)=>{e.classList.toggle('lit',shown.includes(j));e.classList.toggle('winner',shown.includes(j));e.classList.toggle('dim',!shown.includes(j))});
+  document.querySelectorAll('#crazyBoard .cfTile[id^="gtile"]').forEach(e=>{const j=Number(e.id.slice(5));e.classList.toggle('lit',shown.includes(j));e.classList.toggle('winner',shown.includes(j));e.classList.toggle('dim',!shown.includes(j));e.classList.remove('trail')});
   const cf=document.getElementById('catFruit'),cp=document.getElementById('catOutside');if(cf)cf.classList.toggle('glow',win==='fruit');if(cp)cp.classList.toggle('glow',win==='outside');const r=document.getElementById('lightReadout');if(r)r.textContent='💡 Light stopped on: '+crazyWinLabel(win)}}
 
 function crazyRoundTime(round){const d=new Date(round*45000);
  return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'})+' · '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}
 function crazyBetDetail(bets){const parts=Object.entries(bets||{}).filter(([k,v])=>v>0&&k!=='fruit'&&k!=='outside').map(([k,v])=>{
- const label=k==='fruit'?'🍊 Fruit':k==='outside'?'🍉 Outside':FRUITS[Number(k)][0]+' '+FRUITS[Number(k)][1];
+ const label=k==='fruit'?'✨ Lucky':k==='outside'?'🌈 Super Lucky':FRUITS[Number(k)][0]+' '+FRUITS[Number(k)][1];
  return label+' 🪙 '+fmt(v)});return parts.length?parts.join(' · '):'No bet'}
 function openCrazyInfo(){clearGameTimer();const info=crazyInfo();
  const rec={};(extra.crazyHistory||[]).forEach(r=>rec[r.round]=r);
@@ -3558,9 +3739,9 @@ function openCrazyInfo(){clearGameTimer();const info=crazyInfo();
    <div class="rline">👑 Top winners:<br>${tops}</div></div>`)}
  openModal(`<div class="gameSheet greedyBg crazyBg"><div class="gameTitleRow"><h3>ℹ️ Crazy Fruit Info</h3><button class="infoBtn" onclick="openGame(currentGame,currentGameName)">← Crazy Fruit</button></div>
  <p class="gameNote"><b>Round:</b> Bet Time 30s → Drawing 5s → Show 10s, round after round.<br>
- <b>Chips:</b> 10K · 50K · 100K · 500K · 1M · 5M — drag the chip row left for 5M. Select a chip, then touch a fruit circle to bet.</p>
+ <b>Chips:</b> 100 · 1K · 5K · 10K · 50K · 100K · 500K · 1M · 5M — drag the chip row left for more. Select Amount -&gt; Choose Fruit: touch a fruit tile to bet.</p>
  <div class="paytable">${FRUITS.map((f,i)=>`<div>${FRUITS[i][0]} ${f[1]} = <b>x${f[2]}</b></div>`).join('')}
- <div>${'🍊'} Fruit = <b>Orange/Lemon/Grapes/Cherry all hit x5 — indicator only, no side bet</b></div><div>${'🍉'} Outside = <b>Strawberry/Mango/Watermelon/Apple all hit own multiplier — indicator only, no side bet</b></div></div>
+ <div>✨ Lucky = <b>Orange/Lemon/Grapes/Cherry all hit x5 — indicator only, no side bet</b></div><div>🌈 Super Lucky = <b>Strawberry/Mango/Watermelon/Apple all hit own multiplier — indicator only, no side bet</b></div></div>
  <h4 style="text-align:center;color:#ffe082;margin:12px 0 7px">📜 Full History — winner, my bet, and win or loss for each round</h4>
  <div class="greedyInfoList">${rows.join('')}</div>
  <button class="gold" onclick="openGame(currentGame,currentGameName)">← Back to Crazy Fruit</button></div>`)}
@@ -3657,7 +3838,7 @@ function openGame(kind,name){clearGameTimer();currentGame=kind;currentGameName=n
  let cls='gemsBg',icon='🎮',body='';
  if(kind==='ludo'){cls='ludoBg';icon='🎲';loadLudo();body='<div id="ludoBody">'+ludoHtml()+'</div>'}
  else if(kind==='greedy'){cls='greedyBg';icon='🐘';bet=100000;body='<div id="greedyBody">'+greedyHtml()+'</div>'}
- else if(kind==='crazy'){cls='greedyBg crazyBg';icon='🍇';bet=100000;body='<div id="crazyBody">'+crazyHtml()+'</div>'}
+ else if(kind==='crazy'){cls='greedyBg crazyBg';icon='🍇';bet=100;body='<div id="crazyBody">'+crazyHtml()+'</div>'}
  else if(kind==='fruit'){cls='fruitBg';icon='🍓';body=wheelHtml(kind)}
  else if(kind==='slot'){cls='slotBg';icon='7️⃣';if(!chipList().includes(bet))bet=5000;body='<div id="slotBody">'+slotHtml()+'</div>'}
  else if(kind==='crash'){cls='crashBg';icon='🚀';if(!CRASH_CHIPS.includes(bet))bet=10000;ensureCrashState();body='<div id="crashBody">'+crashHtml()+'</div>'}
@@ -3666,7 +3847,7 @@ function openGame(kind,name){clearGameTimer();currentGame=kind;currentGameName=n
  else if(kind==='wheel'){cls='wheelGameBg';icon='🎡';body=`${chipsHtml()}<div class="gameStage"><div class="spinWheel" id="giftWheel" style="transform:rotate(${wheelRot}deg)">🎁</div></div><div class="resultBanner" id="resultBanner"></div><button class="gold" onclick="playGiftWheel()">🎡 Spin Wheel</button>`}
  else{const icons={gems:'💎',cards:'🃏',fish:'🐠'};icon=icons[kind]||'🎮';
   body=`${chipsHtml()}<div class="gameStage"><div class="stageBig" id="genBox">${icon}</div><p class="gameNote">${esc(name)} · Win hole bet er 2x-10x coin</p></div><div class="resultBanner" id="resultBanner"></div><button class="gold" onclick="playGeneric()">▶ Play · 🪙 ${fmt(bet)}</button>`}
- openModal(`<div class="gameSheet ${cls}" id="gameSheet">${kind==='crash'||kind==='slot'?'':kind==='ludo'?'<h3>🎲 Ludo</h3><div class="gameTop"><span class="gamePill coinNow" id="gameCoins">🪙 '+fmt(me.coins)+'</span><span class="gamePill">TODAY\'S WIN 🪙 '+fmt(gameTodayWin('ludo'))+'</span><span class="gamePill">4 Players</span></div>':gameHead(icon)}${body}${kind==='greedy'||kind==='crazy'||kind==='ludo'||kind==='crash'||kind==='slot'?'':gameFoot()}</div>`);
+ openModal(`<div class="gameSheet ${cls}" id="gameSheet">${kind==='crash'||kind==='slot'||kind==='crazy'?'':kind==='ludo'?'<h3>🎲 Ludo</h3><div class="gameTop"><span class="gamePill coinNow" id="gameCoins">🪙 '+fmt(me.coins)+'</span><span class="gamePill">TODAY\'S WIN 🪙 '+fmt(gameTodayWin('ludo'))+'</span><span class="gamePill">4 Players</span></div>':gameHead(icon)}${body}${kind==='greedy'||kind==='crazy'||kind==='ludo'||kind==='crash'||kind==='slot'?'':gameFoot()}</div>`);
  if(kind==='greedy')startGreedyClock();else if(kind==='crazy')startCrazyClock();else if(kind==='crash')startCrashClock();else if(kind==='fruit')startRoundClock();else if(kind==='ludo'){const st=loadLudo();if(st.turn!==0&&st.winner<0)scheduleLudoAI(700)}}
 function floatCoin(amount,plus){const s=document.getElementById('gameSheet');if(!s)return;
  const e=document.createElement('div');e.className='floatCoin '+(plus?'plus':'minus');
@@ -4171,7 +4352,7 @@ function openInvite(){openModal(`<div class="event"><h3>✉️ Invite Friends</h
  <button onclick="copyText(location.href)">Invite Link Copy</button>
  <button class="alt" onclick="extra.inviteCount++;saveExtra();earn(300000);openInvite()">Test: Friend Join Reward</button>`)}
 function openMedal(){openModal('<h3>🏅 Medal</h3><div class="grid">'+extra.medals.concat(['🎖️','🌟']).map(m=>`<div class="tile"><span>${m}</span>Medal</div>`).join('')+'</div>')}
-function openLevel(){openModal(`<h3>📈 Level</h3><h1>Lv.${extra.level}</h1><div class="progress" style="background:#eee"><i style="width:${(extra.level%10)*10}%"></i></div><p class="muted">Room e kotha, gift ar game khelle level barbe.</p>`)}
+function openLevel(){const li=typeof rocketLevelInfo==='function'?rocketLevelInfo():{level:extra.level,xp:0,left:100,next:100,pct:0};openModal(`<h3>📈 Level</h3><h1>Lv.${li.level}</h1><p><b>${fmt(li.xp)} XP</b> · Next Lv.${li.level+1} pete aro ${fmt(li.left)} XP (${fmt(li.next)} XP holei level up)</p><div class="progress" style="background:#eee"><i style="width:${li.pct}%"></i></div><p class="muted">🚀 Rocket urlei XP paba: Lv.1 +100, Lv.2 +200, Lv.3 +350, Lv.4 +550, Lv.5 +900 XP. Ei XP diyei level up hobe.</p><button class="gold" onclick="rocketPanel()">🚀 Rocket Panel</button>`)}
 async function openRanking(tab='gift'){if(tab==='family')return openFamilyRanking();let rows='';
  if(db){const {data}=await db.from('profiles').select('*').order('coins',{ascending:false}).limit(10);await fetchProfiles((data||[]).map(p=>p.id));
  rows=(data||[]).map((p,i)=>{const pp=profiles[p.id]||p;return `<div class="listrow"><b>${i+1}.</b>${avatarHtml(pp.name,avatarOf(p.id,pp),44)}<div class="grow"><b>${svipName(pp.name,p.id)}</b>${svipBadge(p.id)}<div class="muted">ID ${100000+Number(p.id)}</div></div><b>🪙 ${fmt(p.coins)}</b></div>`}).join('')}
@@ -5033,7 +5214,7 @@ setInterval(()=>{const ev=eventList().filter(e=>e.live!==false);if(!ev.length)re
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},4000);
-const SH_BUILD='2026-12-20-greedy-smooth-light-boro-icon';
+const SH_BUILD='2026-12-20-rocket-xp-frame-freegift-level';
 try{const _qs=new URLSearchParams(location.search);
  if(!_qs.has('code')&&!location.hash.includes('access_token')){
   // GitHub Pages 10 minute cache rakhe: app bondho kore khulleo purono
@@ -5173,6 +5354,7 @@ try{
  document.addEventListener('touchmove',e=>{
   if(roomOpen()&&e.touches.length===1){
    const t=e.target,sc=t&&t.closest?t.closest('#chat,#announceBox.expanded'):null;
+   if(t&&t.closest&&t.closest('#commentBar')){if(pulling)reset();return}
    if(sc){
     const dy=e.touches[0].clientY-startY;
     if((sc.scrollTop<=0&&dy>0)||(sc.scrollTop+sc.clientHeight>=sc.scrollHeight-1&&dy<0))e.preventDefault();
@@ -5199,7 +5381,7 @@ try{
  document.addEventListener('wheel',e=>{
   if(!roomOpen())return;
   const t=e.target,sc=t&&t.closest?t.closest('#chat,#announceBox.expanded'):null;
-  if(t&&t.closest&&t.closest('#modal'))return;
+  if(t&&t.closest&&t.closest('#modal,#commentBar'))return;
   if(sc){
    if((sc.scrollTop<=0&&e.deltaY<0)||(sc.scrollTop+sc.clientHeight>=sc.scrollHeight-1&&e.deltaY>0))e.preventDefault();
   }else e.preventDefault();
