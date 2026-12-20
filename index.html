@@ -3058,13 +3058,13 @@ else box.innerHTML=Array.from({length:6},function(){return '<div class="roomSkel
 const SUPABASE_URL = "https://wnruelckvdcwhreykmio.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_YXKlX3xSXK4fW3yMUilBuw_2jeF4ohE";
 
-const googleOAuthReturn=/access_token|refresh_token|provider_token|[?&]code=/.test(location.hash+location.search);
+const googleOAuthReturn=/access_token|refresh_token|provider_token|[?&]code=|error=|error_description=/.test(location.hash+location.search);
 try{const _invP=new URLSearchParams(location.search).get('invite')||new URLSearchParams(String(location.hash||'').replace(/^#/,'')).get('invite');
 if(_invP)localStorage.setItem('shg_pending_invite',String(_invP).replace(/\D/g,''))}catch(e){}
 const configured=!SUPABASE_ANON_KEY.includes("PASTE_");
 if(!configured)document.getElementById('setup').style.display='block';
 const SUPABASE_AUTH_KEY='sb-'+new URL(SUPABASE_URL).hostname.split('.')[0]+'-auth-token';
-const db=configured?supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage,storageKey:SUPABASE_AUTH_KEY}}):null;
+const db=configured?supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit',storage:window.localStorage,storageKey:SUPABASE_AUTH_KEY}}):null;
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 let me=JSON.parse(localStorage.getItem('shg_me')||'null');
 let lang='en';try{localStorage.setItem('shg_lang','en')}catch(e){}
@@ -3852,16 +3852,27 @@ function loginTerms(x){toast(x+' — SH-Group Voice Chat Rooms');return false}
 async function fbLogin(){const name=document.getElementById('fbName').value.trim(),email=document.getElementById('fbEmail').value.trim();
 if(!name||!email)return toast('Enter your Facebook name and email. Do not enter your password.');
 if(!db)return localLogin(name,email);try{setLoginProvider('facebook');me=await profileForEmail(name,email);await afterLogin();toast('Facebook email test login successful')}catch(e){toast(e.message)}}
-function googleLogin(emailHint){
+let googleLoginBusy=false;
+async function googleLogin(emailHint){
+if(googleLoginBusy)return;googleLoginBusy=true;
 setLoginProvider('google');
 try{history.pushState({shBackGuard:1,shLoginGuard:1},'',location.href)}catch(e){}
-try{sessionStorage.setItem('sh_oauth_pending','1');localStorage.removeItem('shg_logged_out')}catch(e){}
+try{sessionStorage.setItem('sh_oauth_pending',String(Date.now()));localStorage.removeItem('shg_logged_out')}catch(e){}
 toast('Opening Google page… select your Gmail');
-/* Direct authorize redirect: signInWithOAuth-er async PKCE/storage step slow
-net/WebView-e atke toast jhule thakto. URL baniye soja assign = instant. */
-const q=new URLSearchParams({provider:'google',redirect_to:location.origin+location.pathname,prompt:'select_account'});
-if(emailHint)q.set('login_hint',emailHint);
-location.assign(SUPABASE_URL+'/auth/v1/authorize?'+q.toString());
+const redirectTo=location.origin+location.pathname;
+const direct=SUPABASE_URL+'/auth/v1/authorize?'+new URLSearchParams({provider:'google',redirect_to:redirectTo}).toString();
+let url='';
+try{
+if(!db||!db.auth||!db.auth.signInWithOAuth)throw new Error('Login service is loading');
+const queryParams={prompt:'select_account'};if(emailHint)queryParams.login_hint=emailHint;
+const result=await withTimeout(db.auth.signInWithOAuth({provider:'google',options:{redirectTo:redirectTo,skipBrowserRedirect:true,queryParams:queryParams}}),4000,'Google login');
+if(result&&result.error)throw result.error;
+url=result&&result.data&&result.data.url||'';
+}catch(e){url=''}
+/* signInWithOAuth URL na dile minimal direct authorize fallback.
+flowType implicit bole code verifier lagbe na, hash token detect hobe. */
+try{location.assign(url||direct)}catch(e){googleLoginBusy=false;toast('Google page could not open. Check internet and tap Google again.')}
+setTimeout(()=>{googleLoginBusy=false},8000);
 }
 let restoringSession=null,explicitLogout=false;
 async function checkGoogleSession(force){
@@ -9016,7 +9027,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
 evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-20-login-instant-smooth-tap';
+const SH_BUILD='2026-12-20-google-oauth-reliable';
 try{ 
 localStorage.removeItem('shg_buildcheck_at');
 let _bcLast=0,_bcBusy=false;
@@ -9073,7 +9084,7 @@ try{giftAnimQueue.length=0;giftAnimBusy=false;rocketLaunchQueue.length=0;rocketL
 applyLang();renderRememberedAccounts();
 if(!me&&(googleOAuthReturn||localStorage.getItem(SUPABASE_AUTH_KEY))){showRestoring(true);setTimeout(()=>showRestoring(false),6000)}
 window.addEventListener('pageshow',()=>{if(!googleOAuthReturn){showRestoring(false);const t=document.getElementById('toast');if(t)t.style.display='none'}});
-showApp();checkGoogleSession();
+showApp();try{const _oe=new URLSearchParams(location.search).get('error_description')||new URLSearchParams(String(location.hash||'').replace(/^#/,'')).get('error_description');if(_oe)toast('Google login failed: '+_oe+' Tap Google again.')}catch(e){}checkGoogleSession();
 if(db&&db.auth.onAuthStateChange){db.auth.onAuthStateChange((event,session)=>{
 if(event==='SIGNED_OUT'){if(!explicitLogout&&me){ }return}
 const u=session&&session.user;if(!u||!u.email)return;
