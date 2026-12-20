@@ -2498,6 +2498,9 @@ function contribSenderName(c){const id=c&&c.senderId;const pr=id!=null?profiles[
  return nm||(id!=null&&id!==''?'ID '+(100000+Number(id)):'SH User')}
 function contribSenderAvatar(c){const id=c&&c.senderId;return avatarOf(id,id!=null?profiles[id]:null)||(c&&c.avatar)||''}
 function addContrib(amount,label,meta){meta=meta||{};extra.contrib=extra.contrib||[];amount=Number(amount)||0;if(!amount)return false;
+ /* Cup-e SHUDHU kauke gift kora coin jog hobe. Game bet/win,
+    Lucky Bag ba onno kichu cup-e dhukbe na. */
+ if((meta.kind&&meta.kind!=='gift')||label==='Lucky Bag'||String(label||'').startsWith('Game'))return false;
  const senderId=meta.senderId!=null?meta.senderId:(me?me.id:null);
  const senderName=(meta.name&&String(meta.name).trim()&&meta.name!=='SH User')?meta.name:contribSenderName({senderId,name:meta.name});
  const senderAvatar=meta.avatar||(me&&String(senderId)===String(me.id)?(extra.avatar||''):contribSenderAvatar({senderId}));
@@ -2512,23 +2515,26 @@ function addContrib(amount,label,meta){meta=meta||{};extra.contrib=extra.contrib
  extra.contrib.push({room:meta.roomId!=null?meta.roomId:(room?room.id:(typeof ownRoom!=='undefined'&&ownRoom?ownRoom.id:0)),name:senderName,senderId,avatar:senderAvatar||'',toId:meta.toId||null,amount,at:meta.at||Date.now(),label,kind:meta.kind||(meta.giftId?'gift':'other'),giftId:meta.giftId||null});
  extra.contrib=extra.contrib.slice(-1000);saveExtra();updateContribLabel();refreshContributionModal();return true}
 function contribInPeriod(c,tab){const now=Date.now();if(tab==='daily')return new Date(c.at).toDateString()===new Date().toDateString();return now-(Number(c.at)||0)<(tab==='weekly'?7*864e5:30*864e5)}
-function roomContribTotal(tab){tab=tab||'monthly';return (extra.contrib||[]).filter(c=>room&&String(c.room)===String(room.id)&&contribInPeriod(c,tab)).reduce((a,c)=>a+(Number(c.amount)||0),0)}
-/* Game-e joto coin khela hobe (bet) sob cup-e jog hobe: cup label-e
-   monthly total, vitore Daily/Weekly/Monthly alada list. Rocket kintu
-   ager motoi sudhu gift coin-ei bhorbe (game coin rocket-e jabe na). */
-function recordGamePlay(amount,gameLabel,playId){amount=Number(amount)||0;if(!amount||!me)return false;
- return addContrib(amount,'Game: '+gameLabel,{kind:'game',giftId:playId||('game:'+Date.now().toString(36)+Math.random().toString(36).slice(2,9)),roomId:room?room.id:(typeof ownRoom!=='undefined'&&ownRoom?ownRoom.id:0),name:me.name,avatar:extra.avatar||'',senderId:me.id,at:Date.now()})}
+function isGiftContrib(c){if(!c)return false;const label=String(c.label||''),gid=String(c.giftId||'');
+ if(c.kind)return c.kind==='gift';
+ if(gid.startsWith('game')||label.startsWith('Game')||label==='Lucky Bag')return false;
+ return !!gid||!!label}
+function roomContribTotal(tab){tab=tab||'monthly';return (extra.contrib||[]).filter(c=>room&&String(c.room)===String(room.id)&&isGiftContrib(c)&&contribInPeriod(c,tab)).reduce((a,c)=>a+(Number(c.amount)||0),0)}
+/* Cup shudhu gift coin-er jonno: game khelle (Greedy/777/Crash/
+   Ludo, bet ba win) cup-e kichui jog hobe na. Daily/Weekly/
+   Monthly list-eo shudhu gift coin-i dekhabe. */
+function recordGamePlay(){return false}
 function updateContribLabel(){const el=document.getElementById('contrib');if(el)el.textContent=fmt(roomContribTotal())}
 let contribModalTab=null;
 function refreshContributionModal(){const modal=document.getElementById('modal'),sheet=document.getElementById('sheet');
  if(contribModalTab&&modal&&modal.style.display!=='none'&&sheet&&sheet.dataset.contrib===contribModalTab)openContribution(contribModalTab,true)}
 function openContribution(tab='monthly',skipFetch){contribModalTab=tab;
  if(!skipFetch&&room){const jobs=[];if(typeof fetchRoomContrib==='function')jobs.push(fetchRoomContrib(room.id));
-  const ids=[...new Set((extra.contrib||[]).filter(c=>String(c.room)===String(room.id)).map(c=>c.senderId).filter(x=>x!=null))];
+  const ids=[...new Set((extra.contrib||[]).filter(c=>String(c.room)===String(room.id)&&isGiftContrib(c)).map(c=>c.senderId).filter(x=>x!=null))];
   if(ids.length&&typeof fetchProfiles==='function')jobs.push(fetchProfiles(ids,true));
   if(jobs.length)Promise.all(jobs).then(()=>{if(contribModalTab===tab)openContribution(tab,true)}).catch(()=>{})}
  const now=Date.now(),today=new Date().toDateString();
- const rows=(extra.contrib||[]).filter(c=>room&&String(c.room)===String(room.id)&&contribInPeriod(c,tab));
+ const rows=(extra.contrib||[]).filter(c=>room&&String(c.room)===String(room.id)&&isGiftContrib(c)&&contribInPeriod(c,tab));
  const by={};rows.forEach(c=>{const key=c.senderId!=null&&c.senderId!==''?'id:'+c.senderId:'name:'+(contribSenderName(c)||'SH User');
   if(!by[key])by[key]={id:c.senderId!=null&&c.senderId!==''?c.senderId:null,total:0,last:c};
   by[key].total+=Number(c.amount)||0;if((c.at||0)>=(by[key].last.at||0))by[key].last=c});
@@ -2537,7 +2543,7 @@ function openContribution(tab='monthly',skipFetch){contribModalTab=tab;
  openModal(`<h3>🏆 Contribution</h3><div class="tabs">${['daily','weekly','monthly'].map(t=>`<button class="${tab===t?'on':''}" onclick="openContribution('${t}')">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>
  <p class="coin">Total: 🪙 ${fmt(rows.reduce((a,c)=>a+(Number(c.amount)||0),0))}</p>
  ${list.length?list.map((x,i)=>{const nm=contribSenderName(x.last),av=contribSenderAvatar(x.last),online=x.id!=null&&onlineIds.has(String(x.id));
-  return `<div class="listrow" ${x.id!=null?`onclick="openUserProfile(${Number(x.id)})"`:''}><b>${i+1}.</b><span style="position:relative;flex:0 0 auto">${avatarHtml(nm,av,52)}${online?'<span style="position:absolute;right:1px;bottom:1px;width:13px;height:13px;border-radius:50%;background:#22c55e;border:2px solid #fff"></span>':''}</span><div class="grow"><b>${x.id!=null?svipName(nm,x.id):esc(nm)}</b>${x.id!=null?svipBadge(x.id):''}<div class="muted">${x.id!=null?'ID: '+(100000+Number(x.id))+' · ':''}${online?'🟢 Online':'Gift / Game'}</div></div><b>🪙 ${fmt(x.total)}</b></div>`}).join(''):'<p class="muted">Ekhono gift/game coin nai. Gift pathale ba game khelle ekhane dekhabe.</p>'}`);
+  return `<div class="listrow" ${x.id!=null?`onclick="openUserProfile(${Number(x.id)})"`:''}><b>${i+1}.</b><span style="position:relative;flex:0 0 auto">${avatarHtml(nm,av,52)}${online?'<span style="position:absolute;right:1px;bottom:1px;width:13px;height:13px;border-radius:50%;background:#22c55e;border:2px solid #fff"></span>':''}</span><div class="grow"><b>${x.id!=null?svipName(nm,x.id):esc(nm)}</b>${x.id!=null?svipBadge(x.id):''}<div class="muted">${x.id!=null?'ID: '+(100000+Number(x.id))+' · ':''}${online?'🟢 Online':'🎁 Gift'}</div></div><b>🪙 ${fmt(x.total)}</b></div>`}).join(''):'<p class="muted">Ekhono gift coin nai. Kauke gift pathale ekhane dekhabe. Game khelle cup-e jog hobe na.</p>'}`);
  const sheet=document.getElementById('sheet');if(sheet)sheet.dataset.contrib=tab}
 const ROCKET_TIERS=[3000000,6000000,9000000,15000000,22000000];
 function rocketTiers(){const t=[...new Set((extra.rocketTiers||[]).map(Number).filter(x=>x>0))].sort((a,b)=>a-b);return t.length?t:ROCKET_TIERS}
@@ -2546,7 +2552,7 @@ function rocketRoomState(rid){extra.rocketRooms=extra.rocketRooms&&typeof extra.
  const st=extra.rocketRooms[k];st.seen=Array.isArray(st.seen)?st.seen:[];st.claims=Array.isArray(st.claims)?st.claims:[];st.totalGift=Number(st.totalGift)||0;
  return st}
 function rocketGiftTotal(rid){if(rid==null)return 0;
- return (extra.contrib||[]).filter(c=>String(c.room)===String(rid)&&(c.kind?c.kind==='gift':(c.giftId||(c.label&&c.label!=='Lucky Bag'&&!String(c.label||'').startsWith('Game')))))
+ return (extra.contrib||[]).filter(c=>String(c.room)===String(rid)&&isGiftContrib(c))
   .reduce((a,c)=>a+(Number(c.amount)||0),0)}
 function rocketProgressInfo(rid){const tiers=rocketTiers(),max=tiers[tiers.length-1],total=Math.max(rocketGiftTotal(rid),rid==null?0:(rocketRoomState(rid).totalGift||0));
  const cycle=max?Math.floor(total/max):0,progress=max?total-cycle*max:0;
@@ -2869,7 +2875,7 @@ function giftRecord(){const w=myDiamondWallet();
 function openLuckyBag(){openModal(`<h3>🧧 Lucky Bag</h3><p>Bag dile room er sobai tap kore coin pete parbe. Prothom jon beshi pabe.</p>
  ${[300000,600000,1500000,3000000].map(a=>`<button class="gold" onclick="dropBag(${a})">🧧 ${fmt(a)} coins</button>`).join('')}
  <button class="alt" onclick="bagRecord()">Record</button>`)}
-async function dropBag(a){if(!await spend(a))return;addContrib(a,'Lucky Bag',{noRocket:true});
+async function dropBag(a){if(!await spend(a))return;
  extra.bagRecord.push({amount:a,at:Date.now()});saveExtra();closeModal();
  showBanner(`🧧 ${esc(me.name)} Lucky Bag diyeche ${fmt(a)} coins!`,room?room.id:null);
  roomSay(`🧧 Lucky Bag diyeche ${fmt(a)} coins! Sobai ready thako!`);
@@ -3070,7 +3076,7 @@ async function fetchGreedyBets(round){if(!db||greedyBetEvents.fetching)return;
   (q.data||[]).forEach(m=>{try{const ev=JSON.parse(m.text);
    if(ev&&ev.betId&&Number(ev.round)===Number(round)&&!greedyBetEvents.map[ev.betId]){
     if(ev.userId==null)ev.userId=m.profile_id;greedyBetEvents.map[ev.betId]=ev;changed=true;
-    if(room&&ev.roomId!=null&&String(ev.roomId)===String(room.id))addContrib(Number(ev.amount)||0,'Game: GreedyBaby',{kind:'game',giftId:'gamebet:'+ev.betId,roomId:ev.roomId,senderId:ev.userId,name:ev.name||'',at:ev.at||Date.now()})}}catch(e){}})}catch(e){}
+    /* Onno player-er Greedy bet cup-e jog hobe na, shudhu gift. */}}catch(e){}})}catch(e){}
  greedyBetEvents.fetching=false;
  if(changed&&document.getElementById('greedyBody')&&greedyInfo().round===round){
   const ids=[...new Set(Object.values(greedyBetEvents.map).map(e=>e.userId).filter(x=>x!=null))];
@@ -3580,7 +3586,7 @@ async function fetchCrashBets(force){if(!db||crashBetEvents.fetching)return;
   (q.data||[]).forEach(m=>{try{const ev=JSON.parse(m.text);
    if(ev&&ev.betId&&Date.now()-Number(ev.at||0)<45000&&!crashBetEvents.map[ev.betId]){
     if(ev.userId==null)ev.userId=m.profile_id;crashBetEvents.map[ev.betId]=ev;changed=true;
-    if(ev.type==='bet'&&room&&ev.roomId!=null&&String(ev.roomId)===String(room.id))addContrib(Number(ev.amount)||0,'Game: Crash Rocket',{kind:'game',giftId:'gamebet:'+ev.betId,roomId:ev.roomId,senderId:ev.userId,name:ev.name||'',at:ev.at||Date.now()})}}catch(e){}})}catch(e){}
+    /* Onno player-er Crash bet cup-e jog hobe na, shudhu gift. */}}catch(e){}})}catch(e){}
  crashBetEvents.fetching=false;
  if(changed&&document.getElementById('crashBody')){
   const ids=[...new Set(Object.values(crashBetEvents.map).map(e=>e.userId).filter(x=>x!=null))];
@@ -4656,7 +4662,7 @@ setInterval(()=>{const ev=eventList().filter(e=>e.live!==false);if(!ev.length)re
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},4000);
-const SH_BUILD='2026-12-20-rocket-banner-cover-go';
+const SH_BUILD='2026-12-20-cup-gift-only';
 try{const _qs=new URLSearchParams(location.search);
  if(!_qs.has('code')&&!location.hash.includes('access_token')){
   // GitHub Pages 10 minute cache rakhe: app bondho kore khulleo purono
