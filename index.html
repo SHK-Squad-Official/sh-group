@@ -1317,7 +1317,8 @@ extra.using['Free Fire Mic Skin']=true;
 try{localStorage.setItem('shg_extra',JSON.stringify(extra))}catch(e){}
 const T={en:{login:'Gmail diye Login',loginBtn:'Gmail diye Login (Test)',loginNote:'Google button asol Gmail login. Password ekhane diba na.',rooms:'Rooms'},bn:{login:'Gmail দিয়ে লগইন',loginBtn:'Gmail দিয়ে লগইন (Test)',loginNote:'Google বাটন আসল Gmail লগইন। পাসওয়ার্ড এখানে দিবা না।',rooms:'রুম'}};
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function fmt(n){return Number(n||0).toLocaleString()}
+function fmt(n){const v=Number(n||0),a=Math.abs(v);if(a>=1000000)return (v<0?'-':'')+Math.floor(a/1000000)+'M';return Math.trunc(v).toLocaleString()}
+function fmtShort(n){const v=Number(n||0),a=Math.abs(v);if(a>=1000000)return (v<0?'-':'')+Math.floor(a/1000000)+'M';if(a>=1000)return (v<0?'-':'')+Math.floor(a/1000)+'K';return ''+Math.trunc(v)}
 function userDisplayId(pid){return 100000+Number(pid||0)}
 function roomDisplayId(r){return r&&r.owner_id!=null?100000+Number(r.owner_id):(r?100000+Number(r.id||0):'—')}
 function needDb(){return true}
@@ -2428,8 +2429,8 @@ function podiumHtml(){const info=greedyInfo();if(info.phase!=='show')return '';
 function chipList(){const c=gameCfg(currentGameName);
  if(c.chips){const x=c.chips.split(',').map(v=>Number(v.trim())).filter(Boolean);if(x.length)return x}
  return currentGame==='crash'?[10000,100000,500000,1000000,5000000]:currentGame==='slot'?[5000,10000,30000,100000,200000,300000,500000,1000000,2000000,5000000]:currentGame==='greedy'?[10000,50000,100000,500000,1000000,5000000]:[10000,50000,100000,500000,1000000,5000000]}
-function chipsHtml(){return `<div class="gameChips">${chipList().map(x=>`<button class="${bet===x?'on':''}" onclick="setBet(${x})">${x>=1000000?(x/1000000)+'M':(x/1000)+'K'}</button>`).join('')}</div>`}
-function setBet(x){bet=x;document.querySelectorAll('.gameChips button').forEach(b=>b.classList.toggle('on',b.textContent===(x>=1000000?(x/1000000)+'M':(x/1000)+'K')));document.querySelectorAll('.crashChip').forEach(b=>b.classList.toggle('on',Number(b.dataset.amt)===x));
+function chipsHtml(){return `<div class="gameChips">${chipList().map(x=>`<button class="${bet===x?'on':''}" onclick="setBet(${x})">${fmtShort(x)}</button>`).join('')}</div>`}
+function setBet(x){bet=x;document.querySelectorAll('.gameChips button').forEach(b=>b.classList.toggle('on',b.textContent===fmtShort(x)));document.querySelectorAll('.crashChip').forEach(b=>b.classList.toggle('on',Number(b.dataset.amt)===x));
  const tb=document.getElementById('totalBet');if(tb)tb.textContent='TOTAL BET 🪙 '+fmt(bet)}
 function gameHead(icon){const c=gameCfg(currentGameName);
  if(currentGame==='greedy')return `<div class="greedyTopBar"><span class="gamePill coinNow" id="gameCoins">🪙 ${fmt(me.coins)}</span><b>🐘 GreedyBaby</b><button class="infoBtn" onclick="openGreedyInfo()" title="Greedy Info / History list">ℹ️ Info</button></div>`;
@@ -2438,7 +2439,7 @@ function gameHead(icon){const c=gameCfg(currentGameName);
  <span class="gamePill">TODAY'S WIN 🪙 ${fmt(extra.todayWin||0)}</span><span class="gamePill">Games Today: ${extra.gamesToday||0}</span></div>
  ${podiumHtml()}
  <p class="gameNote">Last round winner: <b>${esc(extra.prevWinner||'—')}</b>${currentGame!=='greedy'&&c.note?' · '+esc(c.note):''}</p>`}
-function gameFoot(){return `<div class="gameHistory">History: ${gameHistory.slice(-8).join(' · ')||'—'}<div class="milestones">${['🧰 5M','🧰 50M','🧰 250M','🧰 500M','🧰 2.5B'].map(x=>`<span>${x}</span>`).join('')}</div></div>
+function gameFoot(){return `<div class="gameHistory">History: ${gameHistory.slice(-8).join(' · ')||'—'}<div class="milestones">${['🧰 5M','🧰 50M','🧰 250M','🧰 500M','🧰 2500M'].map(x=>`<span>${x}</span>`).join('')}</div></div>
  <button class="alt" onclick="openGamesPanel()">← Games</button>`}
 function openGamesPanel(){clearGameTimer();gameBusy=false;
  const visible=GAME_LIST.map((g,i)=>[g,i]).filter(([g])=>VISIBLE_GAMES.includes(g[1]));
@@ -2474,7 +2475,7 @@ function slotHtml(){const sym=['🍒','🍋','7️⃣','🍇','💎','🔔','�
  <div class="gameTop" style="margin-top:9px"><span class="gamePill" id="totalBet">TOTAL BET 🪙 ${fmt(bet)}</span><span class="gamePill">TODAY'S WIN 🪙 ${fmt(extra.todayWin||0)}</span><span class="gamePill" id="slotWin">WIN 🪙 0</span></div>
  <div class="resultBanner" id="resultBanner"></div>
  <div class="row"><button class="alt" onclick="slotBetStep(-1)">BET −</button><button class="gold" onclick="spinSlot()">🎰 SPIN</button><button class="alt" onclick="slotBetStep(1)">BET +</button><button class="purple" onclick="autoSlot()">${autoOn?'STOP AUTO':'AUTO'}</button></div>
- <div class="paytable"><div>7️⃣ 7️⃣ 7️⃣ = <b>200,000</b></div><div>🔔 Bell x3 = <b>60,000</b></div><div>💎 Diamond x3 = <b>20,000</b></div><div>🍉 Watermelon x3 = <b>10,000</b></div><div>🍇 Grapes x3 = <b>6,000</b></div><div>🥭 Mango x3 = <b>3,000</b></div><div>🍒 Cherry x3 = <b>1,000</b></div><div>🍒🍒 ANY = <b>600</b></div></div>
+ <div class="paytable"><div>7️⃣ 7️⃣ 7️⃣ = <b>200K</b></div><div>🔔 Bell x3 = <b>60K</b></div><div>💎 Diamond x3 = <b>20K</b></div><div>🍉 Watermelon x3 = <b>10K</b></div><div>🍇 Grapes x3 = <b>6K</b></div><div>🥭 Mango x3 = <b>3K</b></div><div>🍒 Cherry x3 = <b>1K</b></div><div>🍒🍒 ANY = <b>600</b></div></div>
  <p class="gameNote">Paytable 1,000 coin bet onujayi, bet barle prize o sei onupate barbe.</p>`}
 function slotBetStep(d){const list=chipList();let i=list.indexOf(bet);if(i<0)i=1;i=Math.max(0,Math.min(list.length-1,i+d));setBet(list[i]);openGame(currentGame,currentGameName)}
 
@@ -2486,7 +2487,7 @@ function greedyWinner(round){let x=(round*2654435761)>>>0;x^=x>>13;x=(x*12741261
 function greedyBets(round){const g=extra.greedyRound;
  if(!g||g.round!==round)return{round,bets:{},settled:false};return g}
 function greedyBetTotal(g){return Object.entries(g.bets||{}).filter(([k])=>k!=='fruit'&&k!=='pizza').reduce((a,[,v])=>a+(v||0),0)}
-function chipLabel(x){return x>=1000000?(x/1000000)+'M':x>=1000?(x/1000)+'K':''+x}
+function chipLabel(x){return fmtShort(x)}
 function greedyChipsHtml(){return `<div class="chooseWager">Choose the amount wager → Choose food</div>
 <div class="chipScrollWrap"><button class="chipArrow left" onclick="scrollGreedyChips(-1)" title="Previous chips">◀</button><div class="chipFade left"></div>
 <div class="greedyChips" id="greedyChips" onwheel="greedyChipWheel(event)" onpointerdown="greedyChipDragStart(event)" onpointermove="greedyChipDragMove(event)" onpointerup="greedyChipDragEnd(event)" onpointercancel="greedyChipDragEnd(event)">${GREEDY_CHIPS.map((x,i)=>`<button data-chip="${x}" class="${bet===x?'on':''}" style="background:${TILE_COLORS[i%TILE_COLORS.length]}" onclick="setGreedyBet(${x})">${chipLabel(x)}</button>`).join('')}</div>
@@ -2580,7 +2581,7 @@ function greedyHtml(){const info=greedyInfo(),g=greedyBets(info.round),win=greed
  <div class="lightReadout" id="lightReadout">${info.phase==='drawing'?'💡 Drawing...':'💡 Light now: —'}</div>
  ${greedyChipsHtml()}
  ${greedyHistoryHtml(info.round)}
- <div class="greedyMiles"><div class="mileTrack"><i></i></div>${[['🧰','5M'],['💚','50M'],['💙','250M'],['❤️','500M'],['💜','2.5B']].map(x=>`<span><b>${x[0]}</b>${x[1]}</span>`).join('')}</div></div>`}
+ <div class="greedyMiles"><div class="mileTrack"><i></i></div>${[['🧰','5M'],['💚','50M'],['💙','250M'],['❤️','500M'],['💜','2500M']].map(x=>`<span><b>${x[0]}</b>${x[1]}</span>`).join('')}</div></div>`}
 async function placeGreedyBet(target){if(target==='fruit'||target==='pizza')return;const info=greedyInfo();
  if(info.phase!=='bet'){toast('Bet Time is over. Bet in the next round.');return}
  const amount=bet;if(!await spend(amount))return;
@@ -2845,7 +2846,7 @@ function crashHist(){return Array.isArray(extra.crashHistory)?extra.crashHistory
 function crashHistHtml(){const h=crashHist().slice(-4).reverse();
  if(!h.length)return '<span class="dim">—</span>';
  return h.map(x=>`<span class="${x>=5?'big':''}">${Number(x).toFixed(2)}</span>`).join('')}
-function crashAmt(x){return x>=1000000?(Math.round(x/100000)/10)+'M':x>=1000?(Math.round(x/100)/10)+'K':''+x}
+function crashAmt(x){return fmtShort(x)}
 function crashPlayers(){const by={};
  const add=(id,name,amount,collected)=>{if(id==null)return;const k=String(id);
   if(!by[k])by[k]={id:id,name:name||'',amount:0,collected:0};
@@ -3202,7 +3203,7 @@ function openFamily(){openModal(`<h3>👨‍👩‍👧 Family</h3>
 function openCP(){openModal(`<div class="event"><h3>💞 CP / Friend</h3><p>CP Lv1-15 · Ring Gallery · Room Emoji · Profile · Broadcast · Frame & Theme</p></div>
  <p>${extra.cp?'CP: <b>'+esc(extra.cp)+'</b>':'Ekhono CP nai.'}</p>
  <input id="cpId" placeholder="Friend ID / Name">
- <button onclick="bindCP()">CP Request / Bind (600,000 coins)</button>
+ <button onclick="bindCP()">CP Request / Bind (600K coins)</button>
  <p class="muted">Friend 0/9 invite · Privileges level barle barbe.</p>`)}
 async function bindCP(){const v=document.getElementById('cpId').value.trim();if(!v)return toast('Friend ID dao');
  if(extra.cp!==v&&!await spend(600000))return;extra.cp=v;saveExtra();openCP();toast('CP bind hoyeche 💞')}
@@ -3818,7 +3819,7 @@ setInterval(()=>{const ev=eventList().filter(e=>e.live!==false);if(!ev.length)re
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},4000);
-const SH_BUILD='2026-12-20-crash-rocket';
+const SH_BUILD='2026-12-20-coin-m-format';
 try{const _qs=new URLSearchParams(location.search);
  if(!_qs.has('code')&&!location.hash.includes('access_token')){
   // GitHub Pages 10 minute cache rakhe: app bondho kore khulleo purono
