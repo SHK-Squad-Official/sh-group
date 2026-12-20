@@ -557,9 +557,6 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 .roomside{display:none}
 .welcomebox,.announcebox{width:calc(100% - 82px);background:#031826a8;border:0;border-radius:10px;padding:11px 13px;margin:9px 0;font-size:14.5px;line-height:1.45;color:#b9f6e4}
 .announcebox{color:#fff}.announcebox .editpen{cursor:pointer;opacity:.9}
-.getcoins{position:absolute;right:8px;width:72px;text-align:center;cursor:pointer;z-index:4;transform:translateY(-118px)}
-.getcoins .shield{font-size:52px;filter:drop-shadow(0 6px 10px #0009);animation:floaty 2s infinite}
-.getcoins b{display:block;background:linear-gradient(90deg,#5e35b1,#8e24aa);border:2px solid #ffd76a;border-radius:8px;padding:3px 0;font-size:12px;color:#ffe082}
 #rocketBox{position:absolute;right:10px;width:78px;max-width:78px;overflow:hidden;box-sizing:border-box;background:transparent;border:0;box-shadow:none;backdrop-filter:none;text-align:center;font-size:11px;padding:4px;transform:translateY(-6px)}
 #chat{height:150px;background:#03182688;border:0;width:calc(100% - 92px)}
 #roomCoverBanner{display:none!important}
@@ -1198,9 +1195,6 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 #roomView .roomside .sidebtn:nth-child(3) .evicon{animation-delay:.7s}
 #roomView .roomside .sidebtn:nth-child(4) .evicon{animation-delay:1.05s}
 #roomView .roomside .evicon:after{content:"";position:absolute;right:4px;top:4px;width:7px;height:7px;border-radius:50%;background:#ff1744;border:1.5px solid #fff;box-shadow:0 0 8px #ff1744}
-#roomView .getcoins{right:0;width:62px;transform:translateY(-58px)}
-#roomView .getcoins .shield{font-size:42px}
-#roomView .getcoins b{font-size:10.5px}
 #roomGameMarquee{width:94px;height:70px;bottom:calc(228px + env(safe-area-inset-bottom))}
 .rgmTrack{animation-duration:19s}
 .rgmItem span.rgmRocket{font-size:24px}
@@ -1555,8 +1549,7 @@ body.homeSwiping #page-home,body.homeSwiping #homeHeader{-webkit-user-select:non
 #roomGameMarquee .rgmItem span{width:36px;height:36px;font-size:21px}
 #rocketBox{bottom:calc(88px + env(safe-area-inset-bottom))}
 #rocketBox .rocketWidgetIcon{font-size:32px}
-#roomView .getcoins{position:fixed;right:max(10px,calc(50vw - 268px));bottom:calc(352px + env(safe-area-inset-bottom));width:72px;transform:none;z-index:24}#roomView .getcoins .shield{font-size:36px}
-@media(max-width:420px){#roomEventMarquee{width:82px;bottom:calc(274px + env(safe-area-inset-bottom))}#roomGameMarquee{bottom:calc(210px + env(safe-area-inset-bottom))}.announceWrap,#chat,#roomView .welcomebox{width:calc(100% - 98px)}#roomView .getcoins{bottom:calc(340px + env(safe-area-inset-bottom))}}
+@media(max-width:420px){#roomEventMarquee{width:82px;bottom:calc(274px + env(safe-area-inset-bottom))}#roomGameMarquee{bottom:calc(210px + env(safe-area-inset-bottom))}.announceWrap,#chat,#roomView .welcomebox{width:calc(100% - 98px)}}
 /* Room fixed layout: no pull-refresh / no room scroll, only chat scrolls (2026-12-20) */
 body:has(#roomView[style*="display: block"]){overflow:hidden;overscroll-behavior:none}
 body:has(#roomView[style*="display: block"]) #ptrIndicator{display:none!important}
@@ -1568,7 +1561,7 @@ body:has(#roomView[style*="display: block"]) #ptrIndicator{display:none!importan
 #roomView .welcomebox{flex:0 1 auto;min-height:0;overflow:hidden}
 #roomView .announcebox{touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 #chat{flex:1 1 auto;min-height:42px;height:auto;max-height:none;margin-bottom:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
-#roomView .toolbar,#roomEventMarquee,#roomGameMarquee,#rocketBox,#roomView .getcoins{touch-action:none;overscroll-behavior:none}
+#roomView .toolbar,#roomEventMarquee,#roomGameMarquee,#rocketBox{touch-action:none;overscroll-behavior:none}
 #roomView .seats:has(>.seat:nth-child(10)){gap:8px 4px!important}
 #roomView .seats:has(>.seat:nth-child(10)) .seat{min-height:72px!important}
 #roomView .seats:has(>.seat:nth-child(10)) .seat.host{min-height:84px!important}
@@ -1629,12 +1622,10 @@ html:has(#roomView[style*="display: block"]),body:has(#roomView[style*="display:
 #rocketBox .rocketWidget,#rocketBox .rocketWidget.lv1,#rocketBox .rocketWidget.lv2,#rocketBox .rocketWidget.lv3,#rocketBox .rocketWidget.lv4,#rocketBox .rocketWidget.lv5{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
 #rocketBox .rocketWidget b,#rocketBox .rocketWidget small,#rocketBox .rocketWidget .progress,#rocketBox .rocketDots{display:none!important}
 #rocketBox .rocketWidgetIcon{font-size:48px!important;line-height:1.15}
-#roomView .getcoins{bottom:calc(232px + env(safe-area-inset-bottom))}
 @media(max-width:420px){
  #roomEventMarquee{width:90px;bottom:calc(160px + env(safe-area-inset-bottom))}
  #roomGameMarquee{right:66px;width:142px;bottom:calc(90px + env(safe-area-inset-bottom))}
  #rocketBox{width:66px;max-width:66px;bottom:calc(82px + env(safe-area-inset-bottom))}
- #roomView .getcoins{bottom:calc(224px + env(safe-area-inset-bottom))}
 }
 
 
@@ -1815,14 +1806,12 @@ html:has(#roomView[style*="display: block"]),body:has(#roomView[style*="display:
 #roomGameMarquee{right:max(2px,calc(50vw - 282px))!important;bottom:calc(150px + env(safe-area-inset-bottom))!important;width:96px!important;height:56px!important}
 #roomEventMarquee{right:max(2px,calc(50vw - 282px))!important;bottom:calc(212px + env(safe-area-inset-bottom))!important;width:96px!important;height:56px!important}
 #rocketBox{right:max(8px,calc(50vw - 276px))!important;bottom:calc(82px + env(safe-area-inset-bottom))!important;width:68px!important;max-width:68px!important}
-#roomView .getcoins{bottom:calc(276px + env(safe-area-inset-bottom))!important}
 @media(max-width:420px){
  #chat,#commentBar,.announceWrap,#roomView .welcomebox{width:calc(100% - 98px)}
  #chat{min-height:118px!important}
  #roomGameMarquee{right:2px!important;width:90px!important;bottom:calc(146px + env(safe-area-inset-bottom))!important}
  #roomEventMarquee{right:2px!important;width:90px!important;bottom:calc(206px + env(safe-area-inset-bottom))!important}
  #rocketBox{right:6px!important;width:64px!important;max-width:64px!important}
- #roomView .getcoins{bottom:calc(268px + env(safe-area-inset-bottom))!important}
 }
 @media(max-height:700px){#chat{min-height:96px!important}#roomView .welcomebox{max-height:42px}}
 
@@ -1998,7 +1987,7 @@ document.addEventListener('visibilitychange',function(){document.body&&document.
 <div class="topbtns"><button class="rtSettings" onclick="roomSettings()" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8.2A3.8 3.8 0 1 0 12 15.8 3.8 3.8 0 0 0 12 8.2Z" fill="#fff"/><path d="M19.4 13.5c.1-.5.1-1 0-1.5l2-1.6-2-3.4-2.4 1a8 8 0 0 0-1.3-.8L15.3 4h-4l-.4 2.6a8 8 0 0 0-1.3.8l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 1.5l-2 1.6 2 3.4 2.4-1c.4.3.8.6 1.3.8l.4 2.6h4l.4-2.6c.5-.2.9-.5 1.3-.8l2.4 1 2-3.4-2-1.6Z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/></svg></button><button class="rtShare" onclick="shareRoom()" title="Share" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.3 10.8 15.2 6.7M8.3 13.2l6.9 4.1" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/><circle cx="5.8" cy="12" r="3" fill="#fff"/><circle cx="18" cy="5.5" r="3" fill="#fff"/><circle cx="18" cy="18.5" r="3" fill="#fff"/><circle cx="5.8" cy="12" r="1.15" fill="#079b72"/><circle cx="18" cy="5.5" r="1.15" fill="#079b72"/><circle cx="18" cy="18.5" r="1.15" fill="#079b72"/></svg></button><button class="rtExit" onclick="confirmLeave()" title="Exit" aria-label="Exit"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M6.7 6.2a8 8 0 1 0 10.6 0" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></button></div></div>
 <p id="voiceNote"></p>
 <div class="roomside"><div class="sidebtn" onclick="openEvents()"><div class="evicon ev1" id="roomEventIcon">🎁</div>Event</div><div class="sidebtn" onclick="openLuckyBag()"><div class="evicon ev2">🧧</div>Lucky Bag</div><div class="sidebtn" onclick="rocketPanel()"><div class="evicon ev3">🚀</div>Rocket</div><div class="sidebtn" onclick="openContribution()"><div class="evicon ev4">🏆</div>Ranking</div></div><div id="roomCoverBanner"></div><div class="seats" id="seats"></div><div style="text-align:center"><span class="comemic">🎙️ Come on mic and chat together~</span></div>
-<div class="welcomebox">Welcome to SH-Group! Please respect each other and talk politely. Abusing, third-party advertising, fake official information and politically sensitive topics are strictly prohibited. Please report if you find these situations.</div><div class="getcoins" onclick="openWallet()"><div class="shield">🛡️</div><b>GET COINS!</b></div><div class="announceWrap"><div class="announcebox" id="announceBox" onclick="toggleAnnouncement(event)" title="Announcement"><div class="announceHead"><span>Announcement</span><span class="editpen" onclick="event.stopPropagation();editAnnouncement()">✎</span><span class="announceToggle">⌃</span></div><div id="roomAnnounce2"></div></div></div>
+<div class="welcomebox">Welcome to SH-Group! Please respect each other and talk politely. Abusing, third-party advertising, fake official information and politically sensitive topics are strictly prohibited. Please report if you find these situations.</div><div class="announceWrap"><div class="announcebox" id="announceBox" onclick="toggleAnnouncement(event)" title="Announcement"><div class="announceHead"><span>Announcement</span><span class="editpen" onclick="event.stopPropagation();editAnnouncement()">✎</span><span class="announceToggle">⌃</span></div><div id="roomAnnounce2"></div></div></div>
 <div id="chat"></div><div id="commentBar"><input id="commentInput" placeholder="Write a comment..." maxlength="300" autocomplete="off" enterkeyhint="send" onkeydown="if(event.key==='Enter')sendChat()" onfocus="chatScrollBottom(true)"><button onclick="sendChat()" title="Send comment">➤ Send</button></div>
 <div id="roomEventMarquee" aria-label="Events"><div class="rgmTrack"><div class="rgmItem" onclick="openEvents()"><span>🎁</span><small>Event</small></div><div class="rgmItem" onclick="openLuckyBag()"><span>🧧</span><small>Lucky Bag</small></div><div class="rgmItem" onclick="openContribution()"><span>🏆</span><small>Ranking</small></div><div class="rgmItem" onclick="openEvents()"><span>🎉</span><small>Events</small></div><div class="rgmItem" onclick="openEvents()"><span>🎁</span><small>Event</small></div><div class="rgmItem" onclick="openLuckyBag()"><span>🧧</span><small>Lucky Bag</small></div><div class="rgmItem" onclick="openContribution()"><span>🏆</span><small>Ranking</small></div><div class="rgmItem" onclick="openEvents()"><span>🎉</span><small>Events</small></div></div></div>
 <div id="roomGameMarquee" aria-label="Games"><div class="rgmTrack"><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r1">🚀</span><small>Rocket Lv.1</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r2">🚀</span><small>Rocket Lv.2</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r3">🚀</span><small>Rocket Lv.3</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r4">🚀</span><small>Rocket Lv.4</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r5">🚀</span><small>Rocket Lv.5</small></div><div class="rgmItem" onclick="openGame('greedy','GreedyBaby')"><span>🍎</span><small>Greedy</small></div><div class="rgmItem" onclick="openGame('ludo','Ludo')"><span>🎲</span><small>Ludo</small></div><div class="rgmItem" onclick="openGame('crash','CrashRocket')"><span>🚀</span><small>Crash</small></div><div class="rgmItem" onclick="openGame('slot','Lucky777')"><span>7️⃣</span><small>Lucky 777</small></div><div class="rgmItem" onclick="openGame('crazy','CrazyFruit')"><span>🍇</span><small>Crazy Fruit</small></div><div class="rgmItem" onclick="openGamesPanel()"><span>🎮</span><small>Games</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r1">🚀</span><small>Rocket Lv.1</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r2">🚀</span><small>Rocket Lv.2</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r3">🚀</span><small>Rocket Lv.3</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r4">🚀</span><small>Rocket Lv.4</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r5">🚀</span><small>Rocket Lv.5</small></div><div class="rgmItem" onclick="openGame('greedy','GreedyBaby')"><span>🍎</span><small>Greedy</small></div><div class="rgmItem" onclick="openGame('ludo','Ludo')"><span>🎲</span><small>Ludo</small></div><div class="rgmItem" onclick="openGame('crash','CrashRocket')"><span>🚀</span><small>Crash</small></div><div class="rgmItem" onclick="openGame('slot','Lucky777')"><span>7️⃣</span><small>Lucky 777</small></div><div class="rgmItem" onclick="openGame('crazy','CrazyFruit')"><span>🍇</span><small>Crazy Fruit</small></div><div class="rgmItem" onclick="openGamesPanel()"><span>🎮</span><small>Games</small></div></div></div>
@@ -5775,7 +5764,7 @@ setInterval(()=>{if(document.hidden)return;const ev=eventList().filter(e=>e.live
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},4000);
-const SH_BUILD='2026-12-20-room-chat-screenshot-transparent';
+const SH_BUILD='2026-12-20-remove-get-coins';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
