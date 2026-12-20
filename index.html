@@ -2089,8 +2089,9 @@ extra.micSkin=('micSkin' in _storedExtra)?(_storedExtra.micSkin||''):'';if(extra
 try{localStorage.setItem('shg_extra',JSON.stringify(extra))}catch(e){}
 const T={en:{login:'Login with Gmail',loginBtn:'Login with Gmail (Test)',loginNote:'The Google button is real Gmail login. Do not enter your password here.',rooms:'Rooms'}};
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function fmt(n){return Math.trunc(Number(n||0)).toLocaleString('en-US')}
-function fmtShort(n){return fmt(n)}
+function fmtFull(n){return Math.trunc(Number(n||0)).toLocaleString('en-US')}
+function fmt(n){n=Math.trunc(Number(n||0));return Math.abs(n)>=1000000?Math.trunc(n/1000000)+'M':n.toLocaleString('en-US')}
+function fmtShort(n){n=Math.trunc(Number(n||0));return Math.abs(n)>=1000000?Math.trunc(n/1000000)+'M':Math.abs(n)>=1000?Math.trunc(n/1000)+'K':String(n)}
 function userDisplayId(pid){return 100000+Number(pid||0)}
 function roomDisplayId(r){return r&&r.owner_id!=null?100000+Number(r.owner_id):(r?100000+Number(r.id||0):'—')}
 function needDb(){return true}
@@ -3197,7 +3198,7 @@ function roomContribTotal(tab){tab=tab||'monthly';return (extra.contrib||[]).fil
 /* Cup shudhu gift coin-er jonno: game khelle (Greedy/777/Crash/
    Ludo, bet ba win) cup-e kichui jog hobe na. Daily/Weekly/
    Monthly list-eo shudhu gift coin-i dekhabe. */
-/* ===== Invite Friend: notun user join korle inviter 10,000,000 coin,
+/* ===== Invite Friend: notun user join korle inviter 10M coin,
    ar invited friend jot coin game khelbe (bet) tar 10% commission
    inviter pabe. Server event __SH_INVITE__ diye sync, dedupe soho.
    Game coin cup/rocket-e jog hobe na (ager niyom-i thaklo). ===== */
@@ -3247,7 +3248,7 @@ async function bindInviter(displayId,quiet){if(!me)return false;
  try{localStorage.removeItem('shg_pending_invite')}catch(e){}
  await publishInviteEvent({type:'join',eventId:'invite-join-'+me.id,inviterId,inviteeId:me.id,
   inviteeName:me.name||'',reward:INVITE_JOIN_REWARD,at:Date.now()});
- toast('🎉 Inviter set! They will get the 10,000,000 coin reward, and 10% commission when you play games');
+ toast('🎉 Inviter set! They will get the 10M coin reward, and 10% commission when you play games');
  return true}
 async function maybeBindPendingInvite(){if(!me||myInviterId()!=null)return false;
  let pending='';try{pending=localStorage.getItem('shg_pending_invite')||''}catch(e){}
@@ -3282,7 +3283,7 @@ async function pollInvite(){if(!db||!me||invitePolling)return;invitePolling=true
    if(ev.type==='join'&&!inv.reward){inv.reward=INVITE_JOIN_REWARD;inv.joinedAt=ev.at||inv.joinedAt;
     w.totalReward+=INVITE_JOIN_REWARD;credit+=INVITE_JOIN_REWARD;
     w.history.unshift({type:'join',inviteeId:ev.inviteeId,name:inv.name,amount:INVITE_JOIN_REWARD,at:ev.at||Date.now()});
-    if(typeof queueGrant==='function')queueGrant('✉️','You received 🪙 10,000,000 Coins from Invite Friend! 🎉',
+    if(typeof queueGrant==='function')queueGrant('✉️','You received 🪙 10M Coins from Invite Friend! 🎉',
      (inv.name||('ID '+(100000+Number(ev.inviteeId))))+' created a new ID from your invite · Join reward added')}
    else if(ev.type==='commission'){const played=Math.max(0,Math.floor(Number(ev.played)||0));
     const amt=Math.floor(played*INVITE_COMMISSION_PCT/100);if(amt<=0)return;
@@ -3407,7 +3408,7 @@ function showRocketLaunch(x){const tier=Math.max(1,Math.min(5,Number(x.tier)||1)
  const d=document.createElement('div');d.className='rocketOverlay lv'+tier;d.dataset.born=Date.now();
  d.innerHTML=`<div class="rocketRays"></div>${stars}<div class="rocketCoinRain">${rain}</div><div class="rocketCoinBurst">${burst}</div>
  <div class="rocketShipWrap"><div class="rocketFlame"></div><div class="rocketShip">🚀</div><div class="rocketSmoke">💨</div></div>
- <div class="rocketLaunchBanner">🚀 ROCKET Lv.${tier} ${['ORANGE','PINK','PURPLE','BLUE','GOLD'][tier-1]} LAUNCH!<div class="rocketLaunchRoom"><div class="rocketLaunchCover" ${x.roomCover?`style="background-image:url(${esc(x.roomCover)})"`:''}>${x.roomCover?'':'🎙️'}</div><span><small>🇧🇩 ${esc(x.roomName||'SH-Group')}</small><small>${x.roomDisplayId?'Room ID: '+esc(x.roomDisplayId):''}${x.threshold?' · 🎁 '+fmt(x.threshold)+' gift coins':''}</small></span></div><small>${x.preview?'Effects Preview · Coin Rain!':'🪙 First '+rocketReceiverLimit()+' claims · Highest 170,000, earlier claim gets more'}</small></div>
+ <div class="rocketLaunchBanner">🚀 ROCKET Lv.${tier} ${['ORANGE','PINK','PURPLE','BLUE','GOLD'][tier-1]} LAUNCH!<div class="rocketLaunchRoom"><div class="rocketLaunchCover" ${x.roomCover?`style="background-image:url(${esc(x.roomCover)})"`:''}>${x.roomCover?'':'🎙️'}</div><span><small>🇧🇩 ${esc(x.roomName||'SH-Group')}</small><small>${x.roomDisplayId?'Room ID: '+esc(x.roomDisplayId):''}${x.threshold?' · 🎁 '+fmt(x.threshold)+' gift coins':''}</small></span></div><small>${x.preview?'Effects Preview · Coin Rain!':'🪙 First '+rocketReceiverLimit()+' claims · Highest 170K, earlier claim gets more'}</small></div>
  ${x.preview?'':`<button class="rocketClaimBtn" onclick="claimRocket('${x.claimKey||''}')">🪙 Claim Coin Rain</button>`}`;
  document.body.appendChild(d);try{navigator.vibrate&&navigator.vibrate(160)}catch(e){}
  rocketOverlayTimer=setTimeout(()=>{d.remove();renderRocketClaimPill()},x.preview?4000:ROCKET_GO_SECONDS*1000)}
@@ -3421,7 +3422,7 @@ function rocketRoomCover(targetRoom,gv){
  if(oid!=null&&typeof avatarOf==='function'){const av=avatarOf(oid,profiles[oid]);if(av)return av}
  return ''}
 function rocketBannerHtml(tier,roomName,roomDisplay,cover,secs){
- return `<div class="rocketGoBanner" onclick="bannerGo()" title="Tap Go to enter this room"><div class="rocketGoCover" ${cover?`style="background-image:url(${esc(cover)})"`:''}>${cover?'':'🎙️'}</div><div class="rocketGoInfo"><b>🚀 Rocket Lv.${tier} Launch!</b><small class="rocketGoRoom">🇧🇩 ${esc(roomName||'SH-Group')}</small><small>${roomDisplay?'Room ID: '+esc(roomDisplay)+' · ':''}First ${rocketReceiverLimit()} claim · Highest 170,000 · <b id="rocketGoCount">${secs}s</b></small></div></div>`}
+ return `<div class="rocketGoBanner" onclick="bannerGo()" title="Tap Go to enter this room"><div class="rocketGoCover" ${cover?`style="background-image:url(${esc(cover)})"`:''}>${cover?'':'🎙️'}</div><div class="rocketGoInfo"><b>🚀 Rocket Lv.${tier} Launch!</b><small class="rocketGoRoom">🇧🇩 ${esc(roomName||'SH-Group')}</small><small>${roomDisplay?'Room ID: '+esc(roomDisplay)+' · ':''}First ${rocketReceiverLimit()} claim · Highest 170K · <b id="rocketGoCount">${secs}s</b></small></div></div>`}
 /* Room list-e na thakle ba cover na ele server theke room + cover
    ene banner-e bosiye dey, banner tokhono thakle-i. */
 async function refreshRocketBanner(rid,tier,retry){
@@ -3480,7 +3481,7 @@ function awardRocketXp(key,tier){if(!key)return 0;extra.rocketXpSeen=Array.isArr
  if(typeof renderMe==='function')renderMe();return gain}
 async function claimRocketFreeGift(){const today=typeof gameDayStamp==='function'?gameDayStamp():new Date().toDateString();
  if(extra.rocketFreeGiftDay===today)return toast('Today free gift already claimed. Come back tomorrow.');
- extra.rocketFreeGiftDay=today;saveExtra();await earn(10000);toast('🎁 Rocket free gift · 10,000 coins!');rocketPanel()}
+ extra.rocketFreeGiftDay=today;saveExtra();await earn(10000);toast('🎁 Rocket free gift · 10K coins!');rocketPanel()}
 function claimRocketFrame(){const info=rocketLevelInfo();
  if(info.level<3)return toast('Galaxy Frame needs Level 3. Launch a rocket to earn XP, you are now Lv.'+info.level);
  if(!extra.items.includes('Galaxy Frame'))extra.items.push('Galaxy Frame');extra.rocketFrameClaimed=true;saveExtra();
@@ -3507,12 +3508,12 @@ function rocketPanel(){const rid=room?room.id:null,info=rocketProgressInfo(rid),
   <div class="rpNote">Next Level ${li.level+1}: <b>${fmt(li.left)} XP</b> more needed (${fmt(li.next)} XP total to level up).<br>
   🚀 Rocket launch XP: Lv.1 +100 · Lv.2 +200 · Lv.3 +350 · Lv.4 +550 · Lv.5 +900 XP. This XP levels you up.</div></div>
  <div class="rpCards">
-  <div class="rpCard"><h4>TOP 1</h4><span class="ic">🎁</span><small>Free Gift<br>10,000 Coins</small><button ${freeDone?'disabled':''} onclick="claimRocketFreeGift()">${freeDone?'✅ Claimed':'Claim Free'}</button></div>
+  <div class="rpCard"><h4>TOP 1</h4><span class="ic">🎁</span><small>Free Gift<br>10K Coins</small><button ${freeDone?'disabled':''} onclick="claimRocketFreeGift()">${freeDone?'✅ Claimed':'Claim Free'}</button></div>
   <div class="rpCard"><h4>TOP 2</h4><span class="ic">⭐</span><small>EXP<br>${fmt(li.xp)} XP</small><button onclick="openLevel()">Level ${li.level}</button></div>
   <div class="rpCard"><h4>TOP 3</h4><span class="ic">💫</span><small>Galaxy Frame<br>Level 3 e free</small><button onclick="claimRocketFrame()">${frameOwned?'Use Frame':'Get Frame'}</button></div>
-  <div class="rpCard"><h4>IN ROOM</h4><span class="ic">🪙</span><small>Coin Rain<br>First ${rocketReceiverLimit()} · 170,000</small><button onclick="claimRocket('${claims[0]?claims[0].key:''}')" ${claims.length?'':'disabled'}>${claims.length?'Claim Coin':'No Rain Now'}</button></div>
+  <div class="rpCard"><h4>IN ROOM</h4><span class="ic">🪙</span><small>Coin Rain<br>First ${rocketReceiverLimit()} · 170K</small><button onclick="claimRocket('${claims[0]?claims[0].key:''}')" ${claims.length?'':'disabled'}>${claims.length?'Claim Coin':'No Rain Now'}</button></div>
  </div>
- <div class="rpRank"><h4>Ranking</h4><div class="top"><span>🥇 Top 1<br>170,000</span><span>🥈 Top 2<br>150,000</span><span>🥉 Top 3<br>130,000</span></div>
+ <div class="rpRank"><h4>Ranking</h4><div class="top"><span>🥇 Top 1<br>170K</span><span>🥈 Top 2<br>150K</span><span>🥉 Top 3<br>130K</span></div>
  <p class="rpNote">Only gift coins fill this rocket. Game/Lucky Bag coins do not count. The rocket flies only in this room for 9 seconds, other places get the Go banner.</p>
  <button class="alt" onclick="effectsPreview()">✨ Effects ON/OFF</button></div></div>`)}
 const rocketClaiming=new Set();
@@ -3733,14 +3734,14 @@ function chipsHtml(){return `<div class="gameChips">${chipList().map(x=>`<button
 function setBet(x){bet=x;document.querySelectorAll('.gameChips button').forEach(b=>b.classList.toggle('on',b.textContent===fmtShort(x)));document.querySelectorAll('.crashChip').forEach(b=>b.classList.toggle('on',Number(b.dataset.amt)===x));
  const tb=document.getElementById('totalBet');if(tb)tb.textContent=fmt(bet)}
 function gameHead(icon){const c=gameCfg(currentGameName);
- if(currentGame==='greedy')return `<div class="greedyTopBar"><span class="gamePill coinNow" id="gameCoins">🪙 ${fmt(me.coins)}</span><b>🐘 GreedyBaby</b><button class="infoBtn" onclick="openGreedyInfo()" title="Greedy Info / History list">ℹ️ Info</button></div>`;
- if(currentGame==='crazy')return `<div class="greedyTopBar"><span class="gamePill coinNow" id="gameCoins">🪙 ${fmt(me.coins)}</span><b>🍇 Crazy Fruit</b><button class="infoBtn" onclick="openCrazyInfo()" title="Crazy Fruit Info / History list">ℹ️ Info</button></div>`;
+ if(currentGame==='greedy')return `<div class="greedyTopBar"><span class="gamePill coinNow" id="gameCoins">🪙 ${fmtFull(me.coins)}</span><b>🐘 GreedyBaby</b><button class="infoBtn" onclick="openGreedyInfo()" title="Greedy Info / History list">ℹ️ Info</button></div>`;
+ if(currentGame==='crazy')return `<div class="greedyTopBar"><span class="gamePill coinNow" id="gameCoins">🪙 ${fmtFull(me.coins)}</span><b>🍇 Crazy Fruit</b><button class="infoBtn" onclick="openCrazyInfo()" title="Crazy Fruit Info / History list">ℹ️ Info</button></div>`;
  return `<div class="gameTitleRow"><h3>${icon||'🎮'} ${esc(currentGameName)}</h3></div>
- <div class="gameTop"><span class="gamePill coinNow" id="gameCoins">🪙 ${fmt(me.coins)}</span>
+ <div class="gameTop"><span class="gamePill coinNow" id="gameCoins">🪙 ${fmtFull(me.coins)}</span>
  <span class="gamePill">TODAY'S WIN 🪙 ${fmt(gameTodayWin(currentGame))}</span><span class="gamePill">Games Today: ${extra.gamesToday||0}</span></div>
  ${podiumHtml()}
  <p class="gameNote">Last round winner: <b>${esc(extra.prevWinner||'—')}</b>${currentGame!=='greedy'&&c.note?' · '+esc(c.note):''}</p>`}
-function gameFoot(){return `<div class="gameHistory">History: ${gameHistory.slice(-8).join(' · ')||'—'}<div class="milestones">${['🧰 5,000,000','🧰 50,000,000','🧰 250,000,000','🧰 500,000,000','🧰 2,500,000,000'].map(x=>`<span>${x}</span>`).join('')}</div></div>
+function gameFoot(){return `<div class="gameHistory">History: ${gameHistory.slice(-8).join(' · ')||'—'}<div class="milestones">${['🧰 5M','🧰 50M','🧰 250M','🧰 500M','🧰 2500M'].map(x=>`<span>${x}</span>`).join('')}</div></div>
  <button class="alt" onclick="openGamesPanel()">← Games</button>`}
 function openGamesPanel(){clearGameTimer();gameBusy=false;
  const visible=GAME_LIST.map((g,i)=>[g,i]).filter(([g])=>VISIBLE_GAMES.includes(g[1]));
@@ -3776,7 +3777,7 @@ function slotOnlineHtml(){const list=(typeof seats!=='undefined'?seats:[]).slice
 function slotCellHtml(sym){return `<div class="slotCell ${sym==='7️⃣'?'seven':''}">${sym==='7️⃣'?'7':sym}</div>`}
 function slotHtml(){const sym=['🔔','🔔','🔔','7️⃣','7️⃣','7️⃣','🍇','🍇','🍇'];
  return `<div class="slotWrap"><div class="slotLightHalo" id="slotLightHalo"></div>
- <div class="slotTopRow"><span class="slotCoin"><span class="cc">🪙</span><span id="gameCoins">${fmt(me.coins)}</span></span>
+ <div class="slotTopRow"><span class="slotCoin"><span class="cc">🪙</span><span id="gameCoins">${fmtFull(me.coins)}</span></span>
  <button class="slotIconBtn" onclick="openSlotInfo()" title="Info">i</button><span class="sp"></span>
  <button class="slotIconBtn" onclick="openSlotInfo()" title="History">🕐</button>
  <button class="slotIconBtn" id="slotSoundBtn" onclick="toggleSlotSound()" title="Sound">${extra.slotSound===false?'🔇':'🔊'}</button>
@@ -3800,15 +3801,15 @@ function slotHtml(){const sym=['🔔','🔔','🔔','7️⃣','7️⃣','7️⃣
   <button id="slotAutoBtn" class="${autoOn?'autoOn':''}" onclick="autoSlot()">${autoOn?'STOP':'AUTO'}</button>
   <button id="slotSpinBtn" class="spin" onclick="spinSlot()">SPIN</button>
  </div>
- <div class="slotMiles">${[['🧰','5,000,000'],['🧰','50,000,000'],['🧰','250,000,000'],['🧰','500,000,000'],['🧰','2,500,000,000']].map(x=>`<div><span>${x[0]}</span>${x[1]}</div>`).join('')}</div>
+ <div class="slotMiles">${[['🧰','5M'],['🧰','50M'],['🧰','250M'],['🧰','500M'],['🧰','2500M']].map(x=>`<div><span>${x[0]}</span>${x[1]}</div>`).join('')}</div>
  </div>`}
 function openSlotInfo(){openModal(`<div class="gameSheet slotPay">
  <div style="display:flex;align-items:flex-start;gap:12px"><div style="font-size:30px;line-height:1.05">●─●─●<br>●─●─●<br>●─●─●</div>
  <div style="flex:1"><h3>Classic Slot</h3><div class="lines">5 Lines · Lucky 777</div></div>
  <button class="slotIconBtn" onclick="openGame('slot','Lucky777')">✕</button></div>
  <div class="slotPayGrid">
- <div>7️⃣ 7️⃣ 7️⃣ = 200,000</div><div>🔔 🔔 🔔 = 60,000</div>
- <div>💎 💎 💎 = 20,000</div><div>🍉 🍉 🍉 = 10,000</div>
+ <div>7️⃣ 7️⃣ 7️⃣ = 200K</div><div>🔔 🔔 🔔 = 60K</div>
+ <div>💎 💎 💎 = 20K</div><div>🍉 🍉 🍉 = 10K</div>
  <div>🍇 🍇 🍇 = 6,000</div><div>🥭 🥭 🥭 = 3,000</div>
  <div>🍒 🍒 🍒 = 1,000</div><div>🍒 🍒 ANY = 600</div></div>
  <p style="line-height:1.55"><b>🏆 Win tier:</b> 6x bet or more = <b>BIG WIN</b>, 10x or more = <b>MEGA WIN</b>, 20x or more = <b>SUPER WIN</b>, 60x or more = <b>GRAND WIN</b> — the banner floats above the game and the speaker announces 'Big Win' / 'Mega Win' / 'Super Win' / 'Grand Win' and a light gradient glow shines around the whole game (turn sound 🔇 off to mute the voice too).<br>5 lines: top row, middle row, bottom row and 2 diagonals. Paytable is for 1,000 coins TOTAL BET — bigger bets win proportionally more. Multiple line hits in one spin add up.</p>
@@ -3837,8 +3838,8 @@ function chipLabel(x){return fmtShort(x)}
 function greedyChipsHtml(){return `<div class="chooseWager">Choose the amount wager → Choose food</div>
 <div class="chipScrollWrap"><button class="chipArrow left" onclick="scrollGreedyChips(-1)" title="Previous chips">◀</button><div class="chipFade left"></div>
 <div class="greedyChips" id="greedyChips" onwheel="greedyChipWheel(event)" onpointerdown="greedyChipDragStart(event)" onpointermove="greedyChipDragMove(event)" onpointerup="greedyChipDragEnd(event)" onpointercancel="greedyChipDragEnd(event)">${GREEDY_CHIPS.map((x,i)=>`<button data-chip="${x}" class="${bet===x?'on':''}" style="background:${TILE_COLORS[i%TILE_COLORS.length]}" onclick="setGreedyBet(${x})">${chipLabel(x)}</button>`).join('')}</div>
-<div class="chipFade right"></div><button class="chipArrow right" onclick="scrollGreedyChips(1)" title="More chips: 5,000,000">▶</button></div>
-<div class="chipHint">Drag left for 5,000,000</div>`}
+<div class="chipFade right"></div><button class="chipArrow right" onclick="scrollGreedyChips(1)" title="More chips: 5M">▶</button></div>
+<div class="chipHint">Drag left for 5M</div>`}
 function scrollGreedyChips(d){const e=document.getElementById('greedyChips');if(e)e.scrollBy({left:d*230,behavior:'smooth'})}
 function greedyChipWheel(ev){const e=document.getElementById('greedyChips');if(!e||e.scrollWidth<=e.clientWidth)return;if(Math.abs(ev.deltaY)>Math.abs(ev.deltaX)){ev.preventDefault();e.scrollLeft+=ev.deltaY}}
 let chipDrag=null;
@@ -3927,7 +3928,7 @@ function greedyHtml(){const info=greedyInfo(),g=greedyBets(info.round),win=greed
  <div class="lightReadout" id="lightReadout">${info.phase==='drawing'?'💡 Drawing...':'💡 Light now: —'}</div>
  ${greedyChipsHtml()}
  ${greedyHistoryHtml(info.round)}
- <div class="greedyMiles"><div class="mileTrack"><i></i></div>${[['🧰','5,000,000'],['💚','50,000,000'],['💙','250,000,000'],['❤️','500,000,000'],['💜','2,500,000,000']].map(x=>`<span><b>${x[0]}</b>${x[1]}</span>`).join('')}</div></div>`}
+ <div class="greedyMiles"><div class="mileTrack"><i></i></div>${[['🧰','5M'],['💚','50M'],['💙','250M'],['❤️','500M'],['💜','2500M']].map(x=>`<span><b>${x[0]}</b>${x[1]}</span>`).join('')}</div></div>`}
 async function placeGreedyBet(target){if(target==='fruit'||target==='pizza')return;const info=greedyInfo();
  if(info.phase!=='bet'){toast('Bet Time is over. Bet in the next round.');return}
  const amount=bet;if(!await spend(amount))return;
@@ -4012,7 +4013,7 @@ function openGreedyInfo(){clearGameTimer();const info=greedyInfo();
    <div class="rline">👑 Top winners:<br>${tops}</div></div>`)}
  openModal(`<div class="gameSheet greedyBg"><div class="gameTitleRow"><h3>ℹ️ Greedy Info</h3><button class="infoBtn" onclick="openGame(currentGame,currentGameName)">← Greedy</button></div>
  <p class="gameNote"><b>Round:</b> Bet Time 30s → Drawing 5s → Show 10s, round after round.<br>
- <b>Chips:</b> 10,000 · 50,000 · 100,000 · 500,000 · 1,000,000 · 5,000,000 — drag the chip row left for 5,000,000. Select a chip, then touch a food circle to bet.</p>
+ <b>Chips:</b> 10K · 50K · 100K · 500K · 1M · 5M — drag the chip row left for 5M. Select a chip, then touch a food circle to bet.</p>
  <div class="paytable">${FOODS.map((f,i)=>`<div>${foodIcon(i)} ${f[1]} = <b>x${f[2]}</b></div>`).join('')}
  <div>${foodIcon(0)} Fruit = <b>Apple/Lemon/Strawberry/Mango all hit x5 — indicator only, no side bet</b></div><div>${foodIcon(6)} Pizza = <b>Fish/Burger/Pizza/Chicken all hit — indicator only, no side bet</b></div></div>
  <h4 style="text-align:center;color:#ffe082;margin:12px 0 7px">📜 Full History — winner, my bet, and win or loss for each round</h4>
@@ -4058,7 +4059,7 @@ function crazyPlayersHtml(g){const players=crazyOnlinePlayers(),myTotal=crazyBet
   const sub=isMe?('You · 🪙 '+fmt(myTotal)):(pl.seatNo===0?'Host · Online':'Online');
   return `<div class="gPlayer ${isMe?'me':''}"><span class="gOnlineDot"></span>${avatarHtml(name,avatarOf(pl.id,p),42)}<span class="gName">${svipName(name,pl.id)}</span><span class="gSub">${sub}</span></div>`}).join('');
  return `<div class="greedyPlayers" id="crazyPlayers"><div class="greedyPlayersHead"><b>🟢 Online Players (${players.length})</b><span class="greedyMyBet">My Bet 🪙 ${fmt(myTotal)}</span></div><div class="greedyPlayerRow">${cards||'<div class="gPlayer"><span class="gName">Online</span></div>'}</div></div>`}
-let crazyPlayersSig='',crazyProfileFetchAt=0;function crazyPlayersSigNow(g){return crazyOnlinePlayers().map(pl=>{const p=profiles[pl.id];return pl.id+':'+((p&&p.name)||'')+':'+(avatarOf(pl.id,p)?1:0)}).join('|')+'#'+crazyBetTotal(g)}function updateCrazyBetUi(target,g){const tile=document.querySelector('#crazyBoard #gtile'+target);if(tile){tile.classList.add('hasBet');let lb=tile.querySelector('.betLabel');if(!lb){lb=document.createElement('em');lb.className='betLabel';tile.prepend(lb)}lb.textContent='🪙 '+fmt(g.bets[target]||0)}const total=crazyBetTotal(g),mb=document.querySelector('.cfMyBet');if(mb)mb.textContent='My Bet 🪙 '+fmt(total);const coins=document.getElementById('gameCoins');if(coins)coins.textContent=fmt(me.coins);crazyPlayersSig=crazyPlayersSigNow(g)}
+let crazyPlayersSig='',crazyProfileFetchAt=0;function crazyPlayersSigNow(g){return crazyOnlinePlayers().map(pl=>{const p=profiles[pl.id];return pl.id+':'+((p&&p.name)||'')+':'+(avatarOf(pl.id,p)?1:0)}).join('|')+'#'+crazyBetTotal(g)}function updateCrazyBetUi(target,g){const tile=document.querySelector('#crazyBoard #gtile'+target);if(tile){tile.classList.add('hasBet');let lb=tile.querySelector('.betLabel');if(!lb){lb=document.createElement('em');lb.className='betLabel';tile.prepend(lb)}lb.textContent='🪙 '+fmt(g.bets[target]||0)}const total=crazyBetTotal(g),mb=document.querySelector('.cfMyBet');if(mb)mb.textContent='My Bet 🪙 '+fmt(total);const coins=document.getElementById('gameCoins');if(coins)coins.textContent=fmtFull(me.coins);crazyPlayersSig=crazyPlayersSigNow(g)}
 function refreshCrazyPlayers(){const box=document.getElementById('crazyPlayers');if(!box)return;
  const info=crazyInfo(),g=crazyBets(info.round);
  const sig=crazyPlayersSigNow(g);
@@ -4126,7 +4127,7 @@ function crazyHtml(){const info=crazyInfo(),g=crazyBets(info.round),win=crazyWin
   <p>${prize>0?'🪙 +'+fmt(prize):total>0?'Bet 🪙 '+fmt(total):'Bet in the next round'}</p>
   ${topHtml}</div>`}
  crazyPlayersSig='';return `<div class="cfWrap">
- <div class="cfTop"><span class="cfCoin"><span class="cc">🪙</span><span id="gameCoins">${fmt(me.coins)}</span><button onclick="openWallet()" title="Coins">+</button></span>
+ <div class="cfTop"><span class="cfCoin"><span class="cc">🪙</span><span id="gameCoins">${fmtFull(me.coins)}</span><button onclick="openWallet()" title="Coins">+</button></span>
  <button class="cfIconBtn" onclick="openCrazyInfo()" title="Info">i</button><span class="sp"></span>
  <button class="cfIconBtn" onclick="openCrazyInfo()" title="History">🕐</button>
  <button class="cfIconBtn" id="cfSoundBtn" onclick="toggleCrazySound()" title="Sound">${extra.crazySound===false?'🔇':'🔊'}</button>
@@ -4146,7 +4147,7 @@ function crazyHtml(){const info=crazyInfo(),g=crazyBets(info.round),win=crazyWin
   </div>
   <div class="cfToday"><label>TODAY'S WIN</label><div class="cfTodayBox">${fmt(gameTodayWin('crazy'))}</div></div>
   ${crazyChipsHtml(g)}
-  <div class="cfChest">${[['🧰','1,000,000'],['🧰','10,000,000'],['🧰','50,000,000'],['🧰','100,000,000'],['🧰','500,000,000']].map(x=>`<span><b>${x[0]}</b>${x[1]}</span>`).join('')}</div>
+  <div class="cfChest">${[['🧰','1M'],['🧰','10M'],['🧰','50M'],['🧰','100M'],['🧰','500M']].map(x=>`<span><b>${x[0]}</b>${x[1]}</span>`).join('')}</div>
   ${crazyHistoryHtml(info.round)}
  </div></div>`}
 async function placeCrazyBet(target){if(target==='fruit'||target==='outside')return;const info=crazyInfo();
@@ -4233,7 +4234,7 @@ function openCrazyInfo(){clearGameTimer();const info=crazyInfo();
    <div class="rline">👑 Top winners:<br>${tops}</div></div>`)}
  openModal(`<div class="gameSheet greedyBg crazyBg"><div class="gameTitleRow"><h3>ℹ️ Crazy Fruit Info</h3><button class="infoBtn" onclick="openGame(currentGame,currentGameName)">← Crazy Fruit</button></div>
  <p class="gameNote"><b>Round:</b> Bet Time 30s → Drawing 5s → Show 10s, round after round.<br>
- <b>Chips:</b> 100 · 1,000 · 5,000 · 10,000 · 50,000 · 100,000 · 500,000 · 1,000,000 · 5,000,000 — drag the chip row left for more. Select Amount -&gt; Choose Fruit: touch a fruit tile to bet.</p>
+ <b>Chips:</b> 100 · 1,000 · 5,000 · 10K · 50K · 100K · 500K · 1M · 5M — drag the chip row left for more. Select Amount -&gt; Choose Fruit: touch a fruit tile to bet.</p>
  <div class="paytable">${FRUITS.map((f,i)=>`<div>${FRUITS[i][0]} ${f[1]} = <b>x${f[2]}</b></div>`).join('')}
  <div>✨ Lucky = <b>Orange/Lemon/Grapes/Cherry all hit x5 — indicator only, no side bet</b></div><div>🌈 Super Lucky = <b>Strawberry/Mango/Watermelon/Apple all hit own multiplier — indicator only, no side bet</b></div></div>
  <h4 style="text-align:center;color:#ffe082;margin:12px 0 7px">📜 Full History — winner, my bet, and win or loss for each round</h4>
@@ -4341,12 +4342,12 @@ function openGame(kind,name){clearGameTimer();currentGame=kind;currentGameName=n
  else if(kind==='wheel'){cls='wheelGameBg';icon='🎡';body=`${chipsHtml()}<div class="gameStage"><div class="spinWheel" id="giftWheel" style="transform:rotate(${wheelRot}deg)">🎁</div></div><div class="resultBanner" id="resultBanner"></div><button class="gold" onclick="playGiftWheel()">🎡 Spin Wheel</button>`}
  else{const icons={gems:'💎',cards:'🃏',fish:'🐠'};icon=icons[kind]||'🎮';
   body=`${chipsHtml()}<div class="gameStage"><div class="stageBig" id="genBox">${icon}</div><p class="gameNote">${esc(name)} · Win 2x-10x your bet</p></div><div class="resultBanner" id="resultBanner"></div><button class="gold" onclick="playGeneric()">▶ Play · 🪙 ${fmt(bet)}</button>`}
- openModal(`<div class="gameSheet ${cls}" id="gameSheet">${kind==='crash'||kind==='slot'||kind==='crazy'?'':kind==='ludo'?'<h3>🎲 Ludo</h3><div class="gameTop"><span class="gamePill coinNow" id="gameCoins">🪙 '+fmt(me.coins)+'</span><span class="gamePill">TODAY\'S WIN 🪙 '+fmt(gameTodayWin('ludo'))+'</span><span class="gamePill">4 Players</span></div>':gameHead(icon)}${body}${kind==='greedy'||kind==='crazy'||kind==='ludo'||kind==='crash'||kind==='slot'?'':gameFoot()}</div>`);
+ openModal(`<div class="gameSheet ${cls}" id="gameSheet">${kind==='crash'||kind==='slot'||kind==='crazy'?'':kind==='ludo'?'<h3>🎲 Ludo</h3><div class="gameTop"><span class="gamePill coinNow" id="gameCoins">🪙 '+fmtFull(me.coins)+'</span><span class="gamePill">TODAY\'S WIN 🪙 '+fmt(gameTodayWin('ludo'))+'</span><span class="gamePill">4 Players</span></div>':gameHead(icon)}${body}${kind==='greedy'||kind==='crazy'||kind==='ludo'||kind==='crash'||kind==='slot'?'':gameFoot()}</div>`);
  if(kind==='greedy')startGreedyClock();else if(kind==='crazy')startCrazyClock();else if(kind==='crash')startCrashClock();else if(kind==='fruit')startRoundClock();else if(kind==='ludo'){const st=loadLudo();if(st.turn!==0&&st.winner<0)scheduleLudoAI(700)}}
 function floatCoin(amount,plus){const s=document.getElementById('gameSheet');if(!s)return;
  const e=document.createElement('div');e.className='floatCoin '+(plus?'plus':'minus');
  e.textContent=(plus?'+':'−')+'🪙 '+fmt(amount);s.appendChild(e);setTimeout(()=>e.remove(),1250);
- const c=document.getElementById('gameCoins');if(c){c.textContent='🪙 '+fmt(me.coins);c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),220)}}
+ const c=document.getElementById('gameCoins');if(c){c.textContent='🪙 '+fmtFull(me.coins);c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),220)}}
 async function gameSpend(){if(gameBusy)return false;const amount=bet;
  if(!await spend(amount))return false;gameBusy=true;ensureGameWinDay();extra.gamesToday=(extra.gamesToday||0)+1;saveExtra();
  recordGamePlay(amount,currentGameName||currentGame);
@@ -4471,7 +4472,7 @@ async function spinSlot(){if(gameBusy)return false;const spinBet=bet;
   if(tier.key==='grand')setTimeout(()=>slotBeep(2090),360)}
  if(w)w.textContent=fmt(prize);
  const tw=document.getElementById('slotTodayWin');if(tw)tw.textContent=fmt(gameTodayWin('slot'));
- const gc=document.getElementById('gameCoins');if(gc)gc.textContent=fmt(me.coins);
+ const gc=document.getElementById('gameCoins');if(gc)gc.textContent=fmtFull(me.coins);
  if(rb)rb.textContent='';
  ['slotSpinBtn','slotBetMinus','slotBetPlus'].forEach(id=>{const b=document.getElementById(id);if(b)b.disabled=false});
  return true}
@@ -4527,7 +4528,7 @@ function crashHtml(){const st=ensureCrashState();
   <button onclick="closeModal()" title="Close">✕</button>
  </div>
  <div class="crashTop">
-  <span class="crashCoin"><span class="cc">🪙</span><span id="gameCoins">${fmt(me.coins)}</span></span>
+  <span class="crashCoin"><span class="cc">🪙</span><span id="gameCoins">${fmtFull(me.coins)}</span></span>
   <button class="crashPlus" onclick="openWallet('coins')" title="Recharge">+</button>
   <button class="crashInfoBtn" onclick="openCrashInfo()" title="Info">i</button>
   <div class="crashHist" id="crashHist">${crashHistHtml()}</div>
@@ -4562,7 +4563,7 @@ function crashHtml(){const st=ensureCrashState();
  </div>
  </div>`}
 function renderCrash(){const st=crashState;if(!st||!document.getElementById('crashBody'))return;
- const coins=document.getElementById('gameCoins');if(coins)coins.textContent=fmt(me.coins);
+ const coins=document.getElementById('gameCoins');if(coins)coins.textContent=fmtFull(me.coins);
  const ctw=document.getElementById('crashTodayWin');if(ctw)ctw.textContent=fmt(gameTodayWin('crash'));
  const hist=document.getElementById('crashHist');if(hist)hist.innerHTML=crashHistHtml();
  const round=document.getElementById('crashRound');if(round)round.textContent='Round:'+st.round;
@@ -4868,7 +4869,7 @@ function openInvite(skipPoll){const w=inviteWallet();const inviterId=myInviterId
  const list=Object.values(w.invitees).sort((a,b)=>(b.commission||0)-(a.commission||0));
  openModal(`<div class="event" style="background:linear-gradient(135deg,#7c3aed,#db2777,#f59e0b);color:#fff">
  <h3 style="color:#fff">✉️ Invite Friends</h3>
- <p style="font-size:17px">🎁 When a new friend joins, you get <b>🪙 10,000,000 Coins</b> reward</p>
+ <p style="font-size:17px">🎁 When a new friend joins, you get <b>🪙 10M Coins</b> reward</p>
  <p>🎮 Your friend plays games, you get <b>10% commission</b> on every game!</p></div>
  <p><b>Your ID: ${100000+Number(me.id)}</b></p>
  <div class="menurow" style="word-break:break-all">🔗 ${esc(inviteLink())}</div>
@@ -4880,11 +4881,11 @@ function openInvite(skipPoll){const w=inviteWallet();const inviterId=myInviterId
   <div class="tile" style="flex:1"><span>💸</span><b>🪙 ${fmt(w.totalCommission)}</b><br><small>Commission</small></div>
   <div class="tile" style="flex:1"><span>🎮</span><b>🪙 ${fmt(w.totalPlayed)}</b><br><small>Friend Played</small></div></div>
  <h4>👥 My Invited Friends</h4>
- ${list.length?list.map(x=>`<div class="listrow" onclick="openUserProfile(${Number(x.id)})">${avatarHtml(x.name||'Friend','',44)}<div class="grow"><b>${svipName(x.name||'SH User',x.id)}</b>${svipBadge(x.id)}<div class="muted">ID ${100000+Number(x.id)} · Played 🪙 ${fmt(x.played||0)}</div></div><b>🪙 +${fmt((x.reward||0)+(x.commission||0))}</b></div>`).join(''):'<p class="muted">No one has joined with your invite yet. Send the link to a friend — when they create a new ID, you get 10,000,000.</p>'}
+ ${list.length?list.map(x=>`<div class="listrow" onclick="openUserProfile(${Number(x.id)})">${avatarHtml(x.name||'Friend','',44)}<div class="grow"><b>${svipName(x.name||'SH User',x.id)}</b>${svipBadge(x.id)}<div class="muted">ID ${100000+Number(x.id)} · Played 🪙 ${fmt(x.played||0)}</div></div><b>🪙 +${fmt((x.reward||0)+(x.commission||0))}</b></div>`).join(''):'<p class="muted">No one has joined with your invite yet. Send the link to a friend — when they create a new ID, you get 10M.</p>'}
  <h4>🧾 Reward History</h4>
  ${w.history.length?w.history.slice(0,10).map(h=>`<div class="menurow">${h.type==='join'?'🎁':'💸'} ${esc(h.name||('ID '+(100000+Number(h.inviteeId))))} ${h.type==='join'?'joined':'· '+esc(h.game||'Game')+' played 🪙 '+fmt(h.played||0)}<em>🪙 +${fmt(h.amount)}</em></div>`).join(''):'<p class="muted">No reward history yet.</p>'}
  ${inviterId!=null?`<p class="muted">✅ Invited by: <b>ID ${100000+Number(inviterId)}</b> · They get 10% commission when you play games.</p>`
- :`<h4>🆕 If your ID is new</h4><p class="muted">If someone invited you, enter their ID here (within 7 days of ID creation, one time only). They will get the 10,000,000 reward.</p>
+ :`<h4>🆕 If your ID is new</h4><p class="muted">If someone invited you, enter their ID here (within 7 days of ID creation, one time only). They will get the 10M reward.</p>
  <div class="row"><input id="inviteBindId" inputmode="numeric" placeholder="Inviter's ID, e.g. 100003" style="flex:1">
  <button onclick="inviteBindManual()">Bosao</button></div>`}
  <p class="muted">Rules: you cannot invite yourself · invite works only for new IDs, not old IDs · reward/commission is added to Wallet automatically while the app is open, or next time you open it.</p>`);
@@ -4988,7 +4989,7 @@ function famMineHtml(f){const mem=famSortedMembers(f);const wk=famWeekKey();
    <div class="wk">Mot support 🪙 ${fmt(famSupportTotal(f))}</div></div>
   <div class="famBonusBox"><small>Total Bonus</small><b>🪙 ${fmt(bonus)}</b>
    ${isLeader?`<button class="famSmallBtn" style="background:#fff;color:#e65100;margin-top:6px!important" onclick="famClaimBonus()">${claimed?'Claimed ✓':'Claim'}</button>`:''}</div></div>
-  <div class="famBtnRow"><button onclick="famSupport()">❤️ Support · 🪙 10,000</button><button class="alt" onclick="famInvite()">✉️ Invite</button></div>
+  <div class="famBtnRow"><button onclick="famSupport()">❤️ Support · 🪙 10K</button><button class="alt" onclick="famInvite()">✉️ Invite</button></div>
   <p class="muted" style="font-size:12.5px">Support raises the family level. The Leader can claim 1% of the week's support as bonus.</p></div>
  <div class="famSec"><div class="famBtnRow"><button class="alt" onclick="openFamily('home')">🔍 Onno Family</button>
   <button class="alt" style="color:#d32f2f" onclick="leaveFamily(this)">🚪 Leave Family</button></div></div>`}
@@ -5116,7 +5117,7 @@ async function saveFamilyEdit(){const mf=myFamily();if(!mf)return;
 async function famSupport(){const mf=myFamily();if(!mf)return;
  if(!await spend(10000))return;
  await publishFamilyEvent({type:'support',famId:mf.id,sid:'S'+me.id+'-'+Date.now(),userId:me.id,userName:me.name,coins:10000,week:famWeekKey(),at:Date.now()});
- toast('❤️ Family support diyecho 🪙 10,000');openFamily('mine',true)}
+ toast('❤️ Family support diyecho 🪙 10K');openFamily('mine',true)}
 async function famClaimBonus(){const mf=myFamily();if(!mf||String(mf.leaderId)!==String(me.id))return;
  const wk=famWeekKey();const bonus=Math.floor(famWeekSupport(mf)*0.01);
  if(mf.bonusClaimed&&mf.bonusClaimed[wk])return toast('This week bonus already claimed');
@@ -5137,7 +5138,7 @@ async function openFamilyRanking(){syncFamily(false);
 function openCP(){openModal(`<div class="event"><h3>💞 CP / Friend</h3><p>CP Lv1-15 · Ring Gallery · Room Emoji · Profile · Broadcast · Frame & Theme</p></div>
  <p>${extra.cp?'CP: <b>'+esc(extra.cp)+'</b>':'No CP yet.'}</p>
  <input id="cpId" placeholder="Friend ID / Name">
- <button onclick="bindCP()">CP Request / Bind (600,000 coins)</button>
+ <button onclick="bindCP()">CP Request / Bind (600K coins)</button>
  <p class="muted">Friend 0/9 invite · Privileges increase with level.</p>`)}
 async function bindCP(){const v=document.getElementById('cpId').value.trim();if(!v)return toast('Enter Friend ID');
  if(extra.cp!==v&&!await spend(600000))return;extra.cp=v;saveExtra();openCP();toast('CP bound 💞')}
@@ -5804,7 +5805,7 @@ setInterval(()=>{if(document.hidden)return;const ev=eventList().filter(e=>e.live
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},4000);
-const SH_BUILD='2026-12-20-coin-full-number-no-m';
+const SH_BUILD='2026-12-20-top-balance-full-rest-m';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
