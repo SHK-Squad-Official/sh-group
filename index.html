@@ -2,6 +2,14 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SH-Group Voice Chat Rooms</title>
+<meta name="theme-color" content="#00b8a9">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SH-Group">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(180deg,#b8f7e3,#eafff6 260px,#f7fffc);color:#123;padding-bottom:78px}
@@ -1728,7 +1736,19 @@ html:has(#roomView[style*="display: block"]),body:has(#roomView[style*="display:
 @media(max-height:760px){.cfTile .cfFruit{font-size:clamp(31px,9.5vw,43px)}.cfTile small{font-size:14.5px}.cfCount b{font-size:clamp(34px,10.5vw,47px)}.cfTitle{font-size:clamp(25px,7.6vw,32px)}.cfTrophy .cup{font-size:28px}.cfDrop .dropIcon{font-size:26px}.cfChip{flex-basis:50px;width:50px;height:50px;font-size:13.5px}.cfChest span b{font-size:25px}.cfResult .cfResultIcons span{font-size:20px}.cfTop{margin-bottom:5px}.cfHead{padding-bottom:5px;margin-bottom:7px}.cfToday{margin-top:7px}.cfToday .cfTodayBox{font-size:16px;padding:3px 10px}}
 @media(max-height:640px){.cfTile .cfFruit{font-size:clamp(26px,8.5vw,36px)}.cfCount b{font-size:32px}.cfChip{flex-basis:44px;width:44px;height:44px;font-size:12px}.cfChest{padding:6px 10px 5px}.cfChest span b{font-size:21px}.cfChest span{font-size:11.5px}.cfResult{padding:7px 9px 5px}.cfResult .cfResultIcons span{font-size:17px}.cfIconBtn{width:33px;height:33px;flex-basis:33px;font-size:15px}.cfSelect{font-size:12.5px;margin-top:4px}}
 
+
+/* Website top Install App bar (browser only, APK/standalone-e lukano) */
+#installBar{display:none;position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);z-index:65;width:min(94vw,520px);align-items:center;gap:10px;padding:9px 10px;border-radius:18px;color:#fff;background:linear-gradient(120deg,#00a67e,#00b8d9 55%,#7b2ff7);box-shadow:0 12px 32px #0007;border:1px solid #ffffff66;animation:pop .25s}
+#installBar.show{display:flex}
+#installBar .ibLogo{width:44px;height:44px;flex:0 0 44px;border-radius:13px;object-fit:cover;border:2px solid #ffd76a;background:#063}
+#installBar .ibText{flex:1;min-width:0;line-height:1.2}
+#installBar .ibText b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#installBar .ibText small{font-size:11.5px;opacity:.92}
+#installBar .ibBtn{width:auto;margin:0;padding:11px 18px;border-radius:99px;background:linear-gradient(135deg,#ffb300,#ff7a00);color:#fff;font-size:15px;font-weight:1000;box-shadow:0 5px 16px #0005;white-space:nowrap}
+#installBar .ibClose{width:30px;height:30px;flex:0 0 30px;margin:0;padding:0;border-radius:50%;background:#ffffff2e;color:#fff;font-size:16px;line-height:1}
 </style></head><body class="login-mode page-home">
+<div id="installBar" role="banner" aria-label="Install SH-Group app"><img class="ibLogo" src="icon-192.png" alt="SH"><div class="ibText"><b>SH-Group App</b><small id="installSub">Phone-e install kore nao · Free</small></div><button class="ibBtn" id="installBtn" onclick="installApp()">📲 Install</button><button class="ibClose" onclick="dismissInstallBar()" aria-label="Close">×</button></div>
+
 <button id="rocketClaimPill" onclick="claimRocket()"></button><div id="globalBanner"><div style="flex:1;min-width:0" id="bannerText"></div><button class="rocketGoBtn" onclick="bannerGo()">Go</button><button onclick="hideBanner()">×</button></div>
 <div id="grantBanner"><div class="gIcon" id="grantIcon">🎁</div><div style="flex:1" id="grantText"></div><button onclick="hideGrantBanner()">OK</button></div>
 <div id="toast"></div>
@@ -5349,7 +5369,7 @@ setInterval(()=>{const ev=eventList().filter(e=>e.live!==false);if(!ev.length)re
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},4000);
-const SH_BUILD='2026-12-20-invite-friend-10m-commission';
+const SH_BUILD='2026-12-20-website-install-app';
 try{const _qs=new URLSearchParams(location.search);
  if(!_qs.has('code')&&!location.hash.includes('access_token')){
   // GitHub Pages 10 minute cache rakhe: app bondho kore khulleo purono
@@ -5649,4 +5669,54 @@ try{
  page.addEventListener('dragstart',function(e){e.preventDefault()});
  window.__shHomeSwipe={currentTab:currentTab,targetFor:targetFor};
 })();
+
+// ===== Website Install App (top bar) — voice code-e hat pore ni =====
+let deferredInstallPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;updateInstallBar()});
+window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null;try{localStorage.setItem('shg_app_installed','1')}catch(e){}updateInstallBar()});
+function installBarEligible(){
+ try{
+  if(sessionStorage.getItem('shg_install_dismissed'))return false;
+  if(localStorage.getItem('shg_app_installed'))return false;
+ }catch(e){}
+ const ua=navigator.userAgent||'';
+ if(/;\s*wv\)/.test(ua))return false; // APK WebView-er vitore dekhabe na
+ if(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)return false;
+ if(navigator.standalone)return false; // iOS home-screen app
+ const rv=document.getElementById('roomView');
+ if(rv&&rv.style.display==='block')return false; // room-er vitore na, sudhu website/home-e
+ return true;
+}
+function updateInstallBar(){
+ const bar=document.getElementById('installBar');if(!bar)return;
+ const sub=document.getElementById('installSub'),btn=document.getElementById('installBtn');
+ const ua=navigator.userAgent||'',isIOS=/iPhone|iPad|iPod/.test(ua),isAndroid=/Android/.test(ua);
+ if(sub)sub.textContent=isIOS?'Share → Add to Home Screen':(isAndroid?'Android app · 30 MB · Free':'Phone-e install kore nao · Free');
+ if(btn)btn.textContent=isIOS?'📲 Install':'⬇️ Install';
+ bar.classList.toggle('show',installBarEligible());
+}
+function dismissInstallBar(){try{sessionStorage.setItem('shg_install_dismissed','1')}catch(e){}updateInstallBar()}
+async function installApp(){
+ const ua=navigator.userAgent||'',isIOS=/iPhone|iPad|iPod/.test(ua),isAndroid=/Android/.test(ua);
+ if(isAndroid){
+  // Asol Android app (APK) website thekei download hobe
+  const a=document.createElement('a');
+  a.href=new URL('SH-Group-Client.apk',location.href).href;
+  a.download='SH-Group-Client.apk';
+  document.body.appendChild(a);a.click();a.remove();
+  toast('⬇️ App download hocche — download sesh hole file-e tap kore Install koro. "Install unknown apps" chaile Allow dio.');
+  return;
+ }
+ if(deferredInstallPrompt){
+  deferredInstallPrompt.prompt();
+  try{const r=await deferredInstallPrompt.userChoice;if(r&&r.outcome==='accepted'){try{localStorage.setItem('shg_app_installed','1')}catch(e){}}}catch(e){}
+  deferredInstallPrompt=null;updateInstallBar();return;
+ }
+ if(isIOS){toast('📲 iPhone-e: niche Share (⬆️) button-e tap koro → "Add to Home Screen" → Add. Taholei SH-Group app phone-e bosbe.');return}
+ toast('📲 Phone-er browser-e ei website khule uporer Install button-e tap korlei app install hobe (Android-e APK download hobe).');
+}
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!/;\s*wv\)/.test(navigator.userAgent||'')){
+ window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
+}
+updateInstallBar();setInterval(updateInstallBar,1500);
 </script></body></html>
