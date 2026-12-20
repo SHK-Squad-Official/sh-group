@@ -759,6 +759,20 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 @media(max-height:700px){.greedyWheel{width:min(100%,258px,35dvh)}.gPlayer{flex-basis:44px;width:44px}.gPlayer .avatar{width:30px!important;height:30px!important}.greedyChips button{flex-basis:42px;width:42px;height:42px}.greedyHistory .foodImg{width:23px;height:23px}.greedyMiles span b{font-size:16px}.catIcon .foodImg{width:30px;height:30px}}
 
 
+/* Crazy Fruit: teal/gold fruit machine, Greedy-r same compact system */
+.gameSheet.greedyBg.crazyBg{background:radial-gradient(circle at 50% 28%,#ffd76a55,transparent 42%),radial-gradient(circle at 12% 8%,#69f0ae44,transparent 26%),linear-gradient(175deg,#003d33,#00695c 46%,#004d40 78%,#00251f);border-color:#ffd76a}
+.crazyBg .greedyWheel:before{background:repeating-conic-gradient(from -2deg,#8d5a2b 0 3deg,transparent 3deg 45deg),radial-gradient(circle,#00897b 0 34%,#00695c 35% 72%,#004d40 73%);border-color:#ffd76a55}
+.crazyBg .greedyCenter{background:linear-gradient(180deg,#26a69a 0,#00897b 52%,#e53935 53%,#b71c1c);border-color:#ffd76a}
+.crazyBg .greedyPlayers{background:linear-gradient(180deg,#004d40e8,#00332be8);border-color:#ffd76a88}
+.crazyBg .todayWin{background:#00332bcc;border-color:#ffd76a88}
+.crazyBg .chooseWager,.crazyBg .chipScrollWrap,.crazyBg .greedyHistory,.crazyBg .greedyMiles{background:#063f35;border-color:#ffd76a66}
+.crazyBg .youWin{background:radial-gradient(circle at 50% 42%,#fff59d99,transparent 34%),repeating-conic-gradient(from 0deg,#ffd60055 0 7deg,transparent 7deg 16deg),linear-gradient(180deg,#00897be8,#00332bf2)}
+.crazyBg .greedyInfoRow{background:linear-gradient(160deg,#00695c,#00332b);border-color:#ffd76a66}
+.crazyBg .foodCard>span{font-size:clamp(32px,9.5vw,44px);line-height:1;transform:translateY(-7px);filter:drop-shadow(0 4px 4px #0006)}
+.crazyBg .greedyHistory span{font-size:19px}
+.crazyBg .catBet .catIcon{font-size:32px}
+@media(max-height:700px){.crazyBg .foodCard>span{font-size:clamp(27px,8vw,36px)}.crazyBg .greedyHistory span{font-size:16px}}
+
 .storeGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.storeCard{border-radius:20px;padding:10px;background:#fff;box-shadow:0 8px 24px #0002;text-align:center;overflow:hidden}.storePreview{height:112px;border-radius:16px;display:grid;place-items:center;font-size:58px;position:relative;overflow:hidden;color:#fff;text-shadow:0 4px 14px #0008}.storePreview:before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,#fff8,transparent,#fff5,transparent);animation:storeSpin 5s linear infinite}.storePreview span{position:relative;animation:storeFloat 2s ease-in-out infinite}.storeCard button{margin:6px 0 0;padding:10px}.storeCard .alt{background:#eef6ff;color:#075985}
 @keyframes storeSpin{to{transform:rotate(360deg)}}@keyframes storeFloat{50%{transform:translateY(-9px) scale(1.08) rotate(-3deg)}}
 .framePreview{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#dbeafe);font-size:38px;position:relative;z-index:1;box-shadow:0 0 0 7px #ffd700,0 0 28px #ffd700}
@@ -1232,10 +1246,11 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 #roomView[data-theme="blue"]:before{background:radial-gradient(ellipse 58% 40% at 50% -5%,#e0f7ffcc,transparent 68%),radial-gradient(ellipse 44% 36% at 12% 18%,#38bdf888,transparent 70%),radial-gradient(ellipse 44% 36% at 88% 18%,#2563eb88,transparent 70%),repeating-linear-gradient(96deg,transparent 0 42px,#7dd3fc1c 52px,transparent 70px),linear-gradient(180deg,#020617,#0c2d57 34%,#0369a1 58%,#082f49 82%,#020617);background-size:190% 190%}
 #roomView[data-theme="pink"]:before{background:radial-gradient(ellipse 58% 40% at 50% -5%,#fff1f2dd,transparent 68%),radial-gradient(ellipse 44% 36% at 12% 18%,#f9a8d488,transparent 70%),radial-gradient(ellipse 44% 36% at 88% 18%,#ec489988,transparent 70%),repeating-linear-gradient(96deg,transparent 0 42px,#fbcfe81c 52px,transparent 70px),linear-gradient(180deg,#500f2d,#831843 34%,#be185d 58%,#500f2d 82%,#2b0718);background-size:190% 190%}
 #roomView[data-theme="custom"]:before{opacity:.34;background:radial-gradient(ellipse 60% 42% at 50% -5%,#ffffff88,transparent 68%),linear-gradient(115deg,transparent 25%,#ffffff2e 48%,transparent 68%);background-size:220% 220%}
-#roomView[data-mic-skin="golden"] .seat.occupied .avatar{border:3px solid #ffd76a;box-shadow:0 0 0 4px #f59e0b55,0 0 24px #f59e0baa}
-#roomView[data-mic-skin="diamond"] .seat.occupied .avatar{border:3px solid #a5f3fc;box-shadow:0 0 0 4px #22d3ee55,0 0 24px #22d3eeaa}
-#roomView[data-mic-skin="neon"] .seat.occupied .avatar{border:3px solid #e879f9;box-shadow:0 0 0 4px #7c3aed66,0 0 24px #ec4899aa}
-#roomView[data-mic-skin="rose"] .seat.occupied .avatar{border:3px solid #fda4af;box-shadow:0 0 0 4px #ec489955,0 0 24px #f472b6aa}
+.seat.occupied.mic-skin-golden .avatar{border:3px solid #ffd76a;box-shadow:0 0 0 4px #f59e0b55,0 0 24px #f59e0baa}
+.seat.occupied.mic-skin-diamond .avatar{border:3px solid #a5f3fc;box-shadow:0 0 0 4px #22d3ee55,0 0 24px #22d3eeaa}
+.seat.occupied.mic-skin-neon .avatar{border:3px solid #e879f9;box-shadow:0 0 0 4px #7c3aed66,0 0 24px #ec4899aa}
+.seat.occupied.mic-skin-rose .avatar{border:3px solid #fda4af;box-shadow:0 0 0 4px #ec489955,0 0 24px #f472b6aa}
+.seat:not(.free-fire-mic-skin) .seatfire,.seat.no-mic-skin .firemicimg{display:none!important}
 #roomView[data-list-border="golden"] .welcomebox,#roomView[data-list-border="golden"] .announcebox,#roomView[data-list-border="golden"] #chat .msg{border:1.5px solid #ffd76a88;box-shadow:0 0 16px #f59e0b33}
 #roomView[data-list-border="blue"] .welcomebox,#roomView[data-list-border="blue"] .announcebox,#roomView[data-list-border="blue"] #chat .msg{border:1.5px solid #38bdf899;box-shadow:0 0 16px #38bdf833}
 #roomView[data-list-border="pink"] .welcomebox,#roomView[data-list-border="pink"] .announcebox,#roomView[data-list-border="pink"] #chat .msg{border:1.5px solid #f472b699;box-shadow:0 0 16px #ec489933}
@@ -1333,6 +1348,25 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 @keyframes rocketClaimPulse{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.05)}}
 #rocketClaimPill{display:none;position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10055;width:max-content;max-width:92vw;min-height:50px;padding:11px 20px;border:3px solid #fff;border-radius:999px;background:linear-gradient(90deg,#ff7a00,#f107a3,#f5b301);color:#fff;font-size:16px;font-weight:1000;text-shadow:0 2px 5px #0008;box-shadow:0 10px 26px #000a;cursor:pointer;touch-action:manipulation}
 @media(prefers-reduced-motion:reduce){.rocketOverlay .rocketRays,.rocketOverlay .rocketStar{animation:none}.rocketClaimBtn{animation:none}}
+
+/* Greedy smooth light + boro icon: charpashe jhapajhapi bondho */
+.greedyBg .foodCard{transition:transform .25s ease,filter .3s ease,box-shadow .3s ease,border-color .3s ease;will-change:transform;-webkit-tap-highlight-color:transparent}
+.greedyBg .foodCard.dim{filter:brightness(.84) saturate(.88)}
+.greedyBg .foodCard.trail{transform:translate(-50%,-50%) scale(1.03);filter:brightness(1.06);box-shadow:0 0 0 3px #fff8,0 0 18px #ffd60088,0 6px 14px #0009,inset 0 -8px 14px #e6510066,inset 0 6px 10px #fff9}
+.greedyBg .foodCard.lit{transform:translate(-50%,-50%) scale(1.09);filter:brightness(1.14);box-shadow:0 0 0 5px #fff,0 0 26px #ffd600,0 0 46px #ff7a0099,0 8px 18px #0009,inset 0 -8px 14px #e6510066,inset 0 6px 10px #fff9}
+.greedyBg .foodCard.hasBet.lit{border-color:#00ffcc;box-shadow:0 0 0 5px #fff,0 0 0 8px #00e676,0 0 30px #ffd600,0 0 50px #00e67688,0 8px 18px #0009}
+.greedyBg .foodCard.winner{transform:translate(-50%,-50%) scale(1.13);animation:greedyWin .95s ease-in-out infinite alternate;box-shadow:0 0 0 6px #fff,0 0 34px #ffd600,0 0 58px #00e5ff99,0 10px 22px #000a}
+@keyframes greedyWin{to{transform:translate(-50%,-50%) scale(1.18)}}
+.greedyBg .catIndicator{transition:filter .35s ease,transform .35s ease}
+.greedyBg .catIndicator.glow{transform:scale(1.07);animation:catGlow 1s ease-in-out infinite alternate}
+@keyframes catGlow{to{transform:scale(1.13)}}
+.gameSheet.greedyBg:not(.crazyBg) .greedyWheel{width:min(100%,332px,42dvh)}
+.gameSheet.greedyBg:not(.crazyBg) .foodCard{width:25.5%}
+.gameSheet.greedyBg:not(.crazyBg) .foodCard>span:has(.foodImg){inset:2% 2% 12%}
+.gameSheet.greedyBg:not(.crazyBg) .foodCard small{bottom:3%;min-width:38px;font-size:13px;padding:1px 7px}
+.gameSheet.greedyBg:not(.crazyBg) .greedyCenter{width:34%}
+.gameSheet.greedyBg:not(.crazyBg) .greedyCenter .cat{font-size:clamp(38px,11vw,48px)}
+@media(max-height:700px){.gameSheet.greedyBg:not(.crazyBg) .greedyWheel{width:min(100%,292px,38dvh)}}
 </style><style id="ptrStyle">
 #ptrIndicator{position:fixed;top:8px;left:50%;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px #0003;display:flex;align-items:center;justify-content:center;z-index:9998;transform:translateY(-64px);opacity:0;pointer-events:none;transition:transform .18s ease,opacity .18s ease}
 #ptrIndicator .ptrIcon{width:24px;height:24px;color:#00a67e;display:block}
@@ -1500,6 +1534,85 @@ body.homeSwiping #page-home,body.homeSwiping #homeHeader{-webkit-user-select:non
 #rocketBox .rocketWidgetIcon{font-size:32px}
 #roomView .getcoins{position:fixed;right:max(10px,calc(50vw - 268px));bottom:calc(352px + env(safe-area-inset-bottom));width:72px;transform:none;z-index:24}#roomView .getcoins .shield{font-size:36px}
 @media(max-width:420px){#roomEventMarquee{width:82px;bottom:calc(274px + env(safe-area-inset-bottom))}#roomGameMarquee{bottom:calc(210px + env(safe-area-inset-bottom))}.announceWrap,#chat,#roomView .welcomebox{width:calc(100% - 98px)}#roomView .getcoins{bottom:calc(340px + env(safe-area-inset-bottom))}}
+/* Room fixed layout: no pull-refresh / no room scroll, only chat scrolls (2026-12-20) */
+body:has(#roomView[style*="display: block"]){overflow:hidden;overscroll-behavior:none}
+body:has(#roomView[style*="display: block"]) #ptrIndicator{display:none!important}
+#roomView{overflow:hidden!important;overscroll-behavior:none;touch-action:pan-y}
+#roomView main{height:100dvh;min-height:0!important;max-height:100dvh;overflow:hidden;display:flex;flex-direction:column;padding-bottom:calc(76px + env(safe-area-inset-bottom))!important;touch-action:pan-y}
+#roomView main>*{flex:0 0 auto}
+#roomView .roomtop,#roomView .seats,#roomView .welcomebox{touch-action:none}
+#roomView .seats{flex:0 1 auto;min-height:0}
+#roomView .welcomebox{flex:0 1 auto;min-height:0;overflow:hidden}
+#roomView .announcebox{touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#chat{flex:1 1 auto;min-height:42px;height:auto;max-height:none;margin-bottom:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+#roomView .toolbar,#roomEventMarquee,#roomGameMarquee,#rocketBox,#roomView .getcoins{touch-action:none;overscroll-behavior:none}
+#roomView .seats:has(>.seat:nth-child(10)){gap:8px 4px!important}
+#roomView .seats:has(>.seat:nth-child(10)) .seat{min-height:72px!important}
+#roomView .seats:has(>.seat:nth-child(10)) .seat.host{min-height:84px!important}
+#roomView .seats:has(>.seat:nth-child(10)) .seat .avatarwrap{width:46px!important;height:46px!important}
+#roomView .seats:has(>.seat:nth-child(10)) .seat.host .avatarwrap{width:56px!important;height:56px!important}
+#roomView .seats:has(>.seat:nth-child(14)){gap:6px 4px!important}
+#roomView .seats:has(>.seat:nth-child(14)) .seat{min-height:64px!important}
+#roomView .seats:has(>.seat:nth-child(14)) .seat.host{min-height:76px!important}
+#roomView .seats:has(>.seat:nth-child(14)) .seat .avatarwrap{width:40px!important;height:40px!important}
+#roomView .seats:has(>.seat:nth-child(14)) .seat.host .avatarwrap{width:50px!important;height:50px!important}
+@media(max-height:760px){
+ #roomView main{padding-top:6px!important}
+ #roomView .seats{gap:8px 4px!important;margin:2px 0!important}
+ #roomView .seat{min-height:76px!important}
+ #roomView .seat.host{min-height:88px!important}
+ #roomView .seat .avatarwrap{width:48px!important;height:48px!important}
+ #roomView .seat.host .avatarwrap{width:60px!important;height:60px!important}
+ #roomView .welcomebox{font-size:13px;line-height:1.35;padding:8px 11px;margin:5px 0}
+ .announceWrap{height:58px;margin:6px 0}
+ #roomView .announcebox{max-height:58px}
+ #roomView .announcebox.expanded{max-height:220px}
+}
+@media(max-height:640px){
+ #roomView .seat{min-height:68px!important}
+ #roomView .seat.host{min-height:78px!important}
+ #roomView .seat .avatarwrap{width:42px!important;height:42px!important}
+ #roomView .seat.host .avatarwrap{width:54px!important;height:54px!important}
+ #roomView .welcomebox{max-height:54px;font-size:12.5px;padding:7px 10px}
+ .announceWrap{height:52px;margin:5px 0}
+ #roomView .announcebox{max-height:52px}
+ #roomView .announcebox.expanded{max-height:190px}
+}
+@media(max-height:700px){
+ #roomView .seats:has(>.seat:nth-child(10)) .seat{min-height:64px!important}
+ #roomView .seats:has(>.seat:nth-child(10)) .seat.host{min-height:74px!important}
+ #roomView .seats:has(>.seat:nth-child(10)) .seat .avatarwrap{width:40px!important;height:40px!important}
+ #roomView .seats:has(>.seat:nth-child(10)) .seat.host .avatarwrap{width:50px!important;height:50px!important}
+ #roomView .seats:has(>.seat:nth-child(14)) .seat{min-height:56px!important}
+ #roomView .seats:has(>.seat:nth-child(14)) .seat.host{min-height:68px!important}
+ #roomView .seats:has(>.seat:nth-child(14)) .seat .avatarwrap{width:34px!important;height:34px!important}
+ #roomView .seats:has(>.seat:nth-child(14)) .seat.host .avatarwrap{width:44px!important;height:44px!important}
+ #roomView .welcomebox{max-height:42px}
+}
+
+/* Room HARD fixed + rocket no-border dock (2026-12-20) */
+html:has(#roomView[style*="display: block"]),body:has(#roomView[style*="display: block"]){position:fixed!important;inset:0!important;width:100%!important;height:100%!important;overflow:hidden!important;overscroll-behavior:none!important}
+#roomView{position:fixed!important;inset:0!important;width:100%!important;height:100vh!important;height:100svh!important;max-height:100svh!important;overflow:hidden!important;overscroll-behavior:none!important;touch-action:none!important;transform:none!important}
+#roomView main{height:100%!important;min-height:0!important;max-height:100%!important;overflow:hidden!important;overscroll-behavior:none!important;touch-action:none!important;transform:none!important}
+#roomView *{touch-action:none!important}
+#chat,#chat *,#roomView .announcebox.expanded,#roomView .announcebox.expanded *{touch-action:pan-y!important;overscroll-behavior:contain!important}
+#roomEventMarquee,#roomGameMarquee{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:0!important}
+#roomEventMarquee{right:max(2px,calc(50vw - 282px));bottom:calc(166px + env(safe-area-inset-bottom));width:96px;height:56px}
+#roomGameMarquee{right:max(70px,calc(50vw - 214px));bottom:calc(92px + env(safe-area-inset-bottom));width:164px;height:56px}
+#roomGameMarquee .rgmItem:has(.rgmRocket){display:none!important}
+#roomEventMarquee .rgmItem span,#roomGameMarquee .rgmItem span{background:transparent!important;border:0!important;box-shadow:none!important;width:38px;height:38px;font-size:26px;filter:drop-shadow(0 3px 5px #000c)}
+#roomEventMarquee .rgmItem small,#roomGameMarquee .rgmItem small{text-shadow:0 2px 5px #000,0 0 8px #000}
+#rocketBox{right:max(0px,calc(50vw - 284px));bottom:calc(84px + env(safe-area-inset-bottom));width:70px;max-width:70px;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+#rocketBox .rocketWidget,#rocketBox .rocketWidget.lv1,#rocketBox .rocketWidget.lv2,#rocketBox .rocketWidget.lv3,#rocketBox .rocketWidget.lv4,#rocketBox .rocketWidget.lv5{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
+#rocketBox .rocketWidget b,#rocketBox .rocketWidget small,#rocketBox .rocketWidget .progress,#rocketBox .rocketDots{display:none!important}
+#rocketBox .rocketWidgetIcon{font-size:48px!important;line-height:1.15}
+#roomView .getcoins{bottom:calc(232px + env(safe-area-inset-bottom))}
+@media(max-width:420px){
+ #roomEventMarquee{width:90px;bottom:calc(160px + env(safe-area-inset-bottom))}
+ #roomGameMarquee{right:66px;width:142px;bottom:calc(90px + env(safe-area-inset-bottom))}
+ #rocketBox{width:66px;max-width:66px;bottom:calc(82px + env(safe-area-inset-bottom))}
+ #roomView .getcoins{bottom:calc(224px + env(safe-area-inset-bottom))}
+}
 </style></head><body class="login-mode page-home">
 <button id="rocketClaimPill" onclick="claimRocket()"></button><div id="globalBanner"><div style="flex:1;min-width:0" id="bannerText"></div><button class="rocketGoBtn" onclick="bannerGo()">Go</button><button onclick="hideBanner()">×</button></div>
 <div id="grantBanner"><div class="gIcon" id="grantIcon">🎁</div><div style="flex:1" id="grantText"></div><button onclick="hideGrantBanner()">OK</button></div>
@@ -1574,7 +1687,7 @@ body.homeSwiping #page-home,body.homeSwiping #homeHeader{-webkit-user-select:non
 <div class="welcomebox">Welcome to SH-Group! Please respect each other and talk politely. Abusing, third-party advertising, fake official information and politically sensitive topics are strictly prohibited. Please report if you find these situations.</div><div class="getcoins" onclick="openWallet()"><div class="shield">🛡️</div><b>GET COINS!</b></div><div class="announceWrap"><div class="announcebox" id="announceBox" onclick="toggleAnnouncement(event)" title="Announcement"><div class="announceHead"><span>Announcement</span><span class="editpen" onclick="event.stopPropagation();editAnnouncement()">✎</span><span class="announceToggle">⌃</span></div><div id="roomAnnounce2"></div></div></div>
 <div id="chat"></div>
 <div id="roomEventMarquee" aria-label="Events"><div class="rgmTrack"><div class="rgmItem" onclick="openEvents()"><span>🎁</span><small>Event</small></div><div class="rgmItem" onclick="openLuckyBag()"><span>🧧</span><small>Lucky Bag</small></div><div class="rgmItem" onclick="openContribution()"><span>🏆</span><small>Ranking</small></div><div class="rgmItem" onclick="openEvents()"><span>🎉</span><small>Events</small></div><div class="rgmItem" onclick="openEvents()"><span>🎁</span><small>Event</small></div><div class="rgmItem" onclick="openLuckyBag()"><span>🧧</span><small>Lucky Bag</small></div><div class="rgmItem" onclick="openContribution()"><span>🏆</span><small>Ranking</small></div><div class="rgmItem" onclick="openEvents()"><span>🎉</span><small>Events</small></div></div></div>
-<div id="roomGameMarquee" aria-label="Games"><div class="rgmTrack"><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r1">🚀</span><small>Rocket Lv.1</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r2">🚀</span><small>Rocket Lv.2</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r3">🚀</span><small>Rocket Lv.3</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r4">🚀</span><small>Rocket Lv.4</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r5">🚀</span><small>Rocket Lv.5</small></div><div class="rgmItem" onclick="openGame('greedy','GreedyBaby')"><span>🍎</span><small>Greedy</small></div><div class="rgmItem" onclick="openGame('ludo','Ludo')"><span>🎲</span><small>Ludo</small></div><div class="rgmItem" onclick="openGame('crash','CrashRocket')"><span>🚀</span><small>Crash</small></div><div class="rgmItem" onclick="openGame('slot','Lucky777')"><span>7️⃣</span><small>Lucky 777</small></div><div class="rgmItem" onclick="openGamesPanel()"><span>🎮</span><small>Games</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r1">🚀</span><small>Rocket Lv.1</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r2">🚀</span><small>Rocket Lv.2</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r3">🚀</span><small>Rocket Lv.3</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r4">🚀</span><small>Rocket Lv.4</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r5">🚀</span><small>Rocket Lv.5</small></div><div class="rgmItem" onclick="openGame('greedy','GreedyBaby')"><span>🍎</span><small>Greedy</small></div><div class="rgmItem" onclick="openGame('ludo','Ludo')"><span>🎲</span><small>Ludo</small></div><div class="rgmItem" onclick="openGame('crash','CrashRocket')"><span>🚀</span><small>Crash</small></div><div class="rgmItem" onclick="openGame('slot','Lucky777')"><span>7️⃣</span><small>Lucky 777</small></div><div class="rgmItem" onclick="openGamesPanel()"><span>🎮</span><small>Games</small></div></div></div>
+<div id="roomGameMarquee" aria-label="Games"><div class="rgmTrack"><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r1">🚀</span><small>Rocket Lv.1</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r2">🚀</span><small>Rocket Lv.2</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r3">🚀</span><small>Rocket Lv.3</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r4">🚀</span><small>Rocket Lv.4</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r5">🚀</span><small>Rocket Lv.5</small></div><div class="rgmItem" onclick="openGame('greedy','GreedyBaby')"><span>🍎</span><small>Greedy</small></div><div class="rgmItem" onclick="openGame('ludo','Ludo')"><span>🎲</span><small>Ludo</small></div><div class="rgmItem" onclick="openGame('crash','CrashRocket')"><span>🚀</span><small>Crash</small></div><div class="rgmItem" onclick="openGame('slot','Lucky777')"><span>7️⃣</span><small>Lucky 777</small></div><div class="rgmItem" onclick="openGame('crazy','CrazyFruit')"><span>🍇</span><small>Crazy Fruit</small></div><div class="rgmItem" onclick="openGamesPanel()"><span>🎮</span><small>Games</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r1">🚀</span><small>Rocket Lv.1</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r2">🚀</span><small>Rocket Lv.2</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r3">🚀</span><small>Rocket Lv.3</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r4">🚀</span><small>Rocket Lv.4</small></div><div class="rgmItem" onclick="rocketPanel()"><span class="rgmRocket r5">🚀</span><small>Rocket Lv.5</small></div><div class="rgmItem" onclick="openGame('greedy','GreedyBaby')"><span>🍎</span><small>Greedy</small></div><div class="rgmItem" onclick="openGame('ludo','Ludo')"><span>🎲</span><small>Ludo</small></div><div class="rgmItem" onclick="openGame('crash','CrashRocket')"><span>🚀</span><small>Crash</small></div><div class="rgmItem" onclick="openGame('slot','Lucky777')"><span>7️⃣</span><small>Lucky 777</small></div><div class="rgmItem" onclick="openGame('crazy','CrazyFruit')"><span>🍇</span><small>Crazy Fruit</small></div><div class="rgmItem" onclick="openGamesPanel()"><span>🎮</span><small>Games</small></div></div></div>
 <div class="glass" id="rocketBox"></div>
 </main><div class="toolbar"><button onclick="toggleSpeaker()" id="speakerBtn2" class="speakerBtn" title="Speaker">🔊</button><button onclick="toggleMute()" id="muteBtn2" class="micbtn" title="Mic mute/unmute">🎙️</button><button onclick="openCommentComposer()" title="Comment" aria-label="Comment">💬</button><button onclick="emojiPicker()" title="Emoji">😊</button><div class="gap"></div><button onclick="keepRoom('message')" title="Message">✉️<span class="msgbadge">36</span></button><button class="giftbtn" onclick="openGifts()" title="Gift">🎁</button><button class="gridbtn" onclick="morePanel()" title="More">▦<span class="reddot"></span></button></div></div>
 
@@ -1624,10 +1737,11 @@ let lang=localStorage.getItem('shg_lang')||'en';
 let room=null,allRooms=[],seats=[],profiles={},roomCounts={},roomHosts={},roomCat='All',timers=[],lastMsg=0,lastSignal=0,localStream=null,micFallback=false,silentCtx=null,peers={},muted=false,speakerOn=true,mySeat=null,ownRoom=null,wantSeatNo=null,lastAutoSeat=0,voiceChannel=null,seatChannel=null,micPromise=null,roomMinimized=false,chatGen=0,chatBaselineRoom=null,chatBaselinePromise=null;
 let lastProfileCreated=false,googleProfileMeta={},setupAvatarData='';
 const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',familyId:'',familyPending:[],cp:'',items:['Free Fire Mic Skin'],using:{'Free Fire Mic Skin':true},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],followingIds:[],followerIds:[],followNames:{},followPending:[],visitors:[],blocked:[],contrib:[],giftRecord:[],giftReceived:[],giftSeen:[],diamondWallets:{},bagRecord:[],rocket:0,rocketClaimed:[],rocketRooms:{},lockedSeats:{},roomAdmins:[],kicked:{},roomPass:{},roomTheme:{},roomThemeImage:{},micSkin:'fire',listBorder:'golden',roomCover:{},seatCount:{},events:null,announcement:'',gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},rechargeRequests:[],apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance cholche, pore try koro.',updateNotice:'',coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:40,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},chatCleared:{},notifications:[],checkinStreak:0,inviteCount:0,medals:['🥇','🥈','🥉','🏆','⭐','💎']};
-let extra=Object.assign({},DEF,JSON.parse(localStorage.getItem('shg_extra')||'{}'));
+let _storedExtra={};try{_storedExtra=JSON.parse(localStorage.getItem('shg_extra')||'{}')||{}}catch(e){}
+let extra=Object.assign({},DEF,_storedExtra);
 extra.items=Array.isArray(extra.items)?extra.items:[];extra.using=extra.using&&typeof extra.using==='object'?extra.using:{};
 if(!extra.items.includes('Free Fire Mic Skin'))extra.items.push('Free Fire Mic Skin');
-extra.using['Free Fire Mic Skin']=true;extra.roomTheme=extra.roomTheme||{};extra.roomThemeImage=extra.roomThemeImage||{};extra.micSkin=extra.micSkin||'fire';extra.listBorder=extra.listBorder||'golden';extra.chatCleared=extra.chatCleared&&typeof extra.chatCleared==='object'?extra.chatCleared:{};
+extra.micSkin=('micSkin' in _storedExtra)?(_storedExtra.micSkin||''):'fire';extra.using['Free Fire Mic Skin']=extra.micSkin==='fire';extra.roomTheme=extra.roomTheme||{};extra.roomThemeImage=extra.roomThemeImage||{};extra.listBorder=extra.listBorder||'golden';extra.chatCleared=extra.chatCleared&&typeof extra.chatCleared==='object'?extra.chatCleared:{};
 try{localStorage.setItem('shg_extra',JSON.stringify(extra))}catch(e){}
 const T={en:{login:'Gmail diye Login',loginBtn:'Gmail diye Login (Test)',loginNote:'Google button asol Gmail login. Password ekhane diba na.',rooms:'Rooms'},bn:{login:'Gmail দিয়ে লগইন',loginBtn:'Gmail দিয়ে লগইন (Test)',loginNote:'Google বাটন আসল Gmail লগইন। পাসওয়ার্ড এখানে দিবা না।',rooms:'রুম'}};
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -1722,7 +1836,7 @@ function avatarHtml(name,img,size){const st=[size?`width:${size}px;height:${size
 let profileSnaps={},profileFetchAt={},sellerProfileFetchAt=0;
 function mergeProfileRow(x){if(!x||x.id==null)return false;const old=profiles[x.id]||{};const keepAv=old.avatar&&!x.avatar?old.avatar:null;const keepCover=old.cover&&!x.cover?old.cover:null;const keepBio=old.bio&&!x.bio?old.bio:null;
  const next=Object.assign({},old,x);if(keepAv)next.avatar=keepAv;if(keepCover)next.cover=keepCover;if(keepBio)next.bio=keepBio;
- const changed=old.name!==next.name||old.avatar!==next.avatar||old.bio!==next.bio||old.cover!==next.cover;
+ const changed=old.name!==next.name||old.avatar!==next.avatar||old.bio!==next.bio||old.cover!==next.cover||old.micSkin!==next.micSkin;
  profiles[x.id]=next;if(next.name)roomHosts[x.id]=next.name;return changed}
 async function fetchProfiles(ids,force){if(!db)return false;ids=[...new Set((ids||[]).map(Number).filter(n=>isFinite(n)&&n>0))];if(!ids.length)return false;
  const now=Date.now();const want=force?ids:ids.filter(id=>now-(profileFetchAt[id]||0)>20000);if(!want.length)return false;
@@ -1732,12 +1846,12 @@ async function fetchProfiles(ids,force){if(!db)return false;ids=[...new Set((ids
   const seenSnap=new Set();(q.data||[]).forEach(m=>{try{const r=JSON.parse(m.text);const pid=Number(r.id||m.profile_id);if(!pid||seenSnap.has(pid))return;seenSnap.add(pid);
    if(profileSnaps[pid]&&Number(profileSnaps[pid].at||0)>=Number(r.at||0))return;profileSnaps[pid]=r;
    if(mergeProfileRow({id:pid,name:r.name||undefined,avatar:r.avatar||'',cover:r.cover||'',bio:r.bio||'',gender:r.gender||'',birthday:r.birthday||'',profile_complete:!!(r.profile_complete||r.gender||r.birthday)}))changed=true;
-   const pr=profiles[pid];if(pr){if(r.avatar)pr.avatar=r.avatar;if(r.cover)pr.cover=r.cover;if(r.bio!==undefined)pr.bio=r.bio;if(r.name)pr.name=r.name;if(r.gender)pr.gender=r.gender;if(r.birthday)pr.birthday=r.birthday;if(r.profile_complete||r.gender||r.birthday)pr.profile_complete=true;roomHosts[pid]=pr.name}
+   const pr=profiles[pid];if(pr){if(r.avatar)pr.avatar=r.avatar;if(r.cover)pr.cover=r.cover;if(r.bio!==undefined)pr.bio=r.bio;if(r.name)pr.name=r.name;if(r.gender)pr.gender=r.gender;if(r.birthday)pr.birthday=r.birthday;if('micSkin' in r){if(pr.micSkin!==(r.micSkin||''))changed=true;pr.micSkin=r.micSkin||''}if(r.profile_complete||r.gender||r.birthday)pr.profile_complete=true;roomHosts[pid]=pr.name}
   }catch(e){}})}catch(e){}
  return changed}
 async function publishMyProfile(force){if(!db||!me||!me.id)return false;
- const snap={id:me.id,name:me.name,avatar:extra.avatar||'',cover:extra.cover||'',bio:extra.bio||'',gender:extra.gender||me.gender||'',birthday:String(extra.birthday||me.birthday||'').slice(0,10),profile_complete:!!(me.profile_complete||me.profileComplete||((extra.gender||me.gender)&&(extra.birthday||me.birthday))),at:Date.now()};
- const sig=snap.name+'|'+roomSnapSig(snap.avatar)+'|'+roomSnapSig(snap.cover)+'|'+snap.bio+'|'+snap.gender+'|'+snap.birthday+'|'+(snap.profile_complete?1:0);
+ const snap={id:me.id,name:me.name,avatar:extra.avatar||'',cover:extra.cover||'',bio:extra.bio||'',gender:extra.gender||me.gender||'',birthday:String(extra.birthday||me.birthday||'').slice(0,10),profile_complete:!!(me.profile_complete||me.profileComplete||((extra.gender||me.gender)&&(extra.birthday||me.birthday))),micSkin:extra.micSkin||'',at:Date.now()};
+ const sig=snap.name+'|'+roomSnapSig(snap.avatar)+'|'+roomSnapSig(snap.cover)+'|'+snap.bio+'|'+snap.gender+'|'+snap.birthday+'|'+(snap.profile_complete?1:0)+'|'+snap.micSkin;
  try{if(!force&&localStorage.getItem('shg_profile_sig_'+me.id)===sig)return false}catch(e){}
  extra.profileAt=snap.at;saveExtra();profileSnaps[me.id]=snap;mergeProfileRow(snap);
  try{const rid=await rechargeRoomId();if(!rid)return false;
@@ -1751,6 +1865,7 @@ async function syncMyProfileFromServer(){if(!db||!me)return;const changed=await 
   if((snap.avatar||'')!==(extra.avatar||'')){extra.avatar=snap.avatar||'';dirty=true}
   if((snap.cover||'')!==(extra.cover||'')){extra.cover=snap.cover||'';dirty=true}
   if((snap.bio||'')!==(extra.bio||'')){extra.bio=snap.bio||'';dirty=true}
+  if('micSkin' in snap&&(snap.micSkin||'')!==(extra.micSkin||'')){extra.micSkin=snap.micSkin||'';extra.using=extra.using||{};extra.using['Free Fire Mic Skin']=extra.micSkin==='fire';dirty=true}
   if(snap.gender&&snap.gender!==extra.gender){extra.gender=snap.gender;dirty=true}
   if(snap.birthday&&String(snap.birthday).slice(0,10)!==String(extra.birthday||'').slice(0,10)){extra.birthday=String(snap.birthday).slice(0,10);dirty=true}
   if(snap.profile_complete||snap.gender||snap.birthday){me.gender=extra.gender||me.gender;me.birthday=extra.birthday||me.birthday;markProfileComplete();hideProfileSetup()}
@@ -2301,7 +2416,7 @@ function applyRoomTheme(){const cv=roomCoverOf(room);const th=document.getElemen
  const map={'Aurora Theme':'aurora','Castle Theme':'castle','Garden Theme':'garden','Royal Palace Theme':'palace','Ocean Theme':'ocean','Sunset Theme':'sunset','Snow Theme':'snow','Neon Theme':'neon','Golden Romance':'golden','Blue Romance':'blue','Pink Romance':'pink'};
  const t=map[raw]||raw.toLowerCase();
  const bg={aurora:'radial-gradient(circle at 20% 0,#00ffcc55,transparent 35%),linear-gradient(180deg,#0a2a4a,#0b6e6e 55%,#3d2b63)',golden:'linear-gradient(180deg,#2b0d05,#7c2d12 45%,#451a03)',blue:'linear-gradient(180deg,#020617,#0c2d57 45%,#082f49)',pink:'linear-gradient(180deg,#500f2d,#831843 45%,#2b0718)',palace:'linear-gradient(180deg,#2b1055,#7597de)',castle:'linear-gradient(180deg,#141e30,#35577d)',garden:'linear-gradient(180deg,#134e5e,#71b280)',gold:'linear-gradient(180deg,#3a2c00,#8a5a00)',ocean:'linear-gradient(180deg,#0c4a6e,#0284c7,#22d3ee)',sunset:'linear-gradient(180deg,#7c2d12,#ea580c,#facc15)',neon:'linear-gradient(180deg,#090014,#7c3aed,#ec4899)',snow:'linear-gradient(180deg,#0f172a,#38bdf8,#f8fafc)'};
- const rv=document.getElementById('roomView');if(!rv)return;rv.dataset.theme=t;rv.dataset.micSkin=extra.micSkin||'fire';rv.dataset.listBorder=extra.listBorder||'golden';
+ const rv=document.getElementById('roomView');if(!rv)return;rv.dataset.theme=t;rv.dataset.micSkin=extra.micSkin||'none';rv.dataset.listBorder=extra.listBorder||'golden';
  const img=t==='custom'&&room&&extra.roomThemeImage?extra.roomThemeImage[room.id]:'';
  if(img){rv.style.backgroundImage=`linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.42)),url(${img})`;rv.style.backgroundSize='cover';rv.style.backgroundPosition='center';rv.style.backgroundRepeat='no-repeat'}
  else{rv.style.background=bg[t]||bg.aurora;rv.style.backgroundSize='';rv.style.backgroundPosition='';rv.style.backgroundRepeat=''}}
@@ -2333,9 +2448,9 @@ function isRoomAdmin(){return isOwner()||(extra.roomAdmins[room?.id]||[]).includ
 let lastSeatHtml='';function renderSeats(){let h='';const total=seatTotal();
  const palettes=[['#ffe082','#ff7eb6','#7b2ff7','#ffb30099'],['#69f0ae','#00c896','#0077b6','#00ffcc88'],['#64d8ff','#2979ff','#7b2ff7','#64d8ff88'],['#ff9e80','#ff4081','#8e24aa','#ff408188'],['#ffd54f','#ff8f00','#d84315','#ffb30088'],['#80cbc4','#00897b','#283593','#00ffcc77'],['#ea80fc','#7b2ff7','#303f9f','#ea80fc88'],['#a7ffeb','#00bfa5','#00695c','#00ffcc88'],['#90caf9','#1976d2','#6a1b9a','#64d8ff88'],['#f48fb1','#d81b60','#6a1b9a','#ff7eb688']];
  for(let i=0;i<=total;i++){const s=seats.find(x=>x.seat_no===i),p=s?profiles[s.profile_id]:null;
- const locked=(extra.lockedSeats[room.id]||[]).includes(i),c=palettes[i%palettes.length];
+ const locked=(extra.lockedSeats[room.id]||[]).includes(i),c=palettes[i%palettes.length];const isMeSeat=!!(s&&me&&String(s.profile_id)===String(me.id));const seatSkin=s?(isMeSeat?(extra.micSkin||''):((profileSnaps[s.profile_id]&&'micSkin' in profileSnaps[s.profile_id])?(profileSnaps[s.profile_id].micSkin||''):((p&&'micSkin' in p)?(p.micSkin||''):'fire'))):'';const skinCls=s?(seatSkin?' free-fire-mic-skin mic-skin-'+seatSkin+(isMeSeat?' my-mic-skin':''):' no-mic-skin'):'';
  const seatStyle=`--seat-a:${c[0]};--seat-b:${c[1]};--seat-c:${c[2]};--seat-glow:${c[3]};--lvl:0`;
- h+=`<div class="seat ${i===0?'host':''} ${s?'occupied free-fire-mic-skin':'empty'} ${locked?'lockedseat':''} ${s&&s.muted?'mutedseat':''}" style="${seatStyle}" id="seat-${s?s.profile_id:''}" onclick="tapSeat(${i})">${locked?'<span class="locktag">🔒</span>':''}<div class="avatarwrap"><span class="firemicimg" aria-hidden="true"></span><span class="seatfire" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="soundwaves"><i></i><i></i><i></i></span><span class="soundbars"><b></b><b></b><b></b><b></b><b></b></span><span class="soundfloat">♪</span><div class="avatar ${s&&avatarOf(s.profile_id,p)?'hasphoto':''}" ${s&&avatarOf(s.profile_id,p)?`style="background-image:url(${avatarOf(s.profile_id,p)})"`:''}>${s?(avatarOf(s.profile_id,p)?'':esc((p?.name||'?')[0].toUpperCase())):(locked?'🔒':'<svg class="micglass" viewBox="0 0 24 24" aria-hidden="true"><path class="micbody" d="M12 2.8a3.2 3.2 0 0 1 3.2 3.2v5a3.2 3.2 0 0 1-6.4 0V6A3.2 3.2 0 0 1 12 2.8z"/><circle class="micdot" cx="12" cy="7" r="1"/><circle class="micdot" cx="12" cy="10" r="1"/><path class="micline" d="M5.4 11.2a6.6 6.6 0 0 0 13.2 0M12 17.8V21M8.6 21h6.8"/></svg>')}</div></div><small>${s?svipName(p?.name||('ID '+s.profile_id),s.profile_id)+(s.muted?' 🔇':'')+(i===0?' 👑':'')+svipBadge(s.profile_id,'seatsvip'):(i===0?'Host':'No.'+i)}</small></div>`}
+ h+=`<div class="seat ${i===0?'host':''} ${s?'occupied'+skinCls:'empty'} ${locked?'lockedseat':''} ${s&&s.muted?'mutedseat':''}" style="${seatStyle}" id="seat-${s?s.profile_id:''}" onclick="tapSeat(${i})">${locked?'<span class="locktag">🔒</span>':''}<div class="avatarwrap"><span class="firemicimg" aria-hidden="true"></span><span class="seatfire" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="soundwaves"><i></i><i></i><i></i></span><span class="soundbars"><b></b><b></b><b></b><b></b><b></b></span><span class="soundfloat">♪</span><div class="avatar ${s&&avatarOf(s.profile_id,p)?'hasphoto':''}" ${s&&avatarOf(s.profile_id,p)?`style="background-image:url(${avatarOf(s.profile_id,p)})"`:''}>${s?(avatarOf(s.profile_id,p)?'':esc((p?.name||'?')[0].toUpperCase())):(locked?'🔒':'<svg class="micglass" viewBox="0 0 24 24" aria-hidden="true"><path class="micbody" d="M12 2.8a3.2 3.2 0 0 1 3.2 3.2v5a3.2 3.2 0 0 1-6.4 0V6A3.2 3.2 0 0 1 12 2.8z"/><circle class="micdot" cx="12" cy="7" r="1"/><circle class="micdot" cx="12" cy="10" r="1"/><path class="micline" d="M5.4 11.2a6.6 6.6 0 0 0 13.2 0M12 17.8V21M8.6 21h6.8"/></svg>')}</div></div><small>${s?svipName(p?.name||('ID '+s.profile_id),s.profile_id)+(s.muted?' 🔇':'')+(i===0?' 👑':'')+svipBadge(s.profile_id,'seatsvip'):(i===0?'Host':'No.'+i)}</small></div>`}
  const box=document.getElementById('seats');if(h===lastSeatHtml&&box.children.length)return;lastSeatHtml=h;box.innerHTML=h;
  seats.forEach(x=>{if(Number(speakingLevels[x.profile_id]||0)>0.08)setSpeaking(x.profile_id,speakingLevels[x.profile_id])})}
 async function tapSeat(no){const s=seats.find(x=>x.seat_no===no);
@@ -2457,7 +2572,7 @@ function roomThemePage(tab,back){if(tab)roomThemeTab=tab;if(back)roomThemeBack=b
   body=`<div class="rtGrid"><div class="rtCard"><span class="rtArt rtCustomArt ${customImg?'hasImg':''}" ${customImg?`style="background-image:url(${customImg})"`:''}>${customImg?'':'+'}</span><div class="rtName">Customized</div><div class="rtMeta svip">SVIP Privilege</div><label class="rtUpload">Upload<input type="file" accept="image/*" onchange="uploadRoomTheme(this)"></label>${customImg?`<br><button class="rtUse ${cur==='custom'?'using':''}" onclick="useRoomTheme('custom')">${cur==='custom'?'Using':'Use'}</button>`:''}</div>`+
   ROOM_THEME_LIST.map(x=>`<div class="rtCard"><span class="rtArt ${x[2]}"><i class="rtArch"></i><i class="rtSpark"></i><i class="rtLight"></i></span><div class="rtName">${x[1]}</div><div class="rtMeta">◷ Permanent</div><button class="rtUse ${cur===x[0]?'using':''}" onclick="useRoomTheme('${x[0]}')">${cur===x[0]?'Using':'Use'}</button></div>`).join('')+'</div>';
  }else if(roomThemeTab==='Mic Skin'){
-  body='<div class="rtGrid">'+MIC_SKIN_LIST.map(x=>`<div class="rtCard"><span class="rtArt rtMicArt ${x[2]}"><i class="rtSpark"></i><i class="rtLight"></i><span class="rtMicOrb">${x[3]}</span></span><div class="rtName">${x[1]}</div><div class="rtMeta">${x[0]==='fire'?'🆓 FREE · Permanent':'◷ Permanent'}</div><button class="rtUse ${(extra.micSkin||'fire')===x[0]?'using':''}" onclick="useMicSkin('${x[0]}')">${(extra.micSkin||'fire')===x[0]?'Using':'Use'}</button></div>`).join('')+'</div>';
+  body=(extra.micSkin?'':'<div class="rtNote">Mic Skin unuse kora ache — jekono skin-e Use chaplei abar bosbe.</div>')+'<div class="rtGrid">'+MIC_SKIN_LIST.map(x=>{const on=extra.micSkin===x[0];return `<div class="rtCard"><span class="rtArt rtMicArt ${x[2]}"><i class="rtSpark"></i><i class="rtLight"></i><span class="rtMicOrb">${x[3]}</span></span><div class="rtName">${x[1]}</div><div class="rtMeta">${on?'✅ Using · ':''}${x[0]==='fire'?'🆓 FREE · Permanent':'◷ Permanent'}</div><button class="rtUse ${on?'using':''}" onclick="useMicSkin('${x[0]}')">${on?'Unuse':'Use'}</button></div>`}).join('')+'</div>';
  }else{
   body='<div class="rtGrid">'+LIST_BORDER_LIST.map(x=>`<div class="rtCard"><span class="rtArt rtBorderArt ${x[2]}"><i class="rtSpark"></i><span class="rtBorderList ${x[3]}"><i></i><i></i><i></i></span><i class="rtLight"></i></span><div class="rtName">${x[1]}</div><div class="rtMeta">◷ Permanent</div><button class="rtUse ${(extra.listBorder||'golden')===x[0]?'using':''}" onclick="useListBorder('${x[0]}')">${(extra.listBorder||'golden')===x[0]?'Using':'Use'}</button></div>`).join('')+'</div>';
  }
@@ -2468,7 +2583,8 @@ async function useRoomTheme(val){if(!room)return;if(!isOwner()){rtMessage('Room 
  extra.roomTheme=extra.roomTheme||{};extra.roomTheme[room.id]=val;saveExtra();applyRoomTheme();roomThemePage('Rooms');publishRoomCover(true)}
 function uploadRoomTheme(input){const f=input&&input.files&&input.files[0];if(!f||!room)return;if(!isOwner()){rtMessage('Room theme shudhu room owner bodlate parbe.');return}
  shrinkImg(f,async url=>{extra.roomThemeImage=extra.roomThemeImage||{};extra.roomThemeImage[room.id]=url;extra.roomTheme=extra.roomTheme||{};extra.roomTheme[room.id]='custom';saveExtra();applyRoomTheme();roomThemePage('Rooms');publishRoomCover(true)})}
-function useMicSkin(val){extra.micSkin=val;saveExtra();applyRoomTheme();if(room)renderSeats();roomThemePage('Mic Skin')}
+function syncMicSkinUsing(){extra.using=extra.using||{};extra.using['Free Fire Mic Skin']=extra.micSkin==='fire'}
+function useMicSkin(val){extra.micSkin=(extra.micSkin===val?'':val);syncMicSkinUsing();saveExtra();applyRoomTheme();if(room)renderSeats();roomThemePage('Mic Skin');if(typeof publishMyProfile==='function')publishMyProfile(true)}
 function useListBorder(val){extra.listBorder=val;saveExtra();applyRoomTheme();roomThemePage('List Border')}
 
 function roomSettings(){if(!isOwner()){openModal(`<h3>⚙️ Room Settings</h3><p><b>${esc(room.name)}</b></p><p class="muted">${esc(room.announcement||'')}</p><button class="alt" onclick="roomThemePage('Rooms','settings')">🎨 Room Theme · Mic Skin · List Border</button>`);return}
@@ -2496,7 +2612,7 @@ async function saveRoomSettings(){const name=document.getElementById('rsName').v
  document.getElementById('roomAnnounce2').textContent=ann;applyRoomTheme();renderSeats();closeModal()}
 async function muteAll(mute){await db.from('seats').update({muted:mute}).eq('room_id',room.id);closeModal();refreshSeats()}
 function morePanel(){openModal(`<h3>▦ More</h3><div class="grid">
- ${[['🎮','Games','openGamesPanel()'],['🎲','Ludo','openGame(\'ludo\',\'Ludo\')'],['🚀','Crash Rocket','openGame(\'crash\',\'CrashRocket\')'],['7️⃣','Lucky 777','openGame(\'slot\',\'Lucky777\')'],['🎁','Gift','openGifts()'],['🧧','Lucky Bag','openLuckyBag()'],['✨','Effects','effectsPreview()'],['🎨','Room Theme',"roomThemePage('Rooms','more')"],['🎵','Music','musicPanel()'],['🛍️','Shop','openStore()'],['👕','Outfit','openMyItems()'],['🏆','Contribution','openContribution()'],['🧹','Clear Chat','clearRoomChatConfirm()'],['🚀','Rocket','rocketPanel()'],['⚙️','Settings','roomSettings()'],['↗','Share','shareRoom()'],['🔊','Sound Test','soundTest()']].map(x=>`<div class="tile" onclick="${x[2]}"><span>${x[0]}</span>${x[1]}</div>`).join('')}
+ ${[['🎮','Games','openGamesPanel()'],['🎲','Ludo','openGame(\'ludo\',\'Ludo\')'],['🚀','Crash Rocket','openGame(\'crash\',\'CrashRocket\')'],['7️⃣','Lucky 777','openGame(\'slot\',\'Lucky777\')'],['🍇','Crazy Fruit','openGame(\'crazy\',\'CrazyFruit\')'],['🎁','Gift','openGifts()'],['🧧','Lucky Bag','openLuckyBag()'],['✨','Effects','effectsPreview()'],['🎨','Room Theme',"roomThemePage('Rooms','more')"],['🎵','Music','musicPanel()'],['🛍️','Shop','openStore()'],['👕','Outfit','openMyItems()'],['🏆','Contribution','openContribution()'],['🧹','Clear Chat','clearRoomChatConfirm()'],['🚀','Rocket','rocketPanel()'],['⚙️','Settings','roomSettings()'],['↗','Share','shareRoom()'],['🔊','Sound Test','soundTest()']].map(x=>`<div class="tile" onclick="${x[2]}"><span>${x[0]}</span>${x[1]}</div>`).join('')}
  </div>`)}
 let musicQueue=[],musicIndex=-1,musicAudio=null;
 function ensureMusicAudio(){if(musicAudio)return musicAudio;const a=document.createElement('audio');a.id='phoneMusicAudio';a.preload='metadata';a.style.display='none';document.body.appendChild(a);musicAudio=a;
@@ -2937,10 +3053,10 @@ async function dropBag(a){if(!await spend(a))return;
    openModal(`<div class="profileSheet"><div style="font-size:70px">🧧</div><h3>You got</h3><h1 class="coin">🪙 ${fmt(win)}</h1><p>TOP1 ${esc(me.name)} · TOP2 —</p></div>`)}},900)}
 function bagRecord(){openModal('<h3>🧧 Lucky Bag Record</h3>'+(extra.bagRecord.slice().reverse().map(r=>`<div class="menurow">🧧 Lucky Bag<em>🪙 ${fmt(r.amount)}</em></div>`).join('')||'<p class="muted">Record nai.</p>'))}
 // ===== Games: main-app colorful systems =====
-const GAME_LIST=[['🍎','GreedyBaby','greedy'],['🍓','LuckyFruit','fruit'],['7️⃣','Lucky77 Pro','slot'],['🎡','GiftWheel','wheel'],['🚀','CrashRocket','crash'],['⭐','Greedy Star','greedy'],['💎','Super Gems','gems'],['🎰','Original 777','slot'],['🏆','MegaJackpot','slot'],['🐉','DragonVSTiger','dvt'],['7️⃣','Lucky777','slot'],['👑','SVIPGreedy','greedy'],['🃏','Teen Patti','cards'],['🌾','GreedyFarm','greedy'],['🍇','CrazyFruit','fruit'],['🎣','Fishing','fish'],['🔮','CrazyGems','gems'],['🏛️','GateOfOlympus','gems'],['🏮','FortuneLamp','wheel'],['🥇','LuckyWinnerPro','wheel'],['💰','GreedyTreasure','greedy'],['🍯','FortunePot','wheel'],['🚀','Rocket','crash'],['🎲','Dice','dice'],['🐲','Dragon Tiger','dvt'],['🎡','Party Wheel','wheel'],['🎲','Ludo','ludo']];
-/* Ekhon Greedy Baby + Ludo + Crash Rocket + Lucky 777 dekhabe. Baki game-er code niche lukano ache;
+const GAME_LIST=[['🍎','GreedyBaby','greedy'],['🍓','LuckyFruit','fruit'],['7️⃣','Lucky77 Pro','slot'],['🎡','GiftWheel','wheel'],['🚀','CrashRocket','crash'],['⭐','Greedy Star','greedy'],['💎','Super Gems','gems'],['🎰','Original 777','slot'],['🏆','MegaJackpot','slot'],['🐉','DragonVSTiger','dvt'],['7️⃣','Lucky777','slot'],['👑','SVIPGreedy','greedy'],['🃏','Teen Patti','cards'],['🌾','GreedyFarm','greedy'],['🍇','CrazyFruit','crazy'],['🎣','Fishing','fish'],['🔮','CrazyGems','gems'],['🏛️','GateOfOlympus','gems'],['🏮','FortuneLamp','wheel'],['🥇','LuckyWinnerPro','wheel'],['💰','GreedyTreasure','greedy'],['🍯','FortunePot','wheel'],['🚀','Rocket','crash'],['🎲','Dice','dice'],['🐲','Dragon Tiger','dvt'],['🎡','Party Wheel','wheel'],['🎲','Ludo','ludo']];
+/* Ekhon Greedy Baby + Ludo + Crash Rocket + Lucky 777 + Crazy Fruit dekhabe. Baki game-er code niche lukano ache;
    pore user ekta ekta kore bolle sei game-er nam ei list-e add korlei panel-e ashbe. */
-const VISIBLE_GAMES=['GreedyBaby','Ludo','CrashRocket','Lucky777'];
+const VISIBLE_GAMES=['GreedyBaby','Ludo','CrashRocket','Lucky777','CrazyFruit'];
 let ludoTimer=null,ludoRollTimer=null;
 let bet=10000,selectedFood=0,gameBusy=false,currentGame='greedy',currentGameName='GreedyBaby',gameHistory=[],gameTimer=null,crashState=null,autoOn=false,wheelRot=0;
 const FOODS=[['🍎','Apple',5],['🍋','Lemon',5],['🍓','Strawberry',5],['🥭','Mango',5],['🐟','Fish',10],['🍔','Burger',15],['🍕','Pizza',25],['🍗','Chicken',45]];
@@ -2958,12 +3074,13 @@ function podiumHtml(){const info=greedyInfo();if(info.phase!=='show')return '';
   return `<span>${medal[i]} ${avatarHtml(nm,avatarOf(x.id,pp),28)}${esc(nm)} · ID ${100000+Number(x.id)} <b class="podiumCoin">🪙 ${fmt(x.prize)}</b></span>`}).join('')}</div>`}
 function chipList(){const c=gameCfg(currentGameName);
  if(c.chips){const x=c.chips.split(',').map(v=>Number(v.trim())).filter(Boolean);if(x.length)return x}
- return currentGame==='crash'?[10000,100000,500000,1000000,5000000]:currentGame==='slot'?[5000,10000,30000,100000,200000,300000,500000,1000000,2000000,5000000]:currentGame==='greedy'?[10000,50000,100000,500000,1000000,5000000]:[10000,50000,100000,500000,1000000,5000000]}
+ return currentGame==='crash'?[10000,100000,500000,1000000,5000000]:currentGame==='slot'?[5000,10000,30000,100000,200000,300000,500000,1000000,2000000,5000000]:(currentGame==='greedy'||currentGame==='crazy')?[10000,50000,100000,500000,1000000,5000000]:[10000,50000,100000,500000,1000000,5000000]}
 function chipsHtml(){return `<div class="gameChips">${chipList().map(x=>`<button class="${bet===x?'on':''}" onclick="setBet(${x})">${fmtShort(x)}</button>`).join('')}</div>`}
 function setBet(x){bet=x;document.querySelectorAll('.gameChips button').forEach(b=>b.classList.toggle('on',b.textContent===fmtShort(x)));document.querySelectorAll('.crashChip').forEach(b=>b.classList.toggle('on',Number(b.dataset.amt)===x));
  const tb=document.getElementById('totalBet');if(tb)tb.textContent=fmt(bet)}
 function gameHead(icon){const c=gameCfg(currentGameName);
  if(currentGame==='greedy')return `<div class="greedyTopBar"><span class="gamePill coinNow" id="gameCoins">🪙 ${fmt(me.coins)}</span><b>🐘 GreedyBaby</b><button class="infoBtn" onclick="openGreedyInfo()" title="Greedy Info / History list">ℹ️ Info</button></div>`;
+ if(currentGame==='crazy')return `<div class="greedyTopBar"><span class="gamePill coinNow" id="gameCoins">🪙 ${fmt(me.coins)}</span><b>🍇 Crazy Fruit</b><button class="infoBtn" onclick="openCrazyInfo()" title="Crazy Fruit Info / History list">ℹ️ Info</button></div>`;
  return `<div class="gameTitleRow"><h3>${icon||'🎮'} ${esc(currentGameName)}</h3></div>
  <div class="gameTop"><span class="gamePill coinNow" id="gameCoins">🪙 ${fmt(me.coins)}</span>
  <span class="gamePill">TODAY'S WIN 🪙 ${fmt(gameTodayWin(currentGame))}</span><span class="gamePill">Games Today: ${extra.gamesToday||0}</span></div>
@@ -2976,9 +3093,9 @@ function openGamesPanel(){clearGameTimer();gameBusy=false;
  openModal(`<div class="gameSheet gamesHome"><h3>🎮 Lucky Games</h3>
  <div class="gameTop"><span class="gamePill coinNow">🪙 ${fmt(me.coins)}</span><span class="gamePill">TODAY'S WIN 🪙 ${fmt(gameTodayWin())}</span><span class="gamePill">Games Today: ${extra.gamesToday||0}</span></div>
  ${podiumHtml()}
- <div class="gameTiles" style="grid-template-columns:repeat(${visible.length<=3?visible.length:2},minmax(0,1fr));justify-content:center">${visible.map(([g,i])=>{const c=gameCfg(g[1]);const isGreedy=g[1]==='GreedyBaby';const nm=isGreedy?'GreedyBaby':g[1]==='CrashRocket'?'Crash Rocket':g[1]==='Lucky777'?'Lucky 777':(c.name||g[1]);const off=!isGreedy&&c.on===false;
+ <div class="gameTiles" style="grid-template-columns:repeat(${visible.length<=3?visible.length:2},minmax(0,1fr));justify-content:center">${visible.map(([g,i])=>{const c=gameCfg(g[1]);const isGreedy=g[1]==='GreedyBaby';const nm=isGreedy?'GreedyBaby':g[1]==='CrashRocket'?'Crash Rocket':g[1]==='Lucky777'?'Lucky 777':g[1]==='CrazyFruit'?'Crazy Fruit':(c.name||g[1]);const off=!isGreedy&&c.on===false;
   return `<div class="gameTile ${off?'off':''}" style="min-height:118px;font-size:16px;background:${c.color?esc(c.color):TILE_COLORS[i%TILE_COLORS.length]}"  onclick="${off?"toast('This game is off')":'openGameByIndex('+i+')'}"><span>${isGreedy?foodIcon(0):g[0]}</span>${esc(nm)}</div>`}).join('')}</div></div>`)}
-function openGameByIndex(i){const g=GAME_LIST[i];if(!VISIBLE_GAMES.includes(g[1]))return;openGame(g[2],g[1]==='GreedyBaby'?'GreedyBaby':g[1]==='Lucky777'?'Lucky777':(gameCfg(g[1]).name||g[1]))}
+function openGameByIndex(i){const g=GAME_LIST[i];if(!VISIBLE_GAMES.includes(g[1]))return;openGame(g[2],g[1]==='GreedyBaby'?'GreedyBaby':g[1]==='Lucky777'?'Lucky777':g[1]==='CrazyFruit'?'CrazyFruit':(gameCfg(g[1]).name||g[1]))}
 function roundPhase(){const t=Math.floor(Date.now()/1000)%45;
  if(t<30)return{label:'Bet Time',left:30-t};if(t<36)return{label:'Spin Time',left:36-t};return{label:'Show Time',left:45-t}}
 function startRoundClock(){clearGameTimer();const tick=()=>{const el=document.getElementById('roundCount');if(!el){clearGameTimer();return}
@@ -3173,8 +3290,9 @@ function greedyWinLabel(win){return win==='fruit'?'🍎 Fruit':win==='pizza'?'�
 function greedyFinalCards(win){return win==='fruit'?[0,1,2,3]:win==='pizza'?[4,5,6,7]:[win]}
 function greedyLightState(round,elapsed){const win=greedyWinner(round),target=typeof win==='number'?win:win==='fruit'?0:4;
  /* Visual order = FOODS order clockwise from top: 0 Apple,1 Lemon,2 Strawberry,3 Mango,4 Fish,5 Burger,6 Pizza,7 Chicken.
-    Light advances exactly +1 card per step; final step totalSteps%8===target, so it stops ON the winner card. */
- const totalSteps=40+target,lockAt=4.6,p=Math.max(0,Math.min(1,elapsed/lockAt)),eased=1-Math.pow(1-p,1.6);
+    Light advances exactly +1 card per step; final step totalSteps%8===target, so it stops ON the winner card.
+    Kom step + norom easing: light smooth ghurbe, charpashe jhapajhapi hobe na. */
+ const totalSteps=24+target,lockAt=4.6,p=Math.max(0,Math.min(1,elapsed/lockAt)),eased=1-Math.pow(1-p,1.35);
  const step=elapsed>=lockAt?totalSteps:Math.min(totalSteps-1,Math.floor(eased*totalSteps)),idx=step%8,locked=elapsed>=lockAt;
  return{win,target,step,totalSteps,idx:locked?target:idx,locked,finalCards:greedyFinalCards(win)}}
 function greedyPrizeCalc(g,win){
@@ -3206,12 +3324,12 @@ function greedyTick(){const body=document.getElementById('greedyBody');if(!body)
  const lb=document.getElementById('roundLabel');if(lb)lb.textContent=info.phase==='bet'?'Bet Time':info.phase==='drawing'?'Drawing':'Show Time';
  if(info.phase==='drawing'){const elapsed=(Date.now()/1000)%45-30,st=greedyLightState(info.round,elapsed);
   document.querySelectorAll('.foodCard').forEach((e,j)=>{const on=st.locked?st.finalCards.includes(j):j===st.idx;
-   e.classList.toggle('lit',on);e.classList.toggle('winner',st.locked&&on);e.classList.toggle('dim',!on)});
+   e.classList.toggle('lit',on);e.classList.toggle('winner',st.locked&&on);e.classList.toggle('dim',!on);e.classList.toggle('trail',!st.locked&&j===(st.idx+7)%8)});
   const r=document.getElementById('lightReadout');
   const cf=document.getElementById('catFruit'),cp=document.getElementById('catPizza');if(cf)cf.classList.toggle('glow',st.locked&&st.win==='fruit');if(cp)cp.classList.toggle('glow',st.locked&&st.win==='pizza');
   if(r)r.textContent=st.locked?'💡 Light stopped on: '+greedyWinLabel(st.win):'💡 Light now: '+FOODS[st.idx][0]+' x'+FOODS[st.idx][2]}
  if(info.phase==='show'){const win=greedyWinner(info.round),shown=greedyFinalCards(win);
-  document.querySelectorAll('.foodCard').forEach((e,j)=>{e.classList.toggle('lit',shown.includes(j));e.classList.toggle('winner',shown.includes(j));e.classList.toggle('dim',!shown.includes(j))});
+  document.querySelectorAll('.foodCard').forEach((e,j)=>{e.classList.toggle('lit',shown.includes(j));e.classList.toggle('winner',shown.includes(j));e.classList.toggle('dim',!shown.includes(j));e.classList.remove('trail')});
   const cf=document.getElementById('catFruit'),cp=document.getElementById('catPizza');if(cf)cf.classList.toggle('glow',win==='fruit');if(cp)cp.classList.toggle('glow',win==='pizza');const r=document.getElementById('lightReadout');if(r)r.textContent='💡 Light stopped on: '+greedyWinLabel(win)}}
 
 function greedyRoundTime(round){const d=new Date(round*45000);
@@ -3248,6 +3366,206 @@ function openGreedyInfo(){clearGameTimer();const info=greedyInfo();
  <div class="greedyInfoList">${rows.join('')}</div>
  <button class="gold" onclick="openGame(currentGame,currentGameName)">← Back to Greedy</button></div>`)}
 function startGreedyClock(){clearGameTimer();greedyLastPhase='';settleStaleGreedy().finally(()=>{if(!document.getElementById('greedyBody'))return;greedyTick();gameTimer=setInterval(greedyTick,120)})}
+
+
+// ===== Crazy Fruit: Greedy-r same round system (Bet 30s -> Drawing 5s -> Show 10s) =====
+/* Fruit group = Orange/Lemon/Grapes/Cherry x5 sob hit; Outside group =
+   Strawberry x45 / Mango x25 / Watermelon x15 / Apple x10 nijer multiplier-e hit.
+   Side Fruit/Outside indicator only, side bet na. Cup/rocket-e game coin jog hobe na. */
+const CRAZY_CHIPS=[10000,50000,100000,500000,1000000,5000000];
+function crazyInfo(now){const sec=Math.floor((now||Date.now())/1000),round=Math.floor(sec/45),t=sec%45;
+ return{round,t,phase:t<30?'bet':t<35?'drawing':'show',left:t<30?30-t:t<35?35-t:45-t}}
+function crazyWinner(round){let x=(((round^0x9e3779b9)>>>0)*2654435761)>>>0;x^=x>>13;x=(x*1274126177)>>>0;x^=x>>16;
+ const r=x%100;if(r<3)return'fruit';if(r<6)return'outside';return Math.floor((x/100)%8)}
+function crazyBets(round){const g=extra.crazyRound;
+ if(!g||g.round!==round)return{round,bets:{},settled:false};return g}
+function crazyBetTotal(g){return Object.entries(g.bets||{}).filter(([k])=>k!=='fruit'&&k!=='outside').reduce((a,[,v])=>a+(v||0),0)}
+function crazyChipsHtml(){return `<div class="chooseWager">Choose the amount wager → Choose fruit</div>
+<div class="chipScrollWrap"><button class="chipArrow left" onclick="scrollCrazyChips(-1)" title="Previous chips">◀</button><div class="chipFade left"></div>
+<div class="greedyChips" id="crazyChips" onwheel="crazyChipWheel(event)" onpointerdown="crazyChipDragStart(event)" onpointermove="crazyChipDragMove(event)" onpointerup="crazyChipDragEnd(event)" onpointercancel="crazyChipDragEnd(event)">${CRAZY_CHIPS.map((x,i)=>`<button data-chip="${x}" class="${bet===x?'on':''}" style="background:${TILE_COLORS[i%TILE_COLORS.length]}" onclick="setCrazyBet(${x})">${chipLabel(x)}</button>`).join('')}</div>
+<div class="chipFade right"></div><button class="chipArrow right" onclick="scrollCrazyChips(1)" title="More chips: 5M">▶</button></div>
+<div class="chipHint">Drag left for 5M</div>`}
+function scrollCrazyChips(d){const e=document.getElementById('crazyChips');if(e)e.scrollBy({left:d*230,behavior:'smooth'})}
+function crazyChipWheel(ev){const e=document.getElementById('crazyChips');if(!e||e.scrollWidth<=e.clientWidth)return;if(Math.abs(ev.deltaY)>Math.abs(ev.deltaX)){ev.preventDefault();e.scrollLeft+=ev.deltaY}}
+let crazyChipDrag=null;
+function crazyChipDragStart(ev){const e=document.getElementById('crazyChips');if(!e)return;crazyChipDrag={x:ev.clientX,sl:e.scrollLeft,moved:false};e.setPointerCapture&&ev.pointerId!==undefined&&e.setPointerCapture(ev.pointerId)}
+function crazyChipDragMove(ev){const e=document.getElementById('crazyChips');if(!e||!crazyChipDrag)return;const dx=ev.clientX-crazyChipDrag.x;if(Math.abs(dx)>4)crazyChipDrag.moved=true;if(crazyChipDrag.moved)e.scrollLeft=crazyChipDrag.sl-dx}
+function crazyChipDragEnd(ev){const e=document.getElementById('crazyChips');if(crazyChipDrag&&crazyChipDrag.moved&&e){const block=clickEv=>{clickEv.stopPropagation();clickEv.preventDefault()};e.addEventListener('click',block,{capture:true,once:true})}crazyChipDrag=null}
+function setCrazyBet(x){bet=x;document.querySelectorAll('#crazyChips button').forEach(b=>b.classList.toggle('on',Number(b.dataset.chip)===x))}
+function renderCrazyBody(){const old=document.getElementById('crazyChips');const sl=old?old.scrollLeft:0;const e=document.getElementById('crazyBody');if(!e)return;e.innerHTML=crazyHtml();const n=document.getElementById('crazyChips');if(n)n.scrollLeft=sl}
+function crazyHistoryHtml(round){const start=crazyInfo().phase==='show'?0:1;return `<div class="greedyHistory">${[0,1,2,3,4,5,6,7].map(i=>{const n=start+i,w=crazyWinner(round-n);
+ const icon=w==='fruit'?'🍊':w==='outside'?'🍉':FRUITS[w][0];
+ const label=w==='fruit'?'Fruit':w==='outside'?'Outside':FRUITS[w][1];
+ return `<span class="${i===0?'new':''}" title="${label}">${i===0?'<em>New</em>':''}${icon}</span>`}).join('')}</div>`}
+function crazyOnlinePlayers(){const seen=new Set(),out=[];
+ (seats||[]).slice().sort((a,b)=>Number(a.seat_no)-Number(b.seat_no)).forEach(x=>{const pid=x&&x.profile_id;if(pid==null||seen.has(String(pid)))return;seen.add(String(pid));out.push({id:pid,seatNo:Number(x.seat_no)})});
+ if(me&&me.id!=null&&!seen.has(String(me.id)))out.unshift({id:me.id,seatNo:null});
+ out.sort((a,b)=>((me&&String(b.id)===String(me.id))?1:0)-((me&&String(a.id)===String(me.id))?1:0)||((a.seatNo==null?99:a.seatNo)-(b.seatNo==null?99:b.seatNo)));
+ return out}
+function crazyPlayersHtml(g){const players=crazyOnlinePlayers(),myTotal=crazyBetTotal(g||{bets:{}});
+ const cards=players.map(pl=>{const isMe=me&&String(pl.id)===String(me.id);const p=isMe?me:profiles[pl.id];
+  const name=(p&&p.name)||(profileSnaps[pl.id]&&profileSnaps[pl.id].name)||('ID '+(100000+Number(pl.id)));
+  const sub=isMe?('You · 🪙 '+fmt(myTotal)):(pl.seatNo===0?'Host · Online':'Online');
+  return `<div class="gPlayer ${isMe?'me':''}"><span class="gOnlineDot"></span>${avatarHtml(name,avatarOf(pl.id,p),42)}<span class="gName">${svipName(name,pl.id)}</span><span class="gSub">${sub}</span></div>`}).join('');
+ return `<div class="greedyPlayers" id="crazyPlayers"><div class="greedyPlayersHead"><b>🟢 Online Players (${players.length})</b><span class="greedyMyBet">My Bet 🪙 ${fmt(myTotal)}</span></div><div class="greedyPlayerRow">${cards||'<div class="gPlayer"><span class="gName">Online</span></div>'}</div></div>`}
+let crazyPlayersSig='',crazyProfileFetchAt=0;
+function refreshCrazyPlayers(){const box=document.getElementById('crazyPlayers');if(!box)return;
+ const info=crazyInfo(),g=crazyBets(info.round);
+ const sig=crazyOnlinePlayers().map(pl=>{const p=profiles[pl.id];return pl.id+':'+((p&&p.name)||'')+':'+(avatarOf(pl.id,p)?1:0)}).join('|')+'#'+crazyBetTotal(g);
+ if(sig!==crazyPlayersSig){crazyPlayersSig=sig;box.outerHTML=crazyPlayersHtml(g)}
+ if(Date.now()-crazyProfileFetchAt>5000){crazyProfileFetchAt=Date.now();const ids=crazyOnlinePlayers().map(pl=>pl.id);
+  if(ids.length&&typeof fetchProfiles==='function')fetchProfiles(ids).then(ch=>{if(ch){crazyPlayersSig='';refreshCrazyPlayers()}}).catch(()=>{})}}
+/* Crazy Fruit Top1-3: shudhu ei round-e jara shotti coin dhoreche ebong
+   sobcheye beshi peyeche. Keu na dhorle / keu na jitle list faka.
+   Purono history (extra.gameTop) ekhane kokhono dekhano hobe na. */
+let crazyBetEvents={round:-1,map:{},fetchAt:0,fetching:false};
+function crazyTopBettors(round,win){const by={};
+ const add=(uid,name,target,amount)=>{if(uid==null||!(amount>0))return;const k=String(uid);
+  if(!by[k])by[k]={id:uid,name:name||'',bets:{},total:0};
+  if(name)by[k].name=name;by[k].bets[target]=(by[k].bets[target]||0)+amount;by[k].total+=amount};
+ if(crazyBetEvents.round===round)Object.values(crazyBetEvents.map).forEach(ev=>{
+  if(ev&&Number(ev.round)===Number(round))add(ev.userId,ev.name,String(ev.target),Number(ev.amount)||0)});
+ const ownSynced=me&&crazyBetEvents.round===round&&Object.values(crazyBetEvents.map).some(ev=>ev&&String(ev.userId)===String(me.id));
+ if(me&&!ownSynced){const g=crazyBets(round);Object.entries(g.bets||{}).forEach(([k,v])=>add(me.id,me.name,k,Number(v)||0))}
+ return Object.values(by).map(u=>Object.assign({},u,{prize:crazyPrizeCalc({bets:u.bets},win)}))
+  .filter(u=>u.prize>0).sort((a,b)=>b.prize-a.prize||b.total-a.total).slice(0,3)}
+function crazyTopListHtml(round,win){const tops=crazyTopBettors(round,win);if(!tops.length)return '';
+ const medal=['🥇','🥈','🥉'];
+ return `<div class="greedyTopList"><h4>👑 Top Winners</h4>${tops.map((t,i)=>{
+  const pp=profiles[t.id];const nm=(pp&&pp.name)||t.name||('ID '+(100000+Number(t.id)));
+  return `<div class="gTopRow r${i+1}"><span class="gTopRank">${medal[i]}<small>Top${i+1}</small></span>${avatarHtml(nm,avatarOf(t.id,pp),44)}<span class="gTopWho"><b>${svipName(nm,t.id)}</b><small>ID: ${100000+Number(t.id)}</small></span><span class="gTopPrize"><span class="gCoin">🪙</span> ${fmt(t.prize)}<small>Bet 🪙 ${fmt(t.total)}</small></span></div>`}).join('')}</div>`}
+async function publishCrazyBet(ev){if(!db||!me)return;
+ try{const rid=(room&&room.id)||(typeof rechargeRoomId==='function'?await rechargeRoomId():null);if(!rid)return;
+  await db.from('messages').insert({room_id:rid,profile_id:me.id,name:'__SH_CRAZY_BET__',text:JSON.stringify(ev)})}catch(e){}}
+async function fetchCrazyBets(round){if(!db||crazyBetEvents.fetching)return;
+ if(crazyBetEvents.round!==round)crazyBetEvents={round,map:{},fetchAt:0,fetching:false};
+ if(Date.now()-crazyBetEvents.fetchAt<1800)return;
+ crazyBetEvents.fetching=true;crazyBetEvents.fetchAt=Date.now();let changed=false;
+ try{const q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_CRAZY_BET__').order('id',{ascending:false}).limit(300);
+  (q.data||[]).forEach(m=>{try{const ev=JSON.parse(m.text);
+   if(ev&&ev.betId&&Number(ev.round)===Number(round)&&!crazyBetEvents.map[ev.betId]){
+    if(ev.userId==null)ev.userId=m.profile_id;crazyBetEvents.map[ev.betId]=ev;changed=true;
+    /* Onno player-er Crazy Fruit bet cup-e jog hobe na, shudhu gift. */}}catch(e){}})}catch(e){}
+ crazyBetEvents.fetching=false;
+ if(changed&&document.getElementById('crazyBody')&&crazyInfo().round===round){
+  const ids=[...new Set(Object.values(crazyBetEvents.map).map(e=>e.userId).filter(x=>x!=null))];
+  if(ids.length&&typeof fetchProfiles==='function')fetchProfiles(ids).then(()=>{if(document.getElementById('crazyBody')&&crazyInfo().phase==='show')renderCrazyBody()}).catch(()=>{});
+  if(crazyInfo().phase==='show')renderCrazyBody()}}
+function crazyHtml(){const info=crazyInfo(),g=crazyBets(info.round),win=crazyWinner(info.round);
+ const pos=[[50,13],[76.2,23.8],[87,50],[76.2,76.2],[50,87],[23.8,76.2],[13,50],[23.8,23.8]];
+ const label=info.phase==='bet'?'Bet Time':info.phase==='drawing'?'Drawing':'Show Time';
+ let overlay='';
+ if(info.phase==='bet'&&info.t<3)overlay='<div class="greedyBanner">🎉 Betting Started!</div>';
+ if(info.phase==='show'){const prize=g.prize||0,total=crazyBetTotal(g);
+  const wlabel=win==='fruit'?'🍊 Fruit':win==='outside'?'🍉 Outside':FRUITS[win][0]+' '+FRUITS[win][1];
+  const topHtml=crazyTopListHtml(info.round,win);
+  overlay=`<div class="youWin${topHtml?' hasTops':''}"><div class="bigFood">${win==='fruit'?'🍊':win==='outside'?'🍉':FRUITS[win][0]}</div>
+  <h2>${prize>0?'YOU WIN':total>0?wlabel+' hit':'You did not bet'}</h2>
+  <p>${wlabel}${typeof win==='number'?' x'+FRUITS[win][2]:''}</p>
+  <p>${prize>0?'🪙 +'+fmt(prize):total>0?'Bet 🪙 '+fmt(total):'Bet in the next round'}</p>
+  ${topHtml}</div>`}
+ crazyPlayersSig='';return `${crazyPlayersHtml(g)}<div class="greedyStage"><div class="greedyTrophy">🏆<small>99+</small></div><div class="greedyWheel" id="crazyWheel">
+ ${FRUITS.map((f,i)=>{const b=g.bets[i]||0;return `<div class="foodCard ${b?'hasBet':''}" id="gtile${i}" style="left:${pos[i][0]}%;top:${pos[i][1]}%" onclick="placeCrazyBet('${i}')">${b?`<em class="betLabel">🪙 ${fmt(b)}</em>`:''}<span>${FRUITS[i][0]}</span><small>x${f[2]}</small></div>`}).join('')}
+ <div class="greedyCenter"><div class="cat">🍇</div><b id="roundLabel">${label}</b><div class="count" id="roundCount">${info.left}s</div></div>
+ ${overlay}</div>
+ <div class="catBetRow"><div class="catBet catIndicator fruit ${info.phase==='show'&&win==='fruit'?'glow':''}" id="catFruit" aria-label="Fruit group indicator"><span class="catIcon">${'🍊'}</span><span class="catLabel">Fruit</span><small>x5 all hit</small></div>
+ <div class="todayWin">TODAY'S WIN <b>${fmt(gameTodayWin('crazy'))}</b></div>
+ <div class="catBet catIndicator pizza ${info.phase==='show'&&win==='outside'?'glow':''}" id="catOutside" aria-label="Outside group indicator"><span class="catIcon">${'🍉'}</span><span class="catLabel">Outside</span><small>all hit</small></div></div>
+ <div class="lightReadout" id="lightReadout">${info.phase==='drawing'?'💡 Drawing...':'💡 Light now: —'}</div>
+ ${crazyChipsHtml()}
+ ${crazyHistoryHtml(info.round)}
+ <div class="greedyMiles"><div class="mileTrack"><i></i></div>${[['🧰','5M'],['💚','50M'],['💙','250M'],['❤️','500M'],['💜','2500M']].map(x=>`<span><b>${x[0]}</b>${x[1]}</span>`).join('')}</div></div>`}
+async function placeCrazyBet(target){if(target==='fruit'||target==='outside')return;const info=crazyInfo();
+ if(info.phase!=='bet'){toast('Bet Time is over. Bet in the next round.');return}
+ const amount=bet;if(!await spend(amount))return;
+ let g=crazyBets(info.round);g.bets=g.bets||{};g.bets[target]=(g.bets[target]||0)+amount;
+ extra.crazyRound=g;ensureGameWinDay();extra.gamesToday=(extra.gamesToday||0)+1;saveExtra();
+ const gev={betId:'cb'+Date.now().toString(36)+Math.random().toString(36).slice(2,9),round:info.round,userId:me.id,name:me.name,target:String(target),amount,at:Date.now(),roomId:room?room.id:(ownRoom?ownRoom.id:null)};
+ recordGamePlay(amount,'Crazy Fruit','gamebet:'+gev.betId);
+ if(crazyBetEvents.round!==info.round)crazyBetEvents={round:info.round,map:{},fetchAt:0,fetching:false};
+ crazyBetEvents.map[gev.betId]=gev;publishCrazyBet(gev);
+ floatCoin(amount,false);
+ renderCrazyBody();crazyTick()}
+function crazyWinLabel(win){return win==='fruit'?'🍊 Fruit':win==='outside'?'🍉 Outside':FRUITS[win][0]+' '+FRUITS[win][1]}
+function crazyFinalCards(win){return win==='fruit'?[0,1,2,3]:win==='outside'?[4,5,6,7]:[win]}
+function crazyLightState(round,elapsed){const win=crazyWinner(round),target=typeof win==='number'?win:win==='fruit'?0:4;
+ /* Visual order = FRUITS order clockwise from top: 0 Apple,1 Lemon,2 Strawberry,3 Mango,4 Fish,5 Burger,6 Outside,7 Chicken.
+    Light advances exactly +1 card per step; final step totalSteps%8===target, so it stops ON the winner card. */
+ const totalSteps=40+target,lockAt=4.6,p=Math.max(0,Math.min(1,elapsed/lockAt)),eased=1-Math.pow(1-p,1.6);
+ const step=elapsed>=lockAt?totalSteps:Math.min(totalSteps-1,Math.floor(eased*totalSteps)),idx=step%8,locked=elapsed>=lockAt;
+ return{win,target,step,totalSteps,idx:locked?target:idx,locked,finalCards:crazyFinalCards(win)}}
+function crazyPrizeCalc(g,win){
+ if(win==='fruit')return [0,1,2,3].reduce((a,i)=>a+(g.bets[i]||0)*5,0);
+ if(win==='outside')return [4,5,6,7].reduce((a,i)=>a+(g.bets[i]||0)*FRUITS[i][2],0);
+ return (g.bets[win]||0)*FRUITS[win][2]}
+function recordCrazyHistory(g,prize){extra.crazyHistory=extra.crazyHistory||[];
+ if(extra.crazyHistory.some(r=>r.round===g.round))return;
+ const win=crazyWinner(g.round),total=crazyBetTotal(g);
+ extra.crazyHistory.push({round:g.round,at:g.round*45000,win:crazyWinLabel(win),bet:total,bets:Object.assign({},g.bets||{}),prize:prize||0,net:(prize||0)-total,tops:crazyTopBettors(g.round,win).map(t=>({id:t.id,name:t.name,prize:t.prize,bet:t.total}))});
+ extra.crazyHistory=extra.crazyHistory.slice(-100)}
+async function settleCrazy(info){let g=crazyBets(info.round);
+ if(g.settled){recordCrazyHistory(g,g.prize||0);saveExtra();return}
+ const win=crazyWinner(info.round),prize=crazyPrizeCalc(g,win);
+ g.settled=true;g.prize=prize;extra.crazyRound=g;
+ extra.prevWinner=crazyWinLabel(win);
+ recordCrazyHistory(g,prize);
+ saveExtra();if(prize>0){await earn(prize,'crazy');floatCoin(prize,true)}}
+async function settleStaleCrazy(){const g=extra.crazyRound;
+ if(g&&g.round<crazyInfo().round&&!g.settled)await settleCrazy({round:g.round})}
+let crazyLastPhase='';
+function crazyTick(){const body=document.getElementById('crazyBody');if(!body){clearGameTimer();return}
+ refreshCrazyPlayers();
+ const info=crazyInfo(),key=info.round+info.phase;fetchCrazyBets(info.round);
+ if(key!==crazyLastPhase){crazyLastPhase=key;
+  if(info.phase==='show')settleCrazy(info).then(()=>renderCrazyBody());
+  renderCrazyBody()}
+ const c=document.getElementById('roundCount');if(c)c.textContent=info.left+'s';
+ const lb=document.getElementById('roundLabel');if(lb)lb.textContent=info.phase==='bet'?'Bet Time':info.phase==='drawing'?'Drawing':'Show Time';
+ if(info.phase==='drawing'){const elapsed=(Date.now()/1000)%45-30,st=crazyLightState(info.round,elapsed);
+  document.querySelectorAll('.foodCard').forEach((e,j)=>{const on=st.locked?st.finalCards.includes(j):j===st.idx;
+   e.classList.toggle('lit',on);e.classList.toggle('winner',st.locked&&on);e.classList.toggle('dim',!on)});
+  const r=document.getElementById('lightReadout');
+  const cf=document.getElementById('catFruit'),cp=document.getElementById('catOutside');if(cf)cf.classList.toggle('glow',st.locked&&st.win==='fruit');if(cp)cp.classList.toggle('glow',st.locked&&st.win==='outside');
+  if(r)r.textContent=st.locked?'💡 Light stopped on: '+crazyWinLabel(st.win):'💡 Light now: '+FRUITS[st.idx][0]+' x'+FRUITS[st.idx][2]}
+ if(info.phase==='show'){const win=crazyWinner(info.round),shown=crazyFinalCards(win);
+  document.querySelectorAll('.foodCard').forEach((e,j)=>{e.classList.toggle('lit',shown.includes(j));e.classList.toggle('winner',shown.includes(j));e.classList.toggle('dim',!shown.includes(j))});
+  const cf=document.getElementById('catFruit'),cp=document.getElementById('catOutside');if(cf)cf.classList.toggle('glow',win==='fruit');if(cp)cp.classList.toggle('glow',win==='outside');const r=document.getElementById('lightReadout');if(r)r.textContent='💡 Light stopped on: '+crazyWinLabel(win)}}
+
+function crazyRoundTime(round){const d=new Date(round*45000);
+ return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'})+' · '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}
+function crazyBetDetail(bets){const parts=Object.entries(bets||{}).filter(([k,v])=>v>0&&k!=='fruit'&&k!=='outside').map(([k,v])=>{
+ const label=k==='fruit'?'🍊 Fruit':k==='outside'?'🍉 Outside':FRUITS[Number(k)][0]+' '+FRUITS[Number(k)][1];
+ return label+' 🪙 '+fmt(v)});return parts.length?parts.join(' · '):'No bet'}
+function openCrazyInfo(){clearGameTimer();const info=crazyInfo();
+ const rec={};(extra.crazyHistory||[]).forEach(r=>rec[r.round]=r);
+ const cur=crazyBets(info.round);
+ const rows=[];
+ for(let n=0;n<30;n++){const round=info.round-n,win=crazyWinner(round),r=rec[round];
+  const isCur=n===0&&info.phase!=='show';
+  const myBet=isCur?crazyBetTotal(cur):(r?r.bet:0);
+  const detail=isCur?crazyBetDetail(cur.bets):(r?crazyBetDetail(r.bets):'No bet');
+  let result;
+  if(isCur)result='<span class="won">⏳ Round in progress — result pending</span>';
+  else if(!r||!r.bet)result='I did not bet · 🪙 0';
+  else if(r.prize>0)result='<span class="won">✅ Won 🪙 +'+fmt(r.prize)+' (Profit +'+fmt(r.net)+')</span>';
+  else result='<span class="lost">❌ Lost 🪙 −'+fmt(r.bet)+'</span>';
+  const tops=r&&r.tops&&r.tops.length?r.tops.map((t,i)=>['🥇','🥈','🥉'][i]+' '+esc(t.name)+(t.id!=null?' · ID '+(100000+Number(t.id)):'')+' 🪙 '+fmt(t.prize)).join('<br>'):'—';
+  rows.push(`<div class="greedyInfoRow ${isCur?'current':''}">
+   <div class="rhead"><span>${isCur?'▶ Current Round':'Round'} · ${crazyRoundTime(round)}</span><span>${isCur?'?':crazyWinLabel(win)}</span></div>
+   <div class="rline">🏆 Winner: <b>${isCur?'Known after Drawing':crazyWinLabel(win)+(typeof win==='number'?' x'+FRUITS[win][2]:'')}</b></div>
+   <div class="rline">🎯 My bet: <b>🪙 ${fmt(myBet)}</b> — ${detail}</div>
+   <div class="rline">${result}</div>
+   <div class="rline">👑 Top winners:<br>${tops}</div></div>`)}
+ openModal(`<div class="gameSheet greedyBg crazyBg"><div class="gameTitleRow"><h3>ℹ️ Crazy Fruit Info</h3><button class="infoBtn" onclick="openGame(currentGame,currentGameName)">← Crazy Fruit</button></div>
+ <p class="gameNote"><b>Round:</b> Bet Time 30s → Drawing 5s → Show 10s, round after round.<br>
+ <b>Chips:</b> 10K · 50K · 100K · 500K · 1M · 5M — drag the chip row left for 5M. Select a chip, then touch a fruit circle to bet.</p>
+ <div class="paytable">${FRUITS.map((f,i)=>`<div>${FRUITS[i][0]} ${f[1]} = <b>x${f[2]}</b></div>`).join('')}
+ <div>${'🍊'} Fruit = <b>Orange/Lemon/Grapes/Cherry all hit x5 — indicator only, no side bet</b></div><div>${'🍉'} Outside = <b>Strawberry/Mango/Watermelon/Apple all hit own multiplier — indicator only, no side bet</b></div></div>
+ <h4 style="text-align:center;color:#ffe082;margin:12px 0 7px">📜 Full History — winner, my bet, and win or loss for each round</h4>
+ <div class="greedyInfoList">${rows.join('')}</div>
+ <button class="gold" onclick="openGame(currentGame,currentGameName)">← Back to Crazy Fruit</button></div>`)}
+function startCrazyClock(){clearGameTimer();crazyLastPhase='';settleStaleCrazy().finally(()=>{if(!document.getElementById('crazyBody'))return;crazyTick();gameTimer=setInterval(crazyTick,120)})}
+
 
 // ===== Original Ludo: 4 players, human + 3 computer =====
 const LUDO_COLORS=['red','green','yellow','blue'];
@@ -3339,6 +3657,7 @@ function openGame(kind,name){clearGameTimer();currentGame=kind;currentGameName=n
  let cls='gemsBg',icon='🎮',body='';
  if(kind==='ludo'){cls='ludoBg';icon='🎲';loadLudo();body='<div id="ludoBody">'+ludoHtml()+'</div>'}
  else if(kind==='greedy'){cls='greedyBg';icon='🐘';bet=100000;body='<div id="greedyBody">'+greedyHtml()+'</div>'}
+ else if(kind==='crazy'){cls='greedyBg crazyBg';icon='🍇';bet=100000;body='<div id="crazyBody">'+crazyHtml()+'</div>'}
  else if(kind==='fruit'){cls='fruitBg';icon='🍓';body=wheelHtml(kind)}
  else if(kind==='slot'){cls='slotBg';icon='7️⃣';if(!chipList().includes(bet))bet=5000;body='<div id="slotBody">'+slotHtml()+'</div>'}
  else if(kind==='crash'){cls='crashBg';icon='🚀';if(!CRASH_CHIPS.includes(bet))bet=10000;ensureCrashState();body='<div id="crashBody">'+crashHtml()+'</div>'}
@@ -3347,8 +3666,8 @@ function openGame(kind,name){clearGameTimer();currentGame=kind;currentGameName=n
  else if(kind==='wheel'){cls='wheelGameBg';icon='🎡';body=`${chipsHtml()}<div class="gameStage"><div class="spinWheel" id="giftWheel" style="transform:rotate(${wheelRot}deg)">🎁</div></div><div class="resultBanner" id="resultBanner"></div><button class="gold" onclick="playGiftWheel()">🎡 Spin Wheel</button>`}
  else{const icons={gems:'💎',cards:'🃏',fish:'🐠'};icon=icons[kind]||'🎮';
   body=`${chipsHtml()}<div class="gameStage"><div class="stageBig" id="genBox">${icon}</div><p class="gameNote">${esc(name)} · Win hole bet er 2x-10x coin</p></div><div class="resultBanner" id="resultBanner"></div><button class="gold" onclick="playGeneric()">▶ Play · 🪙 ${fmt(bet)}</button>`}
- openModal(`<div class="gameSheet ${cls}" id="gameSheet">${kind==='crash'||kind==='slot'?'':kind==='ludo'?'<h3>🎲 Ludo</h3><div class="gameTop"><span class="gamePill coinNow" id="gameCoins">🪙 '+fmt(me.coins)+'</span><span class="gamePill">TODAY\'S WIN 🪙 '+fmt(gameTodayWin('ludo'))+'</span><span class="gamePill">4 Players</span></div>':gameHead(icon)}${body}${kind==='greedy'||kind==='ludo'||kind==='crash'||kind==='slot'?'':gameFoot()}</div>`);
- if(kind==='greedy')startGreedyClock();else if(kind==='crash')startCrashClock();else if(kind==='fruit')startRoundClock();else if(kind==='ludo'){const st=loadLudo();if(st.turn!==0&&st.winner<0)scheduleLudoAI(700)}}
+ openModal(`<div class="gameSheet ${cls}" id="gameSheet">${kind==='crash'||kind==='slot'?'':kind==='ludo'?'<h3>🎲 Ludo</h3><div class="gameTop"><span class="gamePill coinNow" id="gameCoins">🪙 '+fmt(me.coins)+'</span><span class="gamePill">TODAY\'S WIN 🪙 '+fmt(gameTodayWin('ludo'))+'</span><span class="gamePill">4 Players</span></div>':gameHead(icon)}${body}${kind==='greedy'||kind==='crazy'||kind==='ludo'||kind==='crash'||kind==='slot'?'':gameFoot()}</div>`);
+ if(kind==='greedy')startGreedyClock();else if(kind==='crazy')startCrazyClock();else if(kind==='crash')startCrashClock();else if(kind==='fruit')startRoundClock();else if(kind==='ludo'){const st=loadLudo();if(st.turn!==0&&st.winner<0)scheduleLudoAI(700)}}
 function floatCoin(amount,plus){const s=document.getElementById('gameSheet');if(!s)return;
  const e=document.createElement('div');e.className='floatCoin '+(plus?'plus':'minus');
  e.textContent=(plus?'+':'−')+'🪙 '+fmt(amount);s.appendChild(e);setTimeout(()=>e.remove(),1250);
@@ -4116,19 +4435,19 @@ function storeItem(name){for(const c in STORE){const x=STORE[c].find(i=>i[1]===n
 function usingItem(cat){return Object.keys(extra.using||{}).find(n=>extra.using[n]&&storeItem(n)?.cat===cat)}
 function openStore(tab){if(tab)storeTab=tab;
  openModal(`<h3>🛍️ Store</h3><p class="muted">Animated Theme · Frame · Vehicle · Entry · Free Fire Mic Skin sob user-er jonno free — kotha bollei wave + agun dekhabe.</p><div class="tabs">${Object.keys(STORE).map(t=>`<button class="${storeTab===t?'on':''}" onclick="openStore('${t}')">${t}</button>`).join('')}</div>
- <div class="storeGrid">${STORE[storeTab].map(x=>{const owned=extra.items.includes(x[1]),using=extra.using[x[1]];return `<div class="storeCard"><div class="storePreview" style="background:${x[3]}">${storeTab==='Frame'?`<div class="framePreview">${extra.avatar?`<img src="${extra.avatar}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`:esc((me.name||'?')[0])}</div>`:`<span class="${x[1]==='Free Fire Mic Skin'?'freeSkinIcon':''}">${x[0]}</span>`}</div><b>${x[1]}</b><br>${x[2]===0?'🆓 FREE · Sob user use korte parbe':'🪙 '+fmt(x[2])+' · 30 Days'}<br><button class="alt" onclick="previewStoreItem('${x[1]}')">▶ Preview</button><button onclick="${owned?`useItem('${x[1]}',true)`:`buyItem('${x[1]}',${x[2]})`}">${using?'✅ Using':owned?'Use':'Buy'}</button></div>`}).join('')}</div>
+ <div class="storeGrid">${STORE[storeTab].map(x=>{const owned=extra.items.includes(x[1]),using=extra.using[x[1]];return `<div class="storeCard"><div class="storePreview" style="background:${x[3]}">${storeTab==='Frame'?`<div class="framePreview">${extra.avatar?`<img src="${extra.avatar}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`:esc((me.name||'?')[0])}</div>`:`<span class="${x[1]==='Free Fire Mic Skin'?'freeSkinIcon':''}">${x[0]}</span>`}</div><b>${x[1]}</b><br>${x[2]===0?'🆓 FREE · Sob user use korte parbe':'🪙 '+fmt(x[2])+' · 30 Days'}<br>${using?'✅ Using<br>':''}<button class="alt" onclick="previewStoreItem('${x[1]}')">▶ Preview</button><button onclick="${owned?`useItem('${x[1]}')`:`buyItem('${x[1]}',${x[2]})`}">${using?'Unuse':owned?'Use':'Buy'}</button></div>`}).join('')}</div>
  <button class="alt" onclick="openMyItems()">🎒 My Items</button>`)}
-function previewStoreItem(name){const it=storeItem(name);if(!it)return;if(it.name==='Free Fire Mic Skin'){const flames='<i></i>'.repeat(16);openModal(`<h3>🔥 Free Fire Mic Skin</h3><div class="storePreview" style="height:240px;background:${it.bg}"><div class="seat occupied speaking free-fire-mic-skin freeSkinPreviewSeat" style="--lvl:.9"><div class="avatarwrap"><span class="firemicimg" aria-hidden="true"></span><span class="seatfire" aria-hidden="true">${flames}</span><span class="soundwaves"><i></i><i></i><i></i></span><span class="soundbars"><b></b><b></b><b></b><b></b><b></b></span><span class="soundfloat">♪</span><div class="avatar">🎙️</div></div><small>${esc(me.name||'You')}</small></div></div><p><b>🆓 FREE</b> · Sob user use korte parbe · Kotha bolar sathe sathe wave vasbe, charpashe agun ber hobe.</p><button onclick="useItem('${it.name}',true)">✅ Using</button><button class="alt" onclick="openStore('${it.cat}')">Back</button>`);return}if(it.cat==='Vehicle'||it.cat==='Entry'||it.cat==='Frame')return showEntryAnimation(it);openModal(`<h3>${it.icon} ${it.name}</h3><div class="storePreview" style="height:240px;background:${it.bg}">${it.cat==='Frame'?`<div class="framePreview" style="width:130px;height:130px;font-size:64px">👤</div>`:`<span style="font-size:110px">${it.icon}</span>`}</div><p>${it.price===0?'🆓 FREE · Sob user use korte parbe':'🪙 '+fmt(it.price)+' · 30 Days'}</p><button onclick="buyItem('${it.name}',${it.price})">${extra.items.includes(it.name)?'Use':'Buy'}</button><button class="alt" onclick="openStore('${it.cat}')">Back</button>`)}
+function previewStoreItem(name){const it=storeItem(name);if(!it)return;if(it.name==='Free Fire Mic Skin'){const flames='<i></i>'.repeat(16);openModal(`<h3>🔥 Free Fire Mic Skin</h3><div class="storePreview" style="height:240px;background:${it.bg}"><div class="seat occupied speaking free-fire-mic-skin freeSkinPreviewSeat" style="--lvl:.9"><div class="avatarwrap"><span class="firemicimg" aria-hidden="true"></span><span class="seatfire" aria-hidden="true">${flames}</span><span class="soundwaves"><i></i><i></i><i></i></span><span class="soundbars"><b></b><b></b><b></b><b></b><b></b></span><span class="soundfloat">♪</span><div class="avatar">🎙️</div></div><small>${esc(me.name||'You')}</small></div></div><p><b>🆓 FREE</b> · Sob user use korte parbe · Kotha bolar sathe sathe wave vasbe, charpashe agun ber hobe.</p>${extra.using[it.name]?'<p>✅ Using ache — Unuse chaple remove hoye jabe, pore abar Use kora jabe.</p>':''}<button onclick="useItem('${it.name}')">${extra.using[it.name]?'Unuse':'Use'}</button><button class="alt" onclick="openStore('${it.cat}')">Back</button>`);return}if(it.cat==='Vehicle'||it.cat==='Entry'||it.cat==='Frame')return showEntryAnimation(it);openModal(`<h3>${it.icon} ${it.name}</h3><div class="storePreview" style="height:240px;background:${it.bg}">${it.cat==='Frame'?`<div class="framePreview" style="width:130px;height:130px;font-size:64px">👤</div>`:`<span style="font-size:110px">${it.icon}</span>`}</div><p>${it.price===0?'🆓 FREE · Sob user use korte parbe':'🪙 '+fmt(it.price)+' · 30 Days'}</p><button onclick="${extra.items.includes(it.name)?`useItem('${it.name}')`:`buyItem('${it.name}',${it.price})`}">${extra.using[it.name]?'Unuse':extra.items.includes(it.name)?'Use':'Buy'}</button><button class="alt" onclick="openStore('${it.cat}')">Back</button>`)}
 async function buyItem(name,price){if(name==='Free Fire Mic Skin'||Number(price)===0){if(!extra.items.includes(name))extra.items.push(name);saveExtra();return useItem(name,true)}if(extra.items.includes(name))return useItem(name,true);
  if(!await spend(price))return;extra.items.push(name);saveExtra();useItem(name,true);toast(name+' kena hoyeche ✅')}
 function openMyItems(){const cats=Object.keys(STORE);
  openModal(`<h3>🎒 My Items</h3><div class="tabs">${cats.map(c=>`<button onclick="openStore('${c}')">${c}</button>`).join('')}</div>
- ${extra.items.length?extra.items.map(n=>{const it=storeItem(n);return `<div class="menurow">${it?it.icon:'🎁'} ${esc(n)}<em><button style="width:auto;padding:7px 12px;margin:0" onclick="useItem('${esc(n)}')">${extra.using[n]?'Using':'Use'}</button></em></div>`}).join(''):'<p class="muted">Item nai. Store theke keno.</p>'}`)}
+ ${extra.items.length?extra.items.map(n=>{const it=storeItem(n);return `<div class="menurow">${it?it.icon:'🎁'} ${esc(n)}<em><button style="width:auto;padding:7px 12px;margin:0" onclick="useItem('${esc(n)}')">${extra.using[n]?'Unuse':'Use'}</button></em></div>`}).join(''):'<p class="muted">Item nai. Store theke keno.</p>'}`)}
 function useItem(n,force){const it=storeItem(n);extra.using=extra.using||{};
- if(it&&!force&&extra.using[n]&&n!=='Free Fire Mic Skin')extra.using[n]=false;else{if(it)Object.keys(extra.using).forEach(k=>{if(storeItem(k)?.cat===it.cat)extra.using[k]=false});extra.using[n]=true}
- saveExtra();if(it?.cat==='Theme'&&room){extra.roomTheme[room.id]=n;saveExtra();applyRoomTheme()}
+ if(it&&!force&&extra.using[n])extra.using[n]=false;else{if(it)Object.keys(extra.using).forEach(k=>{if(storeItem(k)?.cat===it.cat)extra.using[k]=false});extra.using[n]=true}
+ if(it?.cat==='Mic Skin'){extra.micSkin=extra.using[n]?(n==='Free Fire Mic Skin'?'fire':extra.micSkin):'';syncMicSkinUsing()}saveExtra();if(it?.cat==='Theme'&&room){extra.roomTheme[room.id]=n;saveExtra();applyRoomTheme()}if(it?.cat==='Mic Skin'){if(room)applyRoomTheme();if(typeof publishMyProfile==='function')publishMyProfile(true)}
  if(it&&(it.cat==='Vehicle'||it.cat==='Entry'||it.cat==='Frame')&&extra.using[n])showEntryAnimation(it);renderMe();if(room)renderSeats();
- if(document.getElementById('modal').style.display!=='none')openStore(it?it.cat:storeTab);toast(n+(extra.using[n]?' use hocche ✅':' bondho'))}
+ const _md=document.getElementById('modal');if(_md&&_md.style.display!=='none'){if(_md.innerHTML.includes('🎒 My Items'))openMyItems();else openStore(it?it.cat:storeTab)}toast(n+(extra.using[n]?' use hocche ✅':' unuse hoyeche — remove kora holo'))}
 function showEntryAnimation(it){const old=document.getElementById('entryOverlay');if(old)old.remove();const d=document.createElement('div');d.id='entryOverlay';d.className='entryOverlay';d.innerHTML=`<div class="giftRays"></div><div class="entryRing"></div><div class="entryRing" style="animation-delay:.7s"></div><div class="entryVehicle">${it.icon}</div><div class="entryName">${it.icon} ${esc(me.name)} room-e dhukeche</div>`+Array.from({length:38},(_,i)=>`<span class="entrySpark" style="left:${5+i*4.3}%;bottom:${8+(i%5)*7}%;animation-delay:${(i%7)*.18}s">${['✨','⭐','💎','🪙'][i%4]}</span>`).join('');document.body.appendChild(d);setTimeout(()=>d.remove(),4600)}
 function playRoomEntry(){const v=usingItem('Vehicle'),e=usingItem('Entry');const it=storeItem(v||e);if(it)setTimeout(()=>showEntryAnimation(it),350)}
 
@@ -4287,7 +4606,7 @@ function applyBundleItems(items){let anim=null;(items||[]).forEach(g=>{if(!g||!g
   extra.items=extra.items||[];if(!extra.items.includes(g.item))extra.items.push(g.item);
   const it=typeof storeItem==='function'?storeItem(g.item):null;extra.using=extra.using||{};
   if(it)Object.keys(extra.using).forEach(k=>{if(storeItem(k)&&storeItem(k).cat===it.cat)extra.using[k]=false});
-  extra.using[g.item]=true;
+  extra.using[g.item]=true;if(g.item==='Free Fire Mic Skin'){extra.micSkin='fire';syncMicSkinUsing()}
   if(it&&it.cat==='Theme'&&room){extra.roomTheme=extra.roomTheme||{};extra.roomTheme[room.id]=g.item;applyRoomTheme()}
   if(it&&(it.cat==='Vehicle'||it.cat==='Entry'||it.cat==='Frame'))anim=it});
  saveExtra();if(anim&&typeof showEntryAnimation==='function')showEntryAnimation(anim)}
@@ -4303,7 +4622,7 @@ async function applyGrant(g){if(!g||!me||String(g.toId)!==String(me.id))return;
  else if(g.type==='item'&&g.item){extra.items=extra.items||[];if(!extra.items.includes(g.item))extra.items.push(g.item);
   const it=typeof storeItem==='function'?storeItem(g.item):null;extra.using=extra.using||{};
   if(it)Object.keys(extra.using).forEach(k=>{if(storeItem(k)&&storeItem(k).cat===it.cat)extra.using[k]=false});
-  extra.using[g.item]=true;saveExtra();
+  extra.using[g.item]=true;if(g.item==='Free Fire Mic Skin'){extra.micSkin='fire';syncMicSkinUsing()}saveExtra();
   if(it&&it.cat==='Theme'&&room){extra.roomTheme=extra.roomTheme||{};extra.roomTheme[room.id]=g.item;saveExtra();applyRoomTheme()}
   if(it&&(it.cat==='Vehicle'||it.cat==='Entry'||it.cat==='Frame')&&typeof showEntryAnimation==='function')showEntryAnimation(it);
   renderMe();queueGrant(g.icon||(it&&it.icon)||'🎁','Admin theke '+(g.item)+' pele! 🎁🎉',(g.cat||(it&&it.cat)||'Gift')+' · My Items-e ache, auto Use hoye geche')}}
@@ -4714,7 +5033,7 @@ setInterval(()=>{const ev=eventList().filter(e=>e.live!==false);if(!ev.length)re
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},4000);
-const SH_BUILD='2026-12-20-room-chat-clear';
+const SH_BUILD='2026-12-20-greedy-smooth-light-boro-icon';
 try{const _qs=new URLSearchParams(location.search);
  if(!_qs.has('code')&&!location.hash.includes('access_token')){
   // GitHub Pages 10 minute cache rakhe: app bondho kore khulleo purono
@@ -4794,7 +5113,12 @@ try{
 (function(){
  const ind=document.getElementById('ptrIndicator'),icon=ind.querySelector('.ptrIcon');
  let startY=0,startX=0,pulling=false,dist=0,refreshing=false;
+ function roomOpen(){
+  const rv=document.getElementById('roomView');
+  return typeof room!=='undefined'&&room&&!roomMinimized&&rv&&rv.style.display==='block';
+ }
  function blocked(){
+  if(roomOpen())return true;
   if(refreshing||typeof me==='undefined'||!me)return true;
   const modal=document.getElementById('modal');
   if(modal&&modal.style.display==='flex')return true;
@@ -4807,8 +5131,7 @@ try{
   return false;
  }
  function atTop(){
-  const rv=document.getElementById('roomView');
-  if(typeof room!=='undefined'&&room&&!roomMinimized&&rv&&rv.style.display==='block')return (window.scrollY||document.documentElement.scrollTop||0)<=2;
+  if(roomOpen())return false;
   return (window.scrollY||document.documentElement.scrollTop||0)<=2;
  }
  function setPull(d){
@@ -4825,17 +5148,12 @@ try{
   ind.style.transform='translateY(-64px)';ind.style.opacity='0';icon.style.transform='';
  }
  async function doRefresh(){
+  if(roomOpen()){reset();return}
   refreshing=true;ind.classList.add('spinning','ready');
   ind.style.transform='translateY(10px)';ind.style.opacity='1';icon.style.transform='';
   const started=Date.now(),jobs=[];
   try{
-   const rv=document.getElementById('roomView');
-   if(typeof room!=='undefined'&&room&&!roomMinimized&&rv&&rv.style.display==='block'){
-    if(typeof refreshSeats==='function')jobs.push(refreshSeats());
-    if(typeof loadChat==='function')jobs.push(loadChat());
-    if(typeof pollSignals==='function')jobs.push(pollSignals());
-    if(typeof syncPeers==='function')jobs.push(syncPeers());
-   }else{
+   if(!roomOpen()){
     if(typeof loadRooms==='function')jobs.push(loadRooms());
     if(typeof pollAdminConfig==='function')jobs.push(pollAdminConfig());
     if(typeof refreshMyCoins==='function')jobs.push(refreshMyCoins());
@@ -4848,10 +5166,21 @@ try{
   setTimeout(()=>{refreshing=false;reset()},wait);
  }
  document.addEventListener('touchstart',e=>{
-  if(blocked()||!atTop()||e.touches.length!==1)return;
+  if(e.touches.length!==1)return;
   startY=e.touches[0].clientY;startX=e.touches[0].clientX;pulling=false;dist=0;
+  if(blocked()||!atTop())return;
  },{passive:true});
  document.addEventListener('touchmove',e=>{
+  if(roomOpen()&&e.touches.length===1){
+   const t=e.target,sc=t&&t.closest?t.closest('#chat,#announceBox.expanded'):null;
+   if(sc){
+    const dy=e.touches[0].clientY-startY;
+    if((sc.scrollTop<=0&&dy>0)||(sc.scrollTop+sc.clientHeight>=sc.scrollHeight-1&&dy<0))e.preventDefault();
+   }else if(!(t&&t.closest&&t.closest('#modal')))e.preventDefault();
+   if(pulling)reset();
+   return;
+  }
+  if(blocked()){if(pulling)reset();return}
   if(refreshing||e.touches.length!==1)return;
   const dy=e.touches[0].clientY-startY,dx=Math.abs(e.touches[0].clientX-startX);
   if(!pulling){
@@ -4867,6 +5196,16 @@ try{
  }
  document.addEventListener('touchend',end,{passive:true});
  document.addEventListener('touchcancel',()=>{if(pulling)reset()},{passive:true});
+ document.addEventListener('wheel',e=>{
+  if(!roomOpen())return;
+  const t=e.target,sc=t&&t.closest?t.closest('#chat,#announceBox.expanded'):null;
+  if(t&&t.closest&&t.closest('#modal'))return;
+  if(sc){
+   if((sc.scrollTop<=0&&e.deltaY<0)||(sc.scrollTop+sc.clientHeight>=sc.scrollHeight-1&&e.deltaY>0))e.preventDefault();
+  }else e.preventDefault();
+ },{passive:false});
+ window.addEventListener('scroll',()=>{if(roomOpen()&&(window.scrollY||document.documentElement.scrollTop))window.scrollTo(0,0)},{passive:true});
+ document.addEventListener('gesturestart',e=>{if(roomOpen())e.preventDefault()},{passive:false});
  window.__shPullRefresh=doRefresh;
 })();
 </script><script id="homeSwipeScript">
