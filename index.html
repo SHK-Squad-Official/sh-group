@@ -2076,7 +2076,7 @@ html:has(#roomView[style*="display: block"]),body:has(#roomView[style*="display:
 .seatProfId .idcopy{color:#777}
 .seatProfBio{margin-top:9px;color:#333;font-size:16px;letter-spacing:2px;line-height:1.55;white-space:pre-line;word-break:break-word}
 .seatProfActions{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.seatProfActions.three{grid-template-columns:1fr 1fr 1fr}
+.seatProfActions.three{grid-template-columns:1fr 1fr 1fr}.seatProfActions.four{grid-template-columns:repeat(4,1fr);border-top:1px solid #eee;padding-top:12px}.seatProfBottom{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.seatProfFollowBtn{background:#fff;border:2px solid #14c8a0;color:#0dbb94;border-radius:99px;padding:13px;font-size:17px;font-weight:800;cursor:pointer}.seatProfGiftBtn{background:linear-gradient(90deg,#12d6a0,#0fc18f);border:0;color:#fff;border-radius:99px;padding:13px;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 5px 14px #0fc18f55}.seatProfRoses{position:absolute;top:18px;left:0;right:0;display:flex;justify-content:space-between;padding:0 18px;font-size:30px;pointer-events:none;filter:drop-shadow(0 3px 5px #c2185b66)}
 .seatProfAct{background:none;border:0;cursor:pointer;color:#333;font-size:15px;font-weight:600;padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:3px}
 .seatProfAct .ic{font-size:30px;line-height:1}
 .seatProfAct.leave{color:#333}
@@ -4704,6 +4704,8 @@ if(magicAdd(d.newEntered,x.profile_id))changed=true}})}
 if(changed){const _mn=Date.now();if(_mn-(window._magicSaveAt||0)>30000){window._magicSaveAt=_mn;saveExtra()}else _saveExtraDirty=true;if(_mbOpen&&JSON.stringify(magicProgress())!==before)magicRerender()}}catch(e){}}
 setInterval(magicTick,5000);
 
+function toggleMuteVoice(pid){window._mutedVoice=window._mutedVoice||{};window._mutedVoice[pid]=!window._mutedVoice[pid];document.querySelectorAll('audio').forEach(a=>{if(String(a.dataset.peer||'')===String(pid))a.muted=!!window._mutedVoice[pid]});toast(window._mutedVoice[pid]?'Voice muted for you':'Voice unmuted');seatProfileById(pid)}
+async function seatProfileById(pid){pid=Number(pid);try{await fetchProfiles([pid],true)}catch(e){}const st=(seats||[]).find(x=>String(x.profile_id)===String(pid));seatProfile(st||{profile_id:pid,seat_no:0,muted:false})}
 function seatProfile(s){const p=profiles[s.profile_id]||{name:'ID '+s.profile_id};const pid=s.profile_id;const mine=String(pid)===String(me.id);
 const targetOwner=String(pid)===String(room.owner_id),targetAdmin=roomAdminIds().map(String).includes(String(pid));
 const adminBtns=isOwner()&&!mine?`<div class="seatProfAdminBtns"><div class="row"><button class="alt" onclick="toggleRoomAdmin(${pid})">Room Admin ${targetAdmin?'Remove':'Give'}</button><button class="danger" onclick="kickUser(${pid})">Kick</button></div>
@@ -4731,12 +4733,15 @@ const medals=medalDefs.map(m=>`<div class="seatProfMedal" style="background:${m[
 const actions=mine?`<div class="seatProfActions">
 <button class="seatProfAct" onclick="openProfileDetail()"><span class="ic">👤</span>Profile</button>
 <button class="seatProfAct leave" onclick="leaveSeat()"><span class="ic">🪑</span>Leave the seat</button></div>`
-:`<div class="seatProfActions three">
+ :`<div class="seatProfActions four">
 <button class="seatProfAct" onclick="openUserProfile(${pid})"><span class="ic">👤</span>Profile</button>
 <button class="seatProfAct" onclick="privateChat('${esc(p.name)} (ID ${100000+Number(pid)})')"><span class="ic">💬</span>Chat</button>
-<button class="seatProfAct" onclick="toggleFollow(${Number(pid)},'${esc(p.name||'')}',null).then(()=>{const st=(seats||[]).find(x=>String(x.profile_id)===String(${Number(pid)}));if(st&&document.querySelector('.seatProfSheet'))seatProfile(st)})"><span class="ic">${isFollowing(pid)?'✅':'➕'}</span>${isFollowing(pid)?'Following':'Follow'}</button></div>`;
+<button class="seatProfAct" onclick="toggleMuteVoice(${Number(pid)})"><span class="ic">🔇</span>${(window._mutedVoice||{})[pid]?'Unmute':'Mute Voice'}</button>
+<button class="seatProfAct" onclick="cupMention(event,${Number(pid)})"><span class="ic">@</span>Mention</button></div>
+<div class="seatProfBottom"><button class="seatProfFollowBtn" onclick="toggleFollow(${Number(pid)},'${esc(p.name||'')}',null).then(()=>seatProfileById(${Number(pid)}))">${isFollowing(pid)?'Following ✓':'+ Follow'}</button>
+<button class="seatProfGiftBtn" onclick="cupGift(event,${Number(pid)})">🎁 Send Gifts</button></div>`;
 openModal(`<div class="seatProfSheet ${hasFrame?'hasFramePill':''}">
-${hasFrame?'<button class="seatProfFramePill" onclick="openStore(\'Frame\')">Get same frame <i>›</i></button>':''}
+<div class="seatProfRoses"><span>🌹💖</span><span>💖🌹</span></div>${hasFrame?'<button class="seatProfFramePill" onclick="openStore(\'Frame\')">Get same frame <i>›</i></button>':''}
 <div class="seatProfDpWrap"><span class="seatProfCrown">👑</span><div class="seatProfDp">${avatarHtml(p.name,avatarOf(pid,p),96)}<span class="liveEmojiSlot" data-live-emoji="${pid}">${liveEmojiHtml(pid)}</span></div></div>
 <div class="seatProfName">${svipName(p.name,pid)}${gender?`<span class="seatProfGender ${gender==='female'?'':'m'}">${gender==='female'?'♀':'♂'}${age!==''?' '+age:''}</span>`:''}</div>
 <div class="seatProfBadges">${svipBadge(pid)}<span class="seatProfLv">⬡ Lv.${lv}</span>${targetOwner?'<span class="seatProfOwner">Owner</span>':targetAdmin?'<span class="seatProfAdmin">Admin</span>':''}</div>
@@ -9369,7 +9374,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
 evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-21-gift-text-hidden';
+const SH_BUILD='2026-12-21-seat-profile-sheet-gift';
 /* Permanent quota safeguard: throttled self-cleanup (once/day/phone, background, silent).
    Deletes only transient rows; profiles/rooms/coins/family/follow/invite/admin config never touched. */
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
