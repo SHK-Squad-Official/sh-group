@@ -6217,12 +6217,6 @@ const lastLaunch=st.lastLaunch&&st.lastLaunch.expReceivers&&st.lastLaunch.expRec
 const rewardList=segTop;
 const rewardTier=info.nextTier;
 const podiumList=segList.slice(0,3).map((x,i)=>({id:x.id,name:x.name,avatar:x.avatar||'',total:Number(x.total)||0,rank:i+1}));
-const rankRows=segList.slice(0,10).map((x,i)=>{const av=rocketPersonAvatar(x);
-const eligible=i<3&&(Number(x.total)||0)>=ROCKET_EXP_MIN_GIFT;
-const status=eligible?'<span class="rpXpGet">⭐ +'+ROCKET_XP[info.nextTier-1]+' EXP at burst</span>'
-:(Number(x.total)||0)<ROCKET_EXP_MIN_GIFT?'<span class="rpXpWait">'+fmt(ROCKET_EXP_MIN_GIFT-(Number(x.total)||0))+' more gift for EXP</span>'
-:'<span class="rpXpWait">TOP3 needed for rocket EXP</span>';
-return `<div class="rpRankRow" ${x.id!=null?`onclick="openUserProfile(${Number(x.id)})"`:''}><b>${i+1}.</b><span class="rpPodAva" style="width:42px;height:42px;flex:0 0 42px;${av?`background-image:url(${esc(av)})`:''}">${av?'':esc((x.name||'?')[0].toUpperCase())}</span><div class="grow"><b>${x.id!=null?svipName(x.name,x.id):esc(x.name||'SH User')}</b>${x.id!=null?svipBadge(x.id):''}<small>${x.id!=null?'ID '+(100000+Number(x.id))+' · ':''}🎁 ${fmtFull(x.total)} gift coins</small></div>${status}</div>`}).join('');
 if(rid!=null&&!skipRefresh&&!_rpRefreshing){_rpRefreshing=true;
 Promise.all([typeof fetchRoomContrib==='function'?fetchRoomContrib(rid,true):null,
 typeof pollRocketLaunches==='function'?pollRocketLaunches(true):null,
@@ -6260,7 +6254,7 @@ ${lastLaunch?`<div class="rpNote" style="text-align:center;margin-top:8px">Last 
 </div>
 <div class="rpSection"><div class="rpSectionTitle">Ranking — this rocket</div>
 ${rpPodiumHtml(podiumList,info.nextTier)}
-${rankRows||'<p class="rpNote" style="text-align:center">No gift in this rocket yet. Gift 50,000+ coins and your name and ID will show here for TOP1/2/3 EXP.</p>'}
+${podiumList.length?'':'<p class="rpNote" style="text-align:center">No gift in this rocket yet. Gift 50,000+ coins and your name and ID will show here for TOP1/2/3 EXP.</p>'}
 ${rid!=null&&typeof roomLvBoxHtml==='function'?roomLvBoxHtml(rid):''}
 <p class="rpNote" style="text-align:center">Coin Rain claim: 🥇 Top 1 · 170K &nbsp; 🥈 Top 2 · 150K &nbsp; 🥉 Top 3 · 130K<br>
 Only gift coins fill this rocket: ${info.tiers.map((t,i)=>fmt(t)+' = Rocket Lv.'+(i+1)).join(' · ')}. After Lv.6 a new cycle starts. Game/Lucky Bag coins do not count.</p>
@@ -9366,7 +9360,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
 evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-21-invite-gold-chest';
+const SH_BUILD='2026-12-21-rocket-ranking-top3';
 /* Permanent quota safeguard: throttled self-cleanup (once/day/phone, background, silent).
    Deletes only transient rows; profiles/rooms/coins/family/follow/invite/admin config never touched. */
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
