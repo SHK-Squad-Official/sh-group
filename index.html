@@ -1155,7 +1155,7 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 .profMedal small{font-size:9px;font-weight:900;line-height:1}
 .profStats{position:relative;z-index:2;margin-top:18px;display:grid;grid-template-columns:86px 86px 86px}
 .profStats div{cursor:pointer;position:relative;padding-left:2px}.profStats div+div{border-left:1px solid #ffffff55;padding-left:16px}
-.profStats b{display:block;font-size:17px}.profStats span{font-size:12.5px;color:#dff7ee}
+.profStats b{display:inline-block;font-size:17px}.profStats .statbadge{position:absolute;top:-7px;margin-left:3px;background:#ff1744;color:#fff;border-radius:99px;padding:1px 6px;font-size:10px;font-weight:800;box-shadow:0 2px 6px #ff174455}.profStats span{font-size:12.5px;color:#dff7ee}
 .profBody{background:#fff;border-radius:18px 18px 0 0;margin-top:-4px;padding:16px 18px 22px;position:relative;z-index:3}
 .profTab{font-size:17px;font-weight:800;padding-bottom:13px;border-bottom:1px solid #eee;position:relative}.profTab:after{content:"";position:absolute;left:16px;bottom:-1px;width:18px;height:3px;border-radius:9px;background:#00c896}
 .profSec{margin-top:20px}.profSec h4{margin:0 0 10px;font-size:16px}.profSec p{margin:0;font-size:14.5px;color:#333;line-height:1.45}
@@ -1605,7 +1605,7 @@ body.page-home:not(.login-mode) main{padding:10px 10px 86px}
 .bottomnav button{color:#9db3ad}
 .bottomnav button.on{color:#00a67e;font-weight:800}
 #nav-me span{position:relative;width:fit-content;margin:0 auto}
-#nav-me span:after{content:"";position:absolute;top:1px;right:-5px;width:9px;height:9px;border-radius:50%;background:#ff1744;border:1.5px solid #fff}
+#nav-me.hasNew span:after{content:"";position:absolute;top:1px;right:-5px;width:9px;height:9px;border-radius:50%;background:#ff1744;border:1.5px solid #fff}
 @media(max-width:380px){#homeShortcuts .short b{font-size:13.5px}.famAv{width:80px}.cpAv .sa{width:42px;height:42px}}
 
 
@@ -2923,7 +2923,7 @@ let me=JSON.parse(localStorage.getItem('shg_me')||'null');
 let lang='en';try{localStorage.setItem('shg_lang','en')}catch(e){}
 let room=null,allRooms=[],seats=[],profiles={},roomCounts={},roomHosts={},roomCat='All',timers=[],lastMsg=0,lastSignal=0,localStream=null,micFallback=false,silentCtx=null,peers={},muted=false,speakerOn=true,mySeat=null,ownRoom=null,wantSeatNo=null,lastAutoSeat=0,voiceChannel=null,seatChannel=null,micPromise=null,roomMinimized=false,chatGen=0,chatBaselineRoom=null,chatBaselinePromise=null;
 let lastProfileCreated=false,googleProfileMeta={},setupAvatarData='';
-const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',familyId:'',familyPending:[],famPlayPending:null,playPending:null,cp:'',cpPartner:null,cpPending:[],cpSeen:[],items:[],using:{},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],followingIds:[],followerIds:[],followNames:{},followPending:[],visitors:[],blocked:[],contrib:[],giftRecord:[],giftReceived:[],giftSeen:[],diamondWallets:{},bagRecord:[],rocket:0,rocketXp:0,rocketXpSeen:[],rocketFreeGiftDay:'',rocketFrameClaimed:false,rocketClaimed:[],rocketRooms:{},lockedSeats:{},roomAdmins:{},roomAdminPending:[],kicked:{},roomPass:{},roomTheme:{},roomThemeImage:{},micSkin:'',superMic:{},roomBlocked:{},kickHistory:{},fireMicOffV1:false,listBorder:'golden',roomCover:{},seatCount:{},events:null,announcement:'',gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},rechargeRequests:[],apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance is in progress, please try again later.',updateNotice:'',coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:40,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},chatCleared:{},notifications:[],checkinStreak:0,inviteCount:0,inviteWallets:{},inviteBy:{},invitePending:[],inviteEligibleAt:{},magicBall:{},medals:['🥇','🥈','🥉','🏆','⭐','💎']};
+const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',familyId:'',familyPending:[],famPlayPending:null,playPending:null,cp:'',cpPartner:null,cpPending:[],cpSeen:[],items:[],using:{},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],followingIds:[],followerIds:[],followNames:{},followPending:[],visitors:[],visitorList:[],visitPending:[],followSeenAt:0,visitorSeenAt:0,blocked:[],contrib:[],giftRecord:[],giftReceived:[],giftSeen:[],diamondWallets:{},bagRecord:[],rocket:0,rocketXp:0,rocketXpSeen:[],rocketFreeGiftDay:'',rocketFrameClaimed:false,rocketClaimed:[],rocketRooms:{},lockedSeats:{},roomAdmins:{},roomAdminPending:[],kicked:{},roomPass:{},roomTheme:{},roomThemeImage:{},micSkin:'',superMic:{},roomBlocked:{},kickHistory:{},fireMicOffV1:false,listBorder:'golden',roomCover:{},seatCount:{},events:null,announcement:'',gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},rechargeRequests:[],apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance is in progress, please try again later.',updateNotice:'',coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:40,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},chatCleared:{},notifications:[],checkinStreak:0,inviteCount:0,inviteWallets:{},inviteBy:{},invitePending:[],inviteEligibleAt:{},magicBall:{},medals:['🥇','🥈','🥉','🏆','⭐','💎']};
 let _storedExtra={};try{_storedExtra=JSON.parse(localStorage.getItem('shg_extra')||'{}')||{}}catch(e){}
 let extra=Object.assign({},DEF,_storedExtra);
 extra.items=Array.isArray(extra.items)?extra.items:[];extra.using=extra.using&&typeof extra.using==='object'?extra.using:{};
@@ -2951,7 +2951,7 @@ function shSetCursor(name,v){try{if(v)localStorage.setItem('shg_cur_'+name+'_'+(
 function shTrimExtra(){try{
  const cap=(k,n,fromEnd)=>{if(Array.isArray(extra[k])&&extra[k].length>n)extra[k]=fromEnd?extra[k].slice(-n):extra[k].slice(0,n)};
  cap('contrib',300,true);cap('giftRecord',200);cap('giftReceived',200);cap('giftSeen',2000,true);
- cap('notifications',50);cap('visitors',100);cap('adminLog',100);cap('rechargeRequests',100);
+ cap('notifications',50);cap('visitors',100);cap('visitorList',100);cap('visitPending',50,true);cap('adminLog',100);cap('rechargeRequests',100);
  cap('rocketClaimed',500,true);cap('rocketXpSeen',1000,true);cap('followPending',100,true);
  cap('familyPending',100,true);cap('roomAdminPending',100,true);cap('invitePending',100,true);
  if(extra.privateChats&&typeof extra.privateChats==='object'){const ks=Object.keys(extra.privateChats);
@@ -3242,16 +3242,95 @@ async function publishFollowEvent(ev){if(!db||!me)return false;
  try{const rid=await rechargeRoomId();if(!rid)return false;
   const r=await db.from('messages').insert({room_id:rid,profile_id:me.id,name:'__SH_FOLLOW__',text:JSON.stringify(ev)});
   return !r.error}catch(e){return false}}
+
+function ensurePeopleExtra(){ensureFollowExtra();extra.visitorList=Array.isArray(extra.visitorList)?extra.visitorList:[];
+ extra.visitPending=Array.isArray(extra.visitPending)?extra.visitPending:[];
+ extra.followSeenAt=Number(extra.followSeenAt)||0;extra.visitorSeenAt=Number(extra.visitorSeenAt)||0}
+function newFollowerCount(){if(!me)return 0;ensurePeopleExtra();const seen=extra.followSeenAt;
+ return Object.values(followPairs).filter(x=>x.on&&String(x.toId)===String(me.id)&&Number(x.at||0)>seen).length}
+function newVisitorCount(){if(!me)return 0;ensurePeopleExtra();const seen=extra.visitorSeenAt;
+ return extra.visitorList.filter(v=>Number(v.at||0)>seen).length}
+function peopleBadge(n){return n?'<span class="statbadge">+'+(n>99?'99+':n)+'</span>':''}
+function updatePeopleBadges(){const nav=document.getElementById('nav-me');
+ if(nav)nav.classList.toggle('hasNew',!!me&&(newFollowerCount()+newVisitorCount())>0)}
+function followIdsFor(pid,kind){const rows=Object.values(followPairs).filter(x=>x.on&&(kind==='followers'?String(x.toId)===String(pid):String(x.fromId)===String(pid)));
+ rows.sort((a,b)=>Number(b.at||0)-Number(a.at||0));
+ return rows.map(x=>kind==='followers'?x.fromId:x.toId)}
+async function fetchFollowRowsFor(pid){if(!db||!pid)return null;
+ const cols='id,profile_id,text';
+ const [a,b]=await Promise.all([
+  db.from('messages').select(cols).eq('name','__SH_FOLLOW__').eq('profile_id',pid).order('id',{ascending:false}).limit(500),
+  db.from('messages').select(cols).eq('name','__SH_FOLLOW__').ilike('text','%"toId":'+Number(pid)+',%').order('id',{ascending:false}).limit(500)]);
+ if(a.error&&b.error)return null;
+ const map={};[...(a.data||[]),...(b.data||[])].forEach(m=>{map[m.id]=m});
+ return Object.values(map).sort((x,y)=>x.id-y.id)}
+function applyFollowRow(m){try{const r=JSON.parse(m.text);
+  if(String(r.fromId)!==String(m.profile_id))return false; /* forged follow bad */
+  return applyFollowPair(r)}catch(e){return false}}
+async function syncFollowFor(pid){if(!db||!pid)return false;let changed=false;
+ try{const rows=await fetchFollowRowsFor(pid);if(!rows)return false;
+  rows.forEach(m=>{if(applyFollowRow(m))changed=true});
+  if(changed)saveExtra();return changed}catch(e){return false}}
+/* ===== Visitors: profile/room click __SH_VISIT__ server event ===== */
+let visitFetching=false,visitFetchAt=0,visitCursor=0,visitRecordAt={};
+function applyVisitEvent(ev,rowProfileId){if(!me||!ev||String(ev.toId)!==String(me.id)||String(ev.fromId)===String(me.id))return false;
+ if(rowProfileId!=null&&String(ev.fromId)!==String(rowProfileId))return false;
+ ensurePeopleExtra();const at=Number(ev.at||Date.now());
+ const old=extra.visitorList.find(v=>String(v.id)===String(ev.fromId));
+ if(old){if(at<=Number(old.at||0))return false;old.at=at;old.name=ev.fromName||old.name;old.roomId=ev.roomId||old.roomId||null}
+ else extra.visitorList.push({id:ev.fromId,name:ev.fromName||'',at:at,roomId:ev.roomId||null});
+ extra.visitorList.sort((a,b)=>Number(b.at||0)-Number(a.at||0));
+ extra.visitorList=extra.visitorList.slice(0,100);
+ extra.visitors=extra.visitorList.map(v=>v.name||('ID '+(100000+Number(v.id))));
+ if(ev.fromName)extra.followNames[ev.fromId]=ev.fromName;
+ return true}
+async function publishVisitEvent(ev){if(!db||!me)return false;
+ try{const rid=await rechargeRoomId();if(!rid)return false;
+  const r=await db.from('messages').insert({room_id:rid,profile_id:me.id,name:'__SH_VISIT__',text:JSON.stringify(ev)});
+  return !r.error}catch(e){return false}}
+async function recordVisit(pid,roomId){pid=Number(pid);if(!me||!pid||String(pid)===String(me.id))return;
+ const key=pid+':'+(roomId||'profile');if(Date.now()-(visitRecordAt[key]||0)<600000)return;visitRecordAt[key]=Date.now();
+ const ev={fromId:me.id,toId:pid,fromName:me.name,roomId:roomId||null,at:Date.now()};
+ if(!await publishVisitEvent(ev)){ensurePeopleExtra();extra.visitPending.push(ev);saveExtra()}}
+async function syncVisits(force){if(!db||!me||visitFetching)return false;
+ if(!force&&Date.now()-visitFetchAt<(shSlow()?120000:60000))return false;
+ visitFetching=true;visitFetchAt=Date.now();let changed=false;
+ try{ensurePeopleExtra();
+  const pend=extra.visitPending.slice();extra.visitPending=[];
+  for(const ev of pend){if(!await publishVisitEvent(ev))extra.visitPending.push(ev)}
+  if(!visitCursor)visitCursor=shCursor('visit');
+  let q=db.from('messages').select('id,profile_id,text').eq('name','__SH_VISIT__').ilike('text','%"toId":'+Number(me.id)+',%');
+  if(visitCursor)q=q.gt('id',visitCursor);
+  const r=await q.order('id',{ascending:!!visitCursor}).limit(visitCursor?100:200);
+  const rows=visitCursor?(r.data||[]):(r.data||[]).slice().reverse();
+  rows.forEach(m=>{visitCursor=Math.max(visitCursor,Number(m.id)||0);
+   try{if(applyVisitEvent(JSON.parse(m.text),m.profile_id))changed=true}catch(e){}});
+  shSetCursor('visit',visitCursor);saveExtra();
+  if(changed){renderMe()}else updatePeopleBadges();
+ }catch(e){}finally{visitFetching=false}
+ return changed}
 async function syncFollows(force){if(!db||!me||followFetching)return false;
  if(!force&&Date.now()-followFetchAt<(shSlow()?120000:60000))return false;followFetching=true;followFetchAt=Date.now();let changed=false;
- try{if(!followCursor)followCursor=shCursor('follow');const _fqAsc=!!followCursor;let _fq=db.from('messages').select('id,text').eq('name','__SH_FOLLOW__');if(followCursor)_fq=_fq.gt('id',followCursor);const q=await _fq.order('id',{ascending:!!followCursor}).limit(followCursor?100:300);(q.data||[]).forEach(m=>{followCursor=Math.max(followCursor,Number(m.id)||0)});shSetCursor('follow',followCursor);
+ try{/* Targeted rebuild: latest-300 global fetch-e purono follow hariye
+     count 0 hoye jeto. Nijer pathano (profile_id=me) ar amake follow
+     kora (toId=me) event alada kore ano, tahole count/list thik thakbe. */
+  let targetedOk=false;
+  if(!followLoaded){const trows=await fetchFollowRowsFor(me.id);
+   if(trows){targetedOk=true;trows.forEach(m=>{followCursor=Math.max(followCursor,Number(m.id)||0);if(applyFollowRow(m))changed=true})}}
+  if(!followCursor)followCursor=shCursor('follow');const _fqAsc=!!followCursor;let _fq=db.from('messages').select('id,profile_id,text').eq('name','__SH_FOLLOW__');if(followCursor)_fq=_fq.gt('id',followCursor);const q=await _fq.order('id',{ascending:!!followCursor}).limit(followCursor?100:300);(q.data||[]).forEach(m=>{followCursor=Math.max(followCursor,Number(m.id)||0)});shSetCursor('follow',followCursor);
   const rows=_fqAsc?(q.data||[]):(q.data||[]).slice().reverse();
-  rows.forEach(m=>{try{const r=JSON.parse(m.text);if(applyFollowPair(r))changed=true}catch(e){}});
+  rows.forEach(m=>{if(applyFollowRow(m))changed=true});
   followLoaded=true;
   // offline pending abar pathao, local state server-er purono diye ultabe na
   ensureFollowExtra();const pend=extra.followPending.slice();extra.followPending=[];
   for(const ev of pend){applyFollowPair(ev);if(!await publishFollowEvent(ev))extra.followPending.push(ev)}
-  saveExtra();if(changed)renderMe();
+  if(targetedOk){/* server state diye local list miliye nao (onno phone-e
+     unfollow hole ekhaneo sore jabe, stale count thakbe na) */
+   extra.followingIds=followIdsFor(me.id,'following');
+   extra.followerIds=followIdsFor(me.id,'followers');
+   extra.following=extra.following.filter(n=>String(n).startsWith('room:')).concat(extra.followingIds.map(id=>extra.followNames[id]).filter(Boolean));
+   extra.followers=extra.followerIds.map(id=>extra.followNames[id]).filter(Boolean)}
+  saveExtra();renderMe();
  }catch(e){}finally{followFetching=false}
  return changed}
 async function toggleFollow(pid,name,btn){pid=Number(pid);if(!me||!pid)return;
@@ -3273,7 +3352,7 @@ function profilePopupHtml(u,opts){opts=opts||{};const pid=Number(u.id),isMe=!!op
  const fc=followCounts(pid);
  const followers=followLoaded?fc.followers:Math.max(fc.followers,isMe?extra.followers.length:cnt(u.followers_count??u.followers));
  const following=followLoaded?fc.following:Math.max(fc.following,isMe?extra.following.filter(n=>!String(n).startsWith('room:')).length:cnt(u.following_count??u.following));
- const visitors=isMe?extra.visitors.length:cnt(u.visitors_count??u.visitors);
+ ensurePeopleExtra();const visitors=isMe?extra.visitorList.length:cnt(u.visitors_count??u.visitors);
  const bio=isMe?(extra.bio||''):(u.bio||'');
  const famObj=(typeof familyOfUser==='function')?familyOfUser(pid):null;const family=famObj?famObj.name:(isMe?extra.family:(u.family||''));
  const cpPair=(typeof cpPartnerOf==='function')?cpPartnerOf(pid):null;const cp=cpPair?cpPair.name:'';
@@ -3299,9 +3378,9 @@ function profilePopupHtml(u,opts){opts=opts||{};const pid=Number(u.id),isMe=!!op
    <div class="profLvRow"><span class="profLv">⬡ User Lv.${level} · ⭐ ${fmt(xp)} XP</span>${rm&&typeof roomLvBadgeHtml==='function'?roomLvBadgeHtml(rm.id):''}<span class="profLvDot"></span>${svipBadge(pid)}${liveRoom?'<span class="badge">● LIVE</span>':''}</div>
    <div class="profMedals">${medals}</div>
    <div class="profStats">
-    <div ${isMe?`onclick="openPeople('followers')"`:''}><b id="profFollowersCount">${followers}</b><span>Followers</span></div>
+    <div ${isMe?`onclick="openPeople('followers')"`:''}><b id="profFollowersCount">${followers}</b>${isMe?peopleBadge(newFollowerCount()):''}<span>Followers</span></div>
     <div ${isMe?`onclick="openPeople('following')"`:''}><b>${following}</b><span>Following</span></div>
-    <div ${isMe?`onclick="openPeople('visitors')"`:''}><b>${visitors}</b><span>Visitors</span></div>
+    <div ${isMe?`onclick="openPeople('visitors')"`:''}><b>${visitors}</b>${isMe?peopleBadge(newVisitorCount()):''}<span>Visitors</span></div>
    </div>
   </div>
  </div>
@@ -3315,7 +3394,7 @@ function profilePopupHtml(u,opts){opts=opts||{};const pid=Number(u.id),isMe=!!op
    <div class="profCpCard" ${cpPair?`onclick="openUserProfile(${cpPair.id})" style="cursor:pointer"`:''}>${avatarHtml(u.name,avatarOf(pid,u),64)}<span class="profCpHeart">💚</span>${cpPair?avatarHtml(cpPair.name,avatarOf(cpPair.id,profiles[cpPair.id]),64):'<div class="profCpEmpty">+</div>'}<div class="profCpName">${cpPair?'💞 CP: '+esc(cpPair.name)+' · ID '+(100000+Number(cpPair.id)):'No CP yet — make one from CP Center'}</div></div></div>
   ${actions}
  </div></div>`}
-async function openUserProfile(pid){pid=Number(pid);await Promise.all([fetchProfiles([pid],true),syncFollows(false),(typeof syncCP==='function'?syncCP(false):Promise.resolve())]);const u=profiles[pid]||{id:pid,name:'SH User'};
+async function openUserProfile(pid){pid=Number(pid);if(me&&String(pid)!==String(me.id))recordVisit(pid,null);await Promise.all([fetchProfiles([pid],true),syncFollows(false),syncFollowFor(pid),(typeof syncCP==='function'?syncCP(false):Promise.resolve())]);const u=profiles[pid]||{id:pid,name:'SH User'};
  let rm=null,liveRoom=null;
  /* Ekhon je room-e seat-e ache (nijer hok ba onner) shudhu setai
     liveRoom. Seat purono/offline hole liveRoom null, Room button nai. */
@@ -3506,7 +3585,7 @@ async function afterLogin(options){
  const _lst=shSlow()?3000:1500;
  setTimeout(()=>{try{syncMyProfileFromServer().then(()=>publishMyProfile(false))}catch(e){}},_lst);
  setTimeout(()=>{try{publishRoomCover(false)}catch(e){}},_lst*2);
- setTimeout(()=>{try{syncFollows(true)}catch(e){}},_lst*3);
+ setTimeout(()=>{try{syncFollows(true);syncVisits(true)}catch(e){}},_lst*3);
  setTimeout(()=>{try{syncFamily(true)}catch(e){}},_lst*4);
  try{if(lastProfileCreated)markInviteEligible();maybeBindPendingInvite()}catch(e){}
  if(extra.updateNotice)toast(extra.updateNotice)
@@ -3590,9 +3669,9 @@ function svipName(name,id,cls){const lv=svipOf(id);const raw=String(name||'SH Us
  return '<span class="nameScroll" style="--ndur:'+dur+'s" title="'+n+'"><i>'+inner+'<span class="nameScrollGap">✦</span>'+inner+'<span class="nameScrollGap">✦</span></i></span>'}
 function syncMySvip(render){if(!me)return false;const g=extra.svipGrants||{};if(!Object.prototype.hasOwnProperty.call(g,me.id))return false;const lv=Math.max(0,Math.min(9,Number(g[me.id])||0));const changed=Number(extra.svip||0)!==lv;extra.svip=lv;if(changed){saveExtra();if(render!==false){renderMe();if(room)renderSeats()}}return changed}
 function renderMe(){if(!me)return;syncMySvip(false);
- const vis=extra.visitors.length;
+ ensurePeopleExtra();const vis=extra.visitorList.length;updatePeopleBadges();
  document.getElementById('meInfo').innerHTML=`<div class="mehead" onclick="openProfileDetail()"><div class="megem">${avatarHtml(me.name,extra.avatar)}<span class="liveEmojiSlot" data-live-emoji="${me.id}">${liveEmojiHtml(me.id)}</span></div><div style="flex:1;min-width:0"><div class="mename">${svipName(me.name,me.id)} ${svipBadge(me.id)}</div><div class="meid">Id: <span class="idcopy">${100000+Number(me.id)}</span> <span class="copyic" title="Copy ID" onclick="event.stopPropagation();copyText('${100000+Number(me.id)}')">⧉</span></div></div><span class="mearrow" onclick="event.stopPropagation();openSettings()" title="Settings" style="font-size:18px;margin-right:2px">⚙</span><span class="mearrow">›</span></div>
- <div class="stats"><div onclick="openPeople('followers')"><b>${followCounts(me.id).followers}</b><span class="lbl">Followers</span></div><div onclick="openPeople('following')"><b>${followCounts(me.id).following}</b><span class="lbl">Following</span></div><div onclick="openPeople('visitors')"><b>${vis}</b><span class="lbl">Visitors</span></div></div>`;
+ <div class="stats"><div onclick="openPeople('followers')"><b>${followCounts(me.id).followers}</b>${peopleBadge(newFollowerCount())}<span class="lbl">Followers</span></div><div onclick="openPeople('following')"><b>${followCounts(me.id).following}</b><span class="lbl">Following</span></div><div onclick="openPeople('visitors')"><b>${vis}</b>${peopleBadge(newVisitorCount())}<span class="lbl">Visitors</span></div></div>`;
  const ic={
  wallet:'<svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="13" rx="3" fill="#00c9a7"/><path d="M2.5 9.5h19" stroke="#009e7a" stroke-width="1.6"/><circle cx="17.5" cy="14.5" r="1.7" fill="#fff"/></svg>',
  invite:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffb300"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="sans-serif">H</text></svg>',
@@ -3653,7 +3732,7 @@ function homeList(kind,btn){homeListKind=kind;if(btn){btn.parentElement.querySel
  const list=kind==='recent'?allRooms.filter(r=>!ownRoom||String(r.id)!==String(ownRoom.id)).slice(0,30):allRooms.filter(r=>extra.following.includes('room:'+r.id));
  el.innerHTML=list.length?list.map(r=>mineRoomRow(r,false)).join(''):'<div class="mineEmpty">Nothing here yet.</div>'}
 function roomRow(r){return mineRoomRow(r,false)}
-function showPage(p){if(typeof closeGameModal==='function')closeGameModal();['home','message','me'].forEach(x=>{document.getElementById('page-'+x).style.display=x===p?'block':'none';document.getElementById('nav-'+x).classList.toggle('on',x===p);document.body.classList.toggle('page-'+x,x===p)});const homeHeader=document.getElementById('homeHeader');if(homeHeader)homeHeader.style.display=p==='home'?'':'none';window.scrollTo(0,0);if(p==='home'&&me&&!room&&typeof loadRooms==='function')loadRooms();if(p==='message'){if(typeof closeInboxThread==='function')closeInboxThread(true);renderMsgMenu()}}
+function showPage(p){if(typeof closeGameModal==='function')closeGameModal();['home','message','me'].forEach(x=>{document.getElementById('page-'+x).style.display=x===p?'block':'none';document.getElementById('nav-'+x).classList.toggle('on',x===p);document.body.classList.toggle('page-'+x,x===p)});const homeHeader=document.getElementById('homeHeader');if(homeHeader)homeHeader.style.display=p==='home'?'':'none';window.scrollTo(0,0);if(p==='home'&&me&&!room&&typeof loadRooms==='function')loadRooms();if(p==='message'){if(typeof closeInboxThread==='function')closeInboxThread(true);renderMsgMenu()}if(p==='me'){renderMe();syncFollows(false);syncVisits(false)}}
 function setHomeTab(t){const hm=document.getElementById('headMine'),hp=document.getElementById('headPopular');if(hm)hm.classList.toggle('on',t==='mine');if(hp)hp.classList.toggle('on',t==='popular');
  document.getElementById('mineBox').style.display=t==='mine'?'block':'none';document.getElementById('popularBox').style.display=t==='popular'?'block':'none';const hs=document.getElementById('homeShortcuts');if(hs)hs.style.display=t==='popular'?'grid':'none'}
 function focusSearch(){showPage('home');setHomeTab('popular');document.getElementById('searchWrap')?.classList.add('open');setTimeout(()=>document.getElementById('searchBox')?.focus({preventScroll:true}),50)}
@@ -3774,7 +3853,7 @@ async function enterRoom(id){if(typeof closeGameModal==='function')closeGameModa
  let data=allRooms.find(r=>r.id===id);
  const rq=db?await db.from('rooms').select('*').eq('id',id).single():{data};
  if(rq.error)return toast(rq.error.message);data=rq.data;if(!data)return toast('Room not found');
- room=data;chatGen++;lastMsg=chatClearedThrough(data.id);initChatBaseline(data.id);lastSignal=0;const roomMic=startMic();subscribeVoiceRealtime();loadTurnCredentials();
+ room=data;if(String(data.owner_id)!==String(me.id))recordVisit(data.owner_id,data.id);chatGen++;lastMsg=chatClearedThrough(data.id);initChatBaseline(data.id);lastSignal=0;const roomMic=startMic();subscribeVoiceRealtime();loadTurnCredentials();
  const sigPromise=(async()=>{try{if(db){const q=await db.from('voice_signals').select('id').eq('room_id',room.id).eq('receiver_id',me.id).order('id',{ascending:false}).limit(1);if(q.data&&q.data[0])lastSignal=q.data[0].id}}catch(e){}})();
  roomMinimized=false;updateRoomFloat();document.getElementById('roomView').style.display='block';
  document.getElementById('roomName').textContent=room.name;
@@ -7906,15 +7985,31 @@ async function saveProfile(){me.name=document.getElementById('epName').value.tri
  extra.bio=document.getElementById('epBio').value.trim();saveExtra();saveMe();
  me.gender=extra.gender;me.birthday=extra.birthday;me.bio=extra.bio;me.avatar=extra.avatar;extra.profileOwnerId=me.id;extra.profileOwnerEmail=me.email||me.mobile||'';saveExtra();if(extra.gender&&extra.birthday)markProfileComplete();profiles[me.id]=Object.assign({},profiles[me.id]||{},me,{avatar:extra.avatar});if(room)renderSeats();if(db){await updateProfileInSupabase({name:me.name,avatar:extra.avatar,cover:extra.cover,gender:extra.gender,birthday:extra.birthday||null,bio:extra.bio,profile_complete:!!(extra.gender&&extra.birthday)})}
  renderMe();if(room)renderSeats();refreshWalletUi();cacheProfile();publishMyProfile(true);openProfileDetail({replace:true});toast('Profile saved — it will update everywhere')}
-function openPeople(kind){const _pplStack=document.getElementById('sheet').dataset.people!==kind;ensureFollowExtra();syncFollows(false).then(ch=>{if(!ch)return;const sh=document.getElementById('sheet');if(sh&&document.getElementById('modal').style.display!=='none'&&sh.dataset.people===kind)openPeople(kind)});
+function peopleTime(at){if(!at)return'';const d=new Date(Number(at));
+ const today=new Date();const sameDay=d.toDateString()===today.toDateString();
+ return (sameDay?'Today':d.toLocaleDateString([],{day:'numeric',month:'short',year:'numeric'}))+' · '+d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
+function openPeople(kind){const _pplStack=document.getElementById('sheet').dataset.people!==kind;ensurePeopleExtra();
+ const rerender=()=>{const sh=document.getElementById('sheet');
+  if(sh&&document.getElementById('modal').style.display!=='none'&&sh.dataset.people===kind)openPeople(kind)};
+ if(kind==='visitors')syncVisits(false).then(ch=>{if(ch)rerender()});
+ else syncFollows(false).then(ch=>{if(ch)rerender()});
+ /* list khullei new badge clear */
+ if(kind==='followers'){extra.followSeenAt=Math.max(extra.followSeenAt,Date.now());saveExtra();updatePeopleBadges();renderMe()}
+ if(kind==='visitors'){extra.visitorSeenAt=Math.max(extra.visitorSeenAt,Date.now());saveExtra();updatePeopleBadges();renderMe()}
  let note='';
- if(kind==='visitors'){let list=extra.visitors||[];if(svipOf(me.id)<1&&list.length>5){list=list.slice(0,5);note='<div class="card">👑 Get SVIP1 to see all visitors. <button class="gold" onclick="openSVIP()">Get SVIP</button></div>'}
-  openModal(`<h3>Visitors</h3>${note}`+(list.length?list.map(n=>`<div class="listrow">${avatarHtml(n)}<div class="grow"><b>${esc(n)}</b></div><button onclick="privateChat('${esc(n)}')">Chat</button></div>`).join(''):'<p class="muted">No one here yet.</p>'),{stack:_pplStack});return}
- const ids=(kind==='followers'?extra.followerIds:extra.followingIds).slice();
- if(ids.length)fetchProfiles(ids).then(ch=>{const sh=document.getElementById('sheet');if(ch&&sh&&sh.dataset.people===kind)openPeople(kind)});
+ if(kind==='visitors'){let list=extra.visitorList.slice();
+  const total=list.length;
+  if(svipOf(me.id)<1&&list.length>5){list=list.slice(0,5);note='<div class="card">👑 Get SVIP1 to see all '+total+' visitors. <button class="gold" onclick="openSVIP()">Get SVIP</button></div>'}
+  const ids=list.map(v=>v.id);if(ids.length)fetchProfiles(ids).then(ch=>{if(ch)rerender()});
+  openModal(`<h3>Visitors</h3>${note}`+(list.length?list.map(v=>{const n=(profiles[v.id]&&profiles[v.id].name)||v.name||extra.followNames[v.id]||('ID '+(100000+Number(v.id)));
+   return `<div class="listrow">${avatarHtml(n,avatarOf(v.id,profiles[v.id]))}<div class="grow"><b>${svipName(n,v.id)}</b>${svipBadge(v.id)}<div class="muted">ID: ${100000+Number(v.id)} · ${v.roomId?'Visited your room':'Visited your profile'} · ${peopleTime(v.at)}</div></div><button onclick="openUserProfile(${v.id})">Profile</button>${followBtnHtml(v.id,n)}<button onclick="privateChat('${esc(n)} (ID ${100000+Number(v.id)})')">Chat</button></div>`}).join('')
+   :'<p class="muted">No visitors yet. When someone opens your profile or enters your room, they will show here.</p>'),{stack:_pplStack});
+  const sh=document.getElementById('sheet');if(sh)sh.dataset.people=kind;return}
+ const ids=followLoaded?followIdsFor(me.id,kind):(kind==='followers'?extra.followerIds:extra.followingIds).slice();
+ if(ids.length)fetchProfiles(ids).then(ch=>{if(ch)rerender()});
  openModal(`<h3>${kind==='followers'?'Followers':'Following'}</h3>`+
   (ids.length?ids.map(id=>{const n=(profiles[id]&&profiles[id].name)||extra.followNames[id]||('ID '+(100000+Number(id)));
-   return `<div class="listrow">${avatarHtml(n,avatarOf(id,profiles[id]))}<div class="grow"><b>${esc(n)}</b><div class="muted">ID: ${100000+Number(id)}</div></div><button onclick="openUserProfile(${id})">Profile</button>${kind==='following'?followBtnHtml(id,n):''}<button onclick="privateChat('${esc(n)} (ID ${100000+Number(id)})')">Chat</button></div>`}).join('')
+   return `<div class="listrow">${avatarHtml(n,avatarOf(id,profiles[id]))}<div class="grow"><b>${svipName(n,id)}</b>${svipBadge(id)}<div class="muted">ID: ${100000+Number(id)}</div></div><button onclick="openUserProfile(${id})">Profile</button>${followBtnHtml(id,n)}<button onclick="privateChat('${esc(n)} (ID ${100000+Number(id)})')">Chat</button></div>`}).join('')
   :'<p class="muted">'+(kind==='followers'?'No followers yet.':'You are not following anyone yet. Follow someone from their profile.')+'</p>'),{stack:_pplStack});
  const sh=document.getElementById('sheet');if(sh)sh.dataset.people=kind}
 let inboxOpenKey=null,pmBannerKey=null,pmBannerTimer=null,pmAudioCtx=null,pmInitDone=false;
@@ -8545,7 +8640,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-20-svip-name-visible-fix';
+const SH_BUILD='2026-12-20-followers-visitors-badge';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
