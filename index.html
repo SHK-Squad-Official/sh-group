@@ -8918,7 +8918,20 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
 evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-20-new-supabase-singapore-egress-lite';
+const SH_BUILD='2026-12-20-permanent-quota-safeguard';
+/* Permanent quota safeguard: throttled self-cleanup (once/day/phone, background, silent).
+   Deletes only transient rows; profiles/rooms/coins/family/follow/invite/admin config never touched. */
+try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
+if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
+setTimeout(async()=>{try{if(typeof db==='undefined'||!db||typeof me==='undefined'||!me)return;
+const dayAgo=new Date(Date.now()-86400000).toISOString();
+const weekAgo=new Date(Date.now()-8*86400000).toISOString();
+await db.from('voice_signals').delete().lt('created_at',dayAgo);
+await db.from('seats').delete().lt('updated_at',dayAgo);
+await db.from('messages').delete().lt('created_at',weekAgo)
+ .in('name',['__SH_EMOJI__','__SH_ENTER__','__SH_GREEDY_BET__','__SH_CRAZY_BET__','__SH_CRASH_BET__','__SH_PLAY__','__SH_VISIT__']);
+}catch(e){}},60000)}}catch(e){}
+
 try{ 
 localStorage.removeItem('shg_buildcheck_at');
 let _bcLast=0,_bcBusy=false;
