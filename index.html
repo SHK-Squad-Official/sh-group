@@ -2414,6 +2414,38 @@ html.sh-lite .card,html.sh-lite .listrow,html.sh-lite .sheet{box-shadow:0 1px 5p
 .onlineTitle span{color:#aaa;font-weight:600}
 .onlineRow{display:flex;align-items:flex-start;gap:13px;padding:13px 2px;border-bottom:1px solid #f7f7f7;cursor:pointer}
 .onlineRow:active{background:#fafafa}
+
+/* ===== Visitors page screenshot layout (225) ===== */
+.modal:has(.visPage){padding:0;align-items:stretch;background:#fff}
+.sheet:has(.visPage){max-width:430px;width:100%;height:100dvh;max-height:100dvh;padding:0;border-radius:0;overflow:hidden;background:#fff;color:#222;animation:none}
+.sheet:has(.visPage)>button.alt:last-child{display:none}
+.visPage{background:#fff;color:#222;height:100%;display:flex;flex-direction:column;box-sizing:border-box}
+.visHead{position:relative;flex:0 0 auto;padding:14px 16px 12px;text-align:center;background:#fff}
+.visBack{position:absolute;left:8px;top:6px;width:40px;height:40px;margin:0;padding:0;border:0;background:transparent;color:#222;font-size:30px;line-height:1;cursor:pointer}
+.visHead h3{margin:2px 0;font-size:17px;font-weight:800;color:#111}
+.visCount{flex:0 0 auto;background:#f3e9d2;color:#8a7a5c;text-align:center;font-size:12.5px;padding:7px 10px}
+.visList{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding:2px 16px calc(14px + env(safe-area-inset-bottom));scrollbar-width:none}
+.visList::-webkit-scrollbar{display:none}
+.visRow{display:flex;align-items:flex-start;gap:12px;padding:11px 0 10px;border-bottom:1px solid #f2f2f2;cursor:pointer}
+.visRow:active{background:#fafafa}
+.visAvWrap{position:relative;flex:0 0 48px;width:48px;height:48px}
+.visAv{width:48px;height:48px;border-radius:50%;background:linear-gradient(145deg,#5b6ee1,#7b4fd0) center/cover no-repeat;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;overflow:hidden}
+.visAv img{width:100%;height:100%;object-fit:cover;display:block}
+.visLiveRing{position:absolute;inset:-3px;border:2.5px solid #22c55e;border-radius:50%;pointer-events:none}
+.visLiveBars{position:absolute;left:50%;bottom:-5px;transform:translateX(-50%);background:#22c55e;color:#fff;border-radius:99px;padding:1px 6px;font-size:9px;line-height:1.3;letter-spacing:1px;cursor:pointer;white-space:nowrap}
+.visInfo{flex:1;min-width:0;padding-top:2px}
+.visNameLine{display:flex;align-items:center;gap:6px;min-width:0;font-size:14.5px;font-weight:700;color:#222}
+.visNameLine .visNm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.visNameLine .normalname{color:#222;-webkit-text-fill-color:#222}
+.visGender{flex:0 0 auto;width:17px;height:17px;border-radius:50%;color:#fff;font-size:11px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.visGender.m{background:#38b6e8}.visGender.f{background:#ff7eb6}
+.visPage .svipbadge{flex:0 0 auto;background:linear-gradient(120deg,#4a3226,#8a5a3b 55%,#c98a4b);border-color:#e0aa6e;color:#ffe9c9;font-size:10px;padding:2px 7px;box-shadow:none}
+.visBio{margin-top:5px;color:#9a9a9a;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.visDate{flex:0 0 auto;color:#c4c4c4;font-size:11.5px;padding-top:26px;white-space:nowrap}
+.visNote{margin:12px 0 4px;background:#fff8e6;border:1px solid #f3dfae;border-radius:12px;padding:10px 12px;font-size:13px;color:#7a5b12;display:flex;align-items:center;gap:10px}
+.visNote button{flex:0 0 auto;width:auto;margin:0;padding:7px 14px}
+.visEmpty{text-align:center;color:#999;font-size:13.5px;padding:38px 18px;line-height:1.6}
+
 .onlineRowInfo{flex:1;min-width:0}
 .onlineBadges{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:6px}
 .onlineLv{display:inline-flex;align-items:center;gap:3px;background:linear-gradient(90deg,#ff7a00,#ff3d68);color:#fff;font-size:11px;font-weight:900;line-height:1;padding:4px 7px;border-radius:5px}
@@ -8561,6 +8593,16 @@ async function saveProfile(){me.name=document.getElementById('epName').value.tri
  extra.bio=document.getElementById('epBio').value.trim();saveExtra();saveMe();
  me.gender=extra.gender;me.birthday=extra.birthday;me.bio=extra.bio;me.avatar=extra.avatar;extra.profileOwnerId=me.id;extra.profileOwnerEmail=me.email||me.mobile||'';saveExtra();if(extra.gender&&extra.birthday)markProfileComplete();profiles[me.id]=Object.assign({},profiles[me.id]||{},me,{avatar:extra.avatar});if(room)renderSeats();if(db){await updateProfileInSupabase({name:me.name,avatar:extra.avatar,cover:extra.cover,gender:extra.gender,birthday:extra.birthday||null,bio:extra.bio,profile_complete:!!(extra.gender&&extra.birthday)})}
  renderMe();if(room)renderSeats();refreshWalletUi();cacheProfile();publishMyProfile(true);openProfileDetail({replace:true});toast('Profile saved — it will update everywhere')}
+let visLiveCache={},visLiveAt=0,visLiveBusy=false;
+async function refreshVisLive(ids){if(visLiveBusy||!ids||!ids.length)return false;visLiveBusy=true;let changed=false;
+ try{const next={};
+  if(db){const since=new Date(Date.now()-30000).toISOString();
+   const sr=await db.from('seats').select('room_id,profile_id,updated_at').in('profile_id',ids.slice(0,100)).gte('updated_at',since).order('updated_at',{ascending:false}).limit(200);
+   (sr.data||[]).forEach(x=>{if(next[x.profile_id]==null)next[x.profile_id]=x.room_id})}
+  else if(room){seats.forEach(x=>{if(ids.map(String).includes(String(x.profile_id)))next[x.profile_id]=room.id})}
+  changed=JSON.stringify(next)!==JSON.stringify(visLiveCache);visLiveCache=next;visLiveAt=Date.now();
+ }catch(e){}
+ visLiveBusy=false;return changed}
 function peopleTime(at){if(!at)return'';const d=new Date(Number(at));
  const today=new Date();const sameDay=d.toDateString()===today.toDateString();
  return (sameDay?'Today':d.toLocaleDateString([],{day:'numeric',month:'short',year:'numeric'}))+' · '+d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
@@ -8574,12 +8616,17 @@ function openPeople(kind){const _pplStack=document.getElementById('sheet').datas
  if(kind==='visitors'){extra.visitorSeenAt=Math.max(extra.visitorSeenAt,Date.now());saveExtra();updatePeopleBadges();renderMe()}
  let note='';
  if(kind==='visitors'){let list=extra.visitorList.slice();
-  const total=list.length;
-  if(svipOf(me.id)<1&&list.length>5){list=list.slice(0,5);note='<div class="card">👑 Get SVIP1 to see all '+total+' visitors. <button class="gold" onclick="openSVIP()">Get SVIP</button></div>'}
+  const total=list.length;let lockedNote='';
+  if(svipOf(me.id)<1&&list.length>5){list=list.slice(0,5);lockedNote='<div class="visNote"><span>👑 Get SVIP1 to see all '+total+' visitors.</span><button class="gold" onclick="openSVIP()">Get SVIP</button></div>'}
   const ids=list.map(v=>v.id);if(ids.length)fetchProfiles(ids).then(ch=>{if(ch)rerender()});
-  openModal(`<h3>Visitors</h3>${note}`+(list.length?list.map(v=>{const n=(profiles[v.id]&&profiles[v.id].name)||v.name||extra.followNames[v.id]||('ID '+(100000+Number(v.id)));
-   return `<div class="listrow">${avatarHtml(n,avatarOf(v.id,profiles[v.id]))}<div class="grow"><b>${svipName(n,v.id)}</b>${svipBadge(v.id)}<div class="muted">ID: ${100000+Number(v.id)} · ${v.roomId?'Visited your room':'Visited your profile'} · ${peopleTime(v.at)}</div></div><button onclick="openUserProfile(${v.id})">Profile</button>${followBtnHtml(v.id,n)}<button onclick="privateChat('${esc(n)} (ID ${100000+Number(v.id)})')">Chat</button></div>`}).join('')
-   :'<p class="muted">No visitors yet. When someone opens your profile or enters your room, they will show here.</p>'),{stack:_pplStack});
+  if(ids.length&&Date.now()-visLiveAt>15000)refreshVisLive(ids).then(ch=>{if(ch)rerender()});
+  const rows=list.map(v=>{const pr=profiles[v.id]||{},snap=(typeof profileSnaps!=='undefined'&&profileSnaps[v.id])||{};
+   const n=pr.name||snap.name||v.name||extra.followNames[v.id]||('ID '+(100000+Number(v.id)));
+   const av=avatarOf(v.id,pr),gender=String(pr.gender||snap.gender||'').toLowerCase(),bio=pr.bio||snap.bio||'';
+   const rid=visLiveCache[v.id],live=rid!=null;
+   const d=new Date(Number(v.at||0)),date=isNaN(d)?'':String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
+   return `<div class="visRow" onclick="openUserProfile(${v.id})"><div class="visAvWrap" ${live?`onclick="event.stopPropagation();enterRoom(${rid})" title="Live now — enter room"`:''}>${live?'<span class="visLiveRing"></span>':''}<div class="visAv">${av?`<img decoding="async" loading="lazy" src="${String(av).replace(/"/g,'&quot;')}" alt="" onerror="this.remove()">`:esc(String(n)[0].toUpperCase())}</div>${live?'<span class="visLiveBars">▥▥</span>':''}</div><div class="visInfo"><div class="visNameLine"><span class="visNm">${svipName(n,v.id)}</span>${gender==='male'?'<span class="visGender m">♂</span>':gender==='female'?'<span class="visGender f">♀</span>':''}${svipBadge(v.id)}</div>${bio?`<div class="visBio">${esc(bio)}</div>`:''}</div><div class="visDate">${date}</div></div>`}).join('');
+  openModal(`<div class="visPage"><div class="visHead"><button class="visBack" onclick="modalBack()" aria-label="Back">‹</button><h3>Visitors</h3></div><div class="visCount">- ${total} Visitors -</div><div class="visList">${lockedNote}${rows||'<div class="visEmpty">No visitors yet.<br>When someone opens your profile or enters your room, they will show here.</div>'}</div></div>`,{stack:_pplStack});
   const sh=document.getElementById('sheet');if(sh)sh.dataset.people=kind;return}
  const ids=followLoaded?followIdsFor(me.id,kind):(kind==='followers'?extra.followerIds:extra.followingIds).slice();
  if(ids.length)fetchProfiles(ids).then(ch=>{if(ch)rerender()});
@@ -9282,7 +9329,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-20-room-entry-instant-dp-cache';
+const SH_BUILD='2026-12-20-visitors-page-small-rows';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
