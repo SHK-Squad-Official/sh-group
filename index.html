@@ -2794,6 +2794,128 @@ html.sh-lite .fireflames i:nth-child(even),html.sh-slow .fireflames i:nth-child(
 @keyframes redBlueNameRun{from{background-position:200% center}to{background-position:0% center}}
 html.sh-lite .svipname.svipredbluerun,html.sh-slow .svipname.svipredbluerun,html.sh-ulite .svipname.svipredbluerun{animation:none!important}
 @media (prefers-reduced-motion:reduce){.svipname.svipredbluerun{animation:none!important}}
+</style>
+<style id="sh206">
+/* 206: Game sheet chhoto (76dvh, niche anchored) — upore room seat
+   kichu dekha jabe, full screen na. Bhitore compact jeno Crazy/Greedy
+   result row, chips ar milestone box sheet-er bhitorei dekha jay.
+   Voice freeze: shudhu layout CSS, voice/seat/game logic-e haat nai. */
+.modal:has(.gameSheet){align-items:flex-end!important;justify-content:center!important;padding:0!important;background:linear-gradient(180deg,rgba(2,20,31,.14) 0,rgba(2,20,31,.32) 24dvh,rgba(2,20,31,.6) 76dvh)!important}
+.sheet:has(.gameSheet){position:relative!important;width:min(430px,100vw)!important;max-width:min(430px,100vw)!important;height:76dvh!important;max-height:76dvh!important;margin:0 auto!important;border-radius:22px 22px 0 0!important;overflow:hidden!important;padding:0!important;animation:gameSheetUp .26s ease-out!important;box-shadow:0 -12px 44px rgba(0,0,0,.65)!important;box-sizing:border-box!important}
+@keyframes gameSheetUp{from{transform:translateY(46px);opacity:.55}to{transform:none;opacity:1}}
+.gameSheet{position:static!important;height:100%!important;max-height:100%!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-width:none;border-radius:22px 22px 0 0!important;box-sizing:border-box!important}
+.gameSheet::-webkit-scrollbar{display:none}
+.gameCloseX{top:8px!important;right:8px!important;z-index:60!important}
+/* Room upore dekha jabe; animation paused-i thakbe (heat kom) */
+body.sh-game-open #roomView{visibility:visible!important}
+/* Compact common */
+.gameSheet h3{font-size:20px!important;margin:2px 0 5px!important}
+.mileWrap{margin:2px 0 4px!important}.mileHead{font-size:9.5px!important;margin-bottom:3px!important}
+button.mileBox{padding:4px 1px!important;font-size:10px!important}button.mileBox b{font-size:17px!important}
+/* Crazy Fruit compact: result row sheet-ei */
+.gameSheet.crazyBg{padding:6px 7px 7px!important}
+.cfTop{margin-bottom:4px!important}.cfIconBtn{width:34px!important;height:34px!important;flex-basis:34px!important;font-size:15px!important}
+.cfCoin{font-size:14px!important}.cfCoin button{width:24px!important;height:24px!important}
+.cfFrame{padding:0 8px 6px!important}
+.cfHead{padding:3px 2px 4px!important;margin-bottom:5px!important}
+.cfTitle{font-size:clamp(22px,7vw,28px)!important;white-space:nowrap}
+.cfTrophy{min-width:44px!important}.cfTrophy .cup{font-size:25px!important}.cfTrophy b{font-size:11px!important}
+.cfDrop{min-width:44px!important;font-size:11px!important}.cfDrop .dropIcon{font-size:23px!important}
+.cfBoard{width:min(100%,318px)!important;margin:0 auto!important;gap:6px!important;padding:7px!important;box-sizing:border-box}
+.cfTile .cfFruit{width:74%!important}.cfTile small{font-size:13.5px!important;padding:0 7px!important;min-width:32px!important}
+.cfCount b{font-size:clamp(30px,9.5vw,42px)!important}.cfLucky{font-size:17px!important}.cfSuper{font-size:15px!important}
+.cfToday{margin:6px 2px 1px!important}.cfToday label{font-size:13.5px!important}.cfToday .cfTodayBox{font-size:15.5px!important;padding:3px 10px!important}
+.cfSelect{margin:4px 2px 1px!important;font-size:12.5px!important}
+.cfChips{padding:11px 8px 9px!important;gap:11px!important}.cfChip{flex-basis:47px!important;width:47px!important;height:47px!important;font-size:13px!important}
+.cfChest{padding:6px 8px 5px!important;margin:1px 0 5px!important;gap:4px!important}
+.cfResult{padding:6px 9px 5px!important}.cfResult label{font-size:13px!important}.cfResult .cfResultIcons span{font-size:19px!important}.cfResult .cfResultIcons .foodImg{width:22px!important;height:22px!important}
+/* Greedy compact: history/result row sheet-ei */
+.gameSheet.greedyBg:not(.crazyBg){padding:5px 7px 6px!important}
+.greedyPlayers{padding:3px 7px 4px!important;margin:1px 0 3px!important}
+.greedyPlayersHead{margin-bottom:1px!important}.greedyPlayersHead b{font-size:11px!important}
+.gPlayer{flex-basis:42px!important;width:42px!important}.gPlayer .avatar{width:28px!important;height:28px!important}
+.gameSheet.greedyBg:not(.crazyBg) .greedyWheel{width:min(76%,252px,33dvh)!important}
+.greedyTrophy{font-size:24px!important}.greedyTrophy small{font-size:10px!important}
+.catBet .catIcon{font-size:25px!important}.catBet .catLabel{font-size:12px!important;padding:2px 0!important}
+.todayWin{padding:4px!important;font-size:12px!important}.lightReadout{min-height:14px!important;font-size:11px!important;margin-top:1px!important}
+.chooseWager{font-size:11px!important;margin-top:3px!important}
+.greedyChips button{flex-basis:44px!important;width:44px!important;height:44px!important;font-size:12px!important}
+.chipHint{font-size:10px!important}
+.greedyHistory{margin-top:3px!important;padding:3px 5px!important}.greedyHistory span{font-size:15px!important;padding:3px 0!important}.greedyHistory .foodImg{width:21px!important;height:21px!important}
+.greedyMiles{padding:4px 6px 3px!important;margin-top:3px!important}
+/* Lucky 777 compact */
+.gameSheet.slotBg{padding:6px!important}.slotWrap{gap:5px!important}
+.slotIconBtn{width:31px!important;height:31px!important;flex-basis:31px!important;font-size:13.5px!important}
+.slotCoin{font-size:14px!important;padding:3px 11px 3px 4px!important}.slotCoin .cc{width:22px!important;height:22px!important}
+.slotHead{padding:4px 8px!important}.slotTrophy .cup{font-size:25px!important}.slotBigWin{font-size:20px!important}.slotBigWin small{font-size:9.5px!important}
+.slotFrame{padding:7px 18px!important}.slotCell{min-height:62px!important;font-size:38px!important}.slotCell.seven{font-size:42px!important}
+.slotStat label{font-size:10px!important}.slotStat div{font-size:14px!important;min-height:28px!important;padding:4px 6px!important}
+.slotResult{height:17px!important;min-height:17px!important;font-size:13px!important}
+.slotControls{gap:6px!important;padding:6px!important}.slotControls button{padding:7px 2px!important;font-size:14px!important}.slotControls button.spin{font-size:18px!important}
+.slotMiles{padding:5px!important;gap:4px!important}
+/* Crash compact */
+.crashWrap{height:auto!important;min-height:0!important;padding:6px 7px 7px!important}
+.crashIcons{padding-bottom:4px!important}.crashIcons button{width:30px!important;height:30px!important;font-size:14px!important}
+.crashStage{flex:none!important;height:min(30dvh,238px)!important;min-height:178px!important;margin-top:5px!important}
+.crashRing{width:104px!important;height:104px!important}.crashRing b{font-size:27px!important}
+.crashMult b{font-size:40px!important}.crashRocket{font-size:36px!important}.crashTrophy .cup{font-size:30px!important}
+.crashBottom{margin-top:5px!important;padding:7px 7px 6px!important}
+.crashChip{padding:7px 2px!important;font-size:13.5px!important}.crashControls{margin-top:6px!important;gap:7px!important}
+.crashMain{font-size:16.5px!important;padding:6px!important}
+/* Ludo compact */
+.gameSheet.ludoBg{padding:7px 8px!important}
+.ludoPlayers{margin:4px 0!important}.ludoPlayer{font-size:10.5px!important;padding:4px 1px!important}
+.ludoBoardWrap{width:min(100%,40dvh,330px)!important;margin:4px auto!important}
+.ludoMsg{min-height:30px!important;margin:3px 2px!important;font-size:13px!important}
+.ludoControls{margin:5px 0 2px!important;gap:9px!important}.ludoDice{width:48px!important;height:48px!important;font-size:40px!important}
+.ludoRules{font-size:11px!important;margin:4px 0!important}
+/* Chhoto phone: sheet ektu boro, bhitore aro compact */
+@media(max-height:760px){
+ .sheet:has(.gameSheet){height:78dvh!important;max-height:78dvh!important}
+ .cfBoard{width:min(100%,292px)!important}.cfChip{flex-basis:43px!important;width:43px!important;height:43px!important}
+ .gameSheet.greedyBg:not(.crazyBg) .greedyWheel{width:min(72%,232px,31dvh)!important}
+ .slotCell{min-height:54px!important;font-size:33px!important}.slotCell.seven{font-size:37px!important}
+ .crashStage{height:min(27dvh,205px)!important;min-height:158px!important}
+ .ludoBoardWrap{width:min(100%,36dvh,300px)!important}
+}
+@media(max-height:640px){
+ .cfBoard{width:min(100%,262px)!important}.cfHead{display:none!important}
+ .gameSheet.greedyBg:not(.crazyBg) .greedyWheel{width:min(66%,205px,28dvh)!important}
+ .greedyPlayers{display:none!important}
+ .slotCell{min-height:46px!important;font-size:29px!important}
+ .crashStage{min-height:138px!important}
+}
+html.sh-lite .sheet:has(.gameSheet),html.sh-slow .sheet:has(.gameSheet){animation:none!important}
+@media(prefers-reduced-motion:reduce){.sheet:has(.gameSheet){animation:none!important}}
+</style>
+<style id="sh207">
+/* 207 Wallet Coins screenshot layout: My Coins orange card, methods,
+   3-column recharge options full plain coin number + bonus + BDT bar.
+   Original CSS coin, karo name/number copy na. */
+.sheet:has(.walletPage){height:min(94dvh,920px)!important;max-height:94dvh!important}
+.walletPage{position:relative;padding-bottom:74px;text-align:left}
+.walletPage .coinCard{min-height:112px;border-radius:14px;background:linear-gradient(115deg,#ff9a3d,#ffb74d 55%,#ffcc80)!important}
+.walletPage .coinCard h2{font-size:32px!important;letter-spacing:.2px}
+.walletPage .walletPromo{background:linear-gradient(90deg,#6a1b9a,#ad1457 55%,#ff8f00)!important;border-radius:11px;padding:9px 8px}
+.rechChips{display:flex;gap:8px;overflow-x:auto;padding:8px 1px 4px;scrollbar-width:none}
+.rechChips::-webkit-scrollbar{display:none}
+.rechChips button{position:relative;flex:0 0 auto;width:auto;margin:0;padding:11px 15px;background:#fff;color:#333;border:1.5px solid #e3e3e3;border-radius:10px;font-size:13.5px;font-weight:700;box-shadow:none}
+.rechChips button.on{border-color:#00c896;background:#eafff7;color:#063}
+.rechChips .cheap{position:absolute;top:-9px;right:6px;background:#ff5a3c;color:#fff;font-size:9.5px;font-weight:1000;border-radius:5px;padding:1.5px 6px}
+.bkMark{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50% 50% 50% 4px;background:#e2136e;color:#fff;font-size:11px;font-weight:1000;margin-right:5px;vertical-align:-4px}
+.ngMark{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50% 50% 50% 4px;background:#ee4023;color:#fff;font-size:11px;font-weight:1000;margin-right:5px;vertical-align:-4px}
+.rechOptsHead{font-size:14.5px;font-weight:1000;color:#222;margin:13px 0 8px}
+.packGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.packCard{position:relative;margin:0;padding:13px 2px 0;background:#fff;color:#222;border:1.5px solid #e7e7e7;border-radius:12px;overflow:hidden;text-align:center;box-shadow:none;min-height:132px;display:flex;flex-direction:column;align-items:center}
+.packCard.on{border-color:#00c896;background:#eafff7}
+.packCoin{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#fff59d,#ffc107 58%,#ff8f00);color:#b26a00;font-size:20px;font-weight:1000;box-shadow:inset 0 0 0 3px #ffe08288,0 3px 8px #0002}
+.packCoins{font-size:15.5px;font-weight:1000;margin-top:8px;letter-spacing:.1px;white-space:nowrap}
+.packBonus{color:#ff6d00;font-size:12px;font-weight:800;min-height:16px;margin-top:2px;white-space:nowrap}
+.packPrice{margin-top:auto;width:100%;background:#eef1f0;color:#555;font-size:12.5px;font-weight:800;padding:8px 1px}
+.packCard.on .packPrice{background:#00c896;color:#fff}
+.rechargeNow{position:sticky;bottom:8px;z-index:5;width:100%;margin:14px 0 2px;padding:15px;border:0;border-radius:99px;background:#00c896;color:#fff;font-size:16.5px;font-weight:1000;box-shadow:0 8px 22px rgba(0,200,150,.4)}
+.rechargeNow:active{transform:scale(.985)}
+@media(max-width:380px){.packCoins{font-size:13.5px}.packBonus{font-size:11px}.packCard{min-height:122px}}
 </style></head><body class="login-mode page-home">
 <noscript><div style="max-width:560px;margin:40px auto;padding:20px;font-family:system-ui,sans-serif;text-align:center"><h1>SH-Group Voice Chat Rooms</h1><p>Free live voice party chat app — create your own room, voice chat with friends, send gifts, play games and build a family.</p><p>Please turn on JavaScript to run the app. Devoloper By Shakib.</p></div></noscript>
 
@@ -2923,7 +3045,7 @@ let me=JSON.parse(localStorage.getItem('shg_me')||'null');
 let lang='en';try{localStorage.setItem('shg_lang','en')}catch(e){}
 let room=null,allRooms=[],seats=[],profiles={},roomCounts={},roomHosts={},roomCat='All',timers=[],lastMsg=0,lastSignal=0,localStream=null,micFallback=false,silentCtx=null,peers={},muted=false,speakerOn=true,mySeat=null,ownRoom=null,wantSeatNo=null,lastAutoSeat=0,voiceChannel=null,seatChannel=null,micPromise=null,roomMinimized=false,chatGen=0,chatBaselineRoom=null,chatBaselinePromise=null;
 let lastProfileCreated=false,googleProfileMeta={},setupAvatarData='';
-const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',familyId:'',familyPending:[],famPlayPending:null,playPending:null,cp:'',cpPartner:null,cpPending:[],cpSeen:[],items:[],using:{},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],followingIds:[],followerIds:[],followNames:{},followPending:[],visitors:[],visitorList:[],visitPending:[],followSeenAt:0,visitorSeenAt:0,blocked:[],contrib:[],giftRecord:[],giftReceived:[],giftSeen:[],diamondWallets:{},bagRecord:[],rocket:0,rocketXp:0,rocketXpSeen:[],rocketFreeGiftDay:'',rocketFrameClaimed:false,rocketClaimed:[],rocketRooms:{},lockedSeats:{},roomAdmins:{},roomAdminPending:[],kicked:{},roomPass:{},roomTheme:{},roomThemeImage:{},micSkin:'',superMic:{},roomBlocked:{},kickHistory:{},fireMicOffV1:false,listBorder:'golden',roomCover:{},seatCount:{},events:null,announcement:'',gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},rechargeRequests:[],apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance is in progress, please try again later.',updateNotice:'',coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:40,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},chatCleared:{},notifications:[],checkinStreak:0,inviteCount:0,inviteWallets:{},inviteBy:{},invitePending:[],inviteEligibleAt:{},magicBall:{},medals:['🥇','🥈','🥉','🏆','⭐','💎']};
+const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',familyId:'',familyPending:[],famPlayPending:null,playPending:null,cp:'',cpPartner:null,cpPending:[],cpSeen:[],items:[],using:{},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],followingIds:[],followerIds:[],followNames:{},followPending:[],visitors:[],visitorList:[],visitPending:[],followSeenAt:0,visitorSeenAt:0,blocked:[],contrib:[],giftRecord:[],giftReceived:[],giftSeen:[],diamondWallets:{},bagRecord:[],rocket:0,rocketXp:0,rocketXpSeen:[],rocketFreeGiftDay:'',rocketFrameClaimed:false,rocketClaimed:[],rocketRooms:{},lockedSeats:{},roomAdmins:{},roomAdminPending:[],kicked:{},roomPass:{},roomTheme:{},roomThemeImage:{},micSkin:'',superMic:{},roomBlocked:{},kickHistory:{},fireMicOffV1:false,listBorder:'golden',roomCover:{},seatCount:{},events:null,announcement:'',gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},rechargeRequests:[],apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance is in progress, please try again later.',updateNotice:'',coinRate:1000,coinPackages:[[600000,120,true,0],[3000000,650,true,399000],[6000000,1300,true,799000],[15000000,3250,true,1990000],[60000000,13000,true,7900000]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:40,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},chatCleared:{},notifications:[],checkinStreak:0,inviteCount:0,inviteWallets:{},inviteBy:{},invitePending:[],inviteEligibleAt:{},magicBall:{},medals:['🥇','🥈','🥉','🏆','⭐','💎']};
 let _storedExtra={};try{_storedExtra=JSON.parse(localStorage.getItem('shg_extra')||'{}')||{}}catch(e){}
 let extra=Object.assign({},DEF,_storedExtra);
 extra.items=Array.isArray(extra.items)?extra.items:[];extra.using=extra.using&&typeof extra.using==='object'?extra.using:{};
@@ -7118,7 +7240,16 @@ async function playGeneric(){if(!await gameSpend())return;
 </script>
 <script>
 // ===== Wallet / SVIP / Profile / Social =====
-let walletTab='coins',walletOpen=false;
+let walletTab='coins',walletOpen=false,walletMethod='bkash',walletPack=0;
+const WALLET_OLD_PACKS='[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]]';
+function walletPacks(){let packs=(extra.coinPackages||[]).filter(x=>x&&x[2]!==false&&Number(x[0])>0&&Number(x[1])>0).map(x=>[Number(x[0]),Number(x[1]),Number(x[3])||0]);
+ if(!packs.length||JSON.stringify(extra.coinPackages)===WALLET_OLD_PACKS)packs=[[600000,120,0],[3000000,650,399000],[6000000,1300,799000],[15000000,3250,1990000],[60000000,13000,7900000]];
+ if(walletPack>=packs.length)walletPack=0;return packs}
+function walletSelectMethod(m){walletMethod=m;openWallet('coins',true)}
+function walletSelectPack(i){walletPack=i;openWallet('coins',true)}
+function walletRechargeNow(){const packs=walletPacks(),pk=packs[walletPack]||packs[0];if(!pk)return;
+ if(walletMethod==='seller'){const el=document.getElementById('sellerListBox');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});toast('Choose a seller below and tap Chat');return}
+ checkout(walletMethod,pk[0]+(pk[2]||0),pk[1])}
 function refreshWalletUi(){const sheet=document.getElementById('sheet');if(walletOpen&&sheet&&document.getElementById('modal').style.display==='flex'&&sheet.innerHTML.includes('walletPage'))openWallet(walletTab,true)}
 function openWallet(tab,skipPoll){if(tab)walletTab=tab;walletOpen=true;refreshRechargeRequests();refreshMyCoins();if(typeof pollGiftWallet==='function')pollGiftWallet();
  if(!skipPoll&&typeof pollAdminConfig==='function')pollAdminConfig().then(c=>{if(c)refreshWalletUi();refreshSellerProfiles()}).catch(()=>{});else refreshSellerProfiles();
@@ -7127,30 +7258,29 @@ function openWallet(tab,skipPoll){if(tab)walletTab=tab;walletOpen=true;refreshRe
  <div class="walletHead"><button onclick="walletOpen=false;closeModal()">‹</button><b>Wallet</b><button class="rec" onclick="walletHistory()">Record</button></div>
  <div class="walletTabs"><button class="${walletTab==='coins'?'on':''}" onclick="openWallet('coins',true)">Coins</button><button class="${walletTab==='diamonds'?'on':''}" onclick="openWallet('diamonds',true)">Diamonds</button></div>
  ${walletTab==='coins'?`
- <div class="coinCard"><small>My Coins · 💎 ${fmt(myDiamonds())} Diamonds</small><button class="hist" onclick="walletHistory()">History ›</button><h2>${fmt(me.coins)}</h2><small>${fmt(extra.coinRate||1000)} coins = 1 BDT</small><div class="bigcoin">🪙</div></div>
- <div class="walletPromo">🪙 ${fmt(extra.coinRate||1000)} Coins = ৳1 <span>Recharge</span></div>
+ <div class="coinCard"><small>My Coins</small><button class="hist" onclick="walletHistory()">History ›</button><h2>${Math.floor(me.coins||0)}</h2><small>💎 ${Math.floor(myDiamonds()||0)} Diamonds</small><div class="bigcoin">$</div></div>
+ <div class="walletPromo">🪙 ${walletPacks()[0][0]} Coins = ${walletPacks()[0][1].toFixed(1)} BDT <span>Recharge</span></div>
  <div class="rechHead"><b>Recharge Methods</b><span>Bangladesh ⌄</span></div>
  <div class="rechChips">
-  <button class="official" onclick="rechargeMethod('seller')"><span class="cheap">Cheaper</span>👤 Official Seller</button>
-  <button onclick="rechargeMethod('bkash')">💗 bKash</button>
-  <button onclick="rechargeMethod('nagad')">🧡 Nagad</button>
-  <button onclick="rechargeMethod('googleplay')">🎫 Google Play</button>
-  <button onclick="rechargeMethod('card')">💳 Bank Card</button>
+  <button class="official ${walletMethod==='seller'?'on':''}" onclick="walletSelectMethod('seller')"><span class="cheap">Cheaper</span>👤 Official Seller</button>
+  <button class="${walletMethod==='bkash'?'on':''}" onclick="walletSelectMethod('bkash')"><span class="bkMark">b</span>bKash</button>
+  <button class="${walletMethod==='nagad'?'on':''}" onclick="walletSelectMethod('nagad')"><span class="ngMark">N</span>Nagad</button>
  </div>
- <h4>Coins Sellers list</h4>
- ${mainSellers}${subSellers}
- <div class="walletSmall"><button class="alt" onclick="openMyItems()">🎒 Inventory</button><button class="alt" onclick="walletHistory()">🧾 My Recharge Requests</button></div>`
- :`
+ ${walletMethod==='seller'?`<div id="sellerListBox"><h4>Coins Sellers list</h4>${mainSellers}${subSellers}</div>`
+ :`<div class="rechOptsHead">Recharge Options</div>
+ <div class="packGrid">${walletPacks().map((pk,i)=>`<button class="packCard ${i===walletPack?'on':''}" onclick="walletSelectPack(${i})"><span class="packCoin">$</span><span class="packCoins">${pk[0]}</span><span class="packBonus">${pk[2]?'+'+pk[2]:''}</span><span class="packPrice">${pk[1].toFixed(1)} BDT</span></button>`).join('')}</div>`}
+ <button class="rechargeNow" onclick="walletRechargeNow()">Recharge Now</button>
+ <div class="walletSmall"><button class="alt" onclick="openMyItems()">🎒 Inventory</button><button class="alt" onclick="walletHistory()">🧾 My Recharge Requests</button></div>` :`
  <div class="coinCard" style="background:linear-gradient(120deg,#29b6f6,#1565c0)"><small>My Diamonds</small><h2>💎 ${fmt(myDiamonds())}</h2><small>Gifts add here · 1 gift coin = 1 diamond · 1000 diamonds = 330 coins</small><div class="bigcoin">💎</div></div>
  <div class="walletSmall"><button class="gold" onclick="openDiamondExchange()">Exchange Diamonds ›</button><button class="alt" onclick="openMyItems()">🎒 Inventory</button></div>
  <h4>🎁 Diamonds from Gifts</h4>
  ${myDiamondWallet().received.slice(0,20).map(r=>`<div class="menurow">${r.icon||'🎁'} ${esc(r.gift)} x${r.qty} · ${esc(r.from)}${r.fromId!=null?' · ID '+(100000+Number(r.fromId)):''}<em>💎 +${fmt(r.diamonds||r.total)}</em></div>`).join('')||'<p class="muted">No gifts received yet. When someone gifts you, it will show here.</p>'}`}
  </div>`)}
-function rechargeMethod(method){if(method==='seller'){toast('Chat from the seller list below');return}
- const packs=(extra.coinPackages||[]).filter(x=>x[2]!==false).map(x=>[Number(x[0]),Number(x[1])]);
+function rechargeMethod(method){if(method==='seller'||method==='bkash'||method==='nagad'){walletMethod=method;openWallet('coins',true);return}
+ const packs=walletPacks();
  openModal(`<h3>${method==='bkash'?'💗 bKash':method==='nagad'?'🧡 Nagad':method==='googleplay'?'🎫 Google Play Card':'💳 Bank Card'}</h3>
  <p class="muted">${method==='bkash'||method==='nagad'?'Manual system: Send Money to the number and submit the TrxID. Coins are added after Admin checks and approves.':'Merchant: SH-Group Voice Chat Rooms · Test system.'}</p>
- ${packs.map(p=>`<button class="alt" onclick="checkout('${method}',${p[0]},${p[1]})">🪙 ${fmt(p[0])} — ৳${fmt(p[1])}</button>`).join('')}
+ ${packs.map(p=>`<button class="alt" onclick="checkout('${method}',${p[0]+(p[2]||0)},${p[1]})">🪙 ${p[0]}${p[2]?' +'+p[2]:''} — ${p[1].toFixed(1)} BDT</button>`).join('')}
  <button class="alt" onclick="openWallet()">← Wallet</button>`)}
 function checkout(method,coins,bdt){
  if(method==='bkash'||method==='nagad')return manualCheckout(method,coins,bdt);
@@ -7167,7 +7297,7 @@ function manualCheckout(method,coins,bdt,skipPoll){manualState={method,coins,bdt
  <div class="muted"><b>Send Money</b> to this number</div>
  ${num?`<h2 style="letter-spacing:1px;margin:8px 0">${esc(num)}</h2>${accName?`<div class="muted">${esc(accName)}</div>`:''}<button class="alt" onclick="copyText('${esc(num)}')">📋 Number Copy</button>`:'<p><b>Admin has not added a number yet.</b><br>It will show here when Admin adds a number.</p>'}
  </div>
- <p><b>Package: 🪙 ${fmt(coins)} coins · ৳${fmt(bdt)}</b></p>
+ <p><b>Package: 🪙 ${Math.floor(coins)} coins · ${Number(bdt).toFixed(1)} BDT</b></p>
  <label>How much did you send (BDT)</label><input id="payAmount" type="number" value="${bdt}" min="1" oninput="document.getElementById('payCoinPrev').textContent='🪙 '+fmt(Math.floor((Number(this.value)||0)*(extra.coinRate||1000)))+' coins (after Admin approval)'">
  <div id="payCoinPrev" class="muted">🪙 ${fmt(coins)} coins (after Admin approval)</div>
  <label>Number you sent from</label><input id="paySender" placeholder="01XXXXXXXXX" inputmode="tel" maxlength="14">
@@ -8640,7 +8770,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-20-followers-visitors-badge';
+const SH_BUILD='2026-12-20-wallet-recharge-options';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
