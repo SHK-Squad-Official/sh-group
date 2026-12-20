@@ -2206,6 +2206,7 @@ html.sh-lite .card,html.sh-lite .listrow,html.sh-lite .sheet{box-shadow:0 1px 5p
 try{var _dm=navigator.deviceMemory||8,_hc=navigator.hardwareConcurrency||8,_cn=navigator.connection||{},_sd=_cn.saveData;
 var _slowNet=!!(_sd||/^(slow-2g|2g|3g)$/.test(_cn.effectiveType||'')||(_cn.downlink&&_cn.downlink<1.5)||(_cn.rtt&&_cn.rtt>400));
 if(_slowNet){window.__SH_SLOWNET=1;document.documentElement.classList.add('sh-slow')}
+document.documentElement.classList.add('sh-smooth');
 if(_dm<=6||_hc<=6||_sd||_slowNet)document.documentElement.classList.add('sh-lite');
 try{if(_cn.addEventListener)_cn.addEventListener('change',function(){var c=navigator.connection||{};var sl=!!(c.saveData||/^(slow-2g|2g|3g)$/.test(c.effectiveType||'')||(c.downlink&&c.downlink<1.5)||(c.rtt&&c.rtt>400));window.__SH_SLOWNET=sl?1:0;document.documentElement.classList.toggle('sh-slow',sl);if(sl)document.documentElement.classList.add('sh-lite')})}catch(e){}
 /* 1GB RAM phone: ultra-lite — animation/filter/particle bondho,
@@ -2261,6 +2262,38 @@ html.sh-slow .svipname,html.sh-slow .giftTile span,html.sh-slow #rocketBox .rock
 .card,.listrow,.menurow,.room{content-visibility:auto;contain-intrinsic-size:auto 84px}
 #chat .msg{content-visibility:auto;contain-intrinsic-size:auto 44px}
 img{decoding:async}
+</style>
+<style id="shSmoothHeat">
+/* ===== Phone gorom/lag fix: sob phone-ei smooth mode =====
+   Hapi native app GPU-te chole; WebView-e backdrop-blur, filter
+   drop-shadow ar sobsomoy ghora sajano animation proti frame-e
+   repaint kore phone gorom kore. Segulo sob phone-ei bondho;
+   rong/design static vabe eki thakbe. Ekbar-er effect (gift,
+   entry, rocket launch, game winner) ager motoi cholbe. */
+html.sh-smooth *,html.sh-smooth *:before,html.sh-smooth *:after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;will-change:auto!important}
+html.sh-smooth .svipname{animation:none!important;filter:none!important}
+html.sh-smooth .svipbadge.lv8,html.sh-smooth .svipbadge.lv9{animation:none!important}
+html.sh-smooth #roomView:before{animation:none!important}
+html.sh-smooth .rtArt,html.sh-smooth .rtLight,html.sh-smooth .rtSpark,html.sh-smooth .rtMicOrb{animation:none!important}
+html.sh-smooth .toolbar .giftbtn{animation:none!important}
+html.sh-smooth .roomside .evicon,html.sh-smooth #roomView .roomside .evicon{animation:none!important;filter:none!important}
+html.sh-smooth #rocketBox .rocketWidgetIcon{animation:none!important;filter:none!important}
+html.sh-smooth .rgmItem span{animation:none!important;filter:none!important}
+html.sh-smooth .rgmTrack{animation-duration:26s!important}
+html.sh-smooth .giftTile:before,html.sh-smooth .giftTile span,html.sh-smooth .giftPanel .giftTile span{animation:none!important;filter:none!important}
+html.sh-smooth .storePreview:before,html.sh-smooth .storePreview span,html.sh-smooth .framePreview:before,html.sh-smooth .framePreview:after,html.sh-smooth .avatar.framed:after{animation:none!important}
+html.sh-smooth .chipHint,html.sh-smooth .chipArrow{animation:none!important}
+html.sh-smooth #roomFloat{animation:none!important}
+html.sh-smooth .loginSparkles{display:none!important}
+html.sh-smooth .loginSlide{will-change:auto!important}
+body:not(.login-mode) .loginSlide{animation:none!important}
+/* Speaking: sudhu halka teal ring (ager kotha moto), wave/bar/halo
+   ghurni repaint bondho — kotha bola bujha jabe, load porbe na. */
+html.sh-smooth .seat.speaking .avatar{animation:none!important;box-shadow:0 0 0 4px #00ffcc88!important}
+html.sh-smooth .seat.speaking .soundwaves,html.sh-smooth .seat.speaking .soundbars,html.sh-smooth .seat.speaking .soundfloat{display:none!important}
+html.sh-smooth .seat.speaking .avatarwrap:before{animation:none!important}
+/* Boro chobi decode halka: room cover/theme repaint kom */
+#roomView,.roomCoverBg{background-attachment:scroll!important}
 </style>
 </head><body class="login-mode page-home">
 <noscript><div style="max-width:560px;margin:40px auto;padding:20px;font-family:system-ui,sans-serif;text-align:center"><h1>SH-Group Voice Chat Rooms</h1><p>Free live voice party chat app — create your own room, voice chat with friends, send gifts, play games and build a family.</p><p>Please turn on JavaScript to run the app. Devoloper By Shakib.</p></div></noscript>
@@ -2597,7 +2630,7 @@ async function fetchProfiles(ids,force){if(!db)return false;ids=[...new Set((ids
  const now=Date.now();const want=(force?ids:ids.filter(id=>now-(profileFetchAt[id]||0)>(shSlow()?90000:30000))).slice(0,40);if(!want.length)return false;
  want.forEach(id=>profileFetchAt[id]=now);let changed=false;
  try{const q=await db.from('profiles').select('*').in('id',want);(q.data||[]).forEach(x=>{if(mergeProfileRow(x))changed=true})}catch(e){}
- try{const q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_PROFILE__').in('profile_id',want).order('id',{ascending:false}).limit(Math.min(60,Math.max(20,want.length*2)));
+ try{const q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_PROFILE__').in('profile_id',want).order('id',{ascending:false}).limit(Math.min(34,Math.max(16,want.length+8)));
   const seenSnap=new Set();(q.data||[]).forEach(m=>{try{const r=JSON.parse(m.text);const pid=Number(r.id||m.profile_id);if(!pid)return;
    if(adoptServerXp(pid,r.xp,r.giftCoins))changed=true;
    if(seenSnap.has(pid))return;seenSnap.add(pid);
@@ -2606,7 +2639,7 @@ async function fetchProfiles(ids,force){if(!db)return false;ids=[...new Set((ids
    if(mergeProfileRow({id:pid,name:r.name||undefined,avatar:r.avatar||'',cover:r.cover||'',bio:r.bio||'',gender:r.gender||'',birthday:r.birthday||'',profile_complete:!!(r.profile_complete||r.gender||r.birthday)}))changed=true;
    const pr=profiles[pid];if(pr){if(r.avatar)pr.avatar=r.avatar;if(r.cover)pr.cover=r.cover;if(r.bio!==undefined)pr.bio=r.bio;if(r.name)pr.name=r.name;if(r.gender)pr.gender=r.gender;if(r.birthday)pr.birthday=r.birthday;if('micSkin' in r){const _ms=r.micSkin==='fire'?'':(r.micSkin||'');if(pr.micSkin!==_ms)changed=true;pr.micSkin=_ms}if(adoptServerXp(pid,r.xp,r.giftCoins))changed=true;if(r.profile_complete||r.gender||r.birthday)pr.profile_complete=true;roomHosts[pid]=pr.name}
   }catch(e){}})}catch(e){}
- try{const q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_XP__').in('profile_id',want).order('id',{ascending:false}).limit(Math.min(120,Math.max(40,want.length*3)));
+ try{const q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_XP__').in('profile_id',want).order('id',{ascending:false}).limit(Math.min(60,Math.max(24,want.length*2)));
   (q.data||[]).forEach(m=>{try{const r=JSON.parse(m.text);const pid=Number(r.id||m.profile_id);
    if(pid&&String(pid)===String(m.profile_id)&&adoptServerXp(pid,r.xp,r.giftCoins))changed=true}catch(e){}})}catch(e){}
  return changed}
@@ -2661,7 +2694,7 @@ async function fetchRoomCovers(roomsList,force){if(!db||roomSnapFetching)return 
  const now=Date.now();const want=(force?list:list.filter(r=>now-(roomSnapFetchAt[r.id]||0)>(shSlow()?120000:45000))).slice(0,30);if(!want.length)return false;
  want.forEach(r=>roomSnapFetchAt[r.id]=now);roomSnapFetching=true;let changed=false;
  try{const ownerIds=[...new Set(want.map(r=>Number(r.owner_id)).filter(Boolean))];
-  const q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_ROOM__').in('profile_id',ownerIds).order('id',{ascending:false}).limit(Math.min(60,Math.max(30,ownerIds.length*2)));
+  const q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_ROOM__').in('profile_id',ownerIds).order('id',{ascending:false}).limit(Math.min(34,Math.max(18,ownerIds.length+8)));
   const seen=new Set();(q.data||[]).forEach(m=>{try{const r=JSON.parse(m.text);if(!r||r.roomId==null||seen.has(String(r.roomId)))return;seen.add(String(r.roomId));
    if(applyRoomSnap(r))changed=true}catch(e){}});
   if(changed)saveExtra();
@@ -3091,7 +3124,7 @@ function homeList(kind,btn){if(btn){btn.parentElement.querySelectorAll('button')
  const list=kind==='recent'?allRooms.filter(r=>!ownRoom||String(r.id)!==String(ownRoom.id)).slice(0,30):allRooms.filter(r=>extra.following.includes('room:'+r.id));
  el.innerHTML=list.length?list.map(r=>mineRoomRow(r,false)).join(''):'<div class="mineEmpty">Nothing here yet.</div>'}
 function roomRow(r){return mineRoomRow(r,false)}
-function showPage(p){['home','message','me'].forEach(x=>{document.getElementById('page-'+x).style.display=x===p?'block':'none';document.getElementById('nav-'+x).classList.toggle('on',x===p);document.body.classList.toggle('page-'+x,x===p)});const homeHeader=document.getElementById('homeHeader');if(homeHeader)homeHeader.style.display=p==='home'?'':'none';window.scrollTo(0,0);if(p==='message'){if(typeof closeInboxThread==='function')closeInboxThread(true);renderMsgMenu()}}
+function showPage(p){['home','message','me'].forEach(x=>{document.getElementById('page-'+x).style.display=x===p?'block':'none';document.getElementById('nav-'+x).classList.toggle('on',x===p);document.body.classList.toggle('page-'+x,x===p)});const homeHeader=document.getElementById('homeHeader');if(homeHeader)homeHeader.style.display=p==='home'?'':'none';window.scrollTo(0,0);if(p==='home'&&me&&!room&&typeof loadRooms==='function')loadRooms();if(p==='message'){if(typeof closeInboxThread==='function')closeInboxThread(true);renderMsgMenu()}}
 function setHomeTab(t){const hm=document.getElementById('headMine'),hp=document.getElementById('headPopular');if(hm)hm.classList.toggle('on',t==='mine');if(hp)hp.classList.toggle('on',t==='popular');
  document.getElementById('mineBox').style.display=t==='mine'?'block':'none';document.getElementById('popularBox').style.display=t==='popular'?'block':'none';const hs=document.getElementById('homeShortcuts');if(hs)hs.style.display=t==='popular'?'grid':'none'}
 function focusSearch(){showPage('home');setHomeTab('popular');document.getElementById('searchWrap')?.classList.add('open');setTimeout(()=>document.getElementById('searchBox')?.focus({preventScroll:true}),50)}
@@ -3246,7 +3279,7 @@ function freshSeats(rows){const now=Date.now(),seenP=new Set(),seenNo=new Set(),
   seenP.add(String(x.profile_id));seenNo.add(Number(x.seat_no));out.push(x)});
  if(db&&stale.length)stale.forEach(x=>{try{db.from('seats').delete().eq('id',x.id).then(()=>{},()=>{})}catch(e){}});
  return out.sort((a,b)=>a.seat_no-b.seat_no)}
-let seatsRefreshing=false,lastReseatTry=0;async function refreshSeats(){if(!room||seatsRefreshing)return;if(!db){profiles[me.id]=me;document.getElementById('roomMeta').textContent='ID: '+(roomDisplayId(room))+' · 👤 '+seats.length;renderSeats();return}seatsRefreshing=true;try{const {data}=await db.from('seats').select('*').eq('room_id',room.id);seats=freshSeats(data||[]);seatHeartbeat();
+let seatsRefreshing=false,lastReseatTry=0;async function refreshSeats(){if(!room||seatsRefreshing)return;if(!db){profiles[me.id]=me;document.getElementById('roomMeta').textContent='ID: '+(roomDisplayId(room))+' · 👤 '+seats.length;renderSeats();return}seatsRefreshing=true;try{const {data}=await db.from('seats').select('id,room_id,profile_id,seat_no,muted,updated_at').eq('room_id',room.id);seats=freshSeats(data||[]);seatHeartbeat();
  const ids=[...new Set(seats.map(s=>s.profile_id))];
  if(ids.length)fetchProfiles(ids).then(ch=>{if(ch&&room)renderSeats()});
  fetchRoomCovers([room]).then(ch=>{if(ch&&room)applyRoomTheme()});
@@ -3482,7 +3515,7 @@ function magicOnFollowEvent(ev){try{if(!ev||!me||!ev.on)return;
  if(magicAdd(d.newFollowers,ev.fromId)){saveExtra();magicRerender()}
  magicAddNew(d,'newFollowersNew',ev.fromId)}catch(e){}}
 function magicTick(){try{if(!me||!room||document.hidden)return;
- const before=JSON.stringify(magicProgress());
+ const _mbOpen=!!(document.getElementById('magicBallPage')||{}).classList?.contains('open');const before=_mbOpen?JSON.stringify(magicProgress()):'';
  const d=magicDay();let changed=false;
  const seated=(seats||[]).filter(x=>x&&x.profile_id!=null);
  if(seated.some(x=>String(x.profile_id)===String(me.id))){d.micSec+=5;changed=true}
@@ -3496,7 +3529,7 @@ function magicTick(){try{if(!me||!room||document.hidden)return;
    if(magicIsNew(x.profile_id)){
     if(magicAdd(d.newMicInvited,x.profile_id))changed=true;
     if(magicAdd(d.newEntered,x.profile_id))changed=true}})}
- if(changed){const _mn=Date.now();if(_mn-(window._magicSaveAt||0)>30000){window._magicSaveAt=_mn;saveExtra()}else _saveExtraDirty=true;if(JSON.stringify(magicProgress())!==before)magicRerender()}}catch(e){}}
+ if(changed){const _mn=Date.now();if(_mn-(window._magicSaveAt||0)>30000){window._magicSaveAt=_mn;saveExtra()}else _saveExtraDirty=true;if(_mbOpen&&JSON.stringify(magicProgress())!==before)magicRerender()}}catch(e){}}
 setInterval(magicTick,5000);
 /* MAGICBALL-END */
 function seatProfile(s){const p=profiles[s.profile_id]||{name:'ID '+s.profile_id};const mine=s.profile_id===me.id;
@@ -6902,11 +6935,11 @@ function playRelayChunk(p){try{
 // ################ VOICE FREEZE END - uporer block bodlano jabe na ################
 // Event carousel + init
 let evi=0;
-setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET)return;const ev=eventList().filter(e=>e.live!==false);if(!ev.length)return;
+setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET)return;if(!room&&!document.body.classList.contains('page-home'))return;const ev=eventList().filter(e=>e.live!==false);if(!ev.length)return;
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},4000);
-const SH_BUILD='2026-12-20-level-xp-server-sync-rocket-coin';
+const SH_BUILD='2026-12-20-phone-heat-smooth-all';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
@@ -6954,7 +6987,7 @@ try{const _fxSweep=force=>{
   if(ef&&ef.style.display==='block'&&(force||now-(+ef.dataset.born||now)>5800)){ef.style.display='none';ef.innerHTML=''}
   if(giftGone){try{giftAnimQueue.length=0;giftAnimBusy=false}catch(e){}}
   if(rocketGone){try{rocketLaunchQueue.length=0;rocketLaunchBusy=false}catch(e){}}};
- let _fxTick=0;setInterval(()=>{if(!document.hidden&&!(window.__SH_ULITE&&(++_fxTick%2)))_fxSweep(false)},1500);
+ let _fxTick=0;setInterval(()=>{if(!document.hidden)_fxSweep(false)},3000);
  document.addEventListener('visibilitychange',()=>_fxSweep(document.hidden));
  window.addEventListener('pagehide',()=>_fxSweep(true));
 }catch(e){}
@@ -6984,7 +7017,7 @@ window.addEventListener('focus',()=>{if(!me)checkGoogleSession()});
 window.addEventListener('pagehide',leaveSeatOnClose);
 window.addEventListener('beforeunload',()=>{leaveSeatOnClose();if(me){try{localStorage.setItem('shg_me',JSON.stringify(me))}catch(e){}}});
 if(me){if(!db)seedLocal();showApp();ensureOwnRoom();loadRooms();startAdminSync()}
-let _roomTick=0;setInterval(()=>{if(me&&!room&&!document.hidden&&navigator.onLine&&!((window.__SH_ULITE||window.__SH_SLOWNET)&&(++_roomTick%2)))loadRooms()},20000);
+let _roomTick=0;setInterval(()=>{if(me&&!room&&!document.hidden&&navigator.onLine&&document.body.classList.contains('page-home')&&!((window.__SH_ULITE||window.__SH_SLOWNET)&&(++_roomTick%2)))loadRooms()},20000);
 
 // Android / browser Back button: step by step, never cut the app at once.
 // 1 dialog/overlay/banner -> 2 modal -> 3 chat/search -> 4 room Keep/Exit circles
