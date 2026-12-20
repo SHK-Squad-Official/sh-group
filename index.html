@@ -2618,7 +2618,14 @@ html.sh-smooth .slotArt,html.sh-lite .slotArt{transition:none!important}
 }
 html.sh-smooth .slotTrack,html.sh-lite .slotTrack{transition-duration:.45s!important}
 </style>
-</head><body class="login-mode page-home">
+<style id="sh192">
+#roomEventMarquee,#roomGameMarquee,.roomside{display:none!important}
+.seat .seatDp{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+#roomView .welcomebox,.announceWrap,#chat{width:calc(100% - 92px)!important;max-width:calc(100% - 92px)!important}
+#rocketBox{position:fixed!important;right:max(6px,calc(50vw - 209px))!important;bottom:calc(92px + env(safe-area-inset-bottom))!important;width:80px!important;max-width:80px!important;overflow:visible!important;z-index:26}
+#seats{overflow:visible!important}
+.seat{cursor:pointer}
+</style></head><body class="login-mode page-home">
 <noscript><div style="max-width:560px;margin:40px auto;padding:20px;font-family:system-ui,sans-serif;text-align:center"><h1>SH-Group Voice Chat Rooms</h1><p>Free live voice party chat app — create your own room, voice chat with friends, send gifts, play games and build a family.</p><p>Please turn on JavaScript to run the app. Devoloper By Shakib.</p></div></noscript>
 
 <div id="installBar" role="banner" aria-label="Install SH-Group app"><img class="ibLogo" src="icon-192.png" alt="SH"><div class="ibText"><b>SH-Group App</b><small id="installSub">Install on your phone · Free</small></div><button class="ibBtn" id="installBtn" onclick="installApp()">📲 Install</button><button class="ibClose" onclick="dismissInstallBar()" aria-label="Close">×</button></div>
@@ -2696,8 +2703,6 @@ html.sh-smooth .slotTrack,html.sh-lite .slotTrack{transition-duration:.45s!impor
 <button id="magicBallBtn" style="display:none" onclick="openMagicBall()" title="Magic Ball" aria-label="Magic Ball"><span class="mbOrb"></span></button><div class="roomside"><div class="sidebtn" onclick="openEvents()"><div class="evicon ev1" id="roomEventIcon">🎁</div>Event</div><div class="sidebtn" onclick="openLuckyBag()"><div class="evicon ev2">🧧</div>Lucky Bag</div><div class="sidebtn" onclick="rocketPanel()"><div class="evicon ev3">🚀</div>Rocket</div><div class="sidebtn" onclick="openContribution()"><div class="evicon ev4">🏆</div>Ranking</div></div><div id="roomCoverBanner"></div><div class="seats" id="seats"></div><div style="text-align:center"><span class="comemic">🎙️ Come on mic and chat together~</span></div>
 <div class="welcomebox">Welcome to SH-Group! Please respect each other and talk politely. Abusing, third-party advertising, fake official information and politically sensitive topics are strictly prohibited. Please report if you find these situations.</div><div class="announceWrap"><div class="announcebox" id="announceBox" onclick="toggleAnnouncement(event)" title="Announcement"><div class="announceHead"><span>Announcement</span><span class="editpen" onclick="event.stopPropagation();editAnnouncement()">✎</span><span class="announceToggle">⌃</span></div><div id="roomAnnounce2"></div></div></div>
 <div id="chat"></div>
-<div id="roomEventMarquee" class="slotCard" aria-label="Events"></div>
-<div id="roomGameMarquee" class="slotCard" aria-label="Games"></div>
 <div class="glass" id="rocketBox"></div>
 </main><div class="toolbar"><button onclick="toggleSpeaker()" id="speakerBtn2" class="speakerBtn" title="Speaker">🔊</button><button onclick="toggleMute()" id="muteBtn2" class="micbtn" title="Mic mute/unmute">🎙️</button><button onclick="openCommentComposer()" title="Comment" aria-label="Comment">💬</button><button onclick="emojiPicker()" title="Emoji">😊</button><div class="gap"></div><button onclick="keepRoom('message')" title="Message">✉️<span class="msgbadge">36</span></button><button class="giftbtn" onclick="openGifts()" title="Gift">🎁</button><button class="gridbtn" onclick="morePanel()" title="More">▦<span class="reddot"></span></button></div><div id="commentBarBottom" hidden><button class="cbClose" onclick="closeCommentBar()" title="Close" aria-label="Close comment">✕</button><div id="commentPhotoPreview"></div><div id="commentEmojiStrip"></div><div class="cbRow"><input type="text" id="commentInput" placeholder="Type a message..." maxlength="300" autocomplete="off" enterkeyhint="send" oninput="updateCommentSend()" onkeydown="if(event.key==='Enter')sendChat();else if(event.key==='Escape')closeCommentBar()"><button class="cbIcon" onclick="toggleCommentEmoji()" title="Emoji" aria-label="Emoji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.6" cy="10" r=".6" fill="currentColor" stroke="none"/><circle cx="15.4" cy="10" r=".6" fill="currentColor" stroke="none"/><path d="M7.6 14.2c1.1 1.7 2.7 2.6 4.4 2.6s3.3-.9 4.4-2.6"/></svg></button><button type="button" class="cbIcon" onclick="openCommentPhoto()" title="Send photo from gallery" aria-label="Send photo from gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.4" cy="9.4" r="1.5"/><path d="m4.5 18 5-5.2 3.4 3.5 2.6-2.7 4 4.4"/></svg></button><input id="commentPhotoInput" type="file" accept="image/*" onchange="commentPhotoPicked(this)"><button class="cbSend" id="commentSendBtn" onclick="sendChat()">Send</button></div></div></div>
 
@@ -3638,12 +3643,11 @@ let lastSeatHtml='',lastSeatSig='';function renderSeats(){if(typeof updateMagicB
  for(let i=0;i<=total;i++){const dispNo=i===0&&_swapNo!==null?_swapNo:(i===_swapNo?0:i);const s=seats.find(x=>x.seat_no===dispNo),p=s?profiles[s.profile_id]:null;
  const locked=(extra.lockedSeats[room.id]||[]).includes(i),c=palettes[i%palettes.length];const isMeSeat=!!(s&&me&&String(s.profile_id)===String(me.id));const _rawSkin=s?(isMeSeat?(extra.micSkin||''):((profileSnaps[s.profile_id]&&'micSkin' in profileSnaps[s.profile_id])?(profileSnaps[s.profile_id].micSkin||''):((p&&'micSkin' in p)?(p.micSkin||''):''))):'';const seatSkin=_rawSkin==='fire'?'':_rawSkin;const skinCls=s?(seatSkin?' mic-skin-'+seatSkin+(isMeSeat?' my-mic-skin':''):' no-mic-skin'):'';
  const seatStyle=`--seat-a:${c[0]};--seat-b:${c[1]};--seat-c:${c[2]};--seat-glow:${c[3]};--lvl:0`;
- h+=`<div class="seat ${i===0?'host':''} ${s?'occupied'+skinCls:'empty'} ${locked?'lockedseat':''} ${s&&s.muted?'mutedseat':''}" style="${seatStyle}" id="seat-${s?s.profile_id:''}" onclick="tapSeat(${dispNo})">${locked?'<span class="locktag">🔒</span>':''}<div class="avatarwrap"><span class="soundwaves"><i></i><i></i><i></i></span><span class="soundbars"><b></b><b></b><b></b><b></b><b></b></span><span class="soundfloat">♪</span><span class="liveEmojiSlot" data-live-emoji="${s?s.profile_id:''}">${s?liveEmojiHtml(s.profile_id):''}</span><div class="avatar ${s&&avatarOf(s.profile_id,p)?'hasphoto':''}" ${s&&avatarOf(s.profile_id,p)?`style="background-image:url(${avatarOf(s.profile_id,p)})"`:''}>${s?(avatarOf(s.profile_id,p)?'':esc((p?.name||'?')[0].toUpperCase())):(locked?'🔒':'<svg class="micglass" viewBox="0 0 24 24" aria-hidden="true"><path class="micbody" d="M12 2.8a3.2 3.2 0 0 1 3.2 3.2v5a3.2 3.2 0 0 1-6.4 0V6A3.2 3.2 0 0 1 12 2.8z"/><circle class="micdot" cx="12" cy="7" r="1"/><circle class="micdot" cx="12" cy="10" r="1"/><path class="micline" d="M5.4 11.2a6.6 6.6 0 0 0 13.2 0M12 17.8V21M8.6 21h6.8"/></svg>')}</div></div><small>${s?svipName(p?.name||('ID '+s.profile_id),s.profile_id)+(s.muted?' 🔇':'')+(dispNo===_swapNo||i===0?' 👑':'')+svipBadge(s.profile_id,'seatsvip'):(i===0?'Host':'No.'+dispNo)}</small></div>`}
+ h+=`<div class="seat ${i===0?'host':''} ${s?'occupied'+skinCls:'empty'} ${locked?'lockedseat':''} ${s&&s.muted?'mutedseat':''}" style="${seatStyle}" id="seat-${s?s.profile_id:''}" onclick="tapSeat(${dispNo})">${locked?'<span class="locktag">🔒</span>':''}<div class="avatarwrap"><span class="soundwaves"><i></i><i></i><i></i></span><span class="soundbars"><b></b><b></b><b></b><b></b><b></b></span><span class="soundfloat">♪</span><span class="liveEmojiSlot" data-live-emoji="${s?s.profile_id:''}">${s?liveEmojiHtml(s.profile_id):''}</span><div class="avatar ${s&&avatarOf(s.profile_id,p)?'hasphoto':''}">${s&&avatarOf(s.profile_id,p)?`<img class="seatDp" src="${String(avatarOf(s.profile_id,p)).replace(/"/g,'&quot;')}" alt="" onerror="this.remove()">`:s?esc((p?.name||'?')[0].toUpperCase()):(locked?'🔒':'<svg class="micglass" viewBox="0 0 24 24" aria-hidden="true"><path class="micbody" d="M12 2.8a3.2 3.2 0 0 1 3.2 3.2v5a3.2 3.2 0 0 1-6.4 0V6A3.2 3.2 0 0 1 12 2.8z"/><circle class="micdot" cx="12" cy="7" r="1"/><circle class="micdot" cx="12" cy="10" r="1"/><path class="micline" d="M5.4 11.2a6.6 6.6 0 0 0 13.2 0M12 17.8V21M8.6 21h6.8"/></svg>')}</div></div><small>${s?svipName(p?.name||('ID '+s.profile_id),s.profile_id)+(s.muted?' 🔇':'')+(dispNo===_swapNo||i===0?' 👑':'')+svipBadge(s.profile_id,'seatsvip'):(i===0?'Host':'No.'+dispNo)}</small></div>`}
  const box=document.getElementById('seats');if(h===lastSeatHtml&&box.children.length)return;lastSeatHtml=h;box.innerHTML=h;
  seats.forEach(x=>{if(Number(speakingLevels[x.profile_id]||0)>0.08)setSpeaking(x.profile_id,speakingLevels[x.profile_id])})}
 async function tapSeat(no){const s=seats.find(x=>x.seat_no===no);
  if(s){seatProfile(s);return}
- if(isRoomAdmin()&&Number(no)>0&&seatMenuBypass!==no){openSeatSheet(no);return}
  if(seatMenuBypass===no)seatMenuBypass=null;
  if(Number(no)===0&&!isOwner())return;
  const locked=(extra.lockedSeats[room.id]||[]).includes(no);
@@ -4341,7 +4345,7 @@ let slotEvIdx=0,slotGameIdx=0,slotTimer=null,slotPrevEv=null,slotPrevGame=null,s
 function slotArtHtml(item){return `<div class="slotArt" style="background:${item[3]}">${item[0]}<span class="slotLabel">${item[1]}</span></div>`}
 function slotHtml(item,idx,total,prev,dir){const track=prev?`<div class="slotTrack ${dir<0?'back':'go'}" style="transform:translateX(${dir<0?'-50%':'0'})">${dir<0?slotArtHtml(item)+slotArtHtml(prev):slotArtHtml(prev)+slotArtHtml(item)}</div>`:`<div class="slotTrack">${slotArtHtml(item)}</div>`;
  return `<div class="slotView">${track}</div><div class="slotDots">${Array.from({length:total},(_,i)=>`<i class="${i===idx?'on':''}"></i>`).join('')}</div>`}
-function renderSlots(){const ev=document.getElementById('roomEventMarquee'),gm=document.getElementById('roomGameMarquee'),rk=document.getElementById('rocketBox');
+function renderSlots(){const ev=null,gm=null,rk=document.getElementById('rocketBox');
  if(ev)ev.innerHTML=slotHtml(SLOT_EVENTS[slotEvIdx],slotEvIdx,SLOT_EVENTS.length,slotPrevEv,slotDir);
  if(gm)gm.innerHTML=slotHtml(SLOT_GAMES[slotGameIdx],slotGameIdx,SLOT_GAMES.length,slotPrevGame,slotDir);
  if(rk)rk.style.display='';
@@ -4354,7 +4358,7 @@ function slotSwipe(el,onSwipe,onTap){if(!el||el._slotBound)return;el._slotBound=
  el.addEventListener('mousedown',e=>{x0=e.clientX;y0=e.clientY});
  el.addEventListener('mouseup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;
   if(Math.abs(dx)>24&&Math.abs(dx)>Math.abs(dy))onSwipe(dx<0?1:-1);else if(Math.abs(dx)<10&&Math.abs(dy)<10)onTap()})}
-function initSlots(){const ev=document.getElementById('roomEventMarquee'),gm=document.getElementById('roomGameMarquee'),rk=document.getElementById('rocketBox');
+function initSlots(){const ev=null,gm=null,rk=document.getElementById('rocketBox');
  slotSwipe(ev,d=>{slotDir=d;slotPrevEv=SLOT_EVENTS[slotEvIdx];slotEvIdx=(slotEvIdx+d+SLOT_EVENTS.length)%SLOT_EVENTS.length;renderSlots()},()=>eval(SLOT_EVENTS[slotEvIdx][2]));
  slotSwipe(gm,d=>{slotDir=d;slotPrevGame=SLOT_GAMES[slotGameIdx];slotGameIdx=(slotGameIdx+d+SLOT_GAMES.length)%SLOT_GAMES.length;renderSlots()},()=>eval(SLOT_GAMES[slotGameIdx][2]));
  if(rk&&!rk._slotBound){rk._slotBound=true;let x0=null;
@@ -4364,7 +4368,7 @@ function initSlots(){const ev=document.getElementById('roomEventMarquee'),gm=doc
   rk.addEventListener('mouseup',e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>24){rk._slotSwiped=Date.now();slotDir=dx<0?1:-1;slotPrevGame=SLOT_GAMES[slotGameIdx];slotGameIdx=(slotGameIdx+slotDir+SLOT_GAMES.length)%SLOT_GAMES.length;renderSlots()}});
   rk.addEventListener('click',e=>{if(rk._slotSwiped&&Date.now()-rk._slotSwiped<600){e.stopPropagation();e.preventDefault()}},true)}
  renderSlots();
- if(!slotTimer)slotTimer=setInterval(()=>{const rv=document.getElementById('roomView');if(document.hidden||!rv||rv.style.display!=='block')return;
+ if(false&&!slotTimer)slotTimer=setInterval(()=>{const rv=document.getElementById('roomView');if(document.hidden||!rv||rv.style.display!=='block')return;
   if(document.querySelector('#modal .gameSheet'))return;
   slotDir=1;slotPrevEv=SLOT_EVENTS[slotEvIdx];slotPrevGame=SLOT_GAMES[slotGameIdx];
   slotEvIdx=(slotEvIdx+1)%SLOT_EVENTS.length;slotGameIdx=(slotGameIdx+1)%SLOT_GAMES.length;
@@ -8182,7 +8186,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-20-room-reference-size-slot-fix';
+const SH_BUILD='2026-12-20-no-event-seat-profile-fix';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
