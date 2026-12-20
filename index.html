@@ -2756,6 +2756,20 @@ html.sh-smooth .seat.speaking .soundbars,html.sh-lite .seat.speaking .soundbars,
 .seat.speaking.mic-skin-firewave .soundwaves i{border-color:#ff9100}
 html.sh-lite .fireflames i:nth-child(even),html.sh-slow .fireflames i:nth-child(even),html.sh-ulite .fireflames i:nth-child(even){display:none}
 @media (prefers-reduced-motion:reduce){.fireflames i{animation:none!important;transform:rotate(var(--fa)) translateY(-34px)!important;opacity:.9!important}}
+</style><style id="sh199">
+/* 199: SVIP4-9 name golden gradient running inside letters.
+   SVIP2-3 static deep gold, SVIP1 pale, normal white (sh194).
+   Animation only SVIP4-9 names; lite/slow/ulite/reduced static. */
+.svipname.svipgoldrun{background-image:linear-gradient(90deg,#8a5a00 0%,#d48806 12%,#ffbf00 25%,#fff3c4 37%,#ffd54f 50%,#8a5a00 62%,#d48806 75%,#ffbf00 87%,#fff3c4 100%)!important;background-size:200% auto!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;font-weight:1000;animation:goldNameRun 2.6s linear infinite!important;filter:drop-shadow(0 1px 2px rgba(0,0,0,.65)) drop-shadow(0 0 7px rgba(255,191,0,.65))}
+.svipname.svipgoldrun.svipname4{animation-duration:3.2s!important}
+.svipname.svipgoldrun.svipname5{animation-duration:2.9s!important}
+.svipname.svipgoldrun.svipname6{animation-duration:2.6s!important}
+.svipname.svipgoldrun.svipname7{animation-duration:2.3s!important}
+.svipname.svipgoldrun.svipname8{animation-duration:2s!important}
+.svipname.svipgoldrun.svipname9{animation-duration:1.7s!important;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7)) drop-shadow(0 0 10px rgba(255,200,0,.9))}
+@keyframes goldNameRun{from{background-position:0% center}to{background-position:200% center}}
+html.sh-lite .svipname.svipgoldrun,html.sh-slow .svipname.svipgoldrun,html.sh-ulite .svipname.svipgoldrun{animation:none!important}
+@media (prefers-reduced-motion:reduce){.svipname.svipgoldrun{animation:none!important}}
 </style></head><body class="login-mode page-home">
 <noscript><div style="max-width:560px;margin:40px auto;padding:20px;font-family:system-ui,sans-serif;text-align:center"><h1>SH-Group Voice Chat Rooms</h1><p>Free live voice party chat app — create your own room, voice chat with friends, send gifts, play games and build a family.</p><p>Please turn on JavaScript to run the app. Devoloper By Shakib.</p></div></noscript>
 
@@ -3546,7 +3560,7 @@ function renderCats(){const el=document.getElementById('roomCats');if(!el)return
 function svipOf(id){const g=extra.svipGrants||{};if(id!=null&&Object.prototype.hasOwnProperty.call(g,id))return Math.max(0,Math.min(9,Number(g[id])||0));if(me&&String(id)===String(me.id))return Math.max(0,Math.min(9,Number(extra.svip)||0));const pr=(typeof profiles!=='undefined'&&profiles)?profiles[id]:null;return Math.max(0,Math.min(9,Number(pr&&pr.svip)||0))}
 function svipBadge(id,cls){const lv=svipOf(id);return lv?'<span class="svipbadge lv'+lv+' '+(cls||'')+'">👑SVIP'+lv+'</span>':''}
 function svipName(name,id,cls){const lv=svipOf(id);const raw=String(name||'SH User');const n=esc(raw);
- const inner=lv>=2?'<span class="svipname svipgold svipname'+lv+' '+(cls||'')+'">'+n+'</span>':lv===1?'<span class="svipname svipname1 '+(cls||'')+'">'+n+'</span>':'<span class="normalname '+(cls||'')+'">'+n+'</span>';
+ const inner=lv>=2?'<span class="svipname svipgold'+(lv>=4?' svipgoldrun':'')+' svipname'+lv+' '+(cls||'')+'">'+n+'</span>':lv===1?'<span class="svipname svipname1 '+(cls||'')+'">'+n+'</span>':'<span class="normalname '+(cls||'')+'">'+n+'</span>';
  const len=[...raw].length;if(len<=14)return inner;
  const dur=Math.max(7,Math.min(15,Math.round(len*0.45)));
  return '<span class="nameScroll" style="--ndur:'+dur+'s" title="'+n+'"><i>'+inner+'<span class="nameScrollGap">✦</span>'+inner+'<span class="nameScrollGap">✦</span></i></span>'}
@@ -8344,7 +8358,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-20-fire-mic-wave-skin';
+const SH_BUILD='2026-12-20-svip49-golden-name-run';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
