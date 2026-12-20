@@ -835,7 +835,7 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 .sheet:has(.giftPanel){max-width:430px;width:100%;height:min(60dvh,580px);max-height:60dvh;border-radius:18px 18px 0 0;padding:0;background:#141922;color:#fff;overflow:hidden;animation:none}
 .sheet:has(.giftPanel)>button.alt:last-child{display:none}
 .giftPanel{display:flex;flex-direction:column;height:100%;background:linear-gradient(180deg,#1a202c,#11151d)}
-.giftTabs{display:flex;align-items:center;gap:18px;padding:13px 14px 9px;overflow-x:auto;scrollbar-width:none;flex:0 0 auto}
+.giftTabs{display:flex;align-items:center;gap:18px;padding:6px 14px 9px;overflow-x:auto;scrollbar-width:none;flex:0 0 auto}
 .giftTabs::-webkit-scrollbar{display:none}
 .giftTabs button{width:auto;margin:0;padding:2px 0 7px;background:none;color:#9aa3b2;font-size:16px;font-weight:700;white-space:nowrap;border-radius:0;position:relative}
 .giftTabs button.on{color:#fff;font-weight:900}
@@ -845,6 +845,23 @@ body.login-mode #setup{position:fixed;z-index:50;left:12px;right:12px;top:10px;m
 .giftToRow label{color:#9aa3b2;font-size:13px;font-weight:800}
 .giftToRow select{flex:1;min-width:0;margin:0;background:#232b3a;color:#fff;border:1px solid #ffffff22;border-radius:99px;padding:8px 12px;font-size:13.5px;font-weight:700}
 .giftToRow .giftRecBtn{width:auto;margin:0;background:#232b3a;color:#ffd76a;border:1px solid #ffffff22;border-radius:99px;padding:8px 12px;font-size:13px;font-weight:800;white-space:nowrap}
+/* Gift recipient DP row: screenshot style, upore profile chobi + All (2026-12-20) */
+.giftRecRow{display:flex;align-items:flex-start;gap:10px;padding:12px 14px 2px;flex:0 0 auto}
+.giftRecList{display:flex;gap:14px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;padding:2px 2px 0}
+.giftRecList::-webkit-scrollbar{display:none}
+.giftRecPerson{width:auto;margin:0;padding:0;background:none;color:#c7cedb;display:flex;flex-direction:column;align-items:center;gap:3px;flex:0 0 auto;max-width:58px}
+.giftRecDp{position:relative;width:46px;height:46px;border-radius:50%;border:2px solid #ffffff55;background:linear-gradient(150deg,#2b8a7a,#14532d);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#fff;box-sizing:border-box}
+.giftRecBadge{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);min-width:15px;height:15px;padding:0 3px;border-radius:99px;background:#00c9a7;color:#fff;font-size:10px;font-weight:900;line-height:15px;text-align:center;border:1.5px solid #141922;box-sizing:border-box}
+.giftRecName{font-size:10.5px;font-weight:700;max-width:58px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}
+.giftRecPerson.sel .giftRecDp{border-color:#00e5c7;box-shadow:0 0 0 2px #00e5c766,0 0 14px #00e5c788}
+.giftRecPerson.sel .giftRecName{color:#00e5c7;font-weight:900}
+.giftRecPerson.me{opacity:.45}
+.giftAllBtn{width:46px;height:46px;margin:2px 0 0;padding:0;border-radius:50%;background:#232b3a;color:#9aa3b2;border:2px solid #ffffff33;font-size:14px;font-weight:900;flex:0 0 auto}
+.giftAllBtn.sel{background:linear-gradient(150deg,#00d68f,#00a884);color:#fff;border-color:#00e5c7;box-shadow:0 0 14px #00e5c788}
+.giftToLine{display:flex;align-items:center;gap:8px;padding:5px 14px 7px;flex:0 0 auto;color:#9aa3b2;font-size:12.5px;font-weight:700}
+.giftToLine b{color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.giftToLine .giftRecBtn{margin-left:auto;width:auto;background:#232b3a;color:#ffd76a;border:1px solid #ffffff22;border-radius:99px;padding:5px 11px;font-size:12px;font-weight:800;white-space:nowrap}
+.giftRecEmpty{color:#9aa3b2;font-size:13px;font-weight:700;padding:12px 2px}
 .giftPanel .giftGrid{flex:1;min-height:0;max-height:none;grid-template-columns:repeat(4,1fr);gap:4px 2px;padding:2px 10px;overflow-y:auto;align-content:start;scrollbar-width:thin}
 .giftPanel .giftTile{background:none!important;box-shadow:none;border:2px solid transparent;border-radius:12px;padding:9px 2px 7px;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;color:#e8ecf3;font-size:12.5px;font-weight:600;overflow:visible}
 .giftPanel .giftTile:before{display:none}
@@ -3741,28 +3758,41 @@ const GIFT_TABS={
  Baggage:[['🎒','Bag Gift',1000],['🧳','Travel Bag',10000],['👛','Purse',5000],['🎁','Surprise Bag',25000],['👜','Luxury Bag',100000],['👠','Crystal Shoes',200000],['⌚','Golden Watch',500000],['📱','Smart Phone',800000]],
  Event:[['🎊','Event Star',10000],['🏆','Event Trophy',100000],['🎆','Event Fireworks',200000],['👑','Event Crown',500000]]
 };
-let giftTab='Gifts',giftQty=1,giftTo='All',giftToId=null,giftSel=0;
+let giftTab='Gifts',giftQty=1,giftTo='All',giftToId=null,giftSel=0,giftAll=false;
 function giftItems(){if(giftTab==='Event'&&extra.eventGifts)return extra.eventGifts.filter(g=>g.on!==false).map(g=>[g.icon||'🎁',g.name,Number(g.price)||10000]);return GIFT_TABS[giftTab]}
 function giftRecipients(){const out=[],seen=new Set();
- const add=(id,label)=>{if(id==null||seen.has(String(id)))return;seen.add(String(id));out.push({id,name:label})};
- if(room){const hn=(profiles[room.owner_id]&&profiles[room.owner_id].name)||roomHosts[room.owner_id]||'Host';
-  add(room.owner_id,'All · Host: '+hn+' (ID '+(100000+Number(room.owner_id))+')')}
- seats.forEach(x=>{const nm=(profiles[x.profile_id]&&profiles[x.profile_id].name)||('ID '+(100000+Number(x.profile_id)));
-  add(x.profile_id,nm+' (ID '+(100000+Number(x.profile_id))+')')});
+ const add=(id,seatNo)=>{if(id==null||seen.has(String(id)))return;seen.add(String(id));
+  const pr=profiles[id]||{},snap=(typeof profileSnaps!=='undefined'&&profileSnaps[id])||{};
+  const nm=pr.name||snap.name||(room&&String(id)===String(room.owner_id)?(roomHosts[room.owner_id]||'Host'):('ID '+(100000+Number(id))));
+  out.push({id,name:nm,avatar:avatarOf(id,pr),seatNo:seatNo==null?null:Number(seatNo),
+   isHost:!!(room&&String(id)===String(room.owner_id)),isMe:!!(me&&String(id)===String(me.id))})};
+ (seats||[]).slice().sort((a,b)=>Number(a.seat_no)-Number(b.seat_no)).forEach(x=>add(x.profile_id,x.seat_no));
+ if(room)add(room.owner_id,0);
+ out.sort((a,b)=>((a.seatNo==null?99:a.seatNo)-(b.seatNo==null?99:b.seatNo)));
  return out}
-function setGiftRecipient(v){giftToId=v===''||v==null?null:Number(v);
- const r=giftRecipients().find(x=>String(x.id)===String(v));giftTo=r?r.name:'All'}
+function giftHostRecipient(people){return (people||giftRecipients()).find(x=>x.isHost)||null}
+function setGiftRecipient(v,all){const people=giftRecipients();
+ const r=all?giftHostRecipient(people):people.find(x=>String(x.id)===String(v));
+ if(!r)return;
+ if(r.isMe){toast(all?'You are the Host. Tap someone else\'s photo to gift them.':'You cannot gift yourself. Tap someone else\'s photo.');return}
+ giftAll=!!all;giftToId=r.id;giftTo=r.name;
+ document.querySelectorAll('.giftRecPerson').forEach(el=>el.classList.toggle('sel',!giftAll&&String(el.dataset.pid)===String(r.id)));
+ const ab=document.getElementById('giftAllBtn');if(ab)ab.classList.toggle('sel',giftAll);
+ const tl=document.getElementById('giftToName');if(tl)tl.textContent=(giftAll?'All · Host: ':'')+r.name+' · ID '+(100000+Number(r.id))}
 function selectGift(i){giftSel=i;document.querySelectorAll('.giftPanel .giftTile').forEach((el,k)=>el.classList.toggle('sel',k===i))}
 function giftQtyStep(d){const steps=[1,5,10,50,100];let k=steps.indexOf(giftQty);if(k<0)k=0;k=Math.max(0,Math.min(steps.length-1,k+d));giftQty=steps[k];const el=document.getElementById('giftQtyVal');if(el)el.textContent=giftQty}
 function openGifts(tab){if(tab&&tab!==giftTab){giftTab=tab;giftSel=0}
  const people=giftRecipients();
- if(!people.some(x=>String(x.id)===String(giftToId))){
-  const first=people.find(x=>String(x.id)!==String(me.id))||people[0];
-  giftToId=first?first.id:null;giftTo=first?first.name:'All'}
+ const cur=people.find(x=>String(x.id)===String(giftToId));
+ if(!cur||cur.isMe||(giftAll&&!cur.isHost)){
+  const first=people.find(x=>!x.isMe)||null;
+  giftAll=false;giftToId=first?first.id:null;giftTo=first?first.name:'All'}
  const items=giftItems();if(giftSel>=items.length)giftSel=0;
+ const selRec=people.find(x=>String(x.id)===String(giftToId));
  openModal(`<div class="giftPanel">
+ <div class="giftRecRow"><div class="giftRecList">${people.map(p=>`<button class="giftRecPerson ${!giftAll&&String(giftToId)===String(p.id)?'sel':''} ${p.isMe?'me':''}" data-pid="${p.id}" onclick="setGiftRecipient(${p.id})" title="${esc(p.name)} · ID ${100000+Number(p.id)}"><span class="giftRecDp" ${p.avatar?`style="background-image:url(${p.avatar})"`:''}>${p.avatar?'':esc(String(p.name)[0].toUpperCase())}<span class="giftRecBadge">${p.seatNo===0?'👑':(p.seatNo==null?'':p.seatNo)}</span></span><span class="giftRecName">${p.isMe?'You':esc(p.name)}</span></button>`).join('')||'<span class="giftRecEmpty">No one in the room</span>'}</div><button id="giftAllBtn" class="giftAllBtn ${giftAll?'sel':''}" onclick="setGiftRecipient(null,true)" title="All · Host">All</button></div>
+ <div class="giftToLine"><span>To</span><b id="giftToName">${selRec?esc((giftAll?'All · Host: ':'')+selRec.name+' · ID '+(100000+Number(selRec.id))):'—'}</b><button class="giftRecBtn" onclick="giftRecord()">Record</button></div>
  <div class="giftTabs">${Object.keys(GIFT_TABS).map(t=>`<button class="${giftTab===t?'on':''}" onclick="openGifts('${t}')">${t}</button>`).join('')}<button class="giftClose" onclick="closeModal()" title="Close">✕</button></div>
- <div class="giftToRow"><label>To</label><select id="giftTo" onchange="setGiftRecipient(this.value)">${people.map(p=>`<option value="${p.id}" ${String(giftToId)===String(p.id)?'selected':''}>${esc(p.name)}</option>`).join('')||'<option value="">No one in the room</option>'}</select><button class="giftRecBtn" onclick="giftRecord()">Record</button></div>
  <div class="giftGrid">${items.map((g,i)=>`<div class="giftTile ${i===giftSel?'sel':''}" onclick="selectGift(${i})"><span>${g[0]}</span><b>${esc(g[1])}</b><small><i>●</i> ${fmtFull(g[2])}</small></div>`).join('')||'<p class="muted">No gifts in this tab.</p>'}</div>
  <div class="giftBottom"><span class="giftBal"><span class="coinIc">●</span>${fmtFull(me.coins)}</span><button class="giftRecharge" onclick="openWallet('coins')">Recharge&gt;</button><span class="giftQty"><button onclick="giftQtyStep(-1)">−</button><b id="giftQtyVal">${giftQty}</b><button onclick="giftQtyStep(1)">+</button></span><button class="giftSend" onclick="sendGift(giftSel)">Send</button></div>
  </div>`)}
@@ -3826,7 +3856,7 @@ async function sendGift(i){const g=giftItems()[i];const total=g[2]*giftQty;
  const people=giftRecipients();
  const rec=people.find(x=>String(x.id)===String(giftToId));
  if(!rec)return toast('Please select who to gift first');
- if(String(rec.id)===String(me.id))return toast('You cannot gift yourself. Select someone else, or All for the Host.');
+ if(String(rec.id)===String(me.id))return toast('You cannot gift yourself. Tap someone else\'s photo above.');
  if(!await spend(total))return;
  const giftId='gift'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
  const gv={giftId,icon:g[0],name:g[1],price:g[2],qty:giftQty,total,diamonds:total,
@@ -5956,7 +5986,7 @@ setInterval(()=>{if(document.hidden)return;const ev=eventList().filter(e=>e.live
  evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
  if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
  if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},4000);
-const SH_BUILD='2026-12-20-rocket-top3-exp-blue-reward';
+const SH_BUILD='2026-12-20-gift-recipient-dp-select';
 try{/* FORCE new build: prottek open-ei check, 5-min throttle/idle nai.
   GitHub Pages/APK cache-e purono version atke thakle no-store check
   dhore cache-bust reload korbe. Invite param shoho sob query thakbe.
