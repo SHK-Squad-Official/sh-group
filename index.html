@@ -3889,6 +3889,11 @@ body.sh-lite .sh403card,body.sh-ulite .sh403card{box-shadow:none}
 .profMedal:after{content:"✦";position:absolute;right:5px;top:3px;font-size:11px;color:#fff;text-shadow:0 0 6px #ffd700}
 .profMedal small{position:relative;z-index:1;margin-top:2px;padding:1px 5px;border-radius:99px;background:#0007;font-size:8.5px!important;letter-spacing:.2px}
 body.sh-lite .profMedal,body.sh-ulite .profMedal{box-shadow:none!important}
+</style><style id="sh405css">
+#popularBox .rooms{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px 8px!important}
+#popularBox .roomcover{aspect-ratio:1/1!important;width:100%!important;height:auto!important;border-radius:14px!important;background-size:cover!important;background-position:center!important}
+#popularBox .roomFrame{border-radius:16px!important}
+#mineBox .roomcover{aspect-ratio:1/1!important;height:auto!important;background-size:cover!important;background-position:center!important}
 </style></head><body class="login-mode page-home">
 <noscript><div style="max-width:560px;margin:40px auto;padding:20px;font-family:system-ui,sans-serif;text-align:center"><h1>SH-Group Voice Chat Rooms</h1><p>Free live voice party chat app — create your own room, voice chat with friends, send gifts, play games and build a family.</p><p>Please turn on JavaScript to run the app. Devoloper By Shakib.</p></div></noscript>
 
@@ -10917,7 +10922,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-profile-medal-row-404';
+const SH_BUILD='2026-12-22-square-room-card-405';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
