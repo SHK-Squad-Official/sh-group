@@ -3979,6 +3979,8 @@ body.sh-lite .profFriendHands,body.sh-slow .profFriendHands{animation:none}
   <select id="setupGender"><option value="">Select</option><option value="male">Male</option><option value="female">Female</option><option value="other">Other</option></select>
   <label for="setupBirthday">Date of Birth *</label>
   <input id="setupBirthday" type="date">
+  <label for="setupCountry">🌍 Country / Location *</label>
+  <select id="setupCountry"></select>
   <label for="setupBio">Bio / About Yourself</label>
   <textarea id="setupBio" maxlength="160" placeholder="Write a short bio about yourself"></textarea>
   <button id="createProfileBtn" onclick="createProfileId()">✅ Create ID</button>
@@ -4010,7 +4012,7 @@ let me=JSON.parse(localStorage.getItem('shg_me')||'null');
 let lang='en';try{localStorage.setItem('shg_lang','en')}catch(e){}
 let room=null,allRooms=[],seats=[],profiles={},roomCounts={},roomHosts={},roomPresence={},lastPresenceSent=0,roomCat='All',timers=[],lastMsg=0,lastSignal=0,localStream=null,micFallback=false,silentCtx=null,peers={},muted=false,speakerOn=true,mySeat=null,ownRoom=null,wantSeatNo=null,lastAutoSeat=0,voiceChannel=null,seatChannel=null,micPromise=null,roomMinimized=false,chatGen=0,chatBaselineRoom=null,chatBaselinePromise=null;
 let lastProfileCreated=false,googleProfileMeta={},setupAvatarData='';
-const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',familyId:'',familyPending:[],famPlayPending:null,playPending:null,cp:'',cpPartner:null,cpPending:[],cpSeen:[],items:[],using:{},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],followingIds:[],followerIds:[],followNames:{},followPending:[],visitors:[],visitorList:[],visitPending:[],followSeenAt:0,visitorSeenAt:0,blocked:[],contrib:[],giftRecord:[],giftReceived:[],giftSeen:[],diamondWallets:{},bagRecord:[],rocket:0,rocketXp:0,rocketXpSeen:[],rocketFreeGiftDay:'',rocketFrameClaimed:false,rocketClaimed:[],rocketRooms:{},lockedSeats:{},roomAdmins:{},roomAdminPending:[],kicked:{},roomPass:{},roomTheme:{},roomThemeImage:{},micSkin:'',superMic:{},roomBlocked:{},kickHistory:{},fireMicOffV1:false,listBorder:'golden',roomCover:{},seatCount:{},events:null,announcement:'',announcements:null,announcementSeenByUser:{},gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},rechargeRequests:[],apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance is in progress, please try again later.',updateNotice:'',appUpdate:null,coinRate:1000,coinPackages:[[600000,120,true,0],[3000000,650,true,399000],[6000000,1300,true,799000],[15000000,3250,true,1990000],[60000000,13000,true,7900000]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},adminFrames:{},adminFramesAt:0,frameGrants:{},frameGrantsAt:0,frameUsing:null,frameUsingAt:0,bannedUsers:[],rocketTiers:[3000000,6000000,15000000,30000000,40000000,60000000],rocketReceivers:40,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},chatCleared:{},notifications:[],checkinStreak:0,inviteCount:0,inviteWallets:{},inviteBy:{},invitePending:[],inviteEligibleAt:{},magicBall:{},medals:['🥇','🥈','🥉','🏆','⭐','💎']};
+const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',familyId:'',familyPending:[],famPlayPending:null,playPending:null,cp:'',cpPartner:null,cpPending:[],cpSeen:[],items:[],using:{},diamonds:0,bio:'',gender:'',birthday:'',country:'BD',avatar:'',cover:'',followers:[],following:[],followingIds:[],followerIds:[],followNames:{},followPending:[],visitors:[],visitorList:[],visitPending:[],followSeenAt:0,visitorSeenAt:0,blocked:[],contrib:[],giftRecord:[],giftReceived:[],giftSeen:[],diamondWallets:{},bagRecord:[],rocket:0,rocketXp:0,rocketXpSeen:[],rocketFreeGiftDay:'',rocketFrameClaimed:false,rocketClaimed:[],rocketRooms:{},lockedSeats:{},roomAdmins:{},roomAdminPending:[],kicked:{},roomPass:{},roomTheme:{},roomThemeImage:{},micSkin:'',superMic:{},roomBlocked:{},kickHistory:{},fireMicOffV1:false,listBorder:'golden',roomCover:{},seatCount:{},events:null,announcement:'',announcements:null,announcementSeenByUser:{},gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},rechargeRequests:[],apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance is in progress, please try again later.',updateNotice:'',appUpdate:null,coinRate:1000,coinPackages:[[600000,120,true,0],[3000000,650,true,399000],[6000000,1300,true,799000],[15000000,3250,true,1990000],[60000000,13000,true,7900000]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},adminFrames:{},adminFramesAt:0,frameGrants:{},frameGrantsAt:0,frameUsing:null,frameUsingAt:0,bannedUsers:[],rocketTiers:[3000000,6000000,15000000,30000000,40000000,60000000],rocketReceivers:40,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},chatCleared:{},notifications:[],checkinStreak:0,inviteCount:0,inviteWallets:{},inviteBy:{},invitePending:[],inviteEligibleAt:{},magicBall:{},medals:['🥇','🥈','🥉','🏆','⭐','💎']};
 let _storedExtra={};try{_storedExtra=JSON.parse(localStorage.getItem('shg_extra')||'{}')||{}}catch(e){}
 let extra=Object.assign({},DEF,_storedExtra);
 extra.items=Array.isArray(extra.items)?extra.items:[];extra.using=extra.using&&typeof extra.using==='object'?extra.using:{};
@@ -4271,11 +4273,19 @@ if((Number(ev.xp)||0)<userXpOf(me.id)){extra.xpPending=null;saveExtra();return p
 const ok=await publishXpEvent(ev.source||'sync',ev.gain||0);return ok}
 function publishXpProgress(){if(Date.now()-xpPublishAt<8000)return;xpPublishAt=Date.now();
 try{const pr=publishXpEvent('gift-progress',0);if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}
+/*Board400: sob country select (signup + profile edit), flag profile/room-e. Country __SH_PROFILE__ snapshot-e sync hoy, profiles table-e country column thakle sekhaneo save hoy (na thakle updateProfileInSupabase strip kore dey). Voice code-e hat nai.*/
+const SH_COUNTRIES="BD:Bangladesh|IN:India|PK:Pakistan|SA:Saudi Arabia|AE:United Arab Emirates|QA:Qatar|KW:Kuwait|OM:Oman|BH:Bahrain|MY:Malaysia|SG:Singapore|ID:Indonesia|NP:Nepal|LK:Sri Lanka|MM:Myanmar (Burma)|TH:Thailand|PH:Philippines|VN:Vietnam|KH:Cambodia|AF:Afghanistan|IQ:Iraq|IR:Iran|YE:Yemen|JO:Jordan|LB:Lebanon|PS:Palestine|SY:Syria|EG:Egypt|TR:Turkey|GB:Britain (UK)|US:United States|CA:Canada|AU:Australia|IT:Italy|ES:Spain|FR:France|DE:Germany|PT:Portugal|GR:Greece|NL:Netherlands|BE:Belgium|CH:Switzerland|AT:Austria|SE:Sweden|NO:Norway|DK:Denmark|FI:Finland|IE:Ireland|PL:Poland|UA:Ukraine|RU:Russia|CN:China|JP:Japan|KR:Korea (South)|BR:Brazil|MX:Mexico|NG:Nigeria|KE:Kenya|ZA:South Africa|UZ:Uzbekistan|KZ:Kazakhstan|KG:Kyrgyzstan|TJ:Tajikistan|TM:Turkmenistan|AZ:Azerbaijan|AL:Albania|DZ:Algeria|AD:Andorra|AO:Angola|AI:Anguilla|AQ:Antarctica|AG:Antigua & Barbuda|AR:Argentina|AM:Armenia|AW:Aruba|BS:Bahamas|BB:Barbados|BY:Belarus|BZ:Belize|BJ:Benin|BM:Bermuda|BT:Bhutan|BO:Bolivia|BA:Bosnia & Herzegovina|BW:Botswana|BV:Bouvet Island|IO:British Indian Ocean Territory|BN:Brunei|BG:Bulgaria|BF:Burkina Faso|BI:Burundi|CM:Cameroon|CV:Cape Verde|BQ:Caribbean NL|KY:Cayman Islands|CF:Central African Rep.|TD:Chad|CL:Chile|CX:Christmas Island|CC:Cocos (Keeling) Islands|CO:Colombia|KM:Comoros|CD:Congo (Dem. Rep.)|CG:Congo (Rep.)|CK:Cook Islands|CR:Costa Rica|HR:Croatia|CU:Cuba|CW:Curaçao|CY:Cyprus|CZ:Czech Republic|CI:Côte d’Ivoire|DJ:Djibouti|DM:Dominica|DO:Dominican Republic|TL:East Timor|EC:Ecuador|SV:El Salvador|GQ:Equatorial Guinea|ER:Eritrea|EE:Estonia|SZ:Eswatini (Swaziland)|ET:Ethiopia|FK:Falkland Islands|FO:Faroe Islands|FJ:Fiji|GF:French Guiana|PF:French Polynesia|TF:French S. Terr.|GA:Gabon|GM:Gambia|GE:Georgia|GH:Ghana|GI:Gibraltar|GL:Greenland|GD:Grenada|GP:Guadeloupe|GU:Guam|GT:Guatemala|GG:Guernsey|GN:Guinea|GW:Guinea-Bissau|GY:Guyana|HT:Haiti|HM:Heard Island & McDonald Islands|HN:Honduras|HK:Hong Kong|HU:Hungary|IS:Iceland|IM:Isle of Man|IL:Israel|JM:Jamaica|JE:Jersey|KI:Kiribati|KP:Korea (North)|LA:Laos|LV:Latvia|LS:Lesotho|LR:Liberia|LY:Libya|LI:Liechtenstein|LT:Lithuania|LU:Luxembourg|MO:Macau|MG:Madagascar|MW:Malawi|MV:Maldives|ML:Mali|MT:Malta|MH:Marshall Islands|MQ:Martinique|MR:Mauritania|MU:Mauritius|YT:Mayotte|FM:Micronesia|MD:Moldova|MC:Monaco|MN:Mongolia|ME:Montenegro|MS:Montserrat|MA:Morocco|MZ:Mozambique|NA:Namibia|NR:Nauru|NC:New Caledonia|NZ:New Zealand|NI:Nicaragua|NE:Niger|NU:Niue|NF:Norfolk Island|MK:North Macedonia|MP:Northern Mariana Islands|PW:Palau|PA:Panama|PG:Papua New Guinea|PY:Paraguay|PE:Peru|PN:Pitcairn|PR:Puerto Rico|RO:Romania|RW:Rwanda|RE:Réunion|AS:Samoa (American)|WS:Samoa (western)|SM:San Marino|ST:Sao Tome & Principe|SN:Senegal|RS:Serbia|SC:Seychelles|SL:Sierra Leone|SK:Slovakia|SI:Slovenia|SB:Solomon Islands|SO:Somalia|GS:South Georgia & the South Sandwich Islands|SS:South Sudan|BL:St Barthelemy|SH:St Helena|KN:St Kitts & Nevis|LC:St Lucia|SX:St Maarten (Dutch)|MF:St Martin (French)|PM:St Pierre & Miquelon|VC:St Vincent|SD:Sudan|SR:Suriname|SJ:Svalbard & Jan Mayen|TW:Taiwan|TZ:Tanzania|TG:Togo|TK:Tokelau|TO:Tonga|TT:Trinidad & Tobago|TN:Tunisia|TC:Turks & Caicos Is|TV:Tuvalu|UM:US minor outlying islands|UG:Uganda|UY:Uruguay|VU:Vanuatu|VA:Vatican City|VE:Venezuela|VG:Virgin Islands (UK)|VI:Virgin Islands (US)|WF:Wallis & Futuna|EH:Western Sahara|ZM:Zambia|ZW:Zimbabwe|AX:Åland Islands".split('|').map(x=>{const i=x.indexOf(':');return[x.slice(0,i),x.slice(i+1)]});
+const SH_COUNTRY_MAP={};SH_COUNTRIES.forEach(c=>SH_COUNTRY_MAP[c[0]]=c[1]);
+function validCountry(c){c=String(c||'').toUpperCase();return SH_COUNTRY_MAP[c]?c:'BD'}
+function flagOf(c){c=validCountry(c);return String.fromCodePoint(0x1F1E6+c.charCodeAt(0)-65,0x1F1E6+c.charCodeAt(1)-65)}
+function countryName(c){return SH_COUNTRY_MAP[validCountry(c)]}
+function countryOf(pid){const pr=(typeof profiles!=='undefined'&&profiles[pid])||{};const sn=(typeof profileSnaps!=='undefined'&&profileSnaps[pid])||{};if(pr.country)return validCountry(pr.country);if(sn.country)return validCountry(sn.country);if(typeof me!=='undefined'&&me&&String(pid)===String(me.id))return validCountry((typeof extra!=='undefined'&&extra.country)||me.country);return 'BD'}
+function countryOptions(sel){sel=validCountry(sel);return SH_COUNTRIES.map(c=>'<option value="'+c[0]+'"'+(c[0]===sel?' selected':'')+'>'+flagOf(c[0])+' '+c[1]+'</option>').join('')}
 function mergeProfileRow(x){if(!x||x.id==null)return false;const old=profiles[x.id]||{};const keepAv=old.avatar&&!x.avatar?old.avatar:null;const keepCover=old.cover&&!x.cover?old.cover:null;const keepBio=old.bio&&!x.bio?old.bio:null;
 const next=Object.assign({},old,x);if(keepAv)next.avatar=keepAv;if(keepCover)next.cover=keepCover;if(keepBio)next.bio=keepBio;
 next.xp=Math.max(Number(old.xp)||0,Number(x.xp)||0);
 next.level=Math.min(USER_LV_MAX,Math.max(Number(old.level)||1,Number(x.level)||1,levelFromXp(next.xp)));
-const changed=old.name!==next.name||old.avatar!==next.avatar||old.bio!==next.bio||old.cover!==next.cover||old.micSkin!==next.micSkin||old.level!==next.level||old.xp!==next.xp;
+const changed=old.name!==next.name||old.avatar!==next.avatar||old.bio!==next.bio||old.cover!==next.cover||old.micSkin!==next.micSkin||old.country!==next.country||old.level!==next.level||old.xp!==next.xp;
 profiles[x.id]=next;if(next.name)roomHosts[x.id]=next.name;return changed}
 async function fetchProfiles(ids,force){if(!db)return false;ids=[...new Set((ids||[]).map(Number).filter(n=>isFinite(n)&&n>0))];if(!ids.length)return false;
 const now=Date.now();const want=(force?ids:ids.filter(id=>{const gap=now-(profileFetchAt[id]||0);const noDp=!avatarOf(id,profiles[id]);return gap>(noDp?8000:600000)})).slice(0,40);if(!want.length)return false;
@@ -4288,8 +4298,8 @@ if(adoptServerXp(pid,r.xp,r.giftCoins))changed=true;
 if(seenSnap.has(pid))return;seenSnap.add(pid);
 if(profileSnaps[pid]&&Number(profileSnaps[pid].at||0)>=Number(r.at||0)){const _ox=Number(profileSnaps[pid].xp)||0;if((Number(r.xp)||0)>_ox){profileSnaps[pid].xp=Number(r.xp)||0;profileSnaps[pid].level=Math.min(USER_LV_MAX,Math.max(Number(profileSnaps[pid].level)||1,levelFromXp(r.xp)))}return}
 r.xp=Math.max(Number(r.xp)||0,userXpOf(pid));r.level=Math.min(USER_LV_MAX,Math.max(Number(r.level)||1,levelFromXp(r.xp)));profileSnaps[pid]=r;
-if(mergeProfileRow({id:pid,name:r.name||undefined,avatar:r.avatar||'',cover:r.cover||'',bio:r.bio||'',gender:r.gender||'',birthday:r.birthday||'',profile_complete:!!(r.profile_complete||r.gender||r.birthday)}))changed=true;
-const pr=profiles[pid];if(pr){if(r.avatar)pr.avatar=r.avatar;if(r.cover)pr.cover=r.cover;if(r.bio!==undefined)pr.bio=r.bio;if(r.name)pr.name=r.name;if(r.gender)pr.gender=r.gender;if(r.birthday)pr.birthday=r.birthday;if('micSkin' in r){const _ms=(r.micSkin==='fire'||!r.micSkin)?'teal':r.micSkin;if(pr.micSkin!==_ms)changed=true;pr.micSkin=_ms}if(adoptServerXp(pid,r.xp,r.giftCoins))changed=true;if(r.profile_complete||r.gender||r.birthday)pr.profile_complete=true;roomHosts[pid]=pr.name}
+if(mergeProfileRow({id:pid,name:r.name||undefined,avatar:r.avatar||'',cover:r.cover||'',bio:r.bio||'',gender:r.gender||'',birthday:r.birthday||'',country:r.country||'',profile_complete:!!(r.profile_complete||r.gender||r.birthday)}))changed=true;
+const pr=profiles[pid];if(pr){if(r.avatar)pr.avatar=r.avatar;if(r.cover)pr.cover=r.cover;if(r.bio!==undefined)pr.bio=r.bio;if(r.name)pr.name=r.name;if(r.gender)pr.gender=r.gender;if(r.birthday)pr.birthday=r.birthday;if(r.country)pr.country=validCountry(r.country);if('micSkin' in r){const _ms=(r.micSkin==='fire'||!r.micSkin)?'teal':r.micSkin;if(pr.micSkin!==_ms)changed=true;pr.micSkin=_ms}if(adoptServerXp(pid,r.xp,r.giftCoins))changed=true;if(r.profile_complete||r.gender||r.birthday)pr.profile_complete=true;roomHosts[pid]=pr.name}
 }catch(e){}})}catch(e){}
 try{const _pq=await _profQ;(_pq.data||[]).forEach(x=>{if(mergeProfileRow(x))changed=true})}catch(e){}
 
@@ -4302,7 +4312,7 @@ const pr=profiles[pid]=profiles[pid]||{id:pid};
 if(r.avatar&&pr.avatar!==r.avatar){pr.avatar=r.avatar;changed=true}if(r.name&&pr.name!==r.name){pr.name=r.name;roomHosts[pid]=r.name;changed=true}
 if(r.cover&&pr.cover!==r.cover){pr.cover=r.cover;changed=true}
 if(r.bio!==undefined&&pr.bio!==r.bio){pr.bio=r.bio;changed=true}
-if(r.gender)pr.gender=r.gender;if(r.birthday)pr.birthday=r.birthday;
+if(r.gender)pr.gender=r.gender;if(r.birthday)pr.birthday=r.birthday;if(r.country)pr.country=validCountry(r.country);
 if('micSkin' in r)pr.micSkin=(r.micSkin==='fire'||!r.micSkin)?'teal':r.micSkin;
 if(r.profile_complete||r.gender||r.birthday)pr.profile_complete=true;
 if(adoptServerXp(pid,r.xp,r.giftCoins))changed=true;
@@ -4316,10 +4326,10 @@ let _li=(typeof rocketLevelInfo==='function')?rocketLevelInfo():{xp:Number(extra
 const _serverXp=userXpOf(me.id);
 if(_serverXp>_li.xp){adoptServerXp(me.id,_serverXp);_li=(typeof rocketLevelInfo==='function')?rocketLevelInfo():{xp:_serverXp,level:levelFromXp(_serverXp)}}
 const _gw=(typeof rocketXpWallet==='function')?rocketXpWallet():{};
-const snap={id:me.id,name:me.name,bio:extra.bio||'',gender:extra.gender||me.gender||'',birthday:String(extra.birthday||me.birthday||'').slice(0,10),profile_complete:!!(me.profile_complete||me.profileComplete||((extra.gender||me.gender)&&(extra.birthday||me.birthday))),micSkin:extra.micSkin||'',frameUsing:(typeof chosenFrameType==='function'?chosenFrameType(me.id):''),frameUsingAt:Number(extra.frameUsingAt||0),xp:_li.xp,level:Math.min(USER_LV_MAX,Math.max(_li.level,levelFromXp(_li.xp))),giftCoins:Number(_gw.giftCoins)||0,at:Date.now()};
-const sig=snap.name+'|'+roomSnapSig(extra.avatar||'')+'|'+roomSnapSig(extra.cover||'')+'|'+snap.bio+'|'+snap.gender+'|'+snap.birthday+'|'+(snap.profile_complete?1:0)+'|'+snap.micSkin+'|'+snap.frameUsing+'|'+snap.xp+'|'+snap.level;
+const snap={id:me.id,name:me.name,bio:extra.bio||'',gender:extra.gender||me.gender||'',birthday:String(extra.birthday||me.birthday||'').slice(0,10),country:validCountry(extra.country||me.country),profile_complete:!!(me.profile_complete||me.profileComplete||((extra.gender||me.gender)&&(extra.birthday||me.birthday))),micSkin:extra.micSkin||'',frameUsing:(typeof chosenFrameType==='function'?chosenFrameType(me.id):''),frameUsingAt:Number(extra.frameUsingAt||0),xp:_li.xp,level:Math.min(USER_LV_MAX,Math.max(_li.level,levelFromXp(_li.xp))),giftCoins:Number(_gw.giftCoins)||0,at:Date.now()};
+const sig=snap.name+'|'+roomSnapSig(extra.avatar||'')+'|'+roomSnapSig(extra.cover||'')+'|'+snap.bio+'|'+snap.gender+'|'+snap.birthday+'|'+snap.country+'|'+(snap.profile_complete?1:0)+'|'+snap.micSkin+'|'+snap.frameUsing+'|'+snap.xp+'|'+snap.level;
 try{if(!force&&localStorage.getItem('shg_profile_sig_'+me.id)===sig)return false}catch(e){}
-extra.profileAt=snap.at;saveExtra();profileSnaps[me.id]=snap;mergeProfileRow(Object.assign({},snap,{avatar:extra.avatar||'',cover:extra.cover||''}));try{await db.from('profiles').update({name:me.name,avatar:extra.avatar||null,cover:extra.cover||null,bio:extra.bio||null,gender:extra.gender||me.gender||null,birthday:(extra.birthday||me.birthday||null)||null,profile_complete:!!snap.profile_complete}).eq('id',me.id)}catch(e){}
+extra.profileAt=snap.at;saveExtra();profileSnaps[me.id]=snap;mergeProfileRow(Object.assign({},snap,{avatar:extra.avatar||'',cover:extra.cover||''}));try{await db.from('profiles').update({name:me.name,avatar:extra.avatar||null,cover:extra.cover||null,bio:extra.bio||null,gender:extra.gender||me.gender||null,birthday:(extra.birthday||me.birthday||null)||null,country:snap.country,profile_complete:!!snap.profile_complete}).eq('id',me.id)}catch(e){}
 try{const rid=await rechargeRoomId();if(!rid)return false;
 const r=await db.from('messages').insert({room_id:rid,profile_id:me.id,name:'__SH_PROFILE__',text:JSON.stringify(snap)});
 if(!r.error){try{localStorage.setItem('shg_profile_sig_'+me.id,sig)}catch(e){}return true}}catch(e){}
@@ -4334,6 +4344,7 @@ if((snap.bio||'')!==(extra.bio||'')){extra.bio=snap.bio||'';dirty=true}
 if('micSkin' in snap){const _ms=(snap.micSkin==='fire'||!snap.micSkin)?'teal':snap.micSkin;if(_ms!==(extra.micSkin||'teal')||snap.micSkin==='fire'){extra.micSkin=_ms;extra.using=extra.using||{};delete extra.using['Free Fire Mic Skin'];dirty=true}}
 if('frameUsing' in snap&&Number(snap.frameUsingAt||0)>=Number(extra.frameUsingAt||0)&&(snap.frameUsing||'')!==(extra.frameUsing||'')){extra.frameUsing=snap.frameUsing||'';extra.frameUsingAt=Number(snap.frameUsingAt||snapAt);dirty=true}
 if(snap.gender&&snap.gender!==extra.gender){extra.gender=snap.gender;dirty=true}
+if(snap.country&&validCountry(snap.country)!==validCountry(extra.country)){extra.country=validCountry(snap.country);me.country=extra.country;dirty=true}
 if(snap.birthday&&String(snap.birthday).slice(0,10)!==String(extra.birthday||'').slice(0,10)){extra.birthday=String(snap.birthday).slice(0,10);dirty=true}
 if(snap.profile_complete||snap.gender||snap.birthday){me.gender=extra.gender||me.gender;me.birthday=extra.birthday||me.birthday;markProfileComplete();hideProfileSetup()}
 if(dirty){extra.profileAt=snapAt;me.avatar=extra.avatar;me.bio=extra.bio;saveExtra();saveMe();cacheProfile();renderMe();if(room)renderSeats();refreshWalletUi()}}
@@ -4619,7 +4630,7 @@ function profilePopupHtml(u,opts){opts=opts||{};const pid=Number(u.id),isMe=!!op
    <div class="profName">${svipName(u.name,pid)}${gender?`<span class="profGender ${gender==='female'?'f':''}">${gender==='female'?'♀':'♂'}</span>`:''}</div>
    <div class="profId"><span class="profIdPill" onclick="copyText('${100000+pid}')"><b>ID</b> ${100000+pid} <span class="copyic">⧉</span></span></div>
    ${famRibbon}
-   <div class="profLvRow"><span class="profLv lvTier" style="background:${lvTierGrad(level)}">🛡️ Lv.${level}</span><span class="profFlag" title="Bangladesh">🇧🇩</span>${chosenFrame(pid)?'<span class="shAdminBadge">👑 '+chosenFrame(pid).label+'</span>':''}${svipBadge(pid)}${liveRoom?'<span class="badge">● LIVE</span>':''}</div>
+   <div class="profLvRow"><span class="profLv lvTier" style="background:${lvTierGrad(level)}">🛡️ Lv.${level}</span><span class="profFlag" title="${esc(countryName(countryOf(pid)))}">${flagOf(countryOf(pid))}</span><span class="profCountry">📍 ${esc(countryName(countryOf(pid)))}</span>${chosenFrame(pid)?'<span class="shAdminBadge">👑 '+chosenFrame(pid).label+'</span>':''}${svipBadge(pid)}${liveRoom?'<span class="badge">● LIVE</span>':''}</div>
    <div class="profMedals">${medals}</div>
    <div class="profStats">
     <div ${isMe?`onclick="openPeople('followers')"`:''}><b id="profFollowersCount">${followers}</b><span>Followers</span></div>
@@ -4755,6 +4766,7 @@ document.getElementById('setupGender').value=extra.gender||me.gender||'';
 const birth=document.getElementById('setupBirthday');
 birth.value=String(extra.birthday||me.birthday||'').slice(0,10);
 birth.max=new Date().toISOString().slice(0,10);
+document.getElementById('setupCountry').innerHTML=countryOptions(extra.country||me.country||'BD');
 document.getElementById('setupBio').value=extra.bio||me.bio||'';
 document.getElementById('profileSetup').classList.add('open');
 document.body.style.overflow='hidden';
@@ -4786,6 +4798,7 @@ const name=document.getElementById('setupName').value.trim();
 const gender=document.getElementById('setupGender').value;
 const birthday=document.getElementById('setupBirthday').value;
 const bio=document.getElementById('setupBio').value.trim();
+const country=validCountry(document.getElementById('setupCountry').value);
 if(!name)return toast('Please write your name.');
 if(!gender)return toast('Please select your gender.');
 if(!birthday)return toast('Please enter your date of birth.');
@@ -4793,11 +4806,11 @@ if(birthday>new Date().toISOString().slice(0,10))return toast('Please enter a va
 const btn=document.getElementById('createProfileBtn');
 btn.disabled=true;btn.textContent='Creating ID…';
 try{
-me.name=name;me.gender=gender;me.birthday=birthday;me.bio=bio;me.avatar=setupAvatarData||'';
-extra.avatar=setupAvatarData||'';extra.gender=gender;extra.birthday=birthday;extra.bio=bio;
+me.name=name;me.gender=gender;me.birthday=birthday;me.bio=bio;me.country=country;me.avatar=setupAvatarData||'';
+extra.avatar=setupAvatarData||'';extra.gender=gender;extra.birthday=birthday;extra.bio=bio;extra.country=country;
 extra.profileOwnerId=me.id;extra.profileOwnerEmail=me.email||me.mobile||'';
 saveExtra();markProfileComplete();lastProfileCreated=false;try{markInviteEligible()}catch(e){}
-const payload={name:name,gender:gender,birthday:birthday,bio:bio,profile_complete:true};
+const payload={name:name,gender:gender,birthday:birthday,bio:bio,country:country,profile_complete:true};
 if(setupAvatarData)payload.avatar=setupAvatarData;
 markProfileComplete();saveMe();
 profiles[me.id]=Object.assign({},profiles[me.id]||{},me,{avatar:extra.avatar});
@@ -4806,7 +4819,7 @@ await afterLogin();
 toast('ID created ✅ You are in the app');
 // Server save background-e, app e dhoka atkabena
 publishMyProfile(true);withTimeout(updateProfileInSupabase(payload),12000,'Profile save').then(result=>{
-me.name=name;me.gender=gender;me.birthday=birthday;me.bio=bio;me.avatar=setupAvatarData||me.avatar||'';markProfileComplete();saveMe();showApp();
+me.name=name;me.gender=gender;me.birthday=birthday;me.bio=bio;me.country=country;me.avatar=setupAvatarData||me.avatar||'';markProfileComplete();saveMe();showApp();
 if(result&&result.error)toast('Profile saved on this phone, it will sync to the server later');
 }).catch(()=>toast('Profile saved on this phone, it will sync to the server later'));
 }catch(e){
@@ -5215,7 +5228,7 @@ const rooms=searchLastRooms||[],users=searchLastUsers||[],liveCounts=searchLastL
 if(searchTab==='room'){
 if(!rooms.length){box.innerHTML='<div class="searchEmptyPage">🎙️<br><br>Room not found<br><span style="font-size:13px">Check the ID (100001…)</span></div>';return}
 box.innerHTML=rooms.map(r=>{const c=liveCounts[r.id]||0;const own=me&&String(r.owner_id)===String(me.id);const open=c>0||own;const cv=roomCoverOf(r);const host=users.find(u=>String(u.id)===String(r.owner_id));
-return `<div class="searchRow" onclick="closeSearchPanel();enterRoom(${r.id})"><div class="searchRoomThumb" ${cv?`style="background-image:url(&quot;${String(cv).replace(/"/g,'%22')}&quot;)"`:''}>${cv?'':'🎙️'}${open?'<span class="searchLiveDot">LIVE</span>':''}</div><div class="searchRowMain"><b>🇧🇩 ${esc(r.name)}${own?' <span class="badge">★ My Room</span>':''}</b><div class="searchRowSub">ID: ${roomDisplayId(r)} · Host: ${svipName(host?host.name:(roomHosts[r.owner_id]||'SH User'),r.owner_id)}</div><div class="searchRowSub">${open?'● LIVE · 👤 '+c+' people here':'Tap to enter this room'}</div></div><button class="searchEnterBtn" onclick="event.stopPropagation();closeSearchPanel();enterRoom(${r.id})">Enter</button></div>`}).join('');return}
+return `<div class="searchRow" onclick="closeSearchPanel();enterRoom(${r.id})"><div class="searchRoomThumb" ${cv?`style="background-image:url(&quot;${String(cv).replace(/"/g,'%22')}&quot;)"`:''}>${cv?'':'🎙️'}${open?'<span class="searchLiveDot">LIVE</span>':''}</div><div class="searchRowMain"><b>${flagOf(countryOf(r.owner_id))} ${esc(r.name)}${own?' <span class="badge">★ My Room</span>':''}</b><div class="searchRowSub">ID: ${roomDisplayId(r)} · Host: ${svipName(host?host.name:(roomHosts[r.owner_id]||'SH User'),r.owner_id)}</div><div class="searchRowSub">${open?'● LIVE · 👤 '+c+' people here':'Tap to enter this room'}</div></div><button class="searchEnterBtn" onclick="event.stopPropagation();closeSearchPanel();enterRoom(${r.id})">Enter</button></div>`}).join('');return}
 if(!users.length){box.innerHTML='<div class="searchEmptyPage">👤<br><br>User not found<br><span style="font-size:13px">Check the ID (100001…)</span></div>';return}
 box.innerHTML=users.map(u=>{const rid=userRoom[u.id];const isMe=me&&String(u.id)===String(me.id);
 return `<div class="searchRow" onclick="closeSearchPanel();openUserProfile(${u.id})">${avatarHtml(u.name,avatarOf(u.id,u),56)}<div class="searchRowMain"><b>${svipName(u.name,u.id)} ${svipBadge(u.id)}${isMe?' <span class="badge">★ You</span>':''}</b><div class="searchRowSub">${u.bio?esc(u.bio):'Adding Information can gain more followers'}</div><div class="searchRowSub">ID: ${100000+Number(u.id)}${rid?' · ● LIVE in room':''}</div></div>${isMe?'<button class="searchEnterBtn" onclick="event.stopPropagation();clearSearch();showPage(\'me\')">Me</button>':`<span onclick="event.stopPropagation()">${followBtnHtml(u.id,u.name)}</span>`}</div>`}).join('')}
@@ -5265,7 +5278,7 @@ const list=allRooms.filter(r=>_cnt(r)>0&&(!q||r.name.toLowerCase().includes(q)||
 const covers=['linear-gradient(150deg,#4a148c,#d81b60,#ff8a00)','linear-gradient(150deg,#0d47a1,#00838f,#00c896)','linear-gradient(150deg,#311b92,#7b2ff7,#f107a3)','linear-gradient(150deg,#00695c,#26a69a,#ab47bc)','linear-gradient(150deg,#1a237e,#3949ab,#00acc1)','linear-gradient(150deg,#4e342e,#ad1457,#ffb300)'];
 const bars='<svg viewBox="0 0 16 12" fill="#fff"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="4.5" width="3" height="7.5" rx="1"/><rect x="9" y="2" width="3" height="10" rx="1"/><rect x="13" y="0" width="3" height="12" rx="1" opacity=".45"/></svg>';
 document.getElementById('rooms').innerHTML=list.map((r,_ri)=>{const cv=_ri<16?roomCoverOf(r):'';const sv=svipOf(r.owner_id);
-return `<div class="card room" data-room-id="${r.id}" onclick="enterRoom(${r.id})"><div class="roomFrame"><div class="roomcover" style="${cv?`background-image:url(${cv})`:`background:${covers[Math.abs(Number(r.id))%covers.length]}`}">${cv?'':'<span class="party">🧑‍🎤👩‍🎤</span>'}${sv?`<span class="roomSvip">SVIP${sv}</span>`:''}<span class="roomRocket">🚀</span><span class="listeners">${bars}${_cnt(r)}</span></div></div><div class="roomNameLine"><span>🇧🇩</span><span class="rn">${esc(r.name)}</span>${extra.roomPass[r.id]?'<span>🔒</span>':''}</div><div style="padding:4px 2px 0">${typeof roomLvBadgeHtml==='function'?roomLvBadgeHtml(r.id):''}</div></div>`}).join('')||(_homeServerDown?'<div class="roomEmpty">⚠️ Server is slow right now.<br>Please wait a little, then tap Retry.<br><button onclick="loadRooms(true)" style="margin-top:10px;background:#00a67e;color:#fff;border:0;border-radius:99px;padding:9px 22px;font-weight:800">↻ Retry</button></div>':'<div class="roomEmpty"><span class="emptyArt">🐣</span>Oops, currently empty<br><small>When someone takes a seat, the room will show in Popular.</small></div>');
+return `<div class="card room" data-room-id="${r.id}" onclick="enterRoom(${r.id})"><div class="roomFrame"><div class="roomcover" style="${cv?`background-image:url(${cv})`:`background:${covers[Math.abs(Number(r.id))%covers.length]}`}">${cv?'':'<span class="party">🧑‍🎤👩‍🎤</span>'}${sv?`<span class="roomSvip">SVIP${sv}</span>`:''}<span class="roomRocket">🚀</span><span class="listeners">${bars}${_cnt(r)}</span></div></div><div class="roomNameLine"><span title="${esc(countryName(countryOf(r.owner_id)))}">${flagOf(countryOf(r.owner_id))}</span><span class="rn">${esc(r.name)}</span>${extra.roomPass[r.id]?'<span>🔒</span>':''}</div><div style="padding:4px 2px 0">${typeof roomLvBadgeHtml==='function'?roomLvBadgeHtml(r.id):''}</div></div>`}).join('')||(_homeServerDown?'<div class="roomEmpty">⚠️ Server is slow right now.<br>Please wait a little, then tap Retry.<br><button onclick="loadRooms(true)" style="margin-top:10px;background:#00a67e;color:#fff;border:0;border-radius:99px;padding:9px 22px;font-weight:800">↻ Retry</button></div>':'<div class="roomEmpty"><span class="emptyArt">🐣</span>Oops, currently empty<br><small>When someone takes a seat, the room will show in Popular.</small></div>');
 if(list.length&&typeof fetchRoomXp==='function')fetchRoomXp(list.map(r=>r.id))}
 async function dailyCheckin(){const today=new Date().toDateString();
 if(localStorage.getItem('shg_checkin')===today)return toast('Today check-in already claimed');
@@ -9958,6 +9971,7 @@ function editProfile(){openModal(`<h3>✏️ Edit Profile</h3>
 <label>Nickname</label><input id="epName" value="${esc(me.name)}" maxlength="24">
 <label>Gender</label><select id="epGender"><option value="">Select</option><option value="male" ${extra.gender==='male'?'selected':''}>Male</option><option value="female" ${extra.gender==='female'?'selected':''}>Female</option></select>
 <label>Birthday</label><input id="epBirth" type="date" value="${esc(extra.birthday)}">
+<label>🌍 Country / Location</label><select id="epCountry">${countryOptions(extra.country||me.country||'BD')}</select>
 <label>Bio</label><textarea id="epBio" maxlength="160">${esc(extra.bio)}</textarea>
 <button onclick="saveProfile()">Save</button>`,{stack:true})}
 function shrinkImg(file,cb,maxPx){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const sc=Math.min(1,(maxPx||480)/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*sc));c.height=Math.max(1,Math.round(im.height*sc));c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.72))};im.onerror=()=>cb(r.result);im.src=r.result};r.readAsDataURL(file)}
@@ -9966,9 +9980,9 @@ if(db&&key==='avatar'){try{await db.from('profiles').update({avatar:url}).eq('id
 if(db&&key==='cover'){try{await db.from('profiles').update({cover:url}).eq('id',me.id)}catch(e){}}})}
 function readRoomCover(input){const f=input.files[0];if(!f||!room)return;shrinkImg(f,async url=>{extra.roomCover=extra.roomCover||{};extra.roomCover[room.id]=url;room.cover=url;if(ownRoom&&String(ownRoom.id)===String(room.id))ownRoom.cover=url;const ai=allRooms.find(x=>String(x.id)===String(room.id));if(ai)ai.cover=url;saveExtra();const pv=document.getElementById('rsCoverPrev');if(pv)pv.style.backgroundImage=`url(${url})`;applyRoomTheme();renderRooms();renderMe();const ok=await publishRoomCover(true);toast(ok?'Room cover saved — all users can see it ✅':'Room cover saved, tap Save')})}
 async function saveProfile(){me.name=document.getElementById('epName').value.trim()||me.name;
-extra.gender=document.getElementById('epGender').value;extra.birthday=document.getElementById('epBirth').value;
+extra.gender=document.getElementById('epGender').value;extra.birthday=document.getElementById('epBirth').value;extra.country=validCountry(document.getElementById('epCountry').value);
 extra.bio=document.getElementById('epBio').value.trim();saveExtra();saveMe();
-me.gender=extra.gender;me.birthday=extra.birthday;me.bio=extra.bio;me.avatar=extra.avatar;extra.profileOwnerId=me.id;extra.profileOwnerEmail=me.email||me.mobile||'';saveExtra();if(extra.gender&&extra.birthday)markProfileComplete();profiles[me.id]=Object.assign({},profiles[me.id]||{},me,{avatar:extra.avatar});if(room)renderSeats();if(db){await updateProfileInSupabase({name:me.name,avatar:extra.avatar,cover:extra.cover,gender:extra.gender,birthday:extra.birthday||null,bio:extra.bio,profile_complete:!!(extra.gender&&extra.birthday)})}
+me.gender=extra.gender;me.birthday=extra.birthday;me.bio=extra.bio;me.country=extra.country;me.avatar=extra.avatar;extra.profileOwnerId=me.id;extra.profileOwnerEmail=me.email||me.mobile||'';saveExtra();if(extra.gender&&extra.birthday)markProfileComplete();profiles[me.id]=Object.assign({},profiles[me.id]||{},me,{avatar:extra.avatar});if(room)renderSeats();if(db){await updateProfileInSupabase({name:me.name,avatar:extra.avatar,cover:extra.cover,gender:extra.gender,birthday:extra.birthday||null,bio:extra.bio,country:extra.country,profile_complete:!!(extra.gender&&extra.birthday)})}
 renderMe();if(room)renderSeats();refreshWalletUi();cacheProfile();publishMyProfile(true);openProfileDetail({replace:true});toast('Profile saved — it will update everywhere')}
 let visLiveCache={},visLiveAt=0,visLiveBusy=false;
 async function refreshVisLive(ids){if(visLiveBusy||!ids||!ids.length)return false;visLiveBusy=true;let changed=false;
@@ -10888,7 +10902,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-no-auto-reload-399';
+const SH_BUILD='2026-12-22-country-select-400';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
