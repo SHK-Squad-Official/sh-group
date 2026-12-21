@@ -4976,7 +4976,7 @@ const seenR=new Set();rooms=rooms.filter(r=>{const k=String(r.id);if(seenR.has(k
 if(me)users=users.map(u=>String(u.id)===String(me.id)?Object.assign({},u,me,{avatar:extra.avatar||me.avatar||u.avatar||''}):u);
 if(ownRoom)rooms=rooms.map(r=>String(r.id)===String(ownRoom.id)?Object.assign({},r,ownRoom):r);
 let liveCounts={},userRoom={};
-try{if(db){const _since=new Date(Date.now()-30000).toISOString();const seen=new Set();
+try{if(db){const _since=new Date(Date.now()-120000).toISOString();const seen=new Set();
 const _uids=[...new Set(users.map(u=>u.id).filter(Boolean))],_rids=[...new Set(rooms.map(r=>r.id).filter(Boolean))];
 const _queries=[];
 if(_uids.length)_queries.push(db.from('seats').select('room_id,profile_id,updated_at').in('profile_id',_uids).gte('updated_at',_since).limit(50));
@@ -4997,10 +4997,10 @@ const rooms=searchLastRooms||[],users=searchLastUsers||[],liveCounts=searchLastL
 if(searchTab==='room'){
 if(!rooms.length){box.innerHTML='<div class="searchEmptyPage">🎙️<br><br>Room not found<br><span style="font-size:13px">Check the ID (100001…)</span></div>';return}
 box.innerHTML=rooms.map(r=>{const c=liveCounts[r.id]||0;const own=me&&String(r.owner_id)===String(me.id);const open=c>0||own;const cv=roomCoverOf(r);const host=users.find(u=>String(u.id)===String(r.owner_id));
-return `<div class="searchRow"><div class="searchRoomThumb" ${cv?`style="background-image:url(${cv})"`:''}>${cv?'':'🎙️'}${open?'<span class="searchLiveDot">LIVE</span>':''}</div><div class="searchRowMain"><b>🇧🇩 ${esc(r.name)}${own?' <span class="badge">★ My Room</span>':''}</b><div class="searchRowSub">ID: ${roomDisplayId(r)} · Host: ${svipName(host?host.name:(roomHosts[r.owner_id]||'SH User'),r.owner_id)}</div><div class="searchRowSub">${open?'● LIVE · 👤 '+c+' people here':'Room is not open now'}</div></div>${open?`<button class="searchEnterBtn" onclick="event.stopPropagation();enterRoom(${r.id})">Enter</button>`:'<button class="searchEnterBtn" disabled>Closed</button>'}</div>`}).join('');return}
+return `<div class="searchRow" onclick="closeSearchPanel();enterRoom(${r.id})"><div class="searchRoomThumb" ${cv?`style="background-image:url(&quot;${String(cv).replace(/"/g,'%22')}&quot;)"`:''}>${cv?'':'🎙️'}${open?'<span class="searchLiveDot">LIVE</span>':''}</div><div class="searchRowMain"><b>🇧🇩 ${esc(r.name)}${own?' <span class="badge">★ My Room</span>':''}</b><div class="searchRowSub">ID: ${roomDisplayId(r)} · Host: ${svipName(host?host.name:(roomHosts[r.owner_id]||'SH User'),r.owner_id)}</div><div class="searchRowSub">${open?'● LIVE · 👤 '+c+' people here':'Tap to enter this room'}</div></div><button class="searchEnterBtn" onclick="event.stopPropagation();closeSearchPanel();enterRoom(${r.id})">Enter</button></div>`}).join('');return}
 if(!users.length){box.innerHTML='<div class="searchEmptyPage">👤<br><br>User not found<br><span style="font-size:13px">Check the ID (100001…)</span></div>';return}
 box.innerHTML=users.map(u=>{const rid=userRoom[u.id];const isMe=me&&String(u.id)===String(me.id);
-return `<div class="searchRow" onclick="openUserProfile(${u.id})">${avatarHtml(u.name,avatarOf(u.id,u),56)}<div class="searchRowMain"><b>${svipName(u.name,u.id)} ${svipBadge(u.id)}${isMe?' <span class="badge">★ You</span>':''}</b><div class="searchRowSub">${u.bio?esc(u.bio):'Adding Information can gain more followers'}</div><div class="searchRowSub">ID: ${100000+Number(u.id)}${rid?' · ● LIVE in room':''}</div></div>${isMe?'<button class="searchEnterBtn" onclick="event.stopPropagation();clearSearch();showPage(\'me\')">Me</button>':`<span onclick="event.stopPropagation()">${followBtnHtml(u.id,u.name)}</span>`}</div>`}).join('')}
+return `<div class="searchRow" onclick="closeSearchPanel();openUserProfile(${u.id})">${avatarHtml(u.name,avatarOf(u.id,u),56)}<div class="searchRowMain"><b>${svipName(u.name,u.id)} ${svipBadge(u.id)}${isMe?' <span class="badge">★ You</span>':''}</b><div class="searchRowSub">${u.bio?esc(u.bio):'Adding Information can gain more followers'}</div><div class="searchRowSub">ID: ${100000+Number(u.id)}${rid?' · ● LIVE in room':''}</div></div>${isMe?'<button class="searchEnterBtn" onclick="event.stopPropagation();clearSearch();showPage(\'me\')">Me</button>':`<span onclick="event.stopPropagation()">${followBtnHtml(u.id,u.name)}</span>`}</div>`}).join('')}
 function shortAvatar(id,i,cls,label){const nm=(me&&String(id)===String(me.id))?me.name:(roomHosts[id]||(profiles[id]&&profiles[id].name)||'SH');const av=avatarOf(id,profiles[id]);const cols=['linear-gradient(150deg,#ff8a65,#e91e63)','linear-gradient(150deg,#4fc3f7,#2979ff)','linear-gradient(150deg,#ba68c8,#7b2ff7)','linear-gradient(150deg,#81c784,#00a67e)','linear-gradient(150deg,#ffb74d,#ff5722)'];
 return `<span class="sa ${cls||''}" ${av?`style="background-image:url(${av})"`:`style="background:${cols[i%cols.length]}"`}>${av?'':esc(String(nm||'S')[0].toUpperCase())}${label?`<em>${label}</em>`:''}</span>`}
 
@@ -10396,7 +10396,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-room-tap-enter-fix-329';
+const SH_BUILD='2026-12-21-search-id-fix-330';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -10992,6 +10992,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 html.sh-lite .horseSpark:nth-child(even),html.sh-lite .horseDust{display:none}
 @media(max-width:380px){.horseDp{width:64px;height:64px}.horseNamePill{font-size:12px;max-width:150px}}
 
+/*330 search rows fix: global button width:100% squeezed row text vertical; profile modal was under search overlay*/
+.searchWrap.open #searchResults{width:100%;box-sizing:border-box}
+.searchRow{width:100%;box-sizing:border-box;flex-direction:row!important}
+.searchRowMain{flex:1 1 auto!important;min-width:0!important}
+.searchRowMain b,.searchRowSub{overflow-wrap:normal!important;word-break:normal!important;white-space:normal}
+.searchRoomThumb{flex:0 0 58px!important;width:58px!important;height:58px!important}
+.searchRow>.avatar{flex:0 0 56px!important}
+.searchRow>span{flex:0 0 auto!important}
+.searchEnterBtn,.searchRow button{width:auto!important;flex:0 0 auto!important;margin:0!important;white-space:nowrap}
 /*269 search page screenshot layout*/
 .searchWrap.open{display:flex!important;flex-direction:column;position:fixed;inset:0;top:0;left:50%;transform:translateX(-50%);width:min(100vw,430px);height:100dvh;z-index:90;margin:0;padding:0;background:#fff!important;border:0!important;border-radius:0;box-shadow:0 0 40px #0003!important;backdrop-filter:none;overflow:hidden}
 .searchHead{display:flex;align-items:center;gap:10px;padding:14px 14px 10px;background:#fff}
