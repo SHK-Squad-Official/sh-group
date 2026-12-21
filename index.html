@@ -5860,7 +5860,7 @@ extra.roomAdminPending.push(ev);extra.roomAdminPending=extra.roomAdminPending.sl
 const sent=typeof publishRoomAdminEvent==='function'?await publishRoomAdminEvent(ev):false;
 toast(on?(sent?'Room Admin given ✅ Permanent until you remove it.':'Room Admin saved ✅ It will sync when internet returns.'):(sent?'Room Admin removed':'Admin removal saved. It will sync when internet returns.'));
 if(stay&&typeof rsAdministrators==='function')rsAdministrators();else closeModal()}
-async function ownerMute(pid,mute){await db.from('seats').update({muted:mute}).eq('room_id',room.id).eq('profile_id',pid);closeModal();refreshSeats()}
+async function ownerMute(pid,mute){await db.from('seats').update({muted:mute}).eq('room_id',room.id).eq('profile_id',pid);try{await publishRoomEvent('__SH_HOSTMUTE__',{pid,on:!!mute,at:Date.now(),by:me.id})}catch(e){}closeModal();refreshSeats()}
 function lockSeat(no){if(!room||!isRoomAdmin())return toast('Only the room owner or a Room Admin can lock seats.');
 const occ=(seats||[]).find(x=>Number(x.seat_no)===Number(no));
 if(occ&&String(occ.profile_id)!==String(me.id)&&!canModerateUser(occ.profile_id))return toast('🛡️ Admins cannot lock the owner or another admin seat.');
@@ -5915,13 +5915,13 @@ if(typeof fetchRoomAdmins==='function')fetchRoomAdmins(false).then(_ach=>{if(_ac
 if(typeof fetchSeatLocks==='function')fetchSeatLocks(false).catch(()=>{});
 await initChatBaseline(rid);if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;
 const {data}=await db.from('messages').select('id,room_id,profile_id,name,text').eq('room_id',rid).gt('id',Math.max(lastMsg,chatClearedThrough(rid))).order('id').limit(25);if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;await fetchProfiles((data||[]).map(m=>m.profile_id).filter(Boolean));if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;
-const _chatBox=document.getElementById('chat'),_stick=chatNearBottom(_chatBox);for(const m of (data||[])){lastMsg=Math.max(lastMsg,m.id);if(String(m.name||'').startsWith('__SH_')&&!['__SH_EMOJI__','__SH_GIFT__','__SH_ENTER__','__SH_EXIT__','__SH_SEATDOWN__','__SH_KICK__','__SH_ROOMADMIN__','__SH_SEATLOCK__','__SH_PHOTO__','__SH_CHATBAN__','__SH_SEATINVITE__','__SH_SEATINVITE_REPLY__'].includes(m.name))continue;if(/sent gift .* coins/.test(String(m.text||'')))continue;if(m.name==='__SH_EMOJI__'){try{const ev=JSON.parse(m.text);if(String(m.profile_id)!==String(me.id))showLiveEmoji(m.profile_id,ev.emoji,ev.at)}catch(e){}continue}if(m.name==='__SH_ENTER__'){try{if(typeof applyRoomEntryEvent==='function')applyRoomEntryEvent(JSON.parse(m.text),m)}catch(e){}continue}if(m.name==='__SH_EXIT__'){try{const ev=JSON.parse(m.text);if(String(m.profile_id)===String(ev.pid)&&String(ev.pid)!==String(me.id)){delete roomPresence[String(ev.pid)];seats=seats.filter(x=>String(x.profile_id)!==String(ev.pid));renderSeats();updateRoomPeopleMeta();refreshSeats()}}catch(e){}continue}if(m.name==='__SH_GIFT__'){try{const gv=JSON.parse(m.text);if(typeof recordGiftEvent==='function')recordGiftEvent(gv,m);if(String(m.profile_id)!==String(me.id)&&Date.now()-(gv.at||0)<30000&&typeof showGiftAnimation==='function'&&!(typeof isGameOpen==='function'&&isGameOpen()))showGiftAnimation([gv.icon,gv.name,gv.price],gv.qty||1,gv.to||'All',gv.sender||'SH User')}catch(e){}continue}if(m.name==='__SH_SEATDOWN__'){try{const ev=JSON.parse(m.text);if(moderationSenderOk(m.profile_id,ev.pid)){if(me&&String(ev.pid)===String(me.id)){wantSeatNo=null;await leaveSeat();
+const _chatBox=document.getElementById('chat'),_stick=chatNearBottom(_chatBox);for(const m of (data||[])){lastMsg=Math.max(lastMsg,m.id);if(String(m.name||'').startsWith('__SH_')&&!['__SH_EMOJI__','__SH_GIFT__','__SH_ENTER__','__SH_EXIT__','__SH_SEATDOWN__','__SH_KICK__','__SH_ROOMADMIN__','__SH_SEATLOCK__','__SH_PHOTO__','__SH_CHATBAN__','__SH_HOSTMUTE__','__SH_SEATINVITE__','__SH_SEATINVITE_REPLY__'].includes(m.name))continue;if(/sent gift .* coins/.test(String(m.text||'')))continue;if(m.name==='__SH_EMOJI__'){try{const ev=JSON.parse(m.text);if(String(m.profile_id)!==String(me.id))showLiveEmoji(m.profile_id,ev.emoji,ev.at)}catch(e){}continue}if(m.name==='__SH_ENTER__'){try{if(typeof applyRoomEntryEvent==='function')applyRoomEntryEvent(JSON.parse(m.text),m)}catch(e){}continue}if(m.name==='__SH_EXIT__'){try{const ev=JSON.parse(m.text);if(String(m.profile_id)===String(ev.pid)&&String(ev.pid)!==String(me.id)){delete roomPresence[String(ev.pid)];seats=seats.filter(x=>String(x.profile_id)!==String(ev.pid));renderSeats();updateRoomPeopleMeta();refreshSeats()}}catch(e){}continue}if(m.name==='__SH_GIFT__'){try{const gv=JSON.parse(m.text);if(typeof recordGiftEvent==='function')recordGiftEvent(gv,m);if(String(m.profile_id)!==String(me.id)&&Date.now()-(gv.at||0)<30000&&typeof showGiftAnimation==='function'&&!(typeof isGameOpen==='function'&&isGameOpen()))showGiftAnimation([gv.icon,gv.name,gv.price],gv.qty||1,gv.to||'All',gv.sender||'SH User')}catch(e){}continue}if(m.name==='__SH_SEATDOWN__'){try{const ev=JSON.parse(m.text);if(moderationSenderOk(m.profile_id,ev.pid)){if(me&&String(ev.pid)===String(me.id)){wantSeatNo=null;await leaveSeat();
 const _sdMsg='⬇ You were removed from the seat by '+(String(m.profile_id)===String(room.owner_id)?'the room owner':'a Room Admin')+'. You can sit again on a free seat.';
 if(typeof isGameOpen==='function'&&isGameOpen())gameNotice(_sdMsg);else toast(_sdMsg)}else refreshSeats()}}catch(e){}continue}if(m.name==='__SH_KICK__'){try{const ev=JSON.parse(m.text);const _senderOk=ev.blocked||!ev.until?String(m.profile_id)===String(room.owner_id):moderationSenderOk(m.profile_id,ev.pid);if(_senderOk&&me&&String(ev.pid)===String(me.id)&&String(m.profile_id)!==String(me.id)){extra.kicked=extra.kicked||{};if(ev.until&&ev.until>Date.now()){
 if(typeof isGameOpen==='function'&&isGameOpen()){ 
 pendingKickAfterGame={rid,until:ev.until,blocked:!!ev.blocked};
 gameNotice('🚫 You were removed from this room — finish the game and tap X to leave')}
-else{extra.kicked[rid]=ev.until;saveExtra();if(ev.blocked)toast('You are blocked from this room.');else showKickCountdown(ev.until,false);leaveRoom()}}else{delete extra.kicked[rid];saveExtra()}}}catch(e){}continue}if(m.name==='__SH_CHATBAN__'){try{const ev=JSON.parse(m.text);if(moderationSenderOk(m.profile_id,ev.pid)){extra.chatBans=extra.chatBans||{};const _k=rid+':'+ev.pid;if(ev.on)extra.chatBans[_k]=ev.at||Date.now();else delete extra.chatBans[_k];saveExtra();if(me&&String(ev.pid)===String(me.id)&&String(m.profile_id)!==String(me.id))toast(ev.on?'🚫 Your public chat was banned in this room by '+(String(m.profile_id)===String(room.owner_id)?'the room owner':'a Room Admin'):'✅ Your public chat ban was removed')}}catch(e){}continue}if(m.name==='__SH_SEATINVITE__'){try{const ev=JSON.parse(m.text);if(me&&String(ev.pid)===String(me.id)&&String(m.profile_id)!==String(me.id)){if(ev.seat!=null&&ev.inviteId&&typeof showSeatInvitePopup==='function')showSeatInvitePopup(ev,m.profile_id);else toast('🎤 '+(profiles[m.profile_id]&&profiles[m.profile_id].name||'Someone')+' invited you to the mic — tap an empty seat')}}catch(e){}continue}
+else{extra.kicked[rid]=ev.until;saveExtra();if(ev.blocked)toast('You are blocked from this room.');else showKickCountdown(ev.until,false);leaveRoom()}}else{delete extra.kicked[rid];saveExtra()}}}catch(e){}continue}if(m.name==='__SH_HOSTMUTE__'){try{const ev=JSON.parse(m.text);if(moderationSenderOk(m.profile_id,ev.pid)&&me&&String(ev.pid)===String(me.id)&&String(m.profile_id)!==String(me.id)&&window.__sh375HostMute)window.__sh375HostMute(!!ev.on)}catch(e){}continue}if(m.name==='__SH_CHATBAN__'){try{const ev=JSON.parse(m.text);if(moderationSenderOk(m.profile_id,ev.pid)){extra.chatBans=extra.chatBans||{};const _k=rid+':'+ev.pid;if(ev.on)extra.chatBans[_k]=ev.at||Date.now();else delete extra.chatBans[_k];saveExtra();if(me&&String(ev.pid)===String(me.id)&&String(m.profile_id)!==String(me.id))toast(ev.on?'🚫 Your public chat was banned in this room by '+(String(m.profile_id)===String(room.owner_id)?'the room owner':'a Room Admin'):'✅ Your public chat ban was removed')}}catch(e){}continue}if(m.name==='__SH_SEATINVITE__'){try{const ev=JSON.parse(m.text);if(me&&String(ev.pid)===String(me.id)&&String(m.profile_id)!==String(me.id)){if(ev.seat!=null&&ev.inviteId&&typeof showSeatInvitePopup==='function')showSeatInvitePopup(ev,m.profile_id);else toast('🎤 '+(profiles[m.profile_id]&&profiles[m.profile_id].name||'Someone')+' invited you to the mic — tap an empty seat')}}catch(e){}continue}
 if(m.name==='__SH_SEATINVITE_REPLY__'){try{const ev=JSON.parse(m.text);if(me&&String(ev.to)===String(me.id)&&String(m.profile_id)!==String(me.id)){const _nm=(profiles[m.profile_id]&&profiles[m.profile_id].name)||rsPersonName(m.profile_id);toast(ev.status==='accepted'?'✅ '+_nm+' accepted your Seat No.'+ev.seat+' invitation':ev.status==='taken'?'⚠️ Seat No.'+ev.seat+' was taken before '+_nm+' could sit':'❌ '+_nm+' rejected your Seat No.'+ev.seat+' invitation')}}catch(e){}continue}if(m.name==='__SH_ROOMADMIN__'){try{const ev=JSON.parse(m.text);if(room&&String(m.profile_id)===String(room.owner_id)&&typeof applyRoomAdminEvent==='function'){const _ch=applyRoomAdminEvent(rid,ev);if(_ch&&me&&String(ev.pid)===String(me.id))toast(ev.on?'🛡️ You are now Room Admin — permanent until the owner removes you.':'Room Admin removed by the owner.')}}catch(e){}continue}if(m.name==='__SH_SEATLOCK__'){try{const ev=JSON.parse(m.text);if(room&&(String(m.profile_id)===String(room.owner_id)||roomAdminIds().map(String).includes(String(m.profile_id))))applySeatLockEvent(rid,ev)}catch(e){}continue}if(m.name==='__SH_PHOTO__'){try{const pv=JSON.parse(m.text);if(pv&&typeof pv.img==='string'&&pv.img.startsWith('data:image/')&&pv.img.length<500000){if(me&&String(m.profile_id)===String(me.id)){const _pp=document.querySelector('#chat .msg.pending[data-pending-photo="'+String(pv.at||'')+'"]');if(_pp){_pp.classList.remove('pending');_pp.removeAttribute('data-pending-photo');const _sd=_pp.querySelector('.sending');if(_sd)_sd.remove();continue}}const cp2=profiles[m.profile_id],cn2=(cp2&&cp2.name)||pv.sender||'SH User';const d2=document.createElement('div');d2.className='msg photomsg';d2.innerHTML=chatPhotoHtml(m.profile_id,cn2,avatarOf(m.profile_id,cp2),pv.img,pv.cap||'');const c2=document.getElementById('chat');c2.appendChild(d2);while(c2.children.length>80)c2.firstElementChild.remove()}}catch(e){}continue}if(String(m.name||'').startsWith('__SH_'))continue;if(me&&String(m.profile_id)===String(me.id)){const _pend=document.querySelector('#chat .msg.pending[data-pending-text="'+encodeURIComponent(String(m.text))+'"]');if(_pend){_pend.classList.remove('pending');_pend.removeAttribute('data-pending-text');const _sd=_pend.querySelector('.sending');if(_sd)_sd.remove();continue}}const d=document.createElement('div');
 d.className='msg'+(/gift|Lucky Bag|🚀/.test(m.text)?' giftmsg':'');
 const cp=profiles[m.profile_id],cname=(cp&&cp.name)||m.name;const av=avatarOf(m.profile_id,cp);d.innerHTML=chatPersonHtml(m.profile_id,cname,av)+`<span class="chatText">${esc(m.text)}</span>`;const c=document.getElementById('chat');c.appendChild(d);while(c.children.length>80)c.firstElementChild.remove()}if(_stick)chatScrollBottom(true)}
@@ -6314,7 +6314,7 @@ function musicPanel(){ensureMusicAudio();openModal(`<h3>🎵 Music</h3><div clas
 <div class="musicVol"><span>🔊</span><input type="range" min="0" max="100" value="${Math.round((musicAudio.volume||1)*100)}" oninput="setMusicVolume(this.value)"></div></div>
 <div id="musicList"></div>
 <div class="row"><button class="alt" onclick="announceMusic()">💬 Announce Song Name in Room</button><button class="alt" onclick="clearMusic()">🗑 List Clear</button></div>
-<p class="muted">Note: local files play only on your phone. Other users cannot hear them because the file is not uploaded to the server.</p></div>`);updateMusicUi()}
+<p class="muted">Room music: sit on a seat and play — everyone in the room will hear it with your voice. Your mic mute keeps music playing; if the host mutes your seat, others will not hear your music.</p></div>`);updateMusicUi()}
 function addMusicFiles(input){const files=[...(input.files||[])].filter(f=>String(f.type||'').startsWith('audio/')||/\.(mp3|m4a|aac|ogg|wav|flac)$/i.test(f.name));if(!files.length)return;
 const start=musicQueue.length;files.forEach(f=>musicQueue.push({name:f.name.replace(/\.[^.]+$/,''),url:URL.createObjectURL(f),size:f.size}));
 if(musicIndex<0||!musicAudio||musicAudio.paused)playMusic(start);else updateMusicUi();input.value=''}
@@ -10124,7 +10124,7 @@ function updateVoiceButtons(){const m=document.getElementById('muteBtn');
 if(m)m.textContent=!mySeat?'🎙️ Tap a seat to talk':muted?'🔇 Mic Off (Mute)':'🎙️ Mic On';
 const m2=document.getElementById('muteBtn2');if(m2){m2.textContent=muted?'🔇':'🎙️';m2.classList.toggle('muted',muted)}
 document.querySelectorAll('.speakerBtn').forEach(b=>b.textContent=speakerOn?'🔊':'🔇')}
-function applyMuteState(){if(localStream)localStream.getAudioTracks().forEach(t=>t.enabled=!muted);
+function applyMuteState(){if(localStream)localStream.getAudioTracks().forEach(t=>t.enabled=!muted||!!(window.__sh375MusicOn&&window.__sh375MusicOn()));
 if(muted){setSpeaking(me.id,0);if(db&&room&&mySeat)seats.filter(x=>String(x.profile_id)!==String(me.id)).forEach(x=>signal(x.profile_id,'level',{level:0}))}
 updateVoiceButtons();setVoiceNote()}
 function setVoiceNote(){const el=document.getElementById('voiceNote');if(el){el.style.display='none';el.textContent=''}return}
@@ -10488,7 +10488,7 @@ if(relayCapture){try{relayCapture.node.onaudioprocess=null;relayCapture.node.dis
 relayCapture.src.disconnect()}catch(e){}relayCapture=null}
 relayReceivedAt={};relayPlay={};relayCount={}}
 function startRelayCapture(){try{
-if(!localStream||micFallback)return;
+if(!localStream||(micFallback&&!(window.__sh375MusicOn&&window.__sh375MusicOn())))return;
 if(relayCapture&&relayCapture.stream===localStream)return;
 if(relayCapture){try{relayCapture.node.disconnect();relayCapture.src.disconnect()}catch(e){}relayCapture=null}
 const ctx=ensureAudioCtx();if(!ctx)return;
@@ -10496,7 +10496,7 @@ const src=ctx.createMediaStreamSource(localStream);
 const node=ctx.createScriptProcessor(2048,1,1);
 const ratio=ctx.sampleRate/16000;let acc=[],accSum=0,accN=0,frac=0;
 node.onaudioprocess=e=>{try{
-if(!room||!mySeat||muted||!relayChannel||!relayJoined)return;
+if(!room||!mySeat||(muted&&!(window.__sh375MusicOn&&window.__sh375MusicOn()))||!relayChannel||!relayJoined)return;
 const inp=e.inputBuffer.getChannelData(0);
 for(let i=0;i<inp.length;i++){accSum+=inp[i];accN++;frac+=1;
 if(frac>=ratio){acc.push(accSum/Math.max(1,accN));accSum=0;accN=0;frac-=ratio}}
@@ -10714,7 +10714,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-level-xp-harder-374';
+const SH_BUILD='2026-12-21-chat-thumb-music-broadcast-375';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -13895,6 +13895,142 @@ if(typeof adoptServerXp==='function'&&!adoptServerXp.__sh374){
  adoptServerXp.__sh374=1}
 /* lock my current level as soon as this build loads */
 try{floor374()}catch(e){}
+}catch(e){}})();
+</script>
+
+<style id="sh375css">
+/* Board375 chat photo small thumbnail */
+#chat .chatPhoto{max-width:min(118px,38vw)!important;max-height:138px!important;width:auto;height:auto;object-fit:cover;border-radius:10px}
+#sh375PhotoView{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;padding:14px}
+#sh375PhotoView img{max-width:100%;max-height:94dvh;border-radius:12px;object-fit:contain}
+#sh375PhotoView button{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:#ffffff2b;color:#fff;font-size:20px}
+</style>
+<script id="sh375">
+/* Board375: chat screenshot/photo small thumbnail, tap = big view.
+   Room music broadcast (user explicitly asked to change voice path):
+   local song from picker is mixed with mic into the outgoing stream
+   (WebRTC peers + relay fallback), so everyone in the room hears it.
+   Self mic mute: mic gain 0, music keeps broadcasting.
+   Host/admin seat mute: music gain 0 too, others hear neither.
+   Music only broadcasts while seated in the room. */
+(function(){try{
+/* --- photo thumbnail tap big --- */
+viewChatPhoto=function(src){
+ var old=document.getElementById('sh375PhotoView');if(old)old.remove();
+ var d=document.createElement('div');d.id='sh375PhotoView';
+ d.innerHTML='<button aria-label="Close">✕</button><img alt="Photo">';
+ d.querySelector('img').src=src;
+ d.onclick=function(){d.remove()};
+ document.body.appendChild(d)};
+/* --- music broadcast mix --- */
+var ctx375=null,micGain375=null,musicGain375=null,mixDest375=null,
+ rawMic375=null,musicSrc375=null,hostMuted375=false,selfToggle375=false;
+function musicEl375(){try{return typeof ensureMusicAudio==='function'?ensureMusicAudio():document.getElementById('phoneMusicAudio')}catch(e){return null}}
+function musicPlaying375(){var a=musicEl375();return !!(a&&a.src&&!a.paused&&!a.ended)}
+window.__sh375HostMute=function(on){hostMuted375=!!on;if(on)window.__sh375SelfMuted=false;applyGains375();
+ if(typeof toast==='function')toast(on?'🔇 Host muted your seat — others will not hear your voice/music':'🎙️ Host unmuted your seat')};
+window.__sh375MusicOn=function(){return !!(musicPlaying375()&&typeof room!=='undefined'&&room&&typeof mySeat!=='undefined'&&mySeat&&!hostMuted375)};
+function applyGains375(){
+ try{if(micGain375)micGain375.gain.value=(typeof muted!=='undefined'&&muted)?0:1}catch(e){}
+ try{if(musicGain375)musicGain375.gain.value=hostMuted375?0:0.85}catch(e){}
+ try{if(typeof localStream!=='undefined'&&localStream)
+  localStream.getAudioTracks().forEach(function(t){
+   t.enabled=!(typeof muted!=='undefined'&&muted)||window.__sh375MusicOn()})}catch(e){}}
+function setupMix375(){
+ try{
+  if(typeof room==='undefined'||!room||typeof mySeat==='undefined'||!mySeat)return false;
+  var a=musicEl375();if(!a)return false;
+  var ctx=typeof ensureAudioCtx==='function'?ensureAudioCtx():null;
+  if(!ctx)return false;ctx375=ctx;
+  if(ctx.state==='suspended')ctx.resume().catch(function(){});
+  if(!mixDest375){
+   mixDest375=ctx.createMediaStreamDestination();
+   micGain375=ctx.createGain();micGain375.connect(mixDest375);
+   musicGain375=ctx.createGain();musicGain375.gain.value=0.85;
+   musicGain375.connect(mixDest375);
+   musicGain375.connect(ctx.destination); /* self hears song */
+  }
+  if(!musicSrc375){musicSrc375=ctx.createMediaElementSource(a);musicSrc375.connect(musicGain375)}
+  var raw=(typeof localStream!=='undefined'&&localStream&&localStream!==mixDest375.stream)?localStream:rawMic375;
+  if(raw&&raw!==rawMic375){
+   rawMic375=raw;
+   try{ctx.createMediaStreamSource(raw).connect(micGain375)}catch(e){}
+   raw.getAudioTracks().forEach(function(t){t.enabled=true}); /* gain controls mute */
+  }
+  if(typeof localStream!=='undefined'&&localStream!==mixDest375.stream){
+   localStream=mixDest375.stream;
+   try{if(typeof peers!=='undefined')Object.values(peers).forEach(function(pc){
+    if(typeof ensureTracks==='function')ensureTracks(pc)})}catch(e){}
+   try{if(typeof startRelayCapture==='function')startRelayCapture()}catch(e){}
+   try{if(typeof syncPeers==='function')syncPeers()}catch(e){}
+  }
+  applyGains375();return true;
+ }catch(e){return false}}
+/* distinguish self mute from host/admin seat mute */
+if(typeof toggleMute==='function'&&!toggleMute.__sh375){
+ var _toggle375=toggleMute;
+ toggleMute=function(){selfToggle375=true;
+  var r;try{r=_toggle375.apply(this,arguments)}catch(e){selfToggle375=false;throw e}
+  if(r&&r.then)r.then(function(){selfToggle375=false;applyGains375()},
+   function(){selfToggle375=false});
+  else{selfToggle375=false;applyGains375()}
+  return r};
+ toggleMute.__sh375=1}
+if(typeof applyMuteState==='function'&&!applyMuteState.__sh375){
+ var _apply375=applyMuteState;
+ applyMuteState=function(){
+  try{
+   if(typeof muted!=='undefined'&&muted&&!selfToggle375&&musicPlaying375()){
+    /* mute arrived from seat sync (host/admin), not my own toggle.
+       Only treat as host mute if I did not just self-mute: self toggle
+       sets selfToggle375, and seat-sync adoption happens outside it. */
+    if(window.__sh375SelfMuted!==true)hostMuted375=true;
+   }
+   if(typeof muted!=='undefined'&&!muted){hostMuted375=false;window.__sh375SelfMuted=false}
+  }catch(e){}
+  var r=_apply375.apply(this,arguments);applyGains375();return r};
+ applyMuteState.__sh375=1}
+/* track self mute explicitly so host detection does not misfire */
+document.addEventListener('click',function(e){
+ try{var t=e.target&&e.target.closest?e.target.closest('#muteBtn2,.muteBtn,[onclick*="toggleMute"]'):null;
+  if(t&&typeof muted!=='undefined')window.__sh375SelfMuted=!muted;
+ }catch(err){}},true);
+/* play/toggle/next/prev: set up mix before/after playback starts */
+['playMusic','toggleMusic','nextMusic','prevMusic'].forEach(function(name){
+ try{var orig=window[name];
+  if(typeof orig!=='function'||orig.__sh375)return;
+  var w=function(){
+   if(typeof room!=='undefined'&&room&&(typeof mySeat==='undefined'||!mySeat)
+      &&typeof toast==='function')
+    toast('🎵 Sit on a seat — then everyone in the room will hear your music');
+   var r=orig.apply(this,arguments);
+   setupMix375();setTimeout(setupMix375,350);setTimeout(applyGains375,700);
+   return r};
+  w.__sh375=1;window[name]=w;
+ }catch(e){}});
+/* stop/clear: music gain path stays, nothing broadcasts when paused */
+['stopMusic','clearMusic'].forEach(function(name){
+ try{var orig=window[name];
+  if(typeof orig!=='function'||orig.__sh375)return;
+  var w=function(){var r=orig.apply(this,arguments);applyGains375();return r};
+  w.__sh375=1;window[name]=w;
+ }catch(e){}});
+/* if mic starts after music, mix it in */
+if(typeof startMic==='function'&&!startMic.__sh375){
+ var _mic375=startMic;
+ startMic=function(){var r=_mic375.apply(this,arguments);
+  if(r&&r.then)r.then(function(){if(musicPlaying375())setupMix375()});
+  return r};
+ startMic.__sh375=1}
+/* seat/host-mute state watcher: music stops for others when host muted,
+   and broadcast only while seated */
+setInterval(function(){
+ try{
+  var seated=typeof mySeat!=='undefined'&&!!mySeat;
+  if(!seated&&musicGain375)musicGain375.gain.value=0;
+  else if(musicPlaying375()&&seated&&!mixDest375)setupMix375();
+  else applyGains375();
+ }catch(e){}},900);
 }catch(e){}})();
 </script>
 </body></html>
