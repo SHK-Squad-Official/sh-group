@@ -6766,9 +6766,9 @@ st.lastLaunch={key,tier,at:claim.at||Date.now(),top1,expReceivers:receivers};sav
 const mine=me?receivers.find(x=>x.id!=null&&String(x.id)===String(me.id)):null;
 if(mine)awardRocketXp(key,tier,mine.rank);
 
-if(receivers.length&&typeof publishRocketLaunchEvent==='function')
+if(typeof publishRocketLaunchEvent==='function')
 publishRocketLaunchEvent({key,tier,cycle:Number(cycle)||0,threshold:Number(threshold)||0,
-roomId:rid,roomName,receivers,at:claim.at||Date.now()});
+roomId:rid,roomName,roomDisplayId:roomDisplay,top1,receivers,at:claim.at||Date.now()});
 if(typeof roomXpRecordLaunch==='function')roomXpRecordLaunch(rid,tier,key);
 if(room&&String(room.id)===String(rid)){
 
@@ -7016,7 +7016,6 @@ const receivers=(Array.isArray(ev.receivers)?ev.receivers:[])
 .slice(0,3).map((x,i)=>({id:Number(x.id),name:String(x.name||'SH User').slice(0,60),
 avatar:(x.avatar&&String(x.avatar).length<30000)?x.avatar:'',
 total:Number(x.total)||0,rank:Math.max(1,Math.min(3,Number(x.rank)||i+1)),exp:ROCKET_XP[tier-1]}));
-if(!receivers.length)return false;
 const st=rocketRoomState(ev.roomId);
 const at=Number(ev.at)||Date.now();
 if(!st.lastLaunch||at>=(Number(st.lastLaunch.at)||0))
@@ -10515,7 +10514,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-rocket-video-system-343';
+const SH_BUILD='2026-12-21-rocket-reward-go-catchup-344';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -12060,5 +12059,118 @@ const loadClaims=async()=>{if(!db||!x.claimKey)return;try{const q=await db.from(
 loadClaims();const ct=setInterval(()=>{if(!d.isConnected){clearInterval(ct);return}loadClaims()},2500)};
 rocketOverlayTimer=setTimeout(rewardPhase,x.preview?4200:ROCKET_GO_SECONDS*1000+900);
 setTimeout(()=>{d.remove();renderRocketClaimPill()},x.preview?9200:17500)};
+</script>
+
+<style id="sh344css">
+.r344Overlay{position:fixed;inset:0;z-index:9998;background:#02061799;display:flex;align-items:center;justify-content:center;padding:14px}
+.r344Card{position:relative;width:min(94vw,430px);max-height:92dvh;overflow:auto;background:linear-gradient(170deg,#1565c0,#0d2b6b 70%);border:3px solid #64b5f6;border-radius:24px;padding:30px 14px 14px;color:#fff;box-shadow:0 24px 54px #000d}
+.r344Card h3{text-align:center;margin:0;font-size:24px}.r344Sub{text-align:center;color:#bbdefb;font-size:12.5px;font-weight:800;margin:4px 0 10px}
+.r344Pile{position:absolute;top:-4px;left:50%;transform:translateX(-50%);font-size:34px;white-space:nowrap;filter:drop-shadow(0 6px 8px #000a)}
+.r344Close{position:absolute;top:9px;right:10px;width:34px;height:34px;border-radius:50%;border:0;background:#ffffff2b;color:#fff;font-size:17px;font-weight:900;cursor:pointer;z-index:2}
+.r344Empty{display:flex;align-items:center;gap:9px;background:#ffffff10;border:1px dashed #90caf966;border-radius:15px;padding:11px;margin:7px 0;color:#dbeafe;font-weight:800;font-size:13px}
+.r344ClaimHead{text-align:center;margin:14px 0 5px;font-size:17px}.r344ClaimRow{display:flex;justify-content:space-between;gap:8px;padding:7px 9px;background:#ffffff16;border-radius:10px;margin:5px 0;font-size:13px;font-weight:800}
+.r344ClaimRow span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r344Btn{display:block;margin:14px auto 2px;border:0;border-radius:999px;padding:12px 22px;background:linear-gradient(180deg,#ffe082,#ffb300);color:#5b2c00;font-weight:1000;font-size:15px;box-shadow:0 8px 20px #0008;cursor:pointer}
+.r344Again{display:block;width:100%;margin:10px 0;border:2px solid #64b5f6;border-radius:14px;padding:11px;background:linear-gradient(90deg,#0d47a1,#7b1fa2);color:#fff;font-weight:1000;cursor:pointer}
+</style>
+<script id="sh344">
+/* Board344: rocket reward list always + Go banner catch-up (voice untouched) */
+function r344Hist(){extra.rocketRewardHistory=Array.isArray(extra.rocketRewardHistory)?extra.rocketRewardHistory:[];return extra.rocketRewardHistory}
+function r344Norm(entry){if(!entry||!entry.key||entry.roomId==null)return null;const tier=Math.max(1,Math.min(6,Number(entry.tier)||1));
+const receivers=(Array.isArray(entry.receivers)?entry.receivers:(entry.expReceivers||[])).filter(x=>x).slice(0,3).map((x,i)=>({id:x.id!=null?Number(x.id):null,name:String(x.name||'SH User').slice(0,60),avatar:(x.avatar&&String(x.avatar).length<30000)?x.avatar:'',total:Number(x.total)||0,rank:Math.max(1,Math.min(3,Number(x.rank)||i+1)),exp:Number(x.exp)||ROCKET_XP[tier-1]}));
+return{key:String(entry.key),roomId:entry.roomId,roomName:String(entry.roomName||'SH-Group').slice(0,80),roomDisplayId:entry.roomDisplayId||'',tier,at:Number(entry.at)||Date.now(),top1:entry.top1||receivers[0]||null,receivers}}
+function r344Record(entry){const e=r344Norm(entry);if(!e)return null;const h=r344Hist();const i=h.findIndex(x=>x.key===e.key);
+if(i>=0){const old=h[i];h[i]=Object.assign({},old,e,{receivers:e.receivers.length?e.receivers:(old.receivers||[]),top1:e.top1||old.top1,roomName:e.roomName!=='SH-Group'?e.roomName:old.roomName})}else h.push(e);
+extra.rocketRewardHistory=h.sort((a,b)=>a.at-b.at).slice(-30);saveExtra();return r344Hist().find(x=>x.key===e.key)}
+function r344Seen(kind){const k=kind==='banner'?'rocketBannerSeen':'rocketRewardPopupSeen';extra[k]=Array.isArray(extra[k])?extra[k]:[];return extra[k]}
+function r344Mark(kind,key){const a=r344Seen(kind);if(!a.includes(key)){a.push(key);extra[kind==='banner'?'rocketBannerSeen':'rocketRewardPopupSeen']=a.slice(-300);saveExtra()}}
+function r344Rows(entry){let out='';for(let rank=1;rank<=3;rank++){const x=(entry.receivers||[]).find(v=>Number(v.rank)===rank)||entry.receivers[rank-1];
+out+=x?r343RewardRows([Object.assign({},x,{rank})]):`<div class="r344Empty"><span class="r343Rank">TOP${rank}</span><span>No EXP receiver — 50,000+ gift lagbe</span></div>`}return out}
+async function r344LoadClaims(entry,box){if(!box)return;let rows=[];
+try{if(db&&entry.key){const q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_ROCKET_CLAIM__').eq('room_id',entry.roomId).ilike('text','%'+entry.key+'%').order('id',{ascending:true}).limit(60);
+const seen=new Set();(q.data||[]).forEach(m=>{try{const v=JSON.parse(m.text);if(v&&v.key===entry.key&&!seen.has(String(m.profile_id))){seen.add(String(m.profile_id));rows.push({id:m.profile_id,name:v.name||'SH User'})}}catch(e){}})}}catch(e){}
+if(!box.isConnected)return;
+box.innerHTML=rows.length?rows.slice(0,40).map((r,i)=>`<div class="r344ClaimRow"><span>#${i+1} ${esc(r.name)} · ID ${100000+Number(r.id)}</span><span>🪙 ${fmt(rocketClaimAmount(i+1))}</span></div>`).join(''):'<div class="r344ClaimRow"><span>No coin claim yet</span><span>🪙 First 170K</span></div>'}
+function r344ShowReward(entry,force){entry=r344Record(entry);if(!entry)return false;
+if(!force&&r344Seen('reward').includes(entry.key))return false;r344Mark('reward',entry.key);
+document.querySelectorAll('.r344Overlay').forEach(e=>e.remove());
+const inRoom=room&&String(room.id)===String(entry.roomId);
+const claimAge=Date.now()-entry.at,canClaim=inRoom&&claimAge<ROCKET_CLAIM_WINDOW_MS;
+const d=document.createElement('div');d.className='r344Overlay';
+d.innerHTML=`<div class="r344Card"><div class="r344Pile">🪙🎁🪙</div><button class="r344Close" onclick="this.closest('.r344Overlay').remove()">✕</button><h3>🚀 Rocket Lv.${entry.tier} Reward</h3><div class="r344Sub">${esc(entry.roomName)}${entry.roomDisplayId?' · Room ID '+esc(entry.roomDisplayId):''}<br>⭐ TOP1/2/3 EXP + Frame/Vehicle · Gift 50K+</div>${r344Rows(entry)}<h4 class="r344ClaimHead">🪙 Coin Claim List</h4><div class="r344Claims"><div class="r344ClaimRow"><span>Loading claims…</span><span>🪙 170K</span></div></div>${canClaim?`<button class="r344Btn" onclick="claimRocket('${entry.key}')">🪙 Claim Coin Rain</button>`:(!inRoom&&claimAge<ROCKET_CLAIM_WINDOW_MS?`<button class="r344Btn" onclick="r344GoRoom('${entry.roomId}')">Go Room · Claim Coin</button>`:'')}</div>`;
+document.body.appendChild(d);
+const box=d.querySelector('.r344Claims');r344LoadClaims(entry,box);
+const iv=setInterval(()=>{if(!d.isConnected){clearInterval(iv);return}r344LoadClaims(entry,box)},2500);
+setTimeout(()=>{if(d.isConnected)d.remove()},45000);return true}
+async function r344GoRoom(rid){document.querySelectorAll('.r344Overlay').forEach(e=>e.remove());await enterRoom(rid);
+const e=r344Hist().filter(x=>String(x.roomId)===String(rid)).sort((a,b)=>b.at-a.at)[0];if(e)r344ShowReward(e,true)}
+function r344OpenLastReward(rid){let e=r344Hist().filter(x=>rid==null||String(x.roomId)===String(rid)).sort((a,b)=>b.at-a.at)[0];
+if(!e&&rid!=null){const st=rocketRoomState(rid);if(st.lastLaunch)e=r344Record({key:st.lastLaunch.key,roomId:rid,tier:st.lastLaunch.tier,at:st.lastLaunch.at,top1:st.lastLaunch.top1,receivers:st.lastLaunch.expReceivers,roomName:room&&String(room.id)===String(rid)?room.name:'SH-Group'})}
+if(!e)return toast('No rocket reward yet. Rocket launch hole list ekhane dekhabe.');
+r344ShowReward(e,true)}
+function r344Banner(entry){entry=r344Record(entry);if(!entry||r344Seen('banner').includes(entry.key))return false;
+if(room&&String(room.id)===String(entry.roomId))return false;
+const age=Date.now()-entry.at;if(age<0||age>120000)return false;
+r344Mark('banner',entry.key);
+const secs=Math.max(9,Math.min(90,Math.ceil((ROCKET_CLAIM_WINDOW_MS-age)/1000)));
+let cover='';try{const tr=(allRooms||[]).find(r=>String(r.id)===String(entry.roomId));cover=rocketRoomCover(tr,null)}catch(e){}
+showBanner(rocketBannerHtml(entry.tier,entry.roomName,entry.roomDisplayId,cover,secs,entry.top1),entry.roomId,secs,{tier:entry.tier,roomName:entry.roomName,top1:entry.top1,key:entry.key});
+if(typeof refreshRocketBanner==='function')refreshRocketBanner(entry.roomId,entry.tier);
+return true}
+function r344Catchup(entry){entry=r344Record(entry);if(!entry)return false;const age=Date.now()-entry.at;
+if(age<0||age>1800000)return false;
+if(room&&String(room.id)===String(entry.roomId)){if(age>9500)return r344ShowReward(entry,false);return false}
+return r344Banner(entry)}
+function r344CatchupAll(){const list=r344Hist().slice().sort((a,b)=>b.at-a.at);
+for(const e of list){if(Date.now()-e.at>1800000)continue;if(r344Catchup(e))return true}return false}
+const _r344Apply=applyRocketLaunchEvent;
+applyRocketLaunchEvent=function(ev,senderId){const ok=_r344Apply(ev,senderId);
+const e=r344Record({key:ev&&ev.key,roomId:ev&&ev.roomId,roomName:ev&&ev.roomName,roomDisplayId:ev&&ev.roomDisplayId,tier:ev&&ev.tier,at:ev&&ev.at,top1:ev&&ev.top1,receivers:ev&&ev.receivers});
+if(e)setTimeout(()=>r344Catchup(e),60);return ok};
+const _r344Launch=launchRocket;
+launchRocket=function(tier,rid,gv,cycle,threshold){const r=_r344Launch(tier,rid,gv,cycle,threshold);
+try{const st=rocketRoomState(rid),ll=st.lastLaunch;
+const e=r344Record({key:ll&&ll.key,roomId:rid,roomName:(gv&&gv.roomName)||(room&&String(room.id)===String(rid)?room.name:'SH-Group'),roomDisplayId:gv&&gv.roomDisplayId,tier,at:ll&&ll.at,top1:ll&&ll.top1,receivers:ll&&ll.expReceivers});
+if(e&&!(room&&String(room.id)===String(rid)))r344Mark('banner',e.key)}catch(e){}return r};
+const _r344Show=showRocketLaunch;
+showRocketLaunch=function(x){const r=_r344Show(x);
+const entry=r344Record({key:x.claimKey||('preview-'+Date.now()),roomId:x.roomId,roomName:x.roomName,roomDisplayId:x.roomDisplayId,tier:x.tier,at:Date.now(),top1:x.top1,receivers:x.expReceivers});
+setTimeout(()=>{document.querySelectorAll('.rocketOverlay').forEach(e=>e.remove());if(entry)r344ShowReward(entry,true)},x.preview?4050:9750);
+return r};
+const _r344Poll=pollRocketLaunches;
+pollRocketLaunches=async function(force){const r=await _r344Poll(force);setTimeout(r344CatchupAll,80);return r};
+const _r344Enter=enterRoom;
+enterRoom=async function(id){const r=await _r344Enter(id);
+if(room&&String(room.id)===String(id)){try{await pollRocketLaunches(true)}catch(e){}
+const e=r344Hist().filter(x=>String(x.roomId)===String(id)).sort((a,b)=>b.at-a.at)[0];
+if(e&&Date.now()-e.at<7200000)setTimeout(()=>r344ShowReward(e,false),350)}
+return r};
+const _r344Panel=rocketPanel;
+rocketPanel=function(preview,tab,skipRefresh){const r=_r344Panel(preview,tab,skipRefresh);
+try{const wrap=document.querySelector('#sheet .rocketPanelWrap');
+if(wrap&&!wrap.querySelector('.r344Again')){const b=document.createElement('button');b.className='r344Again';
+b.textContent='🏆 Last Rocket Reward List — TOP1/2/3 EXP + Coin Claim';
+b.onclick=()=>r344OpenLastReward(room?room.id:null);wrap.insertBefore(b,wrap.children[1]||null)}}catch(e){}
+return r};
+setInterval(()=>{if(me&&!document.hidden&&navigator.onLine)pollRocketLaunches()},2500);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&me){pollRocketLaunches(true);setTimeout(r344CatchupAll,600)}});
+setTimeout(()=>{if(me){pollRocketLaunches(true);setTimeout(r344CatchupAll,800)}},2500);
+
+/* Board344b: granted frames at top of Store>Frame */
+const _r344OpenStore=openStore;
+openStore=async function(tab){if(tab)storeTab=tab;
+if(storeTab==='Frame'&&typeof pollAdminConfigInner==='function'){try{await pollAdminConfigInner()}catch(e){}}
+const r=_r344OpenStore(tab);
+try{if(storeTab==='Frame'&&me){const grid=document.querySelector('#sheet .storeGrid');
+if(grid){const granted=Object.keys(FRAME_TYPES).filter(t=>hasFrameGrant(me.id,t));
+const cards=[...grid.children];
+cards.filter(c=>granted.some(t=>c.textContent.includes(FRAME_TYPES[t].item))).forEach(c=>{c.style.border='3px solid #ffd54f';c.style.boxShadow='0 0 18px #ffb30088';grid.insertBefore(c,grid.firstChild)});
+const old=document.querySelector('#sheet .r344Granted');if(old)old.remove();
+const div=document.createElement('div');div.className='r344Granted';
+div.style.cssText='margin:10px 0;padding:11px;border-radius:16px;background:linear-gradient(135deg,#3b0764,#7b1fa2,#d32f2f);color:#fff;border:2px solid #ffd54f';
+div.innerHTML='<b style="font-size:16px">👑 My Granted Frames</b>'+(granted.length?granted.map(t=>{const f=FRAME_TYPES[t],using=chosenFrameType(me.id)===t;
+return `<div style="display:flex;align-items:center;gap:9px;margin-top:9px;background:#ffffff22;border-radius:12px;padding:8px"><span style="font-size:26px">${f.icon}</span><span style="flex:1"><b>${f.item}</b><br><small>Admin granted · Permanent${using?' · ✅ Using':''}</small></span><button style="width:auto;margin:0;padding:9px 16px" onclick="useItem('${f.item}')">${using?'Unuse':'Use'}</button></div>`}).join(''):'<div style="margin-top:7px;font-size:13px">No granted frame yet. Admin Party Host / Good Host / SH Admin / Seller frame dile ekhane sobar upore dekhabe.</div>');
+grid.parentNode.insertBefore(div,grid)}}}catch(e){}
+return r};
 </script>
 </body></html>
