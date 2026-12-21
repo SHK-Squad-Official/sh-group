@@ -6349,8 +6349,7 @@ a.addEventListener('ended',()=>{if(musicQueue.length>1)playMusic((musicIndex+1)%
 ['play','pause','loadedmetadata','timeupdate','durationchange'].forEach(ev=>a.addEventListener(ev,updateMusicUi));return a}
 function musicTime(sec){sec=Math.max(0,Math.floor(Number(sec)||0));return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
 function musicPanel(){ensureMusicAudio();openModal(`<h3>🎵 Music</h3><div class="musicPage">
-<label class="musicPick">📁 Add Music from Phone<input type="file" accept="audio/*,.mp3,.m4a,.aac,.ogg,.wav,.flac" multiple onchange="addMusicFiles(this)"></label>
-<p class="muted">Select songs from your phone gallery/files. Music keeps playing even if you close this panel; control it again from More → Music.</p>
+<p class="muted">Your phone songs show here automatically. Music keeps playing even if you close this panel.</p>
 <div class="musicNow"><small>▶ Now Playing</small><b id="musicNowName">No song selected</b>
 <input class="musicSeek" id="musicSeek" type="range" min="0" max="1000" value="0" oninput="seekMusic(this.value)">
 <div class="musicTimes"><span id="musicCur">0:00</span><span id="musicDur">0:00</span></div>
@@ -10889,7 +10888,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-room-comment-instant-realtime-394';
+const SH_BUILD='2026-12-22-music-auto-phone-songs-no-loop-396';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -10911,7 +10910,7 @@ function _390page(){var p='home';['home','message','me'].forEach(function(x){var
 /* reload-er por eki room/seat-e firiye ana */
 (function(){
 var st=_390load();if(!st||!st.at||Date.now()-st.at>300000){if(st)_390clear();return}
-var tries=0;
+_390clear();var tries=0;
 var iv=setInterval(function(){
 tries++;
 if(typeof me==='undefined'||!me){if(tries>80){clearInterval(iv);_390clear()}return}
@@ -10946,7 +10945,7 @@ return;
 }
 if(waited>55){clearInterval(iv2);
 if(hadPass){try{extra.roomPass[st.roomId]=savedPass;saveExtra()}catch(e){}}
-if(attempt<3)setTimeout(go,2500);else{_390clear();try{toast('Update hoyeche — room-e tap kore dhuko')}catch(e){}}
+if(attempt<2)setTimeout(go,2500);else{_390clear();try{toast('Update hoyeche — room-e tap kore dhuko')}catch(e){}}
 }
 },200);
 }
@@ -10959,6 +10958,8 @@ try{var _390b=JSON.parse(localStorage.getItem('shg_base390')||'null');if(_390b&&
 function _390tag(r){try{return (r.headers.get('etag')||'')+'|'+(r.headers.get('last-modified')||'')+'|'+(r.headers.get('content-length')||'')}catch(e){return ''}}
 function _390setBase(tag){_390base=tag;try{localStorage.setItem('shg_base390',JSON.stringify({build:SH_BUILD,tag:tag}))}catch(e){}try{localStorage.removeItem('shg_upd_try')}catch(e){}}
 function _390defer(){
+if(document.hidden)return true;
+try{if(typeof roomMinimized!=='undefined'&&roomMinimized)return true}catch(e){}
 try{if(sessionStorage.getItem('sh_oauth_pending'))return true}catch(e){}
 var q=new URLSearchParams(location.search);if(q.has('code')||location.hash.indexOf('access_token')>=0)return true;
 if(typeof isGameOpen==='function'&&isGameOpen())return true;
@@ -10973,7 +10974,8 @@ if(!_390noted){_390noted=true;try{toast('🔄 Update ready — game/lekha shesh 
 setTimeout(function(){_390apply(newBuild,tag)},10000);return;
 }
 var tr={};try{tr=JSON.parse(localStorage.getItem('shg_upd_try')||'{}')}catch(e){}
-if(tr.b===newBuild&&(tr.n||0)>=3&&Date.now()-(tr.at||0)<600000)return;
+if(newBuild===SH_BUILD)return;
+if(tr.b===newBuild&&(tr.n||0)>=2&&Date.now()-(tr.at||0)<600000){_390base=tag;return}
 try{localStorage.setItem('shg_upd_try',JSON.stringify({b:newBuild,n:tr.b===newBuild?(tr.n||0)+1:1,at:Date.now()}))}catch(e){}
 try{localStorage.setItem('shg_base390',JSON.stringify({build:newBuild,tag:tag||''}))}catch(e){}
 var st={at:Date.now(),build:newBuild,meId:(typeof me!=='undefined'&&me)?me.id:null,
@@ -14955,7 +14957,7 @@ window.musicPanel=function(){
  '<span style="width:34px"></span></div>'+
  '<div class="m387search"><span>⌕</span><input id="m387Q" type="text" placeholder="Search music" oninput="musicSearch387(this.value)"></div>'+
  '<div class="m387count"><span id="m387Count">0 songs</span>'+
- '<label class="m387add">＋ Add Music from Phone<input type="file" accept="audio/*,.mp3,.m4a,.aac,.ogg,.wav,.flac" multiple onchange="addMusicFiles(this)"></label></div>'+
+ '</div>'+
  '<div class="m387list" id="m387List"></div>'+
  '<div class="m387extra" id="m387Extra"><span>🔊</span><input type="range" min="0" max="100" value="100" oninput="setMusicVolume(this.value)">'+
  '<button onclick="prevMusic()">⏮ Prev</button><button onclick="nextMusic()">Next ⏭</button>'+
@@ -14965,12 +14967,12 @@ window.musicPanel=function(){
  '<input class="m387seek" id="m387Seek" type="range" min="0" max="1000" value="0" oninput="seekMusic(this.value)">'+
  '<div class="m387times"><span id="m387Cur">00:00</span><span id="m387Dur">00:00</span></div></div>'+
  '<button class="m387ctl" onclick="document.getElementById(\'m387Extra\').classList.toggle(\'open\')" aria-label="Music controls">🎚</button></div>';
- document.body.appendChild(d);sig387='';render387(true)};
+ document.body.appendChild(d);sig387='';render387(true);if(window.__sh395Scan)window.__sh395Scan()};
 window.closeMusic387=function(){var d=document.getElementById('sh387Music');if(d)d.remove()};
 window.musicTab387=function(t){tab387=t;render387(true)};
 window.musicSearch387=function(v){q387=String(v||'').toLowerCase();render387(true)};
 window.musicBarPlay387=function(){
- if(!musicQueue.length){if(typeof toast==='function')toast('🎵 First add songs from your phone');return}
+ if(!musicQueue.length){if(typeof toast==='function')toast('🎵 No songs found on this phone');return}
  if(musicIndex<0){var first=tab387==='list'?musicQueue.findIndex(function(x){return x.played}):0;
   playMusic(first<0?0:first);return}
  toggleMusic()};
@@ -15017,7 +15019,7 @@ function render387(force){
  if(!rows.length){
   list.innerHTML='<div class="m387empty"><span class="big">🎵</span>'+
    (tab387==='local'
-    ?'No songs yet.<br>Tap <b>＋ Add Music from Phone</b> and select your phone songs — all of them will show here and stay saved.'
+    ?(window.__sh395Empty?window.__sh395Empty():'No songs yet.')
     :'Play List is empty.<br>Play any song from Local — it will be added here automatically.')+
    '</div>';return}
  list.innerHTML=rows.map(function(r){
@@ -15031,7 +15033,7 @@ function render387(force){
    '<button class="m387x" onclick="musicRemove387(event,'+r.i+')" aria-label="Remove">✕</button></div>'
  }).join('')}
 /* audio event-e bottom bar/list update */
-window.updateMusicUi=function(){render387(false)};
+window.updateMusicUi=function(){render387(false)};window.__render387=render387;
 restore387();
 }catch(e){}})();
 </script>
@@ -15649,6 +15651,133 @@ window.__sh393State=function(){var out={music:musicOn393(),peers:{}};
   out.peers[pid]={bitrate:st.applied,jitterTarget:st.jitterTarget,
    loss:st.lastLoss,jitterMs:st.lastJit,rttMs:st.lastRtt}});
  return out};
+}catch(e){}})();
+</script>
+
+<style id="sh395css">
+#sh387Music .m387x,#sh387Music .m387back,#sh387Music .m387tab,#sh387Music .m387play,#sh387Music .m387ctl{width:auto!important;flex:0 0 auto}
+#sh387Music .m387meta{flex:1 1 auto;min-width:0}
+#sh387Music .m387name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sh387Music .m387allow{margin-top:14px;border:0;border-radius:22px;padding:11px 26px;background:#00bfa5;color:#fff;font-size:15px;font-weight:700;cursor:pointer;width:auto!important}
+</style>
+<script id="sh395">
+/* Board395: phone-er sob gan automatically Local-e show hobe, Add button nai.
+   APK native MediaStore scan (SHNative.listPhoneMusic) — prothombar Music
+   khulle system permission chaibe, Allow dile sob gan nije nije asbe,
+   notun kore add kora lagbe na. Play korle Play List-e add (localStorage-e
+   mone thakbe). Browser-e phone scan somvob na — app khulte bolbe.
+   Board396: Entering room loop bondho (duplicate enter guard) +
+   minimize/Home-e seat+voice dhore rakha guard. Voice code-e hat nai. */
+(function(){try{
+var state395='idle'; /* idle|scanning|noperm|web|done|empty */
+function native395(){return (window.SHNative&&typeof SHNative.listPhoneMusic==='function')?SHNative:null}
+function playedMap395(){try{return JSON.parse(localStorage.getItem('sh_music_played395')||'{}')}catch(e){return{}}}
+function savePlayed395(m){try{localStorage.setItem('sh_music_played395',JSON.stringify(m))}catch(e){}}
+window.__sh395Empty=function(){
+ if(state395==='noperm')return 'Phone-er gan dekhate permission lagbe.<br><button class="m387allow" onclick="requestMusic395()">Allow</button>';
+ if(state395==='scanning')return 'Phone-er gan khujchi…';
+ if(state395==='web')return 'Phone-er sob gan SH-Group app-e automatically show hobe.<br>App ta install kore Music khulo.';
+ return 'No songs found on this phone.'};
+window.requestMusic395=function(){var n=native395();
+ if(n&&typeof n.requestMusicPermission==='function'){state395='scanning';try{n.requestMusicPermission()}catch(e){}}
+ if(window.__render387)window.__render387(true)};
+window.__sh395MusicPerm=function(granted){
+ if(granted){scan395()}else{state395='noperm';if(window.__render387)window.__render387(true)}};
+function scan395(){
+ var n=native395();
+ if(!n){state395='web';if(window.__render387)window.__render387(true);return}
+ var has=false;try{has=!!n.hasMusicPermission()}catch(e){}
+ if(!has){state395='noperm';
+  if(window.__render387)window.__render387(true);
+  try{n.requestMusicPermission()}catch(e){}
+  return}
+ state395='scanning';
+ setTimeout(function(){
+  var list=[];try{list=JSON.parse(n.listPhoneMusic()||'[]')}catch(e){list=[]}
+  var pm=playedMap395(),added=0;
+  list.forEach(function(x){
+   if(!x||!x.uri)return;
+   var id='native:'+x.id;
+   var ex=null;
+   for(var i=0;i<musicQueue.length;i++){if(musicQueue[i].id===id){ex=musicQueue[i];break}}
+   if(ex){ex.nativeUri=x.uri;return}
+   /* age add kora eki gan (name+size) thakle duplicate na, played transfer */
+   for(var j=0;j<musicQueue.length;j++){var q=musicQueue[j];
+    if(!q.nativeUri&&q.size&&x.size&&q.size===x.size&&
+       String(q.name).toLowerCase()===String(x.title||'').toLowerCase()){
+     if(q.played&&!pm[id]){pm[id]={played:true,lastPlayed:q.lastPlayed||0}}
+     musicQueue.splice(j,1);if(j<musicIndex)musicIndex--;break}}
+   var rec=pm[id]||{};
+   musicQueue.push({id:id,name:x.title||'Song',artist:x.artist||'',
+    size:x.size||0,duration:x.duration||0,nativeUri:x.uri,url:'',
+    played:!!rec.played,lastPlayed:rec.lastPlayed||0});
+   added++});
+  savePlayed395(pm);
+  state395=musicQueue.length?'done':'empty';
+  if(window.__render387)window.__render387(true);
+ },30)}
+window.__sh395Scan=scan395;
+/* native gan play: file-ta bridge diye ene blob baniye play (broadcast ager tai) */
+function loadNative395(item){
+ var n=native395();if(!n||!item||!item.nativeUri)return false;
+ try{
+  var b64=n.readPhoneMusicBase64(item.nativeUri);
+  if(!b64)return false;
+  var bin=atob(b64),bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  var ext=String(item.name||'').toLowerCase();
+  var type=/\.m4a$/.test(ext)?'audio/mp4':/\.aac$/.test(ext)?'audio/aac':
+   /\.ogg$/.test(ext)?'audio/ogg':/\.wav$/.test(ext)?'audio/wav':
+   /\.flac$/.test(ext)?'audio/flac':'audio/mpeg';
+  item.blob=new Blob([bytes],{type:type});
+  item.url=URL.createObjectURL(item.blob);
+  return true;
+ }catch(e){return false}}
+if(typeof window.playMusic==='function'&&!window.playMusic.__sh395){
+ var _play395=window.playMusic;
+ window.playMusic=function(i){
+  try{
+   if(musicQueue.length){
+    var idx=((i%musicQueue.length)+musicQueue.length)%musicQueue.length;
+    var it=musicQueue[idx];
+    if(it&&it.nativeUri&&!it.url){
+     if(typeof toast==='function')toast('🎵 Loading song…');
+     if(!loadNative395(it)){toast('🎵 Song file paowa gelo na');return}
+    }
+    if(it&&it.nativeUri){var pm=playedMap395();
+     pm[it.id]={played:true,lastPlayed:Date.now()};savePlayed395(pm);
+     it.played=true;it.lastPlayed=Date.now()}
+   }
+  }catch(e){}
+  return _play395.apply(this,arguments)};
+ window.playMusic.__sh395=1}
+/* Board396: duplicate Entering room loop guard */
+if(typeof window.enterRoom==='function'&&!window.enterRoom.__sh396){
+ var _enter396=window.enterRoom,lastId396='',lastAt396=0;
+ window.enterRoom=function(id){
+  var now=Date.now();
+  try{
+   if(typeof room!=='undefined'&&room&&String(room.id)===String(id)&&!roomMinimized)return;
+   if(String(id)===lastId396&&now-lastAt396<4000)return;
+  }catch(e){}
+  lastId396=String(id);lastAt396=now;
+  return _enter396.apply(this,arguments)};
+ window.enterRoom.__sh396=1}
+/* Board396: minimize/Home-e seat+voice stay guard */
+document.addEventListener('visibilitychange',function(){
+ try{
+  if(typeof room==='undefined'||!room||typeof me==='undefined'||!me)return;
+  if(document.hidden){
+   if(window.SHNative&&SHNative.setVoiceActive)SHNative.setVoiceActive(true);
+   if(typeof seatHeartbeat==='function')seatHeartbeat();
+   if(typeof sendRoomPresence==='function')sendRoomPresence();
+  }else{
+   if(typeof seatHeartbeat==='function'){try{lastSeatBeat=0}catch(e){}seatHeartbeat()}
+   if(!mySeat&&typeof wantSeatNo!=='undefined'&&wantSeatNo!=null&&
+      typeof refreshSeats==='function')refreshSeats();
+   if(typeof playAllRemote==='function')playAllRemote();
+  }
+ }catch(e){}});
 }catch(e){}})();
 </script>
 </body></html>
