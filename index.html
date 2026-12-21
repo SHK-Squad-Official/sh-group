@@ -10845,7 +10845,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-rocket-big-fire-top-exp-378';
+const SH_BUILD='2026-12-21-rocket-wide-shake-live-fire-379';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -14217,6 +14217,74 @@ html.sh-lite .r378FireWall i,html.sh-ulite .r378FireWall i,html.sh363lite .r378F
   return r;
  };
  showRocketLaunch.__sh378=1;
+}catch(e){}})();
+</script>
+
+<style id="sh379css">
+/* Board379: rocket chepta/wider + norachora shake, agun live animation.
+   Karon: ager transform !important hover animation mere dichchilo, lite mode-e
+   fire wall animation off chilo — tai screenshot-e sob static lagto.
+   Ekhon translate property + img transform diye shake, lite-eo agun norbe. */
+.rocketOverlay .r343Ship,.rocketOverlay .rocketShipWrap,.rocketOverlay.hasTop1 .rocketShipWrap{width:min(94vw,440px)!important;top:62%!important;animation:r379Bob 1.15s ease-in-out infinite!important;will-change:translate}
+.rocketOverlay .r343Ship.fly{animation:r379Fly 1.15s cubic-bezier(.3,.7,.4,1) forwards!important}
+@keyframes r379Bob{0%,100%{translate:0 0}18%{translate:-5px -7px}36%{translate:5px -13px}54%{translate:-4px -16px}72%{translate:4px -9px}88%{translate:-2px -4px}}
+@keyframes r379Fly{to{translate:0 -118vh}}
+.rocketOverlay .r343Ship img,.rocketOverlay .rocketShipWrap img,.rocketOverlay img.r347Rocket,.rocketOverlay .rocketLaunchFighter{width:min(92vw,430px)!important;max-width:min(92vw,430px)!important;height:min(45vh,370px)!important;object-fit:fill!important;animation:r379Shake .42s ease-in-out infinite!important;transform-origin:50% 62%!important;will-change:transform}
+@keyframes r379Shake{0%,100%{transform:translateX(0) rotate(0deg) scale(1,1)}20%{transform:translateX(-3px) rotate(-1.3deg) scale(1.012,.992)}45%{transform:translateX(3px) rotate(1.2deg) scale(.995,1.01)}70%{transform:translateX(-2px) rotate(-.8deg) scale(1.008,.996)}}
+.rocketOverlay .r343Ship.fly img{animation:r379Shake .18s ease-in-out infinite!important}
+/* Agun: lite/ulite/smooth sob mode-e live norbe */
+.r378FireWall i,html.sh-lite .r378FireWall i,html.sh-ulite .r378FireWall i,html.sh363lite .r378FireWall i,html.sh-smooth .r378FireWall i{animation:r379Flame .55s ease-in-out infinite alternate!important;opacity:.94!important;will-change:transform}
+@keyframes r379Flame{0%{transform:scaleY(.68) scaleX(.9) rotate(-5deg) skewX(-4deg)}45%{transform:scaleY(1.12) scaleX(1.1) rotate(3deg) skewX(3deg)}100%{transform:scaleY(1.38) scaleX(.96) rotate(-2deg) skewX(-2deg)}}
+.rocketOverlay .r343Flames i{animation:r379Flame .3s ease-in-out infinite alternate!important}
+.rocketOverlay .r348Flame{animation:r379Flame .38s ease-in-out infinite alternate!important}
+.rocketOverlay .r347FireGlow{animation:r379Glow .8s ease-in-out infinite alternate!important}
+@keyframes r379Glow{from{opacity:.65;transform:scaleX(.94)}to{opacity:1;transform:scaleX(1.08)}}
+/* Charipash agun: duipash flame + upor theke niche ember/fire streak */
+.r379Around{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.r379Around .side{position:absolute;width:44px;border-radius:50% 50% 46% 54%/72% 72% 28% 28%;background:radial-gradient(ellipse at 50% 78%,#fff8c9 0 12%,#ffd54f 28%,#ff7a00 58%,#e5390088 78%,transparent 82%);filter:blur(2px) drop-shadow(0 0 18px #ff6a00);transform-origin:50% 100%;animation:r379Flame .5s ease-in-out infinite alternate;opacity:.9}
+.r379Around .ember{position:absolute;top:-14vh;width:7px;height:64px;border-radius:99px;background:linear-gradient(180deg,transparent,#ffcc80 35%,#ff6d00 75%,#fff3e0);filter:blur(1px) drop-shadow(0 0 10px #ff6a00);animation:r379Fall linear infinite;opacity:.95}
+@keyframes r379Fall{0%{transform:translateY(0) translateX(0) rotate(8deg);opacity:0}8%{opacity:1}88%{opacity:1}100%{transform:translateY(128vh) translateX(-34px) rotate(8deg);opacity:0}}
+@media(max-height:700px){.rocketOverlay .r343Ship img,.rocketOverlay .rocketShipWrap img,.rocketOverlay img.r347Rocket,.rocketOverlay .rocketLaunchFighter{width:min(88vw,380px)!important;max-width:min(88vw,380px)!important;height:min(40vh,320px)!important}}
+</style>
+<script id="sh379">
+/* Board379: charipash live agun (side flame + upor->niche ember). Voice-e haat nai. */
+(function(){try{
+ if(typeof showRocketLaunch!=='function'||showRocketLaunch.__sh379)return;
+ var old379=showRocketLaunch;
+ showRocketLaunch=function(x){
+  var r=old379.apply(this,arguments);
+  try{
+   var d=document.querySelector('.rocketOverlay.r343')||document.querySelector('.rocketOverlay');
+   if(d&&!d.querySelector('.r379Around')){
+    var wrap=document.createElement('div');wrap.className='r379Around';
+    var lite=/sh-lite|sh-ulite|sh363lite/.test(document.documentElement.className);
+    var ns=lite?7:11, ne=lite?14:26, i, f;
+    for(i=0;i<ns;i++){
+     f=document.createElement('i');f.className='side';
+     f.style.left='-14px';f.style.bottom=((i/(ns-1))*78-6)+'%';
+     f.style.height=(110+((i*53)%170))+'px';
+     f.style.animationDelay=((i%7)*0.07)+'s';f.style.animationDuration=(0.42+(i%4)*0.09)+'s';
+     wrap.appendChild(f);
+     f=document.createElement('i');f.className='side';
+     f.style.right='-14px';f.style.bottom=((i/(ns-1))*78-2)+'%';
+     f.style.height=(100+(((i+3)*61)%180))+'px';
+     f.style.animationDelay=(((i+2)%7)*0.07)+'s';f.style.animationDuration=(0.45+(i%5)*0.08)+'s';
+     wrap.appendChild(f);
+    }
+    for(i=0;i<ne;i++){
+     f=document.createElement('i');f.className='ember';
+     f.style.left=((i*37)%100)+'%';
+     f.style.height=(44+((i*29)%70))+'px';
+     f.style.animationDelay=((i%13)*0.14)+'s';
+     f.style.animationDuration=(1.15+(i%6)*0.22)+'s';
+     wrap.appendChild(f);
+    }
+    d.insertBefore(wrap,d.firstChild);
+   }
+  }catch(e){}
+  return r;
+ };
+ showRocketLaunch.__sh379=1;
 }catch(e){}})();
 </script>
 </body></html>
