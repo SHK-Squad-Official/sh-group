@@ -10932,7 +10932,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-chat-row-avatar-badge-unread-419';
+const SH_BUILD='2026-12-22-grid-icon-label-desc-420';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -16155,6 +16155,29 @@ function decorate419(){
 }
 decorate419();
 new MutationObserver(function(){decorate419()}).observe(document.body,{childList:true,subtree:true});
+}catch(e){}})();
+</script>
+
+
+<style id="sh420css">
+/* Board420 grid icon label desc */
+.gridMenu .gmGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 8px}
+.gridMenu .gmItem{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;cursor:pointer;min-height:96px}
+.gridMenu .gmIcon{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 5px 14px rgba(16,42,67,.18)}
+.gridMenu .gmItem small{font-size:12px;font-weight:800;color:#20242b;line-height:1.15}
+.gridMenu .gmDesc{font-size:10px;color:#87868a;line-height:1.15}
+body.sh-lite .gridMenu .gmIcon{box-shadow:none}
+</style>
+<script id="sh420">
+/*Board420 grid icon label desc. Voice code-e hat nai.*/
+(function(){try{
+var desc420={'GreedyBaby':'Fruit win','Lucky777':'Slot spin','CrazyFruit':'Fruit luck','Crash Rocket':'Fly & cash','Lucky Bag':'Coin bag','PK':'Gift battle','Video/Music':'Play song','Ludo':'Board game','Music':'Room song','Store':'Frame & theme','Effect':'Entry effect','My Items':'Your items','Clean Chat':'Clear chat'};
+var _gm420=gmItem;
+gmItem=function(icon,label,action,bg){
+ var html=_gm420(icon,label,action,bg);
+ var d=desc420[label];if(!d)return html;
+ return html.replace('</small></div>','</small><span class="gmDesc">'+d+'</span></div>');
+};
 }catch(e){}})();
 </script>
 
