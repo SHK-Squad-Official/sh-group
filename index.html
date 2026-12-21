@@ -10932,7 +10932,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-single-banner-86-412';
+const SH_BUILD='2026-12-22-family-row-join-413';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -15961,5 +15961,12 @@ new MutationObserver(function(){scan408()}).observe(document.body,{childList:tru
 #homeEventBanner{height:86px!important;min-height:86px!important;max-height:86px!important;overflow:hidden;border-radius:14px;margin:8px 6px}
 #homeEventBanner>*{height:86px!important;min-height:86px!important;max-height:86px!important}
 #homeEventBanner .hebSlide{height:86px!important;min-height:86px!important;max-height:86px!important;padding:10px 14px 18px!important}
+</style>
+
+<style id="sh413css">
+/* Board413 family/group row join */
+.famListRow{display:flex!important;align-items:center;gap:10px;padding:12px 14px;background:#fff;border:1px solid #eceef2;border-radius:16px;margin:8px 0}
+.famJoinBtn{flex:0 0 auto;width:auto!important;min-width:76px;min-height:34px;margin:0 0 0 auto!important;padding:6px 16px;border:0;border-radius:99px;background:linear-gradient(90deg,#0aa6a6,#2563eb);color:#fff;font-weight:1000;cursor:pointer}
+.famJoinBtn.joined{background:#e8f7ee;color:#15803d}
 </style>
 </body></html>
