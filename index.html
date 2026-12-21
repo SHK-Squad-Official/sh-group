@@ -10902,7 +10902,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-country-select-400';
+const SH_BUILD='2026-12-22-seat-own-choice-no-pullback-401';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -15143,7 +15143,7 @@ function guard392(){
  try{
   if(typeof room==='undefined'||!room||typeof me==='undefined'||!me)return;
   if(mySeat){
-   wantSeatNo=Number(mySeat.seat_no);
+   if(!(typeof seatMoveBusy!=='undefined'&&seatMoveBusy))wantSeatNo=Number(mySeat.seat_no);
    try{seatHeartbeat()}catch(e){}
    try{if(typeof sendRoomPresence==='function')sendRoomPresence()}catch(e){}
    if(document.hidden||roomMinimized){
@@ -15780,6 +15780,100 @@ setInterval(async function(){
     seatMoveBusy=true;
     try{var ok=await sitOnSeat(0,keepMuted);if(ok){wantSeatNo=0;syncPeers();refreshSeats()}}finally{seatMoveBusy=false}
   }catch(e){}
+},1500);
+}catch(e){}})();
+</script>
+
+<script id="sh401">/*Board401 seat nijer iccha moto: manual tap kora seat theke auto ager/Host seat-e pull-back bondho.
+Karon: autoSeat reseat-e wantSeatNo local list-e occupied dekhlei owner-ke Host(0) ba first-free seat-e bosiye dito;
+guard392/heartbeat purano mySeat diye wantSeatNo overwrite korto; duplicate mine row refresh-e purano seat firiye anto;
+owner Host interval manual choice-er poreo Host-e tante parto. Ekhon manual choice-i final: reseat shudhu oi seat-e,
+onno seat-e auto bosabe na, duplicate mine row-e chosen seat-er row-i thakbe. Voice code-e hat nai.*/
+(function(){try{
+var chosen401=null,chosenRoom401=null,chosenAt401=0,fixTry401=0,lastFix401=0,inAuto401=false;
+function roomOk401(){return !!(typeof room!=='undefined'&&room&&typeof me!=='undefined'&&me&&chosen401!==null&&String(chosenRoom401)===String(room.id))}
+function occupiedByOther401(no){try{return (seats||[]).some(function(x){return Number(x.seat_no)===Number(no)&&String(x.profile_id)!==String(me.id)})}catch(e){return false}}
+function record401(no){chosen401=Number(no);chosenRoom401=room?room.id:null;chosenAt401=Date.now();fixTry401=0;try{wantSeatNo=Number(no)}catch(e){}}
+/* tapSeat: khali seat tap = nijer choice, sathe sathe record (sheet/invite shoho tapSeat diyei jay) */
+var _tap401=tapSeat;
+tapSeat=async function(no){no=Number(no);
+ try{if(room&&me&&!(mySeat&&Number(mySeat.seat_no)===no)&&!occupiedByOther401(no)&&!(no===0&&!isOwner()))record401(no)}catch(e){}
+ return _tap401(no)};
+/* sitOnSeat: manual choice thakle onno seat-e auto bosano (Host pull / first-free) block; invite accept = notun choice */
+var _sit401=sitOnSeat;
+sitOnSeat=async function(no,keepMuted){no=Number(no);
+ try{
+  if(roomOk401()&&no===0&&chosen401!==0&&!inAuto401){
+   /* host397 Host seat-e tante chaile block — user-er choice-i thakbe (invite accept no>0, seta notun choice) */
+   return false;
+  }
+  if(!inAuto401&&room&&me&&!(mySeat&&Number(mySeat.seat_no)===no)&&!occupiedByOther401(no))record401(no);
+ }catch(e){}
+ return _sit401(no,keepMuted)};
+/* autoSeat: reseat shudhu want/chosen seat-e; occupied hole opekkha, onno seat-e kokhono na.
+   Shudhu prothom entry (choice nai, want auto) te ager moto Host/first-free. */
+autoSeat=async function(reseat){
+ if(!room||!me||mySeat||seatMoveBusy)return false;
+ var now=Date.now();if(now-lastAutoSeat<300)return false;lastAutoSeat=now;
+ var total=seatTotal(),locked=(extra.lockedSeats&&extra.lockedSeats[room.id])||[];
+ var target=null;
+ if(roomOk401())target=chosen401;
+ else if(wantSeatNo!==null&&wantSeatNo!=='auto')target=Number(wantSeatNo);
+ if(target!==null){
+  if(target===0&&!isOwner())return false;
+  var mineRow=(seats||[]).find(function(x){return Number(x.seat_no)===target&&String(x.profile_id)===String(me.id)});
+  if(mineRow){mySeat=mineRow;wantSeatNo=target;try{renderSeats()}catch(e){}return true}
+  if(occupiedByOther401(target)||locked.includes(target))return false; /* oi seat-i lagbe, onno seat-e bosabe na */
+ }else{
+  if(isOwner()&&!occupiedByOther401(0)&&!(seats||[]).some(function(x){return Number(x.seat_no)===0}))target=0;
+  else for(var i=1;i<=total;i++){if(!(seats||[]).some(function(x){return Number(x.seat_no)===i})&&!locked.includes(i)){target=i;break}}
+  if(target===null){try{setVoiceNote()}catch(e){}return false}
+ }
+ seatMoveBusy=true;inAuto401=true;
+ try{wantSeatNo=target;try{ensureAudioCtx()}catch(e){}try{updateVoiceButtons()}catch(e){}
+  var micPromise=null;try{micPromise=startMic()}catch(e){}
+  var ok=await _sit401(target,!!muted);
+  if(!ok){try{await refreshSeats()}catch(e){}return false}
+  wantSeatNo=target;
+  try{newVoiceSession()}catch(e){}try{syncPeers()}catch(e){}try{pollSignals()}catch(e){}try{refreshSeats()}catch(e){}
+  if(micPromise&&micPromise.then)micPromise.then(function(){try{syncPeers()}catch(e){}});
+  return true;
+ }finally{inAuto401=false;seatMoveBusy=false}
+};
+/* freshSeats: duplicate mine row thakle chosen seat-er row-i thakbe, purano seat firbe na */
+var _fresh401=freshSeats;
+freshSeats=function(rows){
+ try{
+  if(me&&Array.isArray(rows)){
+   var mine=rows.filter(function(x){return String(x.profile_id)===String(me.id)});
+   if(mine.length>1){
+    var keep=null;
+    if(roomOk401())keep=mine.find(function(x){return Number(x.seat_no)===chosen401})||null;
+    if(!keep)keep=mine.slice().sort(function(a,b){return Date.parse(b.updated_at||0)-Date.parse(a.updated_at||0)})[0];
+    rows=rows.filter(function(x){return String(x.profile_id)!==String(me.id)||String(x.id)===String(keep.id)});
+    if(db)mine.forEach(function(x){if(String(x.id)!==String(keep.id)){try{db.from('seats').delete().eq('id',x.id).then(function(){},function(){})}catch(e){}}});
+   }
+  }
+ }catch(e){}
+ return _fresh401(rows)};
+/* leave seat/room: choice clear, pore auto reseat tanbe na */
+var _leaveSeat401=leaveSeat;
+leaveSeat=async function(){chosen401=null;chosenRoom401=null;return _leaveSeat401()};
+if(typeof leaveRoom==='function'){var _leaveRoom401=leaveRoom;leaveRoom=async function(silent){chosen401=null;chosenRoom401=null;return _leaveRoom401(silent)}}
+/* correction: kono karone purano seat-e fire gele chosen seat-ei firiye ana (max 3 bar, taken hole na) */
+setInterval(async function(){
+ try{
+  if(!roomOk401()||seatMoveBusy)return;
+  if(wantSeatNo!==chosen401)wantSeatNo=chosen401;
+  if(!mySeat||Number(mySeat.seat_no)===chosen401)return;
+  if(Date.now()-chosenAt401<1200)return;
+  if(occupiedByOther401(chosen401))return;
+  if(fixTry401>=3||Date.now()-lastFix401<4000)return;
+  fixTry401++;lastFix401=Date.now();
+  seatMoveBusy=true;inAuto401=true;
+  try{var ok=await _sit401(chosen401,!!muted);if(ok){wantSeatNo=chosen401;try{syncPeers()}catch(e){}try{refreshSeats()}catch(e){}}}
+  finally{inAuto401=false;seatMoveBusy=false}
+ }catch(e){}
 },1500);
 }catch(e){}})();
 </script>
