@@ -6808,7 +6808,7 @@ body+=`<div class="cupRow" onclick="seatProfileById(${Number(me.id)})">
 <div class="cupWho"><div class="cupWhoName">${svipName(mnm,me.id)}</div>
 <div class="cupMedals">${cupMedalsHtml(me.id)}</div></div>
 <div class="cupAmt"><span class="cupGoldCoin">$</span>0</div></div>`}}
-openModal(`<div class="cupPop"><div class="cupHead">Contribution<button class="cupX" onclick="closeModal()" title="Close" aria-label="Close">✕</button></div><div class="cupTabs">${tabs}</div><div class="cupBody">${body}</div></div>`);
+openModal(`<div class="cupPop"><div class="cupHead">Contribution<button class="cupX" onclick="closeModal()" title="Close" aria-label="Close">✕</button></div><div class="cupTabs">${tabs}</div><div class="cupBody">${body}<button class="famClaimBtn" style="margin:12px 0 4px" onclick="openRoomSupport(0)">❤️ Room Support Weekly Reward ›</button></div></div>`);
 const sheet=document.getElementById('sheet');if(sheet)sheet.dataset.contrib=tab}
 const ROCKET_TIERS=[3000000,6000000,15000000,30000000,40000000,60000000];
 const ROCKET_COLORS=[['#ff1744','#ff8a80','#fff'],['#ff2e9e','#c77dff','#ffe082'],['#7b2ff7','#e040fb','#ffd600'],['#ffb300','#ff7a00','#fff59d'],['#1267e8','#35b6ff','#ffd600'],['#00c853','#69f0ae','#ffd600']];
@@ -9196,7 +9196,7 @@ function rankPodiumHtml(list){const pod=(r,i)=>{if(!r)return `<div class="rankPo
 const pp=profiles[r.id];const nm=(pp&&pp.name)||r.name||('ID '+(100000+Number(r.id)));
 return `<div class="rankPod p${i+1}" onclick="openUserProfile(${r.id})">${i===0?'<div style="font-size:22px">👑</div>':''}${avatarHtml(nm,avatarOf(r.id,pp),i===0?72:58)}<div class="rpName">${svipName(nm,r.id)}</div><div class="rpCoin">🎮 🪙 ${fmt(r.coins)}</div><div class="rpBase">TOP ${i+1}</div></div>`};
 return `<div class="rankPodium">${pod(list[1],1)}${pod(list[0],0)}${pod(list[2],2)}</div>`}
-function rankingTabs(tab){return `<div class="tabs">${[['gift','🎮 Coin Play'],['room','🏠 Room'],['family','👨‍👩‍👧 Family'],['friend','💞 CP']].map(t=>`<button class="${tab===t[0]?'on':''}" onclick="openRanking('${t[0]}')">${t[1]}</button>`).join('')}</div>`}
+function rankingTabs(tab){return `<div class="tabs">${[['gift','🎮 Coin Play'],['room','🏠 Room'],['support','❤️ Support'],['family','👨‍👩‍👧 Family'],['friend','💞 CP']].map(t=>`<button class="${tab===t[0]?'on':''}" onclick="openRanking('${t[0]}')">${t[1]}</button>`).join('')}</div>`}
 async function openRoomRanking(){openModal(`<h3>🏆 Ranking</h3>${rankingTabs('room')}<p class="muted">Loading room ranking…</p>`);
 const roomsMap={};(allRooms||[]).forEach(r=>roomsMap[String(r.id)]=r);
 if(ownRoom)roomsMap[String(ownRoom.id)]=ownRoom;
@@ -9212,6 +9212,7 @@ openModal(`<h3>🏆 Ranking</h3>${rankingTabs('room')}
 <div class="event">🏠 Room Level Ranking<br><b>Highest Room Lv.113 · gift, coin play and rockets level a room up</b></div>
 ${rows||'<p class="muted">No rooms yet.</p>'}`)}
 async function openRanking(tab='gift'){if(tab==='room')return openRoomRanking();
+if(tab==='support')return openRoomSupport();
 if(tab==='family')return openFamilyRanking();
 if(tab==='friend')return openCP();
 openModal(`<h3>🏆 Ranking</h3>${rankingTabs('gift')}<p class="muted">Loading coin-play ranking…</p>`);
@@ -9578,6 +9579,123 @@ if(!pend||!me||Number(pend.coins)<=0)return false;
 extra.famPlayPending=null;saveExtra();
 await publishFamilyEvent({type:'play',famId:pend.famId,sid:pend.sid,userId:me.id,userName:me.name,coins:Math.floor(Number(pend.coins)||0),game:pend.game||'Game',week:pend.week||famWeekKey(),at:pend.at||Date.now()});
 return true}
+
+/* ===== Board 376: Room Support weekly reward (coin play + gift) ===== */
+const RS_TIERS=[[1000000,15000],[10000000,150000],[50000000,750000],[200000000,3000000],[1000000000,15000000]];
+let rsCache={at:0,week:'',data:null},rsClaiming=false;
+function rsWeekStart(offsetWeeks){const now=new Date(Date.now()+6*3600000);const d=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()));
+const dow=(d.getUTCDay()+6)%7;d.setUTCDate(d.getUTCDate()-dow-(offsetWeeks||0)*7);
+return d.getTime()-6*3600000}
+function rsWeekKey(offsetWeeks){const t=new Date(rsWeekStart(offsetWeeks)+6*3600000);
+return t.getUTCFullYear()+'-'+String(t.getUTCMonth()+1).padStart(2,'0')+'-'+String(t.getUTCDate()).padStart(2,'0')}
+async function rsFetchRows(name,fromAt,toAt,cap){const out=[];let beforeId=null;
+while(out.length<cap){let q=db.from('messages').select('id,room_id,profile_id,text').eq('name',name);
+if(beforeId!=null)q=q.lt('id',beforeId);
+const res=await q.order('id',{ascending:false}).limit(200);
+const rows=(res&&res.data)||[];if(!rows.length)break;
+let stop=false;
+for(const m of rows){beforeId=m.id;let ev=null;try{ev=JSON.parse(m.text)}catch(e){}
+if(!ev)continue;const at=Number(ev.at||0);
+if(at&&at<fromAt){stop=true;continue}
+if(at&&at>=toAt)continue;
+out.push({m,ev})}
+if(stop||rows.length<200)break}
+return out}
+async function rsLoad(offsetWeeks,force){const wk=rsWeekKey(offsetWeeks);
+if(!force&&rsCache.data&&rsCache.week===wk&&Date.now()-rsCache.at<60000)return rsCache.data;
+const fromAt=rsWeekStart(offsetWeeks),toAt=fromAt+7*86400000;
+const [plays,gifts,claims]=await Promise.all([
+rsFetchRows('__SH_PLAY__',fromAt,toAt,3000),
+rsFetchRows('__SH_GIFT__',fromAt,toAt,600),
+rsFetchRows('__SH_ROOMSUPPORT__',fromAt-7*86400000,toAt+7*86400000,600)]);
+const rooms={},users={},roomUsers={},claimed={};
+const add=(roomId,userId,userName,coins,kind)=>{coins=Math.max(0,Math.floor(Number(coins)||0));
+if(!coins||roomId==null||userId==null)return;
+const rk=String(roomId),uk=String(userId);
+if(!rooms[rk])rooms[rk]={roomId:roomId,total:0,play:0,gift:0};
+rooms[rk].total+=coins;rooms[rk][kind]+=coins;
+if(!users[uk])users[uk]={id:userId,name:userName||'',total:0,play:0,gift:0};
+users[uk].total+=coins;users[uk][kind]+=coins;if(userName)users[uk].name=userName;
+const key=rk+':'+uk;
+if(!roomUsers[key])roomUsers[key]={roomId:roomId,id:userId,name:userName||'',total:0,play:0,gift:0};
+roomUsers[key].total+=coins;roomUsers[key][kind]+=coins;if(userName)roomUsers[key].name=userName};
+const seenPlay=new Set(),seenGift=new Set();
+plays.forEach(({m,ev})=>{if(ev.sid){if(seenPlay.has(ev.sid))return;seenPlay.add(ev.sid)}
+if(String(ev.userId)!==String(m.profile_id))return;
+add(m.room_id,ev.userId,ev.userName,ev.coins,'play')});
+gifts.forEach(({m,ev})=>{if(ev.giftId){if(seenGift.has(ev.giftId))return;seenGift.add(ev.giftId)}
+if(String(ev.senderId)!==String(m.profile_id))return;
+add(ev.roomId!=null?ev.roomId:m.room_id,ev.senderId,ev.sender,ev.total,'gift')});
+claims.forEach(({m,ev})=>{if(ev.type!=='claim'||ev.week!==wk)return;
+if(String(ev.userId)!==String(m.profile_id))return;
+claimed[String(ev.userId)]=(claimed[String(ev.userId)]||0)+Math.max(0,Math.floor(Number(ev.coins)||0))});
+const data={week:wk,fromAt,toAt,rooms,users,roomUsers,claimed};
+rsCache={at:Date.now(),week:wk,data};return data}
+function rsRewardFor(support){let r=0,next=null;
+for(const t of RS_TIERS){if(support>=t[0])r=t[1];else{next=t;break}}
+return {reward:r,next}}
+async function openRoomSupport(offsetWeeks){offsetWeeks=offsetWeeks||0;
+openModal(`<h3>🏆 Ranking</h3>${rankingTabs('support')}<p class="muted">Loading room support…</p>`);
+let data;try{data=await rsLoad(offsetWeeks)}catch(e){data=null}
+if(!data){openModal(`<h3>🏆 Ranking</h3>${rankingTabs('support')}<p class="muted">Network slow — open again.</p>`);return}
+const roomsMap={};(allRooms||[]).forEach(r=>roomsMap[String(r.id)]=r);
+if(ownRoom)roomsMap[String(ownRoom.id)]=ownRoom;
+if(room)roomsMap[String(room.id)]=room;
+const roomList=Object.values(data.rooms).sort((a,b)=>b.total-a.total).slice(0,30);
+const ids=[...new Set(Object.values(data.users).map(u=>Number(u.id)).filter(x=>x>0))];
+if(ids.length&&typeof fetchProfiles==='function')try{await fetchProfiles(ids.slice(0,60))}catch(e){}
+const mySupport=(me&&data.users[String(me.id)])?data.users[String(me.id)].total:0;
+const myClaimed=(me&&data.claimed[String(me.id)])||0;
+const info=rsRewardFor(mySupport);const due=Math.max(0,info.reward-myClaimed);
+const focusRoomId=(room&&room.id)||(ownRoom&&ownRoom.id)||(roomList[0]&&roomList[0].roomId);
+const supporters=Object.values(data.roomUsers).filter(x=>String(x.roomId)===String(focusRoomId))
+.sort((a,b)=>b.total-a.total).slice(0,20);
+const focusRoom=roomsMap[String(focusRoomId)];
+const roomRows=roomList.map((x,i)=>{const r=roomsMap[String(x.roomId)];
+const cv=r?(roomCoverOf(r)||avatarOf(r.owner_id,profiles[r.owner_id])||''):'';
+const open=r&&((roomCounts[r.id]||0)>0||(room&&String(room.id)===String(r.id)));
+return `<div class="listrow" ${r&&open?`onclick="closeModal();enterRoom(${r.id})"`:''}><b>${i===0?'👑':(i+1)+'.'}</b>
+<span class="avatar" style="width:52px;height:52px;border-radius:14px;${cv?`background-image:url(${cv});background-size:cover;background-position:center`:''}">${cv?'':'🎙️'}</span>
+<div class="grow"><b>🇧🇩 ${esc(r?r.name||'SH Room':'Room '+x.roomId)}</b>
+<div class="muted">Room ID: ${r?roomDisplayId(r):x.roomId} · ❤️ Support 🪙 ${fmt(x.total)}<br>🎮 Play 🪙 ${fmt(x.play)} · 🎁 Gift 🪙 ${fmt(x.gift)}</div></div>
+<b>${open?'● LIVE':''}</b></div>`}).join('');
+const supRows=supporters.map((x,i)=>{const p=profiles[x.id];const nm=(p&&p.name)||x.name||'SH User';
+return `<div class="listrow" onclick="seatProfileById(${Number(x.id)})"><b>${i===0?'👑':(i+1)+'.'}</b>
+${avatarHtml(nm,avatarOf(x.id,p),46)}<div class="grow"><b>${svipName(nm,x.id)}</b>
+<div class="muted">ID: ${100000+Number(x.id)} · ❤️ 🪙 ${fmt(x.total)} · 🎮 ${fmt(x.play)} · 🎁 ${fmt(x.gift)}</div></div></div>`}).join('');
+openModal(`<h3>🏆 Ranking</h3>${rankingTabs('support')}
+<div class="tabs"><button class="${offsetWeeks===0?'on':''}" onclick="openRoomSupport(0)">This Week</button>
+<button class="${offsetWeeks===1?'on':''}" onclick="openRoomSupport(1)">Last Week</button></div>
+<div class="event">❤️ Room Support Weekly Reward<br>
+<b>Coin play in a room + gift in a room = room support. Monday–Sunday (Dhaka). Real server total — same for everyone.</b></div>
+<div class="famWeekly" style="margin:10px 0"><b>🎁 My Weekly Support Reward</b>
+<div class="wk">My support this week: ❤️ 🪙 ${fmt(mySupport)} · Already claimed: 🪙 ${fmt(myClaimed)}</div>
+<div class="famTierRow">${RS_TIERS.map(t=>`<div class="famTier ${mySupport>=t[0]?'done':''}">❤️ ${fmt(t[0])}<small>Reward ${fmt(t[1])}</small></div>`).join('')}</div>
+${due>0?`<button class="famClaimBtn" onclick="rsClaim(this,${offsetWeeks})">🎁 Claim Reward · 🪙 ${fmt(due)}</button>`
+:`<button class="famClaimBtn" disabled>${info.next?'Support 🪙 '+fmt(info.next[0]-mySupport)+' more to unlock 🪙 '+fmt(info.next[1]):'All tiers claimed ✓'}</button>`}
+<div class="wk">Higher tier unlock hole abar claim kore baki reward nite parba. New week-e support abar 0 theke shuru.</div></div>
+<h4 style="margin:12px 0 6px">🏠 Room Support Ranking</h4>
+${roomRows||'<p class="muted">No room support yet this week. Play coin games or send gifts in a room.</p>'}
+<h4 style="margin:14px 0 6px">❤️ Top Supporters${focusRoom?' — '+esc(focusRoom.name||''):''}</h4>
+${supRows||'<p class="muted">No supporters yet in this room this week.</p>'}`)}
+async function rsClaim(btn,offsetWeeks){offsetWeeks=offsetWeeks||0;if(rsClaiming||!me||!db)return;rsClaiming=true;
+if(btn){btn.disabled=true;btn.textContent='Claiming…'}
+try{const data=await rsLoad(offsetWeeks,true);
+const mySupport=(data.users[String(me.id)]||{}).total||0;
+const claimed=data.claimed[String(me.id)]||0;
+const due=Math.max(0,rsRewardFor(mySupport).reward-claimed);
+if(due<=0){toast('No reward due now');openRoomSupport(offsetWeeks);return}
+const rid=(room&&room.id)||(ownRoom&&ownRoom.id)||await rechargeRoomId();
+const ev={type:'claim',sid:'RS'+me.id+'-'+Date.now(),userId:me.id,userName:me.name||'',
+coins:due,support:mySupport,week:data.week,at:Date.now()};
+const r=await db.from('messages').insert({room_id:rid,profile_id:me.id,name:'__SH_ROOMSUPPORT__',text:JSON.stringify(ev)});
+if(r&&r.error)throw r.error;
+rsCache.at=0;await earn(due);
+toast('🏆 Room support weekly reward pele 🪙 '+fmt(due));
+openRoomSupport(offsetWeeks)}
+catch(e){toast('Network slow — claim again')}
+finally{rsClaiming=false}}
+
 async function famClaimWeekReward(){const mf=myFamily();if(!mf)return;
 await famFlushPlay();
 const info=famWeekReward(mf);
@@ -10714,7 +10832,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-chat-thumb-music-broadcast-375';
+const SH_BUILD='2026-12-21-room-support-weekly-376';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
