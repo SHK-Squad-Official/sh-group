@@ -5004,18 +5004,20 @@ return `<div class="searchRow" onclick="closeSearchPanel();openUserProfile(${u.i
 function shortAvatar(id,i,cls,label){const nm=(me&&String(id)===String(me.id))?me.name:(roomHosts[id]||(profiles[id]&&profiles[id].name)||'SH');const av=avatarOf(id,profiles[id]);const cols=['linear-gradient(150deg,#ff8a65,#e91e63)','linear-gradient(150deg,#4fc3f7,#2979ff)','linear-gradient(150deg,#ba68c8,#7b2ff7)','linear-gradient(150deg,#81c784,#00a67e)','linear-gradient(150deg,#ffb74d,#ff5722)'];
 return `<span class="sa ${cls||''}" ${av?`style="background-image:url(${av})"`:`style="background:${cols[i%cols.length]}"`}>${av?'':esc(String(nm||'S')[0].toUpperCase())}${label?`<em>${label}</em>`:''}</span>`}
 
-let _hebIdx=0,_hebTimer=null,_hebSig='';
-function hebEvents(){const ann=(typeof announcementItems==='function'?announcementItems():[]).map(a=>({kind:'announcement',id:a.id,title:a.title,sub:'📢 Tap to read announcement',body:a.body,live:true,at:a.at}));const ev=(typeof eventList==='function')?eventList():[];return ann.concat(Array.isArray(ev)&&ev.length?ev:[{title:'SH-Group Event',sub:'Join rooms, send gifts and win!',live:true}]).slice(0,10)}
+let _hebIdx=0,_hebTimer=null,_hebSig='',_hebAnnKey='',_hebSince=0;
+function hebEvents(){const ann=(typeof announcementItems==='function'?announcementItems():[]).map(a=>{const upd=/update|test|voice|room|আপডেট|টেস্ট|রুম|কথা/i.test((a.title||'')+' '+(a.body||''));return{kind:'announcement',id:a.id,title:upd?'আপডেটের কাজ চলছে':a.title,sub:(upd?a.title+' · ':'')+'ট্যাপ করে পুরো মেসেজ পড়ুন',body:a.body,live:true,at:a.at,annTitle:a.title}});const ev=(typeof eventList==='function')?eventList():[];return ann.concat(Array.isArray(ev)&&ev.length?ev:[{title:'SH-Group Event',sub:'Join rooms, send gifts and win!',live:true}]).slice(0,10)}
 function renderHomeEventBanner(){const box=document.getElementById('homeEventBanner');if(!box)return;
 const evs=hebEvents();const sig=JSON.stringify(evs.map(e=>[e.kind||'',e.id||'',e.title,e.sub,e.body||'',e.live]));
+const annKey=evs.filter(e=>e.kind==='announcement').map(e=>e.id+'@'+(e.at||0)).join('|');
+if(annKey&&annKey!==_hebAnnKey){_hebAnnKey=annKey;_hebIdx=0;_hebSince=Date.now()}
 if(sig===_hebSig&&box.innerHTML)return;_hebSig=sig;if(_hebIdx>=evs.length)_hebIdx=0;
 const grads=['linear-gradient(120deg,#7b1e3b,#c2185b 45%,#ff8a00)','linear-gradient(120deg,#4a148c,#7b2ff7 50%,#00b8d9)','linear-gradient(120deg,#00695c,#00a67e 50%,#7ac74f)','linear-gradient(120deg,#8e24aa,#d81b60 55%,#ffb300)','linear-gradient(120deg,#0d47a1,#1565c0 50%,#00acc1)'];
 const arts=['🎁','👑','🧧','🏆','🚀','💎','🎉','⭐'];
-box.innerHTML=`<div class="hebTrack" id="hebTrack">${evs.map((e,i)=>`<div class="hebSlide" style="background:${grads[i%grads.length]}" onclick="openEventDetail(${i})"><span class="hebLive ${e.live?'':'up'}">${e.kind==='announcement'?'📢 ANNOUNCEMENT':(e.live?'● LIVE':'Upcoming')}</span><h3>${esc(e.title||'Event')}</h3><p>${esc(e.sub||'')}</p><span class="hebArt">${e.kind==='announcement'?'📢':arts[i%arts.length]}</span></div>`).join('')}</div><div class="hebDots" id="hebDots">${evs.map((e,i)=>`<i class="${i===_hebIdx?'on':''}"></i>`).join('')}</div>`;
+box.innerHTML=`<div class="hebTrack" id="hebTrack">${evs.map((e,i)=>e.kind==='announcement'?`<div class="hebSlide annPic" onclick="openEventDetail(${i})"><span class="hebLive">🔴 UPDATE চলছে</span><h3>${esc(e.title||'Announcement')}</h3><p>${esc(e.sub||'')}</p><span class="annTap">📢 পুরো মেসেজ পড়ুন ›</span><svg class="annArt" viewBox="0 0 120 92" aria-hidden="true"><circle cx="88" cy="24" r="17" fill="#ffd54d" opacity=".9"/><circle cx="88" cy="24" r="8" fill="#ff8f00"/><g fill="#fff3e0"><rect x="84" y="2" width="8" height="10" rx="3"/><rect x="84" y="36" width="8" height="10" rx="3"/><rect x="66" y="20" width="10" height="8" rx="3"/><rect x="100" y="20" width="10" height="8" rx="3"/></g><path d="M14 52 L58 34 L58 74 L14 62 Z" fill="#ffca28" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M58 34 Q76 40 76 54 Q76 68 58 74" fill="#ff7043" stroke="#fff" stroke-width="3"/><rect x="8" y="50" width="10" height="16" rx="4" fill="#26c6da" stroke="#fff" stroke-width="2.5"/><path d="M24 64 L30 84 Q31 89 37 88 L42 87 Q47 86 45 80 L40 66" fill="#5e35b1" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><path d="M84 48 q10 6 0 12 M94 43 q15 11 0 22" fill="none" stroke="#a7ffeb" stroke-width="4" stroke-linecap="round"/><path d="M102 66 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5 Z" fill="#fff59d"/></svg></div>`:`<div class="hebSlide" style="background:${grads[i%grads.length]}" onclick="openEventDetail(${i})"><span class="hebLive ${e.live?'':'up'}">${e.live?'● LIVE':'Upcoming'}</span><h3>${esc(e.title||'Event')}</h3><p>${esc(e.sub||'')}</p><span class="hebArt">${arts[i%arts.length]}</span></div>`).join('')}</div><div class="hebDots" id="hebDots">${evs.map((e,i)=>`<i class="${i===_hebIdx?'on':''}"></i>`).join('')}</div>`;
 hebGo(_hebIdx,true);
 let sx=null;box.ontouchstart=e=>{sx=e.touches[0].clientX};box.ontouchend=e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40)hebGo(_hebIdx+(dx<0?1:-1))};
-clearInterval(_hebTimer);_hebTimer=setInterval(()=>{if(document.hidden)return;const b=document.getElementById('homeEventBanner');if(!b||b.style.display==='none'||!document.body.classList.contains('page-home'))return;if(typeof isGameOpen==='function'&&isGameOpen())return;hebGo(_hebIdx+1)},3500)}
-function hebGo(i,instant){const evs=hebEvents();if(!evs.length)return;_hebIdx=((i%evs.length)+evs.length)%evs.length;
+clearInterval(_hebTimer);if(!_hebSince)_hebSince=Date.now();_hebTimer=setInterval(()=>{if(document.hidden)return;const b=document.getElementById('homeEventBanner');if(!b||b.style.display==='none'||!document.body.classList.contains('page-home'))return;if(typeof isGameOpen==='function'&&isGameOpen())return;const cur=hebEvents()[_hebIdx];const dwell=cur&&cur.kind==='announcement'?9000:3500;if(Date.now()-_hebSince<dwell)return;hebGo(_hebIdx+1)},500)}
+function hebGo(i,instant){const evs=hebEvents();if(!evs.length)return;_hebIdx=((i%evs.length)+evs.length)%evs.length;_hebSince=Date.now();
 const tr=document.getElementById('hebTrack');if(tr){if(instant)tr.style.transition='none';tr.style.transform=`translateX(-${_hebIdx*100}%)`;if(instant)requestAnimationFrame(()=>{tr.style.transition=''})}
 const dots=document.getElementById('hebDots');if(dots)[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===_hebIdx))}
 function openEventDetail(i){const evs=hebEvents();const e=evs[i]||evs[0];if(!e)return;if(e.kind==='announcement'&&typeof openAnnouncementDetail==='function'){openAnnouncementDetail(e.id);return}
@@ -9693,7 +9695,8 @@ return changed}
 function applyAdminConfig(cfg){if(!cfg)return false;const cv=Number(cfg.v||0),cat=Number(cfg.at||0);
 const isNewer=cv>Number(extra.configVersion||1)||cat>Number(extra.configAt||0);
 const payChanged=mergePayInto(cfg),sellerChanged=mergeSellersInto(cfg);
-if(!isNewer){if(payChanged||sellerChanged){saveExtra();refreshPayUi();refreshWalletUi()}return payChanged||sellerChanged}
+let annChanged=false;if(cfg.announcements!==undefined&&JSON.stringify(cfg.announcements)!==JSON.stringify(extra.announcements)){extra.announcements=cfg.announcements;if(cfg.announcement!==undefined)extra.announcement=cfg.announcement;annChanged=true}
+if(!isNewer){if(payChanged||sellerChanged||annChanged){saveExtra();refreshPayUi();refreshWalletUi();if(annChanged&&typeof syncAnnouncementsUI==='function')syncAnnouncementsUI(true)}return payChanged||sellerChanged||annChanged}
 ADMIN_KEYS.forEach(k=>{if(k==='payNumbers'||k==='paySettings'||k==='sellers'||k==='sellersAt'||k==='sellerContact')return;if(cfg[k]!==undefined)extra[k]=cfg[k]});
 extra.configVersion=Math.max(Number(extra.configVersion||1),cv);if(cat)extra.configAt=Math.max(Number(extra.configAt||0),cat);extra.adminSync='Supabase live';
 if(me&&extra.svipGrants&&Object.prototype.hasOwnProperty.call(extra.svipGrants,me.id)){extra.svip=Math.max(0,Math.min(9,Number(extra.svipGrants[me.id])||0));if(cat)extra.svipGrantAt=Math.max(Number(extra.svipGrantAt||0),cat)}
@@ -10396,7 +10399,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-announcement-notification-331';
+const SH_BUILD='2026-12-21-announcement-picture-card-332';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -11560,6 +11563,18 @@ apply()})();
 .annCard h4{margin:0 0 5px;font-size:16px;line-height:1.35;color:#17365d}.annCard .annBody{white-space:pre-wrap;font-size:14.5px;line-height:1.55;color:#263238}
 .annMeta{display:flex;align-items:center;gap:7px;font-size:11.5px;color:#78909c;margin-bottom:6px}.annNew{background:#e53935;color:#fff;border-radius:99px;padding:1px 7px;font-weight:900;letter-spacing:.3px}
 .annDetailBody{white-space:pre-wrap;font-size:16px;line-height:1.65;background:#f8fbff;border:1px solid #dbeafe;border-radius:16px;padding:14px;color:#263238}
+
+/* Board332 announcement picture card */
+.hebSlide.annPic{min-height:104px!important;padding:12px 128px 20px 16px!important;background:linear-gradient(115deg,#063b4d 0,#0b6e7e 34%,#5b2ea6 68%,#c2185b 100%)!important}
+.hebSlide.annPic:before{background:radial-gradient(190px 110px at 92% -10%,#ffd54d88,transparent 62%),radial-gradient(170px 130px at 8% 115%,#00e5ff55,transparent 60%),repeating-linear-gradient(115deg,#ffffff10 0 10px,transparent 10px 22px)!important}
+.hebSlide.annPic .hebLive{background:linear-gradient(90deg,#e53935,#ff7043)!important;box-shadow:0 3px 10px #0007}
+.hebSlide.annPic h3{font-size:23px!important;max-width:100%!important;margin:6px 0 3px!important}
+.hebSlide.annPic p{font-size:12.5px!important;max-width:100%!important;line-height:1.35}
+.hebSlide.annPic .annTap{display:inline-block;margin-top:7px;background:#ffffff2b;border:1px solid #ffffff88;border-radius:99px;padding:3px 10px;font-size:11px;font-weight:900;color:#fff;position:relative}
+.hebSlide.annPic .annArt{position:absolute;right:8px;bottom:10px;width:112px;height:86px;filter:drop-shadow(0 8px 12px #0007);animation:annFloat332 2.6s ease-in-out infinite}
+@keyframes annFloat332{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1.5deg)}}
+body.sh-lite .hebSlide.annPic .annArt{animation:none}
+@media(max-width:360px){.hebSlide.annPic{padding-right:104px!important}.hebSlide.annPic .annArt{width:92px}.hebSlide.annPic h3{font-size:20px!important}}
 </style>
 <script id="sh331js">
 function annHash331(s){let h=0;String(s||'').split('').forEach(c=>{h=((h<<5)-h+c.charCodeAt(0))|0});return Math.abs(h).toString(36)}
@@ -11583,11 +11598,13 @@ let _annTopTimer=null,_annTopId='';
 function hideAnnouncementTop(){const b=document.getElementById('annTopBanner');if(b)b.style.display='none';clearTimeout(_annTopTimer);_annTopId=''}
 function syncAnnouncementsUI(showTop){try{
  if(typeof _hebSig!=='undefined')_hebSig='';
- if(typeof renderHomeEventBanner==='function'&&document.body.classList.contains('page-home'))renderHomeEventBanner();
+ if(announcementItems().length&&typeof _hebIdx!=='undefined'){_hebIdx=0;if(typeof _hebSince!=='undefined')_hebSince=Date.now()}
+ if(typeof renderHomeEventBanner==='function')renderHomeEventBanner();
  if(typeof updatePmBadges==='function')updatePmBadges();
  if(document.body.classList.contains('page-message')&&typeof renderMsgMenu==='function')renderMsgMenu();
  if(!showTop||!me||document.body.classList.contains('login-mode'))return;
- const seen=annSeenStore();const a=announcementItems().find(x=>!seen.read.includes(x.id)&&!seen.banner.includes(x.id));if(!a)return;
+ const seen=annSeenStore();const a=announcementItems().find(x=>!seen.read.includes(x.id));if(!a)return;
+ try{if(sessionStorage.getItem('shg_ann_top_'+a.id+'_'+(a.updatedAt||a.at||0)))return;sessionStorage.setItem('shg_ann_top_'+a.id+'_'+(a.updatedAt||a.at||0),'1')}catch(e){}
  if((typeof isGameOpen==='function'&&isGameOpen())||document.hidden){setTimeout(()=>syncAnnouncementsUI(true),5000);return}
  let b=document.getElementById('annTopBanner');if(!b){b=document.createElement('div');b.id='annTopBanner';document.body.appendChild(b)}
  _annTopId=a.id;b.innerHTML=`<div class="annTopText"><b>📢 ${esc(a.title)}</b><small>${esc(String(a.body).split('\n')[0])}</small></div><button onclick="openAnnouncementDetail('${esc(a.id)}');hideAnnouncementTop()">Read</button><button class="annTopX" onclick="hideAnnouncementTop()" aria-label="Close announcement">×</button>`;
