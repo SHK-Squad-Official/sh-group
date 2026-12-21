@@ -9779,7 +9779,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
 evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-21-crazy-fruit-revert-286';
+const SH_BUILD='2026-12-21-website-install-509kb';
 /* Permanent quota safeguard: throttled self-cleanup (once/day/phone, background, silent).
    Deletes only transient rows; profiles/rooms/coins/family/follow/invite/admin config never touched. */
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
@@ -10155,27 +10155,28 @@ let deferredInstallPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;updateInstallBar()});
 window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null;try{localStorage.setItem('shg_app_installed','1')}catch(e){}updateInstallBar()});
 function installBarEligible(){
+const ua=navigator.userAgent||'';
+if(/;\s*wv\)/.test(ua))return false;
+const rv=document.getElementById('roomView');
+if(rv&&rv.style.display==='block')return false;
+if(/Android/.test(ua))return true;
 try{
 if(sessionStorage.getItem('shg_install_dismissed'))return false;
 if(localStorage.getItem('shg_app_installed'))return false;
 }catch(e){}
-const ua=navigator.userAgent||'';
-if(/;\s*wv\)/.test(ua))return false; 
 if(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)return false;
-if(navigator.standalone)return false; 
-const rv=document.getElementById('roomView');
-if(rv&&rv.style.display==='block')return false; 
+if(navigator.standalone)return false;
 return true;
 }
 function updateInstallBar(){
 const bar=document.getElementById('installBar');if(!bar)return;
 const sub=document.getElementById('installSub'),btn=document.getElementById('installBtn');
 const ua=navigator.userAgent||'',isIOS=/iPhone|iPad|iPod/.test(ua),isAndroid=/Android/.test(ua);
-if(sub)sub.textContent=isIOS?'Share → Add to Home Screen':(isAndroid?'Android app · 30 MB · Free':'Install on your phone · Free');
+if(sub)sub.textContent=isIOS?'Share → Add to Home Screen':(isAndroid?'Android app · 509 KB · Free':'Install on your phone · Free');
 if(btn)btn.textContent=isIOS?'📲 Install':'⬇️ Install';
 bar.classList.toggle('show',installBarEligible());
 }
-function dismissInstallBar(){try{sessionStorage.setItem('shg_install_dismissed','1')}catch(e){}updateInstallBar()}
+function dismissInstallBar(){const ua=navigator.userAgent||'';if(/Android/.test(ua)){const bar=document.getElementById('installBar');if(bar)bar.classList.remove('show');return}try{sessionStorage.setItem('shg_install_dismissed','1')}catch(e){}updateInstallBar()}
 async function installApp(){
 const ua=navigator.userAgent||'',isIOS=/iPhone|iPad|iPod/.test(ua),isAndroid=/Android/.test(ua);
 if(isAndroid){
@@ -10196,7 +10197,7 @@ if(isIOS){toast('📲 On iPhone: tap Share (⬆️) below → "Add to Home Scree
 toast('📲 Open this website in your phone browser and tap the Install button above (Android will download the APK).');
 }
 if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{});if(window.caches)caches.keys().then(ks=>ks.forEach(k=>caches.delete(k))).catch(()=>{})}
-updateInstallBar();setInterval(()=>{if(!document.hidden)updateInstallBar()},20000);
+updateInstallBar();window.addEventListener('pageshow',updateInstallBar);document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateInstallBar()});setInterval(()=>{if(!document.hidden)updateInstallBar()},20000);
 </script>
 <script>
 
