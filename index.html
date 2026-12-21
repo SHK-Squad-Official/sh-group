@@ -9495,14 +9495,18 @@ if(_mb)_mb.style.width=micLevelPct+'%';if(_mt)_mt.textContent=micLevelPct+'%'}
 setSpeaking(pid,level);
 if(String(pid)===String(me.id))broadcastLevel(muted?0:level)},140);
 levelTimers.push(timer)}catch(e){}}
+function syncMuteToServer(){if(!db||!room||!mySeat)return;const m=muted;
+db.from('seats').update({muted:m,updated_at:new Date().toISOString()}).eq('room_id',room.id).eq('profile_id',me.id).then(r=>{if(r&&r.error&&muted===m)setTimeout(()=>{if(muted===m)db.from('seats').update({muted:m}).eq('room_id',room.id).eq('profile_id',me.id).then(()=>{},()=>{})},800)},()=>{})}
 async function toggleMute(){ensureAudioCtx();
 if(!mySeat){toast('🎙️ Tap an empty seat to talk');return}
 if(!localStream){muted=false;const ok=await startMic();if(!ok){toast('Mic Allow dao ni');return}
-muteSyncUntil=Date.now()+4000;await db.from('seats').update({muted:false}).eq('id',mySeat.id);
-toast('🎙️ Mic on hoyeche');syncPeers();return}
+muteSyncUntil=Date.now()+4000;applyMuteState();
+if(mySeat)mySeat.muted=false;const _s0=seats.find(x=>String(x.profile_id)===String(me.id));if(_s0)_s0.muted=false;renderSeats();
+toast('🎙️ Mic on hoyeche');syncMuteToServer();syncPeers();return}
 muted=!muted;muteSyncUntil=Date.now()+4000;applyMuteState();
-try{await db.from('seats').update({muted}).eq('id',mySeat.id)}catch(e){}
-toast(muted?'🔇 Mic mute — awaz jabe na':'🎙️ Mic on — ekhon kotha bolo')}
+if(mySeat)mySeat.muted=muted;const _s1=seats.find(x=>String(x.profile_id)===String(me.id));if(_s1)_s1.muted=muted;renderSeats();
+toast(muted?'🔇 Mic mute — awaz jabe na':'🎙️ Mic on — ekhon kotha bolo');
+syncMuteToServer()}
 function toggleSpeaker(){speakerOn=!speakerOn;ensureAudioCtx();updateVoiceButtons();playAllRemote();
 toast(speakerOn?'🔊 Speaker on — onner awaz shunba':'🔇 Speaker off — onner awaz shunba na');setVoiceNote()}
 function soundTest(){ensureAudioCtx();if(localStream&&!micFallback)watchLevel(localStream,me.id);const vals=Object.entries(voiceStatus);
@@ -9845,7 +9849,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
 evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-21-gift-panel-premium';
+const SH_BUILD='2026-12-21-mute-instant';
 /* Permanent quota safeguard: throttled self-cleanup (once/day/phone, background, silent).
    Deletes only transient rows; profiles/rooms/coins/family/follow/invite/admin config never touched. */
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
