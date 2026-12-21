@@ -5084,7 +5084,7 @@ if(rq.error)return toast(rq.error.message||'Room not found');data=rq.data}
 if(!data)return toast('Room not found');
 seats=[];mySeat=null;lastSeatSig='';
 room=data;if(typeof recordRecentRoom==='function')recordRecentRoom(data);if(typeof updateRoomHeart==='function')updateRoomHeart();const _isOwnRoom=String(data.owner_id)===String(me.id);muted=false;if(!_isOwnRoom)recordVisit(data.owner_id,data.id);chatGen++;lastMsg=chatClearedThrough(data.id);initChatBaseline(data.id);lastSignal=0;const roomMic=startMic();subscribeVoiceRealtime();if(typeof ensureRelayChannel==='function')ensureRelayChannel();loadTurnCredentials();updateVoiceButtons();
-const sigPromise=(async()=>{try{if(db){const q=await db.from('voice_signals').select('id').eq('room_id',room.id).eq('receiver_id',me.id).order('id',{ascending:false}).limit(1);if(q.data&&q.data[0])lastSignal=q.data[0].id}}catch(e){}})();
+const sigPromise=(async()=>{try{if(db){const q=await db.from('voice_signals').select('id').eq('room_id',room.id).eq('receiver_id',me.id).order('id',{ascending:false}).limit(1);if(q.data&&q.data[0])lastSignal=Math.max(lastSignal,0)}}catch(e){}})();
 roomMinimized=false;updateRoomFloat();document.getElementById('roomView').style.display='block';
 document.getElementById('roomName').textContent=room.name;
 document.getElementById('roomMeta').textContent='ID: '+(roomDisplayId(room));
@@ -9795,9 +9795,11 @@ let micLevelPct=0,micStartPromise=null,micTestRestoreMuted=null,micTestTimer=nul
 function newVoiceSession(){voiceSession=Math.random().toString(36).slice(2)+Date.now().toString(36)}
 function ensureAudioCtx(){try{if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
 if(audioCtx.state==='suspended')audioCtx.resume()}catch(e){}return audioCtx}
+let _hearUnlockToastAt=0;
 function playAllRemote(){try{if(window.SHNative&&SHNative.setLoudspeaker)SHNative.setLoudspeaker(true);if(SHNative.setVoiceActive)SHNative.setVoiceActive(true)}catch(e){}
+try{const c=ensureAudioCtx();if(c&&c.state==='suspended')c.resume().catch(()=>{})}catch(e){}
 document.querySelectorAll('#audios audio').forEach(a=>{a.muted=!speakerOn;a.volume=1;a.autoplay=true;a.playsInline=true;
-if(speakerOn)a.play().catch(()=>setVoiceNote())})}
+if(speakerOn&&a.paused)a.play().catch(()=>{if(room&&Date.now()-_hearUnlockToastAt>30000){_hearUnlockToastAt=Date.now();try{toast('🔊 Awaz shunte screen-e ekbar tap koro')}catch(e){}}})})}
 ['pointerdown','touchstart','click','keydown'].forEach(ev=>document.addEventListener(ev,()=>{ensureAudioCtx();playAllRemote()},{passive:true}));
 setInterval(()=>{if(room)playAllRemote()},2000);
 async function refreshPeerStats(){for(const [pid,pc] of Object.entries(peers)){try{const st=await pc.getStats();let bytes=0,path='';
@@ -10073,10 +10075,10 @@ const others=seats.filter(s=>String(s.profile_id)!==String(me.id));
 for(const s of others){makePeer(s.profile_id);let pc=peers[s.profile_id],meta=peerMeta[s.profile_id];
 const iOffer=Number(me.id)<Number(s.profile_id),now=Date.now();
 const connected=pc.connectionState==='connected'||pc.iceConnectionState==='connected'||pc.iceConnectionState==='completed';
-const relayAlive=now-(relayReceivedAt[s.profile_id]||0)<4000;
+const relayAlive=now-(relayReceivedAt[s.profile_id]||0)<7000;
 if(connected){
 
-if(meta.connectedSince&&now-meta.connectedSince>20000&&now-(meta.lastBytesAt||now)>20000&&!relayAlive&&now-(meta.lastRecreate||0)>25000){
+if(meta.connectedSince&&now-meta.connectedSince>9000&&now-(meta.lastBytesAt||now)>9000&&!relayAlive&&now-(meta.lastRecreate||0)>15000){
 meta.lastRecreate=now;meta.forceRecreate=true;meta.lastOffer=0;meta.fallbackOffer=!iOffer;
 pc=makePeer(s.profile_id);meta=peerMeta[s.profile_id];meta.fallbackOffer=!iOffer;meta.lastRecreate=now;
 voiceStatus[s.profile_id]='awaz asche na, abar connect hocche…';sendOffer(s.profile_id,true)}
@@ -10103,7 +10105,7 @@ let pollingSignals=false;
 async function pollSignals(){if(!room||!me||pollingSignals)return;pollingSignals=true;try{await pollSignalsInner()}finally{pollingSignals=false}}
 async function pollSignalsInner(){if(!room||!me)return;
 let data;try{const r=await db.from('voice_signals').select('id,room_id,sender_id,receiver_id,type,payload,created_at').eq('room_id',room.id)
-.eq('receiver_id',me.id).gt('id',lastSignal).order('id').limit(120);data=r.data}catch(e){return}
+.eq('receiver_id',me.id).gt('id',lastSignal).order('id',{ascending:false}).limit(120);data=(r.data||[]).slice().reverse()}catch(e){return}
 let refreshed=false;
 for(const m of data||[]){lastSignal=Math.max(lastSignal,m.id);
 const wrapped=m.payload&&m.payload.v===2,payload=wrapped?m.payload.data:m.payload;
@@ -10160,7 +10162,7 @@ function muLawDecode(u){u=~u&255;const sign=u&128,exp=(u>>4)&7,mant=u&15;
 let x=((mant<<3)+132)<<exp;x-=132;return (sign?-x:x)/32768}
 function ensureRelayChannel(){if(!db||!room||!me)return;
 if(relayChannel&&String(relayRoomId)===String(room.id)){
-if(relayJoined||Date.now()-(relayJoinAt||0)<10000)return;
+if(relayJoined||Date.now()-(relayJoinAt||0)<6000)return;
 stopRelayChannel()} 
 stopRelayChannel();
 try{relayRoomId=room.id;relayJoinAt=Date.now();
@@ -10185,7 +10187,6 @@ const node=ctx.createScriptProcessor(2048,1,1);
 const ratio=ctx.sampleRate/16000;let acc=[],accSum=0,accN=0,frac=0;
 node.onaudioprocess=e=>{try{
 if(!room||!mySeat||muted||!relayChannel||!relayJoined)return;
-if(!seats.some(x=>String(x.profile_id)!==String(me.id))&&!Object.keys(peers).length){acc=[];return}
 const inp=e.inputBuffer.getChannelData(0);
 for(let i=0;i<inp.length;i++){accSum+=inp[i];accN++;frac+=1;
 if(frac>=ratio){acc.push(accSum/Math.max(1,accN));accSum=0;accN=0;frac-=ratio}}
@@ -10194,6 +10195,8 @@ const bytes=new Uint8Array(1600);let peak=0;
 for(let i=0;i<1600;i++){let v=chunk[i];const av=Math.abs(v);
 if(av>.85)v=Math.sign(v)*(.85+.15*Math.tanh((av-.85)/.15));
 if(Math.abs(v)>peak)peak=Math.abs(v);bytes[i]=muLawEncode(Math.round(v*32767))}
+const _nowMs=Date.now();if(peak>=0.006)relayCapture.lastLoud=_nowMs;
+if(peak<0.006&&_nowMs-(relayCapture.lastLoud||0)>350)continue;
 let bin='';for(let i=0;i<bytes.length;i+=512)
 bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+512));
 relaySeq++;
@@ -10209,12 +10212,16 @@ if(!p||!room||String(p.f)===String(me.id)||!p.d)return;
 relayReceivedAt[p.f]=Date.now();relayCount[p.f]=(relayCount[p.f]||0)+1;
 setSpeaking(p.f,Math.min(1,(Number(p.l)||0)/55));
 const meta=peerMeta[p.f],pc=peers[p.f];
+const _ra=document.getElementById('audio-'+p.f);
 const webrtcAlive=pc&&(pc.connectionState==='connected'||pc.iceConnectionState==='connected')
-&&meta&&Date.now()-(meta.lastBytesAt||0)<7000&&(meta.lastBytes||0)>0;
-if(webrtcAlive)return; 
+&&meta&&Date.now()-(meta.lastBytesAt||0)<7000&&(meta.lastBytes||0)>0
+&&_ra&&!_ra.paused&&!_ra.muted&&_ra.readyState>=2;
+if(webrtcAlive)return;
+if(_ra&&_ra.paused&&speakerOn)playAllRemote();
 voiceStatus[p.f]='awaz connected ✅';
 if(!speakerOn)return;
 const ctx=ensureAudioCtx();if(!ctx)return;
+if(ctx.state==='suspended'){ctx.resume().catch(()=>{});playAllRemote();return}
 const bin=atob(p.d),n=bin.length;
 const buf=ctx.createBuffer(1,n,16000),ch=buf.getChannelData(0);
 for(let i=0;i<n;i++){let v=muLawDecode(bin.charCodeAt(i))*1.25;const av=Math.abs(v);
@@ -10388,7 +10395,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-seat-sheet-mini-327';
+const SH_BUILD='2026-12-21-voice-hear-fix-328';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
