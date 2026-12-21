@@ -10514,7 +10514,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-go-banner-upright-rocket-348';
+const SH_BUILD='2026-12-21-rocket-queue-frame-use-349';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -12508,6 +12508,73 @@ showRocketLaunch=function(x){
   if(wrap&&!wrap.querySelector('.r348Flame')){
    ['fb','fl','fr'].forEach(c=>{const f=document.createElement('div');f.className='r348Flame '+c;wrap.appendChild(f)});
   }}catch(e){}
+ return r;
+};
+}catch(e){}
+})();
+</script>
+
+<style id="sh349style">
+.pfWrap.frame-store,.seatFrame.frame-store{--sfc1:#7b2ff7;--sfc2:#f107a3;--sfc3:#ffd54f}
+</style>
+<script id="sh349">
+/* Board349: sequential rocket queue Lv1->2->...->6 + Store frame Use/Unuse on seat/profile.
+   Old queue replaced pending item with higher tier and reset queue=[item],
+   so a big gift crossing Lv1-6 showed only one rocket. */
+(function(){
+try{
+let _349Busy=false;const _349Q=[];
+queueRocketLaunch=function(item){
+ if(!item)return;
+ if(item.preview&&_349Busy)return;
+ const key=item.claimKey||('pv-'+item.tier+'-'+Date.now());
+ if(_349Q.some(x=>(x.claimKey||'')===key&&key))return;
+ _349Q.push(item);
+ _349Q.sort((a,b)=>(Number(a.tier)||0)-(Number(b.tier)||0));
+ if(_349Busy)return;_349Busy=true;
+ const next=()=>{
+  const x=_349Q.shift();
+  if(!x){_349Busy=false;try{rocketLaunchBusy=false}catch(e){}return}
+  try{rocketLaunchBusy=true}catch(e){}
+  if(document.querySelector('.giftOverlay')){_349Q.unshift(x);setTimeout(next,450);return}
+  showRocketLaunch(x);
+  /* one launch fully finishes (countdown+flight+reward) before next tier */
+  setTimeout(next,x.preview?9200:17800);
+ };
+ setTimeout(next,250);
+};
+/* Store buy-frame in use must show on own seat/profile, and sync to others. */
+const _349ChosenType=chosenFrameType;
+chosenFrameType=function(pid){
+ const t=_349ChosenType(pid);if(t)return t;
+ try{
+  if(me&&String(pid)===String(me.id)){
+   const n=Object.keys(extra.using||{}).find(k=>extra.using[k]&&storeItem(k)&&storeItem(k).cat==='Frame'&&!specialFrameType(k));
+   return n?'store:'+n:'';
+  }
+  const sn=(typeof profileSnaps!=='undefined'&&profileSnaps)?profileSnaps[pid]:null;
+  const v=sn&&sn.frameUsing?String(sn.frameUsing):'';
+  return v.indexOf('store:')===0?v:'';
+ }catch(e){return ''}
+};
+chosenFrame=function(pid){
+ const t=chosenFrameType(pid);if(!t)return null;
+ if(t.indexOf('store:')===0)return{kind:'store',label:t.slice(6).replace(/ Frame$/,'')};
+ return FRAME_TYPES[t]?{kind:t,label:FRAME_TYPES[t].label}:null;
+};
+/* publish buy-frame choice too (publishMyProfile reads chosenFrameType) and
+   force seat/profile re-render on every Use/Unuse toggle. */
+const _349Use=useItem;
+useItem=function(n,force){
+ const r=_349Use(n,force);
+ try{
+  const it=storeItem(n);
+  if(it&&it.cat==='Frame'){
+   if(typeof publishMyProfile==='function')publishMyProfile(true);
+   if(room){try{lastSeatSig=''}catch(e){}renderSeats()}
+   if(typeof renderMe==='function')renderMe();
+  }
+ }catch(e){}
  return r;
 };
 }catch(e){}
