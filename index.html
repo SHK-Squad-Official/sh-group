@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'unsafe-inline';style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https:;media-src 'self' data: blob: https:;connect-src 'self' https: wss:;font-src 'self' data:;object-src 'none';base-uri 'self';form-action 'self' https:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preconnect" href="https://idqcmrqgezxqrownnpmb.supabase.co" crossorigin><link rel="dns-prefetch" href="https://idqcmrqgezxqrownnpmb.supabase.co">
@@ -10705,7 +10705,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-full-bundle-assets-368';
+const SH_BUILD='2026-12-21-responsive-seat-heartbeat-voice-369';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -13493,4 +13493,42 @@ window.addEventListener('error',function(){try{
  setTimeout(window.__shCheckAppUpdate,4000);
  setInterval(window.__shCheckAppUpdate,60000);
 }catch(e){}})();
-</script></body></html>
+</script>
+<style id="sh369css">
+html{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important;font-size:16px!important}
+body{max-width:100vw!important;overflow-x:hidden!important}
+#roomView{width:100vw!important;max-width:430px!important;margin:0 auto!important;overflow:hidden!important;box-sizing:border-box!important}
+#roomName{font-size:15px!important;line-height:1.15!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:42vw!important}
+#roomMeta{font-size:11px!important;line-height:1.2!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:46vw!important}
+#seats,.seats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;width:100%!important;max-width:430px!important;gap:8px 2px!important;margin:2px auto 4px!important;padding:0 4px!important;box-sizing:border-box!important;align-items:start!important}
+.seat{min-width:0!important;width:100%!important;height:78px!important;min-height:78px!important;max-height:78px!important;overflow:visible!important;touch-action:manipulation!important;-webkit-tap-highlight-color:transparent!important;box-sizing:border-box!important}
+.seat.host{grid-column:1/-1!important;height:86px!important;min-height:86px!important;max-height:86px!important}
+.seat .avatarwrap{width:clamp(42px,13vw,54px)!important;height:clamp(42px,13vw,54px)!important;max-width:54px!important;max-height:54px!important;margin:0 auto!important;flex:none!important}
+.seat.host .avatarwrap{width:58px!important;height:58px!important}
+.seat .sname,.seat .seatname,.seat .name{font-size:11px!important;line-height:1.15!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important;height:14px!important}
+.seat *{pointer-events:none!important}
+@media(max-width:360px){.seat{height:72px!important;min-height:72px!important;max-height:72px!important}.seat .avatarwrap{width:42px!important;height:42px!important}#roomName{font-size:14px!important}}
+</style>
+<script>/*Board369 responsive seat + heartbeat + clear voice*/
+(function(){try{
+var _fresh=freshSeats;
+freshSeats=function(rows){try{var best={},list=(rows||[]).slice().sort(function(a,b){return Date.parse(b.updated_at||0)-Date.parse(a.updated_at||0)});
+list=list.filter(function(x){var pk='p'+x.profile_id,sk='s'+x.seat_no;var mine=me&&String(x.profile_id)===String(me.id);
+if(best[pk]&&!mine)return false;if(best[sk]&&!mine)return false;best[pk]=1;best[sk]=1;return true});
+return _fresh(list)}catch(e){return _fresh(rows)}};
+var beatBusy=false,lastBeat369=0;
+seatHeartbeat=async function(){if(beatBusy||!db||!room||!me||wantSeatNo===null)return;var now=Date.now();if(now-lastBeat369<4500)return;lastBeat369=now;beatBusy=true;
+try{var q=await db.from('seats').update({updated_at:new Date().toISOString()}).eq('room_id',room.id).eq('profile_id',me.id).select('id,seat_no,muted,updated_at');
+if(q&&q.data&&q.data[0]){if(mySeat)Object.assign(mySeat,q.data[0]);}
+else if(!seatMoveBusy){mySeat=null;await autoSeat(true)}
+}catch(e){lastBeat369=0}finally{beatBusy=false}};
+setInterval(function(){if(room&&me&&wantSeatNo!==null){seatHeartbeat();if(!mySeat&&!seatMoveBusy)refreshSeats()}},5000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&room){lastBeat369=0;seatHeartbeat();refreshSeats()}});
+var _tune=tuneSender;
+tuneSender=function(pc){try{pc.getSenders().forEach(function(sd){try{if(!sd.track||sd.track.kind!=='audio')return;sd.track.contentHint='speech';var pr=sd.getParameters();if(!pr.encodings||!pr.encodings.length)pr.encodings=[{}];pr.encodings[0].maxBitrate=64000;pr.encodings[0].priority='high';pr.encodings[0].networkPriority='high';sd.setParameters(pr).catch(function(){})}catch(e){}});
+pc.getReceivers&&pc.getReceivers().forEach(function(r){try{if('jitterBufferTarget' in r)r.jitterBufferTarget=80}catch(e){}})}catch(e){}};
+tuneOpusSdp=function(sdp){try{return String(sdp||'').replace(/a=fmtp:(\d+) ([^\r\n]*)/g,function(m,pt,params){if(!/minptime|useinbandfec|maxaveragebitrate|usedtx/.test(params))return m;var q=params.split(';').map(function(x){return x.trim()}).filter(function(x){return x&&!/^(useinbandfec|usedtx|maxaveragebitrate|stereo|sprop-stereo|maxplaybackrate|ptime)=/.test(x)});q.push('useinbandfec=1','usedtx=0','maxaveragebitrate=64000','stereo=0','sprop-stereo=0','ptime=20');return 'a=fmtp:'+pt+' '+q.join(';')})}catch(e){return sdp}};
+setInterval(function(){try{if(localStream)localStream.getAudioTracks().forEach(function(t){t.contentHint='speech'});Object.values(peers||{}).forEach(tuneSender)}catch(e){}},10000);
+}catch(e){}})();
+</script>
+</body></html>
