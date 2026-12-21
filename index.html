@@ -10514,7 +10514,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-store-premium-frames-345';
+const SH_BUILD='2026-12-21-rocket-flight-sound-coin-rain-346';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -12258,4 +12258,119 @@ return r};
 .storeCard .r345Wrap{margin-bottom:20px}
 .storeCard>b{display:block;margin-top:4px;position:relative;z-index:8}
 </style>
+
+<style id="sh346css">
+/* Board346: rocket flight coin/gift scatter + rain around ship */
+.r346Fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:4}
+.r346Rain{position:absolute;top:-48px;left:var(--x);font-size:var(--s);line-height:1;opacity:0;filter:drop-shadow(0 6px 8px #000a);animation:r346Fall var(--d) linear var(--delay) infinite;will-change:transform,opacity}
+@keyframes r346Fall{0%{transform:translate3d(0,-6vh,0) rotate(0deg);opacity:0}8%{opacity:1}88%{opacity:1}100%{transform:translate3d(var(--sway),114vh,0) rotate(var(--r));opacity:0}}
+.r346Scatter{position:absolute;left:50%;bottom:20%;font-size:var(--s);line-height:1;opacity:0;filter:drop-shadow(0 5px 7px #000a);animation:r346Scatter var(--d) ease-out var(--delay) infinite;will-change:transform,opacity}
+@keyframes r346Scatter{0%{transform:translate(-50%,0) scale(.45) rotate(0deg);opacity:0}14%{opacity:1}70%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),var(--dy)) scale(1.12) rotate(var(--r));opacity:0}}
+.r346Burst{position:absolute;left:50%;bottom:24%;font-size:var(--s);line-height:1;opacity:0;filter:drop-shadow(0 6px 9px #000c);animation:r346Burst 1.15s cubic-bezier(.16,.84,.44,1) forwards;will-change:transform,opacity}
+@keyframes r346Burst{0%{transform:translate(-50%,0) scale(.4) rotate(0deg);opacity:0}12%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),var(--dy)) scale(1.25) rotate(var(--r));opacity:0}}
+.r346Ring{position:absolute;left:50%;bottom:13%;width:120px;height:120px;margin-left:-60px;border-radius:50%;border:4px solid #ffd54fcc;box-shadow:0 0 26px #ffb300aa,inset 0 0 26px #ff8f0066;opacity:0;animation:r346Ring 1.9s ease-out infinite}
+.r346Ring.b{animation-delay:.95s;border-color:#64b5f6cc;box-shadow:0 0 26px #29b6f6aa,inset 0 0 26px #1565c066}
+@keyframes r346Ring{0%{transform:scale(.45);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+.r346Glow{position:absolute;left:50%;bottom:2%;width:min(88vw,430px);height:34%;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 88%,#ffb30088,#ff6f0044 42%,transparent 72%);animation:r346Glow .55s ease-in-out infinite alternate}
+@keyframes r346Glow{from{opacity:.65;transform:translateX(-50%) scale(.96)}to{opacity:1;transform:translateX(-50%) scale(1.05)}}
+body.lite .r346Ring,body.slow .r346Ring,body.ulite .r346Ring,body.smooth .r346Ring,body.lite .r346Glow,body.slow .r346Glow{animation:none}
+@media (prefers-reduced-motion:reduce){.r346Ring,.r346Glow{animation:none}.r346Rain,.r346Scatter{animation-duration:calc(var(--d)*1.8)}}
+</style>
+<script id="sh346">
+/* Board346: continuous rocket flight sound + coin box/coin scatter & gift rain (voice untouched) */
+function r346Lite(){try{return document.body.classList.contains('lite')||document.body.classList.contains('slow')||document.body.classList.contains('ulite')||document.body.classList.contains('smooth')||window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}}
+function r346FxHtml(){const lite=r346Lite();const icons=['🪙','🎁','🪙','💰','🪙','🎁','✨','🪙'];
+let h='<div class="r346Fx"><div class="r346Glow"></div><div class="r346Ring"></div><div class="r346Ring b"></div>';
+const rain=lite?12:30;
+for(let i=0;i<rain;i++){const x=(2+((i*37)%94));h+='<span class="r346Rain" style="--x:'+x+'%;--s:'+(20+(i%5)*6)+'px;--d:'+(2.4+(i%6)*.5)+'s;--delay:'+((i%9)*.42)+'s;--sway:'+(((i*53)%90)-45)+'px;--r:'+(240+(i%5)*90)+'deg">'+icons[i%icons.length]+'</span>'}
+const scat=lite?8:20;
+for(let i=0;i<scat;i++){const side=i%2?1:-1;const dx=side*(46+((i*41)%150));const dy=-(40+((i*67)%300));
+h+='<span class="r346Scatter" style="--s:'+(19+(i%4)*6)+'px;--d:'+(1.7+(i%5)*.42)+'s;--delay:'+((i%8)*.34)+'s;--dx:'+dx+'px;--dy:'+dy+'px;--r:'+(side*(160+(i%4)*80))+'deg">'+icons[(i+2)%icons.length]+'</span>'}
+return h+'</div>'}
+function r346Burst(fx){if(!fx||!fx.isConnected)return;const lite=r346Lite();const icons=['🪙','🎁','💰','🪙','✨','🎁'];
+const n=lite?14:30;
+for(let i=0;i<n;i++){const sp=document.createElement('span');sp.className='r346Burst';sp.textContent=icons[i%icons.length];
+const ang=(i/n)*Math.PI*2,dist=90+((i*47)%190);
+sp.style.cssText='--s:'+(22+(i%5)*7)+'px;--dx:'+Math.round(Math.cos(ang)*dist)+'px;--dy:'+Math.round(Math.sin(ang)*dist-120)+'px;--r:'+((i%2?1:-1)*(200+(i%5)*70))+'deg;animation-delay:'+((i%6)*.045)+'s';
+fx.appendChild(sp);setTimeout(()=>sp.remove(),1700)}}
+let _r346Stop=null;
+function r346SoundStart(preview){try{
+if(typeof speakerOn!=='undefined'&&!speakerOn)return null;
+const c=(typeof ensureAudioCtx==='function')?ensureAudioCtx():null;if(!c)return null;
+if(c.state==='suspended')c.resume().catch(()=>{});
+if(_r346Stop)_r346Stop(true);
+const stepMs=preview?420:1000,flyAt=stepMs*9/1000,t0=c.currentTime+.03;
+const master=c.createGain();master.gain.setValueAtTime(.0001,t0);
+master.gain.exponentialRampToValueAtTime(.92,t0+.55);master.connect(c.destination);
+const nodes=[],timers=[];let stopped=false;
+const track=n=>{nodes.push(n);return n};
+/* deep continuous rumble: looped brown noise through rising lowpass */
+const len=c.sampleRate*2,buf=c.createBuffer(1,len,c.sampleRate),ch=buf.getChannelData(0);let last=0;
+for(let i=0;i<len;i++){const w=Math.random()*2-1;last=(last+.035*w)/1.035;ch[i]=last*3.4}
+const noise=track(c.createBufferSource());noise.buffer=buf;noise.loop=true;
+const nf=c.createBiquadFilter();nf.type='lowpass';nf.Q.value=.8;
+nf.frequency.setValueAtTime(170,t0);nf.frequency.exponentialRampToValueAtTime(820,t0+flyAt);
+nf.frequency.exponentialRampToValueAtTime(3200,t0+flyAt+.28);nf.frequency.exponentialRampToValueAtTime(520,t0+flyAt+.95);
+const ng=c.createGain();ng.gain.setValueAtTime(.0001,t0);
+ng.gain.exponentialRampToValueAtTime(.20,t0+.7);ng.gain.exponentialRampToValueAtTime(.34,t0+flyAt);
+ng.gain.exponentialRampToValueAtTime(.58,t0+flyAt+.16);ng.gain.exponentialRampToValueAtTime(.16,t0+flyAt+.9);
+noise.connect(nf);nf.connect(ng);ng.connect(master);noise.start(t0);
+/* rumble pulse LFO */
+const lfo=track(c.createOscillator()),lg=c.createGain();lfo.type='sine';
+lfo.frequency.setValueAtTime(7,t0);lfo.frequency.linearRampToValueAtTime(17,t0+flyAt);lg.gain.value=.045;
+lfo.connect(lg);lg.connect(ng.gain);lfo.start(t0);
+/* sub engine hum rising with countdown */
+const sub=track(c.createOscillator()),sg=c.createGain();sub.type='sine';
+sub.frequency.setValueAtTime(42,t0);sub.frequency.exponentialRampToValueAtTime(80,t0+flyAt);
+sub.frequency.exponentialRampToValueAtTime(150,t0+flyAt+.3);sub.frequency.exponentialRampToValueAtTime(58,t0+flyAt+1);
+sg.gain.setValueAtTime(.0001,t0);sg.gain.exponentialRampToValueAtTime(.11,t0+.6);
+sg.gain.exponentialRampToValueAtTime(.16,t0+flyAt+.18);sg.gain.exponentialRampToValueAtTime(.03,t0+flyAt+1);
+sub.connect(sg);sg.connect(master);sub.start(t0);
+/* soft saw sweep under the rumble */
+const saw=track(c.createOscillator()),sf=c.createBiquadFilter(),swg=c.createGain();saw.type='sawtooth';
+saw.frequency.setValueAtTime(84,t0);saw.frequency.exponentialRampToValueAtTime(168,t0+flyAt);
+saw.frequency.exponentialRampToValueAtTime(740,t0+flyAt+.42);saw.frequency.exponentialRampToValueAtTime(190,t0+flyAt+1);
+sf.type='lowpass';sf.frequency.value=900;swg.gain.setValueAtTime(.0001,t0);
+swg.gain.exponentialRampToValueAtTime(.022,t0+.8);swg.gain.exponentialRampToValueAtTime(.05,t0+flyAt+.3);
+swg.gain.exponentialRampToValueAtTime(.008,t0+flyAt+1);
+saw.connect(sf);sf.connect(swg);swg.connect(master);saw.start(t0);
+/* coin sparkle chimes scattered through the whole flight */
+const notes=[1568,1760,2093,2349,2637,3136,3520];
+const chime=(at,vol)=>{try{const o=c.createOscillator(),g=c.createGain();o.type='triangle';
+o.frequency.value=notes[Math.floor(Math.random()*notes.length)];
+g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(vol,at+.02);
+g.gain.exponentialRampToValueAtTime(.0001,at+.42);
+let out=g;if(c.createStereoPanner){const p=c.createStereoPanner();p.pan.value=Math.random()*1.4-.7;g.connect(p);out=p}
+o.connect(g);out.connect(master);o.start(at);o.stop(at+.5)}catch(e){}};
+let ct=.45;while(ct<flyAt+.55){chime(t0+ct,.045);ct+=.34+Math.random()*.5}
+for(let i=0;i<9;i++)chime(t0+flyAt+.04+i*.07,.07);
+/* soft countdown ticks, pitch rising each second */
+for(let i=0;i<9;i++){try{const at=t0+i*stepMs/1000,o=c.createOscillator(),g=c.createGain();o.type='sine';
+o.frequency.value=620+i*55;g.gain.setValueAtTime(.0001,at);
+g.gain.exponentialRampToValueAtTime(.035,at+.015);g.gain.exponentialRampToValueAtTime(.0001,at+.16);
+o.connect(g);g.connect(master);o.start(at);o.stop(at+.2)}catch(e){}}
+/* fade out just after the ship leaves, before reward list */
+const fadeAt=t0+flyAt+(preview?.14:.28),endAt=fadeAt+(preview?.3:.62);
+master.gain.setValueAtTime(.92,fadeAt);master.gain.exponentialRampToValueAtTime(.0001,endAt);
+const stop=(now)=>{if(stopped)return;stopped=true;timers.forEach(clearTimeout);
+try{if(now){master.gain.cancelScheduledValues(c.currentTime);master.gain.setTargetAtTime(.0001,c.currentTime,.04)}}catch(e){}
+setTimeout(()=>{nodes.forEach(n=>{try{n.stop()}catch(e){}try{n.disconnect()}catch(e){}});try{master.disconnect()}catch(e){}},now?260:Math.max(0,(endAt-c.currentTime)*1000)+300);
+if(_r346Stop===stop)_r346Stop=null};
+timers.push(setTimeout(()=>stop(false),Math.max(0,(endAt-c.currentTime)*1000)+400));
+_r346Stop=stop;return stop;
+}catch(e){return null}}
+/* old short ignition/blast sounds off: Board346 continuous engine replaces them */
+const _r346OldSound=(typeof r343Sound==='function')?r343Sound:null;
+r343Sound=function(){};
+const _r346Show=showRocketLaunch;
+showRocketLaunch=function(x){const r=_r346Show(x);
+try{const d=document.querySelector('.rocketOverlay.r343');
+if(d&&!d.querySelector('.r346Fx')){d.insertAdjacentHTML('afterbegin',r346FxHtml());
+const fx=d.querySelector('.r346Fx');const stop=r346SoundStart(!!x.preview)||(_r346OldSound?(()=>{_r346OldSound(false);return null})():null);
+const stepMs=x.preview?420:1000;
+const bt=setTimeout(()=>r346Burst(fx),stepMs*9);
+const iv=setInterval(()=>{if(!d.isConnected){clearInterval(iv);clearTimeout(bt);if(stop)stop(true)}},400);
+setTimeout(()=>{clearInterval(iv);if(stop)stop(false)},x.preview?5200:11800)}}catch(e){}
+return r};
+</script>
 </body></html>
