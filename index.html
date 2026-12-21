@@ -10888,7 +10888,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-no-reload-in-room-398';
+const SH_BUILD='2026-12-22-no-auto-reload-399';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -10901,133 +10901,9 @@ await db.from('messages').delete().lt('created_at',weekAgo)
  .in('name',['__SH_EMOJI__','__SH_ENTER__','__SH_GREEDY_BET__','__SH_CRAZY_BET__','__SH_CRASH_BET__','__SH_VISIT__']);
 }catch(e){}},60000)}}catch(e){}
 
-try{ /*Board390 auto update in place: app theke ber na hoye, room/login/seat dhore rekhe live reload. Voice code-e hat nai.*/
-var _390KEY='shg_resume390';
-function _390save(st){try{localStorage.setItem(_390KEY,JSON.stringify(st))}catch(e){}try{sessionStorage.setItem(_390KEY,JSON.stringify(st))}catch(e){}}
-function _390load(){var v=null;try{v=sessionStorage.getItem(_390KEY)}catch(e){}if(!v){try{v=localStorage.getItem(_390KEY)}catch(e){}}try{return v?JSON.parse(v):null}catch(e){return null}}
-function _390clear(){try{localStorage.removeItem(_390KEY)}catch(e){}try{sessionStorage.removeItem(_390KEY)}catch(e){}}
-function _390page(){var p='home';['home','message','me'].forEach(function(x){var el=document.getElementById('page-'+x);if(el&&el.style.display!=='none')p=x});return p}
-/* reload-er por eki room/seat-e firiye ana */
-(function(){
-var st=_390load();if(!st||!st.at||Date.now()-st.at>300000){if(st)_390clear();return}
-_390clear();var tries=0;
-var iv=setInterval(function(){
-tries++;
-if(typeof me==='undefined'||!me){if(tries>80){clearInterval(iv);_390clear()}return}
-if(st.meId&&String(me.id)!==String(st.meId)){clearInterval(iv);_390clear();return}
-clearInterval(iv);
-if(!st.roomId){if(st.page&&typeof showPage==='function'){try{showPage(st.page)}catch(e){}}_390clear();try{toast('✅ Update hoye geche')}catch(e){}return}
-var attempt=0;
-function go(){
-attempt++;
-var savedPass=null,hadPass=false;
-try{if(typeof extra!=='undefined'&&extra.roomPass&&extra.roomPass[st.roomId]){savedPass=extra.roomPass[st.roomId];hadPass=true;delete extra.roomPass[st.roomId]}}catch(e){}
-try{enterRoom(st.roomId)}catch(e){}
-var waited=0;
-var iv2=setInterval(function(){
-waited++;
-var inRoom=(typeof room!=='undefined'&&room&&String(room.id)===String(st.roomId));
-if(inRoom){
-if(st.seatNo!=null&&!mySeat){try{wantSeatNo=Number(st.seatNo)}catch(e){}}
-if(mySeat||waited>45){
-clearInterval(iv2);
-if(hadPass){try{extra.roomPass[st.roomId]=savedPass;saveExtra()}catch(e){}}
-try{if(st.seatNo!=null&&mySeat&&Number(mySeat.seat_no)!==Number(st.seatNo)&&!seats.some(function(x){return Number(x.seat_no)===Number(st.seatNo)})&&typeof sitOnSeat==='function')sitOnSeat(Number(st.seatNo),true)}catch(e){}
-setTimeout(function(){
-try{if(st.speakerOn===false&&speakerOn&&typeof toggleSpeaker==='function')toggleSpeaker()}catch(e){}
-try{if(st.muted&&!muted&&mySeat&&typeof toggleMute==='function')toggleMute()}catch(e){}
-try{if(st.minimized&&typeof keepRoom==='function')keepRoom(st.page||'home')}catch(e){}
-_390clear();
-try{toast('✅ Update hoye geche — eki room-ei acho')}catch(e){}
-},900);
-}
-return;
-}
-if(waited>55){clearInterval(iv2);
-if(hadPass){try{extra.roomPass[st.roomId]=savedPass;saveExtra()}catch(e){}}
-if(attempt<2)setTimeout(go,2500);else{_390clear();try{toast('Update hoyeche — room-e tap kore dhuko')}catch(e){}}
-}
-},200);
-}
-go();
-},500);
-})();
-/* live checker: 45s por por halka HEAD, bodol hole verify, room-e thakleo cholbe */
-var _390busy=false,_390base=null,_390noted=false;
-try{var _390b=JSON.parse(localStorage.getItem('shg_base390')||'null');if(_390b&&_390b.build===SH_BUILD)_390base=_390b.tag}catch(e){}
-function _390tag(r){try{return (r.headers.get('etag')||'')+'|'+(r.headers.get('last-modified')||'')+'|'+(r.headers.get('content-length')||'')}catch(e){return ''}}
-function _390setBase(tag){_390base=tag;try{localStorage.setItem('shg_base390',JSON.stringify({build:SH_BUILD,tag:tag}))}catch(e){}try{localStorage.removeItem('shg_upd_try')}catch(e){}}
-function _390inRoom(){try{return typeof room!=='undefined'&&!!room}catch(e){return false}}
-function _390defer(){
-if(_390inRoom())return true;
-if(document.hidden)return true;
-try{if(typeof roomMinimized!=='undefined'&&roomMinimized)return true}catch(e){}
-try{if(sessionStorage.getItem('sh_oauth_pending'))return true}catch(e){}
-var q=new URLSearchParams(location.search);if(q.has('code')||location.hash.indexOf('access_token')>=0)return true;
-if(typeof isGameOpen==='function'&&isGameOpen())return true;
-if(document.querySelector('.rocketOverlay'))return true;
-var a=document.activeElement;
-if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')&&a.value&&String(a.value).trim())return true;
-return false;
-}
-function _390apply(newBuild,tag){
-if(_390defer()){
-if(!_390inRoom()&&!_390noted){_390noted=true;try{toast('🔄 Update ready — game/lekha shesh holei auto update hobe')}catch(e){}}
-setTimeout(function(){_390apply(newBuild,tag)},15000);return;
-}
-var tr={};try{tr=JSON.parse(localStorage.getItem('shg_upd_try')||'{}')}catch(e){}
-if(newBuild===SH_BUILD)return;
-if(tr.b===newBuild&&(tr.n||0)>=2&&Date.now()-(tr.at||0)<600000){_390base=tag;return}
-try{localStorage.setItem('shg_upd_try',JSON.stringify({b:newBuild,n:tr.b===newBuild?(tr.n||0)+1:1,at:Date.now()}))}catch(e){}
-try{localStorage.setItem('shg_base390',JSON.stringify({build:newBuild,tag:tag||''}))}catch(e){}
-var st={at:Date.now(),build:newBuild,meId:(typeof me!=='undefined'&&me)?me.id:null,
-roomId:(typeof room!=='undefined'&&room)?room.id:null,
-seatNo:(typeof mySeat!=='undefined'&&mySeat)?mySeat.seat_no:null,
-muted:(typeof muted!=='undefined')?!!muted:false,
-speakerOn:(typeof speakerOn!=='undefined')?!!speakerOn:true,
-minimized:(typeof roomMinimized!=='undefined')?!!roomMinimized:false,
-page:_390page()};
-_390save(st);
-try{if(typeof me!=='undefined'&&me)localStorage.setItem('shg_me',JSON.stringify(me))}catch(e){}
-try{toast(st.roomId?'🔄 Update hocche — ber hote hobe na, eki room-e firiye anchi…':'🔄 Update hocche — ber hote hobe na…')}catch(e){}
-setTimeout(function(){
-if(_390defer()){setTimeout(function(){_390apply(newBuild,tag)},15000);return}
-var q=new URLSearchParams(location.search);q.delete('buildcheck');q.set('v',Date.now());
-location.replace(location.pathname+'?'+q.toString()+location.hash);
-},1300);
-}
-function _390verify(tag){
-fetch(location.pathname+'?buildcheck='+Date.now(),{cache:'no-store',headers:{Range:'bytes=1100000-1800000'}})
-.then(function(r){return r.text()})
-.then(function(t){
-var m=String(t).match(/SH_BUILD='([^']+)'/);
-if(!m)return fetch(location.pathname+'?buildcheck='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t2){
-var m2=String(t2).match(/SH_BUILD='([^']+)'/);_390busy=false;if(!m2)return;
-if(m2[1]===SH_BUILD)_390setBase(tag);else _390apply(m2[1],tag);
-});
-_390busy=false;
-if(m[1]===SH_BUILD)_390setBase(tag);else _390apply(m[1],tag);
-})
-.catch(function(){_390busy=false});
-}
-function _390run(){
-if(_390busy||document.hidden||!navigator.onLine||_390inRoom())return;
-_390busy=true;
-var ctl=null,timer=null;
-try{if(window.AbortController){ctl=new AbortController();timer=setTimeout(function(){try{ctl.abort()}catch(e){}},15000)}}catch(e){}
-fetch(location.pathname+'?buildcheck='+Date.now(),{method:'HEAD',cache:'no-store',signal:ctl?ctl.signal:undefined})
-.then(function(r){if(timer)clearTimeout(timer);
-var tag=_390tag(r);
-if(_390base&&tag&&tag===_390base){_390busy=false;return}
-_390verify(tag);
-})
-.catch(function(){if(timer)clearTimeout(timer);_390busy=false;if(!_390base)_390verify('')});
-}
-setTimeout(_390run,4000);
-setInterval(_390run,45000);
-document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(_390run,1200)});
-window.addEventListener('focus',function(){setTimeout(_390run,800)});
-window.addEventListener('online',function(){setTimeout(_390run,1500)});
+try{ /*Board399: auto-update/auto-reload puropuri bondho (ager moto). Kono build check, toast, resume-enter ba reload hobe na — room/Home/minimize kothao na. Notun build pete user nije app bondho kore khulbe. Purano update state muche deya holo jeno ager resume ar room-e tene na ney. Voice code-e hat nai.*/
+try{localStorage.removeItem('shg_resume390');localStorage.removeItem('shg_base390');localStorage.removeItem('shg_upd_try')}catch(e){}
+try{sessionStorage.removeItem('shg_resume390')}catch(e){}
 }catch(e){}
 
 try{const _fxSweep=force=>{
