@@ -3705,7 +3705,7 @@ body.sh-lite .profFriendHands,body.sh-slow .profFriendHands{animation:none}
 <div id="roomView"><main>
 <div class="glass roomtop"><div class="grow"><div class="roomidbox" onclick="openRoomMembers()" title="Room ID and people in this room"><div id="roomCoverThumb">🎙️</div><div><b id="roomName"></b><span class="badge" id="roomMeta"></span> <span class="roomLvBadge" id="roomLvBadge" onclick="event.stopPropagation();openRoomLevel()" title="Room Level">🏠 Room Lv.1</span></div></div>
 <div id="announce"></div><button class="trophybtn" onclick="openContribution()">🏆 <span id="contrib">0</span> ›</button></div>
-<div class="topbtns"><button class="rtHeart" id="rtHeartBtn" style="display:none" onclick="toggleFavRoom()" title="Follow this room" aria-label="Follow this room">🤍</button><button class="rtSettings" id="rtSettingsBtn" style="display:none" onclick="roomSettings()" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8.2A3.8 3.8 0 1 0 12 15.8 3.8 3.8 0 0 0 12 8.2Z" fill="#fff"/><path d="M19.4 13.5c.1-.5.1-1 0-1.5l2-1.6-2-3.4-2.4 1a8 8 0 0 0-1.3-.8L15.3 4h-4l-.4 2.6a8 8 0 0 0-1.3.8l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 1.5l-2 1.6 2 3.4 2.4-1c.4.3.8.6 1.3.8l.4 2.6h4l.4-2.6c.5-.2.9-.5 1.3-.8l2.4 1 2-3.4-2-1.6Z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/></svg></button><button class="rtShare" onclick="shareRoom()" title="Share" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.3 10.8 15.2 6.7M8.3 13.2l6.9 4.1" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/><circle cx="5.8" cy="12" r="3" fill="#fff"/><circle cx="18" cy="5.5" r="3" fill="#fff"/><circle cx="18" cy="18.5" r="3" fill="#fff"/><circle cx="5.8" cy="12" r="1.15" fill="#079b72"/><circle cx="18" cy="5.5" r="1.15" fill="#079b72"/><circle cx="18" cy="18.5" r="1.15" fill="#079b72"/></svg></button><button class="rtExit" onclick="confirmLeave()" title="Exit" aria-label="Exit"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M6.7 6.2a8 8 0 1 0 10.6 0" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></button></div></div>
+<div class="topbtns"><button class="rtSettings" id="rtSettingsBtn" style="display:none" onclick="roomSettings()" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8.2A3.8 3.8 0 1 0 12 15.8 3.8 3.8 0 0 0 12 8.2Z" fill="#fff"/><path d="M19.4 13.5c.1-.5.1-1 0-1.5l2-1.6-2-3.4-2.4 1a8 8 0 0 0-1.3-.8L15.3 4h-4l-.4 2.6a8 8 0 0 0-1.3.8l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 1.5l-2 1.6 2 3.4 2.4-1c.4.3.8.6 1.3.8l.4 2.6h4l.4-2.6c.5-.2.9-.5 1.3-.8l2.4 1 2-3.4-2-1.6Z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/></svg></button><button class="rtShare" onclick="shareRoom()" title="Share" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.3 10.8 15.2 6.7M8.3 13.2l6.9 4.1" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/><circle cx="5.8" cy="12" r="3" fill="#fff"/><circle cx="18" cy="5.5" r="3" fill="#fff"/><circle cx="18" cy="18.5" r="3" fill="#fff"/><circle cx="5.8" cy="12" r="1.15" fill="#079b72"/><circle cx="18" cy="5.5" r="1.15" fill="#079b72"/><circle cx="18" cy="18.5" r="1.15" fill="#079b72"/></svg></button><button class="rtExit" onclick="confirmLeave()" title="Exit" aria-label="Exit"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M6.7 6.2a8 8 0 1 0 10.6 0" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></button></div></div>
 <p id="voiceNote"></p>
 <button id="magicBallBtn" style="display:none" onclick="openMagicBall()" title="Magic Ball" aria-label="Magic Ball"><span class="mbOrb"></span><span id="magicPendingBadge" class="mbPendingBadge" hidden></span></button><div class="roomside"><div class="sidebtn" onclick="openEvents()"><div class="evicon ev1" id="roomEventIcon">🎁</div>Event</div><div class="sidebtn" onclick="openLuckyBag()"><div class="evicon ev2">🧧</div>Lucky Bag</div><div class="sidebtn" onclick="rocketPanel()"><div class="evicon ev3">🚀</div>Rocket</div><div class="sidebtn" onclick="openContribution()"><div class="evicon ev4">🏆</div>Ranking</div></div><div id="roomCoverBanner"></div><div class="seats" id="seats"></div><div style="text-align:center"><span class="comemic">🎙️ Come on mic and chat together~</span></div>
 <div class="welcomebox">Welcome to SH-Group! Please respect each other and talk politely. Abusing, third-party advertising, fake official information and politically sensitive topics are strictly prohibited. Please report if you find these situations.</div><div class="announceWrap"><div class="announcebox" id="announceBox" onclick="toggleAnnouncement(event)" title="Announcement"><div class="announceHead"><span>Announcement</span><span class="editpen" onclick="event.stopPropagation();editAnnouncement()">✎</span><span class="announceToggle">⌃</span></div><div id="roomAnnounce2"></div></div></div>
@@ -4864,7 +4864,7 @@ return}
 const _rlIds=kind==='recent'?myRecentRoomIds():myFavRoomIds();
 const _rlEntries=kind==='recent'?rlRecentEntries():rlFavEntries().filter(x=>x.on);
 const list=_rlIds.map(id=>allRooms.find(r=>String(r.id)===String(id))||(()=>{const e=_rlEntries.find(x=>String(x.id)===String(id));return e&&e.name?{id:e.id,owner_id:e.owner_id,name:e.name,announcement:e.announcement||''}:null})()).filter(Boolean).filter(r=>!ownRoom||String(r.id)!==String(ownRoom.id));
-el.innerHTML=list.length?list.map(r=>mineRoomRow(r,false)).join(''):(kind==='recent'?'<div class="mineEmpty">No recent rooms yet. Rooms you visit will show here.</div>':'<div class="mineEmpty">No followed rooms yet. Tap the 🤍 heart at the top inside a room.</div>');
+el.innerHTML=list.length?list.map(r=>mineRoomRow(r,false)).join(''):(kind==='recent'?'<div class="mineEmpty">No recent rooms yet. Rooms you visit will show here.</div>':'<div class="mineEmpty">No followed rooms yet.</div>');
 if(typeof syncRoomLists==='function')syncRoomLists(false);
 if(typeof ensureRoomListRooms==='function')ensureRoomListRooms(_rlIds,kind)}
 function roomRow(r){return mineRoomRow(r,false)}
@@ -10357,7 +10357,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-no-select-smooth-touch-325';
+const SH_BUILD='2026-12-21-room-name-scroll-no-heart-326';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -11479,4 +11479,26 @@ button,a,[onclick]{touch-action:manipulation}
 ['contextmenu','selectstart','dragstart'].forEach(function(n){document.addEventListener(n,function(e){if(!ed(e.target))e.preventDefault()},{capture:true})});
 document.addEventListener('selectionchange',function(){try{var sel=getSelection();if(sel&&!sel.isCollapsed&&sel.anchorNode){var el=sel.anchorNode.nodeType===1?sel.anchorNode:sel.anchorNode.parentElement;if(el&&!ed(el))sel.removeAllRanges()}}catch(e){}});
 })();
+</script><style id="sh326css">
+.rtHeart{display:none!important}
+#roomName .rnScroll{display:block;overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+#roomName .rnScroll>i{display:inline-block;font-style:normal;white-space:nowrap;animation:rnScrollRun var(--rndur,10s) linear infinite}
+#roomName .rnGap{display:inline-block;padding:0 .55em;opacity:.55;font-size:.72em;vertical-align:middle}
+@keyframes rnScrollRun{0%,10%{transform:translateX(0)}90%,100%{transform:translateX(-50%)}}
+</style><script id="sh326js">
+(function(){var el=document.getElementById('roomName');if(!el)return;var busy=false,last='';
+function esc326(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function apply(){if(busy)return;var name=(el.querySelector('.rnScroll')?(el.getAttribute('data-rn')||''):(el.textContent||'')).trim();if(!name)return;
+if(el.querySelector('.rnScroll')&&last===name)return;
+busy=true;el.textContent=name;
+requestAnimationFrame(function(){try{
+var over=el.scrollWidth>el.clientWidth+2;
+if(over){var dur=Math.max(7,Math.min(16,Math.round(name.length*0.5)));
+el.setAttribute('data-rn',name);el.title=name;
+el.innerHTML='<span class="rnScroll" style="--rndur:'+dur+'s"><i>'+esc326(name)+'<span class="rnGap">✦</span>'+esc326(name)+'<span class="rnGap">✦</span></i></span>';
+last=name}else{el.removeAttribute('data-rn');el.title='';last=''}
+}catch(e){}busy=false})}
+new MutationObserver(function(){if(!busy)apply()}).observe(el,{childList:true,characterData:true,subtree:true});
+window.addEventListener('resize',function(){last='';var n=el.getAttribute('data-rn');if(n)el.textContent=n;apply()});
+apply()})();
 </script></body></html>
