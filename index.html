@@ -10180,12 +10180,23 @@ function dismissInstallBar(){const ua=navigator.userAgent||'';if(/Android/.test(
 async function installApp(){
 const ua=navigator.userAgent||'',isIOS=/iPhone|iPad|iPod/.test(ua),isAndroid=/Android/.test(ua);
 if(isAndroid){
-
+toast('⬇️ App downloading — when it finishes, tap the file to Install. If asked, Allow "Install unknown apps".');
+try{
+const r=await fetch(new URL('SH-Group-Client.apk.b64',location.href).href,{cache:'no-store'});
+if(!r.ok)throw new Error('apk');
+const t=(await r.text()).replace(/\s+/g,'');
+const bin=atob(t);const bytes=new Uint8Array(bin.length);
+for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
+const a=document.createElement('a');a.href=url;a.download='SH-Group-Client.apk';
+document.body.appendChild(a);a.click();a.remove();
+setTimeout(()=>URL.revokeObjectURL(url),60000);
+}catch(e){
 const a=document.createElement('a');
 a.href=new URL('SH-Group-Client.apk',location.href).href;
 a.download='SH-Group-Client.apk';
 document.body.appendChild(a);a.click();a.remove();
-toast('⬇️ App downloading — when it finishes, tap the file to Install. If asked, Allow "Install unknown apps".');
+}
 return;
 }
 if(deferredInstallPrompt){
@@ -10196,7 +10207,7 @@ deferredInstallPrompt=null;updateInstallBar();return;
 if(isIOS){toast('📲 On iPhone: tap Share (⬆️) below → "Add to Home Screen" → Add. SH-Group will be on your phone.');return}
 toast('📲 Open this website in your phone browser and tap the Install button above (Android will download the APK).');
 }
-if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{});if(window.caches)caches.keys().then(ks=>ks.forEach(k=>caches.delete(k))).catch(()=>{})}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 updateInstallBar();window.addEventListener('pageshow',updateInstallBar);document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateInstallBar()});setInterval(()=>{if(!document.hidden)updateInstallBar()},20000);
 </script>
 <script>
