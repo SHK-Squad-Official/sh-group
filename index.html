@@ -6814,7 +6814,9 @@ const ROCKET_TIERS=[3000000,6000000,15000000,30000000,40000000,60000000];
 const ROCKET_COLORS=[['#ff1744','#ff8a80','#fff'],['#ff2e9e','#c77dff','#ffe082'],['#7b2ff7','#e040fb','#ffd600'],['#ffb300','#ff7a00','#fff59d'],['#1267e8','#35b6ff','#ffd600'],['#00c853','#69f0ae','#ffd600']];
 const ROCKET_NAMES=['RED','PINK','PURPLE','GOLD','BLUE','GREEN'];
 
-const ROCKET_XP=[50,100,175,275,450,650];
+const ROCKET_XP_TOP=[[150,100,60],[300,195,120],[525,340,210],[825,535,330],[1350,875,540],[1950,1270,780]];
+const ROCKET_XP=ROCKET_XP_TOP.map(x=>x[0]);
+function rocketXpFor(tier,rank){tier=Math.max(1,Math.min(6,Number(tier)||1));rank=Math.max(1,Math.min(3,Number(rank)||1));return ROCKET_XP_TOP[tier-1][rank-1]}
 const LEVEL_XP=[0,1000,3000,6000,10000,16000,24000,35000,50000,70000];
 const ROCKET_EXP_MIN_GIFT=50000,ROCKET_EXP_TOP=3;
 function rocketSegmentLength(tier){const tiers=rocketTiers();tier=Math.max(1,Math.min(tiers.length,Number(tier)||1));
@@ -6832,7 +6834,7 @@ return Object.values(by).sort((a,b)=>(b.total-a.total)||(a.lastAt-b.lastAt))}
 function rocketExpReceivers(rid,tier,contributors){tier=Math.max(1,Math.min(6,Number(tier)||1));
 const list=contributors||rocketSegmentContributors(rid,rocketSegmentLength(tier));
 return list.filter(x=>(Number(x.total)||0)>=ROCKET_EXP_MIN_GIFT).slice(0,ROCKET_EXP_TOP)
-.map((x,i)=>({id:x.id,name:x.name,avatar:x.avatar||'',total:Number(x.total)||0,rank:i+1,exp:ROCKET_XP[tier-1]}))}
+.map((x,i)=>({id:x.id,name:x.name,avatar:x.avatar||'',total:Number(x.total)||0,rank:i+1,exp:rocketXpFor(tier,i+1)}))}
 function rocketPersonAvatar(x){const av=(x&&x.avatar)||(x&&x.id!=null&&typeof avatarOf==='function'?avatarOf(x.id,profiles[x.id]):'')||'';
 return av&&av.length<60000?av:''}
 function rocketTop1Html(top1,tier){if(!top1)return'';const av=rocketPersonAvatar(top1);
@@ -6907,7 +6909,7 @@ function showRocketLaunch(x){const tier=Math.max(1,Math.min(6,Number(x.tier)||1)
 if(!x.preview&&(!room||String(room.id)!==String(x.roomId)))return;
 document.querySelectorAll('.rocketOverlay').forEach(e=>e.remove());if(rocketOverlayTimer)clearTimeout(rocketOverlayTimer);
 const top1=x.top1||(x.preview&&me?{id:me.id,name:me.name,avatar:extra.avatar||'',total:0}:null);
-const receivers=(x.expReceivers&&x.expReceivers.length)?x.expReceivers:(x.preview&&top1?[{id:top1.id,name:top1.name,avatar:top1.avatar||'',total:top1.total||0,rank:1,exp:ROCKET_XP[tier-1]}]:[]);
+const receivers=(x.expReceivers&&x.expReceivers.length)?x.expReceivers:(x.preview&&top1?[{id:top1.id,name:top1.name,avatar:top1.avatar||'',total:top1.total||0,rank:1,exp:rocketXpFor(tier,1)}]:[]);
 const d=document.createElement('div');d.className='rocketOverlay lv'+tier+(top1?' hasTop1':'');d.dataset.born=Date.now();
 d.innerHTML=`${rocketTop1Html(top1,tier)}<div class="rocketCount">9</div><div class="rocketShipWrap"><div class="rocketFighterLaunch">${rpFighterSvg(tier,'rocketLaunchFighter')}</div><div class="rpPlatform rocketLaunchPlatform"></div><div class="rocketSmoke">💨</div></div>`;
 document.body.appendChild(d);try{navigator.vibrate&&navigator.vibrate(160)}catch(e){}
@@ -6954,7 +6956,7 @@ const roomCover=rocketRoomCover(targetRoom,gv);
 const st=rocketRoomState(rid),key=String(rid)+'-'+(Number(cycle)||0)+'-'+tier;
 let claim=(st.claims||[]).find(c=>c.key===key);
 const contributors=rocketSegmentContributors(rid,rocketSegmentLength(tier));
-const clean=x=>x?{id:x.id,name:x.name,avatar:(x.avatar&&x.avatar.length<30000)?x.avatar:'',total:Number(x.total)||0,rank:x.rank||1,exp:x.exp||ROCKET_XP[tier-1]}:null;
+const clean=x=>x?{id:x.id,name:x.name,avatar:(x.avatar&&x.avatar.length<30000)?x.avatar:'',total:Number(x.total)||0,rank:x.rank||1,exp:rocketXpFor(tier,x.rank||1)}:null;
 let top1=(claim&&claim.top1)||clean(contributors[0]);
 let receivers=(claim&&claim.expReceivers&&claim.expReceivers.length)?claim.expReceivers:rocketExpReceivers(rid,tier,contributors).map(clean);
 if(!claim){
@@ -7024,7 +7026,7 @@ if(typeof renderMe==='function')renderMe();
 return gain}
 function awardRocketXp(key,tier,rank){if(!key||!me)return 0;const w=rocketXpWallet();
 if(w.seen.includes(key))return 0;w.seen.push(key);w.seen=w.seen.slice(-300);
-const before=rocketLevelInfo().level,gain=ROCKET_XP[Math.max(1,Math.min(6,Number(tier)||1))-1];
+const before=rocketLevelInfo().level,gain=rocketXpFor(tier,rank);
 w.xp=(Number(w.xp)||0)+gain;extra.rocketXp=w.xp;extra.rocketXpSeen=w.seen;
 const info=rocketLevelInfo();extra.level=info.level;saveExtra();
 toast('⭐ Rocket Lv.'+tier+' TOP'+(rank||1)+' EXP +'+gain+' · Total '+fmt(info.xp)+' XP'+(info.level>before?' · 🎉 LEVEL UP! Lv.'+info.level:''));
@@ -7215,7 +7217,7 @@ const receivers=(Array.isArray(ev.receivers)?ev.receivers:[])
 .filter(x=>x&&x.id!=null&&(Number(x.total)||0)>=ROCKET_EXP_MIN_GIFT)
 .slice(0,3).map((x,i)=>({id:Number(x.id),name:String(x.name||'SH User').slice(0,60),
 avatar:(x.avatar&&String(x.avatar).length<30000)?x.avatar:'',
-total:Number(x.total)||0,rank:Math.max(1,Math.min(3,Number(x.rank)||i+1)),exp:ROCKET_XP[tier-1]}));
+total:Number(x.total)||0,rank:Math.max(1,Math.min(3,Number(x.rank)||i+1)),exp:rocketXpFor(tier,Math.max(1,Math.min(3,Number(x.rank)||i+1)))}));
 const st=rocketRoomState(ev.roomId);
 const at=Number(ev.at)||Date.now();
 if(!st.lastLaunch||at>=(Number(st.lastLaunch.at)||0))
@@ -7270,7 +7272,7 @@ function rpPodiumHtml(list,tier){const order=[2,1,3];tier=Math.max(1,Math.min(6,
 return `<div class="rpPodium">${order.map(rank=>{const x=(list||[]).find(v=>Number(v.rank)===rank)||(list||[])[rank-1];
 if(!x)return `<div class="rpPod p${rank}"><div class="podRank">Top ${rank}</div><div class="rpPodAva">?</div><div class="rpPodName">No gifter yet</div><div class="rpPodCoin">🪙 0</div></div>`;
 const av=rocketPersonAvatar(x);
-return `<div class="rpPod p${rank}" ${x.id!=null?`onclick="seatProfileById(${Number(x.id)})"`:''}><div class="podRank">Top ${rank}</div><div class="rpPodAva" ${av?`style="background-image:url(${esc(av)})"`:''}>${av?'':esc((x.name||'?')[0].toUpperCase())}</div><div class="rpPodName">${x.id!=null?svipName(x.name,x.id):esc(x.name||'SH User')}</div><div class="rpPodCoin">🪙 ${fmtFull(x.total)}</div><div class="rpPodCoin" style="font-size:11px;color:#cfe8ff">${x.id!=null?'ID '+(100000+Number(x.id))+' · ':''}${(Number(x.total)||0)>=ROCKET_EXP_MIN_GIFT?'⭐ +'+ROCKET_XP[tier-1]+' EXP at burst':'Gift 50,000+ for EXP'}</div></div>`}).join('')}</div>`}
+return `<div class="rpPod p${rank}" ${x.id!=null?`onclick="seatProfileById(${Number(x.id)})"`:''}><div class="podRank">Top ${rank}</div><div class="rpPodAva" ${av?`style="background-image:url(${esc(av)})"`:''}>${av?'':esc((x.name||'?')[0].toUpperCase())}</div><div class="rpPodName">${x.id!=null?svipName(x.name,x.id):esc(x.name||'SH User')}</div><div class="rpPodCoin">🪙 ${fmtFull(x.total)}</div><div class="rpPodCoin" style="font-size:11px;color:#cfe8ff">${x.id!=null?'ID '+(100000+Number(x.id))+' · ':''}${(Number(x.total)||0)>=ROCKET_EXP_MIN_GIFT?'⭐ +'+rocketXpFor(tier,rank)+' EXP at burst':'Gift 50,000+ for EXP'}</div></div>`}).join('')}</div>`}
 let rocketPreviewTier=0,rocketRewardTab='TOP1',_rpRefreshing=false;function rocketPanel(preview,tab,skipRefresh){if(preview)rocketPreviewTier=Math.max(1,Math.min(6,Number(preview)||1));if(tab)rocketRewardTab=tab;if(me)adoptServerXp(me.id,userXpOf(me.id));const rid=room?room.id:null,info=rocketProgressInfo(rid),li=rocketLevelInfo();const viewTier=rocketPreviewTier||info.nextTier;const viewPct=viewTier<info.nextTier?100:viewTier===info.nextTier?info.pct:0;
 const st=rid==null?{claims:[]}:rocketRoomState(rid),now=Date.now();
 const claims=(st.claims||[]).filter(c=>!c.claimed&&now-(c.at||0)<ROCKET_CLAIM_WINDOW_MS);
@@ -7311,11 +7313,11 @@ openModal(`<div class="rocketPanelWrap">
 <div class="rpTabs">${['TOP1','TOP2','TOP3','IN ROOM'].map(t=>`<button class="${rocketRewardTab===t?'on':''}" onclick="rocketPanel(0,'${t}')">${t}</button>`).join('')}</div>
 <div class="rpCards">
 <div class="rpCard"><span class="ic">🎁</span><small>Free Gift<br>🪙 10,000</small><button ${freeDone?'disabled':''} onclick="claimRocketFreeGift()">${freeDone?'✅ Claimed':'Claim Free'}</button></div>
-<div class="rpCard"><span class="ic">⭐</span><small>EXP +${ROCKET_XP[rewardTier-1]}<br>50,000+ gift</small><button onclick="openLevel()">Level ${li.level}</button></div>
+<div class="rpCard"><span class="ic">⭐</span><small>TOP1 +${rocketXpFor(rewardTier,1)} · TOP2 +${rocketXpFor(rewardTier,2)} · TOP3 +${rocketXpFor(rewardTier,3)} EXP<br>50,000+ gift</small><button onclick="openLevel()">Level ${li.level}</button></div>
 <div class="rpCard"><span class="ic">💫</span><small>Galaxy Frame<br>Level 3 e free</small><button onclick="claimRocketFrame()">${frameOwned?'Use Frame':'Get Frame'}</button></div>
 <div class="rpCard"><span class="ic">🪙</span><small>Coin Rain<br>First ${rocketReceiverLimit()} · 170K</small><button onclick="claimRocket('${claims[0]?claims[0].key:''}')" ${claims.length?'':'disabled'}>${claims.length?'Claim Coin':'No Rain Now'}</button></div>
 </div>
-<div class="rpNote" style="text-align:center;margin-top:8px">Rocket Lv.${rewardTier} flies next — TOP1/2/3 with 50,000+ gift get +${ROCKET_XP[rewardTier-1]} EXP each at burst</div>
+<div class="rpNote" style="text-align:center;margin-top:8px">Rocket Lv.${rewardTier} flies next — TOP1/2/3 with 50,000+ gift get +${rocketXpFor(rewardTier,1)} / +${rocketXpFor(rewardTier,2)} / +${rocketXpFor(rewardTier,3)} EXP at burst</div>
 ${rewardList.length?rocketRewardRowsHtml(rewardList):'<div class="rpNote" style="text-align:center">Gift at least 50,000 coins in this rocket to enter TOP3 EXP. Only 50,000+ gift can catch EXP.</div>'}
 ${lastLaunch?`<div class="rpNote" style="text-align:center;margin-top:8px">Last Rocket Lv.${lastLaunch.tier} EXP receivers</div>${rocketRewardRowsHtml(lastLaunch.expReceivers)}`:''}
 </div>
@@ -9055,7 +9057,7 @@ openModal(`<div class="lvPage"><div class="lvHead"><button class="lvBack" onclic
 <div class="lvBarRow"><div class="lvBar"><i style="width:${li.maxed?100:Math.max(2,Math.min(100,li.pct))}%"></i></div>${li.maxed?'':`<span class="lvNext">Lv.${li.level+1}</span>`}</div>
 <div class="lvNeed">${li.maxed?'🏆 Highest User Level reached (max 130)':'Need '+fmtFull(li.left)+' EXP to reach the next level'}</div>
 <button class="lvHow" onclick="toggleLvHow()">How to upgrade? 🪙</button>
-${lvHowOpen?`<div class="lvHowBox">🎁 Gift EXP: gift in ANY room — every full 250,000 gift coins = +100 EXP. Small gifts add up.<br>⭐ Rocket EXP: TOP1/2/3 gifters (min 50,000 gift) get +50 to +650 EXP by rocket level.<br>XP and Level never reset. Highest level is <b>130</b> — Lv.130 Medal is the last medal.</div>`:''}
+${lvHowOpen?`<div class="lvHowBox">🎁 Gift EXP: gift in ANY room — every full 250,000 gift coins = +100 EXP. Small gifts add up.<br>⭐ Rocket EXP: TOP1 gifters (min 50,000 gift) get +150 to +1,950 EXP by rocket level; TOP2 gets less and TOP3 gets less than TOP2.<br>XP and Level never reset. Highest level is <b>130</b> — Lv.130 Medal is the last medal.</div>`:''}
 </div>
 <div class="lvSecTitle">Level</div><div class="lvRanges">${rangeHtml}</div>
 <div class="lvSecTitle">Medal</div><div class="lvMedalGrid">${medalHtml}</div>`}
@@ -10843,7 +10845,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-distance-voice-gain-377';
+const SH_BUILD='2026-12-21-rocket-big-fire-top-exp-378';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -12368,7 +12370,7 @@ showRocketLaunch=function(x){const tier=Math.max(1,Math.min(6,Number(x.tier)||1)
 if(!x.preview&&(!room||String(room.id)!==String(x.roomId)))return;
 document.querySelectorAll('.rocketOverlay').forEach(e=>e.remove());if(rocketOverlayTimer)clearTimeout(rocketOverlayTimer);
 const top1=x.top1||(x.preview&&me?{id:me.id,name:me.name,avatar:extra.avatar||'',total:0}:null);
-const receivers=(x.expReceivers&&x.expReceivers.length)?x.expReceivers:(x.preview&&top1?[{id:top1.id,name:top1.name,avatar:top1.avatar||'',total:top1.total||0,rank:1,exp:ROCKET_XP[tier-1]}]:[]);
+const receivers=(x.expReceivers&&x.expReceivers.length)?x.expReceivers:(x.preview&&top1?[{id:top1.id,name:top1.name,avatar:top1.avatar||'',total:top1.total||0,rank:1,exp:rocketXpFor(tier,1)}]:[]);
 const av=top1?rocketPersonAvatar(top1):'';
 const gifts=Array.from({length:14},(_,i)=>`<span class="r343Gift" style="left:${4+i*6.8}%;animation-duration:${2.6+(i%5)*.55}s;animation-delay:${(i%7)*.45}s">${['🎁','🪙','🎁','✨'][i%4]}</span>`).join('');
 const d=document.createElement('div');d.className='rocketOverlay r343 lv'+tier;d.dataset.born=Date.now();
@@ -12404,7 +12406,7 @@ setTimeout(()=>{d.remove();renderRocketClaimPill()},x.preview?9200:17500)};
 /* Board344: rocket reward list always + Go banner catch-up (voice untouched) */
 function r344Hist(){extra.rocketRewardHistory=Array.isArray(extra.rocketRewardHistory)?extra.rocketRewardHistory:[];return extra.rocketRewardHistory}
 function r344Norm(entry){if(!entry||!entry.key||entry.roomId==null)return null;const tier=Math.max(1,Math.min(6,Number(entry.tier)||1));
-const receivers=(Array.isArray(entry.receivers)?entry.receivers:(entry.expReceivers||[])).filter(x=>x).slice(0,3).map((x,i)=>({id:x.id!=null?Number(x.id):null,name:String(x.name||'SH User').slice(0,60),avatar:(x.avatar&&String(x.avatar).length<30000)?x.avatar:'',total:Number(x.total)||0,rank:Math.max(1,Math.min(3,Number(x.rank)||i+1)),exp:Number(x.exp)||ROCKET_XP[tier-1]}));
+const receivers=(Array.isArray(entry.receivers)?entry.receivers:(entry.expReceivers||[])).filter(x=>x).slice(0,3).map((x,i)=>({id:x.id!=null?Number(x.id):null,name:String(x.name||'SH User').slice(0,60),avatar:(x.avatar&&String(x.avatar).length<30000)?x.avatar:'',total:Number(x.total)||0,rank:Math.max(1,Math.min(3,Number(x.rank)||i+1)),exp:rocketXpFor(tier,Math.max(1,Math.min(3,Number(x.rank)||i+1)))}));
 return{key:String(entry.key),roomId:entry.roomId,roomName:String(entry.roomName||'SH-Group').slice(0,80),roomDisplayId:entry.roomDisplayId||'',tier,at:Number(entry.at)||Date.now(),top1:entry.top1||receivers[0]||null,receivers}}
 function r344Record(entry){const e=r344Norm(entry);if(!e)return null;const h=r344Hist();const i=h.findIndex(x=>x.key===e.key);
 if(i>=0){const old=h[i];h[i]=Object.assign({},old,e,{receivers:e.receivers.length?e.receivers:(old.receivers||[]),top1:e.top1||old.top1,roomName:e.roomName!=='SH-Group'?e.roomName:old.roomName})}else h.push(e);
@@ -14160,6 +14162,61 @@ setInterval(function(){
   else if(musicPlaying375()&&seated&&!mixDest375)setupMix375();
   else applyGains375();
  }catch(e){}},900);
+}catch(e){}})();
+</script>
+
+<style id="sh378css">
+/* Board378: launch rocket boro, pura room jure charipash agun.
+   Board362 compact rocket override kore user-er notun chawa onujayi. */
+.rocketOverlay,.rocketOverlay.r343{background:radial-gradient(circle at 50% 62%,#ff6a004d,transparent 42%),radial-gradient(circle at 50% 28%,#7b1fa24d,transparent 48%),linear-gradient(180deg,#010208fa,#16051df7 55%,#000000fc)!important;overflow:hidden!important}
+.rocketOverlay .r343Ship{width:min(76vw,340px)!important;left:50%!important;top:61%!important;transform:translate(-50%,-50%)!important;z-index:6!important;filter:drop-shadow(0 22px 30px #000d) drop-shadow(0 0 46px #ff6a00cc) drop-shadow(0 0 110px #ff2e7e66)!important}
+.rocketOverlay .r343Ship img,.rocketOverlay .rocketShipWrap img,.rocketOverlay img.r347Rocket,.rocketOverlay .rocketLaunchFighter{height:min(50vh,420px)!important;width:auto!important;max-width:min(76vw,340px)!important;object-fit:contain!important;margin:0 auto!important}
+.rocketOverlay .rocketShipWrap,.rocketOverlay.hasTop1 .rocketShipWrap{width:min(76vw,340px)!important;height:auto!important;left:50%!important;top:61%!important;transform:translate(-50%,-50%)!important;z-index:6!important}
+.rocketOverlay .r343Count,.rocketOverlay .rocketCount{top:37%!important;z-index:8!important}
+.rocketOverlay .r343Top{z-index:9!important}
+.rocketOverlay .r343Flames{bottom:-18%!important;gap:16px!important;z-index:-1}
+.rocketOverlay .r343Flames i{width:26px!important;height:120px!important;filter:blur(1px) drop-shadow(0 0 22px #ff6a00)}
+.rocketOverlay .r343Flames i:nth-child(2){width:36px!important;height:165px!important}
+.rocketOverlay .r348Flame{width:76px!important;height:190px!important;filter:blur(1px) drop-shadow(0 0 30px #ff6a00)}
+.rocketOverlay .r348Flame.fb{width:104px!important;height:235px!important;margin-left:-52px!important}
+.rocketOverlay .r347FireGlow{width:230%!important;height:72%!important;bottom:-12%!important;opacity:.95!important}
+.r378FireWall{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.r378FireWall i{position:absolute;bottom:-34px;width:34px;border-radius:50% 50% 46% 54%/72% 72% 28% 28%;background:radial-gradient(ellipse at 50% 78%,#fff8c9 0 12%,#ffd54f 28%,#ff7a00 58%,#e5390088 78%,transparent 82%);filter:blur(2px) drop-shadow(0 0 18px #ff6a00);transform-origin:50% 100%;animation:r378Flame .72s ease-in-out infinite alternate;opacity:.88}
+.r378FireWall i:nth-child(3n){background:radial-gradient(ellipse at 50% 78%,#fff 0 10%,#ffcc80 30%,#ff5722 62%,#b71c1c77 80%,transparent 84%)}
+@keyframes r378Flame{from{transform:scaleY(.82) scaleX(.92) rotate(-3deg)}to{transform:scaleY(1.18) scaleX(1.08) rotate(3deg)}}
+html.sh-lite .r378FireWall i,html.sh-ulite .r378FireWall i,html.sh363lite .r378FireWall i{animation:none!important;opacity:.62}
+@media(max-height:700px){.rocketOverlay .r343Ship,.rocketOverlay .rocketShipWrap,.rocketOverlay.hasTop1 .rocketShipWrap{width:min(66vw,290px)!important;top:63%!important}.rocketOverlay .r343Ship img,.rocketOverlay .rocketShipWrap img,.rocketOverlay img.r347Rocket,.rocketOverlay .rocketLaunchFighter{height:min(42vh,330px)!important;max-width:min(66vw,290px)!important}.rocketOverlay .r343Count,.rocketOverlay .rocketCount{top:39%!important}}
+@media(prefers-reduced-motion:reduce){.r378FireWall i{animation:none!important}}
+</style>
+<script id="sh378">
+/* Board378: pura room fire wall launch overlay-te. Voice-e haat nai. */
+(function(){try{
+ if(typeof showRocketLaunch!=='function'||showRocketLaunch.__sh378)return;
+ var old378=showRocketLaunch;
+ showRocketLaunch=function(x){
+  var r=old378.apply(this,arguments);
+  try{
+   var d=document.querySelector('.rocketOverlay.r343')||document.querySelector('.rocketOverlay');
+   if(d&&!d.querySelector('.r378FireWall')){
+    var wall=document.createElement('div');wall.className='r378FireWall';
+    var lite=/sh-lite|sh-ulite|sh363lite/.test(document.documentElement.className);
+    var n=lite?14:30;
+    for(var i=0;i<n;i++){
+     var f=document.createElement('i');
+     var left=(i/(n-1))*100;
+     var h=86+((i*47)%150);
+     f.style.left='calc('+left+'% - 17px)';
+     f.style.height=h+'px';
+     f.style.animationDelay=((i%9)*0.09)+'s';
+     f.style.animationDuration=(0.58+(i%5)*0.11)+'s';
+     wall.appendChild(f);
+    }
+    d.insertBefore(wall,d.firstChild);
+   }
+  }catch(e){}
+  return r;
+ };
+ showRocketLaunch.__sh378=1;
 }catch(e){}})();
 </script>
 </body></html>
