@@ -4283,7 +4283,7 @@ function profilePopupHtml(u,opts){opts=opts||{};const pid=Number(u.id),isMe=!!op
    <div class="profName">${svipName(u.name,pid)}${gender?`<span class="profGender ${gender==='female'?'f':''}">${gender==='female'?'♀':'♂'}</span>`:''}</div>
    <div class="profId"><span class="profIdPill" onclick="copyText('${100000+pid}')"><b>ID</b> ${100000+pid} <span class="copyic">⧉</span></span></div>
    ${famRibbon}
-   <div class="profLvRow"><span class="profLv" style="background:linear-gradient(90deg,${lc[0]},${lc[1]})">🛡️ Lv.${level}</span><span class="profFlag" title="Bangladesh">🇧🇩</span>${svipBadge(pid)}${liveRoom?'<span class="badge">● LIVE</span>':''}</div>
+   <div class="profLvRow"><span class="profLv lvTier" style="background:${lvTierGrad(level)}">🛡️ Lv.${level}</span><span class="profFlag" title="Bangladesh">🇧🇩</span>${svipBadge(pid)}${liveRoom?'<span class="badge">● LIVE</span>':''}</div>
    <div class="profMedals">${medals}</div>
    <div class="profStats">
     <div ${isMe?`onclick="openPeople('followers')"`:''}><b id="profFollowersCount">${followers}</b><span>Followers</span></div>
@@ -5379,7 +5379,7 @@ ${!mine?`<button class="spReport" title="Report" onclick="reportOnlineUser(event
 </div>
 ${gender?`<div class="spGenderAge"><span class="${gender==='female'?'f':''}">${gender==='female'?'♀':'♂'}${age!==''?' '+age:''}</span></div>`:''}
 <div class="seatProfName">${svipName(p.name,pid)}</div>
-<div class="seatProfBadges">${svipBadge(pid)}<span class="seatProfLv">⬡ Lv.${lv}</span>${targetOwner?'<span class="seatProfOwner">Owner</span>':targetAdmin?'<span class="seatProfAdmin">Admin</span>':''}</div>
+<div class="seatProfBadges">${svipBadge(pid)}<span class="seatProfLv lvTier" style="background:${lvTierGrad(lv)}">⬡ Lv.${lv}</span>${targetOwner?'<span class="seatProfOwner">Owner</span>':targetAdmin?'<span class="seatProfAdmin">Admin</span>':''}</div>
 ${family?`<div><button class="seatProfFam" onclick="openFamily()">🛡️ ${esc(family)}</button></div>`:''}
 <div class="seatProfMedals">${medals}</div>
 <div class="seatProfId"><span class="idBadge">ID</span> <span class="idcopy" onclick="copyText('${100000+Number(pid)}')">${100000+Number(pid)}</span> &nbsp;|&nbsp; ${fc.followers} Followers</div>
@@ -5448,7 +5448,7 @@ function chatNearBottom(c){return !c||!c.children.length||c.scrollTop+c.clientHe
 function chatScrollBottom(smooth){const c=document.getElementById('chat');if(!c)return;const go=()=>{try{c.scrollTo({top:c.scrollHeight,behavior:smooth?'smooth':'auto'})}catch(e){c.scrollTop=c.scrollHeight}};requestAnimationFrame(go);setTimeout(go,70)}
 function toggleAnnouncement(ev){if(ev)ev.stopPropagation();const b=document.getElementById('announceBox');if(b)b.classList.toggle('expanded')}
 function openChatProfile(pid){pid=Number(pid);if(!pid)return;seatProfileById(pid)}
-function chatPersonHtml(pid,name,av){const id=Number(pid)||0;const click=id?` onclick="openChatProfile(${id})"`:'';const isOwn=room&&id&&String(room.owner_id)===String(id);const isAdm=!isOwn&&id&&typeof roomAdminIds==='function'&&roomAdminIds().map(String).includes(String(id));const role=isOwn?'<span class="chatOwner">Owner</span>':isAdm?'<span class="chatOwner chatAdmin300">Admin</span>':'';const lv=id?userLevelOf(id):1;const medals=[['🏆',1],['⭐',3],['🎖️',5],['💎',10],['👑',20],['🦅',30],['🔥',50],['🌟',80]].filter(x=>lv>=x[1]).map(x=>`<i>${x[0]}</i>`).join('');return `<div class="chatHead300"><span class="chatava chatPerson"${click} ${av?`style="background-image:url(${av})"`:''}>${av?'':esc((name||'?')[0].toUpperCase())}</span><div class="chatWho300"><div class="chatNameRow300">${role}<b class="chatPerson"${click}>${svipName(name,id)}</b>${svipBadge(id)}</div><div class="chatMeta300">${id?`<span class="chatLv">🏅 Lv.${lv}</span><span class="chatMedals300">${medals}</span><span class="chatId"${click}>ID ${100000+id}</span>`:''}</div></div></div>`}
+function chatPersonHtml(pid,name,av){const id=Number(pid)||0;const click=id?` onclick="openChatProfile(${id})"`:'';const isOwn=room&&id&&String(room.owner_id)===String(id);const isAdm=!isOwn&&id&&typeof roomAdminIds==='function'&&roomAdminIds().map(String).includes(String(id));const role=isOwn?'<span class="chatOwner">Owner</span>':isAdm?'<span class="chatOwner chatAdmin300">Admin</span>':'';const lv=id?userLevelOf(id):1;const medals=[['🏆',1],['⭐',3],['🎖️',5],['💎',10],['👑',20],['🦅',30],['🔥',50],['🌟',80]].filter(x=>lv>=x[1]).map(x=>`<i>${x[0]}</i>`).join('');return `<div class="chatHead300"><span class="chatava chatPerson"${click} ${av?`style="background-image:url(${av})"`:''}>${av?'':esc((name||'?')[0].toUpperCase())}</span><div class="chatWho300"><div class="chatNameRow300">${role}<b class="chatPerson"${click}>${svipName(name,id)}</b>${svipBadge(id)}</div><div class="chatMeta300">${id?`<span class="chatLv lvTier" style="background:${lvTierGrad(lv)}">🏅 Lv.${lv}</span><span class="chatMedals300">${medals}</span><span class="chatId"${click}>ID ${100000+id}</span>`:''}</div></div></div>`}
 function chatClearKey(rid){return String((me&&me.id)||0)+':'+String(rid)}
 function chatClearedThrough(rid){try{return Math.max(0,Number((extra.chatCleared||{})[chatClearKey(rid)]||0))}catch(e){return 0}}
 function saveChatCleared(rid,through){if(rid==null)return;extra.chatCleared=extra.chatCleared&&typeof extra.chatCleared==='object'?extra.chatCleared:{};const k=chatClearKey(rid);extra.chatCleared[k]=Math.max(chatClearedThrough(rid),Number(through||0));const keys=Object.keys(extra.chatCleared);if(keys.length>120)keys.slice(0,keys.length-120).forEach(x=>delete extra.chatCleared[x]);saveExtra()}
@@ -5576,7 +5576,7 @@ const level=userLevelOf(pid),xp=userXpOf(pid);
 const fam=(typeof familyOfUser==='function')?familyOfUser(pid):null;
 const family=fam?fam.name:((pr&&pr.family)||snap.family||(me&&String(pid)===String(me.id)?extra.family:'')||'');
 const medals=[['🏆',1],['⭐',3],['🎖️',5],['💎',10],['👑',20],['🦅',30],['🔥',50],['🌟',80]].filter(x=>level>=x[1]).map(x=>`<span>${x[0]}</span>`).join('');
-return `<div class="onlineBadges">${svipBadge(pid)}<span class="onlineLv">🏅 Lv.${level} · ⭐ ${fmt(xp)} XP</span><span class="onlineId">ID ${100000+Number(pid)}</span></div>${family?`<div><span class="onlineFamily">👨‍👩‍👧 ${esc(family)}${fam?' · Lv.'+famLevel(fam):''}</span></div>`:''}<div class="onlineMedals">${medals}</div>`}
+return `<div class="onlineBadges">${svipBadge(pid)}<span class="onlineLv lvTier" style="background:${lvTierGrad(level)}">🏅 Lv.${level} · ⭐ ${fmt(xp)} XP</span><span class="onlineId">ID ${100000+Number(pid)}</span></div>${family?`<div><span class="onlineFamily">👨‍👩‍👧 ${esc(family)}${fam?' · Lv.'+famLevel(fam):''}</span></div>`:''}<div class="onlineMedals">${medals}</div>`}
 function reportOnlineUser(ev,pid){ev&&ev.stopPropagation();openModal(`<div class="onlineSheet" style="min-height:auto"><h3 style="margin:2px 0 8px">⚠️ Report User</h3><p style="color:#777">User ID: ${100000+Number(pid)}</p><p style="color:#777">Choose a reason. The report is saved on this phone for the room owner to check.</p>${['Bad behaviour','Spam','Fake profile','Other'].map(r=>`<button class="alt" style="display:block;width:100%;margin:8px 0" onclick="saveOnlineReport(${Number(pid)},'${r}')">${r}</button>`).join('')}<button class="alt" style="display:block;width:100%" onclick="modalBack()">Back</button></div>`,{stack:true})}
 function saveOnlineReport(pid,reason){try{const a=JSON.parse(localStorage.getItem('shg_user_reports')||'[]');a.push({pid,reason,roomId:room?room.id:null,at:Date.now()});localStorage.setItem('shg_user_reports',JSON.stringify(a.slice(-100)))}catch(e){}toast('Report saved ✅');modalBack()}
 async function toggleOnlineFollow(pid,btn){await toggleFollow(pid,btn.dataset.name,btn);btn.classList.toggle('alt',isFollowing(pid))}
@@ -8580,13 +8580,14 @@ ${inviterId!=null?`<p class="muted">✅ Invited by: <b>ID ${100000+Number(invite
 <p class="muted">Rules: you cannot invite yourself · invite works only for new IDs, not old IDs · reward/commission waits as Pending inside Invite Friends — no outside notification. Tap Collect to add it to your Wallet.</p></div>`);
 const sheet=document.getElementById('sheet');if(sheet)sheet.dataset.invite='1';
 if(!skipPoll)pollInvite()}
-const LV_MEDALS=[[10,'#aeea00','#33691e',1],[20,'#84ffff','#00838f',2],[30,'#82b1ff','#283593',2],[40,'#ea80fc','#6a1b9a',3],[50,'#ff80ab','#ad1457',3],[60,'#ff8a80','#b71c1c',3],[70,'#ffd180','#e65100',4],[80,'#ff8a80','#c62828',4],[90,'#ffe57f','#8d6e00',4],[100,'#fff59d','#4e342e',5],[110,'#ffcc80','#bf360c',5],[120,'#f8bbd0','#880e4f',5],[130,'#82b1ff','#1a237e',5]];
+const LV_MEDALS=[[10,'#aeea00','#33691e',1],[20,'#84ffff','#00838f',2],[30,'#82b1ff','#283593',2],[40,'#ea80fc','#6a1b9a',3],[50,'#ff80ab','#ad1457',3],[60,'#ff8a80','#b71c1c',3],[70,'#ffd180','#e65100',4],[80,'#ff8a80','#c62828',4],[90,'#ffe57f','#8d6e00',4],[100,'#fff59d','#4e342e',5],[110,'#ffcc80','#bf360c',5],[120,'#f8bbd0','#880e4f',5],[130,'#ff1744','#7f0000',5]];
+function lvTierGrad(lv){lv=+lv||1;return lv>=127?'linear-gradient(90deg,#ff1744,#d50000 55%,#7f0000)':lv>=101?'linear-gradient(90deg,#f9a825,#ffb300,#ff8f00)':lv>=81?'linear-gradient(90deg,#fb8c00,#f4511e)':lv>=61?'linear-gradient(90deg,#ec407a,#d81b60)':lv>=41?'linear-gradient(90deg,#8e24aa,#6a1b9a)':lv>=30?'linear-gradient(90deg,#1e88e5,#1565c0)':lv>=20?'linear-gradient(90deg,#43a047,#2e7d32)':lv>=10?'linear-gradient(90deg,#00acc1,#00838f)':'linear-gradient(90deg,#78909c,#43a047)'}
 function lvMedalOf(level){let m=null;LV_MEDALS.forEach(x=>{if(level>=x[0])m=x});return m}
 function lvShieldHtml(m,size){const lv=m[0];
 return `<div class="lvShield" ${size?`style="width:${size}px;height:${size}px"`:''}><span class="crown">👑</span><span class="wingL">🌿</span><span class="wingR">🌿</span><svg viewBox="0 0 100 100"><defs><linearGradient id="lvm${lv}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${m[1]}"/><stop offset="1" stop-color="${m[2]}"/></linearGradient></defs><path d="M50 6 L86 18 V48 C86 72 70 86 50 96 C30 86 14 72 14 48 V18 Z" fill="url(#lvm${lv})" stroke="#ffd54f" stroke-width="4"/><path d="M50 14 L78 24 V48 C78 67 66 79 50 87 C34 79 22 67 22 48 V24 Z" fill="none" stroke="#ffffff88" stroke-width="2"/></svg><b ${size?`style="inset:${Math.round(size*.33)}px 0 0;font-size:${Math.round(size*.29)}px"`:''}>${lv}</b></div>`}
 function lvMiniMedalHtml(pid){const lv=userLevelOf(pid),m=lvMedalOf(lv);
-if(!m)return `<span class="lvMiniMedal" style="background:linear-gradient(90deg,#ffb300,#ef6c00)">🛡️ Lv.${lv}</span>`;
-return `<span class="lvMiniMedal" title="Lv ${m[0]} Medal" style="background:linear-gradient(90deg,${m[1]},${m[2]})">🛡️ ${m[0]} ${'★'.repeat(m[3])}</span>`}
+if(!m)return `<span class="lvMiniMedal" style="background:${lvTierGrad(lv)}">🛡️ Lv.${lv}</span>`;
+return `<span class="lvMiniMedal" title="Lv ${m[0]} Medal" style="background:${lvTierGrad(lv)}">🛡️ ${m[0]} ${'★'.repeat(m[3])}</span>`}
 let lvHowOpen=false;
 function toggleLvHow(){lvHowOpen=!lvHowOpen;openLevel(true)}
 let lvTab='main',lvTopRows=null,lvTopAt=0;
@@ -10189,7 +10190,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-wallet-compact-317';
+const SH_BUILD='2026-12-21-lv127-red-318';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -11192,4 +11193,8 @@ body{padding-bottom:66px!important}
 .sellerCard .sbtns{gap:4px;flex-basis:68px}.sellerCard .sbtns button{padding:5px 3px;font-size:11px}
 .rechargeNow{margin:9px 0 2px;padding:10px;font-size:14px;bottom:6px}
 .walletSmall{gap:6px;margin-top:6px}.walletSmall button{padding:6px;font-size:11.5px}
+/*318 lv127-130 red*/
+.lvRed127{background:linear-gradient(90deg,#ff1744,#d50000 55%,#7f0000)!important;color:#fff!important;font-weight:1000!important;border:1.5px solid #ffcdd2;box-shadow:0 0 10px #ff1744aa,inset 0 1px 0 #ffffffcc!important;text-shadow:0 1px 2px #000a}
+.lvMiniMedal{border:1px solid #ffffff66}
+.lvTier{color:#fff!important;font-weight:1000!important;border:1.5px solid #ffffff88;box-shadow:0 2px 8px #0006,inset 0 1px 0 #ffffffcc!important;text-shadow:0 1px 2px #000a}
 </style></body></html>
