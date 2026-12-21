@@ -10514,7 +10514,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-rocket-reward-go-catchup-344';
+const SH_BUILD='2026-12-21-store-premium-frames-345';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -12173,4 +12173,89 @@ return `<div style="display:flex;align-items:center;gap:9px;margin-top:9px;backg
 grid.parentNode.insertBefore(div,grid)}}}catch(e){}
 return r};
 </script>
+
+<style id="sh345css">
+/* Board345 all Store frames premium detailed original wings/crown/gems/ribbon */
+.storeCard .storePreview{overflow:visible!important;min-height:118px}
+.framePreview{box-shadow:0 5px 16px #0007!important;border:2px solid #fff!important}
+.framePreview:before,.framePreview:after{display:none!important;content:none!important}
+.r345Wrap{position:relative;width:82px;height:82px;margin:8px auto 14px;overflow:visible}
+.r345Wrap .framePreview{width:82px!important;height:82px!important;position:relative;z-index:3}
+.r345Wrap .sfWing{top:5%;width:62%;height:88%}
+.r345Wrap .sfWing.l{left:-46%}.r345Wrap .sfWing.r{right:-46%}
+.r345Wrap .sfRing{inset:-6px;border-width:4.5px}
+.r345Wrap .sfCrown{width:36px;height:23px;top:-22px}
+.r345Wrap .sfGem{width:11px;height:11px}.r345Wrap .sfGem.gl{left:-9px}.r345Wrap .sfGem.gr{right:-9px}
+.r345Wrap .sfRibbon{font-size:9px;padding:4px 10px;bottom:-15px}
+.r345Big{width:150px;height:150px;margin:26px auto 34px}
+.r345Big .framePreview{width:150px!important;height:150px!important;font-size:72px}
+.r345Big .sfCrown{width:58px;height:37px;top:-36px}.r345Big .sfRibbon{font-size:13px;padding:6px 16px;bottom:-22px}
+.r345Big .sfGem{width:16px;height:16px}
+html.sh-lite .r345Wrap .sfWing,html.sh-slow .r345Wrap .sfWing,html.sh-ulite .r345Wrap .sfWing,html.sh-smooth .r345Wrap .sfWing{animation:none!important}
+</style>
+<script id="sh345">
+/* Board345 premium Store frames (original artwork, voice untouched) */
+const R345_THEME={
+'Party Host Frame':['#fff3c4','#ffd54f','#ff5fa2','#7b2ff7','#00acc1','rgba(255,95,162,.95)','#6a1b9a','#d81b60','#ffb300'],
+'Good Host Frame':['#e8fff6','#69f0ae','#00c896','#0077b6','#ffd54f','rgba(0,200,150,.95)','#00695c','#00a67e','#ffd54f'],
+'SH Admin Frame':['#ffe082','#ffb300','#d32f2f','#7b1fa2','#1565c0','rgba(255,183,0,.95)','#8e0000','#e53935','#ff8f00'],
+'Seller Frame':['#e0f7fa','#26c6da','#7b1fa2','#1565c0','#ffb300','rgba(38,198,218,.95)','#283593','#7b1fa2','#00acc1'],
+'Royal Gold Frame':['#fff8e1','#ffd54f','#ff8f00','#b45309','#7b1fa2','rgba(255,193,7,.98)','#7c2d12','#d97706','#ffd54f'],
+'Pink Love Frame':['#fff1f2','#f9a8d4','#ec4899','#be185d','#a855f7','rgba(236,72,153,.95)','#831843','#db2777','#f9a8d4'],
+'Diamond Frame':['#ecfeff','#a5f3fc','#22d3ee','#2563eb','#7c3aed','rgba(34,211,238,.98)','#164e63','#0891b2','#a5f3fc'],
+'Fire Frame':['#fff7ed','#fde68a','#f97316','#dc2626','#7f1d1d','rgba(249,115,22,.98)','#7f1d1d','#ea580c','#facc15'],
+'Moon Frame':['#eef2ff','#c7d2fe','#818cf8','#4f46e5','#facc15','rgba(129,140,248,.95)','#1e1b4b','#4338ca','#c7d2fe'],
+'Butterfly Frame':['#fdf4ff','#f0abfc','#e879f9','#8b5cf6','#22d3ee','rgba(232,121,249,.95)','#701a75','#a21caf','#67e8f9'],
+'Dragon Frame':['#fef9c3','#facc15','#22c55e','#15803d','#052e16','rgba(34,197,94,.98)','#052e16','#16a34a','#facc15'],
+'Rainbow Frame':['#ffffff','#fde68a','#f472b6','#8b5cf6','#22d3ee','rgba(244,114,182,.95)','#7c2d12','#db2777','#22d3ee'],
+'Lion King Frame':['#fff7ed','#fdba74','#f59e0b','#b45309','#78350f','rgba(245,158,11,.98)','#451a03','#b45309','#fde68a'],
+'Sakura Frame':['#fff1f2','#fbcfe8','#f472b6','#db2777','#86efac','rgba(244,114,182,.95)','#831843','#ec4899','#fbcfe8'],
+'Lightning Frame':['#fefce8','#fde047','#facc15','#f59e0b','#334155','rgba(250,204,21,.98)','#111827','#ca8a04','#fef08a'],
+'Peacock Frame':['#ecfdf5','#6ee7b7','#14b8a6','#0369a1','#7c3aed','rgba(20,184,166,.98)','#022c22','#0f766e','#67e8f9'],
+'Castle Frame':['#eef2ff','#c4b5fd','#8b5cf6','#4c1d95','#f59e0b','rgba(139,92,246,.98)','#1e1b4b','#6d28d9','#fbbf24'],
+'Galaxy Frame':['#e0f2fe','#67e8f9','#a855f7','#ec4899','#1e3a8a','rgba(168,85,247,.98)','#020617','#7c3aed','#22d3ee']};
+function r345Vars(name){const t=R345_THEME[name]||R345_THEME['Royal Gold Frame'];
+return `--sf1:${t[0]};--sf2:${t[1]};--sf3:${t[2]};--sf4:${t[3]};--sf5:${t[4]};--sfglow:${t[5]};--sfrib1:${t[6]};--sfrib2:${t[7]};--sfrib3:${t[8]}`}
+function r345Label(name){return String(name||'Frame').replace(/ Frame$/,'')}
+function r345Decorate(){try{if(storeTab!=='Frame')return;
+document.querySelectorAll('#sheet .storeCard').forEach(card=>{const b=card.querySelector('b');if(!b)return;const name=b.textContent.trim();
+if(!R345_THEME[name]||card.querySelector('.r345Wrap'))return;const prev=card.querySelector('.framePreview');if(!prev)return;
+const wrap=document.createElement('div');wrap.className='r345Wrap';wrap.style.cssText=r345Vars(name);
+prev.parentNode.insertBefore(wrap,prev);wrap.appendChild(prev);
+wrap.insertAdjacentHTML('beforeend',seatFrameHtml({label:r345Label(name)}))})}catch(e){}}
+const _r345OpenStore=openStore;
+openStore=async function(tab){const r=await _r345OpenStore(tab);r345Decorate();return r};
+const _r345Preview=previewStoreItem;
+previewStoreItem=function(name){const it=storeItem(name);if(!it||it.cat!=='Frame')return _r345Preview(name);
+const sft=specialFrameType(name);if(sft&&!hasFrameGrant(me.id,sft))return toast('This frame is Admin-grant only');
+const owned=sft?hasFrameGrant(me.id,sft):extra.items.includes(name);
+const using=sft?chosenFrameType(me.id)===sft:!!extra.using[name];
+openModal(`<h3>${it.icon} ${esc(name)}</h3><div class="storePreview" style="height:260px;background:${it.bg};overflow:visible"><div class="r345Wrap r345Big" style="${r345Vars(name)}"><div class="framePreview">${extra.avatar?`<img src="${extra.avatar}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`:'👤'}</div>${seatFrameHtml({label:r345Label(name)})}</div></div><p style="text-align:center;font-weight:900">${sft?'👑 Admin granted · Permanent':'🪙 '+fmt(it.price)+' · 30 Days'}<br><small>Premium wings · crown · gems · ribbon frame</small></p><button onclick="useItem('${name}');setTimeout(()=>previewStoreItem('${name}'),80)">${using?'Unuse':owned?'Use':'Buy'}</button><button class="alt" onclick="openStore('Frame')">Back</button>`)};
+const _r345SeatKind=seatFrameKind;
+seatFrameKind=function(pid,i){const base=_r345SeatKind(pid,i);
+try{if(me&&String(pid)===String(me.id)){const using=typeof usingItem==='function'?usingItem('Frame'):null;
+if(using&&R345_THEME[using]&&!specialFrameType(using))return{kind:'store',label:r345Label(using),item:using}}}catch(e){}
+return base};
+/* apply chosen buy-frame colours on own seat after render */
+const _r345RenderSeats=renderSeats;
+renderSeats=function(){const r=_r345RenderSeats.apply(this,arguments);
+try{const using=typeof usingItem==='function'?usingItem('Frame'):null;
+if(using&&R345_THEME[using]&&!specialFrameType(using)&&me){const seat=document.getElementById('seat-'+me.id);
+if(seat&&seat.classList.contains('frame-store'))seat.style.cssText+=(seat.style.cssText&&!seat.style.cssText.endsWith(';')?';':'')+r345Vars(using)}}catch(e){}
+return r};
+</script>
+
+<style id="sh345b">
+/* realistic premium frames: layered feather shading, flap, ribbon clear of seat name */
+.sfWing{filter:drop-shadow(0 5px 6px rgba(60,30,0,.65)) drop-shadow(0 0 8px var(--sfglow))}
+.sfWing path{stroke:rgba(255,248,225,.95);stroke-width:1.7}
+.sfF1{opacity:.98}.sfF2{opacity:.94}.sfF3{opacity:.9}.sfF4{opacity:.96}
+.sfRing{border-width:4px}
+.seat.framed .avatarwrap{margin-bottom:7px}
+.seat.framed small{margin-top:23px!important;line-height:1.25;position:relative;z-index:8}
+.seat.host.framed small{margin-top:24px!important}
+.seat.framed .sfRibbon{bottom:-17px;font-size:8px;padding:3.5px 9px}
+.storeCard .r345Wrap{margin-bottom:20px}
+.storeCard>b{display:block;margin-top:4px;position:relative;z-index:8}
+</style>
 </body></html>
