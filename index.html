@@ -10514,7 +10514,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-rocket-compact-dark-362';
+const SH_BUILD='2026-12-21-speed-bundled-apk-363';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -10906,7 +10906,7 @@ function updateInstallBar(){
 const bar=document.getElementById('installBar');if(!bar)return;
 const sub=document.getElementById('installSub'),btn=document.getElementById('installBtn');
 const ua=navigator.userAgent||'',isIOS=/iPhone|iPad|iPod/.test(ua),isAndroid=/Android/.test(ua);
-if(sub)sub.textContent=isIOS?'Share → Add to Home Screen':(isAndroid?'Android app · 513 KB · Free':'Install on your phone · Free');
+if(sub)sub.textContent=isIOS?'Share → Add to Home Screen':(isAndroid?'Android app · 785 KB · Free':'Install on your phone · Free');
 if(btn)btn.textContent=isIOS?'📲 Install':'⬇️ Install';
 bar.classList.toggle('show',installBarEligible());
 }
@@ -13192,4 +13192,40 @@ try{renderRocket()}catch(e){}
 .rocketOverlay .r347FireGlow{width:130%!important;height:42%!important;bottom:-3%!important}
 @media(max-height:700px){.rocketOverlay .r343Ship,.rocketOverlay .rocketShipWrap,.rocketOverlay.hasTop1 .rocketShipWrap{width:min(30vw,128px)!important;top:62%!important}.rocketOverlay .r343Ship img,.rocketOverlay .rocketShipWrap img,.rocketOverlay img.r347Rocket,.rocketOverlay .rocketLaunchFighter{height:min(23vh,165px)!important;max-width:min(30vw,128px)!important}}
 </style>
+
+<style id="sh363css">
+/* Board363: other-phone speed. Decorative blur/animation halka, tap instant,
+   list card off-screen render skip. Voice/seat/game system-e hat na. */
+html.sh363lite *,html.sh363lite *::before,html.sh363lite *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.sh363lite .waterRipple,html.sh363lite .shWater,html.sh363lite [class*="sparkle"],html.sh363lite [class*="Sparkle"]{animation:none!important}
+body.sh-hidden *,body.sh-hidden *::before,body.sh-hidden *::after{animation-play-state:paused!important}
+button,a,[onclick],.roomCard,.seat{ -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.roomCard,.mineRoomCard,.msgRow,.rankRow{content-visibility:auto;contain-intrinsic-size:auto 120px}
+img{decoding:async}
+html.sh363lite .roomCard,html.sh363lite .glassCard,html.sh363lite .sheet{box-shadow:0 2px 10px rgba(0,40,50,.18)!important}
+</style>
+<script id="sh363js">
+(function(){try{
+var dm=navigator.deviceMemory||8,hc=navigator.hardwareConcurrency||8;
+var lite=(dm<=4||hc<=4||window.__SH_SLOWNET||window.__SH_ULITE);
+if(lite){document.documentElement.classList.add('sh363lite');document.documentElement.classList.add('sh-lite');window.__SH_363LITE=1}
+function throttle(name,minMs,forceArg){
+  var orig=window[name];if(typeof orig!=='function'||orig.__sh363)return;
+  var last=0,busy=false;
+  var wrapped=function(){var force=forceArg&&arguments[0];var now=Date.now();
+    if(!force&&(busy||now-last<minMs))return Promise.resolve(false);
+    last=now;busy=true;var self=this,args=arguments;
+    try{var r=orig.apply(self,args);
+      if(r&&r.then)return r.then(function(v){busy=false;return v},function(e){busy=false;throw e});
+      busy=false;return r}catch(e){busy=false;throw e}};
+  wrapped.__sh363=1;window[name]=wrapped;
+}
+/* Duplicate rocket poll (2s+2.5s) ekhon max ~4s-e ekbar; Go banner 9s window-e dhora porbe. */
+throttle('pollRocketLaunches',4000,true);
+if(lite){throttle('loadRooms',12000,false);throttle('pollRoomGiftsFast',2400,false)}
+function lazyImgs(root){try{(root||document).querySelectorAll('img:not([loading])').forEach(function(im){
+  if(!im.closest('#roomView,#seats')){im.loading='lazy';im.decoding='async'}})}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){lazyImgs()});else lazyImgs();
+}catch(e){}})();
+</script>
 </body></html>
