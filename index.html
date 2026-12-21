@@ -1604,6 +1604,36 @@ body.sh-lite .lvTopShield,body.sh-slow .lvTopShield{animation:none}
 .svipBar{position:sticky;bottom:-1px;margin:28px -14px -118px;padding:16px;background:linear-gradient(135deg,var(--sv1),var(--sv2));color:#fff;border-radius:18px 18px 0 0;box-shadow:0 -10px 30px #0009;z-index:3}.svipBarTop{display:flex;justify-content:space-between;gap:10px}.svipBar button{border:0;border-radius:24px;padding:11px 18px;font-weight:900}.svipRecharge{background:linear-gradient(#fff3a6,#ffd54f);color:#5d4300}.svipBuy{background:#111;color:#ffd76a;border:1px solid #ffd76a!important}.svipTrack{height:5px;background:#ffffff55;border-radius:5px;margin:18px 0 8px;position:relative}.svipFill{height:100%;background:#fff;border-radius:5px}.svipMarker{position:absolute;top:-13px;transform:translateX(-50%);background:#222;color:#ffd76a;border:1px solid #ffd76a;border-radius:12px;padding:2px 8px;font-size:11px;font-weight:900}.svipBar small{display:flex;justify-content:space-between}
 .svipPop{background:#fff8ec;color:#33240a;border-radius:18px;padding:18px;text-align:center}.svipPop .rings{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;background:#17130d;border-radius:14px;padding:18px;margin:12px 0}.svipPop .rings i{width:58px;height:58px;margin:auto;border-radius:50%;border:6px solid var(--c);box-shadow:0 0 16px var(--c)}.svipPop button{width:100%}
 @media(prefers-reduced-motion:reduce){.svipShield{animation:none}}body.sh-lite .svipShield,body.sh-ulite .svipShield{animation:none}
+
+/* Board281 seat sheet screenshot layout (original CSS) */
+.seatProfSheet{background:linear-gradient(180deg,#fff 0,#fff 100%);padding:0 18px calc(16px + env(safe-area-inset-bottom));max-height:92dvh;overflow-y:auto}
+.spTop{position:relative;margin:0 -18px;padding:34px 18px 26px;background:radial-gradient(120% 150% at 50% -20%,#ffe3ec 0,#ffc7d6 45%,#ff9fb8 78%,#f78fb0 100%);overflow:hidden}
+.spTop:before,.spTop:after{content:"🌹";position:absolute;font-size:44px;filter:drop-shadow(0 3px 5px #c2185b66)}
+.spTop:before{left:8px;top:26px;transform:rotate(-18deg)}
+.spTop:after{right:8px;top:26px;transform:rotate(18deg) scaleX(-1)}
+.spWings{position:absolute;left:50%;top:8px;transform:translateX(-50%);font-size:30px;letter-spacing:120px;opacity:.9;pointer-events:none}
+.spHearts{position:absolute;inset:0;pointer-events:none;font-size:20px}
+.spHearts i{position:absolute;font-style:normal;animation:spFloat 3.2s ease-in-out infinite}
+@keyframes spFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.spDpWrap{position:relative;z-index:2;width:118px;height:118px;margin:0 auto}
+.spDp{width:118px;height:118px;border-radius:50%;padding:4px;background:conic-gradient(from 210deg,#ffd54f,#fff,#f8bbd0,#ffd54f,#fff3e0,#ffd54f);box-shadow:0 6px 20px rgba(160,30,70,.4)}
+.spDp .avatar{width:100%!important;height:100%!important;border-radius:50%}
+.spCpMini{position:absolute;right:-52px;bottom:2px;width:52px;height:52px;border-radius:50%;padding:2px;background:linear-gradient(160deg,#ffd54f,#ff8fab);box-shadow:0 3px 10px #0004;cursor:pointer;border:0}
+.spCpMini .avatar{width:100%!important;height:100%!important;border-radius:50%}
+.spCpHeart{position:absolute;right:-58px;bottom:44px;font-size:20px;z-index:3}
+.spReport{position:absolute;right:14px;bottom:10px;z-index:3;background:none;border:0;font-size:20px;cursor:pointer;color:#8d6e63}
+.spGenderAge{margin-top:12px;display:flex;justify-content:center}
+.spGenderAge span{display:inline-flex;align-items:center;gap:4px;color:#1976d2;font-weight:800;font-size:16px}
+.spGenderAge span.f{color:#e91e63}
+.seatProfName{margin-top:4px}
+.spAdminGrid{margin-top:16px;border-top:1px solid #eee;padding-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:14px 8px}
+.spAdminBtn{background:none;border:0;cursor:pointer;color:#555;font-size:15px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px}
+.spAdminBtn .ic{font-size:26px;filter:grayscale(.25)}
+.spAdminBtn.on{color:#d32f2f}
+.seatProfActions.three{grid-template-columns:1fr 1fr 1fr}
+.seatProfBio{font-style:italic;color:#666;letter-spacing:0}
+.seatProfId .idBadge{background:linear-gradient(160deg,#ff7043,#e64a19);color:#fff;font-weight:900;border-radius:6px;padding:1px 7px;font-size:13px}
+.seatProfFollowBtn.following{border-color:#ddd;color:#bbb}
 </style><style id="ptrStyle">
 #ptrIndicator{position:fixed;top:8px;left:50%;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px #0003;display:flex;align-items:center;justify-content:center;z-index:9998;transform:translateY(-64px);opacity:0;pointer-events:none;transition:transform .18s ease,opacity .18s ease}
 #ptrIndicator .ptrIcon{width:24px;height:24px;color:#00a67e;display:block}
@@ -5039,15 +5069,19 @@ setInterval(magicTick,5000);
 function toggleMuteVoice(pid){window._mutedVoice=window._mutedVoice||{};window._mutedVoice[pid]=!window._mutedVoice[pid];document.querySelectorAll('audio').forEach(a=>{if(String(a.dataset.peer||'')===String(pid))a.muted=!!window._mutedVoice[pid]});toast(window._mutedVoice[pid]?'Voice muted for you':'Voice unmuted');seatProfileById(pid)}
 function seatProfChat(pid){pid=Number(pid);const pr=profiles[pid]||{};const nm=pr.name||(typeof cupPerson==='function'?cupPerson(pid).name:'')||('ID '+(100000+pid));privateChat(nm+' (ID '+(100000+pid)+')')}
 async function seatProfileById(pid){pid=Number(pid);if(!pid||!me)return;window._seatProfPid=pid;const st=(seats||[]).find(x=>String(x.profile_id)===String(pid));seatProfile(st||{profile_id:pid,seat_no:null,muted:false});try{await fetchProfiles([pid],true);if(window._seatProfPid===pid&&document.querySelector('.seatProfSheet')){const st2=(seats||[]).find(x=>String(x.profile_id)===String(pid));seatProfile(st2||{profile_id:pid,seat_no:null,muted:false})}}catch(e){}}
+function chatBanState(pid){extra.chatBans=extra.chatBans||{};return !!(room&&extra.chatBans[room.id+':'+pid])}
+async function toggleChatBan(pid){pid=Number(pid);if(!canModerateUser(pid))return moderationDeniedToast();
+extra.chatBans=extra.chatBans||{};const key=room.id+':'+pid,on=!extra.chatBans[key];
+if(on)extra.chatBans[key]=Date.now();else delete extra.chatBans[key];saveExtra();
+await publishRoomEvent('__SH_CHATBAN__',{pid,on,at:Date.now(),by:me.id});
+toast(on?'🚫 Public chat banned for '+rsPersonName(pid):'✅ Public chat allowed for '+rsPersonName(pid));
+seatProfileById(pid)}
+async function inviteToSeat(pid){pid=Number(pid);if(!room)return;
+await publishRoomEvent('__SH_SEATINVITE__',{pid,at:Date.now(),by:me.id});
+toast('🎤 Mic invite sent to '+rsPersonName(pid))}
 function seatProfile(s){const p=profiles[s.profile_id]||{name:'ID '+s.profile_id};const pid=s.profile_id;const mine=!!(me&&String(pid)===String(me.id));window._seatProfPid=Number(pid);
 const seated=s.seat_no!=null&&(seats||[]).some(x=>String(x.profile_id)===String(pid)&&Number(x.seat_no)===Number(s.seat_no));
 const targetOwner=!!(room&&String(pid)===String(room.owner_id)),targetAdmin=!!(room&&roomAdminIds().map(String).includes(String(pid)));
-const adminBtns=room&&seated&&isOwner()&&!mine?`<div class="seatProfAdminBtns"><div class="row"><button class="alt" onclick="toggleRoomAdmin(${pid})">Room Admin ${targetAdmin?'Remove':'Give'}</button><button class="danger" onclick="kickUser(${pid})">Kick</button></div>
-<div class="row"><button class="alt" onclick="seatDownUser(${pid})">⬇ Seat Down</button><button class="alt" onclick="ownerMute(${pid},${s.muted?'false':'true'})">${s.muted?'Unmute':'Mute'} Seat</button></div>
-<div class="row"><button class="alt" onclick="lockSeat(${s.seat_no})">🔒 Lock Seat</button></div></div>`:
-(room&&seated&&!mine&&isRoomAdmin()?(canModerateUser(pid)?`<div class="seatProfAdminBtns"><div class="row"><button class="danger" onclick="kickUser(${pid})">Kick</button><button class="alt" onclick="seatDownUser(${pid})">⬇ Seat Down</button></div>
-<div class="row"><button class="alt" onclick="lockSeat(${s.seat_no})">🔒 Lock/Unlock Seat</button></div></div>`
-:`<p class="muted">🛡️ ${targetOwner?'Room Owner':'Room Admin'} — admins cannot kick or seat-down the owner or another admin.</p>`):'');
 const gender=mine?(extra.gender||p.gender||''):(p.gender||'');
 const bday=mine?(extra.birthday||p.birthday||''):(p.birthday||'');
 let age='';if(bday){const d=new Date(String(bday).slice(0,10)+'T00:00:00');if(!isNaN(d)){const n=new Date();age=n.getFullYear()-d.getFullYear()-((n.getMonth()<d.getMonth()||(n.getMonth()===d.getMonth()&&n.getDate()<d.getDate()))?1:0);if(age<0||age>120)age=''}}
@@ -5055,36 +5089,54 @@ const famObj=(typeof familyOfUser==='function')?familyOfUser(pid):null;
 const family=famObj?famObj.name:(mine?extra.family:(p.family||''));
 const bio=mine?(extra.bio||''):(p.bio||'');
 const sv=svipOf(pid),lv=userLevelOf(pid),fc=followCounts(pid);
-const hasFrame=(mine&&typeof usingItem==='function'&&!!usingItem('Frame'))||(!mine&&svipOf(pid)>0);
+const cp=(typeof cpPartnerOf==='function')?cpPartnerOf(pid):null;
+const cpProf=cp?(profiles[cp.id]||{name:cp.name||'CP'}):null;
 const _slm=typeof lvMedalOf==='function'?lvMedalOf(lv):null;const medalDefs=[['🛡️',_slm?'Lv '+_slm[0]+' '+'★'.repeat(_slm[3]):'Lv.'+lv,_slm?'linear-gradient(160deg,'+_slm[1]+','+_slm[2]+')':'linear-gradient(160deg,#00897b,#ffd54f)']];
 if(sv)medalDefs.push(['👑','SVIP'+sv,'linear-gradient(160deg,#6a1b9a,#ffb300)']);
 if(targetOwner)medalDefs.push(['🎖️','Owner','linear-gradient(160deg,#c62828,#ffd54f)']);
 else if(targetAdmin)medalDefs.push(['🛡️','Admin','linear-gradient(160deg,#4527a0,#9575cd)']);
 if(family)medalDefs.push(['💖','Family','linear-gradient(160deg,#ad1457,#ff8a65)']);
+if(cp)medalDefs.push(['💞','CP','linear-gradient(160deg,#d81b60,#ff8a65)']);
 if(fc.followers>=10)medalDefs.push(['🦅',fc.followers+' Fans','linear-gradient(160deg,#1565c0,#ffca28)']);
 if(mine)(extra.medals||[]).forEach(m=>{if(medalDefs.length<8)medalDefs.push([m,'','linear-gradient(160deg,#283593,#4fc3f7)'])});
 const medals=medalDefs.map(m=>`<div class="seatProfMedal" style="background:${m[2]}">${m[0]}<small>${esc(m[1])}</small></div>`).join('');
+const canMod=!!(room&&!mine&&canModerateUser(pid));
+const banned=chatBanState(pid);
+const adminGrid=room&&!mine&&(canMod||isOwner())?`<div class="spAdminGrid">
+${canMod?`<button class="spAdminBtn" onclick="kickUser(${pid})"><span class="ic">🚪</span>Kick</button>
+<button class="spAdminBtn ${banned?'on':''}" onclick="toggleChatBan(${pid})"><span class="ic">🚫💬</span>${banned?'Unban Public Chat':'Ban Public Chat'}</button>
+<button class="spAdminBtn" onclick="inviteToSeat(${pid})"><span class="ic">🎤</span>Invite</button>`:''}
+${isOwner()&&!targetOwner?`<button class="spAdminBtn" onclick="toggleRoomAdmin(${pid})"><span class="ic">🛡️</span>${targetAdmin?'Remove Admin':'Make Admin'}</button>`:''}
+${canMod&&seated?`<button class="spAdminBtn" onclick="seatDownUser(${pid})"><span class="ic">⬇️</span>Seat Down</button>
+<button class="spAdminBtn" onclick="ownerMute(${pid},${s.muted?'false':'true'})"><span class="ic">🔇</span>${s.muted?'Unmute Seat':'Mute Seat'}</button>`:''}
+</div>`:(room&&!mine&&isRoomAdmin()&&!canMod?`<p class="muted">🛡️ ${targetOwner?'Room Owner':'Room Admin'} — admins cannot kick or ban the owner or another admin.</p>`:'');
 const actions=mine?`<div class="seatProfActions">
 <button class="seatProfAct" onclick="openProfileDetail()"><span class="ic">👤</span>Profile</button>
 ${seated&&room?'<button class="seatProfAct leave" onclick="leaveSeat()"><span class="ic">🪑</span>Leave the seat</button>':''}</div>`
- :`<div class="seatProfActions four">
+ :`<div class="seatProfActions three">
 <button class="seatProfAct" onclick="openUserProfile(${pid})"><span class="ic">👤</span>Profile</button>
 <button class="seatProfAct" onclick="seatProfChat(${Number(pid)})"><span class="ic">💬</span>Chat</button>
-<button class="seatProfAct" onclick="toggleMuteVoice(${Number(pid)})"><span class="ic">🔇</span>${(window._mutedVoice||{})[pid]?'Unmute':'Mute Voice'}</button>
 <button class="seatProfAct" onclick="cupMention(event,${Number(pid)})"><span class="ic">@</span>Mention</button></div>
-<div class="seatProfBottom"><button class="seatProfFollowBtn" onclick="toggleFollow(${Number(pid)},'',null).then(()=>seatProfileById(${Number(pid)}))">${isFollowing(pid)?'Following ✓':'+ Follow'}</button>
+${adminGrid}
+<div class="seatProfBottom"><button class="seatProfFollowBtn ${isFollowing(pid)?'following':''}" onclick="toggleFollow(${Number(pid)},'',null).then(()=>seatProfileById(${Number(pid)}))">${isFollowing(pid)?'Following':'+ Follow'}</button>
 <button class="seatProfGiftBtn" onclick="cupGift(event,${Number(pid)})">🎁 Send Gifts</button></div>`;
-openModal(`<div class="seatProfSheet ${hasFrame?'hasFramePill':''}">
-<div class="seatProfRoses"><span>🌹💖</span><span>💖🌹</span></div>${hasFrame?'<button class="seatProfFramePill" onclick="openStore(\'Frame\')">Get same frame <i>›</i></button>':''}
-<div class="seatProfDpWrap"><span class="seatProfCrown">👑</span><div class="seatProfDp">${avatarHtml(p.name,avatarOf(pid,p),96)}<span class="liveEmojiSlot" data-live-emoji="${pid}">${liveEmojiHtml(pid)}</span></div></div>
-<div class="seatProfName">${svipName(p.name,pid)}${gender?`<span class="seatProfGender ${gender==='female'?'':'m'}">${gender==='female'?'♀':'♂'}${age!==''?' '+age:''}</span>`:''}</div>
+openModal(`<div class="seatProfSheet">
+<div class="spTop"><div class="spWings">🪽🪽</div>
+<div class="spHearts"><i style="left:16%;top:14px">❤️</i><i style="right:16%;top:10px;animation-delay:.7s">💖</i><i style="left:30%;top:6px;animation-delay:1.3s">💗</i><i style="right:30%;top:22px;animation-delay:1.9s">❤️</i></div>
+<div class="spDpWrap"><div class="spDp">${avatarHtml(p.name,avatarOf(pid,p),110)}<span class="liveEmojiSlot" data-live-emoji="${pid}">${liveEmojiHtml(pid)}</span></div>
+${cp?`<span class="spCpHeart">💞</span><button class="spCpMini" title="CP" onclick="seatProfileById(${Number(cp.id)})">${avatarHtml(cpProf.name,avatarOf(cp.id,cpProf),48)}</button>`:''}
+</div>
+${!mine?`<button class="spReport" title="Report" onclick="reportOnlineUser(event,${Number(pid)})">⚠️</button>`:''}
+</div>
+${gender?`<div class="spGenderAge"><span class="${gender==='female'?'f':''}">${gender==='female'?'♀':'♂'}${age!==''?' '+age:''}</span></div>`:''}
+<div class="seatProfName">${svipName(p.name,pid)}</div>
 <div class="seatProfBadges">${svipBadge(pid)}<span class="seatProfLv">⬡ Lv.${lv}</span>${targetOwner?'<span class="seatProfOwner">Owner</span>':targetAdmin?'<span class="seatProfAdmin">Admin</span>':''}</div>
 ${family?`<div><button class="seatProfFam" onclick="openFamily()">🛡️ ${esc(family)}</button></div>`:''}
 <div class="seatProfMedals">${medals}</div>
-<div class="seatProfId">Id: <span class="idcopy" onclick="copyText('${100000+Number(pid)}')">${100000+Number(pid)}</span> &nbsp;|&nbsp; ${fc.followers} Followers</div>
+<div class="seatProfId"><span class="idBadge">ID</span> <span class="idcopy" onclick="copyText('${100000+Number(pid)}')">${100000+Number(pid)}</span> &nbsp;|&nbsp; ${fc.followers} Followers</div>
 ${bio?`<div class="seatProfBio">${esc(bio)}</div>`:''}
 ${actions}
-${adminBtns}</div>`)}
+</div>`)}
 async function leaveSeat(){wantSeatNo=null;if(mySeat&&db)await db.from('seats').delete().eq('id',mySeat.id);seats=seats.filter(x=>String(x.profile_id)!==String(me.id));mySeat=null;muted=true;if(room&&typeof becomeListener==='function')becomeListener();else stopVoice();renderSeats();updateRoomPeopleMeta();
 if(!(typeof isGameOpen==='function'&&isGameOpen()))closeModal();  
 refreshSeats()}
@@ -5191,13 +5243,13 @@ if(typeof fetchRoomAdmins==='function')fetchRoomAdmins(false).then(_ach=>{if(_ac
 if(typeof fetchSeatLocks==='function')fetchSeatLocks(false).catch(()=>{});
 await initChatBaseline(rid);if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;
 const {data}=await db.from('messages').select('id,room_id,profile_id,name,text').eq('room_id',rid).gt('id',Math.max(lastMsg,chatClearedThrough(rid))).order('id').limit(25);if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;await fetchProfiles((data||[]).map(m=>m.profile_id).filter(Boolean));if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;
-const _chatBox=document.getElementById('chat'),_stick=chatNearBottom(_chatBox);for(const m of (data||[])){lastMsg=Math.max(lastMsg,m.id);if(String(m.name||'').startsWith('__SH_')&&!['__SH_EMOJI__','__SH_GIFT__','__SH_ENTER__','__SH_SEATDOWN__','__SH_KICK__','__SH_ROOMADMIN__','__SH_SEATLOCK__','__SH_PHOTO__'].includes(m.name))continue;if(/sent gift .* coins/.test(String(m.text||'')))continue;if(m.name==='__SH_EMOJI__'){try{const ev=JSON.parse(m.text);if(String(m.profile_id)!==String(me.id))showLiveEmoji(m.profile_id,ev.emoji,ev.at)}catch(e){}continue}if(m.name==='__SH_ENTER__'){try{if(typeof applyRoomEntryEvent==='function')applyRoomEntryEvent(JSON.parse(m.text),m)}catch(e){}continue}if(m.name==='__SH_GIFT__'){try{const gv=JSON.parse(m.text);if(typeof recordGiftEvent==='function')recordGiftEvent(gv,m);if(String(m.profile_id)!==String(me.id)&&Date.now()-(gv.at||0)<30000&&typeof showGiftAnimation==='function'&&!(typeof isGameOpen==='function'&&isGameOpen()))showGiftAnimation([gv.icon,gv.name,gv.price],gv.qty||1,gv.to||'All',gv.sender||'SH User')}catch(e){}continue}if(m.name==='__SH_SEATDOWN__'){try{const ev=JSON.parse(m.text);if(moderationSenderOk(m.profile_id,ev.pid)){if(me&&String(ev.pid)===String(me.id)){wantSeatNo=null;await leaveSeat();
+const _chatBox=document.getElementById('chat'),_stick=chatNearBottom(_chatBox);for(const m of (data||[])){lastMsg=Math.max(lastMsg,m.id);if(String(m.name||'').startsWith('__SH_')&&!['__SH_EMOJI__','__SH_GIFT__','__SH_ENTER__','__SH_SEATDOWN__','__SH_KICK__','__SH_ROOMADMIN__','__SH_SEATLOCK__','__SH_PHOTO__','__SH_CHATBAN__','__SH_SEATINVITE__'].includes(m.name))continue;if(/sent gift .* coins/.test(String(m.text||'')))continue;if(m.name==='__SH_EMOJI__'){try{const ev=JSON.parse(m.text);if(String(m.profile_id)!==String(me.id))showLiveEmoji(m.profile_id,ev.emoji,ev.at)}catch(e){}continue}if(m.name==='__SH_ENTER__'){try{if(typeof applyRoomEntryEvent==='function')applyRoomEntryEvent(JSON.parse(m.text),m)}catch(e){}continue}if(m.name==='__SH_GIFT__'){try{const gv=JSON.parse(m.text);if(typeof recordGiftEvent==='function')recordGiftEvent(gv,m);if(String(m.profile_id)!==String(me.id)&&Date.now()-(gv.at||0)<30000&&typeof showGiftAnimation==='function'&&!(typeof isGameOpen==='function'&&isGameOpen()))showGiftAnimation([gv.icon,gv.name,gv.price],gv.qty||1,gv.to||'All',gv.sender||'SH User')}catch(e){}continue}if(m.name==='__SH_SEATDOWN__'){try{const ev=JSON.parse(m.text);if(moderationSenderOk(m.profile_id,ev.pid)){if(me&&String(ev.pid)===String(me.id)){wantSeatNo=null;await leaveSeat();
 const _sdMsg='⬇ You were removed from the seat by '+(String(m.profile_id)===String(room.owner_id)?'the room owner':'a Room Admin')+'. You can sit again on a free seat.';
 if(typeof isGameOpen==='function'&&isGameOpen())gameNotice(_sdMsg);else toast(_sdMsg)}else refreshSeats()}}catch(e){}continue}if(m.name==='__SH_KICK__'){try{const ev=JSON.parse(m.text);const _senderOk=ev.blocked||!ev.until?String(m.profile_id)===String(room.owner_id):moderationSenderOk(m.profile_id,ev.pid);if(_senderOk&&me&&String(ev.pid)===String(me.id)&&String(m.profile_id)!==String(me.id)){extra.kicked=extra.kicked||{};if(ev.until&&ev.until>Date.now()){
 if(typeof isGameOpen==='function'&&isGameOpen()){ 
 pendingKickAfterGame={rid,until:ev.until,blocked:!!ev.blocked};
 gameNotice('🚫 You were removed from this room — finish the game and tap X to leave')}
-else{extra.kicked[rid]=ev.until;saveExtra();if(ev.blocked)toast('You are blocked from this room.');else showKickCountdown(ev.until,false);leaveRoom()}}else{delete extra.kicked[rid];saveExtra()}}}catch(e){}continue}if(m.name==='__SH_ROOMADMIN__'){try{const ev=JSON.parse(m.text);if(room&&String(m.profile_id)===String(room.owner_id)&&typeof applyRoomAdminEvent==='function'){const _ch=applyRoomAdminEvent(rid,ev);if(_ch&&me&&String(ev.pid)===String(me.id))toast(ev.on?'🛡️ You are now Room Admin — permanent until the owner removes you.':'Room Admin removed by the owner.')}}catch(e){}continue}if(m.name==='__SH_SEATLOCK__'){try{const ev=JSON.parse(m.text);if(room&&(String(m.profile_id)===String(room.owner_id)||roomAdminIds().map(String).includes(String(m.profile_id))))applySeatLockEvent(rid,ev)}catch(e){}continue}if(m.name==='__SH_PHOTO__'){try{const pv=JSON.parse(m.text);if(pv&&typeof pv.img==='string'&&pv.img.startsWith('data:image/')&&pv.img.length<500000){if(me&&String(m.profile_id)===String(me.id)){const _pp=document.querySelector('#chat .msg.pending[data-pending-photo="'+String(pv.at||'')+'"]');if(_pp){_pp.classList.remove('pending');_pp.removeAttribute('data-pending-photo');const _sd=_pp.querySelector('.sending');if(_sd)_sd.remove();continue}}const cp2=profiles[m.profile_id],cn2=(cp2&&cp2.name)||pv.sender||'SH User';const d2=document.createElement('div');d2.className='msg photomsg';d2.innerHTML=chatPhotoHtml(m.profile_id,cn2,avatarOf(m.profile_id,cp2),pv.img,pv.cap||'');const c2=document.getElementById('chat');c2.appendChild(d2);while(c2.children.length>80)c2.firstElementChild.remove()}}catch(e){}continue}if(String(m.name||'').startsWith('__SH_'))continue;if(me&&String(m.profile_id)===String(me.id)){const _pend=document.querySelector('#chat .msg.pending[data-pending-text="'+encodeURIComponent(String(m.text))+'"]');if(_pend){_pend.classList.remove('pending');_pend.removeAttribute('data-pending-text');const _sd=_pend.querySelector('.sending');if(_sd)_sd.remove();continue}}const d=document.createElement('div');
+else{extra.kicked[rid]=ev.until;saveExtra();if(ev.blocked)toast('You are blocked from this room.');else showKickCountdown(ev.until,false);leaveRoom()}}else{delete extra.kicked[rid];saveExtra()}}}catch(e){}continue}if(m.name==='__SH_CHATBAN__'){try{const ev=JSON.parse(m.text);if(moderationSenderOk(m.profile_id,ev.pid)){extra.chatBans=extra.chatBans||{};const _k=rid+':'+ev.pid;if(ev.on)extra.chatBans[_k]=ev.at||Date.now();else delete extra.chatBans[_k];saveExtra();if(me&&String(ev.pid)===String(me.id)&&String(m.profile_id)!==String(me.id))toast(ev.on?'🚫 Your public chat was banned in this room by '+(String(m.profile_id)===String(room.owner_id)?'the room owner':'a Room Admin'):'✅ Your public chat ban was removed')}}catch(e){}continue}if(m.name==='__SH_SEATINVITE__'){try{const ev=JSON.parse(m.text);if(me&&String(ev.pid)===String(me.id)&&String(m.profile_id)!==String(me.id))toast('🎤 '+(profiles[m.profile_id]&&profiles[m.profile_id].name||'Someone')+' invited you to the mic — tap an empty seat')}catch(e){}continue}if(m.name==='__SH_ROOMADMIN__'){try{const ev=JSON.parse(m.text);if(room&&String(m.profile_id)===String(room.owner_id)&&typeof applyRoomAdminEvent==='function'){const _ch=applyRoomAdminEvent(rid,ev);if(_ch&&me&&String(ev.pid)===String(me.id))toast(ev.on?'🛡️ You are now Room Admin — permanent until the owner removes you.':'Room Admin removed by the owner.')}}catch(e){}continue}if(m.name==='__SH_SEATLOCK__'){try{const ev=JSON.parse(m.text);if(room&&(String(m.profile_id)===String(room.owner_id)||roomAdminIds().map(String).includes(String(m.profile_id))))applySeatLockEvent(rid,ev)}catch(e){}continue}if(m.name==='__SH_PHOTO__'){try{const pv=JSON.parse(m.text);if(pv&&typeof pv.img==='string'&&pv.img.startsWith('data:image/')&&pv.img.length<500000){if(me&&String(m.profile_id)===String(me.id)){const _pp=document.querySelector('#chat .msg.pending[data-pending-photo="'+String(pv.at||'')+'"]');if(_pp){_pp.classList.remove('pending');_pp.removeAttribute('data-pending-photo');const _sd=_pp.querySelector('.sending');if(_sd)_sd.remove();continue}}const cp2=profiles[m.profile_id],cn2=(cp2&&cp2.name)||pv.sender||'SH User';const d2=document.createElement('div');d2.className='msg photomsg';d2.innerHTML=chatPhotoHtml(m.profile_id,cn2,avatarOf(m.profile_id,cp2),pv.img,pv.cap||'');const c2=document.getElementById('chat');c2.appendChild(d2);while(c2.children.length>80)c2.firstElementChild.remove()}}catch(e){}continue}if(String(m.name||'').startsWith('__SH_'))continue;if(me&&String(m.profile_id)===String(me.id)){const _pend=document.querySelector('#chat .msg.pending[data-pending-text="'+encodeURIComponent(String(m.text))+'"]');if(_pend){_pend.classList.remove('pending');_pend.removeAttribute('data-pending-text');const _sd=_pend.querySelector('.sending');if(_sd)_sd.remove();continue}}const d=document.createElement('div');
 d.className='msg'+(/gift|Lucky Bag|🚀/.test(m.text)?' giftmsg':'');
 const cp=profiles[m.profile_id],cname=(cp&&cp.name)||m.name;const av=avatarOf(m.profile_id,cp);d.innerHTML=chatPersonHtml(m.profile_id,cname,av)+`<span class="chatText">${esc(m.text)}</span>`;const c=document.getElementById('chat');c.appendChild(d);while(c.children.length>80)c.firstElementChild.remove()}if(_stick)chatScrollBottom(true)}
 async function roomSay(text){if(!room)return;const c=document.getElementById('chat');let pend=null;
@@ -5259,7 +5311,7 @@ if(!db){if(pend){pend.classList.remove('pending');const sd=pend.querySelector('.
 try{const r=await db.from('messages').insert({room_id:room.id,profile_id:me.id,name:'__SH_PHOTO__',text:JSON.stringify({img,cap:cap||'',sender:me.name,at})});
 if(r&&r.error)throw r.error;loadChat(true);setTimeout(loadChat,900);
 }catch(e){if(pend&&pend.isConnected){pend.classList.remove('pending');pend.classList.add('failed');let sd=pend.querySelector('.sending');if(!sd){sd=document.createElement('span');sd.className='sending';pend.appendChild(sd)}sd.textContent='⚠️ Photo not sent — check your internet and send again'}chatScrollBottom(true)}}
-async function sendChat(){const i=document.getElementById('commentInput'),t=i?i.value.trim():'';const img=pendingCommentPhoto;
+async function sendChat(){const i=document.getElementById('commentInput'),t=i?i.value.trim():'';const img=pendingCommentPhoto;if(room&&me&&chatBanState(me.id)){toast('🚫 Your public chat is banned in this room');return}
 if(!t&&!img){if(i)i.focus();return}
 closeCommentBar();
 if(img)roomSayPhoto(img,t);else roomSay(t);
@@ -9723,7 +9775,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
 evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-21-svip-name-wave-runs-all-modes';
+const SH_BUILD='2026-12-21-seat-sheet-admin-controls';
 /* Permanent quota safeguard: throttled self-cleanup (once/day/phone, background, silent).
    Deletes only transient rows; profiles/rooms/coins/family/follow/invite/admin config never touched. */
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
