@@ -3882,6 +3882,13 @@ body.sh-lite .profFriendHands,body.sh-slow .profFriendHands{animation:none}
 .sh403card b{font-size:18px;line-height:1.1}.sh403card span{font-size:11px;margin-top:5px;opacity:.95}
 .sh403icon{position:absolute!important;right:9px;bottom:2px;font-size:38px;line-height:1;filter:drop-shadow(0 4px 6px #0006)}
 body.sh-lite .sh403card,body.sh-ulite .sh403card{box-shadow:none}
+</style><style id="sh404css">
+.profMedals{margin:14px -2px 2px!important;padding:8px 18px 10px 2px!important;gap:10px!important;align-items:flex-start}
+.profMedal{flex:0 0 54px!important;width:54px;height:64px!important;border-radius:18px 18px 24px 24px!important;position:relative;overflow:hidden;border:2px solid #ffe082;box-shadow:inset 0 0 0 2px #ffffff55,inset 0 -14px 18px #0004,0 7px 14px #0005!important;font-size:24px!important}
+.profMedal:before{content:"";position:absolute;left:50%;top:-18px;width:42px;height:42px;transform:translateX(-50%);border-radius:50%;background:#fff8;filter:blur(7px)}
+.profMedal:after{content:"✦";position:absolute;right:5px;top:3px;font-size:11px;color:#fff;text-shadow:0 0 6px #ffd700}
+.profMedal small{position:relative;z-index:1;margin-top:2px;padding:1px 5px;border-radius:99px;background:#0007;font-size:8.5px!important;letter-spacing:.2px}
+body.sh-lite .profMedal,body.sh-ulite .profMedal{box-shadow:none!important}
 </style></head><body class="login-mode page-home">
 <noscript><div style="max-width:560px;margin:40px auto;padding:20px;font-family:system-ui,sans-serif;text-align:center"><h1>SH-Group Voice Chat Rooms</h1><p>Free live voice party chat app — create your own room, voice chat with friends, send gifts, play games and build a family.</p><p>Please turn on JavaScript to run the app. Devoloper By Shakib.</p></div></noscript>
 
@@ -10910,7 +10917,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-home-two-image-banner-403';
+const SH_BUILD='2026-12-22-profile-medal-row-404';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
