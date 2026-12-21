@@ -9997,7 +9997,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
 evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-21-home-popular-311';
+const SH_BUILD='2026-12-21-home-popular-compact-312';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -10889,4 +10889,57 @@ body.page-home{background:linear-gradient(180deg,#ffe81a 0,#fff06a 120px,#fffbd6
 .bottomnav .navLabel{color:#333!important}
 .bottomnav button.on .navLabel{color:#111!important;font-weight:800}
 body.sh-lite #homeEventBanner{box-shadow:none}
+
+/* Board312 Home Popular compact smaller */
+body.page-home{background:linear-gradient(180deg,#ffe81a 0,#fff06a 86px,#fffbd6 168px,#fff 250px)!important}
+#homeHeader{padding:6px 12px 4px!important}
+#homeHeader .iconbtn svg{width:22px!important;height:22px!important}
+#homeHeader .headtabs{gap:26px!important}
+#homeHeader .headtabs button{font-size:16px!important;padding:3px 2px 6px!important}
+#homeHeader .headtabs button.on{font-size:19px!important}
+#homeHeader .headtabs button.on:after{width:22px;height:3px}
+body.page-home main{padding:4px 10px calc(62px + env(safe-area-inset-bottom))!important}
+#homeEventBanner{margin:2px 0 8px!important;border-radius:13px!important}
+.hebSlide{min-height:84px!important;padding:10px 14px 18px!important}
+.hebSlide .hebLive{font-size:9.5px!important;padding:2px 7px!important}
+.hebSlide h3{margin:4px 0 2px!important;font-size:20px!important}
+.hebSlide p{font-size:11.5px!important}
+.hebSlide .hebArt{right:10px!important;bottom:5px!important;font-size:40px!important}
+.hebDots{bottom:5px!important;gap:5px!important}
+.hebDots i{width:6px!important;height:6px!important}
+.hebDots i.on{width:14px!important}
+#homeShortcuts{gap:7px!important;margin:0 0 8px!important}
+#homeShortcuts .short{min-height:68px!important;border-radius:13px!important;padding:7px 3px 5px!important}
+#homeShortcuts .short b{font-size:14px!important;line-height:1.1!important}
+#homeShortcuts .shortAvatars{min-height:36px!important;margin-top:4px!important}
+#homeShortcuts .sa{width:28px!important;height:28px!important;margin-left:-6px!important;font-size:12px!important}
+#homeShortcuts .sa.mid{width:36px!important;height:36px!important}
+#homeShortcuts .sa em{top:-10px!important;font-size:10px!important}
+#popularBox .rooms{gap:10px 7px!important}
+#popularBox .roomFrame{padding:3px!important;border-radius:6px!important}
+#popularBox .roomFrame:before,#popularBox .roomFrame:after{font-size:11px!important}
+#popularBox .roomFrame:before{top:-7px!important}
+#popularBox .roomFrame:after{bottom:-7px!important}
+#popularBox .roomcover{aspect-ratio:1/.82!important;border-radius:4px!important}
+#popularBox .roomcover .party{font-size:30px!important}
+#popularBox .listeners{right:5px!important;bottom:4px!important;font-size:11px!important}
+#popularBox .listeners svg{width:13px!important;height:10px!important}
+#popularBox .roomNameLine{padding:5px 1px 0!important;font-size:13px!important;gap:4px!important}
+#popularBox .roomLv,#popularBox .roomLevel{font-size:10px!important;padding:1px 6px!important}
+#popularBox .roomEmpty{font-size:14px!important;padding:42px 12px!important}
+#popularBox .roomEmpty .emptyArt{font-size:46px!important;margin-bottom:7px!important}
+.bottomnav{height:60px!important;padding:4px 8px calc(4px + env(safe-area-inset-bottom))!important}
+.bottomnav button{gap:1px!important;font-size:11px!important;border-radius:14px!important}
+.bottomnav .navIcon{width:32px!important;height:32px!important;flex-basis:32px!important}
+.bottomnav .navIcon svg{width:19px!important;height:19px!important;flex-basis:19px!important}
+.bottomnav .navLabel{font-size:11px!important;line-height:12px!important}
+.bottomnav .navbadge{top:0!important;right:calc(50% - 22px)!important}
+@media(max-height:700px){
+ .hebSlide{min-height:76px!important}
+ #homeShortcuts .short{min-height:62px!important}
+ #popularBox .roomcover{aspect-ratio:1/.76!important}
+}
+#popularBox .roomSvip{top:4px!important;padding:1px 9px!important;font-size:11px!important}
+#popularBox .roomRocket{left:5px!important;bottom:4px!important;font-size:18px!important}
+#popularBox .room>div:last-child{padding-top:3px!important}
 </style></body></html>
