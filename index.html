@@ -10888,7 +10888,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-seat-tap-owner-host-397';
+const SH_BUILD='2026-12-22-no-reload-in-room-398';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -10957,7 +10957,9 @@ var _390busy=false,_390base=null,_390noted=false;
 try{var _390b=JSON.parse(localStorage.getItem('shg_base390')||'null');if(_390b&&_390b.build===SH_BUILD)_390base=_390b.tag}catch(e){}
 function _390tag(r){try{return (r.headers.get('etag')||'')+'|'+(r.headers.get('last-modified')||'')+'|'+(r.headers.get('content-length')||'')}catch(e){return ''}}
 function _390setBase(tag){_390base=tag;try{localStorage.setItem('shg_base390',JSON.stringify({build:SH_BUILD,tag:tag}))}catch(e){}try{localStorage.removeItem('shg_upd_try')}catch(e){}}
+function _390inRoom(){try{return typeof room!=='undefined'&&!!room}catch(e){return false}}
 function _390defer(){
+if(_390inRoom())return true;
 if(document.hidden)return true;
 try{if(typeof roomMinimized!=='undefined'&&roomMinimized)return true}catch(e){}
 try{if(sessionStorage.getItem('sh_oauth_pending'))return true}catch(e){}
@@ -10970,8 +10972,8 @@ return false;
 }
 function _390apply(newBuild,tag){
 if(_390defer()){
-if(!_390noted){_390noted=true;try{toast('🔄 Update ready — game/lekha shesh holei auto update hobe, ber hote hobe na')}catch(e){}}
-setTimeout(function(){_390apply(newBuild,tag)},10000);return;
+if(!_390inRoom()&&!_390noted){_390noted=true;try{toast('🔄 Update ready — game/lekha shesh holei auto update hobe')}catch(e){}}
+setTimeout(function(){_390apply(newBuild,tag)},15000);return;
 }
 var tr={};try{tr=JSON.parse(localStorage.getItem('shg_upd_try')||'{}')}catch(e){}
 if(newBuild===SH_BUILD)return;
@@ -10989,6 +10991,7 @@ _390save(st);
 try{if(typeof me!=='undefined'&&me)localStorage.setItem('shg_me',JSON.stringify(me))}catch(e){}
 try{toast(st.roomId?'🔄 Update hocche — ber hote hobe na, eki room-e firiye anchi…':'🔄 Update hocche — ber hote hobe na…')}catch(e){}
 setTimeout(function(){
+if(_390defer()){setTimeout(function(){_390apply(newBuild,tag)},15000);return}
 var q=new URLSearchParams(location.search);q.delete('buildcheck');q.set('v',Date.now());
 location.replace(location.pathname+'?'+q.toString()+location.hash);
 },1300);
@@ -11008,7 +11011,7 @@ if(m[1]===SH_BUILD)_390setBase(tag);else _390apply(m[1],tag);
 .catch(function(){_390busy=false});
 }
 function _390run(){
-if(_390busy||document.hidden||!navigator.onLine)return;
+if(_390busy||document.hidden||!navigator.onLine||_390inRoom())return;
 _390busy=true;
 var ctl=null,timer=null;
 try{if(window.AbortController){ctl=new AbortController();timer=setTimeout(function(){try{ctl.abort()}catch(e){}},15000)}}catch(e){}
