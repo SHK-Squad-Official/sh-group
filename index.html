@@ -10514,7 +10514,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-whole-app-water-theme-356';
+const SH_BUILD='2026-12-21-room-toolbar-water-fix-357';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -12950,5 +12950,11 @@ html.sh-lite #roomView::after,html.sh-slow #roomView::after,html.sh-ulite #roomV
 html.sh-lite .card,html.sh-slow .card,html.sh-ulite .card,html.sh-smooth .card,
 html.sh-lite #bottomNav,html.sh-slow #bottomNav,html.sh-ulite #bottomNav,html.sh-smooth #bottomNav{backdrop-filter:none!important}
 @media (prefers-reduced-motion:reduce){body::before,body::after,#roomView::after{animation:none!important}}
+</style>
+<style id="sh357css">
+/* Board357: water theme-er #roomView>*{position:relative} fixed toolbar/comment bar-ke flow-te namiye screen-er baire pathiye diyechilo. Fixed restore, water-er upore. */
+#roomView>.toolbar{position:fixed!important;left:50%!important;right:auto!important;bottom:0!important;transform:translateX(-50%)!important;width:min(430px,100vw)!important;max-width:430px!important;z-index:60!important;display:flex!important}
+#roomView>#commentBarBottom{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:61!important}
+#roomView #rocketBox{z-index:59!important}
 </style>
 </body></html>
