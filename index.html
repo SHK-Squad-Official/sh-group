@@ -10932,7 +10932,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-avatar-text-card-418';
+const SH_BUILD='2026-12-22-chat-row-avatar-badge-unread-419';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -16126,6 +16126,35 @@ function decorate418(){
 }
 decorate418();
 new MutationObserver(function(){decorate418()}).observe(document.body,{childList:true,subtree:true});
+}catch(e){}})();
+</script>
+
+
+<style id="sh419css">
+/* Board419 chat row avatar badge unread */
+#privateChats .listrow.sh418card{position:relative}
+.sh419avwrap{position:relative;flex:0 0 48px;width:48px;height:48px}
+.sh419avwrap .avatar{width:48px!important;height:48px!important;border-radius:50%!important;border:2px solid #fff!important;box-shadow:0 3px 10px rgba(0,0,0,.15)!important;background-size:cover!important;background-position:center!important;margin:0!important}
+.sh419avwrap .pmUnread{position:absolute;top:-4px;right:-6px;z-index:2;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:99px;background:#ff1744;color:#fff;border:2px solid #fff;font-size:11px;font-weight:1000;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(255,23,68,.45)}
+.sh419unread .grow b{font-weight:1000;color:#111827}
+.sh419unread .pmRowTime{color:#ff1744;font-weight:900}
+</style>
+<script id="sh419">
+/*Board419 chat row avatar badge unread: unread badge avatar-er upore dan kone. Voice code-e hat nai.*/
+(function(){try{
+function decorate419(){
+ document.querySelectorAll('#privateChats .listrow').forEach(function(row){
+  if(row.classList.contains('sh419done'))return;
+  var av=row.querySelector(':scope > .avatar');if(!av)return;
+  var wrap=document.createElement('span');wrap.className='sh419avwrap';
+  row.insertBefore(wrap,av);wrap.appendChild(av);
+  var badge=row.querySelector(':scope > .pmUnread');
+  if(badge){wrap.appendChild(badge);row.classList.add('sh419unread')}
+  row.classList.add('sh419done');
+ });
+}
+decorate419();
+new MutationObserver(function(){decorate419()}).observe(document.body,{childList:true,subtree:true});
 }catch(e){}})();
 </script>
 
