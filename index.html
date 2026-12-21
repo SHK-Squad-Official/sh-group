@@ -4370,7 +4370,7 @@ const friendHtml=(friends.length||plusCard)?`<div class="profFriendGrid">${frien
 :`<div class="profFriendEmpty">No friends yet — follow each other to become friends.</div>`;
 return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">CP</h4><button onclick="openCP()">CP Center &gt;</button></div>
 <div class="profCpPink"><span class="profCpLvTag">Lv.${lv}</span><div class="profCpPerson">${avatarHtml(u.name,avatarOf(pid,u),72)}<div class="profCpPersonName">${esc(u.name||'SH User')}</div></div><div class="profCpMid">${mid}</div>${right}</div>${note}</div>
-<div class="profSec"><div class="profCpHead"><h4 style="margin:0">Friendship (${friends.length}/9)</h4><button onclick="openFriendInvite()">Friend Center &gt;</button></div>${friendHtml}</div>
+<div class="profSec"><div class="profCpHead"><h4 style="margin:0">Friendship (${friends.length}/9)</h4><button onclick="openFriendCenter()">Friend Center &gt;</button></div>${friendHtml}</div>
 ${profileGiftMedalsHtml(pid,isMe)}`}
 function profilePopupHtml(u,opts){opts=opts||{};const pid=Number(u.id),isMe=!!opts.isMe,rm=opts.room||null,liveRoom=opts.liveRoom||null;
  const level=userLevelOf(pid),xp=userXpOf(pid);
@@ -5193,7 +5193,7 @@ if(_adjL(pn))return '';
 return '<span class="pairBadge cpPairBadge" title="CP"><i class="ph1">💗</i><i class="ph2">💜</i></span>'}
 let fr=null;_friendKeys.forEach(k=>{if(fr)return;const ab=k.split(':');if(String(pid)===ab[0]&&_seatedIds.has(ab[1]))fr=ab[1];else if(String(pid)===ab[1]&&_seatedIds.has(ab[0]))fr=ab[0]});
 if(fr){const pn=_seatNoOf[String(fr)];
-if(_adj(pn))return '<span class="pairBadge friendPairBadge bridge" title="Friendship">🤝💗</span>';
+if(_adj(pn))return '<span class="pairBadge friendPairBadge bridge" title="Friendship">🤝</span>';
 if(_adjL(pn))return '';
 return '<span class="pairBadge friendPairBadge" title="Friendship">🤝</span>'}
 }catch(e){}return ''};
@@ -9080,7 +9080,7 @@ if(partner)note('pair:'+cpKey(me.id,partner.id)+':'+partner.since,'💞',
 'Your CP pair shows in Profile and Home')}
 if(typeof renderHomeShortcuts==='function')renderHomeShortcuts();
 const sh=document.getElementById('sheet');
-if(sh&&document.getElementById('modal').style.display!=='none'&&sh.innerHTML.includes('CP / Friend')&&!(document.activeElement&&document.activeElement.id==='cpId'))openCP(true)}
+if(sh&&document.getElementById('modal').style.display!=='none'&&(sh.innerHTML.includes('cpfPage')||sh.innerHTML.includes('cpfInvitePage'))&&!(document.activeElement&&(document.activeElement.id==='cpId'||document.activeElement.id==='friendId'))&&typeof cpfRefresh==='function')cpfRefresh('cp')}
 async function publishCpEvent(ev){const ok=applyCpEvent(ev,me&&me.id);cpAfterChange(false);
 if(!db||!me)return ok;
 try{const rid=(room&&room.id)||(ownRoom&&ownRoom.id)||await rechargeRoomId();if(!rid)throw new Error('no room');
@@ -9420,32 +9420,90 @@ const push=id=>{id=Number(id);if(id&&me&&String(id)!==String(me.id)&&!ids.includ
 (seats||[]).forEach(x=>push(x.profile_id));
 extra.followingIds.forEach(push);extra.followerIds.forEach(push);
 return ids.slice(0,12).map(id=>({id,name:(profiles[id]&&profiles[id].name)||extra.followNames[id]||''}))}
-async function openCP(fromSync){if(!me)return;
-if(!fromSync){openModal(`<div class="event"><h3>💞 CP / Friend</h3><p>Loading CP…</p></div>`);
-await Promise.all([syncCP(true),syncFollows(false)]);}
-const partner=cpPartnerOf(me.id);
-const incoming=cpIncoming(),outgoing=cpOutgoing();
-const sugg=partner?[]:cpSuggestions().filter(u=>!cpPartnerOf(u.id)&&
-!outgoing.some(r=>String(r.toId)===String(u.id)));
-if(sugg.length)fetchProfiles(sugg.map(u=>u.id)).then(ch=>{if(ch)openCP(true)});
-let html=`<div class="event"><h3>💞 CP / Friend</h3><p>Make CP with one person — they accept, then your pair shows in Profile and Home.</p></div>`;
-if(partner){const pp=profiles[partner.id];const pnm=(pp&&pp.name)||partner.name||('ID '+(100000+Number(partner.id)));
-html+=`<div class="cpPairCard"><div class="cpFaces"><span onclick="openUserProfile(${me.id})">${avatarHtml(me.name,extra.avatar,64)}</span><span style="font-size:26px">💚</span><span onclick="openUserProfile(${partner.id})">${avatarHtml(pnm,avatarOf(partner.id,pp),64)}</span></div>
-<b>${esc(me.name)} 💞 ${esc(pnm)}</b><div>ID ${100000+Number(partner.id)}${partner.since?' · CP since '+new Date(partner.since).toLocaleDateString():''}</div></div>
-<button class="alt" onclick="breakCP(this)">${cpBreakArm?'⚠️ Tap again to break CP':'💔 Break CP'}</button>`}
-else{
-if(incoming.length)html+=`<h4>💞 CP requests for you</h4>`+incoming.map(r=>cpUserRow({id:r.fromId,name:r.fromName},
-`<span class="cpRowBtns"><button onclick="respondCP(${r.fromId},true)">Accept</button><button class="alt" onclick="respondCP(${r.fromId},false)">Reject</button></span>`)).join('');
-if(outgoing.length)html+=`<h4>⏳ Request sent</h4>`+outgoing.map(r=>cpUserRow({id:r.toId,name:r.toName},
-`<span class="cpRowBtns"><button class="alt" onclick="cancelCP(${r.toId})">Cancel</button></span>`)).join('');
-html+=`<h4>🔍 Find a person</h4><input id="cpId" placeholder="User ID or name">
-<button onclick="searchCP()">Search</button><div id="cpSearchBox">${cpSearchHtml()}</div>`;
-if(sugg.length)html+=`<h4>👥 People you may know</h4>`+sugg.map(u=>cpUserRow(u,
-`<span class="cpRowBtns"><button onclick="sendCPRequest(${u.id})">💞 CP Request</button></span>`)).join('');
-if(!incoming.length&&!outgoing.length&&!sugg.length)
-html+=`<p class="muted">No CP yet. Search by User ID or name and send a CP request.</p>`}
-const _cpStack=!fromSync&&!document.getElementById('sheet').innerHTML.includes('CP / Friend');
-openModal(html,{stack:_cpStack})}
+let cpfTab='cp',cpfSub={cp:'main',friend:'main'},cpfPrivLv={cp:1,friend:1},cpfInviteKind='friend';
+function cpfRefresh(kind){const sh=document.getElementById('sheet');if(!sh)return;
+if(sh.innerHTML.includes('cpfInvitePage'))openCpFriendInvite(kind||cpfInviteKind,true);
+else if(sh.innerHTML.includes('cpfPage'))openCPCenter(cpfTab,true)}
+function cpfHero(tab){const art=tab==='cp'
+?`<div class="cpfHeroArt"><span class="cpfWing l"></span><span class="cpfWing r"></span><span class="cpfHeartArt h1">💗</span><span class="cpfHeartArt h2">💜</span><span class="cpfBubble b1">💗</span><span class="cpfBubble b2">💖</span></div>`
+:`<div class="cpfHeroArt"><span class="cpfGoldWing l"></span><span class="cpfGoldWing r"></span><span class="cpfHandsArt">🤝</span><span class="cpfSpark s1">✦</span><span class="cpfSpark s2">✦</span></div>`;
+return `<div class="cpfHero">${art}<div class="cpfPodium"><i></i></div></div>`}
+function cpfHead(tab){return `<div class="cpfTop"><button class="cpfBack" onclick="modalBack()" aria-label="Back">‹</button>
+<div class="cpfTabs"><button class="${tab==='cp'?'on':''}" onclick="cpfSetTab('cp')">CP</button><button class="${tab==='friend'?'on':''}" onclick="cpfSetTab('friend')">Friend</button></div><span class="cpfTopSp"></span></div>${cpfHero(tab)}`}
+function cpfSubTabs(tab){const items=tab==='cp'?[['main','CP'],['priv','Privileges'],['ring','Ring Gallery']]:[['main','Friend'],['priv','Privileges'],['rules','Rules']];
+return `<div class="cpfSubTabs">${items.map(x=>`<button class="${cpfSub[tab]===x[0]?'on':''}" onclick="cpfSetSub('${tab}','${x[0]}')">${x[1]}</button>`).join('')}</div>`}
+function cpfSetTab(tab){cpfTab=tab;openCPCenter(tab)}
+function cpfSetSub(tab,sub){cpfSub[tab]=sub;openCPCenter(tab,true).then(()=>{const el=document.getElementById('cpf-'+tab+'-'+sub);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})})}
+function cpfSetPriv(tab,lv){cpfPrivLv[tab]=lv;openCPCenter(tab,true).then(()=>{const el=document.getElementById('cpf-'+tab+'-priv');if(el)el.scrollIntoView({block:'start'})})}
+function cpfLvRow(tab,curLv){return `<div class="cpfLvRow">${[1,2,3,4,5,6].map(lv=>`<button class="cpfLv ${cpfPrivLv[tab]===lv?'on':''} ${lv<=curLv?'got':''}" onclick="cpfSetPriv('${tab}',${lv})"><span class="cpfLvIcon">${tab==='cp'?cpHeartHtml(lv):'🤝'}</span><b>Lv.${lv}</b></button>`).join('')}</div>`}
+function cpfReqRows(kind,incoming,outgoing){let h='';
+if(incoming.length)h+=`<div class="cpfReqBox"><h4>${kind==='cp'?'💞 CP requests for you':'👥 Friendship requests for you'}</h4>`+incoming.map(r=>cpUserRow({id:r.fromId,name:r.fromName},kind==='cp'?`<span class="cpRowBtns"><button onclick="respondCP(${r.fromId},true)">Accept</button><button class="alt" onclick="respondCP(${r.fromId},false)">Reject</button></span>`:friendRowBtn({id:r.fromId}))).join('')+'</div>';
+if(outgoing.length)h+=`<div class="cpfReqBox"><h4>⏳ Request sent</h4>`+outgoing.map(r=>cpUserRow({id:r.toId,name:r.toName},kind==='cp'?`<span class="cpRowBtns"><button class="alt" onclick="cancelCP(${r.toId})">Cancel</button></span>`:friendRowBtn({id:r.toId}))).join('')+'</div>';
+return h}
+function cpfCpMain(partner,incoming,outgoing){const lv=partner?cpLevelOf(partner):1,days=partner?cpDaysOf(partner):0;
+const pp=partner?profiles[partner.id]:null;const pnm=partner?((pp&&pp.name)||partner.name||('ID '+(100000+Number(partner.id)))):'';
+const ring=extra.cpRing?`<span class="cpfRingOn" title="CP Ring">${esc(extra.cpRing)}</span>`:'';
+return `<section id="cpf-cp-main" class="cpfCard cpfCpCard"><span class="cpfRibbon gold">CP</span>
+<div class="cpfPairRow"><div class="cpfPerson" onclick="openUserProfile(${me.id})">${avatarHtml(me.name,extra.avatar,78)}<div>${esc(me.name||'SH User')}</div></div>
+<div class="cpfMid"><span class="cpfPulse">〜💓〜</span>${cpHeartHtml(lv)}${ring}</div>
+${partner?`<div class="cpfPerson" onclick="openUserProfile(${partner.id})">${avatarHtml(pnm,avatarOf(partner.id,pp),78)}<div>${esc(pnm)}</div></div>`
+:`<div class="cpfPerson"><button class="cpfPlus" onclick="openCPInvite()" aria-label="Invite CP">+</button><div><button class="cpfInviteBtn" onclick="openCPInvite()">Invite</button></div></div>`}</div>
+<div class="cpfCardNote">${partner?`💞 CP Lv.${lv} · ${days} Days · ID ${100000+Number(partner.id)}`:"You don't have CP yet"}</div>
+${partner?`<button class="cpfBreakBtn" onclick="breakCP(this)">${cpBreakArm?'⚠️ Tap again to break CP':'💔 Break CP'}</button>`:''}</section>
+${cpfReqRows('cp',incoming,outgoing)}`}
+function cpfCpPriv(partner){const curLv=partner?cpLevelOf(partner):1,sel=cpfPrivLv.cp;
+const pp=partner?profiles[partner.id]:null;const pnm=partner?((pp&&pp.name)||partner.name||('ID '+(100000+Number(partner.id)))):'Your CP';
+const fol=(typeof followCounts==='function')?followCounts(me.id).followers:0;
+return `<section id="cpf-cp-priv" class="cpfCard cpfPrivCard"><span class="cpfRibbon">Privileges</span>${cpfLvRow('cp',curLv)}
+<div class="cpfPrivInner"><h4>Room Emoji</h4><div class="cpfEmojiBox"><span>😘</span><span>😚</span></div>
+<h4>Room Profile</h4><div class="cpfRoomProf"><div class="cpfRoomProfDps">${avatarHtml(me.name,extra.avatar,62)}<span class="cpfMiniHeart">${cpHeartHtml(sel)}</span>${partner?avatarHtml(pnm,avatarOf(partner.id,pp),40):'<span class="cpfMiniEmpty">+</span>'}</div>
+<b>${esc(me.name||'SH User')}</b><div class="cpfMedals">🏅 💖 👑 🏆 ✨</div><small>ID:${100000+Number(me.id)} | ${fol} Followers</small></div>
+<h4>Personal Profile</h4><div class="cpfPersonal">${avatarHtml(me.name,extra.avatar,64)}<span class="cpfMiniHeart">${cpHeartHtml(sel)}</span>${partner?avatarHtml(pnm,avatarOf(partner.id,pp),64):'<span class="cpfPlus small" onclick="openCPInvite()">+</span>'}</div>
+<p class="cpfPrivNote">${sel<=curLv&&partner?`✅ CP Lv.${sel} privileges unlocked`:`🔒 Reach CP Lv.${sel} (${CP_LV_DAYS[sel-1]} days together) to unlock`}</p></div></section>`}
+function cpfRingGallery(partner){const curLv=partner?cpLevelOf(partner):1;
+const rings=[['💍','Silver Ring',1,'#eceff1'],['💍','Pink Ring',2,'#f8bbd0'],['💎','Diamond Ring',3,'#b3e5fc'],['👑','Royal Ring',4,'#ffe082'],['💜','Purple Ring',5,'#d1c4e9'],['🌌','Galaxy Ring',6,'#b39ddb']];
+return `<section id="cpf-cp-ring" class="cpfCard cpfPrivCard"><span class="cpfRibbon">Ring Gallery</span>
+<div class="cpfRingGrid">${rings.map(r=>`<button class="cpfRing ${extra.cpRing===r[0]+r[1]?'on':''} ${r[2]<=curLv&&partner?'':'locked'}" style="background:radial-gradient(circle at 50% 35%,#fff,${r[3]} 65%,#7b1fa2)" onclick="cpfChooseRing('${r[0]}${r[1]}',${r[2]})"><span>${r[0]}</span><b>${r[1]}</b><small>${r[2]<=curLv&&partner?(extra.cpRing===r[0]+r[1]?'Using ✓':'Use'):'🔒 CP Lv.'+r[2]}</small></button>`).join('')}</div>
+<p class="cpfPrivNote">Ring shows on your CP card. Higher CP level unlocks more rings.</p></section>`}
+function cpfChooseRing(ring,lv){const partner=cpPartnerOf(me.id);const curLv=partner?cpLevelOf(partner):0;
+if(!partner||lv>curLv)return toast('🔒 Make CP and reach Lv.'+lv+' to use this ring');
+extra.cpRing=ring;saveExtra();toast('💍 CP Ring selected');openCPCenter('cp',true)}
+function cpfFriendMain(friends,incoming,outgoing){return `<section id="cpf-friend-main" class="cpfCard cpfFriendCard"><span class="cpfRibbon">Friend ${friends.length}/9</span>
+${friends.length?`<div class="profFriendGrid cpfFriendGrid">${friends.slice(0,9).map(f=>friendCardHtml(f,me,me.id,true)).join('')}</div>`:''}
+${friends.length<9?`<button class="cpfFriendInvite" onclick="openFriendInvite()"><span class="cpfFriendPlus">+</span><b>Invite</b></button>`:'<div class="cpfCardNote">Friendship list full (9/9)</div>'}
+</section>${cpfReqRows('friend',incoming,outgoing)}`}
+function cpfFriendPriv(friends){const best=friends[0]||null;const curLv=best?best.lv:1,sel=cpfPrivLv.friend;
+const pct=best?Math.min(100,Math.round((best.days+best.coins/50000)/10)):0;
+return `<section id="cpf-friend-priv" class="cpfCard cpfPrivCard"><span class="cpfRibbon">Privileges</span>${cpfLvRow('friend',curLv)}
+<div class="cpfPrivInner"><h4>Broadcast</h4><div class="cpfBroadcast">${avatarHtml(me.name,extra.avatar,34)}<span><b>${esc(me.name||'SH User')}</b><small>Send 🤝 Friendship</small></span><b class="cpfBcX">X999</b><span class="cpfBcGo">GO</span></div>
+<h4>Friend Background</h4><div class="cpfFriendBg"><div class="cpfFriendBgTop">${avatarHtml(me.name,extra.avatar,44)}<b>${esc(me.name||'SH User')}</b><span class="cpfFriendLvBadge">🤝 LV${sel}</span></div>
+<div class="cpfBgBar"><span>Lv.${sel}</span><i><em style="width:${sel<=curLv?pct:0}%"></em></i><span>Lv.${Math.min(9,sel+1)}</span></div>
+<small>${best?`🤝 ${best.days} days with ${esc(best.name)} · 🪙 ${fmt(best.coins)} gift`:'Make a friendship to start levelling up'}</small></div>
+<h4>Gift</h4><div class="cpfPrivArt">🥂<b>Friends</b></div>
+<h4>Friend Emoji</h4><div class="cpfPrivArt fist">🤜🤛</div>
+<h4>Icon&amp;Medal</h4><div class="cpfMedalPair"><span>🤝<b>LV${sel}</b></span><span>🤝<b>LV${sel}</b></span></div>
+<h4>Friend Frame</h4><div class="cpfFriendFrame">${avatarHtml(me.name,extra.avatar,72)}<span>🤝 LV${sel}</span></div>
+<p class="cpfPrivNote">${best&&sel<=curLv?`✅ Friend Lv.${sel} privileges unlocked`:`🔒 Reach Friend Lv.${sel} to unlock`}</p></div></section>`}
+function cpfFriendRules(){return `<section id="cpf-friend-rules" class="cpfCard cpfRulesCard"><span class="cpfRibbon">Rules</span>
+<h4>💗 How to become Friends?</h4>
+<p>1. Click the "Invite" button on Profile Page or from "Me - CP/Friend", select the friend you want to bind and send the invitation.</p>
+<p>2. You need to spend <b>🪙 100,000 coins</b> to send a friendship invitation. If they reject or you cancel, the coins are refunded.</p>
+<p>3. When they Accept, you hold hands 🤝 side by side in Profile and in room seats. You can have up to <b>9 friends</b>.</p>
+<p>4. Friendship level rises to Lv.9 with days together and gifts. Cutting a friendship costs <b>🪙 50,000 coins</b>.</p>
+<h4>💞 How to make CP?</h4>
+<p>1. Open CP tab, tap <b>+ Invite</b>, search by ID or pick someone you follow, and send a CP request.</p>
+<p>2. One CP per person. When they Accept, pink-purple hearts 💗💜 beat between your seats. CP level rises with days together.</p></section>`}
+async function openCPCenter(tab,fromSync){if(!me)return;tab=tab==='friend'?'friend':'cp';cpfTab=tab;
+if(!fromSync){openModal(`<div class="cpfPage">${cpfHead(tab)}<div class="cpfLoading">Loading…</div></div>`,{stack:!document.getElementById('sheet').innerHTML.includes('cpfPage')});
+await Promise.all([syncCP(true),syncFriend(true),syncFollows(false)]);}
+const partner=cpPartnerOf(me.id);const friends=friendsOf(me.id);
+let body='';
+if(tab==='cp')body=cpfCpMain(partner,cpIncoming(),cpOutgoing())+cpfCpPriv(partner)+cpfRingGallery(partner);
+else body=cpfFriendMain(friends,friendIncoming(),friendOutgoing())+cpfFriendPriv(friends)+cpfFriendRules();
+openModal(`<div class="cpfPage">${cpfHead(tab)}${cpfSubTabs(tab)}<div class="cpfBody">${body}</div></div>`)}
+async function openCP(arg){return openCPCenter(typeof arg==='string'?arg:'cp',arg===true)}
+function openFriendCenter(){return openCPCenter('friend')}
+
 function cpSearchHtml(){if(!cpSearchRows)return '';
 if(!cpSearchRows.length)return '<p class="muted">No user found. Check the ID or name.</p>';
 return cpSearchRows.map(u=>{
@@ -9468,7 +9526,7 @@ rows.forEach(u=>{profiles[u.id]=Object.assign({},profiles[u.id]||{},u)});
 cpSearchRows=rows;await syncCP(false);
 if(rows.length)await fetchProfiles(rows.map(u=>u.id));
 const b2=document.getElementById('cpSearchBox');if(b2)b2.innerHTML=cpSearchHtml();
-else openCP(true)}
+else cpfRefresh('cp')}
 async function sendCPRequest(pid){pid=Number(pid);if(!me||!pid)return;
 if(String(pid)===String(me.id))return toast('You cannot make CP with yourself');
 await syncCP(true);
@@ -9479,7 +9537,7 @@ if(cpIncoming().some(r=>String(r.fromId)===String(pid)))return respondCP(pid,tru
 const nm=(profiles[pid]&&profiles[pid].name)||'';
 await publishCpEvent({type:'request',fromId:me.id,toId:pid,fromName:me.name||'',toName:nm,at:Date.now()});
 toast('💞 CP request sent'+(nm?' to '+nm:'')+'. They can Accept from CP / Friend.');
-openCP(true)}
+cpfRefresh('cp')}
 async function respondCP(pid,accept){pid=Number(pid);await syncCP(true);
 const req=cpIncoming().find(r=>String(r.fromId)===String(pid));
 if(!req)return toast('This CP request is no longer available');
@@ -9488,16 +9546,16 @@ if(accept&&cpPartnerOf(pid))return toast('This person already has a CP');
 await publishCpEvent({type:accept?'accept':'reject',fromId:me.id,toId:pid,
 fromName:me.name||'',toName:req.fromName||'',at:Date.now()});
 toast(accept?'💞 CP made! You are now a CP pair.':'CP request rejected');
-openCP(true)}
+cpfRefresh('cp')}
 async function cancelCP(pid){pid=Number(pid);
 await publishCpEvent({type:'cancel',fromId:me.id,toId:pid,fromName:me.name||'',at:Date.now()});
-toast('CP request cancelled');openCP(true)}
+toast('CP request cancelled');cpfRefresh('cp')}
 async function breakCP(btn){const partner=cpPartnerOf(me.id);if(!partner)return;
 if(!cpBreakArm){cpBreakArm=true;if(btn)btn.textContent='⚠️ Tap again to break CP';
 setTimeout(()=>{cpBreakArm=false},4000);return}
 cpBreakArm=false;
 await publishCpEvent({type:'break',fromId:me.id,toId:partner.id,fromName:me.name||'',toName:partner.name||'',at:Date.now()});
-toast('💔 CP broken');openCP(true)}
+toast('💔 CP broken');cpfRefresh('cp')}
 async function bindCP(){return searchCP()}
 
 const STORE={
@@ -10290,7 +10348,7 @@ evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.g
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
 
-function openCPInvite(){openCP()}
+function openCPInvite(){openCpFriendInvite('cp')}
 const FRIEND_FORM_COST=100000,FRIEND_CUT_COST=50000;
 function friendKey(a,b){return [String(a),String(b)].sort((x,y)=>Number(x)-Number(y)).join(':')}
 function friendIncoming(){if(!me)return[];return Object.values(friendState.requests).filter(r=>String(r.toId)===String(me.id)&&r.status==='pending')}
@@ -10327,7 +10385,7 @@ Object.values(friendState.pairs).forEach(pr=>{if(String(pr.a)!==String(me.id)&&S
 const other=String(pr.a)===String(me.id)?pr.b:pr.a;
 note('fpair:'+friendKey(pr.a,pr.b)+':'+pr.since,'💞','💞 Friendship made with '+((pr.names&&pr.names[other])||('ID '+(100000+Number(other))))+'!','You now show side by side in Profile Friendship')})}
 const sh=document.getElementById('sheet');
-if(sh&&document.getElementById('modal').style.display!=='none'&&sh.innerHTML.includes('Friendship Invite')&&!(document.activeElement&&document.activeElement.id==='friendId'))openFriendInvite(true)}
+if(sh&&document.getElementById('modal').style.display!=='none'&&(sh.innerHTML.includes('cpfPage')||sh.innerHTML.includes('cpfInvitePage'))&&!(document.activeElement&&(document.activeElement.id==='cpId'||document.activeElement.id==='friendId'))&&typeof cpfRefresh==='function')cpfRefresh('friend')}
 async function publishFriendEvent(ev){const ok=applyFriendEvent(ev,me&&me.id);friendAfterChange(false);
 if(!db||!me)return ok;
 try{const rid=(room&&room.id)||(ownRoom&&ownRoom.id)||await rechargeRoomId();if(!rid)throw new Error('no room');
@@ -10367,20 +10425,29 @@ return `<span class="cpRowBtns"><button onclick="sendFriendRequest(${pid})">👥
 function friendSearchHtml(){if(!friendSearchRows)return '';
 if(!friendSearchRows.length)return '<p class="muted">No user found. Check the ID or name.</p>';
 return friendSearchRows.map(u=>cpUserRow(u,friendRowBtn(u))).join('')}
-async function openFriendInvite(fromSync){if(!me)return;
-if(!fromSync){openModal(`<div class="event"><h3>👥 Friendship Invite</h3><p>Loading…</p></div>`,{stack:true});
-await Promise.all([syncFriend(true),syncFollows(false)]);}
+async function openCpFriendInvite(kind,fromSync){if(!me)return;kind=kind==='cp'?'cp':'friend';cpfInviteKind=kind;
+if(!fromSync){openModal(`<div class="cpfInvitePage"><div class="cpfInvTop"><button class="cpfInvBack" onclick="modalBack()">‹</button><b>${kind==='cp'?'CP invitation':'Friend invitation'}</b><span></span></div><p class="cpfInvLoading">Loading…</p></div>`,{stack:true});
+await Promise.all([kind==='cp'?syncCP(true):syncFriend(true),syncFollows(false)]);}
 ensureFollowExtra();
-const incoming=friendIncoming(),outgoing=friendOutgoing();
-const followed=extra.followingIds.map(id=>({id:Number(id),name:(profiles[id]&&profiles[id].name)||extra.followNames[id]||''})).filter(u=>u.id&&String(u.id)!==String(me.id));
-if(followed.length)fetchProfiles(followed.map(u=>u.id)).then(ch=>{if(ch)openFriendInvite(true)});
-let html=`<div class="event"><h3>👥 Friendship Invite</h3><p>Search by ID, or pick someone you follow. Sending costs 🪙 100K (refunded if rejected/cancelled). They Accept, then you hold hands 🤝💗 side by side in Profile. Cutting a friendship costs 🪙 50K.</p></div>`;
-if(incoming.length)html+=`<h4>👥 Friendship requests for you</h4>`+incoming.map(r=>cpUserRow({id:r.fromId,name:r.fromName},friendRowBtn({id:r.fromId}))).join('');
-if(outgoing.length)html+=`<h4>⏳ Request sent</h4>`+outgoing.map(r=>cpUserRow({id:r.toId,name:r.toName},friendRowBtn({id:r.toId}))).join('');
-html+=`<h4>🔍 Search by ID / name</h4><input id="friendId" placeholder="User ID (e.g. 100003) or name">
-<button onclick="searchFriend()">Search</button><div id="friendSearchBox">${friendSearchHtml()}</div>`;
-html+=`<h4>⭐ People you follow</h4>`+(followed.length?followed.map(u=>cpUserRow(u,friendRowBtn(u))).join(''):'<p class="muted">You do not follow anyone yet. Search by ID above.</p>');
+const incoming=kind==='cp'?cpIncoming():friendIncoming(),outgoing=kind==='cp'?cpOutgoing():friendOutgoing();
+let recommend=[];
+if(kind==='cp'){const partner=cpPartnerOf(me.id);recommend=partner?[]:cpSuggestions().filter(u=>!cpPartnerOf(u.id)&&!outgoing.some(r=>String(r.toId)===String(u.id)))}
+else{const seen=new Set();recommend=[...extra.followingIds,...extra.followerIds].map(id=>({id:Number(id),name:(profiles[id]&&profiles[id].name)||extra.followNames[id]||''})).filter(u=>{if(!u.id||String(u.id)===String(me.id)||seen.has(u.id))return false;seen.add(u.id);return true}).slice(0,12)}
+if(recommend.length)fetchProfiles(recommend.map(u=>u.id)).then(ch=>{if(ch&&document.getElementById('sheet').innerHTML.includes('cpfInvitePage'))openCpFriendInvite(kind,true)});
+const rowBtn=u=>kind==='cp'?`<span class="cpRowBtns"><button onclick="sendCPRequest(${u.id})">💞 Invite</button></span>`:friendRowBtn(u);
+const emptyText=kind==='cp'?'Oops! No one to recommend yet,<br>search by ID above!':'Oops! No followers yet, please<br>make more friends first!';
+const html=`<div class="cpfInvitePage"><div class="cpfInvTop"><button class="cpfInvBack" onclick="modalBack()" aria-label="Back">‹</button><b>${kind==='cp'?'CP invitation':'Friend invitation'}</b><span class="cpfTopSp"></span></div>
+<div class="cpfInvBody"><div class="cpfInvSearch"><span>🔍</span><input id="${kind==='cp'?'cpId':'friendId'}" placeholder="Enter ID to search" onkeydown="if(event.key==='Enter')${kind==='cp'?'searchCP()':'searchFriend()'}"></div>
+<div id="${kind==='cp'?'cpSearchBox':'friendSearchBox'}">${kind==='cp'?cpSearchHtml():friendSearchHtml()}</div>
+${cpfReqRows(kind,incoming,outgoing)}
+<h3 class="cpfRecommend">Recommend</h3>
+${recommend.length?recommend.map(u=>cpUserRow(u,rowBtn(u))).join(''):`<div class="cpfInvEmpty"><div class="cpfInvBox">📦</div><p>${emptyText}</p></div>`}
+<button class="cpfSearchIdBtn" onclick="${kind==='cp'?'searchCP()':'searchFriend()'}">Search ID</button>
+<p class="cpfInvNote">${kind==='cp'?'💞 They Accept from CP / Friend, then your pair shows in Profile, Home and room seats.':'👥 Sending costs 🪙 100K (refunded if rejected/cancelled). Cutting a friendship costs 🪙 50K.'}</p>
+</div></div>`;
 openModal(html)}
+async function openFriendInvite(fromSync){return openCpFriendInvite('friend',fromSync===true)}
+
 async function searchFriend(){const v=(document.getElementById('friendId')||{}).value?.trim()||'';
 if(!v)return toast('Enter a User ID or name');
 friendSearchRows=null;const box=document.getElementById('friendSearchBox');
@@ -10393,7 +10460,7 @@ if(!rows.length){const q=await db.from('profiles').select('id,name').ilike('name
 rows.forEach(u=>{profiles[u.id]=Object.assign({},profiles[u.id]||{},u)});
 friendSearchRows=rows;await syncFriend(false);
 if(rows.length)await fetchProfiles(rows.map(u=>u.id));
-const b2=document.getElementById('friendSearchBox');if(b2)b2.innerHTML=friendSearchHtml();else openFriendInvite(true)}
+const b2=document.getElementById('friendSearchBox');if(b2)b2.innerHTML=friendSearchHtml();else cpfRefresh('friend')}
 async function sendFriendRequest(pid){pid=Number(pid);if(!me||!pid)return;
 if(String(pid)===String(me.id))return toast('You cannot send friendship to yourself');
 await syncFriend(true);
@@ -10405,16 +10472,16 @@ const nm=(profiles[pid]&&profiles[pid].name)||extra.followNames[pid]||'';
 if(!await spend(FRIEND_FORM_COST))return;
 await publishFriendEvent({type:'request',fromId:me.id,toId:pid,fromName:me.name||'',toName:nm,at:Date.now(),cost:FRIEND_FORM_COST});
 toast('👥 Friendship request sent'+(nm?' to '+nm:'')+'. They can Accept from Profile > Friendship +.');
-openFriendInvite(true)}
+cpfRefresh('friend')}
 async function respondFriend(pid,accept){pid=Number(pid);await syncFriend(true);
 const req=friendIncoming().find(r=>String(r.fromId)===String(pid));
 if(!req)return toast('This friendship request is no longer available');
 await publishFriendEvent({type:accept?'accept':'reject',fromId:me.id,toId:pid,fromName:me.name||'',toName:req.fromName||'',at:Date.now()});
 toast(accept?'💞 Friendship made! You show side by side in Profile.':'Friendship request rejected');
-openFriendInvite(true)}
+cpfRefresh('friend')}
 async function cancelFriend(pid){pid=Number(pid);
 await publishFriendEvent({type:'cancel',fromId:me.id,toId:pid,fromName:me.name||'',at:Date.now()});
-toast('Friendship request cancelled');openFriendInvite(true)}
+toast('Friendship request cancelled');cpfRefresh('friend')}
 function cutFriend(pid,name){pid=Number(pid);if(!me||!isFriendPair(me.id,pid))return toast('This friendship cannot be cut here');
 openModal(`<div class="event"><h3>✂️ Cut friendship?</h3><p>Cut friendship with <b>${esc(name||('ID '+(100000+pid)))}</b>?</p><p>Cost: <b>🪙 ${fmt(FRIEND_CUT_COST)}</b> coins. Your holding-hands pair and Friendship level will be removed for both of you.</p><div style="display:flex;gap:10px;margin-top:14px"><button class="alt" style="flex:1" onclick="closeModal()">Cancel</button><button style="flex:1;background:linear-gradient(135deg,#ec407a,#c2185b);color:#fff" onclick="doCutFriend(${pid})">✂️ Cut · 🪙 ${fmt(FRIEND_CUT_COST)}</button></div></div>`,{stack:true})}
 async function doCutFriend(pid){pid=Number(pid);await syncFriend(true);if(!isFriendPair(me.id,pid)){closeModal();return toast('Friendship already removed')}
@@ -10438,7 +10505,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-admin-frame-seat-pairs-336';
+const SH_BUILD='2026-12-21-cp-friend-center-337-338';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -11688,4 +11755,96 @@ html body .svipname.svipredbluerun.svipname9{animation-duration:14s!important}
 @keyframes friendSway{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(6deg) translateY(-3px)}}
 html.sh-lite .admFrameRing,html.sh-slow .admFrameRing,html.sh-ulite .admFrameRing,html.sh-smooth .admFrameRing,html.sh-lite .cpPairBadge i,html.sh-slow .cpPairBadge i,html.sh-ulite .cpPairBadge i,html.sh-smooth .cpPairBadge i,html.sh-lite .friendPairBadge,html.sh-slow .friendPairBadge,html.sh-ulite .friendPairBadge,html.sh-smooth .friendPairBadge{animation:none!important}
 @media (prefers-reduced-motion:reduce){.admFrameRing,.cpPairBadge i,.friendPairBadge{animation:none!important}}
+</style><style id="sh337">/* Board337 CP/Friend center screenshot layout (original purple/gold artwork) + Board338 friendship seat hands only */
+.modal:has(.cpfPage),.modal:has(.cpfInvitePage){padding:0}.sheet:has(.cpfPage),.sheet:has(.cpfInvitePage){padding:0;max-width:430px;width:100%;height:min(100dvh,940px);max-height:100dvh;border-radius:0;overflow:auto;background:#5e35b1;scrollbar-width:none}.sheet:has(.cpfPage)::-webkit-scrollbar,.sheet:has(.cpfInvitePage)::-webkit-scrollbar{display:none}.sheet:has(.cpfPage)>button.alt:last-child,.sheet:has(.cpfInvitePage)>button.alt:last-child{display:none}
+.cpfPage{min-height:100%;background:linear-gradient(180deg,#4a148c 0,#6a1b9a 34%,#7b1fa2 62%,#5e35b1 100%);color:#fff;padding-bottom:26px}
+.cpfTop{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 2px;position:relative;z-index:3}
+.cpfBack{width:38px;height:38px;margin:0;border:0;background:none;color:#fff;font-size:34px;line-height:1;cursor:pointer}
+.cpfTopSp{width:38px}.cpfTabs{display:flex;gap:44px}.cpfTabs button{width:auto;margin:0;border:0;background:none;color:#d1c4e9;font-size:21px;font-weight:800;padding:4px 2px;cursor:pointer;position:relative}
+.cpfTabs button.on{color:#fff}.cpfTabs button.on:after{content:'';position:absolute;left:50%;bottom:-3px;transform:translateX(-50%);width:20px;height:4px;border-radius:99px;background:#ffd54f}
+.cpfHero{position:relative;height:205px;overflow:hidden;background:radial-gradient(circle at 50% 18%,#b39ddb88,transparent 46%),radial-gradient(circle at 18% 30%,#ffffff33 0 2px,transparent 3px),radial-gradient(circle at 82% 22%,#ffffff44 0 2px,transparent 3px),radial-gradient(circle at 68% 48%,#ffd54f55 0 2px,transparent 3px),linear-gradient(180deg,#7b1fa2,#9c27b0 58%,#e040fb33)}
+.cpfHero:before,.cpfHero:after{content:'✦ ✧ ✦';position:absolute;color:#ffe082;opacity:.85;font-size:15px;letter-spacing:18px}.cpfHero:before{left:34px;top:18px}.cpfHero:after{right:26px;top:52px}
+.cpfHeroArt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.cpfHeartArt{font-size:118px;line-height:1;filter:drop-shadow(0 10px 18px #4a148c99) saturate(1.5);animation:cpfBeat 1.6s ease-in-out infinite}
+.cpfHeartArt.h1{transform:rotate(-8deg);margin-right:-44px;z-index:2}.cpfHeartArt.h2{font-size:104px;transform:rotate(9deg);animation-delay:.22s}
+@keyframes cpfBeat{0%,100%{scale:1}18%{scale:1.07}36%{scale:1}52%{scale:1.05}}
+.cpfWing{position:absolute;top:52px;width:104px;height:66px;background:linear-gradient(135deg,#fff,#e1f5fe);clip-path:polygon(100% 78%,62% 62%,88% 44%,48% 42%,74% 20%,30% 34%,44% 6%,0 44%,34% 58%,8% 76%,52% 78%,28% 100%);opacity:.96;filter:drop-shadow(0 5px 8px #4a148c66)}
+.cpfWing.l{left:38px;transform:scaleX(-1) rotate(-8deg)}.cpfWing.r{right:38px;transform:rotate(-8deg)}
+.cpfBubble{position:absolute;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#f8bbd088 55%,#ba68c866);display:flex;align-items:center;justify-content:center;font-size:19px}.cpfBubble.b1{left:42px;bottom:58px}.cpfBubble.b2{right:48px;top:34px}
+.cpfHandsArt{font-size:104px;line-height:1;z-index:2;filter:drop-shadow(0 12px 18px #311b9288) saturate(1.35);animation:cpfSway 2.4s ease-in-out infinite}
+@keyframes cpfSway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-4px)}}
+.cpfGoldWing{position:absolute;top:34px;width:150px;height:112px;background:linear-gradient(135deg,#fff8e1,#ffd54f 38%,#ff8f00 72%,#ff6f00);clip-path:polygon(100% 86%,58% 70%,90% 54%,42% 52%,78% 30%,28% 40%,52% 10%,0 52%,36% 62%,4% 84%,50% 82%,24% 100%);filter:drop-shadow(0 8px 12px #4a148c77)}
+.cpfGoldWing.l{left:12px;transform:scaleX(-1) rotate(-6deg)}.cpfGoldWing.r{right:12px;transform:rotate(-6deg)}
+.cpfSpark{position:absolute;color:#ffe082;font-size:24px;text-shadow:0 0 12px #ffd54f}.cpfSpark.s1{left:52px;top:28px}.cpfSpark.s2{right:58px;top:70px}
+.cpfPodium{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:218px;height:42px;border-radius:50%;background:linear-gradient(180deg,#fff8e1,#ffd54f 45%,#c17900);box-shadow:0 12px 0 #8d5a00,0 20px 26px #311b9288}
+.cpfPodium i{position:absolute;left:24px;right:24px;top:7px;height:24px;border-radius:50%;background:linear-gradient(180deg,#fffde7,#ffecb3)}
+.cpfSubTabs{display:flex;gap:10px;padding:12px 14px 4px}.cpfSubTabs button{flex:1;width:auto;margin:0;border:2px solid #ffd54f;border-radius:14px;padding:11px 4px;background:linear-gradient(180deg,#7b1fa2,#4a148c);color:#fff;font-weight:800;font-size:15px;cursor:pointer;box-shadow:inset 0 1px 0 #ffffff55,0 4px 10px #311b9266}
+.cpfSubTabs button.on{background:linear-gradient(180deg,#ff80ab,#e91e63);color:#fff176}
+.cpfBody{padding:14px}.cpfLoading{padding:40px;text-align:center;font-weight:800}
+.cpfCard{position:relative;border:2px solid #ffd54f;border-radius:18px;padding:30px 14px 16px;margin:0 0 18px;box-shadow:0 8px 20px #311b9266}
+.cpfRibbon{position:absolute;top:-2px;left:50%;transform:translateX(-50%);min-width:150px;text-align:center;background:linear-gradient(180deg,#8e24aa,#6a1b9a);color:#fff;font-weight:900;font-size:17px;padding:7px 30px;clip-path:polygon(0 0,100% 0,94% 100%,6% 100%);border-bottom:2px solid #ffd54f}
+.cpfRibbon.gold{background:linear-gradient(180deg,#ffe082,#ffb300);color:#6d4c00}
+.cpfCpCard{background:linear-gradient(145deg,#ff8fab,#f06292 58%,#ec407a)}
+.cpfPairRow{display:flex;align-items:flex-start;justify-content:center;gap:10px;margin-top:8px}
+.cpfPerson{flex:1;text-align:center;min-width:0;cursor:pointer}.cpfPerson .avatar{margin:auto;border:3px solid #fff;box-shadow:0 5px 14px #880e4f66}
+.cpfPerson>div{margin-top:8px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px #0005}
+.cpfMid{flex:0 0 86px;text-align:center;padding-top:12px;position:relative}.cpfPulse{color:#ffe3ec;font-size:15px;letter-spacing:-2px}
+.cpfMid .cpHeartLv{width:62px;margin:2px auto}.cpfRingOn{position:absolute;right:2px;top:34px;font-size:22px;filter:drop-shadow(0 2px 4px #0006)}
+.cpfPlus{width:78px;height:78px;margin:0 auto;border-radius:50%;border:2px solid #fff;background:#ffffff2b;color:#fff;font-size:42px;font-weight:300;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.cpfPlus.small{width:64px;height:64px;font-size:34px;border-color:#f48fb1;color:#ec407a;background:#fff}
+.cpfInviteBtn{width:auto;margin:9px auto 0;border:0;background:#fff;color:#e91e63;font-weight:900;border-radius:99px;padding:7px 30px;cursor:pointer;box-shadow:0 3px 9px #880e4f55}
+.cpfCardNote{text-align:center;font-weight:700;margin-top:18px;text-shadow:0 1px 3px #0005}
+.cpfBreakBtn{display:block;width:auto;margin:14px auto 0;border:1px solid #fff;background:#ffffff2b;color:#fff;font-weight:800;border-radius:99px;padding:8px 22px;cursor:pointer}
+.cpfReqBox{background:#fff;color:#263238;border:2px solid #ffd54f;border-radius:16px;padding:12px;margin:-6px 0 18px}.cpfReqBox h4{margin:2px 0 8px}
+.cpfPrivCard{background:linear-gradient(180deg,#7b1fa2,#5e35b1)}
+.cpfLvRow{display:flex;justify-content:space-between;gap:4px;margin-top:4px;position:relative}
+.cpfLvRow:before{content:'';position:absolute;left:8%;right:8%;top:25px;height:3px;background:#b39ddb88}
+.cpfLv{flex:1;width:auto;margin:0;border:0;background:none;color:#d1c4e9;cursor:pointer;position:relative;padding:0}
+.cpfLvIcon{display:flex;align-items:center;justify-content:center;height:52px;font-size:34px;filter:grayscale(1) brightness(1.35);opacity:.75}
+.cpfLvIcon .cpHeartLv{width:44px}.cpfLv.got .cpfLvIcon{filter:none;opacity:1}
+.cpfLv b{font-size:14px}.cpfLv.on{color:#ffd54f}.cpfLv.on .cpfLvIcon{filter:none;opacity:1;transform:scale(1.12)}
+.cpfPrivInner{background:linear-gradient(180deg,#ab47bc,#8e24aa);border:1px solid #ffd54f88;border-radius:16px;padding:14px;margin-top:14px;text-align:center}
+.cpfPrivInner h4{margin:16px 0 9px;font-size:17px}.cpfPrivInner h4:first-child{margin-top:0}
+.cpfEmojiBox{background:#ce93d866;border-radius:14px;padding:12px;font-size:46px;display:flex;justify-content:center;gap:34px}
+.cpfRoomProf{background:#fff;color:#37474f;border-radius:16px;padding:34px 12px 14px;margin-top:30px;position:relative}
+.cpfRoomProfDps{position:absolute;top:-30px;left:50%;transform:translateX(-50%);display:flex;align-items:flex-end}
+.cpfRoomProfDps .avatar{border:3px solid #fff}.cpfMiniHeart{display:inline-block;width:38px;margin:0 -6px 4px;z-index:2}.cpfMiniHeart .cpHeartLv{width:38px}
+.cpfMiniEmpty{width:40px;height:40px;border-radius:50%;border:2px dashed #f48fb1;color:#ec407a;background:#fff;display:flex;align-items:center;justify-content:center;font-size:22px}
+.cpfMedals{font-size:24px;letter-spacing:5px;margin:5px}.cpfRoomProf small{color:#90a4ae}
+.cpfPersonal{background:linear-gradient(120deg,#f8bbd0,#ce93d8);border-radius:16px;padding:14px;display:flex;align-items:center;justify-content:center;gap:8px}
+.cpfPersonal .avatar{border:3px solid #fff}.cpfPrivNote{font-weight:700;margin:14px 0 0}
+.cpfRingGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.cpfRing{width:auto;margin:0;border:2px solid #ffd54f;border-radius:16px;padding:13px 4px;color:#4a148c;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+.cpfRing span{font-size:38px}.cpfRing b{font-size:12.5px}.cpfRing small{font-weight:800}.cpfRing.locked{filter:grayscale(.65);opacity:.78}.cpfRing.on{outline:3px solid #fff}
+.cpfFriendCard{background:linear-gradient(180deg,#5e35b1,#4527a0)}
+.cpfFriendGrid{margin-bottom:12px}
+.cpfFriendInvite{width:100%;margin:8px 0 0;border:0;border-radius:16px;padding:28px 10px 22px;background:linear-gradient(180deg,#64b5f6,#1e88e5);color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:inset 0 1px 0 #ffffff88}
+.cpfFriendPlus{width:74px;height:74px;border-radius:50%;background:#fff;color:#546e7a;font-size:44px;font-weight:300;display:flex;align-items:center;justify-content:center}
+.cpfFriendInvite b{font-size:17px}
+.cpfBroadcast{background:linear-gradient(90deg,#2e7d32,#66bb6a);border:2px solid #ffd54f;border-radius:14px;padding:9px 12px;display:flex;align-items:center;gap:9px;text-align:left}
+.cpfBroadcast span{flex:1;display:flex;flex-direction:column}.cpfBroadcast small{opacity:.9}.cpfBcX{color:#fff176;font-size:19px}.cpfBcGo{background:#ffd54f;color:#5d4037;border-radius:99px;padding:4px 11px;font-weight:900}
+.cpfFriendBg{background:linear-gradient(180deg,#64b5f6,#1e88e5);border-radius:16px;padding:13px;text-align:left}
+.cpfFriendBgTop{display:flex;align-items:center;gap:10px}.cpfFriendBgTop b{flex:1}
+.cpfFriendLvBadge{background:#fff3e0;color:#e65100;border-radius:10px;padding:6px 9px;font-weight:900}
+.cpfBgBar{display:flex;align-items:center;gap:8px;margin:13px 0 7px;font-size:12px;font-weight:800}
+.cpfBgBar i{flex:1;height:15px;border-radius:99px;background:#0d47a1;overflow:hidden}.cpfBgBar em{display:block;height:100%;background:linear-gradient(90deg,#ffb74d,#ff7043);border-radius:99px}
+.cpfPrivArt{font-size:58px;line-height:1.15;display:flex;flex-direction:column;align-items:center}.cpfPrivArt b{font-size:17px;color:#ffe082}.cpfPrivArt.fist{font-size:52px;letter-spacing:-12px}
+.cpfMedalPair{display:flex;justify-content:center;gap:34px}.cpfMedalPair span{width:76px;height:76px;background:radial-gradient(circle,#fff8e1,#ffb74d 62%,#e65100);clip-path:polygon(50% 0,88% 14%,100% 50%,88% 88%,50% 100%,12% 88%,0 50%,12% 14%);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:30px}.cpfMedalPair b{font-size:13px;color:#1b5e20}
+.cpfFriendFrame{position:relative;width:fit-content;margin:auto}.cpfFriendFrame .avatar{border:4px solid #f48fb1;box-shadow:0 0 0 3px #ffd54f,0 8px 18px #311b9288}
+.cpfFriendFrame span{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);background:#ec407a;border:1px solid #ffd54f;border-radius:99px;padding:2px 10px;font-size:11px;font-weight:900;white-space:nowrap}
+.cpfRulesCard{background:linear-gradient(180deg,#7b1fa2,#5e35b1);line-height:1.55}.cpfRulesCard h4{color:#ffd54f;font-size:18px;margin:12px 0 8px}
+.cpfInvitePage{min-height:100%;background:linear-gradient(180deg,#b2dfdb 0,#e0f2f1 34%,#fff 72%);color:#263238}
+.cpfInvTop{display:flex;align-items:center;justify-content:space-between;background:#fff;padding:15px 16px;font-size:20px;box-shadow:0 1px 5px #0001}
+.cpfInvBack{width:38px;height:38px;margin:0;border:0;background:none;font-size:34px;line-height:1;cursor:pointer;color:#263238}
+.cpfInvBody{padding:22px 18px 30px}.cpfInvLoading{padding:30px;text-align:center;font-weight:800}
+.cpfInvSearch{display:flex;align-items:center;gap:9px;background:#fff;border-radius:99px;padding:5px 18px;box-shadow:0 3px 12px #00897b22}
+.cpfInvSearch input{border:0!important;outline:0;box-shadow:none!important;margin:0;padding:11px 0;background:transparent}
+.cpfRecommend{font-size:21px;margin:26px 0 12px}
+.cpfInvEmpty{text-align:center;color:#78909c;padding:34px 10px 18px}.cpfInvBox{font-size:88px;line-height:1;filter:drop-shadow(0 10px 12px #00897b33)}
+.cpfInvEmpty p{line-height:1.5;font-size:16px}
+.cpfSearchIdBtn{display:block;width:auto;margin:18px auto 0;border:0;background:#00c9a7;color:#fff;font-weight:900;font-size:17px;border-radius:99px;padding:13px 42px;cursor:pointer;box-shadow:0 6px 16px #00c9a766}
+.cpfInvNote{text-align:center;color:#607d8b;line-height:1.5;margin-top:20px}
+.cpfInvitePage .listrow{background:#ffffffd9;border-radius:14px;margin-bottom:8px;padding:8px}
+html.sh-lite .cpfHeartArt,html.sh-slow .cpfHeartArt,html.sh-ulite .cpfHeartArt,html.sh-smooth .cpfHeartArt,html.sh-lite .cpfHandsArt,html.sh-slow .cpfHandsArt,html.sh-ulite .cpfHandsArt,html.sh-smooth .cpfHandsArt{animation:none!important}
+@media (prefers-reduced-motion:reduce){.cpfHeartArt,.cpfHandsArt{animation:none!important}}
 </style></body></html>
