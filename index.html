@@ -10846,7 +10846,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-music-smooth-buffer-bitrate-388';
+const SH_BUILD='2026-12-22-music-seat-wave-muted-389';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -15018,6 +15018,49 @@ if(typeof startRelayCapture==='function'&&!startRelayCapture.__sh388){
   relayCapture={src:src,node:node,stream:localStream};
  }catch(e){}};
  startRelayCapture.__sh388=1;}
+}catch(e){}})();
+</script>
+
+<script id="sh389">
+/* Board389: gan play kora user mic mute thakleo seat-e wave dekhabe.
+   Age setSpeaking muted seat-e wave bondho rakhto, broadcastLevel-o muted
+   hole level pathato na — tai music bajleo seat chupchap lagto.
+   Ekhon: mixed stream-er level (mic gain 0, music gain ache) diye wave
+   cholbe nijer + onner phone-e. Host mute korle music gain 0, level
+   asbe na, wave-o hobe na. Voice/mic/signaling-e hat nai. */
+(function(){try{
+function musicOn389(){try{return !!(window.__sh375MusicOn&&window.__sh375MusicOn())}catch(e){return false}}
+if(typeof setSpeaking==='function'&&!setSpeaking.__sh389){
+ setSpeaking=function(pid,level){
+  var lvl=Math.max(0,Math.min(1,Number(level)||0));
+  speakingLevels[pid]=lvl;
+  var gateOn=_spkEval(pid,lvl);
+  var el=document.getElementById('seat-'+pid);
+  if(!el){if(gateOn&&room&&Date.now()-(window._seatMissAt||0)>1500){
+   window._seatMissAt=Date.now();lastSeatSig='';
+   if(typeof refreshSeats==='function')refreshSeats()}return}
+  var seat=seats.find(function(x){return String(x.profile_id)===String(pid)});
+  var isMe=me&&String(pid)===String(me.id);
+  /* muted seat-e wave shudhu tokhoni, jokhon asole audio level asche
+     (music) — muted mic theke level ase na, host mute-e music-o bondho */
+  var on=gateOn&&(!(seat&&seat.muted&&!isMe)||lvl>=0.09)
+   &&!(isMe&&muted&&!musicOn389());
+  el.classList.toggle('speaking',on);
+  el.style.setProperty('--lvl',on?Math.max(0.15,lvl).toFixed(2):'0')};
+ setSpeaking.__sh389=1;}
+if(typeof broadcastLevel==='function'&&!broadcastLevel.__sh389){
+ broadcastLevel=function(level){
+  if(!db||!room||!mySeat)return;
+  if(muted&&!musicOn389())return;
+  var lvl=muted?Math.max(0,Math.min(1,Number(speakingLevels[me.id])||0))
+   :Math.max(0,Math.min(1,Number(level)||0));
+  var g=_spkGate[me.id],on=!!(g&&g.on),now=Date.now();
+  if(now-lastLevelSent<4000&&on===lastLevelState)return;
+  lastLevelSent=now;lastLevelState=on;
+  seats.filter(function(x){return String(x.profile_id)!==String(me.id)})
+   .forEach(function(x){signal(x.profile_id,'level',
+    {level:on?Math.max(0.2,Number(lvl.toFixed(2))):0,music:musicOn389()?1:0})})};
+ broadcastLevel.__sh389=1;}
 }catch(e){}})();
 </script>
 </body></html>
