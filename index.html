@@ -10932,7 +10932,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-title-subtitle-chevron-row-414';
+const SH_BUILD='2026-12-22-avatar-text-card-418';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -15977,4 +15977,156 @@ new MutationObserver(function(){scan408()}).observe(document.body,{childList:tru
 .menurow .muted,.menurow small,.meRow .muted,.meRow small{font-size:12.5px;color:#87868a}
 .menurow>b:last-child,.meRow .mearrow{margin-left:auto;color:#c3c7ce;font-size:20px;font-weight:700}
 </style>
+
+<style id="sh415css">
+/* Board415 room list card 96: cover left, name, avatar stack, live dot — original layout */
+#rooms.rooms{display:flex!important;flex-direction:column!important;gap:0!important}
+#rooms .card.room.sh415{display:flex!important;align-items:center;gap:10px;height:96px;min-height:96px;box-sizing:border-box;margin:8px 6px 6px!important;padding:4px 12px 4px 4px!important;background:#fff!important;border:1px solid #eceef2;border-radius:12px;box-shadow:0 1px 4px rgba(16,42,67,.08);overflow:hidden;cursor:pointer}
+.sh415cover{flex:0 0 88px;width:88px;height:88px;border-radius:8px;background-size:cover!important;background-position:center!important;position:relative;display:flex;align-items:center;justify-content:center;font-size:34px;color:#fff;overflow:hidden}
+.sh415cover .roomSvip{position:absolute;left:4px;bottom:4px;font-size:9px;font-weight:1000;color:#fff7d6;background:linear-gradient(90deg,#7c3aed,#f59e0b);border-radius:99px;padding:1px 6px}
+.sh415mid{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.sh415name{display:flex;align-items:center;gap:5px;font-size:15px;font-weight:800;color:#20242b;white-space:nowrap;overflow:hidden}
+.sh415name .rn{overflow:hidden;text-overflow:ellipsis}
+.sh415stack{display:flex;align-items:center;min-height:22px}
+.sh415av{width:20px;height:20px;flex:0 0 20px;border-radius:50%;border:2px solid #fff;margin-left:-6px;background:linear-gradient(145deg,#0aa6a6,#6a4bd8);background-size:cover;background-position:center;color:#fff;font-size:9px;font-weight:1000;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sh415av:first-child{margin-left:0}
+.sh415av.more{background:#eef2f7;color:#52606d}
+.sh415sub{font-size:12px;color:#87868a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh415live{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;color:#16a34a}
+.sh415dot{width:10px;height:10px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.55);animation:sh415pulse 1.6s ease-out infinite}
+@keyframes sh415pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.sh415live b{font-size:14px;color:#20242b;line-height:1}
+.sh415live small{font-size:9px;font-weight:1000;letter-spacing:.6px}
+body.sh-lite .sh415dot,html.sh-lite .sh415dot{animation:none}
+@media (prefers-reduced-motion:reduce){.sh415dot{animation:none}}
+</style>
+<script id="sh415">
+/*Board415 room list card 96 cover avatar stack live dot original. Voice code-e hat nai.*/
+(function(){try{
+var seatUsers415={},lastFetch415=0,fetching415=false;
+function stackHtml415(roomId,count){
+ var ids=seatUsers415[String(roomId)]||[];
+ if(!ids.length&&typeof room!=='undefined'&&room&&String(room.id)===String(roomId)&&typeof seats!=='undefined')ids=(seats||[]).map(function(x){return x.profile_id});
+ var seen={},uniq=[];
+ ids.forEach(function(id){if(!seen[id]){seen[id]=1;uniq.push(id)}});
+ if(!uniq.length)return '<span class="sh415av">🎧</span>';
+ var html=uniq.slice(0,4).map(function(id){
+  var p=(typeof profiles!=='undefined'&&profiles)?profiles[id]:null;
+  var img=(typeof avatarOf==='function')?avatarOf(id,p):'';
+  var nm=(p&&p.name)||(typeof roomHosts!=='undefined'&&roomHosts[id])||'?';
+  if(img)return '<span class="sh415av" style="background-image:url(&quot;'+String(img).replace(/"/g,'%22')+'&quot;)"></span>';
+  return '<span class="sh415av">'+esc(String(nm).charAt(0).toUpperCase())+'</span>';
+ }).join('');
+ var total=Math.max(count||0,uniq.length);
+ if(total>4)html+='<span class="sh415av more">'+Math.min(total,99)+'</span>';
+ return html;
+}
+function decorate415(){
+ document.querySelectorAll('#rooms .card.room[data-room-id]').forEach(function(card){
+  if(card.classList.contains('sh415'))return;
+  var id=card.getAttribute('data-room-id');
+  var r=(typeof allRooms!=='undefined'?allRooms:[]).find(function(x){return String(x.id)===String(id)})||{};
+  var coverEl=card.querySelector('.roomcover');
+  var coverStyle=coverEl?coverEl.getAttribute('style')||'':'';
+  var svipEl=card.querySelector('.roomSvip');
+  var nameEl=card.querySelector('.roomNameLine .rn');
+  var name=nameEl?nameEl.textContent:(r.name||'Room');
+  var lis=card.querySelector('.listeners');
+  var count=lis?parseInt(String(lis.textContent).replace(/\D/g,''),10)||0:0;
+  var host=(typeof roomHosts!=='undefined'&&r.owner_id!=null&&roomHosts[r.owner_id])||'';
+  var flag='';try{flag=flagOf(countryOf(r.owner_id))}catch(e){}
+  var locked='';try{if(extra.roomPass&&extra.roomPass[id])locked=' 🔒'}catch(e){}
+  card.innerHTML='<div class="sh415cover" style="'+coverStyle.replace(/"/g,'&quot;')+'">'+(coverStyle.indexOf('url(')>=0?'':'🧑‍🎤')+(svipEl?'<span class="roomSvip">'+esc(svipEl.textContent)+'</span>':'')+'</div>'
+   +'<div class="sh415mid"><div class="sh415name"><span>'+flag+'</span><span class="rn">'+esc(name)+locked+'</span></div>'
+   +'<div class="sh415stack" data-stack="'+id+'">'+stackHtml415(id,count)+'</div>'
+   +'<div class="sh415sub">'+esc(host?host+' · ':'')+'ID: '+esc(String(typeof roomDisplayId==='function'?roomDisplayId(r):id))+'</div></div>'
+   +'<div class="sh415live"><span class="sh415dot"></span><b>'+count+'</b><small>LIVE</small></div>';
+  card.classList.add('sh415');
+ });
+}
+function refreshStacks415(){
+ document.querySelectorAll('#rooms .sh415stack[data-stack]').forEach(function(el){
+  var card=el.closest('.card.room');var b=card?card.querySelector('.sh415live b'):null;
+  el.innerHTML=stackHtml415(el.getAttribute('data-stack'),b?parseInt(b.textContent,10)||0:0);
+ });
+}
+function fetchSeats415(){
+ var now=Date.now();if(fetching415||now-lastFetch415<20000)return;
+ if(typeof db==='undefined'||!db)return;
+ fetching415=true;lastFetch415=now;
+ var since=new Date(now-120000).toISOString();
+ db.from('seats').select('room_id,profile_id,updated_at').gte('updated_at',since).order('updated_at',{ascending:false}).limit(400)
+ .then(function(q){
+  var map={},ids=[];
+  (q.data||[]).forEach(function(x){var k=String(x.room_id);map[k]=map[k]||[];if(map[k].indexOf(x.profile_id)<0)map[k].push(x.profile_id);ids.push(x.profile_id)});
+  seatUsers415=map;refreshStacks415();
+  if(ids.length&&typeof fetchProfiles==='function')return fetchProfiles(ids.slice(0,60)).then(function(){refreshStacks415()});
+ }).catch(function(){}).then(function(){fetching415=false},function(){fetching415=false});
+}
+var _renderRooms415=renderRooms;
+renderRooms=function(){var out=_renderRooms415.apply(this,arguments);try{decorate415();fetchSeats415()}catch(e){}return out};
+try{decorate415();fetchSeats415()}catch(e){}
+}catch(e){}})();
+</script>
+
+<style id="sh416css">
+/* Board416 profile header avatar + coin pill */
+.mehead.sh416{align-items:center;gap:12px}
+.mehead.sh416 .megem{flex:0 0 64px;width:64px;height:64px;position:relative}
+.mehead.sh416 .megem .avatar{width:64px!important;height:64px!important;border-radius:50%!important;border:3px solid #ffd76a!important;box-shadow:0 4px 14px rgba(0,0,0,.18)!important;background-size:cover!important;background-position:center!important}
+.mehead.sh416 .megem:after{content:"";position:absolute;right:1px;bottom:1px;width:14px;height:14px;border-radius:50%;background:#22c55e;border:2.5px solid #fff;z-index:3}
+.sh416coin{display:inline-flex;align-items:center;gap:6px;margin-top:7px;padding:4px 12px 4px 6px;border:0;border-radius:99px;background:linear-gradient(90deg,#fff7d6,#ffe9a8);color:#8a5a00;font-size:13px;font-weight:1000;box-shadow:inset 0 0 0 1px #ffd76a,0 2px 8px rgba(245,158,11,.25);cursor:pointer;width:auto!important;min-height:28px}
+.sh416coin .ic{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#f59e0b 65%,#d97706);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;box-shadow:inset 0 -2px 4px rgba(0,0,0,.2)}
+.sh416coin .plus{width:18px;height:18px;border-radius:50%;background:#f59e0b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;line-height:1}
+</style>
+<script id="sh416">
+/*Board416 profile header avatar coin pill. Voice code-e hat nai.*/
+(function(){try{
+function decorate416(){
+ var head=document.querySelector('#meInfo .mehead');if(!head||typeof me==='undefined'||!me)return;
+ head.classList.add('sh416');
+ var old=head.querySelector('.sh416coin');if(old)old.remove();
+ var idEl=head.querySelector('.meid');if(!idEl)return;
+ var btn=document.createElement('button');btn.type='button';btn.className='sh416coin';
+ btn.innerHTML='<span class="ic">🪙</span><span>'+esc(typeof fmt==='function'?fmt(me.coins):String(me.coins||0))+'</span><span class="plus">+</span>';
+ btn.onclick=function(ev){ev.stopPropagation();if(typeof openWallet==='function')openWallet()};
+ idEl.after(btn);
+}
+var _renderMe416=renderMe;
+renderMe=function(){var out=_renderMe416.apply(this,arguments);try{decorate416()}catch(e){}return out};
+try{decorate416()}catch(e){}
+}catch(e){}})();
+</script>
+
+<style id="sh417css">
+/* Board417 text card min height */
+.annCard.sh408post{min-height:132px;box-sizing:border-box}
+.annCard.sh408post .annBody{min-height:44px}
+.msgRow,.menurow,.meRow{min-height:56px;box-sizing:border-box}
+.roomEmpty{min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+</style>
+
+<style id="sh418css">
+/* Board418 avatar text card */
+.sh418card{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #eceef2;border-radius:16px;padding:12px 14px;margin:8px 0;box-shadow:0 4px 16px rgba(16,42,67,.07);min-height:72px;box-sizing:border-box;text-align:left}
+.sh418avatar{flex:0 0 48px;width:48px;height:48px;border-radius:50%;background:linear-gradient(145deg,#0aa6a6,#6a4bd8);background-size:cover;background-position:center;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:1000;font-size:17px;position:relative}
+.sh418avatar:after{content:"";position:absolute;right:0;bottom:0;width:12px;height:12px;border-radius:50%;background:#22c55e;border:2px solid #fff}
+.sh418text{flex:1;min-width:0}
+.sh418title{font-size:15px;font-weight:900;color:#20242b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh418sub{font-size:12.5px;color:#87868a;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.sh-lite .sh418card{box-shadow:none}
+</style>
+<script id="sh418">
+/*Board418 avatar text card: private chat rows sajano card. Voice code-e hat nai.*/
+(function(){try{
+function decorate418(){
+ document.querySelectorAll('#privateChats .listrow:not(.sh418card),#privateChats .msgRow:not(.sh418card)').forEach(function(row){
+  row.classList.add('sh418card');
+ });
+}
+decorate418();
+new MutationObserver(function(){decorate418()}).observe(document.body,{childList:true,subtree:true});
+}catch(e){}})();
+</script>
+
 </body></html>
