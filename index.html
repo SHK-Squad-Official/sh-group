@@ -9910,7 +9910,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
 evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-21-crazy-single-layer-one-id';
+const SH_BUILD='2026-12-21-room-comment-layout-304';
 /* Permanent quota safeguard: throttled self-cleanup (once/day/phone, background, silent).
    Deletes only transient rows; profiles/rooms/coins/family/follow/invite/admin config never touched. */
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
@@ -10702,4 +10702,45 @@ html.sh-lite #roomView #chat .chatText,html.sh-ulite #roomView #chat .chatText{b
 #shGroupWatermark{display:none;position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);z-index:1;pointer-events:none;font-size:clamp(44px,13vw,64px);font-weight:900;letter-spacing:1px;white-space:nowrap;color:rgba(255,255,255,.15);text-shadow:0 0 26px rgba(45,212,191,.35)}
 #roomView[data-theme="shgroup"] #shGroupWatermark{display:block}
 #roomView main{position:relative;z-index:2}
-</style><script>(function(){function init(){var rv=document.getElementById('roomView');if(rv&&!document.getElementById('shGroupWatermark')){var w=document.createElement('div');w.id='shGroupWatermark';w.textContent='SH-Group';rv.appendChild(w)}var chat=document.getElementById('chat');if(!chat||chat._chatPushObs)return;var main=chat.closest('main')||chat.parentElement;function upd(){if(!main)return;var n=chat.querySelectorAll('.msg:not(.sys)').length;main.classList.toggle('chatPush',n>=2);main.classList.toggle('chatPush2',n>=5)}chat._chatPushObs=new MutationObserver(upd);chat._chatPushObs.observe(chat,{childList:true});upd()}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script></body></html>
+</style><script>(function(){function init(){var rv=document.getElementById('roomView');if(rv&&!document.getElementById('shGroupWatermark')){var w=document.createElement('div');w.id='shGroupWatermark';w.textContent='SH-Group';rv.appendChild(w)}var chat=document.getElementById('chat');if(!chat||chat._chatPushObs)return;var main=chat.closest('main')||chat.parentElement;function upd(){if(!main)return;var n=chat.querySelectorAll('.msg:not(.sys)').length;main.classList.toggle('chatPush',n>=2);main.classList.toggle('chatPush2',n>=5)}chat._chatPushObs=new MutationObserver(upd);chat._chatPushObs.observe(chat,{childList:true});upd()}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script>
+<style id="roomComment304">
+/* Board304: reference proportions - 3 full comments visible, Welcome/Announcement move up/out, no overlap/clipping */
+#roomView main{display:flex!important;flex-direction:column!important}
+#roomView .seats{flex:0 1 auto!important;min-height:0!important}
+#roomView .welcomebox,#roomView .announceWrap{flex:0 0 auto!important;overflow:hidden!important;transition:max-height .45s ease,opacity .3s ease,margin .45s ease,padding .45s ease!important}
+#roomView .welcomebox{max-height:130px!important}
+#roomView .announceWrap{max-height:100px!important;min-height:0!important}
+#roomView main.chat304 .welcomebox{max-height:0!important;opacity:0!important;padding-top:0!important;padding-bottom:0!important;margin-top:0!important;margin-bottom:0!important;border-width:0!important}
+#roomView main.chat304 .announceWrap{max-height:0!important;opacity:0!important;margin-top:0!important;margin-bottom:0!important}
+#roomView main.chat304 .announceWrap:has(.announcebox.expanded){max-height:min(220px,40dvh)!important;opacity:1!important;margin-bottom:4px!important}
+#roomView #chat{flex:1 1 auto!important;min-height:0!important;height:auto!important;max-height:none!important;width:calc(100% - 92px)!important;max-width:calc(100% - 92px)!important;margin:2px 0 0!important;padding:6px 2px 8px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow-y:auto!important;overflow-x:hidden!important;-webkit-mask-image:none!important;mask-image:none!important;scrollbar-width:none!important;position:relative!important;z-index:2!important}
+#roomView #chat::-webkit-scrollbar{display:none!important;width:0!important}
+#roomView #chat .msg{content-visibility:visible!important;contain-intrinsic-size:none!important;margin:6px 0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#roomView .chatHead300{display:flex!important;align-items:flex-start!important;gap:8px!important}
+#roomView .chatHead300 .chatava{width:34px!important;height:34px!important;flex:0 0 34px!important}
+#roomView .chatNameRow300{min-height:19px!important}
+#roomView .chatNameRow300>b{font-size:14px!important}
+#roomView .chatMeta300{min-height:18px!important;margin-top:1px!important}
+#roomView #chat .chatText{margin:3px 0 0 42px!important;max-width:calc(100% - 46px)!important;padding:6px 11px!important}
+#roomView #chat .chatPhoto{margin-left:42px!important}
+
+/* compact seats/header only while comments present so 3 full comments fit (reference proportions) */
+#roomView main.chat304{padding-bottom:calc(60px + env(safe-area-inset-bottom))!important}
+#roomView main.chat304 .seats{gap:5px 4px!important;margin:0!important}
+#roomView main.chat304 .seat .avatarwrap{width:50px!important;height:50px!important}
+#roomView main.chat304 .seat.host .avatarwrap{width:58px!important;height:58px!important}
+#roomView main.chat304 .seat small{margin-top:2px!important;font-size:12px!important}
+#roomView main.chat304 #chat .msg{margin:3px 0!important}
+#roomView main.chat304 .chatHead300 .chatava{width:30px!important;height:30px!important;flex-basis:30px!important}
+#roomView main.chat304 .chatNameRow300{min-height:17px!important}
+#roomView main.chat304 .chatNameRow300>b{font-size:13.5px!important}
+#roomView main.chat304 .chatMeta300{min-height:16px!important}
+#roomView main.chat304 #chat .chatText{margin:2px 0 0 38px!important;max-width:calc(100% - 42px)!important;padding:4px 10px!important;font-size:13.5px!important;line-height:1.3!important}
+#roomView main.chat304 #chat .chatPhoto{margin-left:38px!important}
+@media(max-height:700px){
+#roomView .chatHead300 .chatava{width:30px!important;height:30px!important;flex-basis:30px!important}
+#roomView #chat .chatText{margin-left:38px!important;max-width:calc(100% - 42px)!important;padding:5px 10px!important}
+#roomView #chat .msg{margin:5px 0!important}
+}
+</style><script>(function(){function init(){var chat=document.getElementById('chat');if(!chat||chat._chat304)return;chat._chat304=1;var main=chat.closest('main')||chat.parentElement;var nearBottom=true;chat.addEventListener('scroll',function(){nearBottom=chat.scrollHeight-chat.scrollTop-chat.clientHeight<180},{passive:true});function upd(){var n=chat.querySelectorAll('.msg:not(.sys)').length;if(main)main.classList.toggle('chat304',n>=1);if(nearBottom){requestAnimationFrame(function(){chat.scrollTop=chat.scrollHeight;setTimeout(function(){chat.scrollTop=chat.scrollHeight},480)})}}new MutationObserver(upd).observe(chat,{childList:true});upd()}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script>
+</body></html>
