@@ -10514,7 +10514,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-supplied-rockets-347';
+const SH_BUILD='2026-12-21-go-banner-upright-rocket-348';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -12402,5 +12402,115 @@ rpFighterSvg=function(tier,cls){return r347RocketImg(tier,cls)};
 (function(){const _oldRender=renderRocket;renderRocket=function(){_oldRender();try{const el=document.querySelector('#rocketBox .rocketWidgetIcon');if(!el)return;const info=rocketProgressInfo(room?room.id:null);el.innerHTML=r347RocketImg(info.nextTier,'r347WidgetRocket')}catch(e){}};try{renderRocket()}catch(e){}})();
 (function(){const _oldShow=showRocketLaunch;showRocketLaunch=function(x){const r=_oldShow(x);try{const d=document.querySelector('.rocketOverlay');const wrap=d&&d.querySelector('.rocketShipWrap');if(wrap&&!wrap.querySelector('.r347FireGlow')){const g=document.createElement('div');g.className='r347FireGlow';wrap.appendChild(g);const icons=['🔥','✨','🪙','🔥','🪙','✨'];for(let i=0;i<18;i++){const sp=document.createElement('span');sp.className='r347Ember';sp.textContent=icons[i%icons.length];const side=i%2?1:-1;sp.style.cssText='--s:'+(15+(i%4)*5)+'px;--d:'+(1.1+(i%5)*.28)+'s;--delay:'+((i%9)*.16)+'s;--dx:'+(side*(30+((i*37)%130)))+'px;--dy:-'+(90+((i*53)%240))+'px;--r:'+(side*(120+(i%4)*70))+'deg';wrap.appendChild(sp)}}}catch(e){}return r}})();
 (function(){if(typeof r344ShowReward!=='function')return;const _oldReward=r344ShowReward;r344ShowReward=function(entry,force){const r=_oldReward(entry,force);try{const card=document.querySelector('.r344Overlay .r344Card');if(card&&entry&&!card.querySelector('.r347RewardRocket')){const pile=card.querySelector('.r344Pile');const img=document.createElement('img');img.className='r347Rocket r347RewardRocket';img.src=R347_ROCKETS[Math.max(1,Math.min(6,Number(entry.tier)||1))-1];img.alt='Rocket Lv.'+(entry.tier||1);img.draggable=false;if(pile)pile.replaceWith(img);else card.insertAdjacentElement('afterbegin',img)}}catch(e){}return r}})();
+</script>
+
+<style id="sh348style">
+/* Board348: supplied rockets straight upright + original-style flames */
+.r347Rocket.rpFighterLv1{rotate:-16deg}.r347Rocket.rpFighterLv2{rotate:-24deg}
+.r347Rocket.rpFighterLv3{rotate:0deg}.r347Rocket.rpFighterLv4{rotate:-18deg}
+.r347Rocket.rpFighterLv5{rotate:-7deg}.r347Rocket.rpFighterLv6{rotate:0deg}
+.r348Flame{position:absolute;bottom:2%;width:64px;height:190px;pointer-events:none;z-index:1;
+background:radial-gradient(ellipse 46% 62% at 50% 88%,#fff8d6 0,#ffd54f 22%,#ff8f00 48%,#e64a19 72%,transparent 78%);
+filter:blur(3px) drop-shadow(0 0 18px #ff8f00);transform-origin:50% 100%;animation:r348Flick .32s ease-in-out infinite alternate}
+.r348Flame.fl{left:-6%}.r348Flame.fr{right:-6%;animation-delay:.14s}
+.r348Flame.fb{left:50%;margin-left:-42px;width:84px;height:230px;bottom:-4%;opacity:.92;animation-delay:.07s}
+@keyframes r348Flick{from{transform:scaleY(.86) scaleX(.92) skewX(-3deg);opacity:.82}to{transform:scaleY(1.14) scaleX(1.06) skewX(3deg);opacity:1}}
+body.lite .r348Flame,body.slow .r348Flame,body.ulite .r348Flame{animation:none}
+#globalBanner.rocketGo{z-index:2147483000!important}
+</style>
+<script id="sh348">
+/* Board348: Go banner deep fix.
+   Root causes found: (1) showBanner silently returned when Fighter Broadcast
+   effect toggle was off or a game was open (queued, often never flushed);
+   (2) r344Banner marked the launch "seen" BEFORE display, so one suppressed
+   attempt hid it forever; (3) 120s age window + cursor poll could skip it;
+   (4) duplicate launch events flooded the poll (same key republished). */
+(function(){
+try{
+const _348Show=showBanner;
+showBanner=function(text,rid,seconds,meta){
+ const kind=meta&&meta.kind?meta.kind:(meta?'fighter':'game');
+ if(kind!=='fighter')return _348Show(text,rid,seconds,meta);
+ /* Fighter Go banner always shows: bypass effect toggle + game queue. */
+ bannerRoom=rid;bannerMeta=Object.assign({},meta||{},{kind:'fighter'});
+ const secs=Math.max(15,Number(seconds)||15);bannerUntil=Date.now()+secs*1000;
+ const b=document.getElementById('globalBanner');if(!b)return false;
+ document.getElementById('bannerText').innerHTML=text;
+ b.classList.add('rocketGo');b.classList.remove('fxGiftB','fxGameB');
+ b.style.setProperty('display','flex','important');
+ b.style.setProperty('z-index','2147483000','important');
+ b.style.setProperty('visibility','visible','important');
+ b.style.setProperty('opacity','1','important');
+ if(bannerTimer)clearTimeout(bannerTimer);if(bannerTick)clearInterval(bannerTick);
+ bannerTick=setInterval(()=>{const el=document.getElementById('rocketGoCount');
+  if(el)el.textContent=Math.max(0,Math.ceil((bannerUntil-Date.now())/1000))+'s'},250);
+ bannerTimer=setTimeout(hideBanner,secs*1000);
+ return b.style.display!=='none';
+};
+r344Banner=function(entry){
+ entry=r344Record(entry);if(!entry)return false;
+ if(r344Seen('banner').includes(entry.key))return false;
+ if(room&&String(room.id)===String(entry.roomId))return false;
+ const age=Date.now()-entry.at;if(age<-60000||age>600000)return false;
+ let cover='';try{const tr=(allRooms||[]).find(r=>String(r.id)===String(entry.roomId));cover=rocketRoomCover(tr,null)}catch(e){}
+ const ok=showBanner(rocketBannerHtml(entry.tier,entry.roomName,entry.roomDisplayId,cover,30,entry.top1),
+   entry.roomId,30,{tier:entry.tier,roomName:entry.roomName,top1:entry.top1,key:entry.key});
+ if(ok)r344Mark('banner',entry.key); /* mark seen only after real display */
+ if(ok&&typeof refreshRocketBanner==='function')refreshRocketBanner(entry.roomId,entry.tier);
+ return !!ok;
+};
+r344CatchupAll=function(){
+ const list=r344Hist().slice().sort((a,b)=>b.at-a.at);
+ for(const e of list){if(Date.now()-e.at>600000)continue;
+  if(room&&String(room.id)===String(e.roomId))continue;
+  if(r344Banner(e))return true}
+ return false};
+/* Direct latest-events fetch every poll: no cursor can skip a launch. */
+let _348Polling=false;
+pollRocketLaunches=async function(force){
+ if(!db||!me||_348Polling||document.hidden)return false;_348Polling=true;
+ try{
+  try{await flushRocketLaunchPending()}catch(e){}
+  const q=await db.from('messages').select('id,room_id,profile_id,text,created_at')
+    .eq('name','__SH_ROCKET_LAUNCH__').order('id',{ascending:false}).limit(20);
+  const rows=(q&&q.data)||[];const seenKey=new Set();
+  for(const m of rows){try{const ev=JSON.parse(m.text);
+   if(!ev||!ev.key||seenKey.has(ev.key))continue;seenKey.add(ev.key);
+   if(!ev.at&&m.created_at)ev.at=Date.parse(m.created_at);
+   r344Record({key:ev.key,roomId:ev.roomId,roomName:ev.roomName,roomDisplayId:ev.roomDisplayId,
+     tier:ev.tier,at:ev.at,top1:ev.top1,receivers:ev.receivers});
+  }catch(e){}}
+  r344CatchupAll();
+  return true;
+ }catch(e){return false}finally{_348Polling=false}
+};
+setInterval(()=>{if(me&&!document.hidden&&navigator.onLine)pollRocketLaunches()},2000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&me)setTimeout(()=>pollRocketLaunches(true),300)});
+setTimeout(()=>{if(me)pollRocketLaunches(true)},1200);
+/* Publish dedupe: same launch key once per 10 minutes per device. */
+const _348Publish=publishRocketLaunchEvent;
+publishRocketLaunchEvent=function(item){
+ try{
+  extra.rocketPublishedKeys=extra.rocketPublishedKeys&&typeof extra.rocketPublishedKeys==='object'?extra.rocketPublishedKeys:{};
+  const now=Date.now(),k=item&&item.key;
+  if(k&&now-(Number(extra.rocketPublishedKeys[k])||0)<600000)return Promise.resolve(true);
+  if(k){extra.rocketPublishedKeys[k]=now;
+   Object.keys(extra.rocketPublishedKeys).forEach(x=>{if(now-extra.rocketPublishedKeys[x]>3600000)delete extra.rocketPublishedKeys[x]});
+   saveExtra()}
+ }catch(e){}
+ return _348Publish(item);
+};
+/* Original-style flames at rocket sides/back during launch. */
+const _348LaunchShow=showRocketLaunch;
+showRocketLaunch=function(x){
+ const r=_348LaunchShow(x);
+ try{const wrap=document.querySelector('.rocketOverlay .rocketShipWrap');
+  if(wrap&&!wrap.querySelector('.r348Flame')){
+   ['fb','fl','fr'].forEach(c=>{const f=document.createElement('div');f.className='r348Flame '+c;wrap.appendChild(f)});
+  }}catch(e){}
+ return r;
+};
+}catch(e){}
+})();
 </script>
 </body></html>
