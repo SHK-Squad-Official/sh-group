@@ -3616,7 +3616,20 @@ function appDialogDone(v){const d=document.getElementById('appDialog');if(d)d.re
 function withTimeout(promise,ms,label){return Promise.race([Promise.resolve(promise),new Promise((_,rej)=>setTimeout(()=>rej(new Error((label||'Server')+' timeout — slow internet, please try again')),ms||10000))])}
 function cachedProfileFor(email){try{const all=JSON.parse(localStorage.getItem('shg_cached_profiles')||'{}');return all[String(email||'').toLowerCase()]||null}catch(e){return null}}
 function cacheProfile(){if(!me||!(me.email||me.mobile))return;try{const all=JSON.parse(localStorage.getItem('shg_cached_profiles')||'{}');all[String(me.email||me.mobile).toLowerCase()]=me;localStorage.setItem('shg_cached_profiles',JSON.stringify(all))}catch(e){}}
-async function syncCoins(){if(db&&me)try{await db.from('profiles').update({coins:me.coins}).eq('id',me.id)}catch(e){}}
+let _coinBase=null,_coinBaseId=null,_coinSyncQ=Promise.resolve();
+function setCoinBase(v){if(!me)return;_coinBase=Math.floor(Number(v)||0);_coinBaseId=String(me.id);try{localStorage.setItem('shg_coin_base_'+me.id,String(_coinBase))}catch(e){}}
+function coinBase(){if(!me)return null;if(_coinBaseId===String(me.id)&&_coinBase!=null)return _coinBase;try{const v=localStorage.getItem('shg_coin_base_'+me.id);if(v!=null){_coinBase=Math.floor(Number(v)||0);_coinBaseId=String(me.id);return _coinBase}}catch(e){}return null}
+function coinPendingDelta(){const b=coinBase();return b==null?0:Math.floor(Number(me.coins)||0)-b}
+/* Board272: coin sync is delta-only. A stale session can never overwrite the
+   server balance with its old absolute value; only the explicit change made
+   in this session (bet/win/gift/claim) is applied on top of fresh server coins. */
+async function syncCoins(){if(!db||!me)return;const run=async()=>{try{const b=coinBase();if(b==null){const q0=await db.from('profiles').select('coins').eq('id',me.id).maybeSingle();if(q0.data){me.coins=Math.floor(Number(q0.data.coins)||0);setCoinBase(me.coins);saveMe()}return}
+const delta=Math.floor(Number(me.coins)||0)-b;if(!delta)return;
+const q=await db.from('profiles').select('coins').eq('id',me.id).maybeSingle();if(!q.data)return;
+const server=Math.floor(Number(q.data.coins)||0);const next=Math.max(0,server+delta);
+const up=await db.from('profiles').update({coins:next}).eq('id',me.id);if(up.error)return;
+setCoinBase(next);me.coins=next+((Math.floor(Number(me.coins)||0)-b)-delta);saveMe()}catch(e){}};
+_coinSyncQ=_coinSyncQ.then(run,run);return _coinSyncQ}
 function applyLang(){lang='en';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T.en[e.dataset.t]||e.textContent);document.documentElement.lang='en'}
 
 
@@ -4235,7 +4248,7 @@ if(!db||!me)return {saved:[],error:null};
 let data=Object.assign({},payload),lastError=null;
 for(let attempt=0;attempt<10;attempt++){
 const r=await db.from('profiles').update(data).eq('id',me.id).select().maybeSingle();
-if(!r.error){if(r.data)me=Object.assign({},me,r.data);return {saved:Object.keys(data),error:null}}
+if(!r.error){if(r.data){const _lc=me.coins;me=Object.assign({},me,r.data);me.coins=_lc}return {saved:Object.keys(data),error:null}}
 lastError=r.error;
 const msg=String(r.error.message||r.error.details||'');
 const match=msg.match(/'([a-zA-Z_][a-zA-Z0-9_]*)'\s+column/)||msg.match(/column\s+\"?([a-zA-Z_][a-zA-Z0-9_]*)\"?/i);
@@ -4280,7 +4293,7 @@ toast('Problem creating ID: '+(e.message||e));
 btn.disabled=false;btn.textContent='✅ Create ID';
 }
 }
-async function afterLogin(options){
+async function afterLogin(options){try{if(me&&coinBase()==null)setCoinBase(me.coins)}catch(e){}
 options=options||{};
 saveMe();showApp();showRestoring(false);
 if(options.google&&!profileIsComplete()){
@@ -8066,8 +8079,7 @@ saveExtra();rechargeFetching=false;
 const sheet=document.getElementById('sheet');
 if(sheet&&document.getElementById('modal').style.display==='flex'&&sheet.innerHTML.includes('My Recharge Requests'))setTimeout(()=>openWallet(walletTab),50);
 return rechargeAll}
-async function refreshMyCoins(){if(!db||!me)return;try{const q=await db.from('profiles').select('coins').eq('id',me.id).maybeSingle();
-if(q.data&&Number(q.data.coins)!==Number(me.coins)){me.coins=Number(q.data.coins)||0;saveMe()}}catch(e){}}
+async function refreshMyCoins(){if(!db||!me)return;try{if(coinPendingDelta())await syncCoins();const q=await db.from('profiles').select('coins').eq('id',me.id).maybeSingle(); if(q.data&&!coinPendingDelta()){me.coins=Math.floor(Number(q.data.coins)||0);setCoinBase(me.coins);saveMe()}}catch(e){}}
 function myRechargeHtml(){const mine=(extra.rechargeRequests||[]).filter(r=>me&&String(r.userId)===String(me.id)).slice(0,5);
 if(!mine.length)return '<p class="muted">No requests yet. Send money by bKash/Nagad and submit the TrxID.</p>';
 return mine.map(r=>`<div class="menurow">${r.method==='bkash'?'💗 bKash':'🧡 Nagad'} ৳${fmt(r.amount)}<em>${r.status==='approved'?'✅ Approved · 🪙 '+fmt(r.coins):r.status==='rejected'?'❌ Rejected':'⏳ Pending'}<br><small>TrxID: ${esc(r.trx)}</small></em></div>`).join('')}
@@ -9684,7 +9696,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
 evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-21-test-facebook-login-name-email';
+const SH_BUILD='2026-12-21-coin-delta-sync-no-auto-change';
 /* Permanent quota safeguard: throttled self-cleanup (once/day/phone, background, silent).
    Deletes only transient rows; profiles/rooms/coins/family/follow/invite/admin config never touched. */
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;

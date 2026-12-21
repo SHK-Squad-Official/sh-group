@@ -391,8 +391,7 @@ function renderOwnerCoins(){const q=(document.getElementById('admSearch')?.value
 async function adminCoinChange(mode){const uid=adminUserId(document.getElementById('admUid').value)||Number(adminSelUser);
  const amt=Math.floor(Number(document.getElementById('admAmt').value));
  if(!uid||!amt||amt<0)return toast('User ar coin amount dao');
- let user=adminUsers.find(u=>String(u.id)===String(uid));
- if(!user&&db){const q=await db.from('profiles').select('id,name,coins').eq('id',uid).maybeSingle();user=q.data}
+ let user=null;if(db){const q=await db.from('profiles').select('id,name,coins').eq('id',uid).maybeSingle();user=q.data}if(!user)user=adminUsers.find(u=>String(u.id)===String(uid));
  if(!user)return toast('Ei ID-r user paoa jay ni');
  const next=mode==='add'?Number(user.coins)+amt:mode==='remove'?Math.max(0,Number(user.coins)-amt):amt;
  if(db){const r=await db.from('profiles').update({coins:next}).eq('id',uid);if(r.error)return toast(r.error.message)}
