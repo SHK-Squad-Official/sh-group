@@ -10846,7 +10846,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-home-minimize-seat-voice-stay-392';
+const SH_BUILD='2026-12-22-music-adaptive-bitrate-buffer-relay-393';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -15270,6 +15270,342 @@ window.addEventListener('online',function(){guard392()});
   wrapped.__sh392=1;window[name]=wrapped;
  }catch(e){}
 });
+}catch(e){}})();
+</script>
+<style id="sh393css">/*Board393 music chola obosthay sajer animation halka*/html.sh393music .waterFx,html.sh393music .sparkle,html.sh393music .sh356ripple{animation:none!important}</style>
+<script id="sh393">
+/* Board393: music majhe majhe atke atke — deeper adaptive fix.
+   Karon ja pawa gelo:
+   (1) Board369-er 10s interval music chola obosthay contentHint 'speech'
+       bosiye dito, Board388 2.5s por por 'music' firiye anto — encoder
+       mode bar bar bodle giye gan atke jeto.
+   (2) Music fixed 96k stereo: room-e onek peer thakle mesh uplink-e
+       96k x peer-count giye packet loss/jitter hoto.
+   (3) Relay bondho hoto sob seated peer connected holei — kintu seat-e
+       na-bosha listener-ra relay diyei shone, tader gan atke/bondho hoto.
+       Peer join/renegotiate-er somoy-o relay gap hoto.
+   (4) Relay receiver underrun hole 280ms chup theke abar shuru korto —
+       setai 'atke atke' shonato. WebRTC stall holeo 7s relay ignore hoto.
+   Fix: contentHint guard (music-e speech bosbe na), peer-count + stats
+   (loss/jitter/RTT/available bitrate) diye adaptive sender bitrate
+   32-96k, receiver jitter buffer network bujhe 160-500ms, listener
+   thakle relay cholbei, relay chunk music-e 150ms (kom message),
+   adaptive relay buffer + quick underrun resume + halka time-stretch,
+   WebRTC bytes 2.5s na ele relay fallback. Voice-only path ager motoi:
+   music bondho thakle 64k speech, relay voice chunk 100ms-i. */
+(function(){try{
+function musicOn393(){try{return !!(window.__sh375MusicOn&&window.__sh375MusicOn())}catch(e){return false}}
+function clamp393(v,lo,hi){return Math.max(lo,Math.min(hi,v))}
+var S393={}; /* pid -> adaptive state */
+var outFlow393=0, stable393=0, lastMus393=null;
+function st393(pid,pc){
+ var st=S393[pid];
+ if(!st||st.pc!==pc){st={pc:pc,bitrate:0,applied:0,appliedHint:'',good:0,
+  jitterTarget:240,goodRx:0,prev:null,lastApply:0};S393[pid]=st}
+ return st}
+function cap393(count){
+ if(count<=1)return 96000; if(count===2)return 80000;
+ if(count===3)return 64000; if(count<=5)return 56000; return 48000}
+function peerCount393(){
+ try{return Object.keys(peers||{}).filter(function(pid){
+  var pc=peers[pid];return pc&&pc.connectionState!=='closed'}).length}
+ catch(e){return 0}}
+/* contentHint guard: music chola obosthay purano interval 'speech'
+   bosate parbe na; native setter diyei asol hint bosbe. */
+function guardHint393(track){
+ try{
+  if(!track||track.__sh393guard)return;
+  var proto=Object.getPrototypeOf(track), desc=null;
+  while(proto&&!desc){desc=Object.getOwnPropertyDescriptor(proto,'contentHint');
+   if(!desc)proto=Object.getPrototypeOf(proto)}
+  if(!desc||!desc.get||!desc.set||!desc.configurable)return;
+  Object.defineProperty(track,'contentHint',{
+   configurable:true,enumerable:true,
+   get:function(){return desc.get.call(track)},
+   set:function(v){if(musicOn393()&&v==='speech')return;desc.set.call(track,v)}});
+  track.__sh393guard=1;
+ }catch(e){}}
+function applySender393(pid,pc,force){
+ try{
+  if(!pc||!pc.getSenders)return;
+  var mus=musicOn393(), st=st393(pid,pc), count=Math.max(1,peerCount393());
+  var cap=cap393(count);
+  if(mus){if(!st.bitrate)st.bitrate=cap;st.bitrate=clamp393(st.bitrate,32000,cap)}
+  var desired=mus?Math.round(st.bitrate/1000)*1000:64000;
+  var hint=mus?'music':'speech';
+  var now=Date.now();
+  pc.getSenders().forEach(function(sd){try{
+   if(!sd.track||sd.track.kind!=='audio')return;
+   guardHint393(sd.track);
+   if(sd.track.contentHint!==hint){try{sd.track.contentHint=hint}catch(e){}}
+   var need=force||st.applied!==desired||st.appliedHint!==hint;
+   if(!need)return;
+   if(!force&&now-st.lastApply<3000&&st.applied&&desired>=st.applied*0.85)return;
+   var pr=sd.getParameters();
+   if(!pr.encodings||!pr.encodings.length)pr.encodings=[{}];
+   pr.encodings[0].maxBitrate=desired;
+   pr.encodings[0].priority='high';pr.encodings[0].networkPriority='high';
+   sd.setParameters(pr).catch(function(){});
+   st.applied=desired;st.appliedHint=hint;st.lastApply=now;
+  }catch(e){}});
+ }catch(e){}}
+/* tuneSender ekhon ek jayga thekei hobe — purano chain-er flap bondho */
+tuneSender=function(pc){try{
+ var pid='x';
+ try{Object.keys(peers||{}).forEach(function(k){if(peers[k]===pc)pid=k})}catch(e){}
+ applySender393(pid,pc,false);
+}catch(e){}};
+tuneOpusSdp=function(sdp){try{
+ var mus=musicOn393();
+ return String(sdp||'').replace(/a=fmtp:(\d+) ([^\r\n]*)/g,function(m,pt,params){
+  if(!/minptime|useinbandfec|maxaveragebitrate|usedtx/.test(params))return m;
+  var q=params.split(';').map(function(x){return x.trim()}).filter(function(x){
+   return x&&!/^(useinbandfec|usedtx|maxaveragebitrate|stereo|sprop-stereo|maxplaybackrate|ptime)=/.test(x)});
+  q.push('useinbandfec=1','usedtx=0',
+   'maxaveragebitrate='+(mus?96000:64000),
+   'stereo='+(mus?1:0),'sprop-stereo='+(mus?1:0),'ptime=20');
+  return 'a=fmtp:'+pt+' '+q.join(';')});
+}catch(e){return sdp}};
+/* stats diye adaptive bitrate + receiver jitter buffer */
+function adapt393(pid,pc){
+ try{
+  if(!pc||!pc.getStats)return;
+  pc.getStats().then(function(rep){try{
+   var st=st393(pid,pc), mus=musicOn393();
+   var out=null,rin=null,inb=null,pair=null;
+   rep.forEach(function(r){
+    if(r.type==='outbound-rtp'&&(r.kind==='audio'||r.mediaType==='audio'))out=r;
+    else if(r.type==='remote-inbound-rtp'&&(r.kind==='audio'||r.mediaType==='audio'))rin=r;
+    else if(r.type==='inbound-rtp'&&(r.kind==='audio'||r.mediaType==='audio'))inb=r;
+    else if(r.type==='candidate-pair'&&(r.selected||r.nominated)&&r.state==='succeeded')pair=r;
+   });
+   var prev=st.prev||{}, now=Date.now();
+   /* --- sender adaptation (music only) --- */
+   if(out&&prev.outBytes!=null&&out.bytesSent>prev.outBytes)outFlow393=now;
+   if(mus&&out){
+    var count=Math.max(1,peerCount393()), cap=cap393(count);
+    if(!st.bitrate)st.bitrate=cap;
+    var loss=0,jitMs=0,rttMs=0;
+    if(rin){
+     var dLost=Math.max(0,(rin.packetsLost||0)-(prev.rLost||0));
+     var dSent=Math.max(0,(out.packetsSent||0)-(prev.outPkts||0));
+     if(dSent+dLost>10)loss=dLost/(dSent+dLost);
+     if(typeof rin.fractionLost==='number')loss=Math.max(loss,rin.fractionLost);
+     jitMs=(rin.jitter||0)*1000;
+     rttMs=(rin.roundTripTime||0)*1000;
+    }
+    if(pair&&pair.currentRoundTripTime)rttMs=Math.max(rttMs,pair.currentRoundTripTime*1000);
+    var avail=pair&&pair.availableOutgoingBitrate?pair.availableOutgoingBitrate:0;
+    if(avail>0)cap=Math.min(cap,Math.max(32000,Math.floor(avail*0.85/Math.sqrt(count))));
+    if(loss>0.05||jitMs>80||rttMs>650){
+     st.bitrate=Math.max(32000,st.bitrate*0.7);st.good=0;
+    }else if(loss>0.02||jitMs>50||rttMs>450){
+     st.bitrate=Math.max(32000,st.bitrate*0.85);st.good=0;
+    }else if(loss<0.01&&jitMs<30){
+     st.good++;
+     if(st.good>=3&&st.bitrate<cap){st.bitrate=Math.min(cap,st.bitrate*1.15);st.good=0}
+    }else st.good=0;
+    st.bitrate=clamp393(st.bitrate,32000,cap393(count));
+    st.lastLoss=loss;st.lastJit=jitMs;st.lastRtt=rttMs;
+   }
+   if(!mus)st.bitrate=0;
+   /* --- receiver jitter buffer adaptation --- */
+   if(inb){
+    var rJit=(inb.jitter||0)*1000;
+    var dRLost=Math.max(0,(inb.packetsLost||0)-(prev.iLost||0));
+    var dRRecv=Math.max(0,(inb.packetsReceived||0)-(prev.iRecv||0));
+    var rLoss=(dRLost+dRRecv>10)?dRLost/(dRLost+dRRecv):0;
+    var dConceal=Math.max(0,(inb.concealmentEvents||0)-(prev.conceal||0));
+    var dBytes=Math.max(0,(inb.bytesReceived||0)-(prev.iBytes||0));
+    var dt=prev.at?Math.max(0.5,(now-prev.at)/1000):2;
+    var inRate=dBytes*8/dt;
+    if(rJit>60||rLoss>0.04||dConceal>=2){
+     st.jitterTarget=Math.min(500,st.jitterTarget+100);st.goodRx=0;
+    }else if(rJit>35||rLoss>0.02||dConceal===1){
+     st.jitterTarget=Math.min(420,st.jitterTarget+50);st.goodRx=0;
+    }else{
+     st.goodRx++;
+     var floor=inRate>60000?240:160;
+     if(st.goodRx>=4&&st.jitterTarget>floor){
+      st.jitterTarget=Math.max(floor,st.jitterTarget-40);st.goodRx=0}
+    }
+    if(inRate>60000&&st.jitterTarget<240)st.jitterTarget=240;
+    pc.getReceivers().forEach(function(r){try{
+     if('jitterBufferTarget' in r&&Math.abs((r.jitterBufferTarget||0)-st.jitterTarget)>=50)
+      r.jitterBufferTarget=st.jitterTarget;
+     if('playoutDelayHint' in r)r.playoutDelayHint=st.jitterTarget/1000;
+    }catch(e){}});
+   }
+   st.prev={at:now,
+    outBytes:out?out.bytesSent:prev.outBytes,
+    outPkts:out?out.packetsSent:prev.outPkts,
+    rLost:rin?rin.packetsLost:prev.rLost,
+    iLost:inb?inb.packetsLost:prev.iLost,
+    iRecv:inb?inb.packetsReceived:prev.iRecv,
+    iBytes:inb?inb.bytesReceived:prev.iBytes,
+    conceal:inb?inb.concealmentEvents:prev.conceal};
+   applySender393(pid,pc,false);
+  }catch(e){}}).catch(function(){});
+ }catch(e){}}
+setInterval(function(){try{
+ if(typeof room==='undefined'||!room)return;
+ Object.keys(peers||{}).forEach(function(pid){adapt393(pid,peers[pid])});
+}catch(e){}},2000);
+/* hint flap pahara + music on/off-e sathe sathe retune */
+setInterval(function(){try{
+ var mus=musicOn393();
+ if(typeof localStream!=='undefined'&&localStream)
+  localStream.getAudioTracks().forEach(function(t){
+   guardHint393(t);
+   var want=mus?'music':'speech';
+   if(t.contentHint!==want){try{t.contentHint=want}catch(e){}}});
+ if(mus!==lastMus393){
+  lastMus393=mus;stable393=0;
+  try{document.documentElement.classList.toggle('sh393music',mus)}catch(e){}
+  Object.keys(peers||{}).forEach(function(pid){
+   var st=S393[pid];if(st)st.lastApply=0;
+   applySender393(pid,peers[pid],true)});
+ }
+ var a=document.getElementById('phoneMusicAudio');
+ if(a&&a.preload!=='auto')a.preload='auto';
+}catch(e){}},700);
+/* --- relay receiver: adaptive buffer, quick underrun resume --- */
+if(typeof playRelayChunk==='function'){
+ playRelayChunk=function(p){try{
+  if(!p||!room||String(p.f)===String(me.id)||!p.d)return;
+  relayReceivedAt[p.f]=Date.now();relayCount[p.f]=(relayCount[p.f]||0)+1;
+  setSpeaking(p.f,Math.min(1,(Number(p.l)||0)/55));
+  var meta=peerMeta[p.f],pc=peers[p.f];
+  var ra=document.getElementById('audio-'+p.f);
+  var webrtcAlive=pc&&(pc.connectionState==='connected'||pc.iceConnectionState==='connected'
+    ||pc.iceConnectionState==='completed')
+   &&meta&&Date.now()-(meta.lastBytesAt||0)<2500&&(meta.lastBytes||0)>0
+   &&ra&&!ra.paused&&!ra.muted&&ra.readyState>=2;
+  if(webrtcAlive)return;
+  if(ra&&ra.paused&&speakerOn)playAllRemote();
+  voiceStatus[p.f]='awaz connected ✅';
+  if(!speakerOn)return;
+  var ctx=ensureAudioCtx();if(!ctx)return;
+  if(ctx.state==='suspended'){ctx.resume().catch(function(){});playAllRemote();return}
+  var st=relayPlay[p.f]||(relayPlay[p.f]={next:0,seq:0,gain:1.7,target:0.42,
+   lastArr:0,lastDur:0.1,jitEma:0,under:0});
+  if(p.s&&st.seq&&p.s<=st.seq&&p.s>st.seq-50)return;
+  var bin=atob(p.d),n=bin.length;
+  var pk=0,raw=new Float32Array(n);
+  for(var i=0;i<n;i++){raw[i]=muLawDecode(bin.charCodeAt(i));
+   var av=Math.abs(raw[i]);if(av>pk)pk=av}
+  if(pk>0.008){var tgt=Math.max(1.3,Math.min(4.2,0.95/pk));
+   st.gain+=(tgt-st.gain)*(tgt<st.gain?0.55:0.18)}
+  var buf=ctx.createBuffer(1,n,16000),ch=buf.getChannelData(0);
+  for(var j=0;j<n;j++){var v=raw[j]*st.gain,av2=Math.abs(v);
+   if(av2>.92)v=Math.sign(v)*(.92+.08*Math.tanh((av2-.92)/.08));ch[j]=v}
+  var dur=n/16000,now=ctx.currentTime,nowMs=Date.now();
+  if(st.lastArr&&st.lastDur){
+   var jit=Math.abs((nowMs-st.lastArr)/1000-st.lastDur);
+   st.jitEma=st.jitEma?st.jitEma*0.8+jit*0.2:jit;
+   st.target=clamp393(0.30+2.5*st.jitEma,0.32,0.85);
+  }
+  st.lastArr=nowMs;st.lastDur=dur;
+  if(!st.next||(p.s&&st.seq&&p.s<st.seq-50))st.next=now+st.target;
+  else if(st.next<now+0.02){st.under++;st.next=now+0.05;
+   st.target=Math.min(0.9,st.target+0.08)}
+  else if(st.next>now+1.3)st.next=now+st.target;
+  st.seq=p.s||st.seq;
+  var ahead=st.next-now;
+  var rate=ahead>0.75?1.04:(ahead<0.18?0.97:1);
+  var effDur=dur/rate,t0=st.next;
+  var srcNode=ctx.createBufferSource();srcNode.buffer=buf;
+  try{srcNode.playbackRate.value=rate}catch(e){}
+  var g=ctx.createGain();
+  g.gain.setValueAtTime(0.0001,t0);
+  g.gain.exponentialRampToValueAtTime(1,t0+0.008);
+  g.gain.setValueAtTime(1,Math.max(t0+0.01,t0+effDur-0.01));
+  g.gain.exponentialRampToValueAtTime(0.0001,t0+effDur);
+  srcNode.connect(g);
+  try{g.connect(window.__sh380RelayComp?window.__sh380RelayComp(ctx):ctx.destination)}
+  catch(e){g.connect(ctx.destination)}
+  srcNode.start(t0);st.next=t0+effDur;
+ }catch(e){}};
+ playRelayChunk.__sh393=1;}
+/* --- relay capture: listener thakle relay cholbei, music chunk 150ms --- */
+if(typeof startRelayCapture==='function'){
+ startRelayCapture=function(){try{
+  if(!localStream||(micFallback&&!musicOn393()))return;
+  if(relayCapture&&relayCapture.stream===localStream&&relayCapture.__sh393)return;
+  if(relayCapture){try{relayCapture.node.disconnect();
+   relayCapture.src.disconnect()}catch(e){}relayCapture=null}
+  var ctx=ensureAudioCtx();if(!ctx)return;
+  var src=ctx.createMediaStreamSource(localStream);
+  var node=ctx.createScriptProcessor(4096,1,1);
+  var ratio=ctx.sampleRate/16000;
+  var ring=new Float32Array(32768),head=0,tail=0,count=0;
+  var accSum=0,accN=0,frac=0,skipUntil=0,skip=false,inFlight=0;
+  function ringPush(v){ring[head]=v;head=(head+1)&32767;
+   if(count<32768)count++;else tail=(tail+1)&32767}
+  node.onaudioprocess=function(e){try{
+   if(!room||!mySeat||(muted&&!musicOn393())||!relayChannel||!relayJoined)return;
+   var nowMs=Date.now(),mus=musicOn393();
+   if(nowMs>skipUntil){skipUntil=nowMs+500;skip=false;
+    if(mus){
+     var pcs=Object.keys(peers||{}).map(function(k){return peers[k]})
+      .filter(function(pc){return pc&&pc.connectionState!=='closed'});
+     var listeners=0;
+     try{listeners=(typeof roomListenerIds==='function')?roomListenerIds().length:0}catch(_){}
+     var allConn=pcs.length>0&&pcs.every(function(pc){
+      return pc.connectionState==='connected'||pc.iceConnectionState==='connected'
+       ||pc.iceConnectionState==='completed'});
+     if(allConn&&!listeners){if(!stable393)stable393=nowMs}
+     else stable393=0;
+     /* relay bondho shudhu tokhoni: listener nai, sob peer connected
+        3s dhore stable, outbound bytes sotti jacche */
+     skip=allConn&&!listeners&&stable393&&nowMs-stable393>3000
+      &&nowMs-outFlow393<4000;
+    }else stable393=0;
+   }
+   if(skip){head=tail=count=0;accSum=0;accN=0;frac=0;return}
+   var inp=e.inputBuffer.getChannelData(0);
+   for(var i=0;i<inp.length;i++){accSum+=inp[i];accN++;frac+=1;
+    if(frac>=ratio){ringPush(accSum/Math.max(1,accN));accSum=0;accN=0;frac-=ratio}}
+   var need=mus?2400:1600;
+   while(count>=need){
+    var chunk=new Float32Array(need),peakRaw=0;
+    for(var a=0;a<need;a++){chunk[a]=ring[tail];tail=(tail+1)&32767;count--;
+     var av=Math.abs(chunk[a]);if(av>peakRaw)peakRaw=av}
+    if(relayCapture.agc==null)relayCapture.agc=1;
+    if(peakRaw>0.004){
+     var capA=mus?1.6:6;
+     var tgtA=Math.max(1,Math.min(capA,0.88/peakRaw));
+     relayCapture.agc+=(tgtA-relayCapture.agc)*(tgtA<relayCapture.agc?0.55:0.16)}
+    var agc=relayCapture.agc,bytes=new Uint8Array(need),peak=0;
+    for(var b=0;b<need;b++){var v=chunk[b]*agc,av2=Math.abs(v);
+     if(av2>.92)v=Math.sign(v)*(.92+.08*Math.tanh((av2-.92)/.08));
+     if(Math.abs(v)>peak)peak=Math.abs(v);
+     bytes[b]=muLawEncode(Math.round(v*32767))}
+    if(peakRaw>=0.0012)relayCapture.lastLoud=nowMs;
+    if(peakRaw<0.0012&&nowMs-(relayCapture.lastLoud||0)>500)continue;
+    relaySeq++;
+    if(inFlight>8)continue; /* congestion-e purano chunk fele dao */
+    var bin='';
+    for(var c=0;c<bytes.length;c+=512)
+     bin+=String.fromCharCode.apply(null,bytes.subarray(c,c+512));
+    inFlight++;
+    relayChannel.send({type:'broadcast',event:'a',
+     payload:{f:Number(me.id),s:relaySeq,l:Math.round(peak*100),d:btoa(bin)}})
+     .then(function(){inFlight=Math.max(0,inFlight-1)},
+           function(){inFlight=Math.max(0,inFlight-1)});
+   }
+  }catch(_){}};
+  src.connect(node);
+  var sink=ctx.createGain();sink.gain.value=0;
+  node.connect(sink);sink.connect(ctx.destination);
+  relayCapture={src:src,node:node,stream:localStream,__sh393:1};
+ }catch(e){}};
+ startRelayCapture.__sh393=1;}
+window.__sh393State=function(){var out={music:musicOn393(),peers:{}};
+ Object.keys(S393).forEach(function(pid){var st=S393[pid];
+  out.peers[pid]={bitrate:st.applied,jitterTarget:st.jitterTarget,
+   loss:st.lastLoss,jitterMs:st.lastJit,rttMs:st.lastRtt}});
+ return out};
 }catch(e){}})();
 </script>
 </body></html>
