@@ -10514,7 +10514,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-rocket-level-image-351';
+const SH_BUILD='2026-12-21-go-banner-all-rooms-rocket-small-352';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -12674,6 +12674,97 @@ if(typeof r344ShowReward==='function'){
   return r;
  };
 }
+}catch(e){}
+})();
+</script>
+
+<style id="sh352style">
+/* Board352: Go banner top in EVERY room incl launching room, small rocket
+   beside Go; launch rocket smaller + straight upright; countdown above
+   rocket; TOP1 profile at top (below banner). */
+#globalBanner.rocketGo{top:calc(6px + env(safe-area-inset-top))!important}
+.r352MiniRocket{width:34px;height:52px;flex:0 0 34px;object-fit:contain;filter:drop-shadow(0 3px 6px #000a)}
+.r343Banner{gap:7px}
+.r343Dp{width:44px;height:44px;flex-basis:44px}
+.rocketOverlay .r343Top{top:calc(84px + env(safe-area-inset-top))!important}
+.rocketOverlay .r343WingWrap{width:92px;height:92px}
+.rocketOverlay .r343Wing{width:92px;height:76px}
+.rocketOverlay .r343Wing.l{right:50px}.rocketOverlay .r343Wing.r{left:50px}
+.rocketOverlay .r343TopBadge{font-size:17px;padding:1px 20px}
+.rocketOverlay .r343TopName{font-size:15px}
+.rocketOverlay .r343Count,.rocketOverlay .rocketCount{top:40%!important;font-size:min(17vw,86px)!important}
+.rocketOverlay .r343Ship{width:min(44vw,205px)!important;bottom:5%!important}
+.rocketOverlay .rocketShipWrap{width:min(44vw,205px)!important;height:min(44vw,205px)!important;top:64%!important}
+.rocketOverlay.hasTop1 .rocketShipWrap{top:66%!important}
+img.r347Rocket.rpFighterLv1{rotate:-20deg!important}
+img.r347Rocket.rpFighterLv2{rotate:-28deg!important}
+img.r347Rocket.rpFighterLv3{rotate:-4deg!important}
+img.r347Rocket.rpFighterLv4{rotate:-22deg!important}
+img.r347Rocket.rpFighterLv5{rotate:-11deg!important}
+img.r347Rocket.rpFighterLv6{rotate:-4deg!important}
+@media(max-height:700px){.rocketOverlay .r343Top{top:calc(76px + env(safe-area-inset-top))!important}
+.rocketOverlay .r343WingWrap{width:76px;height:76px}.rocketOverlay .r343Ship{width:min(38vw,170px)!important}}
+</style>
+<script id="sh352">
+/* Board352: Go banner sob room-e (launching/nijer room shoho) upore 9s,
+   pashe choto rocket; click-e oi room (nijer room hole shudhu bondho).
+   Voice untouched. */
+(function(){
+try{
+function t352(t){return Math.max(1,Math.min(6,Number(t)||1))}
+/* Banner: TOP1 DP + naam/room/ID + pashe choto rocket + Go */
+const _352Html=rocketBannerHtml;
+rocketBannerHtml=function(tier,roomName,roomDisplay,cover,secs,top1){
+ let h=_352Html(tier,roomName,roomDisplay,cover,secs,top1);
+ try{
+  const img=(typeof R347_ROCKETS!=='undefined')
+   ?'<img class="r352MiniRocket r347Rocket rpFighterLv'+t352(tier)+'" src="'+R347_ROCKETS[t352(tier)-1]+'" alt="Rocket Lv.'+t352(tier)+'">':'';
+  h=h.replace(/<span class="r343Bag">[\s\S]*?<\/span>/,img);
+ }catch(e){}
+ return h;
+};
+/* Remaining seconds respected (banner total 9s from launch) */
+const _352Show=showBanner;
+showBanner=function(text,rid,seconds,meta){
+ if(meta&&meta.secs352)seconds=meta.secs352;
+ return _352Show(text,rid,seconds,meta);
+};
+/* Poll banner: launching room-eo show, shudhu launch-er 9s window-e */
+r344Banner=function(entry){
+ entry=r344Record(entry);if(!entry)return false;
+ if(r344Seen('banner').includes(entry.key))return false;
+ const age=Date.now()-entry.at;
+ if(age<-60000||age>9000)return false;
+ const secs=Math.max(2,Math.ceil(9-Math.max(0,age)/1000));
+ let cover='';try{const tr=(allRooms||[]).find(r=>String(r.id)===String(entry.roomId));cover=rocketRoomCover(tr,null)}catch(e){}
+ const ok=showBanner(rocketBannerHtml(entry.tier,entry.roomName,entry.roomDisplayId,cover,secs,entry.top1),
+   entry.roomId,secs,{tier:entry.tier,roomName:entry.roomName,top1:entry.top1,key:entry.key,secs352:secs});
+ if(ok)r344Mark('banner',entry.key);
+ return !!ok;
+};
+/* Launching room: overlay shurur sathe sathe upore Go banner-o */
+const _352Launch=showRocketLaunch;
+showRocketLaunch=function(x){
+ const r=_352Launch(x);
+ try{
+  if(x&&!x.preview&&x.roomId!=null){
+   const key=x.claimKey||('local-'+x.roomId+'-'+x.tier+'-'+Date.now());
+   if(!r344Seen('banner').includes(key)){
+    const ok=showBanner(rocketBannerHtml(t352(x.tier),x.roomName||(room&&room.name)||'SH-Group',
+      x.roomDisplayId||'',x.roomCover||'',9,x.top1),
+      x.roomId,9,{tier:t352(x.tier),roomName:x.roomName,top1:x.top1,key:key,secs352:9});
+    if(ok)r344Mark('banner',key);
+   }
+  }
+ }catch(e){}
+ return r;
+};
+/* Go click: onno room hole dhukbe, nijer room hole shudhu banner bondho */
+bannerGo=async function(){
+ const rid=bannerRoom;hideBanner();if(!rid)return;
+ if(room&&String(room.id)===String(rid))return;
+ await enterRoom(rid);
+};
 }catch(e){}
 })();
 </script>
