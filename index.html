@@ -5894,19 +5894,56 @@ through=Math.max(through,lastMsg,chatClearedThrough(rid));saveChatCleared(rid,th
 if(room&&String(room.id)===String(rid)){lastMsg=Math.max(lastMsg,through);const c=document.getElementById('chat');if(c){c.innerHTML='<div class="msg sys">🧹 Chat cleared</div>';c.scrollTop=c.scrollHeight}}
 closeModal()}
 let chatChannel=null,chatChannelRoom=null,chatRtTimer=null,chatFastTimer=null,chatFastRoom=null,chatFastBusy=false;
+/* Board394: room comment instant — broadcast + postgres payload thekei sathe sathe render,
+   DB fetch/profile-er jonno opekkha na. Poll sudhu fallback. */
+let chatBcChannel=null,chatBcRoom=null,chatRtRetry=null;
+window.__sh394Seen=window.__sh394Seen||new Set();
+function sh394MarkSeen(id){if(id==null)return false;const k=String(id);if(window.__sh394Seen.has(k))return true;window.__sh394Seen.add(k);if(window.__sh394Seen.size>600){const it=window.__sh394Seen.values();for(let q=0;q<200;q++)window.__sh394Seen.delete(it.next().value)}return false}
+function sh394Append(d,id){const c=document.getElementById('chat');if(!c)return;const stick=chatNearBottom(c);if(id!=null)d.dataset.mid=String(id);
+let ref=null;if(id!=null){for(const ch of c.children){const cm=ch.dataset&&ch.dataset.mid;if(cm!=null&&Number(cm)>Number(id)){ref=ch;break}}}
+if(ref)c.insertBefore(d,ref);else c.appendChild(d);while(c.children.length>80)c.firstElementChild.remove();if(stick)chatScrollBottom(true)}
+function sh394RenderRecord(m){try{
+if(!m||!room||String(m.room_id)!==String(room.id))return false;
+if(m.id!=null&&Number(m.id)<=chatClearedThrough(room.id))return true;
+if(sh394MarkSeen(m.id))return true;
+const name=String(m.name||'');
+if(name==='__SH_PHOTO__'){if(!m.text)return false;const pv=JSON.parse(m.text);
+if(!(pv&&typeof pv.img==='string'&&pv.img.startsWith('data:image/')&&pv.img.length<500000))return true;
+if(me&&String(m.profile_id)===String(me.id)){const pp=document.querySelector('#chat .msg.pending[data-pending-photo="'+String(pv.at||'')+'"]');if(pp){pp.classList.remove('pending');pp.removeAttribute('data-pending-photo');const sd=pp.querySelector('.sending');if(sd)sd.remove();return true}}
+const cp2=profiles[m.profile_id],cn2=(cp2&&cp2.name)||pv.sender||'SH User';const d2=document.createElement('div');d2.className='msg photomsg';d2.innerHTML=chatPhotoHtml(m.profile_id,cn2,avatarOf(m.profile_id,cp2),pv.img,pv.cap||'');sh394Append(d2,m.id);return true}
+if(name.startsWith('__SH_'))return false;
+if(/sent gift .* coins/.test(String(m.text||'')))return true;
+if(me&&String(m.profile_id)===String(me.id)){const pend=document.querySelector('#chat .msg.pending[data-pending-text="'+encodeURIComponent(String(m.text))+'"]');if(pend){pend.classList.remove('pending');pend.removeAttribute('data-pending-text');const sd=pend.querySelector('.sending');if(sd)sd.remove();return true}}
+const d=document.createElement('div');d.className='msg'+(/gift|Lucky Bag|🚀/.test(m.text)?' giftmsg':'');
+const cp=profiles[m.profile_id],cname=(cp&&cp.name)||m.name;const av=avatarOf(m.profile_id,cp);
+d.innerHTML=chatPersonHtml(m.profile_id,cname,av)+'<span class="chatText">'+esc(m.text)+'</span>';sh394Append(d,m.id);
+if(!cp&&typeof fetchProfiles==='function')fetchProfiles([m.profile_id]).catch(()=>{});
+return true}catch(e){return false}}
+function sh394Broadcast(m){try{if(chatBcChannel&&chatBcChannel.joined&&room&&String(chatBcRoom)===String(room.id))chatBcChannel.send({type:'broadcast',event:'c',payload:m})}catch(e){}}
+function sh394Retry(rid){clearTimeout(chatRtRetry);chatRtRetry=setTimeout(()=>{if(room&&String(room.id)===String(rid))ensureChatRealtime(rid)},3000)}
 function ensureChatRealtime(rid){if(!db||rid==null)return;
 if(!chatFastTimer||String(chatFastRoom)!==String(rid)){if(chatFastTimer)clearInterval(chatFastTimer);chatFastRoom=rid;
 let _chatTick=0;chatFastTimer=setInterval(()=>{if(document.hidden)return;if(shSlow()&&(++_chatTick%2))return;if(!room||String(room.id)!==String(rid)){clearInterval(chatFastTimer);chatFastTimer=null;chatFastRoom=null;return}
-if(chatFastBusy)return;chatFastBusy=true;try{Promise.resolve(loadChat()).catch(()=>{}).finally(()=>{chatFastBusy=false})}catch(e){chatFastBusy=false}},4000)}
-if(!db.channel)return;if(chatChannel&&String(chatChannelRoom)===String(rid))return;
+if(chatFastBusy)return;chatFastBusy=true;try{Promise.resolve(loadChat()).catch(()=>{}).finally(()=>{chatFastBusy=false})}catch(e){chatFastBusy=false}},2000)}
+if(!db.channel)return;
+if(!chatBcChannel||String(chatBcRoom)!==String(rid)){try{if(chatBcChannel)db.removeChannel(chatBcChannel)}catch(e){}
+chatBcChannel=null;chatBcRoom=rid;
+try{chatBcChannel=db.channel('sh-roomchat-'+rid,{config:{broadcast:{self:false}}})
+.on('broadcast',{event:'c'},msg=>{const m=msg&&msg.payload;if(!room||String(room.id)!==String(rid))return;
+if(!sh394RenderRecord(m))loadChat(true);else{clearTimeout(chatRtTimer);chatRtTimer=setTimeout(()=>{if(room&&String(room.id)===String(rid))loadChat(true)},900)}})
+.subscribe(st=>{if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'||st==='CLOSED'){if(String(chatBcRoom)===String(rid)){chatBcChannel=null;chatBcRoom=null}sh394Retry(rid)}})}catch(e){chatBcChannel=null;chatBcRoom=null}}
+if(chatChannel&&String(chatChannelRoom)===String(rid))return;
 try{if(chatChannel)db.removeChannel(chatChannel)}catch(e){}
 chatChannel=null;chatChannelRoom=rid;
 try{chatChannel=db.channel('sh-chat-'+rid+'-'+(me?me.id:0))
-.on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'room_id=eq.'+rid},()=>{if(!room||String(room.id)!==String(rid))return;clearTimeout(chatRtTimer);chatRtTimer=setTimeout(()=>{if(room&&String(room.id)===String(rid))loadChat(true)},60)})
-.subscribe()}catch(e){chatChannel=null;chatChannelRoom=null}}
+.on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'room_id=eq.'+rid},payload=>{if(!room||String(room.id)!==String(rid))return;
+const rec=(payload&&payload.data&&payload.data.record)||(payload&&payload.record)||(payload&&payload.new)||null;
+if(rec&&sh394RenderRecord(rec)){clearTimeout(chatRtTimer);chatRtTimer=setTimeout(()=>{if(room&&String(room.id)===String(rid))loadChat(true)},900)}
+else{clearTimeout(chatRtTimer);chatRtTimer=setTimeout(()=>{if(room&&String(room.id)===String(rid))loadChat(true)},30)}})
+.subscribe(st=>{if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'||st==='CLOSED'){if(String(chatChannelRoom)===String(rid)){chatChannel=null;chatChannelRoom=null}sh394Retry(rid)}})}catch(e){chatChannel=null;chatChannelRoom=null}}
 let loadChatBusy=false,loadChatAgain=false,lastLoadChatAt=0,_loadChatQueued=false;
 async function loadChat(force){if(!room||!db||document.hidden)return;
-if(!force){const _now=Date.now(),_gap=window.__SH_SLOWNET?9000:((typeof isGameOpen==='function'&&isGameOpen())?4500:4000);
+if(!force){const _now=Date.now(),_gap=window.__SH_SLOWNET?3500:((typeof isGameOpen==='function'&&isGameOpen())?2500:1800);
 if(_now-lastLoadChatAt<_gap){if(!_loadChatQueued){_loadChatQueued=true;setTimeout(()=>{_loadChatQueued=false;loadChat()},_gap-(_now-lastLoadChatAt))}return}}
 lastLoadChatAt=Date.now();
 if(loadChatBusy){loadChatAgain=true;return}loadChatBusy=true;
@@ -5915,8 +5952,8 @@ async function loadChatInner(){if(!room||!db)return;const rid=room.id,gen=chatGe
 if(typeof fetchRoomAdmins==='function')fetchRoomAdmins(false).then(_ach=>{if(_ach&&room&&String(room.id)===String(rid)&&typeof renderSeats==='function')renderSeats()}).catch(()=>{});
 if(typeof fetchSeatLocks==='function')fetchSeatLocks(false).catch(()=>{});
 await initChatBaseline(rid);if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;
-const {data}=await db.from('messages').select('id,room_id,profile_id,name,text').eq('room_id',rid).gt('id',Math.max(lastMsg,chatClearedThrough(rid))).order('id').limit(25);if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;await fetchProfiles((data||[]).map(m=>m.profile_id).filter(Boolean));if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;
-const _chatBox=document.getElementById('chat'),_stick=chatNearBottom(_chatBox);for(const m of (data||[])){lastMsg=Math.max(lastMsg,m.id);if(String(m.name||'').startsWith('__SH_')&&!['__SH_EMOJI__','__SH_GIFT__','__SH_ENTER__','__SH_EXIT__','__SH_SEATDOWN__','__SH_KICK__','__SH_ROOMADMIN__','__SH_SEATLOCK__','__SH_PHOTO__','__SH_CHATBAN__','__SH_HOSTMUTE__','__SH_SEATINVITE__','__SH_SEATINVITE_REPLY__'].includes(m.name))continue;if(/sent gift .* coins/.test(String(m.text||'')))continue;if(m.name==='__SH_EMOJI__'){try{const ev=JSON.parse(m.text);if(String(m.profile_id)!==String(me.id))showLiveEmoji(m.profile_id,ev.emoji,ev.at)}catch(e){}continue}if(m.name==='__SH_ENTER__'){try{if(typeof applyRoomEntryEvent==='function')applyRoomEntryEvent(JSON.parse(m.text),m)}catch(e){}continue}if(m.name==='__SH_EXIT__'){try{const ev=JSON.parse(m.text);if(String(m.profile_id)===String(ev.pid)&&String(ev.pid)!==String(me.id)){delete roomPresence[String(ev.pid)];seats=seats.filter(x=>String(x.profile_id)!==String(ev.pid));renderSeats();updateRoomPeopleMeta();refreshSeats()}}catch(e){}continue}if(m.name==='__SH_GIFT__'){try{const gv=JSON.parse(m.text);if(typeof recordGiftEvent==='function')recordGiftEvent(gv,m);if(String(m.profile_id)!==String(me.id)&&Date.now()-(gv.at||0)<30000&&typeof showGiftAnimation==='function'&&!(typeof isGameOpen==='function'&&isGameOpen()))showGiftAnimation([gv.icon,gv.name,gv.price],gv.qty||1,gv.to||'All',gv.sender||'SH User')}catch(e){}continue}if(m.name==='__SH_SEATDOWN__'){try{const ev=JSON.parse(m.text);if(moderationSenderOk(m.profile_id,ev.pid)){if(me&&String(ev.pid)===String(me.id)){wantSeatNo=null;await leaveSeat();
+const {data}=await db.from('messages').select('id,room_id,profile_id,name,text').eq('room_id',rid).gt('id',Math.max(lastMsg,chatClearedThrough(rid))).order('id').limit(25);if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;const _needProf=[...new Set((data||[]).map(m=>m.profile_id).filter(Boolean))].filter(id=>!profiles[id]);if(_needProf.length){const _fp=fetchProfiles(_needProf).catch(()=>{});await Promise.race([_fp,new Promise(r=>setTimeout(r,700))])}if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;
+const _chatBox=document.getElementById('chat'),_stick=chatNearBottom(_chatBox);for(const m of (data||[])){lastMsg=Math.max(lastMsg,m.id);if(window.__sh394Seen&&window.__sh394Seen.has(String(m.id)))continue;if(window.__sh394Seen)window.__sh394Seen.add(String(m.id));if(String(m.name||'').startsWith('__SH_')&&!['__SH_EMOJI__','__SH_GIFT__','__SH_ENTER__','__SH_EXIT__','__SH_SEATDOWN__','__SH_KICK__','__SH_ROOMADMIN__','__SH_SEATLOCK__','__SH_PHOTO__','__SH_CHATBAN__','__SH_HOSTMUTE__','__SH_SEATINVITE__','__SH_SEATINVITE_REPLY__'].includes(m.name))continue;if(/sent gift .* coins/.test(String(m.text||'')))continue;if(m.name==='__SH_EMOJI__'){try{const ev=JSON.parse(m.text);if(String(m.profile_id)!==String(me.id))showLiveEmoji(m.profile_id,ev.emoji,ev.at)}catch(e){}continue}if(m.name==='__SH_ENTER__'){try{if(typeof applyRoomEntryEvent==='function')applyRoomEntryEvent(JSON.parse(m.text),m)}catch(e){}continue}if(m.name==='__SH_EXIT__'){try{const ev=JSON.parse(m.text);if(String(m.profile_id)===String(ev.pid)&&String(ev.pid)!==String(me.id)){delete roomPresence[String(ev.pid)];seats=seats.filter(x=>String(x.profile_id)!==String(ev.pid));renderSeats();updateRoomPeopleMeta();refreshSeats()}}catch(e){}continue}if(m.name==='__SH_GIFT__'){try{const gv=JSON.parse(m.text);if(typeof recordGiftEvent==='function')recordGiftEvent(gv,m);if(String(m.profile_id)!==String(me.id)&&Date.now()-(gv.at||0)<30000&&typeof showGiftAnimation==='function'&&!(typeof isGameOpen==='function'&&isGameOpen()))showGiftAnimation([gv.icon,gv.name,gv.price],gv.qty||1,gv.to||'All',gv.sender||'SH User')}catch(e){}continue}if(m.name==='__SH_SEATDOWN__'){try{const ev=JSON.parse(m.text);if(moderationSenderOk(m.profile_id,ev.pid)){if(me&&String(ev.pid)===String(me.id)){wantSeatNo=null;await leaveSeat();
 const _sdMsg='⬇ You were removed from the seat by '+(String(m.profile_id)===String(room.owner_id)?'the room owner':'a Room Admin')+'. You can sit again on a free seat.';
 if(typeof isGameOpen==='function'&&isGameOpen())gameNotice(_sdMsg);else toast(_sdMsg)}else refreshSeats()}}catch(e){}continue}if(m.name==='__SH_KICK__'){try{const ev=JSON.parse(m.text);const _senderOk=ev.blocked||!ev.until?String(m.profile_id)===String(room.owner_id):moderationSenderOk(m.profile_id,ev.pid);if(_senderOk&&me&&String(ev.pid)===String(me.id)&&String(m.profile_id)!==String(me.id)){extra.kicked=extra.kicked||{};if(ev.until&&ev.until>Date.now()){
 if(typeof isGameOpen==='function'&&isGameOpen()){ 
@@ -5929,8 +5966,11 @@ const cp=profiles[m.profile_id],cname=(cp&&cp.name)||m.name;const av=avatarOf(m.
 async function roomSay(text){if(!room)return;const c=document.getElementById('chat');let pend=null;
 if(c){pend=document.createElement('div');pend.className='msg pending';pend.dataset.pendingText=encodeURIComponent(String(text));pend.innerHTML=chatPersonHtml(me.id,me.name,extra.avatar)+`<span class="chatText">${esc(text)}</span>`;c.appendChild(pend);while(c.children.length>80)c.firstElementChild.remove();chatScrollBottom(true)}
 if(!db){if(pend){pend.classList.remove('pending');const sd=pend.querySelector('.sending');if(sd)sd.remove()}return}
-try{const r=await db.from('messages').insert({room_id:room.id,profile_id:me.id,name:me.name,text});
+try{const r=await db.from('messages').insert({room_id:room.id,profile_id:me.id,name:me.name,text}).select('id');
 if(r&&r.error)throw r.error;
+const _mid=r&&r.data&&r.data[0]&&r.data[0].id;if(_mid)sh394MarkSeen(_mid);
+if(pend&&pend.isConnected){pend.classList.remove('pending');pend.removeAttribute('data-pending-text');const _sd0=pend.querySelector('.sending');if(_sd0)_sd0.remove()}
+sh394Broadcast({id:_mid||null,room_id:room.id,profile_id:me.id,name:me.name,text});
 loadChat(true);setTimeout(loadChat,900);
 }catch(e){if(pend&&pend.isConnected){pend.classList.remove('pending');pend.classList.add('failed');let sd=pend.querySelector('.sending');if(!sd){sd=document.createElement('span');sd.className='sending';(pend.querySelector('.chatText')||pend).appendChild(sd)}sd.textContent='⚠️ Not sent — check your internet and send again'}chatScrollBottom(true)}}
 let pendingCommentPhoto='';
@@ -5982,8 +6022,11 @@ function closeCommentBar(){const bar=document.getElementById('commentBarBottom')
 async function roomSayPhoto(img,cap){if(!room||!img)return;if(img.length>=240000)return toast('Photo is too large. Please choose a smaller photo.');const at=Date.now(),c=document.getElementById('chat');let pend=null;
 if(c){pend=document.createElement('div');pend.className='msg pending photomsg';pend.dataset.pendingPhoto=String(at);pend.innerHTML=chatPhotoHtml(me.id,me.name,extra.avatar,img,cap,true);c.appendChild(pend);while(c.children.length>80)c.firstElementChild.remove();chatScrollBottom(true)}
 if(!db){if(pend){pend.classList.remove('pending');const sd=pend.querySelector('.sending');if(sd)sd.remove()}return}
-try{const r=await db.from('messages').insert({room_id:room.id,profile_id:me.id,name:'__SH_PHOTO__',text:JSON.stringify({img,cap:cap||'',sender:me.name,at})});
-if(r&&r.error)throw r.error;loadChat(true);setTimeout(loadChat,900);
+try{const r=await db.from('messages').insert({room_id:room.id,profile_id:me.id,name:'__SH_PHOTO__',text:JSON.stringify({img,cap:cap||'',sender:me.name,at})}).select('id');
+if(r&&r.error)throw r.error;const _pmid=r&&r.data&&r.data[0]&&r.data[0].id;if(_pmid)sh394MarkSeen(_pmid);
+if(pend&&pend.isConnected){pend.classList.remove('pending');pend.removeAttribute('data-pending-photo');const _sd1=pend.querySelector('.sending');if(_sd1)_sd1.remove()}
+sh394Broadcast({id:_pmid||null,room_id:room.id,profile_id:me.id,name:'__SH_PHOTO__',text:''});
+loadChat(true);setTimeout(loadChat,900);
 }catch(e){if(pend&&pend.isConnected){pend.classList.remove('pending');pend.classList.add('failed');let sd=pend.querySelector('.sending');if(!sd){sd=document.createElement('span');sd.className='sending';pend.appendChild(sd)}sd.textContent='⚠️ Photo not sent — check your internet and send again'}chatScrollBottom(true)}}
 async function sendChat(){const i=document.getElementById('commentInput'),t=i?i.value.trim():'';const img=pendingCommentPhoto;if(room&&me&&chatBanState(me.id)){toast('🚫 Your public chat is banned in this room');return}
 if(!t&&!img){if(i)i.focus();return}
@@ -10846,7 +10889,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-music-adaptive-bitrate-buffer-relay-393';
+const SH_BUILD='2026-12-22-room-comment-instant-realtime-394';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
