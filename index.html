@@ -520,7 +520,7 @@ clip-path:polygon(0 42%,14% 30%,30% 52%,46% 62%,60% 54%,76% 34%,100% 46%,100% 10
 .roomtop .topbtns .rtShare{background:radial-gradient(circle at 32% 24%,#d9ffd2 0,#35d99a 40%,#079b72 74%,#05634d 100%)}
 .roomtop .topbtns .rtExit{background:radial-gradient(circle at 32% 24%,#ffe0c7 0,#ff8a5c 38%,#f0445e 72%,#a3133d 100%)}
 .roomtop .topbtns svg{width:23px;height:23px;position:relative;z-index:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.38))}
-@media(max-width:380px){.roomtop .topbtns{gap:6px}.roomtop .topbtns button{width:35px;height:35px}.roomtop .topbtns svg{width:21px;height:21px}}
+@media(max-width:380px){.roomtop .topbtns{gap:6px}.topbtns .rtHeart{font-size:18px;line-height:1}.topbtns .rtHeart.on{background:radial-gradient(circle at 32% 24%,#ffd7e6,#ff4d7e 55%,#c40e5c)!important;border-color:#ffb3c9!important}.roomtop .topbtns button{width:35px;height:35px}.roomtop .topbtns svg{width:21px;height:21px}}
 #voiceNote{font-size:11px;padding:6px 9px;opacity:.92}
 .seats{padding:6px 4px 0;margin:8px 0 4px;gap:14px 8px}
 .seat.host{grid-column:1/-1;justify-self:center;width:120px}
@@ -3449,7 +3449,18 @@ body:not(.login-mode) .loginSparkles,body:not(.login-mode) .loginLightSweep{disp
 .payFoot{order:4}
 .payBtns{order:5;position:sticky;bottom:0;z-index:6;box-shadow:0 -10px 24px rgba(0,0,0,.18);padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
 .payBody input{scroll-margin-bottom:110px;scroll-margin-top:20px}
-@media(max-height:680px){.payTop{padding:9px 14px}.payBrand{padding:9px 16px 8px}.payLogo{font-size:25px}.payOrder{padding:10px 16px}.payBody{padding:16px 16px 14px}.payBody label{margin-top:11px}.payBody input{padding:12px}}
+@media(max-height:680px){.payTop{padding:9px 14px}.payBrand{padding:9px 16px 8px}.payLogo{font-size:25px}.payOrder{padding:10px 16px}.payBody{padding:16px 16px 14px}.payBody label{margin-top:11px}.payBody input{padding:12px}
+/* Board320 checkout compact */
+.payPage{font-size:12.5px}.payTop{padding:6px 12px}.payTop button{width:28px;height:28px;font-size:20px}.payTop b{font-size:14px}.payTop span{width:28px}
+.payBrand{padding:6px 14px 5px}.payLogo{font-size:21px}.payLogo small{font-size:8px;letter-spacing:2px}.payLang{font-size:10.5px}.payLang i{padding:3px 6px}.paySafe{font-size:11px}
+.payOrder{padding:7px 14px;gap:9px}.payOrder .cart{width:32px;height:32px;font-size:15px}.payOrder .oi b{font-size:13.5px}.payOrder .oi small{font-size:10.5px;margin-top:1px}.payOrder .amt b{font-size:16px}.payOrder .amt small{font-size:10.5px;margin-top:1px}
+.payBody{padding:11px 14px 10px}.payBody h3{font-size:16px;margin-bottom:2px}.payBody .sub{font-size:11px;line-height:1.35}
+.payNum{margin:9px auto 2px;padding:8px 8px;border-radius:12px;max-width:320px}.payNum small{font-size:10px}.payNum b{font-size:clamp(20px,6.4vw,25px);letter-spacing:1.2px;margin:2px 0 6px;white-space:nowrap;word-break:normal}.payNum button{padding:6px 16px;font-size:12.5px}
+.payBody label{font-size:11.5px;margin:9px 2px 4px}.payBody input{padding:9px 10px;font-size:14.5px;border-radius:8px}.payPrev{margin-top:4px;font-size:11px}
+.payTerms{margin-top:8px;font-size:11px}.payPin{margin-top:8px;padding:7px 9px;font-size:11px;line-height:1.4;border-radius:9px}
+.payBtns{gap:8px;padding:9px 12px calc(9px + env(safe-area-inset-bottom,0px))}.payBtns button{padding:10px 8px;font-size:13.5px}
+.payFoot{font-size:10px;padding:0 12px 8px;line-height:1.35}
+@media(max-height:700px){.payBrand{padding:4px 14px}.payLogo{font-size:18px}.payOrder{padding:5px 14px}.payBody{padding:8px 14px}.payBody .sub{display:none}.payPin{font-size:10.5px}}}
 </style>
 <style id="sh275">
 
@@ -3623,7 +3634,7 @@ img.fruitPhoto,.cfTile img.fruitPhoto,.foodCard img.fruitPhoto,.slotCell img.fru
 <div id="roomView"><main>
 <div class="glass roomtop"><div class="grow"><div class="roomidbox" onclick="openRoomMembers()" title="Room ID and people in this room"><div id="roomCoverThumb">🎙️</div><div><b id="roomName"></b><span class="badge" id="roomMeta"></span> <span class="roomLvBadge" id="roomLvBadge" onclick="event.stopPropagation();openRoomLevel()" title="Room Level">🏠 Room Lv.1</span></div></div>
 <div id="announce"></div><button class="trophybtn" onclick="openContribution()">🏆 <span id="contrib">0</span> ›</button></div>
-<div class="topbtns"><button class="rtSettings" id="rtSettingsBtn" style="display:none" onclick="roomSettings()" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8.2A3.8 3.8 0 1 0 12 15.8 3.8 3.8 0 0 0 12 8.2Z" fill="#fff"/><path d="M19.4 13.5c.1-.5.1-1 0-1.5l2-1.6-2-3.4-2.4 1a8 8 0 0 0-1.3-.8L15.3 4h-4l-.4 2.6a8 8 0 0 0-1.3.8l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 1.5l-2 1.6 2 3.4 2.4-1c.4.3.8.6 1.3.8l.4 2.6h4l.4-2.6c.5-.2.9-.5 1.3-.8l2.4 1 2-3.4-2-1.6Z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/></svg></button><button class="rtShare" onclick="shareRoom()" title="Share" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.3 10.8 15.2 6.7M8.3 13.2l6.9 4.1" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/><circle cx="5.8" cy="12" r="3" fill="#fff"/><circle cx="18" cy="5.5" r="3" fill="#fff"/><circle cx="18" cy="18.5" r="3" fill="#fff"/><circle cx="5.8" cy="12" r="1.15" fill="#079b72"/><circle cx="18" cy="5.5" r="1.15" fill="#079b72"/><circle cx="18" cy="18.5" r="1.15" fill="#079b72"/></svg></button><button class="rtExit" onclick="confirmLeave()" title="Exit" aria-label="Exit"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M6.7 6.2a8 8 0 1 0 10.6 0" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></button></div></div>
+<div class="topbtns"><button class="rtHeart" id="rtHeartBtn" style="display:none" onclick="toggleFavRoom()" title="Follow this room" aria-label="Follow this room">🤍</button><button class="rtSettings" id="rtSettingsBtn" style="display:none" onclick="roomSettings()" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8.2A3.8 3.8 0 1 0 12 15.8 3.8 3.8 0 0 0 12 8.2Z" fill="#fff"/><path d="M19.4 13.5c.1-.5.1-1 0-1.5l2-1.6-2-3.4-2.4 1a8 8 0 0 0-1.3-.8L15.3 4h-4l-.4 2.6a8 8 0 0 0-1.3.8l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 1.5l-2 1.6 2 3.4 2.4-1c.4.3.8.6 1.3.8l.4 2.6h4l.4-2.6c.5-.2.9-.5 1.3-.8l2.4 1 2-3.4-2-1.6Z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/></svg></button><button class="rtShare" onclick="shareRoom()" title="Share" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.3 10.8 15.2 6.7M8.3 13.2l6.9 4.1" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/><circle cx="5.8" cy="12" r="3" fill="#fff"/><circle cx="18" cy="5.5" r="3" fill="#fff"/><circle cx="18" cy="18.5" r="3" fill="#fff"/><circle cx="5.8" cy="12" r="1.15" fill="#079b72"/><circle cx="18" cy="5.5" r="1.15" fill="#079b72"/><circle cx="18" cy="18.5" r="1.15" fill="#079b72"/></svg></button><button class="rtExit" onclick="confirmLeave()" title="Exit" aria-label="Exit"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M6.7 6.2a8 8 0 1 0 10.6 0" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></button></div></div>
 <p id="voiceNote"></p>
 <button id="magicBallBtn" style="display:none" onclick="openMagicBall()" title="Magic Ball" aria-label="Magic Ball"><span class="mbOrb"></span><span id="magicPendingBadge" class="mbPendingBadge" hidden></span></button><div class="roomside"><div class="sidebtn" onclick="openEvents()"><div class="evicon ev1" id="roomEventIcon">🎁</div>Event</div><div class="sidebtn" onclick="openLuckyBag()"><div class="evicon ev2">🧧</div>Lucky Bag</div><div class="sidebtn" onclick="rocketPanel()"><div class="evicon ev3">🚀</div>Rocket</div><div class="sidebtn" onclick="openContribution()"><div class="evicon ev4">🏆</div>Ranking</div></div><div id="roomCoverBanner"></div><div class="seats" id="seats"></div><div style="text-align:center"><span class="comemic">🎙️ Come on mic and chat together~</span></div>
 <div class="welcomebox">Welcome to SH-Group! Please respect each other and talk politely. Abusing, third-party advertising, fake official information and politically sensitive topics are strictly prohibited. Please report if you find these situations.</div><div class="announceWrap"><div class="announcebox" id="announceBox" onclick="toggleAnnouncement(event)" title="Announcement"><div class="announceHead"><span>Announcement</span><span class="editpen" onclick="event.stopPropagation();editAnnouncement()">✎</span><span class="announceToggle">⌃</span></div><div id="roomAnnounce2"></div></div></div>
@@ -4495,7 +4506,7 @@ try{startAdminSync()}catch(e){}
 const _lst=shSlow()?3000:1500;
 setTimeout(()=>{try{syncMyProfileFromServer().then(()=>publishMyProfile(false))}catch(e){}},_lst);
 setTimeout(()=>{try{publishRoomCover(false)}catch(e){}},_lst*2);
-setTimeout(()=>{try{syncFollows(true);syncVisits(true)}catch(e){}},_lst*3);
+setTimeout(()=>{try{syncFollows(true);syncVisits(true);if(typeof syncRoomLists==='function')syncRoomLists(true)}catch(e){}},_lst*3);
 setTimeout(()=>{try{syncFamily(true)}catch(e){}},_lst*4);
 try{if(lastProfileCreated)markInviteEligible();maybeBindPendingInvite()}catch(e){}
 if(extra.updateNotice)toast(extra.updateNotice)
@@ -4685,33 +4696,101 @@ function mineBars(){return '<svg viewBox="0 0 16 12" fill="#12cfa5"><rect x="0" 
 function mineRoomRow(r,own){const cv=roomCoverOf(r)||avatarOf(r.owner_id,profiles[r.owner_id])||(own?extra.avatar:'');const tints=['#fff7e8','#f3eaff','#ffffff','#e8fff6','#ffeef5','#eaf4ff'];const cnt=Math.max(roomCounts[r.id]||0,(room&&String(room.id)===String(r.id))?seats.length:0);const oav=avatarOf(r.owner_id,profiles[r.owner_id])||(own?extra.avatar:'');const oname=(profiles[r.owner_id]&&profiles[r.owner_id].name)||roomHosts[r.owner_id]||r.name||'S';
 return `<div class="${own?'mineOwn':'mineRow'}" ${own?'':`style="background:${tints[Math.abs(Number(r.id)||0)%tints.length]}"`} onclick="${own?'enterOwnRoom()':`enterRoom(${r.id})`}"><div class="mineCoverWrap"><div class="mineCover" ${cv?`style="background-image:url(${cv})"`:''}>${cv?'':'🎙️'}</div></div><div class="mineInfo"><div class="mineName">${svipName(r.name||'SH Room',r.owner_id)}${extra.roomPass[r.id]?' 🔒':''}</div><div class="mineMeta"><span class="bdFlag"></span>${own?`<span class="mineOwnerAv" ${oav?`style="background-image:url(${oav})"`:''}>${oav?'':esc(String(oname)[0].toUpperCase())}</span>`:''}<span class="mineCount">${mineBars()}${cnt}</span>${typeof roomLvBadgeHtml==='function'?roomLvBadgeHtml(r.id):''}</div><div class="mineAnn">${esc(r.announcement||"Welcome to my room, let's chat together!")}</div></div></div>`}
 
+
+/* Board319 Mine room lists: heart favourite + recent, per-user + server sync */
+let roomListSyncAt=0,roomListSyncBusy=false,roomListRoomsBusy=false;
+function ensureRoomLists(){extra.favRoomsByUser=extra.favRoomsByUser&&typeof extra.favRoomsByUser==='object'&&!Array.isArray(extra.favRoomsByUser)?extra.favRoomsByUser:{};
+extra.recentRoomsByUser=extra.recentRoomsByUser&&typeof extra.recentRoomsByUser==='object'&&!Array.isArray(extra.recentRoomsByUser)?extra.recentRoomsByUser:{};
+extra.roomListPending=Array.isArray(extra.roomListPending)?extra.roomListPending:[];
+if(me){const k=String(me.id);
+extra.favRoomsByUser[k]=Array.isArray(extra.favRoomsByUser[k])?extra.favRoomsByUser[k]:[];
+extra.recentRoomsByUser[k]=Array.isArray(extra.recentRoomsByUser[k])?extra.recentRoomsByUser[k]:[];
+}}
+function rlFavEntries(){ensureRoomLists();return me?extra.favRoomsByUser[String(me.id)]:[]}
+function rlRecentEntries(){ensureRoomLists();return me?extra.recentRoomsByUser[String(me.id)]:[]}
+function myFavRoomIds(){return rlFavEntries().filter(x=>x&&x.on).sort((a,b)=>Number(b.at||0)-Number(a.at||0)).map(x=>x.id)}
+function myRecentRoomIds(){return rlRecentEntries().slice().sort((a,b)=>Number(b.at||0)-Number(a.at||0)).map(x=>x.id)}
+function isFavRoom(id){return rlFavEntries().some(x=>x&&x.on&&String(x.id)===String(id))}
+function updateRoomHeart(){const btn=document.getElementById('rtHeartBtn');if(!btn)return;
+const show=!!(room&&me&&String(room.owner_id)!==String(me.id));btn.style.display=show?'':'none';
+const on=show&&isFavRoom(room.id);btn.classList.toggle('on',!!on);btn.textContent=on?'❤️':'🤍';
+btn.title=on?'Remove from Followed Rooms':'Follow this room';btn.setAttribute('aria-label',btn.title)}
+function applyRoomListEvent(ev){if(!me||!ev||String(ev.uid)!==String(me.id)||!ev.roomId)return false;ensureRoomLists();
+const arr=ev.kind==='fav'?extra.favRoomsByUser[String(me.id)]:extra.recentRoomsByUser[String(me.id)];
+const idx=arr.findIndex(x=>String(x.id)===String(ev.roomId));
+if(idx>=0&&Number(arr[idx].at||0)>Number(ev.at||0))return false;
+const entry={id:Number(ev.roomId),at:Number(ev.at||Date.now()),on:ev.kind==='fav'?!!ev.on:true,owner_id:ev.owner_id,name:ev.name||'',announcement:ev.announcement||''};
+if(idx>=0)arr[idx]=entry;else arr.push(entry);
+arr.sort((a,b)=>Number(b.at||0)-Number(a.at||0));
+if(ev.kind==='fav')extra.favRoomsByUser[String(me.id)]=arr.slice(0,100);else extra.recentRoomsByUser[String(me.id)]=arr.slice(0,30);
+return true}
+async function publishRoomListEvent(ev){if(!db||!me)return false;
+try{const r=await db.from('messages').insert({room_id:Number(ev.roomId),profile_id:me.id,name:'__SH_ROOMLIST__',text:JSON.stringify(ev)});return !r.error}catch(e){return false}}
+function queueRoomListEvent(ev){if(!me)return;ensureRoomLists();ev.uid=me.id;
+extra.roomListPending=extra.roomListPending.filter(x=>!(String(x.uid)===String(me.id)&&x.kind===ev.kind&&String(x.roomId)===String(ev.roomId)));
+extra.roomListPending.push(ev);saveExtra();
+publishRoomListEvent(ev).then(ok=>{if(ok){extra.roomListPending=extra.roomListPending.filter(x=>x!==ev);saveExtra()}}).catch(()=>{})}
+async function syncRoomLists(force){if(!db||!me||roomListSyncBusy)return false;
+if(!force&&Date.now()-roomListSyncAt<60000)return false;roomListSyncBusy=true;roomListSyncAt=Date.now();let changed=false;
+try{const q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_ROOMLIST__').eq('profile_id',me.id).order('id',{ascending:false}).limit(200);
+(q.data||[]).slice().reverse().forEach(m=>{try{const ev=JSON.parse(m.text);if(String(ev.uid)===String(m.profile_id)&&applyRoomListEvent(ev))changed=true}catch(e){}});
+ensureRoomLists();const pend=extra.roomListPending.filter(x=>String(x.uid)===String(me.id));
+for(const ev of pend){applyRoomListEvent(ev);if(await publishRoomListEvent(ev))extra.roomListPending=extra.roomListPending.filter(x=>x!==ev)}
+saveExtra();updateRoomHeart();
+if(changed&&document.getElementById('mineList')&&(homeListKind==='recent'||homeListKind==='followedRooms'))homeList(homeListKind);
+}catch(e){}finally{roomListSyncBusy=false}
+return changed}
+function toggleFavRoom(){if(!room||!me)return;
+if(String(room.owner_id)===String(me.id))return toast('This is your own room');
+const on=!isFavRoom(room.id);
+const ev={kind:'fav',roomId:room.id,on:on,at:Date.now(),owner_id:room.owner_id,name:room.name,announcement:room.announcement||''};
+applyRoomListEvent(Object.assign({uid:me.id},ev));queueRoomListEvent(ev);updateRoomHeart();
+toast(on?'❤️ Added to Followed Rooms':'Removed from Followed Rooms')}
+function recordRecentRoom(r){if(!r||!me||String(r.owner_id)===String(me.id))return;
+const before=myRecentRoomIds();const wasFirst=before.length&&String(before[0])===String(r.id);
+const old=rlRecentEntries().find(x=>String(x.id)===String(r.id));
+const ev={kind:'recent',roomId:r.id,on:true,at:Date.now(),owner_id:r.owner_id,name:r.name,announcement:r.announcement||''};
+applyRoomListEvent(Object.assign({uid:me.id},ev));
+if(!wasFirst||!old||Date.now()-Number(old.at||0)>600000)queueRoomListEvent(ev);else saveExtra()}
+async function ensureRoomListRooms(ids,kind){if(!db||roomListRoomsBusy||!ids||!ids.length)return;
+const missing=ids.filter(id=>!allRooms.some(r=>String(r.id)===String(id))).slice(0,60);if(!missing.length)return;
+roomListRoomsBusy=true;
+try{const rr=await db.from('rooms').select('id,owner_id,name,announcement,cover').in('id',missing);
+let added=false;(rr.data||[]).forEach(r=>{if(!allRooms.some(x=>String(x.id)===String(r.id))){allRooms.push(r);added=true}});
+if(added&&homeListKind===kind&&document.getElementById('mineList'))homeList(kind);
+}catch(e){}finally{roomListRoomsBusy=false}}
+
 let followLiveCache={},followLiveRooms={},followLiveAt=0,followLiveBusy=false,homeListKind='recent';
 async function refreshFollowLive(ids){if(followLiveBusy||!ids.length)return;followLiveBusy=true;
 try{const next={},rooms={};
-if(db){const since=new Date(Date.now()-30000).toISOString();
+if(db){const since=new Date(Date.now()-120000).toISOString();
 const sr=await db.from('seats').select('room_id,profile_id,updated_at').in('profile_id',ids.slice(0,100)).gte('updated_at',since).order('updated_at',{ascending:false}).limit(200);
 (sr.data||[]).forEach(x=>{if(next[x.profile_id]==null)next[x.profile_id]=x.room_id});
 const rids=[...new Set(Object.values(next))];
 if(rids.length){const rr=await db.from('rooms').select('id,owner_id,name,announcement,cover').in('id',rids.slice(0,60));(rr.data||[]).forEach(r=>{rooms[r.id]=r;if(!allRooms.some(x=>String(x.id)===String(r.id)))allRooms.push(r)})}
 }else if(room){seats.forEach(x=>{if(ids.map(String).includes(String(x.profile_id)))next[x.profile_id]=room.id});rooms[room.id]=room}
-followLiveCache=next;followLiveRooms=rooms;followLiveAt=Date.now();
+if(room){(seats||[]).forEach(x=>{if(ids.map(String).includes(String(x.profile_id))){next[x.profile_id]=room.id;rooms[room.id]=room}})}followLiveCache=next;followLiveRooms=rooms;followLiveAt=Date.now();
 }catch(e){}
 followLiveBusy=false;
 if(homeListKind==='followedUsers'&&document.getElementById('mineList'))homeList('followedUsers')}
 function homeList(kind,btn){homeListKind=kind;if(btn){btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on'));btn.classList.add('on')}
 const el=document.getElementById('mineList');if(!el)return;
-if(kind==='followedUsers'){ensureFollowExtra();const ids=extra.followingIds.slice();const tints=['#fff7e8','#f3eaff','#ffffff','#e8fff6','#ffeef5','#eaf4ff'];
+if(kind==='followedUsers'){ensureFollowExtra();const ids=extra.followingIds.filter(id=>!me||String(id)!==String(me.id));const tints=['#fff7e8','#f3eaff','#ffffff','#e8fff6','#ffeef5','#eaf4ff'];
 const row=(id,i)=>{const n=(profiles[id]&&profiles[id].name)||extra.followNames[id]||('ID '+(100000+Number(id)));const av=avatarOf(id,profiles[id]);const rid=followLiveCache[id];const rm=rid?followLiveRooms[rid]:null;const live=rid!=null;
 return `<div class="mineRow ${live?'liveFollowRow':'followOffline'}" style="background:${tints[i%tints.length]}" onclick="${live?`enterRoom(${rid})`:`openUserProfile(${id})`}"><div class="mineCoverWrap followCoverWrap"><div class="mineCover" ${av?`style="background-image:url(${av})"`:''}>${av?'':esc(String(n)[0].toUpperCase())}</div>${live?'<span class="onMicBadge">On mic</span>':''}</div><div class="mineInfo"><div class="mineName">${svipName(n,id)}</div><div class="mineMeta"><span class="bdFlag"></span>${live?'<span class="followRoom">● LIVE</span>':''}</div><div class="mineAnn">${live?esc((rm&&rm.name)||'Live Room')+' · Room ID: '+(rm?roomDisplayId(rm):(100000+Number(rid))):'ID: '+(100000+Number(id))+' · Not live now'}</div></div><div class="mineUserBtns">${live?`<button onclick="event.stopPropagation();enterRoom(${rid})">Enter Room</button>`:''}<button onclick="event.stopPropagation();openUserProfile(${id})">Profile</button><button class="alt" onclick="event.stopPropagation();privateChat('${esc(n)} (ID ${100000+Number(id)})')">Chat</button></div></div>`};
 if(!ids.length){el.innerHTML='<div class="mineEmpty">No followed users yet. Follow someone from their profile.</div>';return}
 const liveIds=ids.filter(id=>followLiveCache[id]!=null),offIds=ids.filter(id=>followLiveCache[id]==null);
 el.innerHTML=(liveIds.length?'<div class="followHead">On Live Follows</div>'+liveIds.map(row).join(''):'<div class="followHead">On Live Follows</div><div class="mineEmpty">No followed user is live now.</div>')
 +(offIds.length?'<div class="followHead">Followed Users</div>'+offIds.map((id,i)=>row(id,i+liveIds.length)).join(''):'');
-if(Date.now()-followLiveAt>15000)refreshFollowLive(ids);
+if(Date.now()-followLiveAt>5000)refreshFollowLive(ids);if(typeof syncFollows==='function')syncFollows(false);
 fetchProfiles(ids).then(ch=>{if(ch&&homeListKind==='followedUsers')homeList('followedUsers')});
 return}
-const list=kind==='recent'?allRooms.filter(r=>!ownRoom||String(r.id)!==String(ownRoom.id)).slice(0,30):allRooms.filter(r=>extra.following.includes('room:'+r.id));
-el.innerHTML=list.length?list.map(r=>mineRoomRow(r,false)).join(''):'<div class="mineEmpty">Nothing here yet.</div>'}
+const _rlIds=kind==='recent'?myRecentRoomIds():myFavRoomIds();
+const _rlEntries=kind==='recent'?rlRecentEntries():rlFavEntries().filter(x=>x.on);
+const list=_rlIds.map(id=>allRooms.find(r=>String(r.id)===String(id))||(()=>{const e=_rlEntries.find(x=>String(x.id)===String(id));return e&&e.name?{id:e.id,owner_id:e.owner_id,name:e.name,announcement:e.announcement||''}:null})()).filter(Boolean).filter(r=>!ownRoom||String(r.id)!==String(ownRoom.id));
+el.innerHTML=list.length?list.map(r=>mineRoomRow(r,false)).join(''):(kind==='recent'?'<div class="mineEmpty">No recent rooms yet. Rooms you visit will show here.</div>':'<div class="mineEmpty">No followed rooms yet. Tap the 🤍 heart at the top inside a room.</div>');
+if(typeof syncRoomLists==='function')syncRoomLists(false);
+if(typeof ensureRoomListRooms==='function')ensureRoomListRooms(_rlIds,kind)}
 function roomRow(r){return mineRoomRow(r,false)}
 function showPage(p){if(typeof closeGameModal==='function')closeGameModal();['home','message','me'].forEach(x=>{document.getElementById('page-'+x).style.display=x===p?'block':'none';document.getElementById('nav-'+x).classList.toggle('on',x===p);document.body.classList.toggle('page-'+x,x===p)});const homeHeader=document.getElementById('homeHeader');if(homeHeader)homeHeader.style.display=p==='home'?'':'none';window.scrollTo(0,0);if(p==='home'&&me&&!room&&typeof loadRooms==='function'){loadRooms()}if(p==='message'){if(typeof closeInboxThread==='function')closeInboxThread(true);renderMsgMenu()}if(p==='me'){renderMe();syncFollows(false);syncVisits(false)}}
 function setHomeTab(t){const hm=document.getElementById('headMine'),hp=document.getElementById('headPopular');if(hm)hm.classList.toggle('on',t==='mine');if(hp)hp.classList.toggle('on',t==='popular');
@@ -4897,7 +4976,7 @@ if(db){const rq=await db.from('rooms').select('id,owner_id,name,announcement,cov
 if(rq.error)return toast(rq.error.message||'Room not found');data=rq.data}
 if(!data)return toast('Room not found');
 seats=[];mySeat=null;lastSeatSig='';
-room=data;const _isOwnRoom=String(data.owner_id)===String(me.id);muted=false;if(!_isOwnRoom)recordVisit(data.owner_id,data.id);chatGen++;lastMsg=chatClearedThrough(data.id);initChatBaseline(data.id);lastSignal=0;const roomMic=startMic();subscribeVoiceRealtime();if(typeof ensureRelayChannel==='function')ensureRelayChannel();loadTurnCredentials();updateVoiceButtons();
+room=data;if(typeof recordRecentRoom==='function')recordRecentRoom(data);if(typeof updateRoomHeart==='function')updateRoomHeart();const _isOwnRoom=String(data.owner_id)===String(me.id);muted=false;if(!_isOwnRoom)recordVisit(data.owner_id,data.id);chatGen++;lastMsg=chatClearedThrough(data.id);initChatBaseline(data.id);lastSignal=0;const roomMic=startMic();subscribeVoiceRealtime();if(typeof ensureRelayChannel==='function')ensureRelayChannel();loadTurnCredentials();updateVoiceButtons();
 const sigPromise=(async()=>{try{if(db){const q=await db.from('voice_signals').select('id').eq('room_id',room.id).eq('receiver_id',me.id).order('id',{ascending:false}).limit(1);if(q.data&&q.data[0])lastSignal=q.data[0].id}}catch(e){}})();
 roomMinimized=false;updateRoomFloat();document.getElementById('roomView').style.display='block';
 document.getElementById('roomName').textContent=room.name;
@@ -4920,7 +4999,7 @@ syncPeers();updateRoomPeopleMeta();
 }
 function copyRoomId(){copyText(String(roomDisplayId(room)))}
 function editAnnouncement(){if(isOwner())roomSettings()}
-function applyRoomTheme(){const _rsb=document.getElementById('rtSettingsBtn');if(_rsb)_rsb.style.display=isOwner()?'':'none';const cv=roomCoverOf(room);const th=document.getElementById('roomCoverThumb');if(th){th.style.backgroundImage=cv?`url(${cv})`:'';th.textContent=cv?'':'🎙️'}const b=document.getElementById('roomCoverBanner');if(b){b.style.display=cv?'block':'none';if(cv)b.style.backgroundImage=`url(${cv})`}
+function applyRoomTheme(){if(typeof updateRoomHeart==='function')updateRoomHeart();const _rsb=document.getElementById('rtSettingsBtn');if(_rsb)_rsb.style.display=isOwner()?'':'none';const cv=roomCoverOf(room);const th=document.getElementById('roomCoverThumb');if(th){th.style.backgroundImage=cv?`url(${cv})`:'';th.textContent=cv?'':'🎙️'}const b=document.getElementById('roomCoverBanner');if(b){b.style.display=cv?'block':'none';if(cv)b.style.backgroundImage=`url(${cv})`}
 const raw=String((extra.roomTheme&&room&&extra.roomTheme[room.id])||'aurora');
 const map={'SH-Group Aurora':'shgroup','Water Ripple':'ripple','Blaze VIP Lounge':'blaze','Premium VIP Gold':'vipgold','Aurora Theme':'aurora','Castle Theme':'castle','Garden Theme':'garden','Royal Palace Theme':'palace','Ocean Theme':'ocean','Sunset Theme':'sunset','Snow Theme':'snow','Neon Theme':'neon','Premium VIP Gold':'vipgold','Golden Romance':'golden','Blue Romance':'blue','Pink Romance':'pink'};
 const t=map[raw]||raw.toLowerCase();
@@ -10190,7 +10269,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-lv127-red-318';
+const SH_BUILD='2026-12-21-mine-room-lists-checkout-320';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
