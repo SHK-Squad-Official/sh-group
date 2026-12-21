@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net;style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https:;media-src 'self' data: blob: https:;connect-src 'self' https: wss:;font-src 'self' data:;object-src 'none';base-uri 'self';form-action 'self' https:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>SH-Group Voice Chat Rooms – Free Voice Party Chat App | Devoloper By Shakib</title>
 <meta name="description" content="SH-Group Voice Chat Rooms — free live voice party chat app. Create your own room, voice chat with friends, send gifts, play games and build a family. Install the Android app. Devoloper By Shakib.">
 <meta name="keywords" content="SH-Group, SH Group, SH-Group Voice Chat Rooms, voice chat rooms, voice party chat, live voice chat app, party room chat, Bangla voice chat, ভয়েস চ্যাট, ভয়েস পার্টি রুম, Shakib, Devoloper By Shakib">
@@ -3417,6 +3419,24 @@ html.sh-lite .svipname.svipredbluerun,html.sh-slow .svipname.svipredbluerun,html
 #roomView .roomtop .topbtns button{background:linear-gradient(145deg,rgba(165,243,252,.38),rgba(0,170,255,.18) 55%,rgba(0,110,255,.14))!important;border:1px solid rgba(207,250,254,.75)!important;backdrop-filter:blur(10px) saturate(190%)!important;-webkit-backdrop-filter:blur(10px) saturate(190%)!important}
 #roomMeta .waterpeople{color:#67e8f9!important;font-weight:800;text-shadow:0 0 8px rgba(34,211,238,.9),0 1px 3px rgba(0,40,70,.8)}
 html.sh-lite #roomView .roomidbox,html.sh-lite #roomView .trophybtn,html.sh-lite #roomView .roomtop .topbtns button{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+</style><style id="sh301">/* Board301 Crazy Fruit single-layer icons + Board302 one ID */
+.cfTile.f0{background:linear-gradient(160deg,#ffb74d,#ef6c00)}
+.cfTile.f1{background:linear-gradient(160deg,#ffee58,#f9a825)}
+.cfTile.f2{background:linear-gradient(160deg,#9575cd,#4527a0)}
+.cfTile.f3{background:linear-gradient(160deg,#ef5350,#8e0000)}
+.cfTile.f4{background:linear-gradient(160deg,#ff5f7e,#b71c3f)}
+.cfTile.f5{background:linear-gradient(160deg,#ffb300,#e65100)}
+.cfTile.f6{background:linear-gradient(160deg,#e53935 55%,#1b7a43)}
+.cfTile.f7{background:linear-gradient(160deg,#e53935,#7f0000)}
+.cfTile{overflow:visible}
+.cfTile .cfFruit{width:76%;aspect-ratio:1;display:grid;place-items:center;overflow:visible}
+.cfTile .cfFruit .foodImg{width:100%;height:100%;object-fit:contain;border-radius:0;background:none;box-shadow:none}
+.cfTile .cfFruit .cfMelon{width:122%;height:auto;max-width:none}
+.cfTile .betLabel{top:4px;right:4px;left:auto;transform:none;z-index:8;background:linear-gradient(90deg,#00c853,#00bfa5);color:#fff;border:1.5px solid #fff;border-radius:99px;box-shadow:0 3px 8px #0009;white-space:nowrap}
+.cfResult .cfResultIcons .cfMelon{width:36px;height:auto}
+.bigFood .cfMelon{width:132px;height:auto}
+.youWin.hasTops .bigFood .cfMelon{width:82px}
+@media(max-height:700px){.cfTile .cfFruit{width:72%}.cfTile .betLabel{font-size:10.5px;padding:1px 6px}}
 </style></head><body class="login-mode page-home">
 <noscript><div style="max-width:560px;margin:40px auto;padding:20px;font-family:system-ui,sans-serif;text-align:center"><h1>SH-Group Voice Chat Rooms</h1><p>Free live voice party chat app — create your own room, voice chat with friends, send gifts, play games and build a family.</p><p>Please turn on JavaScript to run the app. Devoloper By Shakib.</p></div></noscript>
 
@@ -3672,9 +3692,9 @@ function coinPendingDelta(){const b=coinBase();return b==null?0:Math.floor(Numbe
    server balance with its old absolute value; only the explicit change made
    in this session (bet/win/gift/claim) is applied on top of fresh server coins. */
 async function syncCoins(){if(!db||!me)return;const run=async()=>{try{const b=coinBase();if(b==null){const q0=await db.from('profiles').select('coins').eq('id',me.id).maybeSingle();if(q0.data){me.coins=Math.floor(Number(q0.data.coins)||0);setCoinBase(me.coins);saveMe()}return}
-const delta=Math.floor(Number(me.coins)||0)-b;if(!delta)return;
+const delta=Math.max(-50000000000,Math.min(50000000000,Math.floor(Number(me.coins)||0)-b));if(!delta)return;
 const q=await db.from('profiles').select('coins').eq('id',me.id).maybeSingle();if(!q.data)return;
-const server=Math.floor(Number(q.data.coins)||0);const next=Math.max(0,server+delta);
+const server=Math.max(0,Math.min(900000000000000,Math.floor(Number(q.data.coins)||0)));const next=Math.max(0,Math.min(900000000000000,server+delta));
 const up=await db.from('profiles').update({coins:next}).eq('id',me.id);if(up.error)return;
 setCoinBase(next);me.coins=next+((Math.floor(Number(me.coins)||0)-b)-delta);saveMe()}catch(e){}};
 _coinSyncQ=_coinSyncQ.then(run,run);return _coinSyncQ}
@@ -4142,7 +4162,7 @@ function profilePopupHtml(u,opts){opts=opts||{};const pid=Number(u.id),isMe=!!op
   ${roomBtn}
   <div class="profHead"><div class="profAvatarWrap">${avatarHtml(u.name,avatarOf(pid,u),86)}<span class="liveEmojiSlot" data-live-emoji="${pid}">${liveEmojiHtml(pid)}</span></div>
    <div class="profName">${svipName(u.name,pid)}${gender?`<span class="profGender ${gender==='female'?'f':''}">${gender==='female'?'♀':'♂'}</span>`:''}</div>
-   <div class="profId">Id: <span class="idcopy" title="Select and press Ctrl+C, or tap the copy icon" onclick="copyText('${100000+pid}')">${100000+pid}</span><span class="copyic" title="Copy ID" onclick="copyText('${100000+pid}')">⧉</span>${rm?` · Room Id: <span class="idcopy" onclick="copyText('${roomDisplayId(rm)}')">${roomDisplayId(rm)}</span>`:''}</div>
+   <div class="profId">Id: <span class="idcopy" title="Select and press Ctrl+C, or tap the copy icon" onclick="copyText('${100000+pid}')">${100000+pid}</span><span class="copyic" title="Copy ID" onclick="copyText('${100000+pid}')">⧉</span></div>
    <div class="profLvRow"><span class="profLv">⬡ Lv.${level} · ⭐ ${fmt(xp)} XP</span><span class="profLvDot"></span>${svipBadge(pid)}${liveRoom?'<span class="badge">● LIVE</span>':''}</div>
    <div class="profMedals">${medals}</div>
    <div class="profStats">
@@ -4671,10 +4691,10 @@ function renderSearchResults(){const box=document.getElementById('searchResults'
 if(!q){box.innerHTML='';return}
 const rooms=searchLastRooms||[],users=searchLastUsers||[],liveCounts=searchLastLive||{},userRoom=searchLastUserRoom||{};
 if(searchTab==='room'){
-if(!rooms.length){box.innerHTML='<div class="searchEmptyPage">🎙️<br><br>Room not found<br><span style="font-size:13px">Check the Room ID (100001…)</span></div>';return}
+if(!rooms.length){box.innerHTML='<div class="searchEmptyPage">🎙️<br><br>Room not found<br><span style="font-size:13px">Check the ID (100001…)</span></div>';return}
 box.innerHTML=rooms.map(r=>{const c=liveCounts[r.id]||0;const own=me&&String(r.owner_id)===String(me.id);const open=c>0||own;const cv=roomCoverOf(r);const host=users.find(u=>String(u.id)===String(r.owner_id));
-return `<div class="searchRow"><div class="searchRoomThumb" ${cv?`style="background-image:url(${cv})"`:''}>${cv?'':'🎙️'}${open?'<span class="searchLiveDot">LIVE</span>':''}</div><div class="searchRowMain"><b>🇧🇩 ${esc(r.name)}${own?' <span class="badge">★ My Room</span>':''}</b><div class="searchRowSub">Room ID: ${roomDisplayId(r)} · Host: ${svipName(host?host.name:(roomHosts[r.owner_id]||'SH User'),r.owner_id)}</div><div class="searchRowSub">${open?'● LIVE · 👤 '+c+' people here':'Room is not open now'}</div></div>${open?`<button class="searchEnterBtn" onclick="event.stopPropagation();enterRoom(${r.id})">Enter</button>`:'<button class="searchEnterBtn" disabled>Closed</button>'}</div>`}).join('');return}
-if(!users.length){box.innerHTML='<div class="searchEmptyPage">👤<br><br>User not found<br><span style="font-size:13px">Check the User ID (100001…)</span></div>';return}
+return `<div class="searchRow"><div class="searchRoomThumb" ${cv?`style="background-image:url(${cv})"`:''}>${cv?'':'🎙️'}${open?'<span class="searchLiveDot">LIVE</span>':''}</div><div class="searchRowMain"><b>🇧🇩 ${esc(r.name)}${own?' <span class="badge">★ My Room</span>':''}</b><div class="searchRowSub">ID: ${roomDisplayId(r)} · Host: ${svipName(host?host.name:(roomHosts[r.owner_id]||'SH User'),r.owner_id)}</div><div class="searchRowSub">${open?'● LIVE · 👤 '+c+' people here':'Room is not open now'}</div></div>${open?`<button class="searchEnterBtn" onclick="event.stopPropagation();enterRoom(${r.id})">Enter</button>`:'<button class="searchEnterBtn" disabled>Closed</button>'}</div>`}).join('');return}
+if(!users.length){box.innerHTML='<div class="searchEmptyPage">👤<br><br>User not found<br><span style="font-size:13px">Check the ID (100001…)</span></div>';return}
 box.innerHTML=users.map(u=>{const rid=userRoom[u.id];const isMe=me&&String(u.id)===String(me.id);
 return `<div class="searchRow" onclick="openUserProfile(${u.id})">${avatarHtml(u.name,avatarOf(u.id,u),56)}<div class="searchRowMain"><b>${svipName(u.name,u.id)} ${svipBadge(u.id)}${isMe?' <span class="badge">★ You</span>':''}</b><div class="searchRowSub">${u.bio?esc(u.bio):'Adding Information can gain more followers'}</div><div class="searchRowSub">ID: ${100000+Number(u.id)}${rid?' · ● LIVE in room':''}</div></div>${isMe?'<button class="searchEnterBtn" onclick="event.stopPropagation();clearSearch();showPage(\'me\')">Me</button>':`<span onclick="event.stopPropagation()">${followBtnHtml(u.id,u.name)}</span>`}</div>`}).join('')}
 function shortAvatar(id,i,cls,label){const nm=(me&&String(id)===String(me.id))?me.name:(roomHosts[id]||(profiles[id]&&profiles[id].name)||'SH');const av=avatarOf(id,profiles[id]);const cols=['linear-gradient(150deg,#ff8a65,#e91e63)','linear-gradient(150deg,#4fc3f7,#2979ff)','linear-gradient(150deg,#ba68c8,#7b2ff7)','linear-gradient(150deg,#81c784,#00a67e)','linear-gradient(150deg,#ffb74d,#ff5722)'];
@@ -6085,7 +6105,7 @@ function toggleGreedySound(){extra.greedySound=extra.greedySound===false?true:fa
 const b=document.getElementById('greedySoundBtn');if(b)b.textContent=extra.greedySound===false?'🔇':'🔊';
 if(extra.greedySound!==false)drawTick('greedy',12,24,false)}
 
-function recordGamePlay(amount,game,betId){amount=Math.floor(Number(amount)||0);
+function recordGamePlay(amount,game,betId){amount=Math.min(100000000,Math.floor(Number(amount)||0));
 if(!me||amount<=0||game==='Ludo')return false;  
 try{if(typeof famRecordGamePlay==='function')famRecordGamePlay(amount,game,betId)}catch(e){}
 try{if(typeof rankRecordPlay==='function')rankRecordPlay(amount,game)}catch(e){}
@@ -6858,7 +6878,7 @@ setTimeout(()=>{if(typeof isGameOpen==='function'&&isGameOpen())return;
 if(wasGame&&room){if(typeof renderSeats==='function')renderSeats();if(typeof loadChat==='function')loadChat(true);if(typeof pollRoomGiftsFast==='function')pollRoomGiftsFast()}
 if(typeof showNextGrant==='function')showNextGrant();if(typeof flushFxBroadcasts==='function')flushFxBroadcasts();
 if(pendingKickAfterGame)applyPendingKickAfterGame()},350)}}
-async function spend(amount){if(me.coins<amount){
+async function spend(amount){amount=Math.floor(Number(amount)||0);if(!me||amount<=0||amount>50000000000)return false;me.coins=Math.max(0,Math.min(900000000000000,Math.floor(Number(me.coins)||0)));if(me.coins<amount){
 if(typeof isGameOpen==='function'&&isGameOpen()){gameNotice('🪙 Not enough coins — tap X, go back to the room and recharge from Wallet');return false}
 toast('Not enough coins. Please recharge from Wallet.');if(typeof openWallet==='function')openWallet('coins');return false}
 me.coins-=amount;saveMe();syncCoins();toast('−🪙 '+fmt(amount));return true}
@@ -6868,7 +6888,7 @@ if(!extra.gameWinDay||extra.gameWinDay.date!==today){extra.gameWinDay={date:toda
 extra.gameWinDay.by=extra.gameWinDay.by||{};return extra.gameWinDay}
 function gameTodayWin(key){const g=ensureGameWinDay();return key?(Number(g.by[key])||0):Object.values(g.by).reduce((a,v)=>a+(Number(v)||0),0)}
 
-async function earn(amount,gameKey){me.coins+=amount;
+async function earn(amount,gameKey){amount=Math.floor(Number(amount)||0);if(!me||amount<=0||amount>50000000000)return;me.coins=Math.min(900000000000000,Math.max(0,Math.floor(Number(me.coins)||0))+amount);
 if(gameKey&&amount>0&&typeof publishGameWinBroadcast==='function')publishGameWinBroadcast(amount,gameKey);
 if(gameKey&&amount>0){const g=ensureGameWinDay();g.by[gameKey]=(Number(g.by[gameKey])||0)+amount;extra.todayWin=gameTodayWin()}
 saveMe();saveExtra();syncCoins();toast('+🪙 '+fmt(amount))}
@@ -6944,8 +6964,8 @@ extra.diamonds=Number(w.balance)||0;return w}
 function myDiamonds(){return Number(myDiamondWallet().balance)||0}
 function saveDiamondWallet(){const w=myDiamondWallet();extra.diamonds=Number(w.balance)||0;
 extra.giftReceived=w.received;saveExtra()}
-function giftTotalOf(gv){return Number(gv.total)||(Number(gv.price)||0)*(Number(gv.qty)||1)}
-function recordGiftEvent(gv,m){if(!gv||!me)return false;
+function giftTotalOf(gv){if(!gv)return 0;const qty=Math.max(1,Math.min(77,Math.floor(Number(gv.qty)||1))),price=Math.max(0,Math.min(20000000,Number(gv.price)||0));const calc=price*qty;const total=calc>0?calc:Math.max(0,Number(gv.total)||0);return Math.min(2000000000,Math.floor(total))}
+function recordGiftEvent(gv,m){if(!gv||!me)return false;if(m&&m.profile_id!=null&&gv.senderId!=null&&String(gv.senderId)!==String(m.profile_id))return false;
 const total=giftTotalOf(gv);if(!total)return false;
 if(typeof maybeGiftBroadcast==='function')maybeGiftBroadcast(gv,m);
 if(typeof magicOnGift==='function')magicOnGift(gv,m);
@@ -7001,7 +7021,7 @@ try{if(!_gwCursor)_gwCursor=shCursor('giftw');const _gwAsc=!!_gwCursor;let _q=db
 (_gwAsc?(q.data||[]):(q.data||[]).slice().reverse()).forEach(m=>{try{const gv=JSON.parse(m.text);
 if(m.name==='__SH_GIFT__')recordGiftEvent(gv,m);
 else if(m.name==='__SH_GAMEWIN__'){if(typeof applyGameWinBroadcast==='function')applyGameWinBroadcast(gv,m)}
-else if(gv&&String(gv.userId)===String(me.id)&&gv.eventId){const w=myDiamondWallet();
+else if(gv&&String(gv.userId)===String(me.id)&&gv.eventId&&String(m.profile_id)===String(me.id)&&(Number(gv.amount)||0)<=0&&(Number(gv.amount)||0)>=-2000000000){const w=myDiamondWallet();
 if(!w.seen.includes(gv.eventId)){w.seen.push(gv.eventId);
 w.balance=Math.max(0,(Number(w.balance)||0)+(Number(gv.amount)||0));saveDiamondWallet();
 if(typeof refreshWalletUi==='function')refreshWalletUi()}}}catch(e){}})}catch(e){}
@@ -7059,10 +7079,14 @@ const FRUITS=[['🍊','Orange',5],['🍋','Lemon',5],['🍇','Grapes',5],['🍒'
 const FRUIT_IMG_IDX=[null,1,null,null,2,3,null,0];
 const FRUIT_SVG={
 0:'<svg class="foodImg cfSvg" viewBox="0 0 120 120" role="img" aria-label="Orange"><defs><radialGradient id="cfOrange" cx="35%" cy="28%"><stop offset="0" stop-color="#ffe0b2"/><stop offset=".45" stop-color="#ff9800"/><stop offset="1" stop-color="#e65100"/></radialGradient></defs><path d="M62 24c8-13 24-18 38-13-3 15-16 24-31 22z" fill="#2e9e44"/><path d="M60 28c1-8 5-14 11-18" stroke="#6d4c00" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="60" cy="70" r="43" fill="url(#cfOrange)"/><g fill="#bf360c" opacity=".28"><circle cx="42" cy="62" r="2.4"/><circle cx="58" cy="82" r="2.4"/><circle cx="76" cy="58" r="2.4"/><circle cx="68" cy="94" r="2.2"/><circle cx="36" cy="84" r="2.2"/></g><ellipse cx="43" cy="48" rx="13" ry="8" fill="#fff" opacity=".45" transform="rotate(-28 43 48)"/></svg>',
+1:'<svg class="foodImg cfSvg" viewBox="0 0 120 120" role="img" aria-label="Lemon"><defs><radialGradient id="cfLemon" cx="34%" cy="28%"><stop offset="0" stop-color="#fffde7"/><stop offset=".42" stop-color="#ffee58"/><stop offset="1" stop-color="#f9a825"/></radialGradient></defs><path d="M74 26c10-13 27-17 40-10-4 15-18 23-34 20z" fill="#43a047"/><path d="M70 30c2-8 7-14 14-18" stroke="#6d4c00" stroke-width="5" fill="none" stroke-linecap="round"/><g transform="rotate(-24 58 70)"><ellipse cx="58" cy="70" rx="46" ry="36" fill="url(#cfLemon)" stroke="#e65100" stroke-width="2.5"/><circle cx="14" cy="70" r="7" fill="#fdd835"/><circle cx="102" cy="70" r="7" fill="#fdd835"/></g><g fill="#f9a825" opacity=".35"><circle cx="42" cy="76" r="2.3"/><circle cx="62" cy="88" r="2.3"/><circle cx="76" cy="66" r="2.3"/><circle cx="52" cy="58" r="2.1"/></g><ellipse cx="40" cy="50" rx="14" ry="8" fill="#fff" opacity=".55" transform="rotate(-28 40 50)"/></svg>',
 2:'<svg class="foodImg cfSvg" viewBox="0 0 120 120" role="img" aria-label="Grapes"><defs><radialGradient id="cfGrape" cx="32%" cy="26%"><stop offset="0" stop-color="#e1bee7"/><stop offset=".45" stop-color="#8e24aa"/><stop offset="1" stop-color="#4a148c"/></radialGradient></defs><path d="M61 25c2-9 8-15 16-18" stroke="#5d4037" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M64 22c13-13 32-12 43-2-8 14-25 19-40 12z" fill="#43a047"/><g fill="url(#cfGrape)" stroke="#38006b" stroke-width="1.5"><circle cx="43" cy="42" r="15"/><circle cx="66" cy="40" r="16"/><circle cx="86" cy="50" r="14"/><circle cx="34" cy="63" r="15"/><circle cx="57" cy="63" r="17"/><circle cx="80" cy="72" r="15"/><circle cx="46" cy="86" r="15"/><circle cx="68" cy="91" r="14"/><circle cx="57" cy="106" r="12"/></g><g fill="#fff" opacity=".5"><ellipse cx="38" cy="36" rx="5" ry="3"/><ellipse cx="61" cy="34" rx="5" ry="3"/><ellipse cx="52" cy="57" rx="5" ry="3"/><ellipse cx="42" cy="80" rx="5" ry="3"/></g></svg>',
 3:'<svg class="foodImg cfSvg" viewBox="0 0 120 120" role="img" aria-label="Cherry"><defs><radialGradient id="cfCherry" cx="32%" cy="26%"><stop offset="0" stop-color="#ffcdd2"/><stop offset=".42" stop-color="#e53935"/><stop offset="1" stop-color="#7f0000"/></radialGradient></defs><path d="M46 62C54 38 70 24 92 16M82 72C84 48 88 31 92 16" stroke="#2e7d32" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M90 18c12-11 27-10 35-2-7 12-22 16-34 10z" fill="#43a047"/><circle cx="42" cy="82" r="31" fill="url(#cfCherry)"/><circle cx="83" cy="88" r="27" fill="url(#cfCherry)"/><ellipse cx="31" cy="69" rx="9" ry="6" fill="#fff" opacity=".55" transform="rotate(-28 31 69)"/><ellipse cx="73" cy="77" rx="8" ry="5" fill="#fff" opacity=".55" transform="rotate(-28 73 77)"/></svg>',
-6:'<svg class="foodImg cfSvg" viewBox="0 0 120 120" role="img" aria-label="Watermelon"><path d="M12 42a52 52 0 0 0 96 0z" fill="#1b7a43"/><path d="M19 42a45 45 0 0 0 82 0z" fill="#e8f5e9"/><path d="M26 42a38 38 0 0 0 68 0z" fill="#ef2b3a"/><g fill="#263238"><ellipse cx="43" cy="58" rx="3" ry="5"/><ellipse cx="60" cy="66" rx="3" ry="5"/><ellipse cx="77" cy="58" rx="3" ry="5"/><ellipse cx="51" cy="76" rx="3" ry="5"/><ellipse cx="69" cy="76" rx="3" ry="5"/></g><path d="M30 35c14-7 46-7 60 0" stroke="#ff8a80" stroke-width="5" fill="none" stroke-linecap="round" opacity=".65"/></svg>'};
-function fruitIcon(i){const j=FRUIT_IMG_IDX[i];if(j!=null)return `<img class="foodImg" src="${FOOD_IMG[j]}" alt="${FRUITS[i][1]}" draggable="false" loading="lazy">`;return FRUIT_SVG[i]||FRUITS[i][0]}
+4:'<svg class="foodImg cfSvg" viewBox="0 0 120 120" role="img" aria-label="Strawberry"><defs><radialGradient id="cfStraw" cx="34%" cy="24%"><stop offset="0" stop-color="#ffcdd2"/><stop offset=".42" stop-color="#e53935"/><stop offset="1" stop-color="#8e0000"/></radialGradient></defs><path d="M60 34c24-8 42 8 40 30-2 25-24 46-40 52C44 110 22 89 20 64c-2-22 16-38 40-30z" fill="url(#cfStraw)"/><path d="M60 36C52 22 38 16 24 20c6 12 18 18 30 16M60 36c0-14 8-25 20-30 2 13-4 25-14 31M60 36c8-13 22-19 36-15-6 12-18 18-30 16" fill="#2e9e44"/><path d="M60 34c1-10 5-18 12-24" stroke="#1b7a43" stroke-width="6" fill="none" stroke-linecap="round"/><g fill="#ffe082"><ellipse cx="42" cy="58" rx="3" ry="4.6"/><ellipse cx="60" cy="54" rx="3" ry="4.6"/><ellipse cx="78" cy="58" rx="3" ry="4.6"/><ellipse cx="36" cy="76" rx="3" ry="4.6"/><ellipse cx="52" cy="76" rx="3" ry="4.6"/><ellipse cx="70" cy="76" rx="3" ry="4.6"/><ellipse cx="84" cy="76" rx="3" ry="4.6"/><ellipse cx="46" cy="94" rx="3" ry="4.6"/><ellipse cx="62" cy="94" rx="3" ry="4.6"/><ellipse cx="60" cy="108" rx="2.6" ry="4"/></g><ellipse cx="40" cy="50" rx="11" ry="6" fill="#fff" opacity=".5" transform="rotate(-28 40 50)"/></svg>',
+5:'<svg class="foodImg cfSvg" viewBox="0 0 120 120" role="img" aria-label="Mango"><defs><radialGradient id="cfMango" cx="32%" cy="24%"><stop offset="0" stop-color="#fff8e1"/><stop offset=".38" stop-color="#ffb300"/><stop offset=".78" stop-color="#fb8c00"/><stop offset="1" stop-color="#e65100"/></radialGradient></defs><path d="M72 28c10-14 28-19 42-12-4 16-19 25-36 22z" fill="#43a047"/><path d="M68 32c2-9 7-16 15-20" stroke="#6d4c00" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M64 26c28 0 46 18 42 44-3 24-20 40-42 44C40 118 18 102 16 76c-2-27 20-50 48-50z" fill="url(#cfMango)"/><ellipse cx="88" cy="52" rx="16" ry="24" fill="#ff7043" opacity=".45" transform="rotate(18 88 52)"/><path d="M84 42c14 10 18 28 10 46" stroke="#ffcc80" stroke-width="7" fill="none" stroke-linecap="round" opacity=".65"/><ellipse cx="42" cy="48" rx="14" ry="8" fill="#fff" opacity=".5" transform="rotate(-28 42 48)"/></svg>',
+6:'<svg class="foodImg cfSvg cfMelon" viewBox="0 0 140 94" role="img" aria-label="Watermelon slice"><path d="M6 14a66 66 0 0 0 128 0z" fill="#146c2e"/><path d="M13 14a59 59 0 0 0 114 0z" fill="#2e9e44"/><path d="M21 14a51 51 0 0 0 98 0z" fill="#f1f8e9"/><path d="M28 14a44 44 0 0 0 84 0z" fill="#ef2b3a"/><path d="M34 20a38 38 0 0 0 72 0z" fill="#ff4757" opacity=".55"/><g fill="#263238"><ellipse cx="48" cy="34" rx="3.2" ry="5.4"/><ellipse cx="70" cy="42" rx="3.2" ry="5.4"/><ellipse cx="92" cy="34" rx="3.2" ry="5.4"/><ellipse cx="58" cy="56" rx="3.2" ry="5.4"/><ellipse cx="82" cy="56" rx="3.2" ry="5.4"/><ellipse cx="70" cy="62" rx="3" ry="5"/></g><path d="M38 12c18-6 46-6 64 0" stroke="#ffcdd2" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/></svg>',
+7:'<svg class="foodImg cfSvg" viewBox="0 0 120 120" role="img" aria-label="Apple"><defs><radialGradient id="cfApple" cx="33%" cy="24%"><stop offset="0" stop-color="#ffcdd2"/><stop offset=".42" stop-color="#e53935"/><stop offset="1" stop-color="#7f0000"/></radialGradient></defs><path d="M62 34c2-12 8-21 18-26" stroke="#5d4037" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M72 24c11-13 29-17 42-9-5 15-20 23-36 19z" fill="#43a047"/><path d="M60 42c-8-9-26-11-37 1C10 57 16 88 32 104c9 9 19 8 28 3 9 5 19 6 28-3 16-16 22-47 9-61-11-12-29-10-37-1z" fill="url(#cfApple)"/><ellipse cx="39" cy="58" rx="10" ry="16" fill="#fff" opacity=".5" transform="rotate(-18 39 58)"/></svg>'};
+function fruitIcon(i){if(FRUIT_SVG[i])return FRUIT_SVG[i];const j=FRUIT_IMG_IDX[i];if(j!=null)return `<img class="foodImg" src="${FOOD_IMG[j]}" alt="${FRUITS[i][1]}" draggable="false" loading="lazy">`;return FRUITS[i][0]}
 
 function pruneGameRecords(list){const cut=Date.now()-7*864e5;return (Array.isArray(list)?list:[]).filter(r=>r&&Number(r.bet)>0&&Number(r.at||0)>=cut).slice(-200)}
 function gameRecordDate(at){const d=new Date(at||Date.now()),p=n=>String(n).padStart(2,'0');return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())}
@@ -7436,8 +7460,8 @@ return Object.values(by).map(u=>Object.assign({},u,{prize:crazyPrizeCalc({bets:u
 .filter(u=>u.prize>0).sort((a,b)=>b.prize-a.prize||b.total-a.total).slice(0,3)}
 function crazyTopListHtml(round,win){const tops=crazyTopBettors(round,win);if(!tops.length)return '';
 return `<div class="greedyResultList">${tops.map((t,i)=>{
-const pp=profiles[t.id];const nm=(pp&&pp.name)||t.name||('ID '+(100000+Number(t.id)));
-return `<div class="gTopRow videoRow r${i+1}"><span class="gCrown c${i+1}">♛</span>${avatarHtml(nm,avatarOf(t.id,pp),34)}<span class="gTopWho"><b>${svipName(nm,t.id)}</b><small>ID: ${100000+Number(t.id)}</small></span><span class="gTopCoin">🪙 ${fmt(t.prize)}</span></div>`}).join('')}</div>`}
+const pp=profiles[t.id];const nm=(pp&&pp.name)||t.name||'SH User';
+return `<div class="gTopRow videoRow r${i+1}"><span class="gCrown c${i+1}">♛</span>${avatarHtml(nm,avatarOf(t.id,pp),34)}<span class="gTopWho"><b>${svipName(nm,t.id)}</b></span><span class="gTopCoin">🪙 ${fmt(t.prize)}</span></div>`}).join('')}</div>`}
 async function publishCrazyBet(ev){if(!db||!me)return;
 try{const rid=(room&&room.id)||(typeof rechargeRoomId==='function'?await rechargeRoomId():null);if(!rid)return;
 await db.from('messages').insert({room_id:rid,profile_id:me.id,name:'__SH_CRAZY_BET__',text:JSON.stringify(ev)})}catch(e){}}
@@ -8504,7 +8528,7 @@ if(!force&&rankTopCache&&Date.now()-rankFetchAt<(shSlow()?180000:90000))return r
 if(!db)return rankTopCache;rankFetching=true;rankFetchAt=Date.now();
 try{await rankFlushPlay();
 const by={},seen=new Set();
-const add=(uid,name,coins)=>{uid=Number(uid);coins=Math.floor(Number(coins)||0);
+const add=(uid,name,coins)=>{uid=Number(uid);coins=Math.min(500000000,Math.floor(Number(coins)||0));
 if(!uid||coins<=0)return;const k=String(uid);
 if(!by[k])by[k]={id:uid,name:name||'',coins:0};
 if(name)by[k].name=name;by[k].coins+=coins};
@@ -9886,7 +9910,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
 evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-21-room-comment-shgroup-theme';
+const SH_BUILD='2026-12-21-crazy-single-layer-one-id';
 /* Permanent quota safeguard: throttled self-cleanup (once/day/phone, background, silent).
    Deletes only transient rows; profiles/rooms/coins/family/follow/invite/admin config never touched. */
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
