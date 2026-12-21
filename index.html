@@ -10932,7 +10932,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-center-image-layout-407';
+const SH_BUILD='2026-12-22-notice-bar-orange-label-410';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -15886,4 +15886,65 @@ autoSeat=async function(reseat){
  return _auto402(false)};
 }catch(e){}})();
 </script>
+
+<style id="sh408css">
+/* Board408 feed post card: original layout — avatar, name+badge, desc, action pill, more, read-more text, image, tag */
+.annCard.sh408post{background:#fff;border:1px solid #eceef2;border-radius:18px;padding:16px;margin:10px 0;box-shadow:0 6px 20px #102a4314;cursor:default;text-align:left}
+.sh408head{display:flex;align-items:center;gap:8px}
+.sh408avatar{flex:0 0 48px;width:48px;height:48px;border-radius:50%;background:linear-gradient(145deg,#0aa6a6,#6a4bd8);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:1000;font-size:17px;position:relative}
+.sh408avatar:after{content:"";position:absolute;right:0;bottom:0;width:12px;height:12px;border-radius:50%;background:#22c55e;border:2px solid #fff}
+.sh408who{flex:1;min-width:0}
+.sh408name{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:900;color:#20242b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh408badge{flex:0 0 auto;font-size:10px;font-weight:900;color:#fff;background:linear-gradient(90deg,#f59e0b,#ec4899);border-radius:99px;padding:2px 7px}
+.sh408desc{font-size:12px;color:#87868a;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh408desc b{color:#6b85df;font-weight:800}
+.sh408read{flex:0 0 auto;width:auto!important;min-height:28px;margin:0!important;padding:4px 12px;border:0;border-radius:99px;background:linear-gradient(90deg,#0aa6a6,#2563eb);color:#fff;font-size:13px;font-weight:900;cursor:pointer}
+.sh408more{flex:0 0 auto;width:auto!important;min-height:28px;margin:0!important;padding:2px 6px;border:0;background:transparent;color:#87868a;font-size:18px;font-weight:900;cursor:pointer}
+.annCard.sh408post h4{margin:12px 0 4px;font-size:15px;color:#20242b}
+.annCard.sh408post .annBody{font-size:14px;line-height:1.55;color:#3c414b;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.annCard.sh408post.sh408open .annBody{-webkit-line-clamp:unset;overflow:visible}
+.sh408toggle{width:auto!important;min-height:30px;margin:4px 0 0!important;padding:2px 0;border:0;background:transparent;color:#2563eb;font-size:13px;font-weight:900;cursor:pointer}
+.sh408img{display:block;width:100%;max-height:220px;object-fit:cover;border-radius:14px;margin-top:10px}
+.sh408tag{display:inline-block;margin-top:12px;padding:3px 9px;border-radius:99px;background:#eef4ff;color:#2563eb;font-size:12px;font-weight:900}
+body.sh-lite .annCard.sh408post{box-shadow:none}
+/* Board409 fullscreen image viewer close top-right, safe-area, always visible */
+#sh375PhotoView{z-index:100001!important;padding:0!important}
+#sh375PhotoView button{position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 14px)!important;right:14px!important;left:auto!important;width:46px!important;height:46px!important;min-height:46px!important;margin:0!important;border-radius:50%!important;border:2px solid #ffffff88!important;background:rgba(0,0,0,.62)!important;color:#fff!important;font-size:22px!important;font-weight:900!important;line-height:1!important;z-index:100002!important;box-shadow:0 4px 16px #0009!important;cursor:pointer}
+</style>
+<script id="sh408">
+/*Board408 feed post card original + Board409 fullscreen image close top-right. Voice code-e hat nai.*/
+(function(){try{
+function decorate408(card){
+ if(!card||card.classList.contains('sh408post'))return;
+ var meta=card.querySelector('.annMeta'),title=card.querySelector('h4'),body=card.querySelector('.annBody');
+ var dateTxt='',isNew=false;
+ if(meta){isNew=!!meta.querySelector('.annNew');var spans=meta.querySelectorAll('span');dateTxt=spans.length?spans[spans.length-1].textContent:'';meta.remove()}
+ var head=document.createElement('div');head.className='sh408head';
+ head.innerHTML='<div class="sh408avatar">SH</div><div class="sh408who"><div class="sh408name">SH-Group <span class="sh408badge">'+(isNew?'NEW':'Official')+'</span></div><div class="sh408desc">Announcement'+(dateTxt?' · '+dateTxt.replace(/[<>&"]/g,''):'')+' · <b>Feedback</b></div></div>';
+ var read=document.createElement('button');read.type='button';read.className='sh408read';read.textContent='Read';
+ read.onclick=function(ev){ev.stopPropagation();card.click()};
+ var more=document.createElement('button');more.type='button';more.className='sh408more';more.textContent='•••';more.setAttribute('aria-label','More');
+ more.onclick=function(ev){ev.stopPropagation();card.click()};
+ head.appendChild(read);head.appendChild(more);
+ card.insertBefore(head,card.firstChild);
+ if(body&&body.textContent.trim().length>140){
+  var tg=document.createElement('button');tg.type='button';tg.className='sh408toggle';tg.textContent='Read more';
+  tg.onclick=function(ev){ev.stopPropagation();var open=card.classList.toggle('sh408open');tg.textContent=open?'Show less':'Read more'};
+  body.after(tg);
+ }
+ var tag=document.createElement('span');tag.className='sh408tag';tag.textContent='📢 Announcement';
+ card.appendChild(tag);
+ card.classList.add('sh408post');
+}
+function scan408(){document.querySelectorAll('.annCard').forEach(decorate408)}
+scan408();
+new MutationObserver(function(){scan408()}).observe(document.body,{childList:true,subtree:true});
+}catch(e){}})();
+</script>
+
+<style id="sh410css">
+/* Board410 notice bar orange label */
+.announceHead span:first-child,.sh408tag{background:linear-gradient(90deg,#f97316,#fb923c)!important;color:#fff!important;border-radius:99px;padding:2px 9px;font-weight:1000}
+#annTopBanner{border-top:4px solid #f97316}
+</style>
 </body></html>
