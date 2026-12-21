@@ -4746,11 +4746,11 @@ if(typeof updateRoomLvUi==='function')updateRoomLvUi();
 setTimeout(()=>{if(room&&String(room.id)===String(data.id)){if(typeof fetchRoomXp==='function')fetchRoomXp([room.id],true);if(typeof pollRocketLaunches==='function')pollRocketLaunches(true)}},900);
 document.getElementById('announce').textContent='Announcement: '+(room.announcement||'');
 document.getElementById('roomAnnounce2').textContent=room.announcement||'';const _ab=document.getElementById('announceBox');if(_ab)_ab.classList.remove('expanded');
-document.getElementById('chat').innerHTML=(typeof roomEffectOn==='function'&&!roomEffectOn('enterMsg'))?'':'<div class="msg sys">👋 ⭐ Lv.'+(typeof userLevelOf==='function'?userLevelOf(me.id):1)+' '+esc(me.name)+' joined the room</div>';chatScrollBottom(false);if(typeof applyEnterRoomMessageVisibility==='function')applyEnterRoomMessageVisibility();
+document.getElementById('chat').innerHTML='<div class="msg sys">👋 ⭐ Lv.'+(typeof userLevelOf==='function'?userLevelOf(me.id):1)+' '+esc(me.name)+' joined the room</div>';chatScrollBottom(false);if(typeof applyEnterRoomMessageVisibility==='function')applyEnterRoomMessageVisibility();
 profiles[me.id]=Object.assign({},profiles[me.id]||{},me,{avatar:extra.avatar});applyRoomTheme();renderRocket();updateContribLabel();
 fetchRoomCovers([room],true).then(ch=>{if(ch&&room&&String(room.id)===String(data.id)){applyRoomTheme();renderRooms()}});fetchProfiles([room.owner_id],true).then(ch=>{if(ch&&room)renderSeats()});
 const _seatP=refreshSeats();loadChat();setTimeout(()=>{if(room&&String(room.id)===String(data.id)&&typeof fetchRoomContrib==='function')fetchRoomContrib(room.id)},700);
-timers.forEach(clearInterval);timers=[setInterval(refreshSeats,2500),setInterval(loadChat,4000),setInterval(pollSignals,600),setInterval(syncPeers,1000),setInterval(seatHeartbeat,15000)];seatHeartbeat();
+timers.forEach(clearInterval);timers=[setInterval(refreshSeats,2500),setInterval(loadChat,4000),setInterval(pollSignals,600),setInterval(syncPeers,1000),setInterval(seatHeartbeat,15000),setInterval(updateRoomPeopleMeta,1000)];seatHeartbeat();
 playRoomEntry();if(typeof publishRoomEntry==='function')publishRoomEntry();
 
 Promise.resolve(_seatP).catch(()=>{}).then(()=>{if(room&&String(room.id)===String(data.id))return autoSeat()}).then(()=>{syncPeers();updateRoomPeopleMeta()}).catch(()=>{});
@@ -4811,7 +4811,7 @@ for(const [pid,pr] of Object.entries(roomPresence||{})){if(now-(pr.at||0)<15000&
 if(room&&me&&!mySeat&&!seated.has(String(me.id)))out.push(Number(me.id));
 return [...new Set(out)]}
 function roomPeopleCount(){const ids=new Set(seats.map(x=>String(x.profile_id)));roomListenerIds().forEach(id=>ids.add(String(id)));if(room&&me)ids.add(String(me.id));return ids.size}
-function updateRoomPeopleMeta(){const el=document.getElementById('roomMeta');if(el&&room)el.innerHTML='ID: '+(roomDisplayId(room))+' · <span class="waterpeople">👤 '+roomPeopleCount()+'</span>'}
+function updateRoomPeopleMeta(){const el=document.getElementById('roomMeta');if(!el||!room)return;const n=roomPeopleCount(),key=room.id+':'+n;if(el.dataset.peopleKey===key)return;el.dataset.peopleKey=key;el.innerHTML='ID: '+(roomDisplayId(room))+' · <span class="waterpeople">👤 '+n+'</span>'}
 let lastSeatHtml='',lastSeatSig='';function renderSeats(){if(typeof updateMagicBallVisibility==='function')updateMagicBallVisibility();if(typeof isGameOpen==='function'&&isGameOpen())return;const total=Math.min(16,Math.max(seatTotal(),...seats.map(x=>Number(x.seat_no)||0)));
 const _sig=total+'|'+(room?room.id:'')+'|'+(((room&&extra.lockedSeats[room.id])||[]).join(','))+'|'+seats.map(x=>{const pp=profiles[x.profile_id],av=avatarOf(x.profile_id,pp)||'',em=liveEmojis[String(x.profile_id)];return x.seat_no+':'+x.profile_id+':'+(x.muted?1:0)+':'+((pp&&pp.name)||'')+':'+svipOf(x.profile_id)+':'+av.length+':'+av.slice(-24)+':'+((profileSnaps[x.profile_id]&&profileSnaps[x.profile_id].micSkin)||(pp&&pp.micSkin)||'')+':'+(em?em.emoji+em.at:'')}).join('|')+'|'+(extra.micSkin||'');
 const _box0=document.getElementById('seats');if(_sig===lastSeatSig&&_box0&&_box0.children.length)return;lastSeatSig=_sig;let h='';
@@ -5332,7 +5332,7 @@ if(typeof fetchRoomAdmins==='function')fetchRoomAdmins(false).then(_ach=>{if(_ac
 if(typeof fetchSeatLocks==='function')fetchSeatLocks(false).catch(()=>{});
 await initChatBaseline(rid);if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;
 const {data}=await db.from('messages').select('id,room_id,profile_id,name,text').eq('room_id',rid).gt('id',Math.max(lastMsg,chatClearedThrough(rid))).order('id').limit(25);if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;await fetchProfiles((data||[]).map(m=>m.profile_id).filter(Boolean));if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;
-const _chatBox=document.getElementById('chat'),_stick=chatNearBottom(_chatBox);for(const m of (data||[])){lastMsg=Math.max(lastMsg,m.id);if(String(m.name||'').startsWith('__SH_')&&!['__SH_EMOJI__','__SH_GIFT__','__SH_ENTER__','__SH_SEATDOWN__','__SH_KICK__','__SH_ROOMADMIN__','__SH_SEATLOCK__','__SH_PHOTO__','__SH_CHATBAN__','__SH_SEATINVITE__','__SH_SEATINVITE_REPLY__'].includes(m.name))continue;if(/sent gift .* coins/.test(String(m.text||'')))continue;if(m.name==='__SH_EMOJI__'){try{const ev=JSON.parse(m.text);if(String(m.profile_id)!==String(me.id))showLiveEmoji(m.profile_id,ev.emoji,ev.at)}catch(e){}continue}if(m.name==='__SH_ENTER__'){try{if(typeof applyRoomEntryEvent==='function')applyRoomEntryEvent(JSON.parse(m.text),m)}catch(e){}continue}if(m.name==='__SH_GIFT__'){try{const gv=JSON.parse(m.text);if(typeof recordGiftEvent==='function')recordGiftEvent(gv,m);if(String(m.profile_id)!==String(me.id)&&Date.now()-(gv.at||0)<30000&&typeof showGiftAnimation==='function'&&!(typeof isGameOpen==='function'&&isGameOpen()))showGiftAnimation([gv.icon,gv.name,gv.price],gv.qty||1,gv.to||'All',gv.sender||'SH User')}catch(e){}continue}if(m.name==='__SH_SEATDOWN__'){try{const ev=JSON.parse(m.text);if(moderationSenderOk(m.profile_id,ev.pid)){if(me&&String(ev.pid)===String(me.id)){wantSeatNo=null;await leaveSeat();
+const _chatBox=document.getElementById('chat'),_stick=chatNearBottom(_chatBox);for(const m of (data||[])){lastMsg=Math.max(lastMsg,m.id);if(String(m.name||'').startsWith('__SH_')&&!['__SH_EMOJI__','__SH_GIFT__','__SH_ENTER__','__SH_EXIT__','__SH_SEATDOWN__','__SH_KICK__','__SH_ROOMADMIN__','__SH_SEATLOCK__','__SH_PHOTO__','__SH_CHATBAN__','__SH_SEATINVITE__','__SH_SEATINVITE_REPLY__'].includes(m.name))continue;if(/sent gift .* coins/.test(String(m.text||'')))continue;if(m.name==='__SH_EMOJI__'){try{const ev=JSON.parse(m.text);if(String(m.profile_id)!==String(me.id))showLiveEmoji(m.profile_id,ev.emoji,ev.at)}catch(e){}continue}if(m.name==='__SH_ENTER__'){try{if(typeof applyRoomEntryEvent==='function')applyRoomEntryEvent(JSON.parse(m.text),m)}catch(e){}continue}if(m.name==='__SH_EXIT__'){try{const ev=JSON.parse(m.text);if(String(m.profile_id)===String(ev.pid)&&String(ev.pid)!==String(me.id)){delete roomPresence[String(ev.pid)];seats=seats.filter(x=>String(x.profile_id)!==String(ev.pid));renderSeats();updateRoomPeopleMeta();refreshSeats()}}catch(e){}continue}if(m.name==='__SH_GIFT__'){try{const gv=JSON.parse(m.text);if(typeof recordGiftEvent==='function')recordGiftEvent(gv,m);if(String(m.profile_id)!==String(me.id)&&Date.now()-(gv.at||0)<30000&&typeof showGiftAnimation==='function'&&!(typeof isGameOpen==='function'&&isGameOpen()))showGiftAnimation([gv.icon,gv.name,gv.price],gv.qty||1,gv.to||'All',gv.sender||'SH User')}catch(e){}continue}if(m.name==='__SH_SEATDOWN__'){try{const ev=JSON.parse(m.text);if(moderationSenderOk(m.profile_id,ev.pid)){if(me&&String(ev.pid)===String(me.id)){wantSeatNo=null;await leaveSeat();
 const _sdMsg='⬇ You were removed from the seat by '+(String(m.profile_id)===String(room.owner_id)?'the room owner':'a Room Admin')+'. You can sit again on a free seat.';
 if(typeof isGameOpen==='function'&&isGameOpen())gameNotice(_sdMsg);else toast(_sdMsg)}else refreshSeats()}}catch(e){}continue}if(m.name==='__SH_KICK__'){try{const ev=JSON.parse(m.text);const _senderOk=ev.blocked||!ev.until?String(m.profile_id)===String(room.owner_id):moderationSenderOk(m.profile_id,ev.pid);if(_senderOk&&me&&String(ev.pid)===String(me.id)&&String(m.profile_id)!==String(me.id)){extra.kicked=extra.kicked||{};if(ev.until&&ev.until>Date.now()){
 if(typeof isGameOpen==='function'&&isGameOpen()){ 
@@ -5487,7 +5487,7 @@ function leaveSeatOnClose(){if(!db||!room||!me||!mySeat)return;const seatId=mySe
 try{let token=SUPABASE_ANON_KEY;try{const raw=JSON.parse(localStorage.getItem(SUPABASE_AUTH_KEY)||'null');token=(raw&&(raw.access_token||(raw.currentSession&&raw.currentSession.access_token)))||token}catch(e){}
 fetch(SUPABASE_URL+'/rest/v1/seats?id=eq.'+encodeURIComponent(seatId)+'&profile_id=eq.'+encodeURIComponent(profileId),{method:'DELETE',keepalive:true,headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+token,Prefer:'return=minimal'}}).catch(()=>{})}catch(e){}
 try{db.from('seats').delete().eq('id',seatId).eq('profile_id',profileId).then(()=>{},()=>{})}catch(e){}}
-async function leaveRoom(silent){closeKeepExit();if(room)saveChatCleared(room.id,lastMsg);chatGen++;wantSeatNo=null;roomPresence={};roomMinimized=false;updateRoomFloat();unsubscribeVoiceRealtime();timers.forEach(clearInterval);timers=[];
+async function leaveRoom(silent){closeKeepExit();const _exitRid=room?room.id:null;if(_exitRid&&db&&me){try{db.from('messages').insert({room_id:_exitRid,profile_id:me.id,name:'__SH_EXIT__',text:JSON.stringify({pid:me.id,at:Date.now()})}).then(()=>{},()=>{})}catch(e){}}if(room)saveChatCleared(room.id,lastMsg);chatGen++;wantSeatNo=null;roomPresence={};roomMinimized=false;updateRoomFloat();unsubscribeVoiceRealtime();timers.forEach(clearInterval);timers=[];
 const _oldSeat=mySeat;mySeat=null;muted=false;stopVoice();room=null;roomMinimized=false;updateRoomFloat();
 if(_oldSeat&&db){try{db.from('seats').delete().eq('id',_oldSeat.id).then(()=>{},()=>{})}catch(e){}}
 if(!silent){document.getElementById('roomView').style.display='none';showPage('home');renderMe();loadRooms()}}
@@ -5781,9 +5781,8 @@ if(all||key==='popup'||key==='gift'||key==='giftBroadcast'||key==='gameBroadcast
 if(all||key==='enterMsg')applyEnterRoomMessageVisibility();
 }
 function applyEnterRoomMessageVisibility(){
-const on=typeof roomEffectOn==='function'?roomEffectOn('enterMsg'):true;
-document.querySelectorAll('#roomView .welcomebox').forEach(el=>{el.style.display=on?'':'none'});
-if(!on)document.querySelectorAll('#chat .msg.sys').forEach(el=>{if(/joined the room/.test(el.textContent||''))el.remove()});
+/* Board299: Welcome full text + every join entry always visible in room chat. */
+document.querySelectorAll('#roomView .welcomebox').forEach(el=>{el.style.display=''});
 }
 let fxFrom='';
 function toggleRoomEffect(key){const e=roomEffectsState();
@@ -5904,13 +5903,14 @@ if(me&&String(ev.pid)===String(me.id))return false;
 if(Date.now()-(ev.at||0)>120000)return false;
 fxEnterSeen.add(ev.eventId);if(fxEnterSeen.size>200)fxEnterSeen=new Set([...fxEnterSeen].slice(-100));
 if(ev.name&&!profiles[ev.pid])profiles[ev.pid]={id:ev.pid,name:String(ev.name).slice(0,40)};
+roomPresence[String(ev.pid)]={at:Date.now(),name:String(ev.name||'').slice(0,40),seat:false,muted:false};updateRoomPeopleMeta();
 if(typeof refreshSeats==='function'){refreshSeats();setTimeout(()=>refreshSeats(),900)}
 const name=String(ev.name||'SH User').slice(0,40),level=Math.max(1,Math.min(USER_LV_MAX,Number(ev.level)||1)),svip=Math.max(0,Math.min(9,Number(ev.svip)||0));
-if(roomEffectOn('enterMsg')&&!(typeof isGameOpen==='function'&&isGameOpen())){
-const c=document.getElementById('chat');
+{const c=document.getElementById('chat');
 if(c){const stick=typeof chatNearBottom==='function'?chatNearBottom(c):true;
 c.insertAdjacentHTML('beforeend',`<div class="msg sys">👋 ⭐ Lv.${level} ${esc(name)} joined the room</div>`);
-if(stick&&typeof chatScrollBottom==='function')chatScrollBottom(false)}}
+while(c.children.length>80)c.firstElementChild.remove();
+if(stick&&typeof chatScrollBottom==='function')chatScrollBottom(true)}}
 if(ev.vehicle&&ev.vehicle.icon)showVehicleEffectFor(name,ev.vehicle.icon,ev.vehicle.name,ev.pid,svip);
 showEntryStrip(name,level,svip,ev.entry&&ev.entry.icon);
 return true}
@@ -9886,7 +9886,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
 evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-21-magic-ball-pending-claim';
+const SH_BUILD='2026-12-21-room-chat-entry-count';
 /* Permanent quota safeguard: throttled self-cleanup (once/day/phone, background, silent).
    Deletes only transient rows; profiles/rooms/coins/family/follow/invite/admin config never touched. */
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
@@ -10622,4 +10622,28 @@ html.sh-lite .svipname.svipredbluerun,html.sh-slow .svipname.svipredbluerun,html
 .svipname.svipredbluerun,html.sh-smooth .svipname.svipredbluerun,html.sh-lite .svipname.svipredbluerun,html.sh-slow .svipname.svipredbluerun,html.sh-ulite .svipname.svipredbluerun{background-image:linear-gradient(100deg,#ff1744 0%,#ff5c8a 12%,#ffffff 20%,#69f0ff 30%,#2979ff 42%,#7c4dff 52%,#ff40a0 62%,#ffffff 72%,#40c4ff 82%,#ff5c8a 92%,#ff1744 100%)!important;background-size:300% 200%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;font-weight:1000!important;animation:svipWave280 2.4s linear infinite!important;will-change:background-position}
 .svipname.svipredbluerun.svipname4{animation-duration:3s!important}.svipname.svipredbluerun.svipname5{animation-duration:2.7s!important}.svipname.svipredbluerun.svipname6{animation-duration:2.4s!important}.svipname.svipredbluerun.svipname7{animation-duration:2.1s!important}.svipname.svipredbluerun.svipname8{animation-duration:1.9s!important}.svipname.svipredbluerun.svipname9{animation-duration:1.6s!important}
 @media(prefers-reduced-motion:reduce){.svipname.svipredbluerun{animation-duration:6s!important}}
-</style><script>(function(){var wl=null;function keep(){try{if(document.hidden||!navigator.wakeLock)return;if(wl)return;navigator.wakeLock.request('screen').then(function(w){wl=w;w.addEventListener('release',function(){wl=null})}).catch(function(){})}catch(e){}}document.addEventListener('visibilitychange',function(){if(document.hidden){try{if(wl)wl.release()}catch(e){}wl=null}else keep()});['pointerdown','touchstart','click'].forEach(function(ev){document.addEventListener(ev,keep,{passive:true})});keep();setInterval(keep,30000)})();</script></body></html>
+</style><script>(function(){var wl=null;function keep(){try{if(document.hidden||!navigator.wakeLock)return;if(wl)return;navigator.wakeLock.request('screen').then(function(w){wl=w;w.addEventListener('release',function(){wl=null})}).catch(function(){})}catch(e){}}document.addEventListener('visibilitychange',function(){if(document.hidden){try{if(wl)wl.release()}catch(e){}wl=null}else keep()});['pointerdown','touchstart','click'].forEach(function(ev){document.addEventListener(ev,keep,{passive:true})});keep();setInterval(keep,30000)})();</script><style id="roomChat299">
+/* Board299: Welcome/Announcement full readable, shift up gracefully as comments arrive; seats never covered */
+#roomView .seats{position:relative!important;z-index:5!important}
+#roomView .welcomebox{transition:font-size .35s ease,padding .35s ease,margin .35s ease!important}
+#roomView .announceWrap{height:auto!important;min-height:46px!important;max-height:96px!important;transition:max-height .35s ease,margin .35s ease!important}
+#roomView .announcebox{position:relative!important;top:auto!important;bottom:auto!important;max-height:96px!important;overflow-y:auto!important;scrollbar-width:none!important;transition:max-height .35s ease,padding .35s ease!important}
+#roomView .announcebox::-webkit-scrollbar{display:none!important}
+#roomView .announcebox.expanded{max-height:min(220px,40dvh)!important;overflow-y:auto!important}
+#roomView main.chatBusy .welcomebox{font-size:10.5px!important;line-height:1.3!important;padding:5px 8px!important;margin:2px 0 3px!important}
+#roomView main.chatBusy .announceWrap{max-height:64px!important;margin-bottom:3px!important}
+#roomView main.chatBusy .announcebox{max-height:64px!important}
+#roomView main.chatBusy .announcebox.expanded{max-height:min(220px,40dvh)!important}
+#roomView #chat{scroll-behavior:smooth!important}
+@keyframes chatFloatIn299{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+#roomView #chat .msg{animation:chatFloatIn299 .35s ease-out!important}
+html.sh-lite #roomView #chat .msg,html.sh-ulite #roomView #chat .msg{animation-duration:.18s!important}
+@media(max-width:380px),(max-height:700px){
+#roomView .announceWrap{max-height:82px!important}
+#roomView .announcebox{max-height:82px!important}
+#roomView main.chatBusy .announceWrap{max-height:56px!important}
+#roomView main.chatBusy .announcebox{max-height:56px!important}
+#roomView main.chatBusy .announcebox.expanded{max-height:min(200px,38dvh)!important}
+}
+@media(prefers-reduced-motion:reduce){#roomView #chat .msg{animation:none!important}#roomView #chat{scroll-behavior:auto!important}}
+</style><script>(function(){function init(){var chat=document.getElementById('chat');if(!chat||chat._chatBusyObs)return;var main=chat.closest('main')||chat.parentElement;function upd(){if(main)main.classList.toggle('chatBusy',chat.children.length>=3)}chat._chatBusyObs=new MutationObserver(upd);chat._chatBusyObs.observe(chat,{childList:true});upd()}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script></body></html>
