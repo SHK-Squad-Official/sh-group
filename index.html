@@ -9364,7 +9364,7 @@ if(typeof r.audioLevel==='number')setSpeaking(pid,Math.min(1,r.audioLevel*5))}
 if(r.type==='candidate-pair'&&(r.selected||r.nominated)&&r.state==='succeeded'){const lc=st.get(r.localCandidateId),rc=st.get(r.remoteCandidateId);
 path=((lc&&lc.candidateType)||'')+((rc&&rc.candidateType)?'→'+rc.candidateType:'')}});
 peerBytes[pid]=bytes;const mt=peerMeta[pid];if(mt&&bytes>(mt.lastBytes||0)){mt.lastBytes=bytes;mt.lastBytesAt=Date.now();if(bytes>0)voiceStatus[pid]='awaz connected ✅'}if(path)peerPath[pid]=path}catch(e){}}setVoiceNote()}
-setInterval(()=>{if(room&&Object.keys(peers).length)refreshPeerStats()},2000);
+setInterval(()=>{if(room&&Object.keys(peers).length)refreshPeerStats()},1000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(room){try{ensureAudioCtx()}catch(e){} try{playAllRemote()}catch(e){}}}else{ensureAudioCtx();playAllRemote();if(room){lastSeatBeat=0;seatHeartbeat();refreshSeats();pollSignals();syncPeers()}}});
 function updateVoiceButtons(){const m=document.getElementById('muteBtn');
 if(m)m.textContent=!mySeat?'🎙️ Tap a seat to talk':muted?'🔇 Mic Off (Mute)':'🎙️ Mic On';
@@ -9388,7 +9388,7 @@ if(localStream&&!micFallback&&!_live(localStream)){localStream=null}
 try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('no mic');
 const raw=await navigator.mediaDevices.getUserMedia({audio:{
 echoCancellation:{ideal:true},noiseSuppression:{ideal:true},autoGainControl:{ideal:true},
-channelCount:{ideal:1},sampleRate:{ideal:48000}}});
+channelCount:{ideal:1},sampleRate:{ideal:48000},latency:{ideal:0.01}}});
 if(ctx&&ctx.state==='suspended'){try{await ctx.resume()}catch(e){}}
 
 localStream=raw;
@@ -9545,7 +9545,9 @@ if(pc.getSenders().some(x=>x.track===t))return;
 const snd=pc.getSenders().find(x=>!x.track||x.track.kind==='audio');
 if(snd&&snd.replaceTrack){snd.replaceTrack(t).catch(()=>{try{pc.addTrack(t,localStream)}catch(e){}});added++}
 else{try{pc.addTrack(t,localStream);added++}catch(e){}}});
-return added}
+tuneSender(pc);return added}
+function tuneOpusSdp(sdp){try{return String(sdp||'').replace(/a=fmtp:(\d+) ([^\r\n]*)/g,(m,pt,params)=>{if(!/minptime|useinbandfec|maxaveragebitrate|usedtx/.test(params)&&!/opus/i.test(m))return m;let q=params.split(';').map(x=>x.trim()).filter(x=>x&&!/^(useinbandfec|usedtx|maxaveragebitrate|stereo|sprop-stereo|maxplaybackrate)=/.test(x));q.push('useinbandfec=1','usedtx=0','maxaveragebitrate=48000','stereo=0','sprop-stereo=0');return 'a=fmtp:'+pt+' '+q.join(';')})}catch(e){return sdp}}
+function tuneSender(pc){try{pc.getSenders().forEach(sd=>{try{if(!sd.track||sd.track.kind!=='audio')return;const pr=sd.getParameters();if(!pr.encodings||!pr.encodings.length)pr.encodings=[{}];pr.encodings[0].maxBitrate=48000;pr.encodings[0].priority='high';pr.encodings[0].networkPriority='high';sd.setParameters(pr).catch(()=>{})}catch(e){}})}catch(e){}}
 function makePeer(pid,mode){const old=peers[pid],oldMeta=peerMeta[pid];
 const wantMode='all'; 
 if(old&&old.connectionState!=='closed'&&old.connectionState!=='failed'&&!(oldMeta&&oldMeta.forceRecreate)&&wantMode===((oldMeta&&oldMeta.mode)||'all'))return old;
@@ -9600,7 +9602,7 @@ meta.outSession=voiceSession+'-'+pid+'-'+now.toString(36);
 if(meta.attempts>0&&pc.localDescription){try{pc.restartIce()}catch(e){}}
 const offer=await pc.createOffer({offerToReceiveAudio:true});
 if(peers[pid]!==pc)return;
-await pc.setLocalDescription(offer);
+await pc.setLocalDescription({type:offer.type,sdp:tuneOpusSdp(offer.sdp)});tuneSender(pc);
 meta.attempts++;meta.offerSentAt=Date.now();
 await signal(pid,'offer',{desc:{type:pc.localDescription.type,sdp:pc.localDescription.sdp},mode:meta.mode||'all'},meta.outSession);
 voiceStatus[pid]='connect hocche…';setVoiceNote()}
@@ -9677,7 +9679,7 @@ ensureTracks(pc);
 for(const c of pendingIce[m.sender_id]||[]){try{await pc.addIceCandidate(c);(peerCand[m.sender_id]=peerCand[m.sender_id]||{local:0,remote:0}).remote++}catch(e){}}
 pendingIce[m.sender_id]=[];
 meta.outSession=voiceSession+'-'+m.sender_id+'-'+Date.now().toString(36);
-const ans=await pc.createAnswer();await pc.setLocalDescription(ans);
+const ans=await pc.createAnswer();await pc.setLocalDescription({type:ans.type,sdp:tuneOpusSdp(ans.sdp)});tuneSender(pc);
 meta.lastAnswer={type:pc.localDescription.type,sdp:pc.localDescription.sdp};
 await signal(m.sender_id,'answer',{desc:meta.lastAnswer,mode:'all'},meta.outSession);
 voiceStatus[m.sender_id]='connect hocche…'}
@@ -9754,7 +9756,7 @@ relayReceivedAt[p.f]=Date.now();relayCount[p.f]=(relayCount[p.f]||0)+1;
 setSpeaking(p.f,Math.min(1,(Number(p.l)||0)/55));
 const meta=peerMeta[p.f],pc=peers[p.f];
 const webrtcAlive=pc&&(pc.connectionState==='connected'||pc.iceConnectionState==='connected')
-&&meta&&Date.now()-(meta.lastBytesAt||0)<2500&&(meta.lastBytes||0)>0;
+&&meta&&Date.now()-(meta.lastBytesAt||0)<7000&&(meta.lastBytes||0)>0;
 if(webrtcAlive)return; 
 voiceStatus[p.f]='awaz connected ✅';
 if(!speakerOn)return;
@@ -9764,14 +9766,18 @@ const buf=ctx.createBuffer(1,n,16000),ch=buf.getChannelData(0);
 for(let i=0;i<n;i++){let v=muLawDecode(bin.charCodeAt(i))*1.25;const av=Math.abs(v);
 if(av>.9)v=Math.sign(v)*(.9+.1*Math.tanh((av-.9)/.1));ch[i]=v}
 const st=relayPlay[p.f]||(relayPlay[p.f]={next:0,seq:0});
+if(p.s&&st.seq&&p.s<=st.seq&&p.s>st.seq-50)return;
 const dur=n/16000,now=ctx.currentTime;
-if(!st.next||st.next<now+0.05||st.next>now+1.2||(p.s&&st.seq&&p.s<st.seq-50))
-st.next=now+0.32; 
+if(!st.next||(p.s&&st.seq&&p.s<st.seq-50))st.next=now+0.16;
+else if(st.next<now+0.02)st.next=now+0.07;
+else if(st.next>now+0.75)st.next=now+0.18;
 st.seq=p.s||st.seq;
 const srcNode=ctx.createBufferSource();srcNode.buffer=buf;
-const g=ctx.createGain();g.gain.value=1;
+const g=ctx.createGain();const t0=st.next;
+g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(1,t0+0.008);
+g.gain.setValueAtTime(1,Math.max(t0+0.01,t0+dur-0.01));g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
 srcNode.connect(g);g.connect(ctx.destination);
-srcNode.start(st.next);st.next+=dur;
+srcNode.start(t0);st.next=t0+dur;
 }catch(e){}}
 
 let evi=0;
@@ -9779,7 +9785,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
 evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-21-website-install-509kb';
+const SH_BUILD='2026-12-21-screen-on-voice-smooth';
 /* Permanent quota safeguard: throttled self-cleanup (once/day/phone, background, silent).
    Deletes only transient rows; profiles/rooms/coins/family/follow/invite/admin config never touched. */
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
@@ -10515,4 +10521,4 @@ html.sh-lite .svipname.svipredbluerun,html.sh-slow .svipname.svipredbluerun,html
 .svipname.svipredbluerun,html.sh-smooth .svipname.svipredbluerun,html.sh-lite .svipname.svipredbluerun,html.sh-slow .svipname.svipredbluerun,html.sh-ulite .svipname.svipredbluerun{background-image:linear-gradient(100deg,#ff1744 0%,#ff5c8a 12%,#ffffff 20%,#69f0ff 30%,#2979ff 42%,#7c4dff 52%,#ff40a0 62%,#ffffff 72%,#40c4ff 82%,#ff5c8a 92%,#ff1744 100%)!important;background-size:300% 200%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;font-weight:1000!important;animation:svipWave280 2.4s linear infinite!important;will-change:background-position}
 .svipname.svipredbluerun.svipname4{animation-duration:3s!important}.svipname.svipredbluerun.svipname5{animation-duration:2.7s!important}.svipname.svipredbluerun.svipname6{animation-duration:2.4s!important}.svipname.svipredbluerun.svipname7{animation-duration:2.1s!important}.svipname.svipredbluerun.svipname8{animation-duration:1.9s!important}.svipname.svipredbluerun.svipname9{animation-duration:1.6s!important}
 @media(prefers-reduced-motion:reduce){.svipname.svipredbluerun{animation-duration:6s!important}}
-</style></body></html>
+</style><script>(function(){var wl=null;function keep(){try{if(document.hidden||!navigator.wakeLock)return;if(wl)return;navigator.wakeLock.request('screen').then(function(w){wl=w;w.addEventListener('release',function(){wl=null})}).catch(function(){})}catch(e){}}document.addEventListener('visibilitychange',function(){if(document.hidden){try{if(wl)wl.release()}catch(e){}wl=null}else keep()});['pointerdown','touchstart','click'].forEach(function(ev){document.addEventListener(ev,keep,{passive:true})});keep();setInterval(keep,30000)})();</script></body></html>
