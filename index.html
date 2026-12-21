@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net;style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https:;media-src 'self' data: blob: https:;connect-src 'self' https: wss:;font-src 'self' data:;object-src 'none';base-uri 'self';form-action 'self' https:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'unsafe-inline';style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https:;media-src 'self' data: blob: https:;connect-src 'self' https: wss:;font-src 'self' data:;object-src 'none';base-uri 'self';form-action 'self' https:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>SH-Group Voice Chat Rooms – Free Voice Party Chat App | Devoloper By Shakib</title>
 <meta name="description" content="SH-Group Voice Chat Rooms — free live voice party chat app. Create your own room, voice chat with friends, send gifts, play games and build a family. Install the Android app. Devoloper By Shakib.">
@@ -36,7 +36,196 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://idqcmrqgezxqrownnpmb.supabase.co" crossorigin><link rel="dns-prefetch" href="https://cdn.jsdelivr.net"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="preconnect" href="https://idqcmrqgezxqrownnpmb.supabase.co" crossorigin><script id="sh364db">
+/* SH-Group built-in database client (Board364): no outside library download.
+   Slow net-e CDN library atke gele pura app touch/login bondho hoye jeto.
+   Ekhon sob app-er bhitorei: REST + Auth + Realtime, ek-i API shape. */
+window.supabase={createClient:function(baseUrl,anonKey){
+  baseUrl=String(baseUrl||'').replace(/\/+$/,'');
+  var ref='';try{ref=new URL(baseUrl).hostname.split('.')[0]}catch(e){}
+  var storeKey='sb-'+ref+'-auth-token';
+  var session=null,authCbs=[],refreshTimer=null;
+  function loadStored(){try{var s=JSON.parse(localStorage.getItem(storeKey)||'null');if(s&&s.access_token)session=s}catch(e){}return session}
+  function saveSession(s){session=s||null;try{if(s)localStorage.setItem(storeKey,JSON.stringify(s));else localStorage.removeItem(storeKey)}catch(e){}scheduleRefresh()}
+  function fire(ev){authCbs.slice().forEach(function(cb){try{cb(ev,session)}catch(e){}})}
+  function scheduleRefresh(){clearTimeout(refreshTimer);if(!session||!session.refresh_token)return;
+    var exp=(session.expires_at||0)*1000-Date.now()-60000;if(exp<5000)exp=5000;
+    refreshTimer=setTimeout(function(){refreshSession().then(function(r){if(r&&r.data&&r.data.session)fire('TOKEN_REFRESHED')})},Math.min(exp,2147483000))}
+  function timeoutFetch(url,opt,ms){opt=opt||{};if(typeof AbortController==='undefined')return fetch(url,opt);
+    var c=new AbortController();opt.signal=c.signal;var t=setTimeout(function(){try{c.abort()}catch(e){}},ms||20000);
+    return fetch(url,opt).then(function(r){clearTimeout(t);return r},function(e){clearTimeout(t);throw e})}
+  function authHeaders(extra){var h={'apikey':anonKey,'Content-Type':'application/json'};
+    h['Authorization']='Bearer '+((session&&session.access_token)||anonKey);
+    if(extra)for(var k in extra)h[k]=extra[k];return h}
+  function normSession(j){if(!j||!j.access_token)return null;
+    return{access_token:j.access_token,refresh_token:j.refresh_token||(session&&session.refresh_token)||'',
+      expires_in:j.expires_in||3600,expires_at:j.expires_at||(Math.floor(Date.now()/1000)+(j.expires_in||3600)),
+      token_type:j.token_type||'bearer',user:j.user||(session&&session.user)||null}}
+  function authPost(path,body){return timeoutFetch(baseUrl+path,{method:'POST',headers:authHeaders(),body:JSON.stringify(body||{})},25000)
+    .then(function(r){return r.text().then(function(tx){var j=null;try{j=tx?JSON.parse(tx):null}catch(e){}
+      if(!r.ok){var m=(j&&(j.msg||j.message||j.error_description||j.error))||('Login failed ('+r.status+')');
+        return{data:{session:null,user:null},error:{message:String(m),status:r.status}}}
+      var s=normSession(j);if(s){saveSession(s);fire('SIGNED_IN')}
+      return{data:{session:s,user:(j&&j.user)||(s&&s.user)||null},error:null}})})
+    .catch(function(e){return{data:{session:null,user:null},error:{message:(e&&e.name==='AbortError')?'Network slow — please tap again':String((e&&e.message)||e)}}})}
+  function refreshSession(){loadStored();if(!session||!session.refresh_token)return Promise.resolve({data:{session:null},error:null});
+    return authPost('/auth/v1/token?grant_type=refresh_token',{refresh_token:session.refresh_token})
+      .then(function(r){if(r.error){saveSession(null)}return{data:{session:r.data.session},error:r.error}})}
+  function fetchUser(token){return timeoutFetch(baseUrl+'/auth/v1/user',{headers:{'apikey':anonKey,'Authorization':'Bearer '+token}},20000)
+    .then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
+  /* OAuth redirect hash theke session dhora (Google/Facebook fire ele) */
+  (function detectUrl(){
+    loadStored();
+    try{
+      var h=location.hash||'';
+      if(h.indexOf('access_token=')>-1){
+        var p=new URLSearchParams(h.replace(/^#/,''));
+        var at=p.get('access_token'),rt=p.get('refresh_token');
+        if(at){var s={access_token:at,refresh_token:rt||'',expires_in:+(p.get('expires_in')||3600),
+            expires_at:Math.floor(Date.now()/1000)+(+(p.get('expires_in')||3600)),token_type:p.get('token_type')||'bearer',user:null};
+          saveSession(s);
+          fetchUser(at).then(function(u){if(u&&session){session.user=u;saveSession(session);fire('SIGNED_IN')}});
+          try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+        }
+      }
+    }catch(e){}
+    scheduleRefresh();
+  })();
+  var auth={
+    getSession:function(){loadStored();
+      if(session&&session.expires_at&&session.expires_at*1000<Date.now()+30000&&session.refresh_token){
+        return refreshSession().then(function(r){return{data:{session:r.data.session||session},error:null}})}
+      if(session&&!session.user&&session.access_token){
+        return fetchUser(session.access_token).then(function(u){if(u){session.user=u;saveSession(session)}
+          return{data:{session:session},error:null}})}
+      return Promise.resolve({data:{session:session},error:null})},
+    signInWithPassword:function(o){return authPost('/auth/v1/token?grant_type=password',{email:o.email,password:o.password})},
+    signUp:function(o){return authPost('/auth/v1/signup',{email:o.email,password:o.password,data:(o.options&&o.options.data)||{}})},
+    signOut:function(){var p=timeoutFetch(baseUrl+'/auth/v1/logout',{method:'POST',headers:authHeaders()},10000).catch(function(){});
+      saveSession(null);fire('SIGNED_OUT');return p.then(function(){return{error:null}})},
+    signInWithOAuth:function(o){o=o||{};var opts=o.options||{};
+      var q=new URLSearchParams();q.set('provider',o.provider||'google');
+      if(opts.redirectTo)q.set('redirect_to',opts.redirectTo);
+      if(opts.scopes)q.set('scopes',opts.scopes);
+      if(opts.queryParams)for(var k in opts.queryParams)q.set(k,opts.queryParams[k]);
+      var url=baseUrl+'/auth/v1/authorize?'+q.toString();
+      try{location.assign(url)}catch(e){location.href=url}
+      return Promise.resolve({data:{url:url,provider:o.provider},error:null})},
+    onAuthStateChange:function(cb){authCbs.push(cb);
+      setTimeout(function(){try{cb(session?'SIGNED_IN':'INITIAL_SESSION',session)}catch(e){}},0);
+      return{data:{subscription:{unsubscribe:function(){authCbs=authCbs.filter(function(x){return x!==cb})}}}}},
+    refreshSession:refreshSession
+  };
+  /* ---- PostgREST query builder ---- */
+  function enc(v){return encodeURIComponent(String(v))}
+  function Query(table){this.table=table;this.method='GET';this.body=null;this.filters=[];this.cols='*';
+    this.wantSelect=false;this.singleMode='';this.orderBy='';this.limitN=null;this.offsetN=null}
+  Query.prototype.select=function(cols){if(this.method==='GET')this.cols=cols||'*';else this.wantSelect=true;this.retCols=cols||'*';return this};
+  Query.prototype.insert=function(rows){this.method='POST';this.body=rows;return this};
+  Query.prototype.update=function(vals){this.method='PATCH';this.body=vals;return this};
+  Query.prototype.upsert=function(rows){this.method='POST';this.body=rows;this.upsertFlag=true;return this};
+  Query.prototype.delete=function(){this.method='DELETE';return this};
+  ['eq','neq','gt','gte','lt','lte','like','ilike','is'].forEach(function(op){
+    Query.prototype[op]=function(col,val){this.filters.push(col+'='+op+'.'+enc(val));return this}});
+  Query.prototype.in=function(col,vals){var list=(vals||[]).map(function(v){
+      return typeof v==='string'&&/[,()"]/.test(v)?'"'+String(v).replace(/"/g,'\\"')+'"':String(v)}).join(',');
+    this.filters.push(col+'=in.('+encodeURIComponent(list)+')');return this};
+  Query.prototype.or=function(expr){this.filters.push('or=('+encodeURIComponent(expr)+')');return this};
+  Query.prototype.order=function(col,o){this.orderBy=col+'.'+((o&&o.ascending===false)?'desc':'asc');return this};
+  Query.prototype.limit=function(n){this.limitN=n;return this};
+  Query.prototype.range=function(a,b){this.offsetN=a;this.limitN=b-a+1;return this};
+  Query.prototype.single=function(){this.singleMode='single';return this};
+  Query.prototype.maybeSingle=function(){this.singleMode='maybe';return this};
+  Query.prototype.then=function(ok,bad){return this.exec().then(ok,bad)};
+  Query.prototype.catch=function(bad){return this.exec().catch(bad)};
+  Query.prototype.exec=function(){
+    var self=this;loadStored();
+    var qs=[];
+    if(this.method==='GET')qs.push('select='+encodeURIComponent(this.cols||'*'));
+    else if(this.wantSelect)qs.push('select='+encodeURIComponent(this.retCols||'*'));
+    qs=qs.concat(this.filters);
+    if(this.orderBy)qs.push('order='+encodeURIComponent(this.orderBy));
+    if(this.limitN!=null)qs.push('limit='+this.limitN);
+    if(this.offsetN!=null)qs.push('offset='+this.offsetN);
+    var url=baseUrl+'/rest/v1/'+encodeURIComponent(this.table)+(qs.length?'?'+qs.join('&'):'');
+    var prefer=this.wantSelect||this.singleMode?'return=representation':'return=minimal';
+    if(this.upsertFlag)prefer+=',resolution=merge-duplicates';
+    var headers=authHeaders({'Prefer':prefer});
+    if(this.singleMode==='single')headers['Accept']='application/vnd.pgrst.object+json';
+    var opt={method:this.method,headers:headers};
+    if(this.body!=null)opt.body=JSON.stringify(this.body);
+    return timeoutFetch(url,opt,25000).then(function(r){
+      return r.text().then(function(tx){var j=null;try{j=tx?JSON.parse(tx):null}catch(e){}
+        if(!r.ok){
+          if(self.singleMode==='maybe'&&r.status===406)return{data:null,error:null};
+          var m=(j&&(j.message||j.msg||j.hint))||('Request failed ('+r.status+')');
+          return{data:null,error:{message:String(m),code:j&&j.code,status:r.status,details:j&&j.details}}}
+        if(self.singleMode==='maybe'){if(Array.isArray(j))return{data:j[0]||null,error:null};return{data:j||null,error:null}}
+        if(self.singleMode==='single'&&Array.isArray(j))return{data:j[0]||null,error:j[0]?null:{message:'No rows'}};
+        return{data:j,error:null}})}).catch(function(e){
+        return{data:null,error:{message:(e&&e.name==='AbortError')?'Network slow — please try again':String((e&&e.message)||e)}}})};
+  /* ---- Realtime (Phoenix websocket) ---- */
+  var ws=null,wsReady=false,wsQueue=[],channels=[],refN=0,heartbeat=null;
+  function wsUrl(){return baseUrl.replace(/^http/,'ws')+'/realtime/v1/websocket?apikey='+encodeURIComponent(anonKey)+'&vsn=1.0.0'}
+  function wsSend(obj){var s=JSON.stringify(obj);
+    if(ws&&wsReady&&ws.readyState===1)ws.send(s);else wsQueue.push(s)}
+  function ensureWs(){
+    if(ws&&(ws.readyState===0||ws.readyState===1))return;
+    try{ws=new WebSocket(wsUrl())}catch(e){return}
+    ws.onopen=function(){wsReady=true;
+      channels.forEach(function(ch){if(!ch.joined)ch.join()});
+      var q=wsQueue;wsQueue=[];q.forEach(function(s){try{ws.send(s)}catch(e){}});
+      clearInterval(heartbeat);heartbeat=setInterval(function(){
+        try{if(ws&&ws.readyState===1)ws.send(JSON.stringify({topic:'phoenix',event:'heartbeat',payload:{},ref:String(++refN)}))}catch(e){}},25000)};
+    ws.onmessage=function(ev){var m=null;try{m=JSON.parse(ev.data)}catch(e){return}
+      channels.forEach(function(ch){
+        if(m.topic!=='realtime:'+ch.name)return;
+        if(m.event==='phx_reply'&&m.payload&&m.payload.status==='ok'&&!ch.joined){
+          ch.joined=true;if(ch.subCb)try{ch.subCb('SUBSCRIBED')}catch(e){}}
+        else if(m.event==='phx_reply'&&m.payload&&m.payload.status==='error'){
+          if(ch.subCb)try{ch.subCb('CHANNEL_ERROR')}catch(e){}}
+        else if(m.event==='broadcast'&&m.payload){
+          ch.handlers.forEach(function(h){if(h.type==='broadcast'&&h.event===m.payload.event){
+            try{h.cb({payload:m.payload.payload,event:m.payload.event,type:'broadcast'})}catch(e){}}})}
+        else if(m.event==='postgres_changes'){
+          ch.handlers.forEach(function(h){if(h.type==='postgres_changes'){try{h.cb(m.payload)}catch(e){}}})}
+        else if(m.event==='phx_close'||m.event==='phx_error'){
+          ch.joined=false;if(ch.subCb)try{ch.subCb('CLOSED')}catch(e){}}
+      })};
+    ws.onclose=function(){wsReady=false;ws=null;clearInterval(heartbeat);
+      channels.forEach(function(ch){ch.joined=false});
+      if(channels.length)setTimeout(ensureWs,3000)};
+    ws.onerror=function(){try{ws.close()}catch(e){}};
+  }
+  function Channel(name,opts){this.name=name;this.opts=opts||{};this.handlers=[];this.joined=false;this.subCb=null}
+  Channel.prototype.on=function(type,filter,cb){
+    this.handlers.push({type:type,event:filter&&filter.event,filter:filter,cb:cb});return this};
+  Channel.prototype.join=function(){loadStored();
+    var pg=this.handlers.filter(function(h){return h.type==='postgres_changes'}).map(function(h){return h.filter});
+    var cfg=(this.opts.config)||{};
+    wsSend({topic:'realtime:'+this.name,event:'phx_join',ref:String(++refN),payload:{
+      config:{broadcast:cfg.broadcast||{self:false},presence:cfg.presence||{key:''},postgres_changes:pg,private:false},
+      access_token:(session&&session.access_token)||anonKey}})};
+  Channel.prototype.subscribe=function(cb){this.subCb=cb||null;channels.push(this);ensureWs();
+    if(wsReady)this.join();
+    var self=this;setTimeout(function(){if(!self.joined&&self.subCb)try{self.subCb('TIMED_OUT')}catch(e){}},12000);
+    return this};
+  Channel.prototype.send=function(msg){ensureWs();
+    wsSend({topic:'realtime:'+this.name,event:'broadcast',ref:String(++refN),
+      payload:{type:'broadcast',event:msg.event,payload:msg.payload}});
+    return Promise.resolve('ok')};
+  Channel.prototype.unsubscribe=function(){channels=channels.filter(function(c){return c!==this},this);
+    try{wsSend({topic:'realtime:'+this.name,event:'phx_leave',payload:{},ref:String(++refN)})}catch(e){}
+    return Promise.resolve('ok')};
+  return{
+    auth:auth,
+    from:function(table){return new Query(table)},
+    channel:function(name,opts){return new Channel(name,opts)},
+    removeChannel:function(ch){try{return ch.unsubscribe()}catch(e){return Promise.resolve('ok')}},
+    removeAllChannels:function(){channels.slice().forEach(function(c){c.unsubscribe()});return Promise.resolve([])}
+  };
+}};
+</script>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(180deg,#b8f7e3,#eafff6 260px,#f7fffc);color:#123;padding-bottom:78px}
 header{background:linear-gradient(135deg,#00e0aa,#00b8d9);color:#fff;padding:14px;position:sticky;top:0;z-index:8;box-shadow:0 4px 18px #00a67e44}
@@ -10514,7 +10703,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-speed-bundled-apk-363';
+const SH_BUILD='2026-12-21-apk-touch-login-bundled-364';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -10906,7 +11095,7 @@ function updateInstallBar(){
 const bar=document.getElementById('installBar');if(!bar)return;
 const sub=document.getElementById('installSub'),btn=document.getElementById('installBtn');
 const ua=navigator.userAgent||'',isIOS=/iPhone|iPad|iPod/.test(ua),isAndroid=/Android/.test(ua);
-if(sub)sub.textContent=isIOS?'Share → Add to Home Screen':(isAndroid?'Android app · 785 KB · Free':'Install on your phone · Free');
+if(sub)sub.textContent=isIOS?'Share → Add to Home Screen':(isAndroid?'Android app · 793 KB · Free':'Install on your phone · Free');
 if(btn)btn.textContent=isIOS?'📲 Install':'⬇️ Install';
 bar.classList.toggle('show',installBarEligible());
 }
@@ -13228,4 +13417,4 @@ function lazyImgs(root){try{(root||document).querySelectorAll('img:not([loading]
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){lazyImgs()});else lazyImgs();
 }catch(e){}})();
 </script>
-</body></html>
+<style id="sh364css">button,a,input,select,textarea,label{touch-action:manipulation}body{-webkit-tap-highlight-color:transparent}</style></body></html>
