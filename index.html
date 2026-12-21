@@ -10418,7 +10418,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-rocket-claim-off-gift-multi-333';
+const SH_BUILD='2026-12-21-svip-name-slow-334';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -11633,4 +11633,13 @@ function syncAnnouncementsUI(showTop){try{
 setTimeout(()=>syncAnnouncementsUI(true),1200);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>syncAnnouncementsUI(true),800)});
 </script>
-</body></html>
+<style id="sh334">/* Board334 final override: SVIP4-9 name gradient very slow in every mode, including lite/slow/ulite/smooth. This style is last so older sh280/sh333 rules cannot speed it up again. */
+html body .svipname.svipredbluerun,html.sh-lite body .svipname.svipredbluerun,html.sh-slow body .svipname.svipredbluerun,html.sh-ulite body .svipname.svipredbluerun,html.sh-smooth body .svipname.svipredbluerun{animation-name:svipWave280!important;animation-duration:16s!important;animation-timing-function:ease-in-out!important;animation-iteration-count:infinite!important;animation-direction:alternate!important}
+html body .svipname.svipredbluerun.svipname4{animation-duration:18s!important}
+html body .svipname.svipredbluerun.svipname5{animation-duration:17.2s!important}
+html body .svipname.svipredbluerun.svipname6{animation-duration:16.4s!important}
+html body .svipname.svipredbluerun.svipname7{animation-duration:15.6s!important}
+html body .svipname.svipredbluerun.svipname8{animation-duration:14.8s!important}
+html body .svipname.svipredbluerun.svipname9{animation-duration:14s!important}
+@media (prefers-reduced-motion:reduce){html body .svipname.svipredbluerun{animation-duration:18s!important}}
+</style></body></html>
