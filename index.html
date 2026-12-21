@@ -10932,7 +10932,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-user-row-level-family-actions-421';
+const SH_BUILD='2026-12-22-section-header-bold-424';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -16226,4 +16226,80 @@ renderSearchResults=function(){var out=_rs421.apply(this,arguments);try{decorate
 }catch(e){}})();
 </script>
 
+<style id="sh422css">
+/*Board422 payment method row. Original CSS, karo logo/asset copy na.*/
+.rechChips{display:flex!important;flex-direction:column!important;gap:0!important;background:#fff;border:1px solid #eef0f3;border-radius:14px;overflow:hidden;padding:0!important}
+.rechChips>button{width:100%!important;min-height:48px;height:48px;display:flex!important;align-items:center;gap:8px;padding:0 16px!important;margin:0!important;background:#fff!important;color:#1f2430!important;border:0!important;border-bottom:1px solid #f0f1f4!important;border-radius:0!important;font-size:14.5px;font-weight:800;text-align:left;box-shadow:none!important;position:relative}
+.rechChips>button:last-child{border-bottom:0!important}
+.rechChips>button.on{background:#fff7fb!important;box-shadow:inset 3px 0 0 #e2136e!important}
+.rechChips>button .bkMark,.rechChips>button .ngMark,.rechChips>button .sh422ic{width:24px!important;height:24px!important;min-width:24px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:1000;color:#fff;font-style:italic}
+.rechChips>button .bkMark{background:linear-gradient(135deg,#ff2e88,#e2136e)}
+.rechChips>button .ngMark{background:linear-gradient(135deg,#ff8a00,#f97316);font-style:normal}
+.rechChips>button .sh422ic{background:linear-gradient(135deg,#0aa6a6,#2563eb);font-style:normal;font-size:13px}
+.rechChips>button .cheap,.rechChips>button .sh422badge{position:static!important;order:3;height:16px;display:inline-flex;align-items:center;padding:0 6px;border-radius:5px;background:#fff1f2;color:#e2136e;font-size:10px;font-weight:900;letter-spacing:.02em}
+.rechChips>button .sh422badge{background:#f3f4f6;color:#6b7280}
+.rechChips>button .sh422radio{margin-left:auto;width:20px;height:20px;min-width:20px;border-radius:50%;border:2px solid #d1d5db;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:1000;line-height:1}
+.rechChips>button.on .sh422radio{background:#e2136e;border-color:#e2136e}
+.rechChips>button.on .sh422radio:after{content:"\2713"}
+</style>
+<script id="sh422">
+/*Board422 payment method row bKash/Nagad select. Voice code-e hat nai. Manual checkout ager tai, PIN/OTP kokhono na.*/
+(function(){try{
+function decorate422(){
+ document.querySelectorAll('.rechChips > button').forEach(function(btn){
+  if(btn.classList.contains('sh422done'))return;
+  var oc=btn.getAttribute('onclick')||'';
+  if(oc.indexOf("'seller'")>=0){
+   btn.innerHTML=btn.innerHTML.replace('👤','<span class="sh422ic">👤</span>');
+  }else if(oc.indexOf("'bkash'")>=0||oc.indexOf("'nagad'")>=0){
+   var badge=document.createElement('span');badge.className='sh422badge';badge.textContent='Manual';
+   btn.appendChild(badge);
+  }
+  var radio=document.createElement('span');radio.className='sh422radio';radio.setAttribute('aria-hidden','true');
+  btn.appendChild(radio);
+  btn.setAttribute('aria-pressed',btn.classList.contains('on')?'true':'false');
+  btn.classList.add('sh422done');
+ });
+}
+var _ow422=(typeof openWallet==='function')?openWallet:null;
+if(_ow422){openWallet=function(){var out=_ow422.apply(this,arguments);try{decorate422()}catch(e){}return out}}
+try{new MutationObserver(function(){decorate422()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+decorate422();
+}catch(e){}})();
+</script>
+<style id="sh423css">
+/*Board423 menu row icon label arrow. Original CSS.*/
+#meMenu .menurow,.msgMenu .menurow,.settingsMenu .menurow{min-height:48px;height:48px;display:flex;align-items:center;gap:12px;padding:0 4px}
+#meMenu .menurow .ic,.msgMenu .menurow .ic{width:24px!important;height:24px!important;flex:0 0 24px!important;display:flex;align-items:center;justify-content:center;font-size:20px}
+#meMenu .menurow .ic svg{width:24px!important;height:24px!important}
+#meMenu .menurow>span:not(.ic):not(.sh423arrow),.msgMenu .menurow>span:not(.ic):not(.sh423arrow){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh423arrow{margin-left:auto;color:#b6bec9;font-size:22px;font-weight:400;line-height:1;flex:0 0 auto;padding-left:8px}
+#meMenu .menurow em+.sh423arrow,.msgMenu .menurow em+.sh423arrow{margin-left:6px}
+</style>
+<script id="sh423">
+/*Board423 menu row icon label arrow. Voice code-e hat nai.*/
+(function(){try{
+function decorate423(){
+ document.querySelectorAll('#meMenu .menurow, .msgMenu .menurow').forEach(function(row){
+  if(row.classList.contains('sh423done'))return;
+  var em=row.querySelector('em');
+  if(!em||!/[›>]/.test(em.textContent||'')){
+   var arrow=document.createElement('span');arrow.className='sh423arrow';arrow.textContent='›';arrow.setAttribute('aria-hidden','true');
+   row.appendChild(arrow);
+  }
+  row.classList.add('sh423done');
+ });
+}
+try{new MutationObserver(function(){decorate423()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+decorate423();
+}catch(e){}})();
+</script>
+<style id="sh424css">
+/*Board424 section header bold. Original CSS.*/
+.rechHead b,.rechOptsHead,.sheet h3,.sheet h4,.modal h3,.modal h4,#meMenu h4,.walletPage h4{font-weight:900!important;letter-spacing:.01em;color:#151a24}
+.rechHead b{font-size:15.5px}
+.rechOptsHead{font-size:14.5px;margin:14px 0 8px}
+.sheet h3,.modal h3{font-size:17px}
+.sheet h4,.modal h4,.walletPage h4{font-size:14.5px;margin:16px 0 8px}
+</style>
 </body></html>
