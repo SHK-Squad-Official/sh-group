@@ -10178,7 +10178,7 @@ function updateInstallBar(){
 const bar=document.getElementById('installBar');if(!bar)return;
 const sub=document.getElementById('installSub'),btn=document.getElementById('installBtn');
 const ua=navigator.userAgent||'',isIOS=/iPhone|iPad|iPod/.test(ua),isAndroid=/Android/.test(ua);
-if(sub)sub.textContent=isIOS?'Share → Add to Home Screen':(isAndroid?'Android app · 509 KB · Free':'Install on your phone · Free');
+if(sub)sub.textContent=isIOS?'Share → Add to Home Screen':(isAndroid?'Android app · 513 KB · Free':'Install on your phone · Free');
 if(btn)btn.textContent=isIOS?'📲 Install':'⬇️ Install';
 bar.classList.toggle('show',installBarEligible());
 }
