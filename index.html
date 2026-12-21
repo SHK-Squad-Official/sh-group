@@ -9583,7 +9583,7 @@ await publishFamilyEvent({type:'play',famId:pend.famId,sid:pend.sid,userId:me.id
 return true}
 
 /* ===== Board 376: Room Support weekly reward (coin play + gift) ===== */
-const RS_TIERS=[[1000000,15000],[10000000,150000],[50000000,750000],[200000000,3000000],[1000000000,15000000]];
+const RS_TIERS=[[3000000,300000],[5000000,470000],[10000000,920000],[20000000,1840000],[50000000,4600000],[100000000,9200000],[300000000,27600000],[1000000000,92000000]];
 let rsCache={at:0,week:'',data:null},rsClaiming=false;
 function rsWeekStart(offsetWeeks){const now=new Date(Date.now()+6*3600000);const d=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()));
 const dow=(d.getUTCDay()+6)%7;d.setUTCDate(d.getUTCDate()-dow-(offsetWeeks||0)*7);
@@ -9669,7 +9669,7 @@ openModal(`<h3>🏆 Ranking</h3>${rankingTabs('support')}
 <div class="tabs"><button class="${offsetWeeks===0?'on':''}" onclick="openRoomSupport(0)">This Week</button>
 <button class="${offsetWeeks===1?'on':''}" onclick="openRoomSupport(1)">Last Week</button></div>
 <div class="event">❤️ Room Support Weekly Reward<br>
-<b>Coin play in a room + gift in a room = room support. Monday–Sunday (Dhaka). Real server total — same for everyone.</b></div>
+<b>Weekly room coin play + gift = room support. Play 3M = 300K reward, 10M = 920K, more play = more reward. Monday–Sunday (Dhaka). Real server total — same for everyone.</b></div>
 <div class="famWeekly" style="margin:10px 0"><b>🎁 My Weekly Support Reward</b>
 <div class="wk">My support this week: ❤️ 🪙 ${fmt(mySupport)} · Already claimed: 🪙 ${fmt(myClaimed)}</div>
 <div class="famTierRow">${RS_TIERS.map(t=>`<div class="famTier ${mySupport>=t[0]?'done':''}">❤️ ${fmt(t[0])}<small>Reward ${fmt(t[1])}</small></div>`).join('')}</div>
@@ -10845,7 +10845,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-rocket-all-room-straight-fire-381';
+const SH_BUILD='2026-12-21-event-support-carousel-game-rotate-382';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -14489,6 +14489,145 @@ setInterval(function(){try{
   .sort(function(a,b){return a.at-b.at||a.tier-b.tier});
  for(var i=0;i<list.length;i++){if(showEntry381(list[i]))break}
 }catch(e){}},700);
+}catch(e){}})();
+</script>
+
+<style id="sh382css">
+/* Board382: marked jaygay Event/Room Support swipe+auto carousel; rocket-er pashe game icon ekta ekta ghore. */
+#sh382Box{position:fixed;right:max(6px,calc(50vw - 278px));bottom:calc(172px + env(safe-area-inset-bottom));width:84px;height:106px;z-index:24;display:none;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#sh382Box .s382track{position:absolute;inset:0;overflow:hidden;border-radius:16px}
+#sh382Box .s382slide{position:absolute;inset:0;border-radius:16px;padding:7px 6px 14px;box-sizing:border-box;color:#fff;text-align:center;transition:transform .45s ease;cursor:pointer;border:1.5px solid #ffffff66;box-shadow:0 8px 20px #0009}
+#sh382Box .s382ev{background:linear-gradient(160deg,#7b2ff7e6,#ff2e7ee6 60%,#ff7a00e6)}
+#sh382Box .s382sup{background:linear-gradient(160deg,#ff2e63e6,#ff7a00e6 55%,#ffb300e6)}
+#sh382Box .s382ic{font-size:26px;line-height:1.1;filter:drop-shadow(0 3px 5px #000a)}
+#sh382Box b{display:block;font-size:11px;line-height:1.15;text-shadow:0 2px 4px #000}
+#sh382Box small{display:block;font-size:9px;line-height:1.25;color:#fffbe6;text-shadow:0 1px 3px #000;overflow:hidden}
+#sh382Box .s382bar{height:6px;border-radius:99px;background:#0007;margin:4px 2px 2px;overflow:hidden}
+#sh382Box .s382bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#00e5ff,#7CFC00,#ffd600);transition:width .5s}
+#sh382Box .s382dots{position:absolute;left:0;right:0;bottom:4px;text-align:center;z-index:2;pointer-events:none}
+#sh382Box .s382dots i{display:inline-block;width:6px;height:6px;border-radius:99px;background:#ffffff88;margin:0 2px;transition:all .3s}
+#sh382Box .s382dots i.on{width:14px;background:#fff}
+#sh382Box .s382live{display:inline-block;background:#ff0033;border-radius:99px;padding:0 6px;font-size:8.5px;font-weight:800;animation:s382pulse 1.2s infinite}
+@keyframes s382pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+#sh382Game{position:fixed;right:max(78px,calc(50vw - 206px));bottom:calc(84px + env(safe-area-inset-bottom));width:56px;z-index:24;display:none;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none}
+#sh382Game .s382gic{width:46px;height:46px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:25px;border:2px solid #ffd76a;box-shadow:0 6px 16px #000a,0 0 14px #ffb30066;transition:transform .35s,opacity .35s}
+#sh382Game.flip .s382gic{transform:rotateY(90deg) scale(.8);opacity:.3}
+#sh382Game small{display:block;margin-top:2px;font-size:8.5px;font-weight:800;color:#fff;background:#000a;border-radius:99px;padding:1px 2px;text-shadow:0 1px 2px #000;white-space:nowrap;overflow:hidden}
+@media (max-height:700px){#sh382Box{bottom:calc(160px + env(safe-area-inset-bottom));height:96px;width:78px}#sh382Box .s382ic{font-size:22px}}
+</style>
+<script id="sh382js">
+/* Board382: Event + Room Support carousel (swipe + auto), rocket-er pashe game icon rotate. Voice untouched. */
+(function(){try{
+var box=document.createElement('div');box.id='sh382Box';
+box.innerHTML='<div class="s382track">'
++'<div class="s382slide s382ev" data-i="0"><div class="s382ic">🎉</div><b>Event</b><small id="s382EvTxt">Tap to see events</small></div>'
++'<div class="s382slide s382sup" data-i="1"><div class="s382ic">❤️</div><b>Room Support</b><small id="s382SupTxt">Weekly reward</small><div class="s382bar"><i id="s382Bar" style="width:0%"></i></div><small id="s382Sup2">3M play = 300K</small></div>'
++'</div><div class="s382dots"><i class="on"></i><i></i></div>';
+document.body.appendChild(box);
+var gbox=document.createElement('div');gbox.id='sh382Game';
+gbox.innerHTML='<div class="s382gic" id="s382Gic">🐘</div><small id="s382Gname">Greedy</small>';
+document.body.appendChild(gbox);
+
+var idx=0,pauseUntil=0,slides=box.querySelectorAll('.s382slide'),dots=box.querySelectorAll('.s382dots i');
+function show(n){idx=((n%2)+2)%2;
+ for(var i=0;i<slides.length;i++){var d=i-idx;if(d>1)d-=2;if(d<-1)d+=2;
+  slides[i].style.transform='translateX('+(d*100)+'%)';slides[i].style.zIndex=(d===0?2:1)}
+ for(var j=0;j<dots.length;j++)dots[j].className=(j===idx?'on':'');}
+show(0);
+setInterval(function(){try{
+ if(box.style.display!=='block')return;
+ if(Date.now()<pauseUntil)return;
+ show(idx+1);
+}catch(e){}},3600);
+/* swipe + tap */
+var tx=null,ty=null,moved=false;
+box.addEventListener('touchstart',function(e){var t=e.changedTouches[0];tx=t.clientX;ty=t.clientY;moved=false},{passive:true});
+box.addEventListener('touchmove',function(e){if(tx==null)return;var t=e.changedTouches[0];
+ if(Math.abs(t.clientX-tx)>14)moved=true;},{passive:true});
+box.addEventListener('touchend',function(e){if(tx==null)return;var t=e.changedTouches[0];
+ var dx=t.clientX-tx,dy=t.clientY-ty;tx=null;
+ if(Math.abs(dx)>26&&Math.abs(dx)>Math.abs(dy)){show(idx+(dx<0?1:-1));pauseUntil=Date.now()+8000;return}
+ if(!moved&&Math.abs(dx)<12&&Math.abs(dy)<12){
+  if(idx===0){if(typeof openEvents==='function')openEvents()}
+  else if(typeof openRoomSupport==='function')openRoomSupport(0);
+ }},{passive:true});
+box.addEventListener('click',function(e){/* mouse fallback (desktop/MuMu) */
+ if('ontouchstart' in window)return;
+ if(idx===0){if(typeof openEvents==='function')openEvents()}
+ else if(typeof openRoomSupport==='function')openRoomSupport(0);});
+
+/* event slide text: live event thakle LIVE + title */
+function renderEvent(){try{
+ var list=(typeof eventList==='function')?eventList():[];
+ var live=null,first=null;
+ for(var i=0;i<list.length;i++){if(!first)first=list[i];if(list[i]&&list[i].live){live=list[i];break}}
+ var el=document.getElementById('s382EvTxt');if(!el)return;
+ if(live)el.innerHTML='<span class="s382live">🔴 LIVE</span><br>'+esc(String(live.title||'Event').slice(0,26));
+ else if(first)el.textContent=String(first.title||'Upcoming event').slice(0,30);
+ else el.textContent='Tap to see events';
+}catch(e){}}
+
+/* support slide: room weekly total + amar progress/claim (server total, rsLoad cache) */
+var supBusy=false,supAt=0;
+function renderSupport(){try{
+ if(supBusy||Date.now()-supAt<90000)return;
+ if(typeof rsLoad!=='function'||typeof room==='undefined'||!room||!me)return;
+ supBusy=true;supAt=Date.now();
+ rsLoad(0).then(function(data){supBusy=false;try{
+  var rt=(data.rooms[String(room.id)]||{}).total||0;
+  var my=(data.users[String(me.id)]||{}).total||0;
+  var claimed=data.claimed[String(me.id)]||0;
+  var info=rsRewardFor(my);var due=Math.max(0,info.reward-claimed);
+  var t1=document.getElementById('s382SupTxt'),t2=document.getElementById('s382Sup2'),bar=document.getElementById('s382Bar');
+  if(t1)t1.textContent='Room 🪙 '+fmt(rt)+' / week';
+  if(bar)bar.style.width=(info.next?Math.min(100,my/info.next[0]*100):100)+'%';
+  if(t2)t2.textContent=due>0?('🎁 Claim 🪙 '+fmt(due)):(info.next?(fmt(my)+' / '+fmt(info.next[0])+' → '+fmt(info.next[1])):'All tiers done ✓');
+ }catch(e){}}).catch(function(){supBusy=false});
+}catch(e){supBusy=false}}
+
+/* rocket-er pashe game icon ekta ekta ghore, tap-e oi game khule */
+var GAMES382=[
+ {n:'GreedyBaby',label:'Greedy',icon:'🐘',bg:'linear-gradient(160deg,#7b2ff7,#ff2e7e)'},
+ {n:'Lucky777',label:'Lucky 777',icon:'7️⃣',bg:'linear-gradient(160deg,#ff2e63,#ff7a00)'},
+ {n:'CrazyFruit',label:'Crazy Fruit',icon:'🍇',bg:'linear-gradient(160deg,#00b09b,#96c93d)'},
+ {n:'CrashRocket',label:'Crash',icon:'📈',bg:'linear-gradient(160deg,#fc4a1a,#f7b733)'},
+ {n:'Ludo',label:'Ludo',icon:'🎲',bg:'linear-gradient(160deg,#2193b0,#6dd5ed)'}];
+var gi=0;
+function renderGame(){try{
+ var g=GAMES382[gi],ic=document.getElementById('s382Gic'),nm=document.getElementById('s382Gname');
+ if(ic){ic.textContent=g.icon;ic.style.background=g.bg}
+ if(nm)nm.textContent=g.label;
+}catch(e){}}
+renderGame();
+setInterval(function(){try{
+ if(gbox.style.display!=='block')return;
+ gbox.className='flip';
+ setTimeout(function(){gi=(gi+1)%GAMES382.length;renderGame();gbox.className=''},360);
+}catch(e){}},2600);
+gbox.addEventListener('click',function(){try{
+ var g=GAMES382[gi];
+ if(typeof GAME_LIST==='undefined'||typeof openGameByIndex!=='function')return;
+ for(var i=0;i<GAME_LIST.length;i++){if(GAME_LIST[i][1]===g.n){
+  var c=(typeof gameCfg==='function')?gameCfg(g.n):{};
+  if(g.n!=='GreedyBaby'&&c&&c.on===false){toast('This game is off');return}
+  openGameByIndex(i);return}}
+}catch(e){}});
+
+/* shudhu room-er bhitore dekhabe; modal/game khola thakle lukiye thakbe */
+function vis382(){try{
+ var rv=document.getElementById('roomView');
+ var inRoom=!!(typeof room!=='undefined'&&room&&typeof me!=='undefined'&&me
+  &&!(typeof roomMinimized!=='undefined'&&roomMinimized)
+  &&rv&&rv.style.display==='block');
+ var modal=document.getElementById('modal');
+ var modalOpen=!!(modal&&modal.style.display&&modal.style.display!=='none'
+  &&getComputedStyle(modal).display!=='none');
+ var showIt=inRoom&&!modalOpen;
+ box.style.display=showIt?'block':'none';
+ gbox.style.display=showIt?'block':'none';
+ if(showIt){renderEvent();renderSupport()}
+}catch(e){}}
+setInterval(vis382,700);vis382();
 }catch(e){}})();
 </script>
 </body></html>
