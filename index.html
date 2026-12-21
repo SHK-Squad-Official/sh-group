@@ -7592,7 +7592,7 @@ if(totalAll>50000000000)return toast('Total gift is too big. Reduce quantity or 
 if(!await spend(totalAll))return;
 const batch='gift'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const gvs=recs.map((rec,k)=>({giftId:batch+'-'+rec.id+'-'+k,icon:g[0],name:g[1],price:g[2],qty:giftQty,total:per,diamonds:per,
-to:rec.name,toId:rec.id,sender:me.name,senderId:me.id,senderAvatar:extra.avatar||'',roomId:room?room.id:null,roomName:room?room.name:'',roomDisplayId:room?roomDisplayId(room):'',roomOwnerId:room?room.owner_id:null,at:Date.now()}));
+to:rec.name,toId:rec.id,sender:me.name,senderId:me.id,senderAvatar:'',roomId:room?room.id:null,roomName:room?room.name:'',roomDisplayId:room?roomDisplayId(room):'',roomOwnerId:room?room.owner_id:null,at:Date.now()}));
 gvs.forEach(gv=>{addContrib(per,g[1],{giftId:gv.giftId,roomId:gv.roomId,name:me.name,avatar:extra.avatar||'',senderId:me.id,toId:gv.toId,at:gv.at});
 extra.giftRecord.push({giftId:gv.giftId,gift:g[1],icon:g[0],to:gv.to,toId:gv.toId,qty:giftQty,total:per,at:gv.at})});saveExtra();
 const toLabel=recs.length===1?recs[0].name:recs.length+' people';
@@ -10714,7 +10714,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-rocket-overlay-in-room-372';
+const SH_BUILD='2026-12-21-cup-server-total-373';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -13667,6 +13667,161 @@ wrap372('openGame');wrap372('closeModal');wrap372('closeGameModal');
 setInterval(sweep372,200);
 document.addEventListener('visibilitychange',function(){sweep372()});
 sweep372();
+}catch(e){}})();
+</script>
+
+<script id="sh373">
+/* Board373: room cup/contribution coin SAME for every user (server total).
+   Root cause: cup total was computed from each phone's local extra.contrib.
+   fetchRoomContrib fetched only the latest 80 gift messages and the room
+   gift poll only 30, shTrimExtra capped local contrib at 300 rows, so a
+   phone that had been in the room (owner) showed far more cup coins than
+   another user entering later (verified room 3: 117 server gifts in 31d
+   = 4,314,204,500 coins, latest-80 fetch = only 1,477,439,500).
+   Fix: fetchRoomContrib now paginates ALL server __SH_GIFT__ rows for the
+   room (last 31 days, 100/page), dedupes by giftId, merges minimal rows
+   (no avatar base64) into extra.contrib, and drops local-only gift rows
+   older than 3 minutes that are not on the server, so every phone shows
+   the identical server total/list. Result is cached per room in
+   localStorage with maxId; later entries fetch only newer rows
+   (id>maxId), so egress stays low. New gift events no longer embed the
+   sender avatar. Voice untouched. */
+(function(){try{
+var caches373={},busy373={},at373={};
+function key373(rid){return 'shg_cup373_'+rid}
+function load373(rid){
+ if(caches373[rid])return caches373[rid];
+ var c=null;
+ try{c=JSON.parse(localStorage.getItem(key373(rid))||'null')}catch(e){}
+ if(!c||!Array.isArray(c.rows))c={maxId:0,at:0,rows:[],complete:false};
+ var cutoff=Date.now()-31*864e5;
+ c.rows=c.rows.filter(function(r){return r&&(Number(r.at)||0)>=cutoff});
+ caches373[rid]=c;return c}
+function save373(rid){var c=caches373[rid];if(!c)return;
+ try{localStorage.setItem(key373(rid),JSON.stringify(c))}catch(e){
+  try{c.rows=c.rows.slice(-800);localStorage.setItem(key373(rid),JSON.stringify(c))}catch(e2){}}}
+function merge373(rid){
+ var c=load373(rid);if(!c.complete)return false;
+ var serverIds={},changed=false;
+ c.rows.forEach(function(r){serverIds[String(r.giftId)]=r});
+ var now=Date.now(),keep=[];
+ (extra.contrib||[]).forEach(function(r){
+  if(!r||String(r.room)!==String(rid)||!(typeof isGiftContrib==='function'&&isGiftContrib(r))){keep.push(r);return}
+  var gid=r.giftId!=null?String(r.giftId):'';
+  if(gid&&serverIds[gid])return; /* server row replaces local copy */
+  if(now-(Number(r.at)||0)<180000){keep.push(r);return} /* just-sent, insert pending */
+  changed=true; /* local-only old row: not on server, drop for same total */
+ });
+ c.rows.forEach(function(r){keep.push({room:rid,name:r.name||'',senderId:r.senderId,avatar:'',
+  toId:r.toId!=null?r.toId:null,amount:Number(r.amount)||0,at:Number(r.at)||0,
+  label:r.label||'Gift',kind:'gift',giftId:r.giftId})});
+ keep.sort(function(a,b){return (Number(a.at)||0)-(Number(b.at)||0)});
+ if(keep.length!==(extra.contrib||[]).length)changed=true;
+ extra.contrib=keep.slice(-2500);
+ return changed}
+/* local contrib cap 300 was evicting cup history on save */
+if(typeof shTrimExtra==='function'&&!shTrimExtra.__sh373){
+ var _trim373=shTrimExtra;
+ shTrimExtra=function(){var keep=(extra.contrib||[]).slice(-2500);
+  keep.forEach(function(r){if(r&&r.avatar&&String(r.avatar).length>2000)r.avatar=''});
+  var r=_trim373.apply(this,arguments);extra.contrib=keep;return r};
+ shTrimExtra.__sh373=1}
+/* addContrib slice(-1000) could evict merged server rows: re-merge after */
+if(typeof addContrib==='function'&&!addContrib.__sh373){
+ var _add373=addContrib;
+ addContrib=function(amount,label,meta){
+  var r=_add373.apply(this,arguments);
+  try{var rid=meta&&meta.roomId!=null?meta.roomId:(typeof room!=='undefined'&&room?room.id:null);
+   if(rid!=null&&load373(rid).complete)merge373(rid)}catch(e){}
+  return r};
+ addContrib.__sh373=1}
+function parse373(m,rid){
+ try{var gv=JSON.parse(m.text);if(!gv)return null;
+  if(gv.senderId!=null&&m.profile_id!=null&&String(gv.senderId)!==String(m.profile_id))return null;
+  var total=typeof giftTotalOf==='function'?giftTotalOf(gv):(Number(gv.total)||0);
+  if(!total)return null;
+  var at=Number(gv.at)||Date.parse(m.created_at||'')||Date.now();
+  return{room:rid,name:gv.sender||'',senderId:gv.senderId!=null?gv.senderId:m.profile_id,
+   toId:gv.toId!=null?gv.toId:null,amount:total,at:at,label:gv.name||'Gift',
+   kind:'gift',giftId:gv.giftId||('msg'+m.id),_msgId:Number(m.id)||0,_gv:gv};
+ }catch(e){return null}}
+function fetch373(rid,force){
+ if(typeof db==='undefined'||!db||rid==null)return Promise.resolve(false);
+ if(busy373[rid])return busy373[rid];
+ if(!force&&Date.now()-(at373[rid]||0)<10000)return Promise.resolve(false);
+ at373[rid]=Date.now();
+ var c=load373(rid);
+ var known={};c.rows.forEach(function(r){known[String(r.giftId)]=1});
+ var incremental=!!(c.complete&&c.maxId);
+ var since=new Date(Date.now()-31*864e5).toISOString();
+ var offset=0,pages=0,newRows=[],maxId=c.maxId||0,complete=false;
+ function page(){
+  var q=db.from('messages').select('id,room_id,profile_id,text,created_at')
+   .eq('name','__SH_GIFT__').eq('room_id',rid);
+  q=incremental?q.gt('id',c.maxId):q.gte('created_at',since);
+  return q.order('id',{ascending:true}).range(offset,offset+99).then(function(r){
+   if(r&&r.error)throw r.error;
+   var rows=(r&&r.data)||[];
+   rows.forEach(function(m){
+    maxId=Math.max(maxId,Number(m.id)||0);
+    var row=parse373(m,rid);if(!row)return;
+    if(known[String(row.giftId)])return;
+    known[String(row.giftId)]=1;newRows.push(row)});
+   pages++;offset+=rows.length;
+   if(rows.length===100&&pages<200)return page();
+   complete=rows.length<100;return null})}
+ busy373[rid]=page().then(function(){
+  busy373[rid]=null;
+  if(!complete&&!incremental)return false;
+  var cutoff=Date.now()-31*864e5;
+  var recent=[];
+  newRows.forEach(function(row){
+   if(row.at<cutoff)return;
+   var gv=row._gv;delete row._gv;delete row._msgId;
+   c.rows.push(row);
+   if(Date.now()-row.at<120000)recent.push({row:row,gv:gv})});
+  c.rows=c.rows.filter(function(r){return (Number(r.at)||0)>=cutoff});
+  c.rows.sort(function(a,b){return (Number(a.at)||0)-(Number(b.at)||0)});
+  c.maxId=maxId;c.at=Date.now();c.complete=true;
+  save373(rid);
+  var changed=merge373(rid)||newRows.length>0;
+  try{if(typeof lastGiftMsgId!=='undefined')lastGiftMsgId=Math.max(lastGiftMsgId||0,maxId)}catch(e){}
+  /* rocket: recent gifts may launch (dedupe inside), older = baseline only */
+  try{recent.forEach(function(x){if(typeof addRocketGift==='function')
+    addRocketGift(x.row.amount,rid,x.row.giftId,x.gv)});
+   if(typeof syncRocketBaseline==='function')syncRocketBaseline(rid)}catch(e){}
+  var senderIds=c.rows.map(function(r){return r.senderId}).filter(function(x){return x!=null});
+  var done=function(){
+   if(typeof saveExtra==='function')saveExtra();
+   if(typeof updateContribLabel==='function')updateContribLabel();
+   if(typeof refreshContributionModal==='function')refreshContributionModal();
+   if(typeof room!=='undefined'&&room&&String(room.id)===String(rid)&&typeof renderRocket==='function')renderRocket();
+   return changed};
+  if(senderIds.length&&typeof fetchProfiles==='function')
+   return fetchProfiles(senderIds,true).then(done,done);
+  return done();
+ },function(){busy373[rid]=null;return false});
+ return busy373[rid]}
+fetchRoomContrib=function(rid,force){return fetch373(rid,force)};
+/* cup label/modal always from merged server rows; refresh if stale */
+if(typeof roomContribTotal==='function'&&!roomContribTotal.__sh373){
+ var _total373=roomContribTotal;
+ roomContribTotal=function(tab){
+  try{if(typeof room!=='undefined'&&room){
+   var c=load373(room.id);
+   if(c.complete)merge373(room.id);
+   if(Date.now()-(at373[room.id]||0)>60000)fetch373(room.id,false);
+  }}catch(e){}
+  return _total373(tab)};
+ roomContribTotal.__sh373=1}
+if(typeof openContribution==='function'&&!openContribution.__sh373){
+ var _open373=openContribution;
+ openContribution=function(tab,skipFetch){
+  try{if(typeof room!=='undefined'&&room&&load373(room.id).complete)merge373(room.id)}catch(e){}
+  return _open373(tab,skipFetch)};
+ openContribution.__sh373=1}
+/* already inside a room when this build loads: sync its cup now */
+try{if(typeof room!=='undefined'&&room)setTimeout(function(){fetch373(room.id,true)},800)}catch(e){}
 }catch(e){}})();
 </script>
 </body></html>
