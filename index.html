@@ -9723,7 +9723,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
 evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-21-background-voice-keepalive';
+const SH_BUILD='2026-12-21-svip-name-wave-runs-all-modes';
 /* Permanent quota safeguard: throttled self-cleanup (once/day/phone, background, silent).
    Deletes only transient rows; profiles/rooms/coins/family/follow/invite/admin config never touched. */
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
@@ -10442,4 +10442,9 @@ html.sh-lite .svipname.svipredbluerun,html.sh-slow .svipname.svipredbluerun,html
 @media(prefers-reduced-motion:reduce){.svipname.svipredbluerun,.nameScroll>i{animation:none!important}}
 @media(max-width:380px){.seat small{max-width:104px!important}#roomView .seat small .svipname,#roomView .seat small .normalname{max-width:94px!important;font-size:12px!important}.seat small .nameScroll{max-width:92px!important}}
 </style>
-</body></html>
+<style id="sh280">/* Board280: SVIP4-9 name water wave must RUN in room seat on every perf mode (lite/slow/smooth included; most phones get sh-lite which killed it). Cheap background-position only. */
+@keyframes svipWave280{0%{background-position:300% 30%}50%{background-position:150% 70%}100%{background-position:0% 30%}}
+.svipname.svipredbluerun,html.sh-smooth .svipname.svipredbluerun,html.sh-lite .svipname.svipredbluerun,html.sh-slow .svipname.svipredbluerun,html.sh-ulite .svipname.svipredbluerun{background-image:linear-gradient(100deg,#ff1744 0%,#ff5c8a 12%,#ffffff 20%,#69f0ff 30%,#2979ff 42%,#7c4dff 52%,#ff40a0 62%,#ffffff 72%,#40c4ff 82%,#ff5c8a 92%,#ff1744 100%)!important;background-size:300% 200%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;font-weight:1000!important;animation:svipWave280 2.4s linear infinite!important;will-change:background-position}
+.svipname.svipredbluerun.svipname4{animation-duration:3s!important}.svipname.svipredbluerun.svipname5{animation-duration:2.7s!important}.svipname.svipredbluerun.svipname6{animation-duration:2.4s!important}.svipname.svipredbluerun.svipname7{animation-duration:2.1s!important}.svipname.svipredbluerun.svipname8{animation-duration:1.9s!important}.svipname.svipredbluerun.svipname9{animation-duration:1.6s!important}
+@media(prefers-reduced-motion:reduce){.svipname.svipredbluerun{animation-duration:6s!important}}
+</style></body></html>
