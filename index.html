@@ -2503,11 +2503,11 @@ html.sh-lite .card,html.sh-lite .listrow,html.sh-lite .sheet{box-shadow:0 1px 5p
 .onlineMedals span{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#fff8e1,#ffe082);box-shadow:inset 0 0 0 1px #ffca28;font-size:14px}
 .onlineEmpty{text-align:center;color:#999;padding:28px 10px}
 @media(max-width:380px){.onlineSheet{padding-left:12px;padding-right:12px}.onlineRoomCover{width:64px;height:64px;flex-basis:64px}.onlineAvatar{width:52px;height:52px;flex-basis:52px}.onlineFollow{padding:8px 14px}}
-#magicBallBtn{position:absolute;right:6px;top:74px;z-index:26;width:54px;height:62px;margin:0;padding:0;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#magicBallBtn{position:absolute;right:2px;top:74px;z-index:26;width:66px;height:78px;margin:0;padding:0;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #magicBallBtn .mbOrb{position:relative;display:block;width:46px;height:46px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff 0 6%,#f5d0fe 14%,#c084fc 34%,#7b2ff7 62%,#2b1055 100%);box-shadow:0 0 18px #a855f7cc,0 0 34px #7b2ff766,inset -8px -10px 18px #1e1b4bcc,inset 6px 8px 14px #ffffff88}
 #magicBallBtn .mbOrb:before{content:"✦  ✧";position:absolute;inset:9px 0 auto;text-align:center;color:#fff;font-size:13px;text-shadow:0 0 8px #fff,0 0 14px #e879f9}
 #magicBallBtn .mbOrb:after{content:"";position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);width:30px;height:10px;background:linear-gradient(180deg,#4c1d95,#1e1b4b);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);filter:drop-shadow(0 3px 5px #000a)}
-#seatSheetWrap{position:fixed;inset:0;z-index:65;display:none;background:rgba(0,0,0,.45)}
+#magicBallBtn .mbPendingBadge{position:absolute;left:50%;bottom:0;transform:translateX(-50%);max-width:66px;padding:2px 7px;border-radius:99px;background:linear-gradient(180deg,#fde047,#f59e0b);color:#451a03;font-size:10.5px;font-weight:900;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 3px 10px #0009,0 0 12px #facc1599;border:1px solid #fef08a} #magicBallBtn .mbPendingBadge[hidden]{display:none} .mbClaimBig{display:block;width:100%;margin:0 0 9px;padding:12px;border:0;border-radius:12px;background:linear-gradient(180deg,#fde047,#f59e0b);color:#451a03;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 6px 16px #0008,0 0 16px #facc1566} .mbClaimBig:active{transform:scale(.98)} .mbCumLine{margin:-3px 0 9px;text-align:center;font-size:11.5px;color:#e9d5ff} #seatSheetWrap{position:fixed;inset:0;z-index:65;display:none;background:rgba(0,0,0,.45)}
 #seatSheetWrap.open{display:block}
 #seatSheet{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(430px,100%);background:#fff;color:#222;border-radius:18px 18px 0 0;padding:6px 0 calc(6px + env(safe-area-inset-bottom));box-shadow:0 -10px 34px #0009;animation:seatSheetUp .24s ease-out}
 @keyframes seatSheetUp{from{transform:translate(-50%,100%)}to{transform:translate(-50%,0)}}
@@ -3499,7 +3499,7 @@ html.sh-lite #roomView .roomidbox,html.sh-lite #roomView .trophybtn,html.sh-lite
 <div id="announce"></div><button class="trophybtn" onclick="openContribution()">🏆 <span id="contrib">0</span> ›</button></div>
 <div class="topbtns"><button class="rtSettings" id="rtSettingsBtn" style="display:none" onclick="roomSettings()" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8.2A3.8 3.8 0 1 0 12 15.8 3.8 3.8 0 0 0 12 8.2Z" fill="#fff"/><path d="M19.4 13.5c.1-.5.1-1 0-1.5l2-1.6-2-3.4-2.4 1a8 8 0 0 0-1.3-.8L15.3 4h-4l-.4 2.6a8 8 0 0 0-1.3.8l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 1.5l-2 1.6 2 3.4 2.4-1c.4.3.8.6 1.3.8l.4 2.6h4l.4-2.6c.5-.2.9-.5 1.3-.8l2.4 1 2-3.4-2-1.6Z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/></svg></button><button class="rtShare" onclick="shareRoom()" title="Share" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.3 10.8 15.2 6.7M8.3 13.2l6.9 4.1" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/><circle cx="5.8" cy="12" r="3" fill="#fff"/><circle cx="18" cy="5.5" r="3" fill="#fff"/><circle cx="18" cy="18.5" r="3" fill="#fff"/><circle cx="5.8" cy="12" r="1.15" fill="#079b72"/><circle cx="18" cy="5.5" r="1.15" fill="#079b72"/><circle cx="18" cy="18.5" r="1.15" fill="#079b72"/></svg></button><button class="rtExit" onclick="confirmLeave()" title="Exit" aria-label="Exit"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M6.7 6.2a8 8 0 1 0 10.6 0" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></button></div></div>
 <p id="voiceNote"></p>
-<button id="magicBallBtn" style="display:none" onclick="openMagicBall()" title="Magic Ball" aria-label="Magic Ball"><span class="mbOrb"></span></button><div class="roomside"><div class="sidebtn" onclick="openEvents()"><div class="evicon ev1" id="roomEventIcon">🎁</div>Event</div><div class="sidebtn" onclick="openLuckyBag()"><div class="evicon ev2">🧧</div>Lucky Bag</div><div class="sidebtn" onclick="rocketPanel()"><div class="evicon ev3">🚀</div>Rocket</div><div class="sidebtn" onclick="openContribution()"><div class="evicon ev4">🏆</div>Ranking</div></div><div id="roomCoverBanner"></div><div class="seats" id="seats"></div><div style="text-align:center"><span class="comemic">🎙️ Come on mic and chat together~</span></div>
+<button id="magicBallBtn" style="display:none" onclick="openMagicBall()" title="Magic Ball" aria-label="Magic Ball"><span class="mbOrb"></span><span id="magicPendingBadge" class="mbPendingBadge" hidden></span></button><div class="roomside"><div class="sidebtn" onclick="openEvents()"><div class="evicon ev1" id="roomEventIcon">🎁</div>Event</div><div class="sidebtn" onclick="openLuckyBag()"><div class="evicon ev2">🧧</div>Lucky Bag</div><div class="sidebtn" onclick="rocketPanel()"><div class="evicon ev3">🚀</div>Rocket</div><div class="sidebtn" onclick="openContribution()"><div class="evicon ev4">🏆</div>Ranking</div></div><div id="roomCoverBanner"></div><div class="seats" id="seats"></div><div style="text-align:center"><span class="comemic">🎙️ Come on mic and chat together~</span></div>
 <div class="welcomebox">Welcome to SH-Group! Please respect each other and talk politely. Abusing, third-party advertising, fake official information and politically sensitive topics are strictly prohibited. Please report if you find these situations.</div><div class="announceWrap"><div class="announcebox" id="announceBox" onclick="toggleAnnouncement(event)" title="Announcement"><div class="announceHead"><span>Announcement</span><span class="editpen" onclick="event.stopPropagation();editAnnouncement()">✎</span><span class="announceToggle">⌃</span></div><div id="roomAnnounce2"></div></div></div>
 <div id="chat"></div>
 <div class="glass" id="rocketBox"></div>
@@ -4900,11 +4900,15 @@ h+=`<button class="ssRow" onclick="seatMenuMute()">${muteLabel}</button>`}
 h+=`<button class="ssRow ssCancel" onclick="closeSeatSheet()">Cancel</button>`;return h}
 function showSeatSheet(no,head){seatSheetNo=no;const w=document.getElementById('seatSheetWrap'),sh=document.getElementById('seatSheet');if(!w||!sh)return;sh.innerHTML=seatSheetHtml(no,head);w.classList.add('open')}
 function openSeatSheet(no){showSeatSheet(Number(no),false)}
+function magicUpdateOrb(){try{const bd=document.getElementById('magicPendingBadge');if(!bd||!me)return;const pend=Math.max(0,Number(magicWallet().pending)||0);if(pend>0&&isOwner()){bd.hidden=false;bd.textContent='🪙 '+fmt(pend)}else{bd.hidden=true;bd.textContent=''}}catch(e){}}
 function updateMagicBallVisibility(){const own=isOwner();const b=document.getElementById('magicBallBtn');
 if(b&&window._magicVisState!==own){window._magicVisState=own;b.style.display=own?'':'none'}
 if(!own&&typeof closeMagicBall==='function')closeMagicBall();
+if(own){magicUpdateOrb();if(typeof magicSyncServer==='function')magicSyncServer()}
 return own}
-function openMagicBall(){if(!updateMagicBallVisibility())return;magicRender();const p=document.getElementById('magicBallPage');if(p&&isOwner())p.classList.add('open')}
+async function openMagicBall(){if(!updateMagicBallVisibility())return;try{if(typeof magicSyncServer==='function')await magicSyncServer(true)}catch(e){}
+if(typeof claimMagicBonus==='function')claimMagicBonus();
+magicRender();const p=document.getElementById('magicBallPage');if(p&&isOwner())p.classList.add('open')}
 function closeSeatSheet(){const w=document.getElementById('seatSheetWrap');if(w)w.classList.remove('open');seatSheetNo=null}
 function seatMenuOnMic(no){closeSeatSheet();let target=no;
 if(target==null){if(mySeat)return;const locks=seatLocks();target=emptySeatNos().find(n=>!locks.includes(n));if(target==null){if(isOwner()&&!seats.some(x=>Number(x.seat_no)===0))target=0;else return}}
@@ -5003,9 +5007,9 @@ function magicDayKey(d){d=d||new Date();try{return new Intl.DateTimeFormat('en-C
 function magicWallet(){extra.magicBall=extra.magicBall&&typeof extra.magicBall==='object'?extra.magicBall:{};
 extra.magicBall.wallets=extra.magicBall.wallets&&typeof extra.magicBall.wallets==='object'?extra.magicBall.wallets:{};
 const k=String(me?me.id:'0');
-if(!extra.magicBall.wallets[k])extra.magicBall.wallets[k]={total:0,since:Date.now(),giftSeen:[],days:{}};
+if(!extra.magicBall.wallets[k])extra.magicBall.wallets[k]={total:0,pending:0,claimedBonus:0,magicAt:0,since:Date.now(),giftSeen:[],days:{}};
 const w=extra.magicBall.wallets[k];
-w.total=Number(w.total)||0;w.since=Number(w.since)||Date.now();
+w.total=Number(w.total)||0;w.pending=Math.max(0,Number(w.pending)||0);w.claimedBonus=Math.max(0,Number(w.claimedBonus)||0);w.magicAt=Number(w.magicAt)||0;w.since=Number(w.since)||Date.now();
 w.giftSeen=Array.isArray(w.giftSeen)?w.giftSeen:[];w.days=w.days&&typeof w.days==='object'?w.days:{};
 return w}
 function magicDay(key){const w=magicWallet();key=key||magicDayKey();
@@ -5040,11 +5044,39 @@ onmic10:min(d.micSec,10),onmic30:min(d.micSec,30),onmic60:min(d.micSec,60)};
 out._done={enter2day:!!(d.entered.length>5&&y&&Array.isArray(y.entered)&&y.entered.length>5)};
 return out}
 function magicTaskDone(t,prog){if(prog._done&&t.id in prog._done)return !!prog._done[t.id];return (prog[t.id]||0)>=t.target}
+let _magicPubTimer=null,_magicPubAt=0,_magicSyncAt=0,_magicClaimBusy=false;
+async function magicPublishServer(kind,amount,giftId,force){try{if(!db||!me)return false;
+const now=Date.now();
+if(!force&&now-_magicPubAt<3000){clearTimeout(_magicPubTimer);_magicPubTimer=setTimeout(()=>magicPublishServer(kind,amount,giftId,true),3200);return false}
+_magicPubAt=now;const w=magicWallet();
+const ev={userId:me.id,pending:w.pending,total:w.total,claimedBonus:w.claimedBonus,giftSeen:w.giftSeen.slice(-300),kind:kind||'sync',amount:Number(amount)||0,giftId:giftId||null,at:Math.max(now,w.magicAt||0)};
+w.magicAt=ev.at;
+const rid=(room&&room.id)||(typeof rechargeRoomId==='function'?await rechargeRoomId():null);if(!rid)return false;
+const r=await db.from('messages').insert({room_id:rid,profile_id:me.id,name:'__SH_MAGICBALL__',text:JSON.stringify(ev)});
+return !r.error}catch(e){return false}}
+async function magicSyncServer(force){try{if(!db||!me)return false;
+const now=Date.now();if(!force&&now-_magicSyncAt<30000)return false;_magicSyncAt=now;
+const q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_MAGICBALL__').eq('profile_id',me.id).order('id',{ascending:false}).limit(1);
+if(q.error||!q.data||!q.data.length)return false;
+const ev=JSON.parse(q.data[0].text);if(!ev||String(ev.userId)!==String(me.id))return false;
+const w=magicWallet();if(!(Number(ev.at)>Number(w.magicAt||0)))return false;
+w.pending=Math.max(0,Number(ev.pending)||0);
+w.total=Math.max(Number(w.total)||0,Number(ev.total)||0);
+w.claimedBonus=Math.max(Number(w.claimedBonus)||0,Number(ev.claimedBonus)||0);
+if(Array.isArray(ev.giftSeen)){const seen=new Set(w.giftSeen);ev.giftSeen.forEach(id=>{if(!seen.has(id)){seen.add(id);w.giftSeen.push(id)}});w.giftSeen=w.giftSeen.slice(-2000)}
+w.magicAt=Number(ev.at);saveExtra();magicUpdateOrb();magicRerender();return true}catch(e){return false}}
+function claimMagicBonus(){try{if(!me||!isOwner()||_magicClaimBusy)return 0;
+const w=magicWallet();const amount=Math.floor(Number(w.pending)||0);if(amount<=0)return 0;
+_magicClaimBusy=true;w.pending=0;w.claimedBonus=(Number(w.claimedBonus)||0)+amount;w.total=(Number(w.total)||0)+amount;w.magicAt=Date.now();
+me.coins=(Number(me.coins)||0)+amount;saveExtra();saveMe();syncCoins();
+magicPublishServer('claim',amount,null,true);magicUpdateOrb();magicRerender();
+toast('🔮 Magic Ball bonus claimed +🪙 '+fmtFull(amount)+' · Wallet balance: 🪙 '+fmtFull(me.coins));
+_magicClaimBusy=false;return amount}catch(e){_magicClaimBusy=false;return 0}}
 function magicClaim(id){if(!me||!isOwner())return;const t=MAGIC_TASKS.find(x=>x.id===id);if(!t)return;
 const d=magicDay(),w=magicWallet();
 if(d.claimed.includes(id))return;
 if(!magicTaskDone(t,magicProgress()))return toast('Task is not complete yet');
-d.claimed.push(id);w.total+=t.reward;me.coins+=t.reward;
+d.claimed.push(id);w.total+=t.reward;w.magicAt=Date.now();me.coins+=t.reward;
 saveExtra();saveMe();syncCoins();magicRender();
 if(typeof queueGrant==='function')queueGrant('🔮','Magic Ball task reward +🪙 '+fmtFull(t.reward)+' coins! 🎉',t.title+' · Balance: 🪙 '+fmtFull(me.coins));
 else toast('🔮 +🪙 '+fmtFull(t.reward)+' coins')}
@@ -5071,10 +5103,12 @@ const btn=claimed?'<span class="mbClaimed">Claimed ✓</span>'
 return `<div class="mbTask${done&&!claimed?' done':''}"><div class="mbTaskHead"><span class="mbTaskIcon">${t.icon}</span><span class="mbTaskMain"><b>${esc(t.title)}</b></span></div><div class="mbTaskFoot"><span class="mbReward">🪙 +${t.reward}</span>${btn}</div></div>`}).join('');
 page.innerHTML=`<div class="mbScroll">
 <div class="mbHead"><button class="mbBack" onclick="closeMagicBall()" aria-label="Back to room">← Room</button><div class="mbTitle">Magic Ball</div><button class="mbRoundBtn mbHelpBtn" onclick="magicToggleHelp()" aria-label="Help">?</button></div>
-<div class="mbTopRow"><div class="mbBonus"><b>+${fmtFull(w.total)}</b><span>Cumulatively obtained coin bonus</span></div><div class="mbChest">🧰</div></div>
-<div class="mbBanner">Magic Ball can help host get 5% bonus of room rewarded coins</div>
+<div class="mbTopRow"><div class="mbBonus"><b>🪙 ${fmtFull(w.pending)}</b><span>Gift bonus ready to claim (5% of room gifts)</span></div><div class="mbChest">🧰</div></div>
+${w.pending>0?`<button class="mbClaimBig" onclick="claimMagicBonus()">Claim 🪙 ${fmtFull(w.pending)} to Wallet</button>`:'<div class="mbCumLine">No gift bonus waiting — gifts in your room add 5% here.</div>'}
+<div class="mbBanner">Magic Ball collects 5% bonus of room gift coins — tap the orb to claim</div>
+<div class="mbCumLine">Cumulatively obtained: 🪙 ${fmtFull(w.total)}</div>
 ${own?'':'<div class="mbNote">🏠 Room Daily Tasks are for your own room host. Tap <b>Go finish</b> to go to your room — sitting on mic and sending gifts count anywhere.</div>'}
-<div class="mbHelp" id="mbHelp">🔮 <b>How Magic Ball works</b><br>• Someone gifts in your room → you (host) get <b>5% bonus coins</b> automatically.<br>• Finish a daily task → <b>Claim</b> button will glow → tap it, coins go to your Wallet.<br>• Tasks reset every day at 12:00 AM (Bangladesh time).<br>• “New user” means an ID created within the last 7 days.<br>• On-mic minutes count while you sit on a seat in the room.</div>
+<div class="mbHelp" id="mbHelp">🔮 <b>How Magic Ball works</b><br>• Someone gifts in your room → <b>5% bonus collects in Magic Ball</b> (🪙 1,000,000 gift = 🪙 50,000 bonus; 🪙 2,000,000 = 🪙 100,000). Tap the orb or <b>Claim</b> and it goes to your Wallet.<br>• Finish a daily task → <b>Claim</b> button will glow → tap it, coins go to your Wallet.<br>• Tasks reset every day at 12:00 AM (Bangladesh time).<br>• “New user” means an ID created within the last 7 days.<br>• On-mic minutes count while you sit on a seat in the room.</div>
 <div class="mbTasksBox"><div class="mbTasksTitle">◇ Room Daily Tasks ◇</div>
 <p class="mbDayLine">GMT+6 (12:00AM - 12:00AM the next day)</p><div class="mbGrid">${rows}</div></div>
 </div>`;
@@ -5095,9 +5129,8 @@ if(ownerId!=null&&String(ownerId)===String(me.id)&&senderId!=null){
 magicAdd(d.roomGifters,senderId);magicAddNew(d,'roomNewGifters',senderId)}}
 if(ownerId!=null&&String(ownerId)===String(me.id)&&String(senderId)!==String(me.id)&&at>=w.since-60000){
 const bonus=Math.floor(total*0.05);
-if(bonus>0){w.total+=bonus;me.coins+=bonus;saveMe();syncCoins();
-if(Date.now()-at<120000&&typeof queueGrant==='function')
-queueGrant('🔮','Magic Ball host bonus +🪙 '+fmtFull(bonus)+' coins! 🎉','5% of 🪙 '+fmtFull(total)+' gift coins in your room · Balance: 🪙 '+fmtFull(me.coins))}}
+if(bonus>0){w.pending=(Number(w.pending)||0)+bonus;w.magicAt=Date.now();
+magicPublishServer('gift',bonus,giftId);magicUpdateOrb()}}
 saveExtra();magicRerender()}catch(e){}}
 function magicOnFollowEvent(ev){try{if(!ev||!me||!ev.on)return;
 if(String(ev.toId)!==String(me.id))return;
@@ -6407,9 +6440,7 @@ if(blocks<=0){saveExtra();if(typeof publishXpProgress==='function')publishXpProg
 const before=rocketLevelInfo().level,gain=blocks*GIFT_EXP_GAIN;
 w.xp=(Number(w.xp)||0)+gain;extra.rocketXp=w.xp;extra.rocketXpSeen=w.seen;
 const info=rocketLevelInfo();extra.level=info.level;saveExtra();
-const msg='🎁 Gift EXP +'+fmt(gain)+' · Total '+fmt(info.xp)+' XP · Lv.'+info.level+(info.level>before?' · 🎉 LEVEL UP!':'');
-if(typeof queueGrant==='function')queueGrant('⭐',msg,'Gift in any room: every 50,000 gift coins = +100 EXP · Gift total counted: 🪙 '+fmt(afterCoin));
-else toast(msg);
+/* Board298: gift EXP counts silently — no top popup/banner/toast. XP/level still update in profile. */
 if(typeof publishXpEvent==='function'){try{const px=publishXpEvent('gift',gain);if(px&&px.catch)px.catch(()=>{})}catch(e){}}
 if(typeof publishMyProfile==='function'){try{const pr=publishMyProfile(true);if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}
 if(typeof renderMe==='function')renderMe();
@@ -9855,7 +9886,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
 evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-21-room-top-water-glass';
+const SH_BUILD='2026-12-21-magic-ball-pending-claim';
 /* Permanent quota safeguard: throttled self-cleanup (once/day/phone, background, silent).
    Deletes only transient rows; profiles/rooms/coins/family/follow/invite/admin config never touched. */
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
