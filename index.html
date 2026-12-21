@@ -3810,7 +3810,7 @@ let me=JSON.parse(localStorage.getItem('shg_me')||'null');
 let lang='en';try{localStorage.setItem('shg_lang','en')}catch(e){}
 let room=null,allRooms=[],seats=[],profiles={},roomCounts={},roomHosts={},roomPresence={},lastPresenceSent=0,roomCat='All',timers=[],lastMsg=0,lastSignal=0,localStream=null,micFallback=false,silentCtx=null,peers={},muted=false,speakerOn=true,mySeat=null,ownRoom=null,wantSeatNo=null,lastAutoSeat=0,voiceChannel=null,seatChannel=null,micPromise=null,roomMinimized=false,chatGen=0,chatBaselineRoom=null,chatBaselinePromise=null;
 let lastProfileCreated=false,googleProfileMeta={},setupAvatarData='';
-const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',familyId:'',familyPending:[],famPlayPending:null,playPending:null,cp:'',cpPartner:null,cpPending:[],cpSeen:[],items:[],using:{},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],followingIds:[],followerIds:[],followNames:{},followPending:[],visitors:[],visitorList:[],visitPending:[],followSeenAt:0,visitorSeenAt:0,blocked:[],contrib:[],giftRecord:[],giftReceived:[],giftSeen:[],diamondWallets:{},bagRecord:[],rocket:0,rocketXp:0,rocketXpSeen:[],rocketFreeGiftDay:'',rocketFrameClaimed:false,rocketClaimed:[],rocketRooms:{},lockedSeats:{},roomAdmins:{},roomAdminPending:[],kicked:{},roomPass:{},roomTheme:{},roomThemeImage:{},micSkin:'',superMic:{},roomBlocked:{},kickHistory:{},fireMicOffV1:false,listBorder:'golden',roomCover:{},seatCount:{},events:null,announcement:'',announcements:null,announcementSeenByUser:{},gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},rechargeRequests:[],apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance is in progress, please try again later.',updateNotice:'',coinRate:1000,coinPackages:[[600000,120,true,0],[3000000,650,true,399000],[6000000,1300,true,799000],[15000000,3250,true,1990000],[60000000,13000,true,7900000]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},adminFrames:{},adminFramesAt:0,frameGrants:{},frameGrantsAt:0,frameUsing:null,frameUsingAt:0,bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:40,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},chatCleared:{},notifications:[],checkinStreak:0,inviteCount:0,inviteWallets:{},inviteBy:{},invitePending:[],inviteEligibleAt:{},magicBall:{},medals:['🥇','🥈','🥉','🏆','⭐','💎']};
+const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',familyId:'',familyPending:[],famPlayPending:null,playPending:null,cp:'',cpPartner:null,cpPending:[],cpSeen:[],items:[],using:{},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],followingIds:[],followerIds:[],followNames:{},followPending:[],visitors:[],visitorList:[],visitPending:[],followSeenAt:0,visitorSeenAt:0,blocked:[],contrib:[],giftRecord:[],giftReceived:[],giftSeen:[],diamondWallets:{},bagRecord:[],rocket:0,rocketXp:0,rocketXpSeen:[],rocketFreeGiftDay:'',rocketFrameClaimed:false,rocketClaimed:[],rocketRooms:{},lockedSeats:{},roomAdmins:{},roomAdminPending:[],kicked:{},roomPass:{},roomTheme:{},roomThemeImage:{},micSkin:'',superMic:{},roomBlocked:{},kickHistory:{},fireMicOffV1:false,listBorder:'golden',roomCover:{},seatCount:{},events:null,announcement:'',announcements:null,announcementSeenByUser:{},gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},rechargeRequests:[],apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance is in progress, please try again later.',updateNotice:'',coinRate:1000,coinPackages:[[600000,120,true,0],[3000000,650,true,399000],[6000000,1300,true,799000],[15000000,3250,true,1990000],[60000000,13000,true,7900000]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},adminFrames:{},adminFramesAt:0,frameGrants:{},frameGrantsAt:0,frameUsing:null,frameUsingAt:0,bannedUsers:[],rocketTiers:[3000000,6000000,15000000,30000000,40000000,60000000],rocketReceivers:40,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},chatCleared:{},notifications:[],checkinStreak:0,inviteCount:0,inviteWallets:{},inviteBy:{},invitePending:[],inviteEligibleAt:{},magicBall:{},medals:['🥇','🥈','🥉','🏆','⭐','💎']};
 let _storedExtra={};try{_storedExtra=JSON.parse(localStorage.getItem('shg_extra')||'{}')||{}}catch(e){}
 let extra=Object.assign({},DEF,_storedExtra);
 extra.items=Array.isArray(extra.items)?extra.items:[];extra.using=extra.using&&typeof extra.using==='object'?extra.using:{};
@@ -6610,7 +6610,7 @@ body+=`<div class="cupRow" onclick="seatProfileById(${Number(me.id)})">
 <div class="cupAmt"><span class="cupGoldCoin">$</span>0</div></div>`}}
 openModal(`<div class="cupPop"><div class="cupHead">Contribution<button class="cupX" onclick="closeModal()" title="Close" aria-label="Close">✕</button></div><div class="cupTabs">${tabs}</div><div class="cupBody">${body}</div></div>`);
 const sheet=document.getElementById('sheet');if(sheet)sheet.dataset.contrib=tab}
-const ROCKET_TIERS=[3000000,6000000,9000000,15000000,22000000,30000000];
+const ROCKET_TIERS=[3000000,6000000,15000000,30000000,40000000,60000000];
 const ROCKET_COLORS=[['#ff1744','#ff8a80','#fff'],['#ff2e9e','#c77dff','#ffe082'],['#7b2ff7','#e040fb','#ffd600'],['#ffb300','#ff7a00','#fff59d'],['#1267e8','#35b6ff','#ffd600'],['#00c853','#69f0ae','#ffd600']];
 const ROCKET_NAMES=['RED','PINK','PURPLE','GOLD','BLUE','GREEN'];
 
@@ -10514,7 +10514,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-selected-frame-only-rocket-center-359';
+const SH_BUILD='2026-12-21-rocket-fresh-thresholds-360';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -13096,5 +13096,69 @@ migrateOnce();
 setInterval(migrateOnce,1200);
 }catch(e){}
 })();
+</script>
+
+<script>
+/* Board360: rocket fresh thresholds, previous coins do not carry.
+   Lv1 3M, Lv2 fresh 6M, Lv3 fresh 15M, Lv4 fresh 30M,
+   Lv5 fresh 40M, Lv6 fresh 60M, then new cycle Lv1 3M.
+   Widget/panel progress = current rocket only (e.g. after Lv1: 0 / 6M). */
+(function(){try{
+const FRESH=[3000000,6000000,15000000,30000000,40000000,60000000];
+const BOUNDS=[];let _acc=0;FRESH.forEach(function(x){_acc+=x;BOUNDS.push(_acc)});
+const CYCLE=_acc; /* 154M */
+const EPOCH=1797865288000; /* 2026-12-21 21:01:28 Asia/Dhaka: ager coin carry na */
+rocketTiers=function(){return FRESH.slice()};
+try{extra.rocketTiers=FRESH.slice()}catch(e){}
+function st360(rid){const st=rocketRoomState(rid);
+ if(!st.sh360||typeof st.sh360!=='object')st.sh360={total:0,seenTotal:0};
+ st.sh360.total=Number(st.sh360.total)||0;st.sh360.seenTotal=Number(st.sh360.seenTotal)||0;
+ return st}
+function epochTotal(rid){if(rid==null)return 0;
+ return (extra.contrib||[]).filter(function(c){return String(c.room)===String(rid)&&isGiftContrib(c)&&(Number(c.at)||0)>=EPOCH})
+ .reduce(function(a,c){return a+(Number(c.amount)||0)},0)}
+rocketProgressInfo=function(rid){
+ const total=rid==null?0:Math.max(epochTotal(rid),st360(rid).sh360.total||0);
+ const cycle=Math.floor(total/CYCLE),inCycle=total-cycle*CYCLE;
+ let idx=BOUNDS.findIndex(function(b){return inCycle<b});if(idx<0)idx=0;
+ const prevBound=idx?BOUNDS[idx-1]:0;
+ const progress=Math.max(0,inCycle-prevBound),next=FRESH[idx];
+ return{tiers:FRESH.slice(),bounds:BOUNDS.slice(),max:CYCLE,total:total,cycle:cycle,
+  cycleProgress:inCycle,progress:progress,next:next,nextTier:idx+1,prev:0,prevBound:prevBound,
+  reached:idx,pct:next?Math.max(0,Math.min(100,progress/next*100)):0,
+  remaining:Math.max(0,next-progress)}};
+rocketSegmentLength=function(tier){tier=Math.max(1,Math.min(6,Number(tier)||1));return FRESH[tier-1]};
+syncRocketBaseline=function(rid){if(rid==null)return;const st=st360(rid);
+ st.sh360.total=Math.max(st.sh360.total||0,epochTotal(rid));
+ st.sh360.seenTotal=st.sh360.total;saveExtra();
+ if(room&&String(room.id)===String(rid))renderRocket()};
+addRocketGift=function(amount,rid,giftId,gv){amount=Number(amount)||0;
+ if(!amount||rid==null)return[];
+ const st=st360(rid);
+ if(giftId&&st.seen.includes(giftId)){if(room&&String(room.id)===String(rid))renderRocket();return[]}
+ const total=Math.max(epochTotal(rid),(st.sh360.total||0)+amount);
+ let before=Math.max(st.sh360.seenTotal||0,total-amount);
+ if(before>total)before=Math.max(0,total-amount);
+ const crossed=[];let cycleStart=Math.floor(before/CYCLE)*CYCLE;
+ while(cycleStart<=total){BOUNDS.forEach(function(bound,i){
+   const threshold=cycleStart+bound;
+   if(before<threshold&&threshold<=total)
+    crossed.push({tier:i+1,cycle:(cycleStart/CYCLE)+10000,threshold:threshold})});
+  cycleStart+=CYCLE}
+ st.sh360.total=total;st.sh360.seenTotal=total;st.totalGift=total;st.seenTotal=total;
+ if(giftId){st.seen.push(giftId);st.seen=st.seen.slice(-2000)}
+ saveExtra();if(room&&String(room.id)===String(rid))renderRocket();
+ crossed.forEach(function(x){launchRocket(x.tier,rid,gv,x.cycle,x.threshold)});
+ return crossed};
+/* Panel note: fresh coin niyom clear kore dekhabe */
+if(typeof rocketPanel==='function'){const _360Panel=rocketPanel;
+ rocketPanel=function(){const r=_360Panel.apply(this,arguments);
+  try{document.querySelectorAll('.rpNote').forEach(function(el){
+   if(el.textContent.indexOf('Only gift coins fill this rocket')>=0&&
+      el.textContent.indexOf('fresh coins')<0)
+    el.innerHTML+=' Each rocket needs <b>fresh coins</b> — previous rocket coins do not carry. After a launch, progress starts again from 0 for the next rocket.'})}catch(e){}
+  return r}}
+try{renderRocket()}catch(e){}
+}catch(e){}})();
 </script>
 </body></html>
