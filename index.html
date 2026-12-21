@@ -10357,7 +10357,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-seat-sheet-contacts-324';
+const SH_BUILD='2026-12-21-no-select-smooth-touch-325';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -11469,4 +11469,14 @@ const mine=b.classList.contains('me');
 b.innerHTML=`<button class="roomInviteCard" onclick="closeModal();enterRoom(${Number(d.roomId)})"><b>🎤 ${esc(d.roomName||'SH-Group Room')}</b><small>${mine?'You invited them to this room':'Room invite from '+esc(d.fromName||'a friend')} · ID ${esc(d.displayId||'')}</small><span class="enter">${mine?'Enter Room':'Join Room ›'}</span></button>`;
 b.style.background='transparent';b.style.padding='0';b.style.boxShadow='none'})};
 </script>
-</body></html>
+<style id="sh325css">
+html,body,body *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent!important}
+input,textarea,select,[contenteditable="true"],[contenteditable=""]{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}
+img{-webkit-user-drag:none;user-drag:none}
+button,a,[onclick]{touch-action:manipulation}
+</style><script id="sh325js">
+(function(){function ed(t){return t&&t.closest&&t.closest('input,textarea,select,[contenteditable="true"],[contenteditable=""]')}
+['contextmenu','selectstart','dragstart'].forEach(function(n){document.addEventListener(n,function(e){if(!ed(e.target))e.preventDefault()},{capture:true})});
+document.addEventListener('selectionchange',function(){try{var sel=getSelection();if(sel&&!sel.isCollapsed&&sel.anchorNode){var el=sel.anchorNode.nodeType===1?sel.anchorNode:sel.anchorNode.parentElement;if(el&&!ed(el))sel.removeAllRanges()}}catch(e){}});
+})();
+</script></body></html>
