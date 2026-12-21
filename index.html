@@ -10265,6 +10265,7 @@ if(ctx&&ctx.state==='suspended'){try{await ctx.resume()}catch(e){}}
 
 localStream=raw;
 micFallback=false;
+try{raw.getAudioTracks().forEach(t=>{if(t.applyConstraints)t.applyConstraints({autoGainControl:{ideal:true},noiseSuppression:{ideal:true},echoCancellation:{ideal:true}}).catch(()=>{})})}catch(e){}
 localStream.getAudioTracks().forEach(t=>{t.enabled=!muted;t.onended=()=>{voiceStatus={};setVoiceNote()}});
 watchLevel(localStream,me.id);startRelayCapture();ensureRelayChannel();
 Object.values(peers).forEach(pc=>{try{ensureTracks(pc)}catch(e){}});
@@ -10619,12 +10620,17 @@ const inp=e.inputBuffer.getChannelData(0);
 for(let i=0;i<inp.length;i++){accSum+=inp[i];accN++;frac+=1;
 if(frac>=ratio){acc.push(accSum/Math.max(1,accN));accSum=0;accN=0;frac-=ratio}}
 while(acc.length>=1600){const chunk=acc.splice(0,1600);
+let peakRaw=0;for(let i=0;i<1600;i++){const av=Math.abs(chunk[i]);if(av>peakRaw)peakRaw=av}
+if(relayCapture.agc==null)relayCapture.agc=1;
+if(peakRaw>0.01){const _tgt=Math.max(1,Math.min(3,0.72/peakRaw));
+relayCapture.agc+=(_tgt-relayCapture.agc)*(_tgt<relayCapture.agc?0.5:0.08)}
+const _agc=relayCapture.agc;
 const bytes=new Uint8Array(1600);let peak=0;
-for(let i=0;i<1600;i++){let v=chunk[i];const av=Math.abs(v);
+for(let i=0;i<1600;i++){let v=chunk[i]*_agc;const av=Math.abs(v);
 if(av>.85)v=Math.sign(v)*(.85+.15*Math.tanh((av-.85)/.15));
 if(Math.abs(v)>peak)peak=Math.abs(v);bytes[i]=muLawEncode(Math.round(v*32767))}
-const _nowMs=Date.now();if(peak>=0.006)relayCapture.lastLoud=_nowMs;
-if(peak<0.006&&_nowMs-(relayCapture.lastLoud||0)>350)continue;
+const _nowMs=Date.now();if(peakRaw>=0.0025)relayCapture.lastLoud=_nowMs;
+if(peakRaw<0.0025&&_nowMs-(relayCapture.lastLoud||0)>350)continue;
 let bin='';for(let i=0;i<bytes.length;i+=512)
 bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+512));
 relaySeq++;
@@ -10651,10 +10657,15 @@ if(!speakerOn)return;
 const ctx=ensureAudioCtx();if(!ctx)return;
 if(ctx.state==='suspended'){ctx.resume().catch(()=>{});playAllRemote();return}
 const bin=atob(p.d),n=bin.length;
-const buf=ctx.createBuffer(1,n,16000),ch=buf.getChannelData(0);
-for(let i=0;i<n;i++){let v=muLawDecode(bin.charCodeAt(i))*1.25;const av=Math.abs(v);
-if(av>.9)v=Math.sign(v)*(.9+.1*Math.tanh((av-.9)/.1));ch[i]=v}
 const st=relayPlay[p.f]||(relayPlay[p.f]={next:0,seq:0});
+let _pk=0;const _raw=new Float32Array(n);
+for(let i=0;i<n;i++){_raw[i]=muLawDecode(bin.charCodeAt(i));const av=Math.abs(_raw[i]);if(av>_pk)_pk=av}
+if(st.gain==null)st.gain=1.25;
+if(_pk>0.02){const _tgt=Math.max(1.15,Math.min(2.4,0.85/_pk));
+st.gain+=(_tgt-st.gain)*(_tgt<st.gain?0.5:0.1)}
+const buf=ctx.createBuffer(1,n,16000),ch=buf.getChannelData(0);
+for(let i=0;i<n;i++){let v=_raw[i]*st.gain;const av=Math.abs(v);
+if(av>.9)v=Math.sign(v)*(.9+.1*Math.tanh((av-.9)/.1));ch[i]=v}
 if(p.s&&st.seq&&p.s<=st.seq&&p.s>st.seq-50)return;
 const dur=n/16000,now=ctx.currentTime;
 if(!st.next||(p.s&&st.seq&&p.s<st.seq-50))st.next=now+0.16;
@@ -10832,7 +10843,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-room-support-weekly-376';
+const SH_BUILD='2026-12-21-distance-voice-gain-377';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
