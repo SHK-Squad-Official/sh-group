@@ -10845,7 +10845,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-room-layout-screenshot-383';
+const SH_BUILD='2026-12-22-remove-rocket-game-rotate-384';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -14493,7 +14493,7 @@ setInterval(function(){try{
 </script>
 
 <style id="sh382css">
-/* Board382: marked jaygay Event/Room Support swipe+auto carousel; rocket-er pashe game icon ekta ekta ghore. */
+/* Board382: marked jaygay Event/Room Support swipe+auto carousel. Board384: rocket-er pashe game icon rotate bondho/sorano. */
 #sh382Box{position:fixed;right:max(6px,calc(50vw - 278px));bottom:calc(172px + env(safe-area-inset-bottom));width:84px;height:106px;z-index:24;display:none;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 #sh382Box .s382track{position:absolute;inset:0;overflow:hidden;border-radius:16px}
 #sh382Box .s382slide{position:absolute;inset:0;border-radius:16px;padding:7px 6px 14px;box-sizing:border-box;color:#fff;text-align:center;transition:transform .45s ease;cursor:pointer;border:1.5px solid #ffffff66;box-shadow:0 8px 20px #0009}
@@ -14509,14 +14509,10 @@ setInterval(function(){try{
 #sh382Box .s382dots i.on{width:14px;background:#fff}
 #sh382Box .s382live{display:inline-block;background:#ff0033;border-radius:99px;padding:0 6px;font-size:8.5px;font-weight:800;animation:s382pulse 1.2s infinite}
 @keyframes s382pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
-#sh382Game{position:fixed;right:max(78px,calc(50vw - 206px));bottom:calc(84px + env(safe-area-inset-bottom));width:56px;z-index:24;display:none;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none}
-#sh382Game .s382gic{width:46px;height:46px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:25px;border:2px solid #ffd76a;box-shadow:0 6px 16px #000a,0 0 14px #ffb30066;transition:transform .35s,opacity .35s}
-#sh382Game.flip .s382gic{transform:rotateY(90deg) scale(.8);opacity:.3}
-#sh382Game small{display:block;margin-top:2px;font-size:8.5px;font-weight:800;color:#fff;background:#000a;border-radius:99px;padding:1px 2px;text-shadow:0 1px 2px #000;white-space:nowrap;overflow:hidden}
 @media (max-height:700px){#sh382Box{bottom:calc(160px + env(safe-area-inset-bottom));height:96px;width:78px}#sh382Box .s382ic{font-size:22px}}
 </style>
 <script id="sh382js">
-/* Board382: Event + Room Support carousel (swipe + auto), rocket-er pashe game icon rotate. Voice untouched. */
+/* Board382: Event + Room Support carousel (swipe + auto). Board384: rocket-er pashe game icon rotate sorano. Voice untouched. */
 (function(){try{
 var box=document.createElement('div');box.id='sh382Box';
 box.innerHTML='<div class="s382track">'
@@ -14524,10 +14520,6 @@ box.innerHTML='<div class="s382track">'
 +'<div class="s382slide s382sup" data-i="1"><div class="s382ic">❤️</div><b>Room Support</b><small id="s382SupTxt">Weekly reward</small><div class="s382bar"><i id="s382Bar" style="width:0%"></i></div><small id="s382Sup2">3M play = 300K</small></div>'
 +'</div><div class="s382dots"><i class="on"></i><i></i></div>';
 document.body.appendChild(box);
-var gbox=document.createElement('div');gbox.id='sh382Game';
-gbox.innerHTML='<div class="s382gic" id="s382Gic">🐘</div><small id="s382Gname">Greedy</small>';
-document.body.appendChild(gbox);
-
 var idx=0,pauseUntil=0,slides=box.querySelectorAll('.s382slide'),dots=box.querySelectorAll('.s382dots i');
 function show(n){idx=((n%2)+2)%2;
  for(var i=0;i<slides.length;i++){var d=i-idx;if(d>1)d-=2;if(d<-1)d+=2;
@@ -14585,34 +14577,6 @@ function renderSupport(){try{
  }catch(e){}}).catch(function(){supBusy=false});
 }catch(e){supBusy=false}}
 
-/* rocket-er pashe game icon ekta ekta ghore, tap-e oi game khule */
-var GAMES382=[
- {n:'GreedyBaby',label:'Greedy',icon:'🐘',bg:'linear-gradient(160deg,#7b2ff7,#ff2e7e)'},
- {n:'Lucky777',label:'Lucky 777',icon:'7️⃣',bg:'linear-gradient(160deg,#ff2e63,#ff7a00)'},
- {n:'CrazyFruit',label:'Crazy Fruit',icon:'🍇',bg:'linear-gradient(160deg,#00b09b,#96c93d)'},
- {n:'CrashRocket',label:'Crash',icon:'📈',bg:'linear-gradient(160deg,#fc4a1a,#f7b733)'},
- {n:'Ludo',label:'Ludo',icon:'🎲',bg:'linear-gradient(160deg,#2193b0,#6dd5ed)'}];
-var gi=0;
-function renderGame(){try{
- var g=GAMES382[gi],ic=document.getElementById('s382Gic'),nm=document.getElementById('s382Gname');
- if(ic){ic.textContent=g.icon;ic.style.background=g.bg}
- if(nm)nm.textContent=g.label;
-}catch(e){}}
-renderGame();
-setInterval(function(){try{
- if(gbox.style.display!=='block')return;
- gbox.className='flip';
- setTimeout(function(){gi=(gi+1)%GAMES382.length;renderGame();gbox.className=''},360);
-}catch(e){}},2600);
-gbox.addEventListener('click',function(){try{
- var g=GAMES382[gi];
- if(typeof GAME_LIST==='undefined'||typeof openGameByIndex!=='function')return;
- for(var i=0;i<GAME_LIST.length;i++){if(GAME_LIST[i][1]===g.n){
-  var c=(typeof gameCfg==='function')?gameCfg(g.n):{};
-  if(g.n!=='GreedyBaby'&&c&&c.on===false){toast('This game is off');return}
-  openGameByIndex(i);return}}
-}catch(e){}});
-
 /* shudhu room-er bhitore dekhabe; modal/game khola thakle lukiye thakbe */
 function vis382(){try{
  var rv=document.getElementById('roomView');
@@ -14624,7 +14588,6 @@ function vis382(){try{
   &&getComputedStyle(modal).display!=='none');
  var showIt=inRoom&&!modalOpen;
  box.style.display=showIt?'block':'none';
- gbox.style.display=showIt?'block':'none';
  if(showIt){renderEvent();renderSupport()}
 }catch(e){}}
 setInterval(vis382,700);vis382();
