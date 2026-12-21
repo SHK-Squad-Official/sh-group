@@ -5045,7 +5045,7 @@ const list=allRooms.filter(r=>_cnt(r)>0&&(!q||r.name.toLowerCase().includes(q)||
 const covers=['linear-gradient(150deg,#4a148c,#d81b60,#ff8a00)','linear-gradient(150deg,#0d47a1,#00838f,#00c896)','linear-gradient(150deg,#311b92,#7b2ff7,#f107a3)','linear-gradient(150deg,#00695c,#26a69a,#ab47bc)','linear-gradient(150deg,#1a237e,#3949ab,#00acc1)','linear-gradient(150deg,#4e342e,#ad1457,#ffb300)'];
 const bars='<svg viewBox="0 0 16 12" fill="#fff"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="4.5" width="3" height="7.5" rx="1"/><rect x="9" y="2" width="3" height="10" rx="1"/><rect x="13" y="0" width="3" height="12" rx="1" opacity=".45"/></svg>';
 document.getElementById('rooms').innerHTML=list.map((r,_ri)=>{const cv=_ri<16?roomCoverOf(r):'';const sv=svipOf(r.owner_id);
-return `<div class="card room" onclick="enterRoom(${r.id})"><div class="roomFrame"><div class="roomcover" style="${cv?`background-image:url(${cv})`:`background:${covers[Math.abs(Number(r.id))%covers.length]}`}">${cv?'':'<span class="party">🧑‍🎤👩‍🎤</span>'}${sv?`<span class="roomSvip">SVIP${sv}</span>`:''}<span class="roomRocket">🚀</span><span class="listeners">${bars}${_cnt(r)}</span></div></div><div class="roomNameLine"><span>🇧🇩</span><span class="rn">${esc(r.name)}</span>${extra.roomPass[r.id]?'<span>🔒</span>':''}</div><div style="padding:4px 2px 0">${typeof roomLvBadgeHtml==='function'?roomLvBadgeHtml(r.id):''}</div></div>`}).join('')||(_homeServerDown?'<div class="roomEmpty">⚠️ Server is slow right now.<br>Please wait a little, then tap Retry.<br><button onclick="loadRooms(true)" style="margin-top:10px;background:#00a67e;color:#fff;border:0;border-radius:99px;padding:9px 22px;font-weight:800">↻ Retry</button></div>':'<div class="roomEmpty"><span class="emptyArt">🐣</span>Oops, currently empty<br><small>When someone takes a seat, the room will show in Popular.</small></div>');
+return `<div class="card room" data-room-id="${r.id}" onclick="enterRoom(${r.id})"><div class="roomFrame"><div class="roomcover" style="${cv?`background-image:url(${cv})`:`background:${covers[Math.abs(Number(r.id))%covers.length]}`}">${cv?'':'<span class="party">🧑‍🎤👩‍🎤</span>'}${sv?`<span class="roomSvip">SVIP${sv}</span>`:''}<span class="roomRocket">🚀</span><span class="listeners">${bars}${_cnt(r)}</span></div></div><div class="roomNameLine"><span>🇧🇩</span><span class="rn">${esc(r.name)}</span>${extra.roomPass[r.id]?'<span>🔒</span>':''}</div><div style="padding:4px 2px 0">${typeof roomLvBadgeHtml==='function'?roomLvBadgeHtml(r.id):''}</div></div>`}).join('')||(_homeServerDown?'<div class="roomEmpty">⚠️ Server is slow right now.<br>Please wait a little, then tap Retry.<br><button onclick="loadRooms(true)" style="margin-top:10px;background:#00a67e;color:#fff;border:0;border-radius:99px;padding:9px 22px;font-weight:800">↻ Retry</button></div>':'<div class="roomEmpty"><span class="emptyArt">🐣</span>Oops, currently empty<br><small>When someone takes a seat, the room will show in Popular.</small></div>');
 if(list.length&&typeof fetchRoomXp==='function')fetchRoomXp(list.map(r=>r.id))}
 async function dailyCheckin(){const today=new Date().toDateString();
 if(localStorage.getItem('shg_checkin')===today)return toast('Today check-in already claimed');
@@ -5072,15 +5072,16 @@ async function enterOwnRoom(){if(!me)return toast('Please log in with Gmail firs
 const data=ownRoom||await ensureOwnRoom();if(!data)return toast('Could not create the room, please try again');enterRoom(data.id)}
 async function enterRoom(id){if(typeof closeGameModal==='function')closeGameModal();if(!me)return toast('Please log in first');
 if(room&&String(room.id)===String(id)){returnRoom();return}
+const _enterNow=Date.now();if(window._enterRoomBusy&&window._enterRoomBusy.id===String(id)&&_enterNow-window._enterRoomBusy.at<1800)return;window._enterRoomBusy={id:String(id),at:_enterNow};toast('Entering room…');
 if(room)leaveRoom(true);
 if((extra.bannedUsers||[]).map(String).includes(String(me.id)))return toast('Your account has been disabled by Admin.');
 if(extra.maintenance&&(!ownRoom||ownRoom.id!==id))return toast(extra.maintenanceMsg||'App maintenance is in progress, please try again later.');
-const _kick=await serverKickCheck(id);if(_kick){showKickCountdown(_kick.until,_kick.blocked);return}
+const _kick=await Promise.race([serverKickCheck(id),new Promise(r=>setTimeout(()=>r(null),2500))]);if(_kick){showKickCountdown(_kick.until,_kick.blocked);return}
 if(extra.roomPass[id]&&(!ownRoom||ownRoom.id!==id)){const p=await appPrompt('Enter room password (4 digits)','password');if(p!==extra.roomPass[id])return toast('Wrong password, you cannot enter.')}
 stopVoice();muted=true;speakerOn=true;roomPresence={};updateVoiceButtons();wantSeatNo=null;
 let data=allRooms.find(r=>String(r.id)===String(id))||(ownRoom&&String(ownRoom.id)===String(id)?ownRoom:null);
-if(db){const rq=await db.from('rooms').select('id,owner_id,name,announcement,cover').eq('id',id).single();
-if(rq.error)return toast(rq.error.message||'Room not found');data=rq.data}
+if(db){try{const rq=await Promise.race([db.from('rooms').select('id,owner_id,name,announcement,cover').eq('id',id).single(),new Promise(r=>setTimeout(()=>r({error:{message:'timeout'}}),4000))]);
+if(rq&&rq.data)data=rq.data;else if(!data)return toast('Network slow — tap the room again')}catch(e){if(!data)return toast('Network slow — tap the room again')}}
 if(!data)return toast('Room not found');
 seats=[];mySeat=null;lastSeatSig='';
 room=data;if(typeof recordRecentRoom==='function')recordRecentRoom(data);if(typeof updateRoomHeart==='function')updateRoomHeart();const _isOwnRoom=String(data.owner_id)===String(me.id);muted=false;if(!_isOwnRoom)recordVisit(data.owner_id,data.id);chatGen++;lastMsg=chatClearedThrough(data.id);initChatBaseline(data.id);lastSignal=0;const roomMic=startMic();subscribeVoiceRealtime();if(typeof ensureRelayChannel==='function')ensureRelayChannel();loadTurnCredentials();updateVoiceButtons();
@@ -10395,7 +10396,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-voice-hear-fix-328';
+const SH_BUILD='2026-12-21-room-tap-enter-fix-329';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -10690,7 +10691,7 @@ const wasDragging=dragging;
 active=false;dragging=false;pointerId=null;
 clearPreview();
 if(!wasDragging){document.body.classList.remove('homeSwiping');return}
-suppressClickUntil=Date.now()+500;
+if(Math.abs(dx)>28)suppressClickUntil=Date.now()+500;
 const width=Math.min(window.innerWidth||360,560);
 const threshold=Math.max(64,width*.18);
 const shouldCommit=!!commit&&canMove(dx)&&(Math.abs(dx)>=threshold||(Math.abs(dx)>34&&Math.abs(velocity)>.45&&Math.sign(velocity)===Math.sign(dx)));
@@ -10734,7 +10735,7 @@ dx=e.clientX-startX;dy=e.clientY-startY;
 const now=(window.performance&&window.performance.now)?window.performance.now():Date.now();
 if(now>lastT){velocity=(e.clientX-lastX)/(now-lastT);lastX=e.clientX;lastT=now}
 if(!dragging){
-if(Math.abs(dx)<10)return;
+if(Math.abs(dx)<18)return;
 if(Math.abs(dx)<Math.abs(dy)*1.15){active=false;pointerId=null;return} 
 dragging=true;
 document.body.classList.add('homeSwiping');
@@ -11539,4 +11540,4 @@ last=name}else{el.removeAttribute('data-rn');el.title='';last=''}
 new MutationObserver(function(){if(!busy)apply()}).observe(el,{childList:true,characterData:true,subtree:true});
 window.addEventListener('resize',function(){last='';var n=el.getAttribute('data-rn');if(n)el.textContent=n;apply()});
 apply()})();
-</script></body></html>
+</script><style id="sh329css">.card.room,.mineRow,.mineOwn{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.card.room *{pointer-events:none}#toast{pointer-events:none!important}</style><script id="sh329js">document.addEventListener('click',function(e){var c=e.target&&e.target.closest?e.target.closest('.card.room[data-room-id]'):null;if(c&&typeof enterRoom==='function')enterRoom(c.getAttribute('data-room-id'))});</script></body></html>
