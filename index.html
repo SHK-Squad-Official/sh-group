@@ -2,7 +2,16 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'unsafe-inline';style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https:;media-src 'self' data: blob: https:;connect-src 'self' https: wss:;font-src 'self' data:;object-src 'none';base-uri 'self';form-action 'self' https:">
-<meta name="referrer" content="strict-origin-when-cross-origin">
+<script id="sh371poly">/*Board371 old Android WebView polyfills*/
+(function(){try{
+if(!Promise.allSettled)Promise.allSettled=function(ps){return Promise.all(ps.map(function(p){return Promise.resolve(p).then(function(v){return{status:'fulfilled',value:v}},function(e){return{status:'rejected',reason:e}})}))};
+if(!String.prototype.replaceAll)String.prototype.replaceAll=function(a,b){return this.split(a).join(b)};
+if(!Array.prototype.flat)Array.prototype.flat=function(d){d=d==null?1:d;var r=[];(function f(a,dd){a.forEach(function(x){if(Array.isArray(x)&&dd>0)f(x,dd-1);else r.push(x)})})(this,d);return r};
+if(!Object.fromEntries)Object.fromEntries=function(es){var o={};es.forEach(function(e){o[e[0]]=e[1]});return o};
+if(!window.queueMicrotask)window.queueMicrotask=function(cb){Promise.resolve().then(cb)};
+if(!Element.prototype.replaceChildren)Element.prototype.replaceChildren=function(){while(this.firstChild)this.removeChild(this.firstChild);for(var i=0;i<arguments.length;i++)this.appendChild(typeof arguments[i]==='string'?document.createTextNode(arguments[i]):arguments[i])};
+}catch(e){}})();
+</script><meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preconnect" href="https://idqcmrqgezxqrownnpmb.supabase.co" crossorigin><link rel="dns-prefetch" href="https://idqcmrqgezxqrownnpmb.supabase.co">
 <title>SH-Group Voice Chat Rooms – Free Voice Party Chat App | Devoloper By Shakib</title>
 <meta name="description" content="SH-Group Voice Chat Rooms — free live voice party chat app. Create your own room, voice chat with friends, send gifts, play games and build a family. Install the Android app. Devoloper By Shakib.">
@@ -4009,7 +4018,7 @@ extra.items=extra.items.filter(n=>n!=='Free Fire Mic Skin'&&n!=='Fire Mic Wave')
 extra.micSkin=('micSkin' in _storedExtra)?(_storedExtra.micSkin||'teal'):'teal';if(extra.micSkin==='fire')extra.micSkin='teal';extra.fireMicRemovedV1=true;extra.roomAdmins=extra.roomAdmins&&typeof extra.roomAdmins==='object'&&!Array.isArray(extra.roomAdmins)?extra.roomAdmins:{};extra.roomAdminPending=Array.isArray(extra.roomAdminPending)?extra.roomAdminPending:[];extra.superMic=extra.superMic&&typeof extra.superMic==='object'?extra.superMic:{};extra.roomBlocked=extra.roomBlocked&&typeof extra.roomBlocked==='object'?extra.roomBlocked:{};extra.kickHistory=extra.kickHistory&&typeof extra.kickHistory==='object'?extra.kickHistory:{};extra.roomTheme=extra.roomTheme||{};extra.roomThemeImage=extra.roomThemeImage||{};extra.listBorder=extra.listBorder||'golden';extra.chatCleared=extra.chatCleared&&typeof extra.chatCleared==='object'?extra.chatCleared:{};
 setTimeout(()=>{try{saveExtra()}catch(e){}},0);
 const T={en:{login:'Login with Gmail',loginBtn:'Login with Gmail (Test)',loginNote:'The Google button is real Gmail login. Do not enter your password here.',rooms:'Rooms'}};
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function fmtFull(n){return Math.trunc(Number(n||0)).toLocaleString('en-US')}
 function fmt(n){n=Math.trunc(Number(n||0));return Math.abs(n)>=1000000?Math.trunc(n/1000000)+'M':n.toLocaleString('en-US')}
 function fmtShort(n){n=Math.trunc(Number(n||0));return Math.abs(n)>=1000000?Math.trunc(n/1000000)+'M':Math.abs(n)>=1000?Math.trunc(n/1000)+'K':String(n)}
@@ -4568,9 +4577,9 @@ function profilePopupHtml(u,opts){opts=opts||{};const pid=Number(u.id),isMe=!!op
  const level=userLevelOf(pid),xp=userXpOf(pid);
  const cnt=v=>Array.isArray(v)?v.length:(Number(v)||0);
  const fc=followCounts(pid);
- const followers=followLoaded?fc.followers:Math.max(fc.followers,isMe?extra.followers.length:cnt(u.followers_count??u.followers));
- const following=followLoaded?fc.following:Math.max(fc.following,isMe?extra.following.filter(n=>!String(n).startsWith('room:')).length:cnt(u.following_count??u.following));
- const visitors=isMe?extra.visitors.length:cnt(u.visitors_count??u.visitors);
+ const followers=followLoaded?fc.followers:Math.max(fc.followers,isMe?extra.followers.length:cnt(u.followers_count!=null?u.followers_count:u.followers));
+ const following=followLoaded?fc.following:Math.max(fc.following,isMe?extra.following.filter(n=>!String(n).startsWith('room:')).length:cnt(u.following_count!=null?u.following_count:u.following));
+ const visitors=isMe?extra.visitors.length:cnt(u.visitors_count!=null?u.visitors_count:u.visitors);
  const bio=isMe?(extra.bio||''):(u.bio||'');
  const famObj=(typeof familyOfUser==='function')?familyOfUser(pid):null;const family=famObj?famObj.name:(isMe?extra.family:(u.family||''));
  const cpPair=(typeof cpPartnerOf==='function')?cpPartnerOf(pid):null;const cp=cpPair?cpPair.name:'';
@@ -4962,7 +4971,7 @@ let {data}=await db.from('rooms').select('id,owner_id,name,announcement,cover').
 if(!data){const r=await db.from('rooms').insert({owner_id:me.id,name:me.name+"'s Room"}).select().single();if(!r.error)data=r.data}
 ownRoom=data;renderMe();return data}
 async function logout(){explicitLogout=true;try{if(room)await leaveRoom()}catch(e){}try{if(db)await db.auth.signOut()}catch(e){}me=null;localStorage.removeItem('shg_me');setLoginProvider('');location.reload()}
-function showApp(){document.body.classList.toggle('login-mode',!me);const currentPage=['home','message','me'].find(x=>document.getElementById('page-'+x)?.style.display!=='none')||'home';['home','message','me'].forEach(x=>document.body.classList.toggle('page-'+x,x===currentPage));const homeHeader=document.getElementById('homeHeader');if(homeHeader)homeHeader.style.display=me&&currentPage==='home'?'':'none';document.getElementById('loginCard').style.display=me?'none':'block';
+function showApp(){document.body.classList.toggle('login-mode',!me);const currentPage=['home','message','me'].find(x=>(document.getElementById('page-'+x)||{}).style&&document.getElementById('page-'+x).style.display!=='none')||'home';['home','message','me'].forEach(x=>document.body.classList.toggle('page-'+x,x===currentPage));const homeHeader=document.getElementById('homeHeader');if(homeHeader)homeHeader.style.display=me&&currentPage==='home'?'':'none';document.getElementById('loginCard').style.display=me?'none':'block';
 document.getElementById('appPages').style.display=me?'block':'none';
 document.getElementById('bottomNav').style.display=me?'flex':'none';renderMe();renderMsgMenu();renderCats()}
 function renderCats(){const el=document.getElementById('roomCats');if(!el)return;
@@ -5112,9 +5121,9 @@ function showPage(p){if(typeof closeGameModal==='function')closeGameModal();['ho
 function setHomeTab(t){const hm=document.getElementById('headMine'),hp=document.getElementById('headPopular');if(hm)hm.classList.toggle('on',t==='mine');if(hp)hp.classList.toggle('on',t==='popular');
 document.getElementById('mineBox').style.display=t==='mine'?'block':'none';document.getElementById('popularBox').style.display=t==='popular'?'block':'none';const hs=document.getElementById('homeShortcuts');if(hs)hs.style.display=t==='popular'?'grid':'none';const hb=document.getElementById('homeEventBanner');if(hb)hb.style.display=t==='popular'?'block':'none';if(t==='popular'&&typeof renderHomeEventBanner==='function')renderHomeEventBanner()}
 let searchTab='room',searchLastRooms=[],searchLastUsers=[],searchLastLive={},searchLastUserRoom={};
-function setSearchTab(t){searchTab=t;document.getElementById('searchTabRoom')?.classList.toggle('on',t==='room');document.getElementById('searchTabUser')?.classList.toggle('on',t==='user');const b=document.getElementById('searchBox');if(b)b.placeholder=t==='room'?'Search Room':'Search User';renderSearchResults()}
-function clearSearchText(){const b=document.getElementById('searchBox');if(b){b.value='';b.focus()}document.getElementById('searchWrap')?.classList.remove('hasText');searchLastRooms=[];searchLastUsers=[];searchSeq++;renderSearchResults()}
-function focusSearch(){showPage('home');setHomeTab('popular');document.getElementById('searchWrap')?.classList.add('open');setSearchTab(searchTab||'room');setTimeout(()=>document.getElementById('searchBox')?.focus({preventScroll:true}),50)}
+function setSearchTab(t){searchTab=t;(document.getElementById('searchTabRoom')||{classList:{toggle:function(){}}}).classList.toggle('on',t==='room');(document.getElementById('searchTabUser')||{classList:{toggle:function(){}}}).classList.toggle('on',t==='user');const b=document.getElementById('searchBox');if(b)b.placeholder=t==='room'?'Search Room':'Search User';renderSearchResults()}
+function clearSearchText(){const b=document.getElementById('searchBox');if(b){b.value='';b.focus()}(document.getElementById('searchWrap')||{classList:{remove:function(){}}}).classList.remove('hasText');searchLastRooms=[];searchLastUsers=[];searchSeq++;renderSearchResults()}
+function focusSearch(){showPage('home');setHomeTab('popular');(document.getElementById('searchWrap')||{classList:{add:function(){}}}).classList.add('open');setSearchTab(searchTab||'room');setTimeout(()=>(document.getElementById('searchBox')||{focus:function(){}}).focus({preventScroll:true}),50)}
 function closeSearchPanel(){const b=document.getElementById('searchBox');if(b){b.value='';b.blur()}const w=document.getElementById('searchWrap');if(w)w.classList.remove('open','hasText');const r=document.getElementById('searchResults');if(r)r.innerHTML='';searchLastRooms=[];searchLastUsers=[];searchSeq++;clearTimeout(searchTimer);renderRooms()}
 function clearSearch(){closeSearchPanel()}
 
@@ -5159,8 +5168,8 @@ syncFollows(false);syncFamily(false);
 }catch(e){_homeServerDown=true;_homeFallbackLoad();if(ownRoom&&!allRooms.some(r=>String(r.id)===String(ownRoom.id)))allRooms.push(ownRoom);if(ownRoom&&!(roomCounts[ownRoom.id]>0))roomCounts[ownRoom.id]=1;setTimeout(()=>{if(!document.hidden)loadRooms(true)},8000)}
 renderRooms();renderMe()}
 let searchTimer=null,searchSeq=0;
-function searchAll(){const b=document.getElementById('searchBox');document.getElementById('searchWrap')?.classList.toggle('hasText',!!b?.value);renderRooms();clearTimeout(searchTimer);searchTimer=setTimeout(runSearch,350)}
-async function runSearch(){const box=document.getElementById('searchResults');if(!box)return;const q=(document.getElementById('searchBox')?.value||'').trim();const seq=++searchSeq;
+function searchAll(){const b=document.getElementById('searchBox');(document.getElementById('searchWrap')||{classList:{toggle:function(){}}}).classList.toggle('hasText',!!(b&&b.value));renderRooms();clearTimeout(searchTimer);searchTimer=setTimeout(runSearch,350)}
+async function runSearch(){const box=document.getElementById('searchResults');if(!box)return;const q=((document.getElementById('searchBox')||{}).value||'').trim();const seq=++searchSeq;
 if(!q){searchLastRooms=[];searchLastUsers=[];renderSearchResults();return}
 box.innerHTML='<div class="searchEmptyPage">🔍 Searching…</div>';
 const digits=q.replace(/\D/g,'');let rooms=[],users=[];
@@ -5200,7 +5209,7 @@ await Promise.all([fetchProfiles([...users.map(u=>u.id),...rooms.map(r=>r.owner_
 if(seq!==searchSeq)return;
 users=users.map(u=>Object.assign({},u,profiles[u.id]||{}));
 searchLastRooms=rooms;searchLastUsers=users;searchLastLive=liveCounts;searchLastUserRoom=userRoom;renderSearchResults()}
-function renderSearchResults(){const box=document.getElementById('searchResults');if(!box)return;const q=(document.getElementById('searchBox')?.value||'').trim();
+function renderSearchResults(){const box=document.getElementById('searchResults');if(!box)return;const q=((document.getElementById('searchBox')||{}).value||'').trim();
 if(!q){box.innerHTML='';return}
 const rooms=searchLastRooms||[],users=searchLastUsers||[],liveCounts=searchLastLive||{},userRoom=searchLastUserRoom||{};
 if(searchTab==='room'){
@@ -5250,7 +5259,7 @@ return `<span class="sa roomCover ${cls||''}" ${cv?`style="background-image:url(
 roomBox.innerHTML=slot(rooms[1],1,'','🥈')+slot(rooms[0],0,'mid','👑')+slot(rooms[2],2,'','🥉')}
 if(typeof maybeLoadRanking==='function')maybeLoadRanking()}
 
-function renderRooms(){renderHomeShortcuts();const q=(document.getElementById('searchBox')?.value||'').toLowerCase();
+function renderRooms(){renderHomeShortcuts();const q=((document.getElementById('searchBox')||{}).value||'').toLowerCase();
 const _cnt=r=>Math.max(roomCounts[r.id]||0,(room&&String(room.id)===String(r.id))?(seats||[]).length:0);
 const list=allRooms.filter(r=>_cnt(r)>0&&(!q||r.name.toLowerCase().includes(q)||String(roomDisplayId(r)).includes(q)||String(r.id)===q)).sort((a,b)=>_cnt(b)-_cnt(a)||Number(b.id)-Number(a.id)).slice(0,40);
 const covers=['linear-gradient(150deg,#4a148c,#d81b60,#ff8a00)','linear-gradient(150deg,#0d47a1,#00838f,#00c896)','linear-gradient(150deg,#311b92,#7b2ff7,#f107a3)','linear-gradient(150deg,#00695c,#26a69a,#ab47bc)','linear-gradient(150deg,#1a237e,#3949ab,#00acc1)','linear-gradient(150deg,#4e342e,#ad1457,#ffb300)'];
@@ -5327,14 +5336,14 @@ const rv=document.getElementById('roomView');if(!rv)return;rv.dataset.theme=t;rv
 const img=t==='custom'&&room&&extra.roomThemeImage?extra.roomThemeImage[room.id]:'';
 if(img){rv.style.backgroundImage=`linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.42)),url(${img})`;rv.style.backgroundSize='cover';rv.style.backgroundPosition='center';rv.style.backgroundRepeat='no-repeat'}
 else{rv.style.background=bg[t]||bg.aurora;rv.style.backgroundSize='';rv.style.backgroundPosition='';rv.style.backgroundRepeat=''}}
-function seatTotal(){return Number(extra.seatCount[room?.id]||8)}
+function seatTotal(){return Number(extra.seatCount[room&&room.id]||8)}
 let lastSeatBeat=0;
 async function seatHeartbeat(){if(!db||!room||!me||!mySeat)return;const now=Date.now();if(now-lastSeatBeat<14000)return;lastSeatBeat=now;
 try{await db.from('seats').update({updated_at:new Date().toISOString()}).eq('room_id',room.id).eq('profile_id',me.id)}catch(e){}}
 let seatSeenStamp={};
 function freshSeats(rows){const now=Date.now(),seenP=new Set(),seenNo=new Set(),out=[],stale=[];
 [...(rows||[])].sort((a,b)=>Date.parse(b.updated_at||0)-Date.parse(a.updated_at||0)).forEach(x=>{
-const age=now-Date.parse(x.updated_at||0),mine=String(x.profile_id)===String(me?.id);
+const age=now-Date.parse(x.updated_at||0),mine=String(x.profile_id)===String(me&&me.id);
 const key=String(x.id),stamp=String(x.updated_at||'');
 if(!seatSeenStamp[key]||seatSeenStamp[key].stamp!==stamp)seatSeenStamp[key]={stamp,at:now};
 const observedFor=now-seatSeenStamp[key].at;
@@ -5392,7 +5401,7 @@ return '<span class="pairBadge friendPairBadge" title="Friendship">🤝</span>'}
 for(let i=0;i<=total;i++){const dispNo=i;const s=seats.find(x=>Number(x.seat_no)===i),p=s?profiles[s.profile_id]:null;
 const locked=(extra.lockedSeats[room.id]||[]).includes(i),c=palettes[i%palettes.length];const isMeSeat=!!(s&&me&&String(s.profile_id)===String(me.id));const _rawSkin=s?(isMeSeat?(extra.micSkin||''):((profileSnaps[s.profile_id]&&'micSkin' in profileSnaps[s.profile_id])?(profileSnaps[s.profile_id].micSkin||''):((p&&'micSkin' in p)?(p.micSkin||''):''))):'';const seatSkin=(_rawSkin==='fire'||!_rawSkin)?'teal':_rawSkin;const skinCls=s?(seatSkin&&seatSkin!=='none'?' mic-skin-'+seatSkin+(isMeSeat?' my-mic-skin':''):' no-mic-skin'):'';
 const seatStyle=`--seat-a:${c[0]};--seat-b:${c[1]};--seat-c:${c[2]};--seat-glow:${c[3]};--lvl:0`;const _fr=s&&typeof seatFrameKind==='function'?seatFrameKind(s.profile_id,i):null;
-h+=`<div class="seat ${i===0?'host':''} ${s?'occupied'+skinCls:'empty'} ${locked?'lockedseat':''} ${s&&s.muted?'mutedseat':''} ${_fr?'framed frame-'+_fr.kind+(_fr.sv?' sv'+_fr.sv:''):''}" style="${seatStyle}" id="seat-${s?s.profile_id:''}" onclick="tapSeat(${dispNo})" onpointerdown="seatPressStart(event,${dispNo})" onpointerup="seatPressEnd()" onpointerleave="seatPressEnd()" onpointercancel="seatPressEnd()" oncontextmenu="return seatContextMenu(event,${dispNo})"><div class="avatarwrap"><span class="soundwaves"><i></i><i></i><i></i></span><span class="fireflames"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="soundbars"><b></b><b></b><b></b><b></b><b></b></span><span class="soundfloat">♪</span><span class="liveEmojiSlot" data-live-emoji="${s?s.profile_id:''}">${s?liveEmojiHtml(s.profile_id):''}</span><div class="avatar ${s&&avatarOf(s.profile_id,p)?'hasphoto':''}">${s&&avatarOf(s.profile_id,p)?`<span class="seatDpInit">${esc(((p&&p.name)||String(s.profile_id).slice(-1)||'?')[0].toUpperCase())}</span><img class="seatDp" decoding="async" loading="eager" src="${String(avatarOf(s.profile_id,p)).replace(/"/g,'&quot;')}" alt="" onerror="this.remove()">`:s?esc(((p&&p.name)||String(s.profile_id).slice(-1)||'?')[0].toUpperCase()):(locked?'<svg class="lockCentre" viewBox="0 0 24 24" aria-hidden="true"><path fill="#d7dde3" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9zm3 4a2 2 0 0 1 1 3.73V19a1 1 0 1 1-2 0v-1.27A2 2 0 0 1 12 14z"/></svg>':'<svg class="micglass" viewBox="0 0 24 24" aria-hidden="true"><path class="micbody" d="M12 2.8a3.2 3.2 0 0 1 3.2 3.2v5a3.2 3.2 0 0 1-6.4 0V6A3.2 3.2 0 0 1 12 2.8z"/><circle class="micdot" cx="12" cy="7" r="1"/><circle class="micdot" cx="12" cy="10" r="1"/><path class="micline" d="M5.4 11.2a6.6 6.6 0 0 0 13.2 0M12 17.8V21M8.6 21h6.8"/></svg>')}</div>${s&&s.muted?'<span class="muteBadge" title="Muted"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zm7 8h-2a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z"/><path stroke="#fff" stroke-width="2.4" stroke-linecap="round" d="M4 4l16 16"/></svg></span>':''}${_fr?seatFrameHtml(_fr):''}${s?_pairBadge(s.profile_id,i):''}</div><small>${s?svipName(p?.name||('ID '+s.profile_id),s.profile_id)+(room&&String(s.profile_id)===String(room.owner_id)?' 👑':''):(i===0?'Host':'No.'+dispNo)}</small></div>`}
+h+=`<div class="seat ${i===0?'host':''} ${s?'occupied'+skinCls:'empty'} ${locked?'lockedseat':''} ${s&&s.muted?'mutedseat':''} ${_fr?'framed frame-'+_fr.kind+(_fr.sv?' sv'+_fr.sv:''):''}" style="${seatStyle}" id="seat-${s?s.profile_id:''}" onclick="tapSeat(${dispNo})" onpointerdown="seatPressStart(event,${dispNo})" onpointerup="seatPressEnd()" onpointerleave="seatPressEnd()" onpointercancel="seatPressEnd()" oncontextmenu="return seatContextMenu(event,${dispNo})"><div class="avatarwrap"><span class="soundwaves"><i></i><i></i><i></i></span><span class="fireflames"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="soundbars"><b></b><b></b><b></b><b></b><b></b></span><span class="soundfloat">♪</span><span class="liveEmojiSlot" data-live-emoji="${s?s.profile_id:''}">${s?liveEmojiHtml(s.profile_id):''}</span><div class="avatar ${s&&avatarOf(s.profile_id,p)?'hasphoto':''}">${s&&avatarOf(s.profile_id,p)?`<span class="seatDpInit">${esc(((p&&p.name)||String(s.profile_id).slice(-1)||'?')[0].toUpperCase())}</span><img class="seatDp" decoding="async" loading="eager" src="${String(avatarOf(s.profile_id,p)).replace(/"/g,'&quot;')}" alt="" onerror="this.remove()">`:s?esc(((p&&p.name)||String(s.profile_id).slice(-1)||'?')[0].toUpperCase()):(locked?'<svg class="lockCentre" viewBox="0 0 24 24" aria-hidden="true"><path fill="#d7dde3" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9zm3 4a2 2 0 0 1 1 3.73V19a1 1 0 1 1-2 0v-1.27A2 2 0 0 1 12 14z"/></svg>':'<svg class="micglass" viewBox="0 0 24 24" aria-hidden="true"><path class="micbody" d="M12 2.8a3.2 3.2 0 0 1 3.2 3.2v5a3.2 3.2 0 0 1-6.4 0V6A3.2 3.2 0 0 1 12 2.8z"/><circle class="micdot" cx="12" cy="7" r="1"/><circle class="micdot" cx="12" cy="10" r="1"/><path class="micline" d="M5.4 11.2a6.6 6.6 0 0 0 13.2 0M12 17.8V21M8.6 21h6.8"/></svg>')}</div>${s&&s.muted?'<span class="muteBadge" title="Muted"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zm7 8h-2a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z"/><path stroke="#fff" stroke-width="2.4" stroke-linecap="round" d="M4 4l16 16"/></svg></span>':''}${_fr?seatFrameHtml(_fr):''}${s?_pairBadge(s.profile_id,i):''}</div><small>${s?svipName((p&&p.name)||('ID '+s.profile_id),s.profile_id)+(room&&String(s.profile_id)===String(room.owner_id)?' 👑':''):(i===0?'Host':'No.'+dispNo)}</small></div>`}
 const box=document.getElementById('seats');if(h===lastSeatHtml&&box.children.length)return;lastSeatHtml=h;box.innerHTML=h;
 seats.forEach(x=>{const _g=(typeof _spkGate!=='undefined')?_spkGate[x.profile_id]:null;if(_g&&_g.on)setSpeaking(x.profile_id,speakingLevels[x.profile_id])})}
 let seatMoveBusy=false,seatPressTimer=null,seatLongPressNo=null,seatLongPressAt=0;
@@ -5713,7 +5722,7 @@ const d=magicDay();
 if(magicAdd(d.newFollowers,ev.fromId)){saveExtra();magicRerender()}
 magicAddNew(d,'newFollowersNew',ev.fromId)}catch(e){}}
 function magicTick(){try{if(!me||!room||document.hidden)return;
-const _mbOpen=!!(document.getElementById('magicBallPage')||{}).classList?.contains('open');const before=_mbOpen?JSON.stringify(magicProgress()):'';
+const _mbOpen=!!!!((document.getElementById('magicBallPage')||{}).classList&&(document.getElementById('magicBallPage')||{}).classList.contains('open'));const before=_mbOpen?JSON.stringify(magicProgress()):'';
 const d=magicDay();let changed=false;
 const seated=(seats||[]).filter(x=>x&&x.profile_id!=null);
 if(seated.some(x=>String(x.profile_id)===String(me.id))){d.micSec+=5;changed=true}
@@ -8912,7 +8921,7 @@ openModal(`<div class="svipPage" style="--sv1:${m.c1};--sv2:${m.c2};--svglow:${m
 <div style="display:flex;gap:8px;margin-top:12px"><button class="svipBuy" style="flex:1" onclick="buySVIP(${lv},${prices[lv-1]})">${owned?'✅ SVIP'+lv+' Active':'Buy SVIP'+lv+' · 🪙 '+fmt(prices[lv-1])}</button><button onclick="svipRecord()">Record ›</button></div></div></div>`)}
 function svipNeed(lv){if(svipOf(me.id)>=lv)return false;toast('SVIP'+lv+' needed — buy it first');return true}
 function svipGrantItem(name){extra.items=extra.items||[];if(name&&!extra.items.includes(name))extra.items.push(name)}
-function svipEquip(cat,name){svipGrantItem(name);extra.using=extra.using||{};Object.keys(extra.using).forEach(k=>{if(typeof storeItem==='function'&&storeItem(k)?.cat===cat)extra.using[k]=false});extra.using[name]=true;saveExtra();renderMe();if(room)renderSeats();toast(name+' now in use ✅')}
+function svipEquip(cat,name){svipGrantItem(name);extra.using=extra.using||{};Object.keys(extra.using).forEach(k=>{if(typeof storeItem==='function'&&(storeItem(k)||{}).cat===cat)extra.using[k]=false});extra.using[name]=true;saveExtra();renderMe();if(room)renderSeats();toast(name+' now in use ✅')}
 function svipItem(kind,lv){const m=SVIP_META[lv-1];if(kind==='mic')return svipMicPopup(lv);
 if(kind==='treasure')return claimSvipTreasure(lv);
 if(['frame','vehicle','bubble'].includes(kind)){if(svipNeed(lv))return;const name=kind==='frame'?m.frame:kind==='vehicle'?m.vehicle:m.bubble;svipEquip(kind==='frame'?'Frame':kind==='vehicle'?'Vehicle':'Chat Bubble',name);if(kind==='vehicle'&&typeof showEntryAnimation==='function'&&typeof storeItem==='function')showEntryAnimation(storeItem(name),true);return openSVIP(lv)}
@@ -9510,8 +9519,8 @@ const c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.heigh
 c.getContext('2d').drawImage(im,0,0,c.width,c.height);famLogoDraft=c.toDataURL('image/jpeg',.85);
 const prev=document.getElementById('famLogoPrev');if(prev)prev.innerHTML=`<img src="${famLogoDraft}" alt="">`};
 im.onerror=()=>toast('Could not read the photo, please choose another');im.src=r.result};r.readAsDataURL(file)}
-async function createFamily(btn){const name=(document.getElementById('famCreateName')||{}).value?.trim()||'';
-const notice=(document.getElementById('famCreateNotice')||{}).value?.trim()||'';
+async function createFamily(btn){const name=((document.getElementById('famCreateName')||{}).value||'').trim()||'';
+const notice=((document.getElementById('famCreateNotice')||{}).value||'').trim()||'';
 if(name.length<2)return toast('Family name must be at least 2 characters');
 const mf=myFamily();
 if(mf&&!famConfirm.create){famConfirm.create=true;if(btn)btn.textContent='⚠️ Leave your current family and create a new one? Tap again';
@@ -9544,12 +9553,12 @@ if(!famConfirm['kick'+uid]){famConfirm['kick'+uid]=true;if(btn)btn.textContent='
 await publishFamilyEvent({type:'kick',famId:mf.id,userId:uid,by:me.id,at:Date.now()});
 toast('Member kicked');openFamily('members',true)}
 async function saveFamilyNotice(){const mf=myFamily();if(!mf)return;
-const notice=(document.getElementById('famNoticeText')||{}).value?.trim()||'';
+const notice=((document.getElementById('famNoticeText')||{}).value||'').trim()||'';
 await publishFamilyEvent({type:'update',famId:mf.id,notice:notice,by:me.id,at:Date.now()});
 toast('🔊 Notification saved');openFamily('mine',true)}
 async function saveFamilyEdit(){const mf=myFamily();if(!mf)return;
-const name=(document.getElementById('famEditName')||{}).value?.trim()||mf.name;
-const notice=(document.getElementById('famEditNotice')||{}).value?.trim()||'';
+const name=((document.getElementById('famEditName')||{}).value||'').trim()||mf.name;
+const notice=((document.getElementById('famEditNotice')||{}).value||'').trim()||'';
 const ev={type:'update',famId:mf.id,name:name,notice:notice,by:me.id,at:Date.now()};
 if(famLogoDraft)ev.logo=famLogoDraft;
 await publishFamilyEvent(ev);famLogoDraft='';
@@ -9704,7 +9713,7 @@ if(cpOutgoing().some(r=>String(r.toId)===String(u.id)))return cpUserRow(u,'<span
 if(cpIncoming().some(r=>String(r.fromId)===String(u.id)))
 return cpUserRow(u,`<span class="cpRowBtns"><button onclick="respondCP(${u.id},true)">Accept</button></span>`);
 return cpUserRow(u,`<span class="cpRowBtns"><button onclick="sendCPRequest(${u.id})">💞 CP Request</button></span>`)}).join('')}
-async function searchCP(){const v=(document.getElementById('cpId')||{}).value?.trim()||'';
+async function searchCP(){const v=((document.getElementById('cpId')||{}).value||'').trim()||'';
 if(!v)return toast('Enter a User ID or name');
 cpSearchRows=null;const box=document.getElementById('cpSearchBox');
 if(box)box.innerHTML='<p class="muted">Searching…</p>';
@@ -9759,7 +9768,7 @@ Entry:[['✨','Sparkle Entry',100000,'linear-gradient(145deg,#7c3aed,#ec4899)'],
 'Mic Wave':[['🌈','Rainbow Mic Wave',0,'linear-gradient(90deg,#ef4444,#facc15,#22c55e,#3b82f6,#a855f7)'],['🎙️','Teal Mic Wave',0,'linear-gradient(145deg,#00897b,#00ffcc,#64d8ff)'],['👑','Golden Mic Wave',0,'linear-gradient(145deg,#b45309,#f59e0b,#fde68a)'],['🌌','Galaxy Mic Wave',0,'linear-gradient(145deg,#12002f,#651fff,#00e5ff)']]};
 let storeTab='Frame';
 function storeItem(name){for(const c in STORE){const x=STORE[c].find(i=>i[1]===name);if(x)return{cat:c,icon:x[0],name:x[1],price:x[2],bg:x[3]}}return null}
-function usingItem(cat){return Object.keys(extra.using||{}).find(n=>extra.using[n]&&storeItem(n)?.cat===cat)}
+function usingItem(cat){return Object.keys(extra.using||{}).find(n=>extra.using[n]&&(storeItem(n)||{}).cat===cat)}
 function openStore(tab){if(tab)storeTab=tab;
 openModal(`<h3>🛍️ Store</h3><p class="muted">Animated Theme · Frame · Vehicle · Entry · Mic Skin gives your seat a coloured ring.</p><div class="tabs">${Object.keys(STORE).map(t=>`<button class="${storeTab===t?'on':''}" onclick="openStore('${t}')">${t}</button>`).join('')}</div>
 <div class="storeGrid">${STORE[storeTab].filter(x=>!specialFrameType(x[1])||hasFrameGrant(me.id,specialFrameType(x[1]))).map(x=>{const _sft=specialFrameType(x[1]),owned=_sft?hasFrameGrant(me.id,_sft):extra.items.includes(x[1])||x[2]===0,using=_sft?chosenFrameType(me.id)===_sft:(storeTab==='Mic Skin'&&MIC_SKIN_NAME[x[1]]===extra.micSkin)||extra.using[x[1]];return `<div class="storeCard"><div class="storePreview" style="background:${x[3]}">${storeTab==='Frame'?`<div class="framePreview">${extra.avatar?`<img src="${extra.avatar}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`:esc((me.name||'?')[0])}</div>`:`<span>${x[0]}</span>`}</div><b>${x[1]}</b><br>${x[1]==='Royal Horse'?'🐎 SVIP4+ FREE privilege · or 🪙 '+fmt(x[2])+' · 30 Days':_sft?'👑 Admin granted · Permanent':x[2]===0?'🆓 FREE · All users can use it':'🪙 '+fmt(x[2])+' · 30 Days'}<br>${using?'✅ Using<br>':''}<button class="alt" onclick="previewStoreItem('${x[1]}')">▶ Preview</button><button onclick="${owned?`useItem('${x[1]}')`:`buyItem('${x[1]}',${x[2]})`}">${using?'Unuse':owned?'Use':'Buy'}</button></div>`}).join('')}</div>
@@ -9771,9 +9780,9 @@ function openMyItems(){const cats=Object.keys(STORE);
 openModal(`<h3>🎒 My Items</h3><div class="tabs">${cats.map(c=>`<button onclick="openStore('${c}')">${c}</button>`).join('')}</div>
 <h4>🎙️ Free Mic Wave Skins — all users can use</h4>${MIC_SKIN_LIST.map(x=>{const on=extra.micSkin===x[0];return `<div class="menurow">${x[3]} ${x[1]} <span class="badge">FREE</span><em><button style="width:auto;padding:7px 12px;margin:0" onclick="useMicSkin('${x[0]}');openMyItems()">${on?'Unuse':'Use'}</button></em></div>`}).join('')}
 ${extra.items.filter(n=>!MIC_SKIN_NAME[n]).length?extra.items.filter(n=>!MIC_SKIN_NAME[n]).map(n=>{const it=storeItem(n);return `<div class="menurow">${it?it.icon:'🎁'} ${esc(n)}<em><button style="width:auto;padding:7px 12px;margin:0" onclick="useItem('${esc(n)}')">${extra.using[n]?'Unuse':'Use'}</button></em></div>`}).join(''):''}`)}
-function useItem(n,force){const it=storeItem(n);extra.using=extra.using||{};const _sft=specialFrameType(n);if(_sft){if(!hasFrameGrant(me.id,_sft))return toast('This frame is Admin-grant only — Admin must grant it first');const on=chosenFrameType(me.id)!==_sft;extra.frameUsing=on?_sft:'';extra.frameUsingAt=Date.now();Object.keys(extra.using).forEach(k=>{if(storeItem(k)?.cat==='Frame')extra.using[k]=false});extra.using[n]=on;saveExtra();if(typeof publishMyProfile==='function')publishMyProfile(true);renderMe();if(room){lastSeatSig='';renderSeats()}const _md2=document.getElementById('modal');if(_md2&&_md2.style.display!=='none')openStore('Frame');return toast(n+(on?' now in use ✅':' unused — removed'))}
-if(it&&!force&&extra.using[n])extra.using[n]=false;else{if(it)Object.keys(extra.using).forEach(k=>{if(storeItem(k)?.cat===it.cat)extra.using[k]=false});extra.using[n]=true}
-if(it?.cat==='Frame'&&extra.using[n]){extra.frameUsing='';extra.frameUsingAt=Date.now();if(typeof publishMyProfile==='function')publishMyProfile(true)}if(it?.cat==='Mic Skin'||it?.cat==='Mic Wave'){const _skinMap=Object.assign({},MIC_SKIN_NAME,{'Rainbow Mic Wave':'rainbow','Teal Mic Wave':'teal','Golden Mic Wave':'golden','Galaxy Mic Wave':'galaxy'});extra.micSkin=extra.using[n]?(_skinMap[n]||'teal'):'none';syncMicSkinUsing()}saveExtra();if(it?.cat==='Theme'&&room){extra.roomTheme[room.id]=n;saveExtra();applyRoomTheme()}if(it?.cat==='Mic Skin'||it?.cat==='Mic Wave'){if(room)applyRoomTheme();if(typeof publishMyProfile==='function')publishMyProfile(true)}
+function useItem(n,force){const it=storeItem(n);extra.using=extra.using||{};const _sft=specialFrameType(n);if(_sft){if(!hasFrameGrant(me.id,_sft))return toast('This frame is Admin-grant only — Admin must grant it first');const on=chosenFrameType(me.id)!==_sft;extra.frameUsing=on?_sft:'';extra.frameUsingAt=Date.now();Object.keys(extra.using).forEach(k=>{if((storeItem(k)||{}).cat==='Frame')extra.using[k]=false});extra.using[n]=on;saveExtra();if(typeof publishMyProfile==='function')publishMyProfile(true);renderMe();if(room){lastSeatSig='';renderSeats()}const _md2=document.getElementById('modal');if(_md2&&_md2.style.display!=='none')openStore('Frame');return toast(n+(on?' now in use ✅':' unused — removed'))}
+if(it&&!force&&extra.using[n])extra.using[n]=false;else{if(it)Object.keys(extra.using).forEach(k=>{if((storeItem(k)||{}).cat===it.cat)extra.using[k]=false});extra.using[n]=true}
+if((it&&it.cat)==='Frame'&&extra.using[n]){extra.frameUsing='';extra.frameUsingAt=Date.now();if(typeof publishMyProfile==='function')publishMyProfile(true)}if((it&&it.cat)==='Mic Skin'||(it&&it.cat)==='Mic Wave'){const _skinMap=Object.assign({},MIC_SKIN_NAME,{'Rainbow Mic Wave':'rainbow','Teal Mic Wave':'teal','Golden Mic Wave':'golden','Galaxy Mic Wave':'galaxy'});extra.micSkin=extra.using[n]?(_skinMap[n]||'teal'):'none';syncMicSkinUsing()}saveExtra();if((it&&it.cat)==='Theme'&&room){extra.roomTheme[room.id]=n;saveExtra();applyRoomTheme()}if((it&&it.cat)==='Mic Skin'||(it&&it.cat)==='Mic Wave'){if(room)applyRoomTheme();if(typeof publishMyProfile==='function')publishMyProfile(true)}
 if(it&&(it.cat==='Vehicle'||it.cat==='Entry'||it.cat==='Frame')&&extra.using[n])showEntryAnimation(it,true);renderMe();if(room)renderSeats();
 const _md=document.getElementById('modal');if(_md&&_md.style.display!=='none'){if(_md.innerHTML.includes('🎒 My Items'))openMyItems();else openStore(it?it.cat:storeTab)}toast(n+(extra.using[n]?' now in use ✅':' unused — removed'))}
 function showEntryAnimation(it,preview){if(document.hidden)return;if(!preview&&(!roomEffectOn(it&&it.cat==='Vehicle'?'vehicle':'entry')||document.querySelector('.giftOverlay,.rocketOverlay')))return;const old=document.getElementById('entryOverlay');if(old)old.remove();const d=document.createElement('div');d.id='entryOverlay';d.className='entryOverlay';d.dataset.born=Date.now();d.innerHTML=`<div class="giftRays"></div><div class="entryRing"></div><div class="entryRing" style="animation-delay:.7s"></div><div class="entryVehicle">${it.icon}</div><div class="entryName">${it.icon} ${esc(me.name)} entered the room</div>`+Array.from({length:12},(_,i)=>`<span class="entrySpark" style="left:${5+i*4.3}%;bottom:${8+(i%5)*7}%;animation-delay:${(i%7)*.18}s">${['✨','⭐','💎','🪙'][i%4]}</span>`).join('');document.body.appendChild(d);setTimeout(()=>d.remove(),3000)}
@@ -10234,7 +10243,7 @@ if(micTestTimer){clearTimeout(micTestTimer);micTestTimer=null}
 if(micTestRestoreMuted!==null){muted=micTestRestoreMuted;micTestRestoreMuted=null;applyMuteState()}
 const el=document.getElementById('soundResult');if(el)el.textContent='Mic test bondho.'}
 
-async function remoteTest(){ensureAudioCtx();speakerOn=true;updateVoiceButtons();playAllRemote();let info=[];for(const [pid,pc] of Object.entries(peers)){let bytes=0;try{const st=await pc.getStats();st.forEach(r=>{if(r.type==='inbound-rtp'&&r.kind==='audio')bytes=r.bytesReceived||0})}catch(e){}peerBytes[pid]=bytes;info.push((profiles[pid]?.name||pid)+': '+pc.connectionState+'/'+pc.iceConnectionState+(peerPath[pid]?' · '+peerPath[pid]:'')+', bytesReceived '+bytes+', relay '+(relayCount[pid]||0))}const el=document.getElementById('soundResult');if(el)el.textContent=info.length?info.join(' | '):'Ekhono peer nai — duijon seat e bosho.';syncPeers()}
+async function remoteTest(){ensureAudioCtx();speakerOn=true;updateVoiceButtons();playAllRemote();let info=[];for(const [pid,pc] of Object.entries(peers)){let bytes=0;try{const st=await pc.getStats();st.forEach(r=>{if(r.type==='inbound-rtp'&&r.kind==='audio')bytes=r.bytesReceived||0})}catch(e){}peerBytes[pid]=bytes;info.push(((profiles[pid]&&profiles[pid].name)||pid)+': '+pc.connectionState+'/'+pc.iceConnectionState+(peerPath[pid]?' · '+peerPath[pid]:'')+', bytesReceived '+bytes+', relay '+(relayCount[pid]||0))}const el=document.getElementById('soundResult');if(el)el.textContent=info.length?info.join(' | '):'Ekhono peer nai — duijon seat e bosho.';syncPeers()}
 function closePeer(pid){try{peers[pid]&&peers[pid].close()}catch(e){}
 delete peers[pid];delete peerMeta[pid];delete pendingIce[pid];delete voiceStatus[pid];delete peerBytes[pid];delete peerPath[pid];
 const a=document.getElementById('audio-'+pid);if(a){a.srcObject=null;a.remove()}}
@@ -10648,7 +10657,7 @@ ${recommend.length?recommend.map(u=>cpUserRow(u,rowBtn(u))).join(''):`<div class
 openModal(html)}
 async function openFriendInvite(fromSync){return openCpFriendInvite('friend',fromSync===true)}
 
-async function searchFriend(){const v=(document.getElementById('friendId')||{}).value?.trim()||'';
+async function searchFriend(){const v=((document.getElementById('friendId')||{}).value||'').trim()||'';
 if(!v)return toast('Enter a User ID or name');
 friendSearchRows=null;const box=document.getElementById('friendSearchBox');
 if(box)box.innerHTML='<p class="muted">Searching…</p>';
@@ -10705,7 +10714,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-simple-wrapper-apk-370';
+const SH_BUILD='2026-12-21-all-android-compat-speed-371';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -10869,7 +10878,7 @@ if(setup&&setup.classList.contains('open'))return true;
 const sw=document.getElementById('searchWrap');
 if(sw&&sw.classList.contains('open'))return true;
 const login=document.getElementById('loginCard');
-if(login&&login.offsetParent!==null&&getComputedStyle(login).display!=='none'&&!document.getElementById('homeView')?.offsetParent)return true;
+if(login&&login.offsetParent!==null&&getComputedStyle(login).display!=='none'&&!(document.getElementById('homeView')||{}).offsetParent)return true;
 return false;
 }
 function atTop(){
@@ -13529,6 +13538,36 @@ tuneSender=function(pc){try{pc.getSenders().forEach(function(sd){try{if(!sd.trac
 pc.getReceivers&&pc.getReceivers().forEach(function(r){try{if('jitterBufferTarget' in r)r.jitterBufferTarget=80}catch(e){}})}catch(e){}};
 tuneOpusSdp=function(sdp){try{return String(sdp||'').replace(/a=fmtp:(\d+) ([^\r\n]*)/g,function(m,pt,params){if(!/minptime|useinbandfec|maxaveragebitrate|usedtx/.test(params))return m;var q=params.split(';').map(function(x){return x.trim()}).filter(function(x){return x&&!/^(useinbandfec|usedtx|maxaveragebitrate|stereo|sprop-stereo|maxplaybackrate|ptime)=/.test(x)});q.push('useinbandfec=1','usedtx=0','maxaveragebitrate=64000','stereo=0','sprop-stereo=0','ptime=20');return 'a=fmtp:'+pt+' '+q.join(';')})}catch(e){return sdp}};
 setInterval(function(){try{if(localStream)localStream.getAudioTracks().forEach(function(t){t.contentHint='speech'});Object.values(peers||{}).forEach(tuneSender)}catch(e){}},10000);
+}catch(e){}})();
+</script>
+<style id="sh371css">/*Board371 all-Android compat + instant touch*/
+*{-webkit-tap-highlight-color:transparent}
+button,a,input,select,textarea,[onclick],.roomCard,.seat{touch-action:manipulation}
+img{image-rendering:auto}
+html.sh371old *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.sh371old .waterFx,html.sh371old .sparkle,html.sh371old .sh356ripple{animation:none!important}
+</style>
+<script id="sh371">/*Board371: old/low phone-e lite + instant touch, voice-e hat na*/
+(function(){try{
+var ua=navigator.userAgent||'';
+var m=ua.match(/Chrome\/(\d+)/);var chrome=m?+m[1]:999;
+var dm=navigator.deviceMemory||0,hc=navigator.hardwareConcurrency||0;
+var oldWebView=chrome<90;
+if(oldWebView)document.documentElement.classList.add('sh371old');
+if(window.SHNative||oldWebView||(dm&&dm<=3)||(hc&&hc<=4)){
+ document.documentElement.classList.add('sh-lite','sh-ulite','sh363lite');
+ if(document.body)document.body.classList.add('sh-lite','sh-ulite');
+}
+/* chobi lazy: prothom screen druto, touch atke na */
+function lazyImgs(){try{document.querySelectorAll('img:not([loading])').forEach(function(im){
+ if(im.closest&&im.closest('#roomView,.seat,.toolbar'))return;
+ im.loading='lazy';im.decoding='async';})}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',lazyImgs);else lazyImgs();
+setTimeout(lazyImgs,2500);
+/* login/room server connection age theke gorom rakha */
+try{var l=document.createElement('link');l.rel='preconnect';
+l.href='https://idqcmrqgezxqrownnpmb.supabase.co';l.crossOrigin='anonymous';
+document.head.appendChild(l);}catch(e){}
 }catch(e){}})();
 </script>
 </body></html>
