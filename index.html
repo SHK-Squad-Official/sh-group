@@ -4001,7 +4001,7 @@ let me=JSON.parse(localStorage.getItem('shg_me')||'null');
 let lang='en';try{localStorage.setItem('shg_lang','en')}catch(e){}
 let room=null,allRooms=[],seats=[],profiles={},roomCounts={},roomHosts={},roomPresence={},lastPresenceSent=0,roomCat='All',timers=[],lastMsg=0,lastSignal=0,localStream=null,micFallback=false,silentCtx=null,peers={},muted=false,speakerOn=true,mySeat=null,ownRoom=null,wantSeatNo=null,lastAutoSeat=0,voiceChannel=null,seatChannel=null,micPromise=null,roomMinimized=false,chatGen=0,chatBaselineRoom=null,chatBaselinePromise=null;
 let lastProfileCreated=false,googleProfileMeta={},setupAvatarData='';
-const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',familyId:'',familyPending:[],famPlayPending:null,playPending:null,cp:'',cpPartner:null,cpPending:[],cpSeen:[],items:[],using:{},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],followingIds:[],followerIds:[],followNames:{},followPending:[],visitors:[],visitorList:[],visitPending:[],followSeenAt:0,visitorSeenAt:0,blocked:[],contrib:[],giftRecord:[],giftReceived:[],giftSeen:[],diamondWallets:{},bagRecord:[],rocket:0,rocketXp:0,rocketXpSeen:[],rocketFreeGiftDay:'',rocketFrameClaimed:false,rocketClaimed:[],rocketRooms:{},lockedSeats:{},roomAdmins:{},roomAdminPending:[],kicked:{},roomPass:{},roomTheme:{},roomThemeImage:{},micSkin:'',superMic:{},roomBlocked:{},kickHistory:{},fireMicOffV1:false,listBorder:'golden',roomCover:{},seatCount:{},events:null,announcement:'',announcements:null,announcementSeenByUser:{},gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},rechargeRequests:[],apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance is in progress, please try again later.',updateNotice:'',coinRate:1000,coinPackages:[[600000,120,true,0],[3000000,650,true,399000],[6000000,1300,true,799000],[15000000,3250,true,1990000],[60000000,13000,true,7900000]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},adminFrames:{},adminFramesAt:0,frameGrants:{},frameGrantsAt:0,frameUsing:null,frameUsingAt:0,bannedUsers:[],rocketTiers:[3000000,6000000,15000000,30000000,40000000,60000000],rocketReceivers:40,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},chatCleared:{},notifications:[],checkinStreak:0,inviteCount:0,inviteWallets:{},inviteBy:{},invitePending:[],inviteEligibleAt:{},magicBall:{},medals:['🥇','🥈','🥉','🏆','⭐','💎']};
+const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',familyId:'',familyPending:[],famPlayPending:null,playPending:null,cp:'',cpPartner:null,cpPending:[],cpSeen:[],items:[],using:{},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],followingIds:[],followerIds:[],followNames:{},followPending:[],visitors:[],visitorList:[],visitPending:[],followSeenAt:0,visitorSeenAt:0,blocked:[],contrib:[],giftRecord:[],giftReceived:[],giftSeen:[],diamondWallets:{},bagRecord:[],rocket:0,rocketXp:0,rocketXpSeen:[],rocketFreeGiftDay:'',rocketFrameClaimed:false,rocketClaimed:[],rocketRooms:{},lockedSeats:{},roomAdmins:{},roomAdminPending:[],kicked:{},roomPass:{},roomTheme:{},roomThemeImage:{},micSkin:'',superMic:{},roomBlocked:{},kickHistory:{},fireMicOffV1:false,listBorder:'golden',roomCover:{},seatCount:{},events:null,announcement:'',announcements:null,announcementSeenByUser:{},gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},rechargeRequests:[],apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance is in progress, please try again later.',updateNotice:'',appUpdate:null,coinRate:1000,coinPackages:[[600000,120,true,0],[3000000,650,true,399000],[6000000,1300,true,799000],[15000000,3250,true,1990000],[60000000,13000,true,7900000]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},adminFrames:{},adminFramesAt:0,frameGrants:{},frameGrantsAt:0,frameUsing:null,frameUsingAt:0,bannedUsers:[],rocketTiers:[3000000,6000000,15000000,30000000,40000000,60000000],rocketReceivers:40,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},chatCleared:{},notifications:[],checkinStreak:0,inviteCount:0,inviteWallets:{},inviteBy:{},invitePending:[],inviteEligibleAt:{},magicBall:{},medals:['🥇','🥈','🥉','🏆','⭐','💎']};
 let _storedExtra={};try{_storedExtra=JSON.parse(localStorage.getItem('shg_extra')||'{}')||{}}catch(e){}
 let extra=Object.assign({},DEF,_storedExtra);
 extra.items=Array.isArray(extra.items)?extra.items:[];extra.using=extra.using&&typeof extra.using==='object'?extra.using:{};
@@ -9946,7 +9946,7 @@ function accountPanel(){openModal(`<h3>👤 Account</h3><p><b>${esc(me.name)}</b
 function blockedPanel(){openModal('<h3>🚫 Blocked List</h3>'+(extra.blocked.length?extra.blocked.map(n=>`<div class="menurow">${esc(n)}<em><button style="width:auto;padding:6px 10px;margin:0" onclick="extra.blocked=extra.blocked.filter(x=>x!=='${esc(n)}');saveExtra();blockedPanel()">Unblock</button></em></div>`).join(''):'<p class="muted">No blocked users.</p>'))}
 function termsPanel(){openModal('<h3>📄 Terms</h3><p class="muted">Coins are virtual. Bad behaviour in rooms may lead to kick/ban. Privacy: the app never takes your password.</p>')}
 
-const ADMIN_KEYS=['events','announcement','announcements','gameCfg','eventGifts','sellers','sellersAt','sellerContact','payNumbers','paySettings','loginConnect','turnCfg','maintenance','maintenanceMsg','updateNotice','coinRate','coinPackages','svipPrices','svipGrants','adminFrames','frameGrants','bannedUsers','rocketTiers','rocketReceivers','rocketBanner','adminLog'];
+const ADMIN_KEYS=['events','announcement','announcements','gameCfg','eventGifts','sellers','sellersAt','sellerContact','payNumbers','paySettings','loginConnect','turnCfg','maintenance','maintenanceMsg','updateNotice','coinRate','coinPackages','svipPrices','svipGrants','adminFrames','frameGrants','bannedUsers','rocketTiers','rocketReceivers','rocketBanner','adminLog','appUpdate'];
 let adminSyncTimer=null;
 
 function mergePayInto(cfg){if(!cfg)return false;let changed=false;
@@ -10705,7 +10705,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-apk-lite-stable-366';
+const SH_BUILD='2026-12-21-bundled-storage-update-367';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -13458,5 +13458,41 @@ window.addEventListener('error',function(){try{
  document.querySelectorAll('.giftOverlay,.rocketOverlay,#entryOverlay').forEach(function(el){
   var born=+el.dataset.born||0;if(born&&Date.now()-born>18000)el.remove()});
 }catch(e){}},true);
+}catch(e){}})();
+</script><script>/* Board367: bundled UI/games, server announcements/events/data,
+ in-app update prompt - Admin appUpdate publish korle notun APK download */
+(function(){try{
+ window.__shAppVersion='1.23';
+ function verCmp(a,b){var x=String(a||'0').split('.').map(Number),y=String(b||'0').split('.').map(Number);
+  for(var i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)>(y[i]||0))return 1;if((x[i]||0)<(y[i]||0))return -1}return 0}
+ window.__shCheckAppUpdate=function(){
+  try{
+   var up=(typeof extra!=='undefined'&&extra.appUpdate)||null;
+   if(!up||!up.version||!up.url)return;
+   var cur='1.23';
+   try{if(window.SHNative&&SHNative.appVersion)cur=SHNative.appVersion()}catch(e){}
+   if(verCmp(up.version,cur)<=0)return;
+   var key='shg_upd_prompt_'+up.version;
+   if(!up.force&&localStorage.getItem(key)===new Date().toDateString())return;
+   if(document.getElementById('shUpdModal'))return;
+   var d=document.createElement('div');d.id='shUpdModal';
+   d.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(2,10,24,.72);display:flex;align-items:center;justify-content:center;padding:20px';
+   d.innerHTML='<div style="background:#fff;border-radius:20px;max-width:340px;width:100%;padding:22px;text-align:center;box-shadow:0 18px 50px #0008">'
+    +'<div style="font-size:42px">🚀</div><h3 style="margin:6px 0;color:#0b3b5e">New Update Available</h3>'
+    +'<p style="color:#445;margin:6px 0">SH-Group v'+String(up.version).replace(/[<>&"]/g,'')+' is ready. '
+    +String(up.notes||'Download kore install koro, login thakbe.').replace(/[<>&"]/g,'')+'</p>'
+    +'<button id="shUpdGo" style="width:100%;padding:13px;border:0;border-radius:12px;background:linear-gradient(135deg,#0e7c86,#12b5a5);color:#fff;font-weight:900;font-size:16px">⬇ Download Update</button>'
+    +(up.force?'':'<button id="shUpdLater" style="width:100%;padding:11px;border:0;background:none;color:#678;font-weight:700">Later</button>')
+    +'</div>';
+   document.body.appendChild(d);
+   document.getElementById('shUpdGo').onclick=function(){
+     try{localStorage.setItem(key,new Date().toDateString())}catch(e){}
+     try{if(window.SHNative&&SHNative.openExternal){SHNative.openExternal(up.url);return}}catch(e){}
+     window.open(up.url,'_blank')};
+   var later=document.getElementById('shUpdLater');
+   if(later)later.onclick=function(){try{localStorage.setItem(key,new Date().toDateString())}catch(e){}d.remove()};
+  }catch(e){}};
+ setTimeout(window.__shCheckAppUpdate,4000);
+ setInterval(window.__shCheckAppUpdate,60000);
 }catch(e){}})();
 </script></body></html>

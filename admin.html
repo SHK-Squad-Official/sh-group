@@ -69,7 +69,7 @@ const SUPABASE_URL = "https://idqcmrqgezxqrownnpmb.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_WT7BscDNvsEcXGAfeokuIQ_yUHsUpTw"; // publishable key, secret na
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let me = {id:null,name:'Owner',coins:0};
-const DEF={events:null,announcement:'',announcements:null,gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},loginConnect:{},turnCfg:{},maintenance:false,maintenanceMsg:'App maintenance cholche, pore try koro.',updateNotice:'',coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},adminFrames:{},adminFramesAt:0,frameGrants:{},frameGrantsAt:0,bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:30,rocketBanner:true,adminLog:[],adminSync:'local',apiKey:'',configVersion:1,rechargeRequests:[]};
+const DEF={events:null,announcement:'',announcements:null,gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},loginConnect:{},turnCfg:{},maintenance:false,maintenanceMsg:'App maintenance cholche, pore try koro.',updateNotice:'',appUpdate:null,coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},adminFrames:{},adminFramesAt:0,frameGrants:{},frameGrantsAt:0,bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:30,rocketBanner:true,adminLog:[],adminSync:'local',apiKey:'',configVersion:1,rechargeRequests:[]};
 let extra = Object.assign({}, DEF, JSON.parse(localStorage.getItem('shg_admin_extra')||'{}'));
 function saveExtra(){try{localStorage.setItem('shg_admin_extra',JSON.stringify(extra))}catch(e){}}
 function saveMe(){}
@@ -260,7 +260,7 @@ async function changePin(){const p=document.getElementById('newPin').value.trim(
  if(!validNewPin(p,p2))return;
  await storePin(p);toast('PIN bodle geche. Mone rekho, chat e likho na.');ownerHome()}
 function bumpConfig(){extra.configVersion=Math.max(Number(extra.configVersion||1)+1,Date.now());extra.configAt=Date.now();saveExtra();return publishAdminConfig()}
-const ADMIN_KEYS=['events','announcement','announcements','gameCfg','eventGifts','sellers','sellersAt','sellerContact','payNumbers','paySettings','loginConnect','turnCfg','maintenance','maintenanceMsg','updateNotice','coinRate','coinPackages','svipPrices','svipGrants','adminFrames','frameGrants','bannedUsers','rocketTiers','rocketReceivers','rocketBanner','adminLog'];
+const ADMIN_KEYS=['events','announcement','announcements','gameCfg','eventGifts','sellers','sellersAt','sellerContact','payNumbers','paySettings','loginConnect','turnCfg','maintenance','maintenanceMsg','updateNotice','coinRate','coinPackages','svipPrices','svipGrants','adminFrames','frameGrants','bannedUsers','rocketTiers','rocketReceivers','rocketBanner','adminLog','appUpdate'];
 function logAdmin(action){extra.adminLog=extra.adminLog||[];extra.adminLog.unshift({at:Date.now(),action});extra.adminLog=extra.adminLog.slice(0,60)}
 function adminPayload(){const cfg={v:extra.configVersion,at:Date.now()};ADMIN_KEYS.forEach(k=>cfg[k]=extra[k]);return cfg}
 let adminSyncTimer=null,adminPublishPromise=null;
@@ -569,11 +569,16 @@ function ownerApp(){openModal(adminHead('app')+`<h3>🛠️ Maintenance / App Se
  <label><input type="checkbox" id="oaMaint" ${extra.maintenance?'checked':''} style="width:auto"> Maintenance mode ON</label>
  <input id="oaMaintMsg" placeholder="Maintenance message" value="${esc(extra.maintenanceMsg||'')}">
  <input id="oaNotice" placeholder="Update notice (sob user dekhbe)" value="${esc(extra.updateNotice)}">
+ <input id="oaUpdVer" placeholder="App update version (jemon 1.24)" value="${esc((extra.appUpdate||{}).version||'')}">
+ <input id="oaUpdUrl" placeholder="Notun APK download link" value="${esc((extra.appUpdate||{}).url||'')}">
+ <input id="oaUpdNotes" placeholder="Update note (user dekhbe)" value="${esc((extra.appUpdate||{}).notes||'')}">
+ <label><input type="checkbox" id="oaUpdForce" ${(extra.appUpdate||{}).force?'checked':''} style="width:auto"> Force update (Later button thakbe na)</label>
  <p class="muted">Config v${extra.configVersion} · Sync: ${esc(extra.adminSync||'local')} · Save korle ~20 second-e sob app auto update.</p>
  <button onclick="saveOwnerApp()">Save & Publish</button><button class="alt" onclick="ownerHome()">← Admin</button>`)}
 function saveOwnerApp(){extra.maintenance=document.getElementById('oaMaint').checked;
  extra.maintenanceMsg=document.getElementById('oaMaintMsg').value.trim();
  extra.updateNotice=document.getElementById('oaNotice').value.trim();
+ extra.appUpdate={version:document.getElementById('oaUpdVer').value.trim(),url:document.getElementById('oaUpdUrl').value.trim(),notes:document.getElementById('oaUpdNotes').value.trim(),force:document.getElementById('oaUpdForce').checked};
  logAdmin('Maintenance '+(extra.maintenance?'ON':'OFF'));bumpConfig();toast('App settings save hoyeche');ownerHome()}
 function savedPin(){return localStorage.getItem('shg_owner_pin')||''}
 function hasOwnPin(){const p=savedPin();return !!p&&p!=='123456'}
