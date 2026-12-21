@@ -4602,6 +4602,7 @@ _homeServerDown=false;
 const counts={},seenSeat=new Set(),seatedRoomIds=[];
 (sr.data||[]).forEach(x=>{const k=x.room_id+':'+x.profile_id;if(seenSeat.has(k))return;seenSeat.add(k);
 if(!counts[x.room_id])seatedRoomIds.push(x.room_id);counts[x.room_id]=(counts[x.room_id]||0)+1});
+if(room&&(seats||[]).length){seats.forEach(x=>{const k=room.id+':'+x.profile_id;if(seenSeat.has(k))return;seenSeat.add(k);if(!counts[room.id])seatedRoomIds.push(room.id);counts[room.id]=(counts[room.id]||0)+1})}
 let rooms=(lr.data||[]).slice();
 const missing=seatedRoomIds.filter(id=>!rooms.some(r=>String(r.id)===String(id))).slice(0,60);
 if(missing.length){const rr=await _qTimeout(db.from('rooms').select('id,owner_id,name,announcement,cover').in('id',missing),4000);
@@ -4765,7 +4766,7 @@ else{rv.style.background=bg[t]||bg.aurora;rv.style.backgroundSize='';rv.style.ba
 function seatTotal(){return Number(extra.seatCount[room?.id]||8)}
 let lastSeatBeat=0;
 async function seatHeartbeat(){if(!db||!room||!me||!mySeat)return;const now=Date.now();if(now-lastSeatBeat<14000)return;lastSeatBeat=now;
-try{await db.from('seats').update({updated_at:new Date().toISOString()}).eq('id',mySeat.id).eq('profile_id',me.id)}catch(e){}}
+try{await db.from('seats').update({updated_at:new Date().toISOString()}).eq('room_id',room.id).eq('profile_id',me.id)}catch(e){}}
 let seatSeenStamp={};
 function freshSeats(rows){const now=Date.now(),seenP=new Set(),seenNo=new Set(),out=[],stale=[];
 [...(rows||[])].sort((a,b)=>Date.parse(b.updated_at||0)-Date.parse(a.updated_at||0)).forEach(x=>{
@@ -4835,7 +4836,7 @@ return db.from('seats').insert({room_id:room.id,profile_id:me.id,seat_no:no,mute
 let r=await write();
 if(r.error&&await clearStaleSeatRow(no))r=await write();
 if(r.error){mySeat=prevSeat;seats=prevSeats;renderSeats();return false}
-mySeat=r.data;seats=seats.filter(x=>String(x.profile_id)!==String(me.id));seats.push(r.data);renderSeats();return true}
+mySeat=r.data;seats=seats.filter(x=>String(x.profile_id)!==String(me.id));seats.push(r.data);renderSeats();lastSeatBeat=0;seatHeartbeat();return true}
 async function tapSeat(no){no=Number(no);if(seatLongPressNo===no&&Date.now()-seatLongPressAt<900){seatLongPressNo=null;return}
 if(!room||!me||seatMoveBusy)return;
 const s=seats.find(x=>Number(x.seat_no)===no);
@@ -9843,7 +9844,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
 evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-21-popular-any-seated';
+const SH_BUILD='2026-12-21-popular-count-fast';
 /* Permanent quota safeguard: throttled self-cleanup (once/day/phone, background, silent).
    Deletes only transient rows; profiles/rooms/coins/family/follow/invite/admin config never touched. */
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
@@ -9928,7 +9929,7 @@ window.addEventListener('focus',()=>{if(!me)checkGoogleSession()});
 window.addEventListener('pagehide',leaveSeatOnClose);
 window.addEventListener('beforeunload',()=>{leaveSeatOnClose();if(me){try{localStorage.setItem('shg_me',JSON.stringify(me))}catch(e){}}});
 if(me){if(!db)seedLocal();showApp();loadRooms();ensureOwnRoom();startAdminSync()}
-setInterval(()=>{if(me&&!room&&!document.hidden&&navigator.onLine&&document.body.classList.contains('page-home'))loadRooms()},45000);
+setInterval(()=>{if(me&&(!room||roomMinimized)&&!document.hidden&&navigator.onLine&&document.body.classList.contains('page-home'))loadRooms()},6000);
 
 let shLastHomeBack=0,shBackExiting=false;
 function shVisible(el){return !!(el&&el.style.display!=='none'&&getComputedStyle(el).display!=='none'&&getComputedStyle(el).visibility!=='hidden')}
