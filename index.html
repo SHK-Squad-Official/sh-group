@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'unsafe-inline';style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https:;media-src 'self' data: blob: https:;connect-src 'self' https: wss:;font-src 'self' data:;object-src 'none';base-uri 'self';form-action 'self' https:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preconnect" href="https://idqcmrqgezxqrownnpmb.supabase.co" crossorigin><link rel="dns-prefetch" href="https://idqcmrqgezxqrownnpmb.supabase.co">
 <title>SH-Group Voice Chat Rooms – Free Voice Party Chat App | Devoloper By Shakib</title>
 <meta name="description" content="SH-Group Voice Chat Rooms — free live voice party chat app. Create your own room, voice chat with friends, send gifts, play games and build a family. Install the Android app. Devoloper By Shakib.">
 <meta name="keywords" content="SH-Group, SH Group, SH-Group Voice Chat Rooms, voice chat rooms, voice party chat, live voice chat app, party room chat, Bangla voice chat, ভয়েস চ্যাট, ভয়েস পার্টি রুম, Shakib, Devoloper By Shakib">
@@ -2800,6 +2801,7 @@ try{var _dm=navigator.deviceMemory||8,_hc=navigator.hardwareConcurrency||8,_cn=n
 var _slowNet=!!(_sd||/^(slow-2g|2g|3g)$/.test(_cn.effectiveType||'')||(_cn.downlink&&_cn.downlink<1.5)||(_cn.rtt&&_cn.rtt>400));
 if(_slowNet){window.__SH_SLOWNET=1;document.documentElement.classList.add('sh-slow')}
 document.documentElement.classList.add('sh-smooth');
+if(window.SHNative){window.__SH_APK=1;window.__SH_ULITE=1;document.documentElement.classList.add('sh-apk','sh-lite','sh-ulite','sh363lite')}
 if(_dm<=6||_hc<=6||_sd||_slowNet)document.documentElement.classList.add('sh-lite');
 try{if(_cn.addEventListener)_cn.addEventListener('change',function(){var c=navigator.connection||{};var sl=!!(c.saveData||/^(slow-2g|2g|3g)$/.test(c.effectiveType||'')||(c.downlink&&c.downlink<1.5)||(c.rtt&&c.rtt>400));window.__SH_SLOWNET=sl?1:0;document.documentElement.classList.toggle('sh-slow',sl);if(sl)document.documentElement.classList.add('sh-lite')})}catch(e){}
 
@@ -10703,7 +10705,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-apk-fully-bundled-365';
+const SH_BUILD='2026-12-21-apk-lite-stable-366';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -11095,7 +11097,7 @@ function updateInstallBar(){
 const bar=document.getElementById('installBar');if(!bar)return;if(window.SHNative){bar.classList.remove('show');return}
 const sub=document.getElementById('installSub'),btn=document.getElementById('installBtn');
 const ua=navigator.userAgent||'',isIOS=/iPhone|iPad|iPod/.test(ua),isAndroid=/Android/.test(ua);
-if(sub)sub.textContent=isIOS?'Share → Add to Home Screen':(isAndroid?'Android app · 789 KB · Free':'Install on your phone · Free');
+if(sub)sub.textContent=isIOS?'Share → Add to Home Screen':(isAndroid?'Android app · 793 KB · Free':'Install on your phone · Free');
 if(btn)btn.textContent=isIOS?'📲 Install':'⬇️ Install';
 bar.classList.toggle('show',installBarEligible());
 }
@@ -13417,4 +13419,44 @@ function lazyImgs(root){try{(root||document).querySelectorAll('img:not([loading]
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){lazyImgs()});else lazyImgs();
 }catch(e){}})();
 </script>
-<style id="sh364css">button,a,input,select,textarea,label{touch-action:manipulation}body{-webkit-tap-highlight-color:transparent}</style></body></html>
+<style id="sh364css">button,a,input,select,textarea,label{touch-action:manipulation}body{-webkit-tap-highlight-color:transparent}</style><style id="sh366css">
+/* Board366 APK lite/stable: WebView renderer-e heavy blur/shadow/infinite
+   decorative animation bondho; essential rocket/gift/speaking animation thakbe. */
+html.sh-apk *,html.sh-apk *:before,html.sh-apk *:after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;will-change:auto!important}
+html.sh-apk .loginSlide{animation:none!important}
+html.sh-apk body.login-mode .loginSlide.s1{animation:none!important;opacity:1!important}
+html.sh-apk .seat.speaking .soundwaves,html.sh-apk .seat.speaking .soundbars{display:flex!important}
+html.sh-apk .rocketOverlay .rpFighter,html.sh-apk .rocketOverlay .rpShip{animation:sh359Hover 1.6s ease-in-out infinite!important}
+html.sh-apk .rocketOverlay.fly .rpFighter,html.sh-apk .rocketOverlay.fly .rpShip{animation:sh359Fly 2.2s ease-in forwards!important}
+html.sh-apk .rocketCount{animation:rocketCountPop .5s ease!important}
+html.sh-apk .giftOverlay .giftArt{animation:giftBigIn .6s ease!important}
+html.sh-apk img{content-visibility:auto}
+</style>
+<script id="sh366js">
+(function(){try{
+if(!window.SHNative)return;
+document.documentElement.classList.add('sh-apk','sh-lite','sh-ulite','sh363lite');
+window.__SH_APK=1;window.__SH_ULITE=1;window.__SH_363LITE=1;
+/* Poll chap kom: home room list 12s, gift poll 2.4s (voice signal/seat/chat poll-e hat na) */
+function throttle(name,minMs){var orig=window[name];if(typeof orig!=='function'||orig.__sh366)return;
+ var last=0,busy=false;var wrapped=function(){var now=Date.now();
+  if(busy||now-last<minMs)return Promise.resolve(false);
+  last=now;busy=true;var self=this,args=arguments;
+  try{var r=orig.apply(self,args);
+   if(r&&r.then)return r.then(function(v){busy=false;return v},function(e){busy=false;throw e});
+   busy=false;return r}catch(e){busy=false;throw e}};
+ wrapped.__sh366=1;window[name]=wrapped}
+throttle('loadRooms',12000);throttle('pollRoomGiftsFast',2400);
+/* Memory trim: native onTrimMemory theke call hobe; overlay/particle/chat DOM cap */
+window.__shTrimMemory=function(){try{
+ document.querySelectorAll('.giftParticle,.entrySpark,.horseSpark,.loginSparkles i').forEach(function(e){e.remove()});
+ var chat=document.getElementById('chat');
+ if(chat){while(chat.children.length>60)chat.removeChild(chat.firstChild)}
+}catch(e){}};
+/* Crash guard: JS error-e app theme thakbe na, overlay atke thakle soriye dibo */
+window.addEventListener('error',function(){try{
+ document.querySelectorAll('.giftOverlay,.rocketOverlay,#entryOverlay').forEach(function(el){
+  var born=+el.dataset.born||0;if(born&&Date.now()-born>18000)el.remove()});
+}catch(e){}},true);
+}catch(e){}})();
+</script></body></html>
