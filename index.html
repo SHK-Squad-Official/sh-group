@@ -3624,6 +3624,37 @@ body.sh-lite .profFriendHands,body.sh-slow .profFriendHands{animation:none}
 .roomInviteCard small{display:block;opacity:.92;margin-top:2px;font-size:12.5px}
 .roomInviteCard .enter{display:inline-block;margin-top:8px;background:#fff;color:#0a7a63;font-weight:900;border-radius:99px;padding:5px 16px;font-size:13px}
 </style>
+<style id="board327">
+.seatProfSheet{padding:0 12px calc(8px + env(safe-area-inset-bottom))!important;max-height:88dvh!important;overflow-y:auto!important}
+.spTop{margin:0 -12px!important;padding:8px 12px 6px!important}
+.spTop:before,.spTop:after{font-size:18px!important;top:6px!important}
+.spWings{font-size:12px!important;letter-spacing:46px!important;top:1px!important}
+.spHearts{font-size:10px!important}
+.spDpWrap{width:52px!important;height:52px!important}
+.spDp{width:52px!important;height:52px!important;padding:2px!important}
+.spCpMini{width:26px!important;height:26px!important;right:-28px!important}
+.spCpHeart{right:-30px!important;bottom:22px!important;font-size:11px!important}
+.spReport{font-size:12px!important;right:6px!important;bottom:3px!important}
+.spGenderAge{margin-top:3px!important}.spGenderAge span{font-size:10.5px!important;padding:0 7px!important}
+.seatProfName{margin-top:1px!important;font-size:15px!important;letter-spacing:.5px!important;line-height:1.15!important}
+.seatProfBadges{margin-top:3px!important;gap:3px!important}
+.seatProfLv,.seatProfOwner,.seatProfAdmin{font-size:10px!important;padding:1px 6px!important}
+.seatProfFam{margin-top:3px!important;font-size:11px!important;padding:2px 12px!important}
+.seatProfMedals{margin-top:4px!important;gap:4px!important;padding-bottom:1px!important}
+.seatProfMedal{flex-basis:28px!important;height:30px!important;font-size:13px!important;border-radius:7px!important}
+.seatProfMedal small{font-size:6.5px!important}
+.seatProfId{margin-top:2px!important;font-size:11.5px!important}
+.seatProfBio{margin-top:2px!important;font-size:11.5px!important;line-height:1.25!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.seatProfActions{margin-top:5px!important;gap:4px!important}
+.seatProfAct{font-size:11px!important;padding:1px!important;gap:0!important}
+.seatProfAct .ic{font-size:16px!important;line-height:1.1!important}
+.spAdminGrid{margin-top:5px!important;padding-top:5px!important;gap:3px 4px!important;grid-template-columns:1fr 1fr 1fr!important}
+.spAdminBtn{font-size:10.5px!important;line-height:1.1!important;gap:1px!important;padding:2px 1px!important}
+.spAdminBtn .ic{font-size:15px!important;line-height:1.1!important}
+.seatProfBottom{margin-top:5px!important;gap:7px!important}
+.seatProfFollowBtn,.seatProfGiftBtn{padding:6px!important;font-size:12.5px!important}
+.seatProfSheet .muted{font-size:11px!important;margin:4px 0 0!important}
+</style>
 </head><body class="login-mode page-home">
 <noscript><div style="max-width:560px;margin:40px auto;padding:20px;font-family:system-ui,sans-serif;text-align:center"><h1>SH-Group Voice Chat Rooms</h1><p>Free live voice party chat app — create your own room, voice chat with friends, send gifts, play games and build a family.</p><p>Please turn on JavaScript to run the app. Devoloper By Shakib.</p></div></noscript>
 
@@ -10357,7 +10388,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-room-name-scroll-no-heart-326';
+const SH_BUILD='2026-12-21-seat-sheet-mini-327';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
