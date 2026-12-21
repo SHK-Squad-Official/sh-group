@@ -4669,6 +4669,21 @@ localStorage.setItem('shg_checkin',today);extra.checkinStreak++;saveExtra();awai
 </script>
 <script>
 
+
+function kickRemainMin(until){return Math.max(1,Math.ceil((Number(until)-Date.now())/60000))}
+function showKickCountdown(until,blocked){const mins=kickRemainMin(until);
+if(blocked||mins>60){toast('🚫 You are blocked from this room.');return}
+openModal(`<div style="text-align:center;padding:8px 4px"><div style="font-size:44px">🚫</div><h3 style="margin:8px 0">You were removed from this room</h3><p style="color:#666;margin:6px 0">You can enter this room again after</p><div id="kickCount" style="font-size:34px;font-weight:800;color:#e53935">${mins} minute${mins>1?'s':''}</div><p style="color:#888;font-size:13px">Please wait for the time to finish.</p><button class="primary" style="width:100%;margin-top:10px" onclick="clearInterval(window._kickTimer);closeModal()">OK</button></div>`);
+clearInterval(window._kickTimer);window._kickTimer=setInterval(()=>{const el=document.getElementById('kickCount');if(!el){clearInterval(window._kickTimer);return}const left=Number(until)-Date.now();if(left<=0){clearInterval(window._kickTimer);el.textContent='0 minutes';return}const m=Math.floor(left/60000),sec=Math.floor(left%60000/1000);el.textContent=m+'m '+String(sec).padStart(2,'0')+'s'},1000)}
+async function serverKickCheck(id){let until=Number((extra.kicked||{})[id]||0),blocked=until>Date.now()+61*60000;
+try{if(db&&me){const {data}=await db.from('messages').select('id,profile_id,text').eq('room_id',id).eq('name','__SH_KICK__').order('id',{ascending:false}).limit(30);
+for(const m of (data||[])){let ev;try{ev=JSON.parse(m.text)}catch(e){continue}
+if(String(ev.pid)!==String(me.id)||String(m.profile_id)===String(me.id))continue;
+until=Number(ev.until||0);blocked=!!ev.blocked;break}}}catch(e){}
+if(until&&until>Date.now()){extra.kicked=extra.kicked||{};extra.kicked[id]=until;saveExtra();return{until,blocked}}
+if(until&&until<=Date.now()&&(extra.kicked||{})[id]){delete extra.kicked[id];saveExtra()}
+return null}
+
 async function enterOwnRoom(){if(!me)return toast('Please log in with Gmail first');
 const data=ownRoom||await ensureOwnRoom();if(!data)return toast('Could not create the room, please try again');enterRoom(data.id)}
 async function enterRoom(id){if(typeof closeGameModal==='function')closeGameModal();if(!me)return toast('Please log in first');
@@ -4676,7 +4691,7 @@ if(room&&String(room.id)===String(id)){returnRoom();return}
 if(room)leaveRoom(true);
 if((extra.bannedUsers||[]).map(String).includes(String(me.id)))return toast('Your account has been disabled by Admin.');
 if(extra.maintenance&&(!ownRoom||ownRoom.id!==id))return toast(extra.maintenanceMsg||'App maintenance is in progress, please try again later.');
-const kickedUntil=extra.kicked[id];if(kickedUntil&&Date.now()<kickedUntil)return toast('You were removed from this room. You can join again later.');
+const _kick=await serverKickCheck(id);if(_kick){showKickCountdown(_kick.until,_kick.blocked);return}
 if(extra.roomPass[id]&&(!ownRoom||ownRoom.id!==id)){const p=await appPrompt('Enter room password (4 digits)','password');if(p!==extra.roomPass[id])return toast('Wrong password, you cannot enter.')}
 stopVoice();muted=true;speakerOn=true;roomPresence={};updateVoiceButtons();wantSeatNo=null;
 let data=allRooms.find(r=>String(r.id)===String(id))||(ownRoom&&String(ownRoom.id)===String(id)?ownRoom:null);
@@ -5099,8 +5114,8 @@ extra.kickHistory=extra.kickHistory||{};extra.kickHistory[room.id]=extra.kickHis
 extra.kickHistory[room.id].push({pid,name:nm,at:Date.now(),by:me.id,byAdmin:!isOwner()});extra.kickHistory[room.id]=extra.kickHistory[room.id].slice(-100);saveExtra();
 if(db)await db.from('seats').delete().eq('room_id',room.id).eq('profile_id',pid);
 seats=seats.filter(x=>String(x.profile_id)!==String(pid));renderSeats();
-await publishRoomEvent('__SH_KICK__',{pid,until:Date.now()+10*60*1000,blocked:false,at:Date.now()});
-closeModal();roomSay('🚫 '+nm+' was removed from the room.');refreshSeats()}
+await publishRoomEvent('__SH_KICK__',{pid,until:Date.now()+60*60*1000,blocked:false,at:Date.now(),by:me.id,byAdmin:!isOwner()});
+closeModal();roomSay('🚫 '+nm+' was removed from the room for 1 hour.');refreshSeats()}
 async function seatDownUser(pid){pid=Number(pid);if(!canModerateUser(pid))return moderationDeniedToast();
 const nm=rsPersonName(pid);
 if(db)await db.from('seats').delete().eq('room_id',room.id).eq('profile_id',pid);
@@ -5182,7 +5197,7 @@ if(typeof isGameOpen==='function'&&isGameOpen())gameNotice(_sdMsg);else toast(_s
 if(typeof isGameOpen==='function'&&isGameOpen()){ 
 pendingKickAfterGame={rid,until:ev.until,blocked:!!ev.blocked};
 gameNotice('🚫 You were removed from this room — finish the game and tap X to leave')}
-else{extra.kicked[rid]=ev.until;saveExtra();toast(ev.blocked?'You are blocked from this room.':'You were removed from this room. You can join again later.');leaveRoom()}}else{delete extra.kicked[rid];saveExtra()}}}catch(e){}continue}if(m.name==='__SH_ROOMADMIN__'){try{const ev=JSON.parse(m.text);if(room&&String(m.profile_id)===String(room.owner_id)&&typeof applyRoomAdminEvent==='function'){const _ch=applyRoomAdminEvent(rid,ev);if(_ch&&me&&String(ev.pid)===String(me.id))toast(ev.on?'🛡️ You are now Room Admin — permanent until the owner removes you.':'Room Admin removed by the owner.')}}catch(e){}continue}if(m.name==='__SH_SEATLOCK__'){try{const ev=JSON.parse(m.text);if(room&&(String(m.profile_id)===String(room.owner_id)||roomAdminIds().map(String).includes(String(m.profile_id))))applySeatLockEvent(rid,ev)}catch(e){}continue}if(m.name==='__SH_PHOTO__'){try{const pv=JSON.parse(m.text);if(pv&&typeof pv.img==='string'&&pv.img.startsWith('data:image/')&&pv.img.length<500000){if(me&&String(m.profile_id)===String(me.id)){const _pp=document.querySelector('#chat .msg.pending[data-pending-photo="'+String(pv.at||'')+'"]');if(_pp){_pp.classList.remove('pending');_pp.removeAttribute('data-pending-photo');const _sd=_pp.querySelector('.sending');if(_sd)_sd.remove();continue}}const cp2=profiles[m.profile_id],cn2=(cp2&&cp2.name)||pv.sender||'SH User';const d2=document.createElement('div');d2.className='msg photomsg';d2.innerHTML=chatPhotoHtml(m.profile_id,cn2,avatarOf(m.profile_id,cp2),pv.img,pv.cap||'');const c2=document.getElementById('chat');c2.appendChild(d2);while(c2.children.length>80)c2.firstElementChild.remove()}}catch(e){}continue}if(String(m.name||'').startsWith('__SH_'))continue;if(me&&String(m.profile_id)===String(me.id)){const _pend=document.querySelector('#chat .msg.pending[data-pending-text="'+encodeURIComponent(String(m.text))+'"]');if(_pend){_pend.classList.remove('pending');_pend.removeAttribute('data-pending-text');const _sd=_pend.querySelector('.sending');if(_sd)_sd.remove();continue}}const d=document.createElement('div');
+else{extra.kicked[rid]=ev.until;saveExtra();if(ev.blocked)toast('You are blocked from this room.');else showKickCountdown(ev.until,false);leaveRoom()}}else{delete extra.kicked[rid];saveExtra()}}}catch(e){}continue}if(m.name==='__SH_ROOMADMIN__'){try{const ev=JSON.parse(m.text);if(room&&String(m.profile_id)===String(room.owner_id)&&typeof applyRoomAdminEvent==='function'){const _ch=applyRoomAdminEvent(rid,ev);if(_ch&&me&&String(ev.pid)===String(me.id))toast(ev.on?'🛡️ You are now Room Admin — permanent until the owner removes you.':'Room Admin removed by the owner.')}}catch(e){}continue}if(m.name==='__SH_SEATLOCK__'){try{const ev=JSON.parse(m.text);if(room&&(String(m.profile_id)===String(room.owner_id)||roomAdminIds().map(String).includes(String(m.profile_id))))applySeatLockEvent(rid,ev)}catch(e){}continue}if(m.name==='__SH_PHOTO__'){try{const pv=JSON.parse(m.text);if(pv&&typeof pv.img==='string'&&pv.img.startsWith('data:image/')&&pv.img.length<500000){if(me&&String(m.profile_id)===String(me.id)){const _pp=document.querySelector('#chat .msg.pending[data-pending-photo="'+String(pv.at||'')+'"]');if(_pp){_pp.classList.remove('pending');_pp.removeAttribute('data-pending-photo');const _sd=_pp.querySelector('.sending');if(_sd)_sd.remove();continue}}const cp2=profiles[m.profile_id],cn2=(cp2&&cp2.name)||pv.sender||'SH User';const d2=document.createElement('div');d2.className='msg photomsg';d2.innerHTML=chatPhotoHtml(m.profile_id,cn2,avatarOf(m.profile_id,cp2),pv.img,pv.cap||'');const c2=document.getElementById('chat');c2.appendChild(d2);while(c2.children.length>80)c2.firstElementChild.remove()}}catch(e){}continue}if(String(m.name||'').startsWith('__SH_'))continue;if(me&&String(m.profile_id)===String(me.id)){const _pend=document.querySelector('#chat .msg.pending[data-pending-text="'+encodeURIComponent(String(m.text))+'"]');if(_pend){_pend.classList.remove('pending');_pend.removeAttribute('data-pending-text');const _sd=_pend.querySelector('.sending');if(_sd)_sd.remove();continue}}const d=document.createElement('div');
 d.className='msg'+(/gift|Lucky Bag|🚀/.test(m.text)?' giftmsg':'');
 const cp=profiles[m.profile_id],cname=(cp&&cp.name)||m.name;const av=avatarOf(m.profile_id,cp);d.innerHTML=chatPersonHtml(m.profile_id,cname,av)+`<span class="chatText">${esc(m.text)}</span>`;const c=document.getElementById('chat');c.appendChild(d);while(c.children.length>80)c.firstElementChild.remove()}if(_stick)chatScrollBottom(true)}
 async function roomSay(text){if(!room)return;const c=document.getElementById('chat');let pend=null;
@@ -6683,7 +6698,7 @@ if(pk&&typeof isGameOpen==='function'&&isGameOpen())return;
 pendingKickAfterGame=null;
 if(!pk||!room||String(room.id)!==String(pk.rid))return;
 extra.kicked=extra.kicked||{};extra.kicked[pk.rid]=pk.until;saveExtra();
-toast(pk.blocked?'You are blocked from this room.':'You were removed from this room. You can join again later.');
+if(pk.blocked)toast('You are blocked from this room.');else showKickCountdown(pk.until,false);
 leaveRoom()}
 function openModal(html,opts){html=String(html);opts=opts||{};
 const _md0=document.getElementById('modal');
@@ -9708,7 +9723,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
 evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-21-svip-name-gradient-ltr';
+const SH_BUILD='2026-12-21-kick-1hour-block';
 /* Permanent quota safeguard: throttled self-cleanup (once/day/phone, background, silent).
    Deletes only transient rows; profiles/rooms/coins/family/follow/invite/admin config never touched. */
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
