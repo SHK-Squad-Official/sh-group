@@ -3548,10 +3548,11 @@ img.fruitPhoto,.cfTile img.fruitPhoto,.foodCard img.fruitPhoto,.slotCell img.fru
 <div id="appPages" style="display:none">
 <section id="page-home">
 <div class="searchWrap" id="searchWrap"><div class="searchHead"><button class="searchBack" type="button" onclick="closeSearchPanel()" aria-label="Back">‹</button><div class="searchPill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input id="searchBox" placeholder="Search Room" inputmode="search" autocomplete="off" oninput="searchAll()" onkeydown="if(event.key==='Escape')closeSearchPanel();if(event.key==='Enter'){clearTimeout(searchTimer);runSearch()}"><button id="searchClear" type="button" onclick="clearSearchText()" title="Clear search" aria-label="Clear search">×</button></div><button class="searchGo" type="button" onclick="clearTimeout(searchTimer);runSearch()" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div><div class="searchTabs"><button id="searchTabRoom" class="on" type="button" onclick="setSearchTab('room')">Room</button><button id="searchTabUser" type="button" onclick="setSearchTab('user')">User</button></div><div id="searchResults"></div></div>
+<div id="homeEventBanner" aria-label="Events"></div>
 <div class="shortcuts" id="homeShortcuts">
-<div class="short fam" onclick="openFamily()"><b>👨‍👩‍👧 Family</b><span class="shortSub">My family</span><div class="shortAvatars famAv" id="famAvatars"></div></div>
-<div class="short rank" onclick="openRanking()"><b>🏆 Ranking</b><span class="shortSub">Top players</span><div class="shortAvatars rankAv" id="rankAvatars"></div></div>
-<div class="short cp" onclick="openCP()"><b>💚 CP / Friend</b><span class="shortSub">Find partner</span><div class="shortAvatars cpAv" id="cpAvatars"></div></div>
+<div class="short honor" onclick="openRanking()"><b>Honor</b><div class="shortAvatars" id="honorAvatars"></div></div>
+<div class="short charm" onclick="openRanking()"><b>Charm</b><div class="shortAvatars" id="charmAvatars"></div></div>
+<div class="short roomRank" onclick="openRanking('room')"><b>Room</b><div class="shortAvatars" id="roomRankAvatars"></div></div>
 </div>
 <div id="mineBox" style="display:none"></div>
 <div id="popularBox"><div class="rooms" id="rooms"></div></div>
@@ -4660,7 +4661,7 @@ el.innerHTML=list.length?list.map(r=>mineRoomRow(r,false)).join(''):'<div class=
 function roomRow(r){return mineRoomRow(r,false)}
 function showPage(p){if(typeof closeGameModal==='function')closeGameModal();['home','message','me'].forEach(x=>{document.getElementById('page-'+x).style.display=x===p?'block':'none';document.getElementById('nav-'+x).classList.toggle('on',x===p);document.body.classList.toggle('page-'+x,x===p)});const homeHeader=document.getElementById('homeHeader');if(homeHeader)homeHeader.style.display=p==='home'?'':'none';window.scrollTo(0,0);if(p==='home'&&me&&!room&&typeof loadRooms==='function'){loadRooms()}if(p==='message'){if(typeof closeInboxThread==='function')closeInboxThread(true);renderMsgMenu()}if(p==='me'){renderMe();syncFollows(false);syncVisits(false)}}
 function setHomeTab(t){const hm=document.getElementById('headMine'),hp=document.getElementById('headPopular');if(hm)hm.classList.toggle('on',t==='mine');if(hp)hp.classList.toggle('on',t==='popular');
-document.getElementById('mineBox').style.display=t==='mine'?'block':'none';document.getElementById('popularBox').style.display=t==='popular'?'block':'none';const hs=document.getElementById('homeShortcuts');if(hs)hs.style.display=t==='popular'?'grid':'none'}
+document.getElementById('mineBox').style.display=t==='mine'?'block':'none';document.getElementById('popularBox').style.display=t==='popular'?'block':'none';const hs=document.getElementById('homeShortcuts');if(hs)hs.style.display=t==='popular'?'grid':'none';const hb=document.getElementById('homeEventBanner');if(hb)hb.style.display=t==='popular'?'block':'none';if(t==='popular'&&typeof renderHomeEventBanner==='function')renderHomeEventBanner()}
 let searchTab='room',searchLastRooms=[],searchLastUsers=[],searchLastLive={},searchLastUserRoom={};
 function setSearchTab(t){searchTab=t;document.getElementById('searchTabRoom')?.classList.toggle('on',t==='room');document.getElementById('searchTabUser')?.classList.toggle('on',t==='user');const b=document.getElementById('searchBox');if(b)b.placeholder=t==='room'?'Search Room':'Search User';renderSearchResults()}
 function clearSearchText(){const b=document.getElementById('searchBox');if(b){b.value='';b.focus()}document.getElementById('searchWrap')?.classList.remove('hasText');searchLastRooms=[];searchLastUsers=[];searchSeq++;renderSearchResults()}
@@ -4762,27 +4763,49 @@ box.innerHTML=users.map(u=>{const rid=userRoom[u.id];const isMe=me&&String(u.id)
 return `<div class="searchRow" onclick="openUserProfile(${u.id})">${avatarHtml(u.name,avatarOf(u.id,u),56)}<div class="searchRowMain"><b>${svipName(u.name,u.id)} ${svipBadge(u.id)}${isMe?' <span class="badge">★ You</span>':''}</b><div class="searchRowSub">${u.bio?esc(u.bio):'Adding Information can gain more followers'}</div><div class="searchRowSub">ID: ${100000+Number(u.id)}${rid?' · ● LIVE in room':''}</div></div>${isMe?'<button class="searchEnterBtn" onclick="event.stopPropagation();clearSearch();showPage(\'me\')">Me</button>':`<span onclick="event.stopPropagation()">${followBtnHtml(u.id,u.name)}</span>`}</div>`}).join('')}
 function shortAvatar(id,i,cls,label){const nm=(me&&String(id)===String(me.id))?me.name:(roomHosts[id]||(profiles[id]&&profiles[id].name)||'SH');const av=avatarOf(id,profiles[id]);const cols=['linear-gradient(150deg,#ff8a65,#e91e63)','linear-gradient(150deg,#4fc3f7,#2979ff)','linear-gradient(150deg,#ba68c8,#7b2ff7)','linear-gradient(150deg,#81c784,#00a67e)','linear-gradient(150deg,#ffb74d,#ff5722)'];
 return `<span class="sa ${cls||''}" ${av?`style="background-image:url(${av})"`:`style="background:${cols[i%cols.length]}"`}>${av?'':esc(String(nm||'S')[0].toUpperCase())}${label?`<em>${label}</em>`:''}</span>`}
-function renderHomeShortcuts(){const fam=document.getElementById('famAvatars');if(!fam)return;
-const _mf=(typeof myFamily==='function')?myFamily():null;const _fids=_mf?famSortedMembers(_mf).slice(0,5).map(m=>m.id):[];
-fam.innerHTML=_fids.length?_fids.map((id,i)=>shortAvatar(id,i)).join(''):'<span class="sa empty">👨‍👩‍👧</span>';
 
-const rk=document.getElementById('rankAvatars');
-const top=(typeof rankTopCache!=='undefined'&&rankTopCache)?rankTopCache.slice(0,3):[];
-const slot=(r,i,cls,label)=>r?shortAvatar(r.id,i,cls,label):`<span class="sa empty ${cls||''}">🏆<em>${label}</em></span>`;
-rk.innerHTML=slot(top[1],1,'','TOP2')+slot(top[0],0,'mid','TOP1')+slot(top[2],2,'','TOP3');
-if(typeof maybeLoadRanking==='function')maybeLoadRanking();
+let _hebIdx=0,_hebTimer=null,_hebSig='';
+function hebEvents(){const ev=(typeof eventList==='function')?eventList():[];return (Array.isArray(ev)&&ev.length?ev:[{title:'SH-Group Event',sub:'Join rooms, send gifts and win!',live:true}]).slice(0,8)}
+function renderHomeEventBanner(){const box=document.getElementById('homeEventBanner');if(!box)return;
+const evs=hebEvents();const sig=JSON.stringify(evs.map(e=>[e.title,e.sub,e.live]));
+if(sig===_hebSig&&box.innerHTML)return;_hebSig=sig;if(_hebIdx>=evs.length)_hebIdx=0;
+const grads=['linear-gradient(120deg,#7b1e3b,#c2185b 45%,#ff8a00)','linear-gradient(120deg,#4a148c,#7b2ff7 50%,#00b8d9)','linear-gradient(120deg,#00695c,#00a67e 50%,#7ac74f)','linear-gradient(120deg,#8e24aa,#d81b60 55%,#ffb300)','linear-gradient(120deg,#0d47a1,#1565c0 50%,#00acc1)'];
+const arts=['🎁','👑','🧧','🏆','🚀','💎','🎉','⭐'];
+box.innerHTML=`<div class="hebTrack" id="hebTrack">${evs.map((e,i)=>`<div class="hebSlide" style="background:${grads[i%grads.length]}" onclick="openEventDetail(${i})"><span class="hebLive ${e.live?'':'up'}">${e.live?'● LIVE':'Upcoming'}</span><h3>${esc(e.title||'Event')}</h3><p>${esc(e.sub||'')}</p><span class="hebArt">${arts[i%arts.length]}</span></div>`).join('')}</div><div class="hebDots" id="hebDots">${evs.map((e,i)=>`<i class="${i===_hebIdx?'on':''}"></i>`).join('')}</div>`;
+hebGo(_hebIdx,true);
+let sx=null;box.ontouchstart=e=>{sx=e.touches[0].clientX};box.ontouchend=e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40)hebGo(_hebIdx+(dx<0?1:-1))};
+clearInterval(_hebTimer);_hebTimer=setInterval(()=>{if(document.hidden)return;const b=document.getElementById('homeEventBanner');if(!b||b.style.display==='none'||!document.body.classList.contains('page-home'))return;if(typeof isGameOpen==='function'&&isGameOpen())return;hebGo(_hebIdx+1)},3500)}
+function hebGo(i,instant){const evs=hebEvents();if(!evs.length)return;_hebIdx=((i%evs.length)+evs.length)%evs.length;
+const tr=document.getElementById('hebTrack');if(tr){if(instant)tr.style.transition='none';tr.style.transform=`translateX(-${_hebIdx*100}%)`;if(instant)requestAnimationFrame(()=>{tr.style.transition=''})}
+const dots=document.getElementById('hebDots');if(dots)[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===_hebIdx))}
+function openEventDetail(i){const evs=hebEvents();const e=evs[i]||evs[0];if(!e)return;
+openModal(`<h3>🚩 ${esc(e.title||'Event')}</h3><div class="event"><b>${e.live?'🔴 LIVE now':'⏳ Upcoming'}</b><p style="font-size:16px;line-height:1.55">${esc(e.sub||'')}</p><p>Reward: coins, frame, medal</p></div><h4>All Events</h4>${evs.map((x,j)=>`<div class="listrow" onclick="openEventDetail(${j})"><div class="grow"><b>${x.live?'🔴':'⏳'} ${esc(x.title||'Event')}</b><div class="muted">${esc(x.sub||'')}</div></div><b>›</b></div>`).join('')}`)}
+function _giftTotals(key){const m={};(extra.contrib||[]).forEach(c=>{const id=c&&c[key];if(id==null||id===''||Number(id)===0)return;const amt=Number(c.amount)||0;if(amt<=0)return;m[String(id)]=(m[String(id)]||0)+amt});
+return Object.keys(m).map(id=>({id:Number(id),coins:m[id]})).sort((a,b)=>b.coins-a.coins||a.id-b.id).slice(0,3)}
+function _top3Html(list,emptyIcon){const slot=(r,i,cls,label)=>r?shortAvatar(r.id,i,cls,label):`<span class="sa empty ${cls||''}">${emptyIcon}<em>${label}</em></span>`;
+return slot(list[1],1,'','🥈')+slot(list[0],0,'mid','👑')+slot(list[2],2,'','🥉')}
+function renderHomeShortcuts(){renderHomeEventBanner();
+const honor=document.getElementById('honorAvatars');if(!honor)return;
+let honorList=_giftTotals('senderId');
+if(!honorList.length&&typeof rankTopCache!=='undefined'&&rankTopCache)honorList=rankTopCache.slice(0,3);
+honor.innerHTML=_top3Html(honorList,'🏆');
+const charm=document.getElementById('charmAvatars');
+if(charm)charm.innerHTML=_top3Html(_giftTotals('toId'),'💖');
+const roomBox=document.getElementById('roomRankAvatars');
+if(roomBox){const rooms=(allRooms||[]).slice().sort((a,b)=>((roomCounts[b.id]||0)-(roomCounts[a.id]||0))||Number(b.id)-Number(a.id)).slice(0,3);
+const slot=(r,i,cls,label)=>{if(!r)return `<span class="sa empty roomCover ${cls||''}">🎙️<em>${label}</em></span>`;
+const cv=(typeof roomCoverOf==='function'?roomCoverOf(r):'')||avatarOf(r.owner_id,profiles[r.owner_id])||'';
+return `<span class="sa roomCover ${cls||''}" ${cv?`style="background-image:url(${cv})"`:'style="background:linear-gradient(150deg,#ff8a65,#e91e63)"'}>${cv?'':'🎙️'}<em>${label}</em></span>`};
+roomBox.innerHTML=slot(rooms[1],1,'','🥈')+slot(rooms[0],0,'mid','👑')+slot(rooms[2],2,'','🥉')}
+if(typeof maybeLoadRanking==='function')maybeLoadRanking()}
 
-const cp=document.getElementById('cpAvatars');
-const partner=(me&&typeof cpPartnerOf==='function')?cpPartnerOf(me.id):null;
-cp.innerHTML=me?shortAvatar(me.id,0)+'<span class="cpHeart">💚</span>'+(partner?shortAvatar(partner.id,1):'<span class="sa empty">+</span>'):'';
-if(typeof maybeSyncCP==='function')maybeSyncCP()}
 function renderRooms(){renderHomeShortcuts();const q=(document.getElementById('searchBox')?.value||'').toLowerCase();
 const _cnt=r=>Math.max(roomCounts[r.id]||0,(room&&String(room.id)===String(r.id))?(seats||[]).length:0);
 const list=allRooms.filter(r=>_cnt(r)>0&&(!q||r.name.toLowerCase().includes(q)||String(roomDisplayId(r)).includes(q)||String(r.id)===q)).sort((a,b)=>_cnt(b)-_cnt(a)||Number(b.id)-Number(a.id)).slice(0,40);
 const covers=['linear-gradient(150deg,#4a148c,#d81b60,#ff8a00)','linear-gradient(150deg,#0d47a1,#00838f,#00c896)','linear-gradient(150deg,#311b92,#7b2ff7,#f107a3)','linear-gradient(150deg,#00695c,#26a69a,#ab47bc)','linear-gradient(150deg,#1a237e,#3949ab,#00acc1)','linear-gradient(150deg,#4e342e,#ad1457,#ffb300)'];
 const bars='<svg viewBox="0 0 16 12" fill="#fff"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="4.5" width="3" height="7.5" rx="1"/><rect x="9" y="2" width="3" height="10" rx="1"/><rect x="13" y="0" width="3" height="12" rx="1" opacity=".45"/></svg>';
 document.getElementById('rooms').innerHTML=list.map((r,_ri)=>{const cv=_ri<16?roomCoverOf(r):'';const sv=svipOf(r.owner_id);
-return `<div class="card room" onclick="enterRoom(${r.id})"><div class="roomFrame"><div class="roomcover" style="${cv?`background-image:url(${cv})`:`background:${covers[Math.abs(Number(r.id))%covers.length]}`}">${cv?'':'<span class="party">🧑‍🎤👩‍🎤</span>'}${sv?`<span class="roomSvip">SVIP${sv}</span>`:''}<span class="roomRocket">🚀</span><span class="listeners">${bars}${_cnt(r)}</span></div></div><div class="roomNameLine"><span>🇧🇩</span><span class="rn">${esc(r.name)}</span>${extra.roomPass[r.id]?'<span>🔒</span>':''}</div><div style="padding:4px 2px 0">${typeof roomLvBadgeHtml==='function'?roomLvBadgeHtml(r.id):''}</div></div>`}).join('')||(_homeServerDown?'<div class="roomEmpty">⚠️ Server is slow right now.<br>Please wait a little, then tap Retry.<br><button onclick="loadRooms(true)" style="margin-top:10px;background:#00a67e;color:#fff;border:0;border-radius:99px;padding:9px 22px;font-weight:800">↻ Retry</button></div>':'<div class="roomEmpty">No one is seated in any room right now.<br>When someone takes a seat, the room will show in Popular.</div>');
+return `<div class="card room" onclick="enterRoom(${r.id})"><div class="roomFrame"><div class="roomcover" style="${cv?`background-image:url(${cv})`:`background:${covers[Math.abs(Number(r.id))%covers.length]}`}">${cv?'':'<span class="party">🧑‍🎤👩‍🎤</span>'}${sv?`<span class="roomSvip">SVIP${sv}</span>`:''}<span class="roomRocket">🚀</span><span class="listeners">${bars}${_cnt(r)}</span></div></div><div class="roomNameLine"><span>🇧🇩</span><span class="rn">${esc(r.name)}</span>${extra.roomPass[r.id]?'<span>🔒</span>':''}</div><div style="padding:4px 2px 0">${typeof roomLvBadgeHtml==='function'?roomLvBadgeHtml(r.id):''}</div></div>`}).join('')||(_homeServerDown?'<div class="roomEmpty">⚠️ Server is slow right now.<br>Please wait a little, then tap Retry.<br><button onclick="loadRooms(true)" style="margin-top:10px;background:#00a67e;color:#fff;border:0;border-radius:99px;padding:9px 22px;font-weight:800">↻ Retry</button></div>':'<div class="roomEmpty"><span class="emptyArt">🐣</span>Oops, currently empty<br><small>When someone takes a seat, the room will show in Popular.</small></div>');
 if(list.length&&typeof fetchRoomXp==='function')fetchRoomXp(list.map(r=>r.id))}
 async function dailyCheckin(){const today=new Date().toDateString();
 if(localStorage.getItem('shg_checkin')===today)return toast('Today check-in already claimed');
@@ -9974,7 +9997,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
 evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-21-client-clean-310';
+const SH_BUILD='2026-12-21-home-popular-311';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -10821,4 +10844,49 @@ html.sh-lite #roomView #chat .chatText,html.sh-ulite #roomView #chat .chatText{b
 #roomView .chatMedals300 i{flex:0 0 16px!important;width:16px!important;height:16px!important;font-size:10px!important}
 #roomView .chatMeta300 .chatId{flex:0 0 auto!important;white-space:nowrap!important;word-break:normal!important;font-size:10.5px!important;padding:1px 7px!important;margin-left:0!important}
 #roomView #chat .chatText{overflow-wrap:anywhere!important;word-break:break-word!important}
+
+/* Board311 Home Popular screenshot layout (original) */
+body.page-home{background:linear-gradient(180deg,#ffe81a 0,#fff06a 120px,#fffbd6 230px,#fff 340px)!important}
+#homeHeader{background:linear-gradient(180deg,#ffe81a,#ffef5e 70%,#fff7ae)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom:0!important;box-shadow:none!important;padding:12px 14px 8px!important}
+#homeHeader .iconbtn{background:transparent!important;box-shadow:none!important;border:0!important}
+#homeHeader .iconbtn svg{stroke:#1c1c1c!important;width:27px;height:27px}
+#homeHeader .headtabs{gap:34px!important}
+#homeHeader .headtabs button{color:#6d6d55!important;text-shadow:none!important;font-size:19px!important;font-weight:600!important;padding:6px 2px 9px!important}
+#homeHeader .headtabs button.on{color:#111!important;font-size:23px!important;font-weight:800!important;text-shadow:none!important}
+#homeHeader .headtabs button.on:after{background:#111!important;box-shadow:none!important;width:26px;height:4px;bottom:0}
+#homeEventBanner{position:relative;margin:4px 0 12px;border-radius:16px;overflow:hidden;box-shadow:0 8px 22px #b8860b33;touch-action:pan-y}
+.hebTrack{display:flex;transition:transform .55s cubic-bezier(.22,.9,.28,1)}
+.hebSlide{flex:0 0 100%;min-height:118px;padding:16px 18px 24px;box-sizing:border-box;color:#fff;position:relative;overflow:hidden;cursor:pointer}
+.hebSlide:before{content:"";position:absolute;inset:0;background:radial-gradient(220px 120px at 88% 0,#ffffff55,transparent 60%),radial-gradient(180px 140px at 0 110%,#00000033,transparent 60%)}
+.hebSlide .hebLive{position:relative;display:inline-block;background:#e53935;color:#fff;font-size:11px;font-weight:900;border-radius:99px;padding:3px 9px;letter-spacing:.4px}
+.hebSlide .hebLive.up{background:#ffffffcc;color:#6a4a00}
+.hebSlide h3{position:relative;margin:7px 0 3px;font-size:27px;line-height:1.05;font-weight:950;text-shadow:0 3px 0 #00000033,0 6px 16px #0006;max-width:78%}
+.hebSlide p{position:relative;margin:0;font-size:14px;font-weight:700;text-shadow:0 2px 8px #0008;max-width:78%}
+.hebSlide .hebArt{position:absolute;right:12px;bottom:8px;font-size:58px;filter:drop-shadow(0 8px 12px #0006)}
+.hebDots{position:absolute;left:0;right:0;bottom:7px;display:flex;gap:6px;justify-content:center;z-index:2}
+.hebDots i{width:7px;height:7px;border-radius:99px;background:#ffffff88;transition:all .3s}
+.hebDots i.on{width:18px;background:#fff}
+#homeShortcuts{gap:9px!important}
+#homeShortcuts .short{min-height:96px!important;border-radius:16px!important;padding:10px 4px 8px!important;border:0!important;box-shadow:0 7px 18px #0002!important;color:#fff!important}
+#homeShortcuts .short b{font-size:17px;font-weight:800;text-shadow:0 2px 8px #0003}
+#homeShortcuts .short.honor{background:linear-gradient(160deg,#2ee6c8,#12c9a7 60%,#0bb894)!important}
+#homeShortcuts .short.charm{background:linear-gradient(160deg,#c86bff,#a64df0 60%,#8e3ee0)!important}
+#homeShortcuts .short.roomRank{background:linear-gradient(160deg,#ffd94d,#ffc93c 60%,#ffb020)!important}
+#homeShortcuts .shortAvatars{min-height:52px!important;margin-top:6px!important;align-items:flex-end!important}
+#homeShortcuts .sa{width:38px!important;height:38px!important;margin-left:-7px!important;border-radius:50%;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;position:relative;box-shadow:0 0 0 2px #ffffffdd,0 6px 14px #0004!important}
+#homeShortcuts .sa:first-child{margin-left:0!important}
+#homeShortcuts .sa.mid{width:48px!important;height:48px!important;z-index:2;box-shadow:0 0 0 2.5px #ffd94d,0 8px 18px #0005!important}
+#homeShortcuts .sa em{position:absolute;top:-13px;left:50%;transform:translateX(-50%);font-style:normal;font-size:13px}
+#homeShortcuts .sa.roomCover{border-radius:12px!important}
+#homeShortcuts .sa.empty{background:#ffffff55!important;color:#fff}
+#popularBox .roomEmpty{background:#fff!important;border:0!important;box-shadow:none!important;color:#9a9a9a!important;font-size:16px;padding:70px 14px!important;backdrop-filter:none!important}
+#popularBox .roomEmpty .emptyArt{font-size:64px;display:block;margin-bottom:10px;opacity:.55}
+.bottomnav{background:#fff!important;box-shadow:0 -2px 14px #0001!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.bottomnav .navIcon{background:transparent!important;box-shadow:none!important}
+.bottomnav .navIcon svg{fill:#333!important}
+.bottomnav button.on .navIcon svg{fill:#111!important}
+.bottomnav button.on .navDot{fill:#fff!important}
+.bottomnav .navLabel{color:#333!important}
+.bottomnav button.on .navLabel{color:#111!important;font-weight:800}
+body.sh-lite #homeEventBanner{box-shadow:none}
 </style></body></html>
