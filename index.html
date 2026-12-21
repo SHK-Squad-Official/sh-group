@@ -9786,7 +9786,7 @@ if(JSON.stringify(nc)!==JSON.stringify(cc)){extra.sellerContact=nc;changed=true}
 return changed}
 
 function hasAdminFrame(pid){return !!(typeof extra!=='undefined'&&extra.adminFrames&&extra.adminFrames[String(pid)])}
-function admFrameHtml(cls){return '<span class="admFrameRing '+(cls||'')+'"></span><span class="admFrameTag '+(cls||'')+'">SH Admin</span>'}
+function admFrameHtml(cls){return '<span class="admWing l '+(cls||'')+'"></span><span class="admWing r '+(cls||'')+'"></span><span class="admFrameRing '+(cls||'')+'"></span><span class="admFrameTag '+(cls||'')+'">SH Admin</span>'}
 function applyAdminConfig(cfg){if(!cfg)return false;const cv=Number(cfg.v||0),cat=Number(cfg.at||0);
 const isNewer=cv>Number(extra.configVersion||1)||cat>Number(extra.configAt||0);
 const payChanged=mergePayInto(cfg),sellerChanged=mergeSellersInto(cfg);
@@ -10505,7 +10505,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-cp-friend-center-admin-frame-339';
+const SH_BUILD='2026-12-21-cp-friend-center-admin-frame-wings-340';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -11860,4 +11860,16 @@ html.sh-lite .cpfHeartArt,html.sh-slow .cpfHeartArt,html.sh-ulite .cpfHeartArt,h
 .spDpWrap .admFrameTag{bottom:-16px!important;font-size:8.5px!important;padding:2px 8px!important}
 .profCpTopDp .admFrameRing{inset:-3px!important}
 .profCpTopDp .admFrameTag{bottom:-15px!important}
+</style><style id="sh340">/* Board340 Admin frame gold wings flap both sides, crown top, red ribbon below, blue wave sheet */
+.admWing{position:absolute;top:16%;width:46%;height:58%;z-index:1;pointer-events:none;background:linear-gradient(135deg,#fff8e1,#ffd54f 38%,#ff8f00 72%,#e65100);clip-path:polygon(100% 82%,58% 68%,92% 52%,44% 50%,80% 28%,30% 40%,54% 8%,0 50%,36% 60%,4% 84%,50% 80%,24% 100%);filter:drop-shadow(0 3px 6px rgba(230,81,0,.55))}
+.admWing.l{left:-38%;transform-origin:100% 72%;transform:scaleX(-1);animation:admFlapL 1.7s ease-in-out infinite}
+.admWing.r{right:-38%;transform-origin:0 72%;animation:admFlapR 1.7s ease-in-out infinite}
+@keyframes admFlapL{0%,100%{transform:scaleX(-1) rotate(0deg)}50%{transform:scaleX(-1) rotate(-9deg) translateY(-2px)}}
+@keyframes admFlapR{0%,100%{transform:rotate(0deg)}50%{transform:rotate(9deg) translateY(-2px)}}
+.admWing.sheet{width:52%;height:64%;top:13%}.admWing.sheet.l{left:-44%}.admWing.sheet.r{right:-44%}
+.admWing.prof{width:42%;height:54%}.admWing.prof.l{left:-34%}.admWing.prof.r{right:-34%}
+.admFrameTag{background:linear-gradient(90deg,#8e0000,#d32f2f 42%,#ff5252 72%,#b71c1c)!important;border-color:#ffd54f!important}
+.admSheet .spTop{background:linear-gradient(180deg,#0d2a6b 0,#1565c0 42%,#29b6f6 76%,#b3e5fc 100%)!important}
+html.sh-lite .admWing,html.sh-slow .admWing,html.sh-ulite .admWing,html.sh-smooth .admWing{animation:none!important}
+@media (prefers-reduced-motion:reduce){.admWing{animation:none!important}}
 </style></body></html>
