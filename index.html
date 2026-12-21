@@ -10705,7 +10705,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-bundled-storage-update-367';
+const SH_BUILD='2026-12-21-full-bundle-assets-368';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -11097,7 +11097,7 @@ function updateInstallBar(){
 const bar=document.getElementById('installBar');if(!bar)return;if(window.SHNative){bar.classList.remove('show');return}
 const sub=document.getElementById('installSub'),btn=document.getElementById('installBtn');
 const ua=navigator.userAgent||'',isIOS=/iPhone|iPad|iPod/.test(ua),isAndroid=/Android/.test(ua);
-if(sub)sub.textContent=isIOS?'Share → Add to Home Screen':(isAndroid?'Android app · 793 KB · Free':'Install on your phone · Free');
+if(sub)sub.textContent=isIOS?'Share → Add to Home Screen':(isAndroid?'Android app · 11.5 MB · Free':'Install on your phone · Free');
 if(btn)btn.textContent=isIOS?'📲 Install':'⬇️ Install';
 bar.classList.toggle('show',installBarEligible());
 }
