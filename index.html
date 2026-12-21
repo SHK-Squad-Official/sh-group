@@ -10845,7 +10845,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-event-support-carousel-game-rotate-382';
+const SH_BUILD='2026-12-21-room-layout-screenshot-383';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -14630,4 +14630,24 @@ function vis382(){try{
 setInterval(vis382,700);vis382();
 }catch(e){}})();
 </script>
+
+<style id="sh383css">
+/* Board383: screenshot-er moto room layout (original CSS, karo art copy na):
+   event/support card dane rocket-er thik upore, welcome/announcement bam-e,
+   seat spacing host majhkhane + 4/4 sarite faka faka. */
+#roomView .seats{gap:14px 6px!important;max-width:404px!important;padding:4px 12px 0!important;margin:4px auto 6px!important}
+#roomView .seat{height:80px!important;min-height:80px!important;max-height:80px!important}
+#roomView .seat.host{height:92px!important;min-height:92px!important;max-height:92px!important}
+#roomView .welcomebox,#roomView .announceWrap{width:calc(100% - 98px)!important;max-width:calc(100% - 98px)!important;margin-left:4px!important;margin-right:auto!important;text-align:left!important;box-sizing:border-box!important}
+#roomView .welcomebox{border-radius:14px!important}
+#roomView .announcebox{border-radius:14px!important;text-align:left!important}
+#roomView #chat{width:calc(100% - 98px)!important;margin-left:4px!important}
+#sh382Box{right:max(6px,calc(50vw - 278px))!important;bottom:calc(170px + env(safe-area-inset-bottom))!important}
+@media (max-height:700px){
+ #roomView .seats{gap:8px 4px!important;padding-top:2px!important}
+ #roomView .seat{height:72px!important;min-height:72px!important;max-height:72px!important}
+ #roomView .seat.host{height:82px!important;min-height:82px!important;max-height:82px!important}
+ #sh382Box{bottom:calc(158px + env(safe-area-inset-bottom))!important}
+}
+</style>
 </body></html>
