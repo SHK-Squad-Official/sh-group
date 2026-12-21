@@ -10505,7 +10505,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-cp-friend-center-337-338';
+const SH_BUILD='2026-12-21-cp-friend-center-admin-frame-339';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -11847,4 +11847,17 @@ html.sh-lite .admFrameRing,html.sh-slow .admFrameRing,html.sh-ulite .admFrameRin
 .cpfInvitePage .listrow{background:#ffffffd9;border-radius:14px;margin-bottom:8px;padding:8px}
 html.sh-lite .cpfHeartArt,html.sh-slow .cpfHeartArt,html.sh-ulite .cpfHeartArt,html.sh-smooth .cpfHeartArt,html.sh-lite .cpfHandsArt,html.sh-slow .cpfHandsArt,html.sh-ulite .cpfHandsArt,html.sh-smooth .cpfHandsArt{animation:none!important}
 @media (prefers-reduced-motion:reduce){.cpfHeartArt,.cpfHandsArt{animation:none!important}}
+</style><style id="sh339">/* Board339 Admin frame redo: ring around DP only, small crown top, ribbon below DP, never cover face/seat */
+.admFrameRing{inset:-3px!important;border-width:3px!important;z-index:3!important;pointer-events:none!important;background:conic-gradient(from 215deg,#ffe082,#ffb300 18%,#d32f2f 38%,#7b1fa2 55%,#1565c0 74%,#29b6f6 88%,#ffe082) border-box!important;filter:drop-shadow(0 0 5px rgba(255,183,0,.85)) drop-shadow(0 2px 5px rgba(21,101,192,.55))!important}
+.admFrameRing::before{top:-12px!important;font-size:12px!important;z-index:4}
+.admFrameRing::after{content:'✦';right:-4px!important;top:30%!important;font-size:9px!important}
+.admFrameTag{bottom:-15px!important;z-index:4!important;font-size:7.5px!important;padding:1.5px 6px!important;letter-spacing:.2px!important}
+.seat .admFrameRing{inset:-3px!important}
+.seat.adminframe .avatar{box-shadow:0 0 0 1.5px #d32f2f,0 0 10px rgba(255,183,0,.8),0 0 16px rgba(21,101,192,.45)!important}
+.seat.adminframe small{margin-top:15px!important}
+.spDpWrap .admFrameRing{inset:-4px!important;border-width:3.5px!important}
+.spDpWrap .admFrameRing::before{top:-14px!important;font-size:14px!important}
+.spDpWrap .admFrameTag{bottom:-16px!important;font-size:8.5px!important;padding:2px 8px!important}
+.profCpTopDp .admFrameRing{inset:-3px!important}
+.profCpTopDp .admFrameTag{bottom:-15px!important}
 </style></body></html>
