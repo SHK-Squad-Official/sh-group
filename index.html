@@ -10932,7 +10932,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-grid-icon-label-desc-420';
+const SH_BUILD='2026-12-22-user-row-level-family-actions-421';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -16178,6 +16178,51 @@ gmItem=function(icon,label,action,bg){
  var d=desc420[label];if(!d)return html;
  return html.replace('</small></div>','</small><span class="gmDesc">'+d+'</span></div>');
 };
+}catch(e){}})();
+</script>
+
+
+<style id="sh421css">
+/* Board421 user row level family actions */
+.sh421meta{display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap}
+.sh421lv{color:#fff;font-size:10.5px;font-weight:1000;border-radius:99px;padding:2px 8px}
+.sh421fam{font-size:11px;font-weight:800;color:#8a5a00;background:#fff7d6;border:1px solid #ffd76a;border-radius:99px;padding:2px 8px;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh421actions{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
+.sh421chat{width:auto!important;min-height:32px;margin:0!important;padding:5px 14px;border:0;border-radius:99px;background:linear-gradient(90deg,#0aa6a6,#2563eb);color:#fff;font-size:12.5px;font-weight:1000;cursor:pointer}
+</style>
+<script id="sh421">
+/*Board421 user row level family actions. Voice code-e hat nai.*/
+(function(){try{
+function decorate421(){
+ document.querySelectorAll('#searchResults .searchRow').forEach(function(row){
+  if(row.classList.contains('sh421done'))return;
+  var main=row.querySelector('.searchRowMain');if(!main)return;
+  var txt=main.textContent||'';var m=txt.match(/ID:\s*(\d{6,})/);if(!m)return;
+  if(row.querySelector('.searchRoomThumb'))return;
+  var display=Number(m[1]),pid=display-100000;if(pid<=0)return;
+  var lv=1;try{lv=userLevelOf(pid)}catch(e){}
+  var grad='linear-gradient(90deg,#0891b2,#2563eb)';try{if(typeof lvTierGrad==='function')grad=lvTierGrad(lv)}catch(e){}
+  var fam=null;try{if(typeof familyOfUser==='function')fam=familyOfUser(pid)}catch(e){}
+  var meta=document.createElement('div');meta.className='sh421meta';
+  meta.innerHTML='<span class="sh421lv" style="background:'+grad+'">🛡️ Lv.'+lv+'</span>'+(fam&&fam.name?'<span class="sh421fam">👨‍👩‍👧 '+esc(fam.name)+'</span>':'');
+  main.appendChild(meta);
+  var isMe=(typeof me!=='undefined'&&me&&String(me.id)===String(pid));
+  if(!isMe){
+   var nameEl=main.querySelector('b');var nm=nameEl?nameEl.textContent.replace(/SVIP\d+/g,'').trim():'SH User';
+   var actions=document.createElement('div');actions.className='sh421actions';
+   var chat=document.createElement('button');chat.type='button';chat.className='sh421chat';chat.textContent='💬 Chat';
+   chat.onclick=function(ev){ev.stopPropagation();try{if(typeof closeSearchPanel==='function')closeSearchPanel()}catch(e){}
+    if(typeof seatProfChat==='function')seatProfChat(pid);else if(typeof privateChat==='function')privateChat(nm+' (ID '+display+')')};
+   actions.appendChild(chat);
+   var followWrap=row.querySelector(':scope > span');
+   if(followWrap)actions.appendChild(followWrap);
+   row.appendChild(actions);
+  }
+  row.classList.add('sh421done');
+ });
+}
+var _rs421=renderSearchResults;
+renderSearchResults=function(){var out=_rs421.apply(this,arguments);try{decorate421()}catch(e){}return out};
 }catch(e){}})();
 </script>
 
