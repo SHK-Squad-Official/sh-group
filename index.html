@@ -10514,7 +10514,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-gift-coin-round-361';
+const SH_BUILD='2026-12-21-rocket-compact-dark-362';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -13173,5 +13173,23 @@ try{renderRocket()}catch(e){}
 .giftQty button{width:23px!important}
 .giftQty b{min-width:20px!important}
 .giftSend{flex:0 0 auto!important;padding:10px 15px!important}
+</style>
+
+<style id="sh362css">
+/* Board362: launch rocket choto-compact (lomba na), pura board/room
+   ondhokar overlay launch-er somoy, rocket majhkhane center.
+   Karon: rocket chobir height chilo min(56vh,430px) tai onek lomba
+   dekhato, overlay background halka chilo tai room dekha jeto. */
+.rocketOverlay,.rocketOverlay.r343{background:radial-gradient(circle at 50% 58%,#ff7a0033,transparent 34%),radial-gradient(circle at 50% 30%,#311b924d,transparent 46%),linear-gradient(180deg,#010208fa,#05051af7 55%,#000000fc)!important}
+.rocketOverlay .r343Ship{width:min(34vw,150px)!important;left:50%!important;top:60%!important;transform:translate(-50%,-50%)!important}
+.rocketOverlay .r343Ship img,.rocketOverlay .rocketShipWrap img,.rocketOverlay img.r347Rocket,.rocketOverlay .rocketLaunchFighter{height:min(27vh,205px)!important;width:auto!important;max-width:min(34vw,150px)!important;object-fit:contain!important;margin:0 auto!important}
+.rocketOverlay .rocketShipWrap,.rocketOverlay.hasTop1 .rocketShipWrap{width:min(34vw,150px)!important;height:auto!important;left:50%!important;top:60%!important;transform:translate(-50%,-50%)!important}
+.rocketOverlay .r343Flames{bottom:-24%!important;gap:9px!important}
+.rocketOverlay .r343Flames i{width:14px!important;height:60px!important}
+.rocketOverlay .r343Flames i:nth-child(2){width:18px!important;height:82px!important}
+.rocketOverlay .r348Flame{width:42px!important;height:104px!important}
+.rocketOverlay .r348Flame.fb{width:56px!important;height:126px!important;margin-left:-28px!important}
+.rocketOverlay .r347FireGlow{width:130%!important;height:42%!important;bottom:-3%!important}
+@media(max-height:700px){.rocketOverlay .r343Ship,.rocketOverlay .rocketShipWrap,.rocketOverlay.hasTop1 .rocketShipWrap{width:min(30vw,128px)!important;top:62%!important}.rocketOverlay .r343Ship img,.rocketOverlay .rocketShipWrap img,.rocketOverlay img.r347Rocket,.rocketOverlay .rocketLaunchFighter{height:min(23vh,165px)!important;max-width:min(30vw,128px)!important}}
 </style>
 </body></html>
