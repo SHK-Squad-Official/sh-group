@@ -5305,7 +5305,7 @@ async function enterOwnRoom(){if(!me)return toast('Please log in with Gmail firs
 const data=ownRoom||await ensureOwnRoom();if(!data)return toast('Could not create the room, please try again');enterRoom(data.id)}
 async function enterRoom(id){if(typeof closeGameModal==='function')closeGameModal();if(!me)return toast('Please log in first');
 if(room&&String(room.id)===String(id)){returnRoom();return}
-const _enterNow=Date.now();if(window._enterRoomBusy&&window._enterRoomBusy.id===String(id)&&_enterNow-window._enterRoomBusy.at<1800)return;window._enterRoomBusy={id:String(id),at:_enterNow};toast('Entering room…');
+const _enterNow=Date.now();if(window._enterRoomBusy&&window._enterRoomBusy.id===String(id)&&_enterNow-window._enterRoomBusy.at<1800)return;window._enterRoomBusy={id:String(id),at:_enterNow};
 if(room)leaveRoom(true);
 if((extra.bannedUsers||[]).map(String).includes(String(me.id)))return toast('Your account has been disabled by Admin.');
 if(extra.maintenance&&(!ownRoom||ownRoom.id!==id))return toast(extra.maintenanceMsg||'App maintenance is in progress, please try again later.');
@@ -5352,7 +5352,7 @@ else{rv.style.background=bg[t]||bg.aurora;rv.style.backgroundSize='';rv.style.ba
 function seatTotal(){return Number(extra.seatCount[room&&room.id]||8)}
 let lastSeatBeat=0;
 async function seatHeartbeat(){if(!db||!room||!me||!mySeat)return;const now=Date.now();if(now-lastSeatBeat<4500)return;lastSeatBeat=now;
-try{const _hb=await db.from('seats').update({updated_at:new Date().toISOString()}).eq('room_id',room.id).eq('profile_id',me.id).select('id');if(_hb&&!_hb.error&&Array.isArray(_hb.data)&&!_hb.data.length&&room&&wantSeatNo!==null&&typeof autoSeat==='function'){mySeat=null;setTimeout(function(){if(room&&wantSeatNo!==null&&!mySeat)autoSeat(true)},150)}}catch(e){}}
+try{const _hb=await db.from('seats').update({updated_at:new Date().toISOString()}).eq('room_id',room.id).eq('profile_id',me.id).select('id');if(_hb&&!_hb.error&&Array.isArray(_hb.data)&&!_hb.data.length){mySeat=null}}catch(e){}}
 let seatSeenStamp={};
 function freshSeats(rows){const now=Date.now(),seenP=new Set(),seenNo=new Set(),out=[],stale=[];
 [...(rows||[])].sort((a,b)=>Date.parse(b.updated_at||0)-Date.parse(a.updated_at||0)).forEach(x=>{
@@ -5367,8 +5367,7 @@ if(!mine&&!_present&&(!isFinite(age)||age>240000)&&observedFor>600000){stale.pus
 if(seenP.has(String(x.profile_id))){if(age>90000)stale.push(x);return}
 if(seenNo.has(Number(x.seat_no))){
 
-if(mine&&wantSeatNo!==null&&Date.now()-lastReseatTry>3000){lastReseatTry=Date.now();setTimeout(()=>{if(room&&wantSeatNo!==null){mySeat=null;autoSeat(true)}},100)}
-else stale.push(x);
+stale.push(x);
 return}
 seenP.add(String(x.profile_id));seenNo.add(Number(x.seat_no));out.push(x)});
 if(db&&stale.length)stale.forEach(x=>{try{db.from('seats').delete().eq('id',x.id).then(()=>{},()=>{})}catch(e){}});
@@ -5381,8 +5380,7 @@ if(ids.length&&!_gameOpen){const _missDp=ids.some(x=>!avatarOf(x,profiles[x])||!
 if(!_gameOpen)fetchRoomCovers([room]).then(ch=>{if(ch&&room)applyRoomTheme()});
 profiles[me.id]=Object.assign({},profiles[me.id]||{},me,{avatar:extra.avatar});const prevSeat=mySeat;mySeat=seats.find(s=>String(s.profile_id)===String(me.id))||null;
 if(mySeat&&Date.now()>muteSyncUntil&&!!mySeat.muted!==muted){muted=!!mySeat.muted;applyMuteState()}
-if(prevSeat&&!mySeat){if(wantSeatNo!==null&&room){mySeat=prevSeat;if(!seats.some(x=>String(x.profile_id)===String(me.id)))seats.push(prevSeat);const nowR=Date.now();if(nowR-lastReseatTry>3000){lastReseatTry=nowR;setTimeout(()=>{if(room&&wantSeatNo!==null){mySeat=null;autoSeat(true)}},100)}}else if(typeof becomeListener==='function'){becomeListener()}}
-if(!mySeat&&wantSeatNo!==null&&room&&Date.now()-lastReseatTry>4000){lastReseatTry=Date.now();setTimeout(function(){if(room&&wantSeatNo!==null&&!mySeat)autoSeat(true)},120)}
+if(prevSeat&&!mySeat&&typeof becomeListener==='function'){becomeListener()}
 updateRoomPeopleMeta();
 renderSeats();syncPeers()}catch(e){}finally{seatsRefreshing=false;if(seatsRefreshQueued){seatsRefreshQueued=false;setTimeout(()=>refreshSeats(),60)}}}
 function isOwner(){return !!(room&&me&&String(room.owner_id)===String(me.id))}
@@ -10902,7 +10900,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-seat-own-choice-no-pullback-401';
+const SH_BUILD='2026-12-22-seat-simple-manual-no-entering-402';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -13694,7 +13692,7 @@ var beatBusy=false,lastBeat369=0;
 seatHeartbeat=async function(){if(beatBusy||!db||!room||!me||wantSeatNo===null)return;var now=Date.now();if(now-lastBeat369<4500)return;lastBeat369=now;beatBusy=true;
 try{var q=await db.from('seats').update({updated_at:new Date().toISOString()}).eq('room_id',room.id).eq('profile_id',me.id).select('id,seat_no,muted,updated_at');
 if(q&&q.data&&q.data[0]){if(mySeat)Object.assign(mySeat,q.data[0]);}
-else if(!seatMoveBusy){mySeat=null;await autoSeat(true)}
+else if(!seatMoveBusy){mySeat=null}
 }catch(e){lastBeat369=0}finally{beatBusy=false}};
 setInterval(function(){if(room&&me&&wantSeatNo!==null){seatHeartbeat();if(!mySeat&&!seatMoveBusy)refreshSeats()}},5000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&room){lastBeat369=0;seatHeartbeat();refreshSeats()}});
@@ -15143,7 +15141,6 @@ function guard392(){
  try{
   if(typeof room==='undefined'||!room||typeof me==='undefined'||!me)return;
   if(mySeat){
-   if(!(typeof seatMoveBusy!=='undefined'&&seatMoveBusy))wantSeatNo=Number(mySeat.seat_no);
    try{seatHeartbeat()}catch(e){}
    try{if(typeof sendRoomPresence==='function')sendRoomPresence()}catch(e){}
    if(document.hidden||roomMinimized){
@@ -15159,7 +15156,6 @@ function guard392(){
 function beatKeepalive392(){
  try{
   if(typeof room==='undefined'||!room||typeof me==='undefined'||!me||!mySeat)return;
-  wantSeatNo=Number(mySeat.seat_no);
   var token=null;
   try{var raw=JSON.parse(localStorage.getItem(SUPABASE_AUTH_KEY)||'null');token=(raw&&(raw.access_token||(raw.currentSession&&raw.currentSession.access_token)))||null}catch(e){}
   if(token&&typeof SUPABASE_URL!=='undefined'){
@@ -15195,7 +15191,6 @@ window.addEventListener('online',function(){guard392()});
    var r=orig.apply(this,arguments);
    try{
     if(typeof room!=='undefined'&&room&&seatBefore!==null){
-     wantSeatNo=seatBefore;
      if(!mySeat){/* seat hariye gele guard reseat korbe */}
      try{lastSeatBeat=0;seatHeartbeat()}catch(e){}
      try{if(typeof sendRoomPresence==='function')sendRoomPresence()}catch(e){}
@@ -15757,30 +15752,9 @@ seatHeartbeat=async function(){
     var q=await db.from('seats').update({updated_at:new Date().toISOString()}).eq('id',mySeat.id).eq('profile_id',me.id).select('id,seat_no,muted,updated_at');
     if(q&&q.data&&q.data[0]){Object.assign(mySeat,q.data[0]);
       try{db.from('seats').delete().eq('room_id',room.id).eq('profile_id',me.id).neq('id',mySeat.id).then(function(){},function(){})}catch(e){}
-    }else if(!seatMoveBusy){mySeat=null;await autoSeat(true)}
+    }else if(!seatMoveBusy){mySeat=null}
   }catch(e){lastBeat397=0}finally{beatBusy397=false}
 };
-/* owner nijer room-e dhukle Host seat */
-var _enter397=enterRoom;
-enterRoom=async function(id){
-  var r=await _enter397(id);
-  try{if(room&&String(room.id)===String(id)){entryAt397=Date.now();manualTapAt397=0;hostTry397=0}}catch(e){}
-  return r;
-};
-setInterval(async function(){
-  try{
-    if(!room||!me||!isOwner()||seatMoveBusy)return;
-    if(!entryAt397||Date.now()-entryAt397>25000)return;
-    if(manualTapAt397&&manualTapAt397>entryAt397)return;
-    if(mySeat&&Number(mySeat.seat_no)===0)return;
-    if(seats.some(function(x){return Number(x.seat_no)===0&&String(x.profile_id)!==String(me.id)}))return;
-    if(hostTry397>=3||Date.now()-lastHostTry397<3000)return;
-    hostTry397++;lastHostTry397=Date.now();wantSeatNo=0;
-    var wasSeated=!!mySeat,keepMuted=wasSeated?!!mySeat.muted:false;
-    seatMoveBusy=true;
-    try{var ok=await sitOnSeat(0,keepMuted);if(ok){wantSeatNo=0;syncPeers();refreshSeats()}}finally{seatMoveBusy=false}
-  }catch(e){}
-},1500);
 }catch(e){}})();
 </script>
 
@@ -15860,21 +15834,24 @@ freshSeats=function(rows){
 var _leaveSeat401=leaveSeat;
 leaveSeat=async function(){chosen401=null;chosenRoom401=null;return _leaveSeat401()};
 if(typeof leaveRoom==='function'){var _leaveRoom401=leaveRoom;leaveRoom=async function(silent){chosen401=null;chosenRoom401=null;return _leaveRoom401(silent)}}
-/* correction: kono karone purano seat-e fire gele chosen seat-ei firiye ana (max 3 bar, taken hole na) */
-setInterval(async function(){
- try{
-  if(!roomOk401()||seatMoveBusy)return;
-  if(wantSeatNo!==chosen401)wantSeatNo=chosen401;
-  if(!mySeat||Number(mySeat.seat_no)===chosen401)return;
-  if(Date.now()-chosenAt401<1200)return;
-  if(occupiedByOther401(chosen401))return;
-  if(fixTry401>=3||Date.now()-lastFix401<4000)return;
-  fixTry401++;lastFix401=Date.now();
-  seatMoveBusy=true;inAuto401=true;
-  try{var ok=await _sit401(chosen401,!!muted);if(ok){wantSeatNo=chosen401;try{syncPeers()}catch(e){}try{refreshSeats()}catch(e){}}}
-  finally{inAuto401=false;seatMoveBusy=false}
- }catch(e){}
-},1500);
+}catch(e){}})();
+</script>
+<script id="sh402">/*Board402: Entering room toast nai. Seat ager simple manual system: room-e dhukle ekbar auto seat, erpor shudhu user tap/invite-e seat bodlabe. Auto reseat/pullback/correction nai. Voice code-e hat nai.*/
+(function(){try{
+var _toast402=toast;
+toast=function(msg){if(String(msg||'').indexOf('Entering room')===0)return;return _toast402.apply(this,arguments)};
+var initialDone402=true;
+var _enter402=enterRoom;
+enterRoom=async function(id){
+ var same=!!(typeof room!=='undefined'&&room&&String(room.id)===String(id));
+ if(!same)initialDone402=false;
+ return _enter402(id)};
+var _auto402=autoSeat;
+autoSeat=async function(reseat){
+ if(reseat)return false;
+ if(initialDone402)return false;
+ initialDone402=true;
+ return _auto402(false)};
 }catch(e){}})();
 </script>
 </body></html>
