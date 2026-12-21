@@ -3559,6 +3559,20 @@ body.sh-lite .profFriendHands,body.sh-slow .profFriendHands{animation:none}
 #nav-me.hasNew span:after{content:none!important}
 #nav-me.hasNew .navIcon:after{content:""!important;position:absolute!important;top:0!important;right:-4px!important;width:9px!important;height:9px!important;border-radius:50%!important;background:#ff1744!important;border:1.5px solid #fff!important;z-index:2!important}
 #nav-me .navLabel:after{content:none!important}
+</style><style id="sh322">
+.profCoverBg{position:absolute;inset:-24px;background-size:cover;background-position:center;filter:blur(22px) brightness(.72);transform:scale(1.15)}
+.profCircle{background-size:contain!important;background-repeat:no-repeat;background-position:center 18%}
+.profDotsMenu{display:grid;gap:9px;margin-top:12px}
+.profDotsMenu button{width:100%;text-align:left;padding:13px 15px;border-radius:14px;font-size:15px;font-weight:800}
+.imgEdFrame{position:relative;width:100%;margin:12px auto;background:#101418;border-radius:16px;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.imgEdFrame:active{cursor:grabbing}
+.imgEdFrame img{position:absolute;left:0;top:0;max-width:none;pointer-events:none;transform-origin:0 0}
+.imgEdFrame.round{border-radius:50%}
+.imgEdGrid{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 33.2%,#ffffff38 33.2%,#ffffff38 33.6%,transparent 33.6%,transparent 66.2%,#ffffff38 66.2%,#ffffff38 66.6%,transparent 66.6%),linear-gradient(180deg,transparent 33.2%,#ffffff38 33.2%,#ffffff38 33.6%,transparent 33.6%,transparent 66.2%,#ffffff38 66.2%,#ffffff38 66.6%,transparent 66.6%);box-shadow:inset 0 0 0 2px #ffffff55}
+.imgEdBtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.imgEdBtns button{flex:1;padding:11px 6px;border-radius:12px;font-weight:800;min-width:70px}
+.imgEdZoom{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:900}
+.imgEdZoom input{flex:1}
 </style></head><body class="login-mode page-home">
 <noscript><div style="max-width:560px;margin:40px auto;padding:20px;font-family:system-ui,sans-serif;text-align:center"><h1>SH-Group Voice Chat Rooms</h1><p>Free live voice party chat app — create your own room, voice chat with friends, send gifts, play games and build a family.</p><p>Please turn on JavaScript to run the app. Devoloper By Shakib.</p></div></noscript>
 
@@ -4295,9 +4309,10 @@ function profilePopupHtml(u,opts){opts=opts||{};const pid=Number(u.id),isMe=!!op
   :`<div class="profFamCard" onclick="openFamily()"><span>He/she hasn’t joined a family yet.</span><span class="profFamGo">›</span></div>`;
  return `<div class="profPop">
  <div class="profCover ${cover?'hasCover':''}">
+  ${cover?`<div class="profCoverBg" style="background-image:url(${cover})"></div>`:''}
   <div class="profCircle" ${cover?`style="background-image:url(${cover})"`:''}></div>
   <div class="profTop"><button class="profBack" onclick="modalBack()" title="Back" aria-label="Back">‹</button><span class="sp"></span>
-  ${isMe?`<button class="profDots" onclick="editProfile()" title="Edit" aria-label="Edit">•••</button>`:`<button class="profDots" title="More" aria-label="More">•••</button>`}</div>
+  ${isMe?`<button class="profDots" onclick="openProfileDots()" title="Edit" aria-label="Edit">•••</button>`:`<button class="profDots" title="More" aria-label="More">•••</button>`}</div>
   ${roomBtn}
   <div class="profHead">
    ${cpTop}
@@ -10291,7 +10306,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-friendship-cut-cost-glow-321';
+const SH_BUILD='2026-12-21-cover-editor-gif-323';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -11298,4 +11313,59 @@ body{padding-bottom:66px!important}
 .lvRed127{background:linear-gradient(90deg,#ff1744,#d50000 55%,#7f0000)!important;color:#fff!important;font-weight:1000!important;border:1.5px solid #ffcdd2;box-shadow:0 0 10px #ff1744aa,inset 0 1px 0 #ffffffcc!important;text-shadow:0 1px 2px #000a}
 .lvMiniMedal{border:1px solid #ffffff66}
 .lvTier{color:#fff!important;font-weight:1000!important;border:1.5px solid #ffffff88;box-shadow:0 2px 8px #0006,inset 0 1px 0 #ffffffcc!important;text-shadow:0 1px 2px #000a}
-</style></body></html>
+</style><script id="sh322js">
+function openProfileDots(){const sv=(typeof svipOf==='function'&&me)?svipOf(me.id):0;openModal(`<h3>••• Profile</h3><div class="profDotsMenu">
+<button onclick="editProfile()">✏️ Edit Profile</button>
+<button onclick="pickProfileImg('cover')">🖼️ Edit Cover Photo${sv>=6?' · GIF live cover unlocked':''}</button>
+<button onclick="pickProfileImg('avatar')">📷 Edit Profile Photo (DP)</button>
+${extra.cover?`<button onclick="openImgEditor('cover',extra.cover)">🔍 Adjust Cover (zoom / drag)</button>`:''}
+${extra.avatar?`<button onclick="openImgEditor('avatar',extra.avatar)">🔍 Adjust DP (zoom / drag)</button>`:''}
+</div><p class="muted">${sv>=6?'SVIP6+ live GIF cover: GIF choose korle moving cover hobe (max 1.5 MB).':'Live GIF cover SVIP6+ theke pawa jay.'}</p>`,{stack:true})}
+function pickProfileImg(key){const i=document.createElement('input');i.type='file';i.accept=key==='cover'?'image/*,.gif':'image/*';i.onchange=()=>readImg(i,key);i.click()}
+async function applyProfileImg(key,url){extra[key]=url;saveExtra();profiles[me.id]=Object.assign({},profiles[me.id]||{},me,{avatar:extra.avatar});renderMe();if(room)renderSeats();refreshWalletUi();cacheProfile();publishMyProfile(true);toast(key==='cover'&&/^data:image\/gif/i.test(url)?'Live GIF cover saved — moving cover on ✅':'Photo saved — it will update everywhere');
+if(db){try{await db.from('profiles').update(key==='avatar'?{avatar:url}:{cover:url}).eq('id',me.id)}catch(e){}}}
+function readImg(input,key){const f=input.files&&input.files[0];if(!f)return;
+const isGif=/gif/i.test(f.type)||/\.gif$/i.test(f.name||'');
+if(isGif&&key==='cover'){const sv=(typeof svipOf==='function'&&me)?svipOf(me.id):0;
+if(sv<6){toast('Live GIF cover is for SVIP6+ only');return}
+if(f.size>1500000){toast('GIF too big — max 1.5 MB, choto GIF dao');return}
+const r=new FileReader();r.onload=()=>applyProfileImg('cover',r.result);r.readAsDataURL(f);return}
+const r=new FileReader();r.onload=()=>openImgEditor(key,r.result);r.onerror=()=>toast('Photo pora jay ni — JPG/PNG dao');r.readAsDataURL(f)}
+let _imgEd=null;
+function openImgEditor(key,src){if(!src){toast('Age photo choose koro');return}
+const isCover=key==='cover';
+openModal(`<h3>${isCover?'🖼️ Cover':'📷 Profile Photo'} — Zoom / Drag</h3>
+<p class="muted">Angul diye tene bosao · dui angul pinch ba slider-e zoom · double tap-e boro/choto</p>
+<div class="imgEdFrame ${isCover?'':'round'}" id="imgEdFrame" style="aspect-ratio:${isCover?'4/5':'1/1'};max-width:${isCover?'340px':'300px'}"><img id="imgEdImg" alt=""><div class="imgEdGrid"></div></div>
+<div class="imgEdZoom"><span>−</span><input type="range" id="imgEdRange" min="30" max="300" value="100"><span>+</span></div>
+<div class="imgEdBtns"><button onclick="imgEdFit(false)">Full Photo</button><button onclick="imgEdFit(true)">Fill Frame</button><button onclick="imgEdReset()">Reset</button></div>
+<div class="imgEdBtns"><button onclick="modalBack()">Cancel</button><button onclick="imgEdSave()" style="background:linear-gradient(90deg,#00bfa5,#00a152);color:#fff">✅ Save</button></div>`,{stack:true});
+const frame=document.getElementById('imgEdFrame'),img=document.getElementById('imgEdImg'),range=document.getElementById('imgEdRange');
+_imgEd={key,img,frame,range,scale:1,fit:1,fill:1,x:0,y:0,pointers:new Map(),pinchD:0,lastTap:0};
+img.onload=()=>{const W=frame.clientWidth,H=frame.clientHeight;_imgEd.fit=Math.min(W/img.naturalWidth,H/img.naturalHeight);_imgEd.fill=Math.max(W/img.naturalWidth,H/img.naturalHeight);_imgEd.scale=_imgEd.fit;_imgEd.x=0;_imgEd.y=0;imgEdDraw()};
+img.src=src;
+range.oninput=()=>{if(!_imgEd)return;_imgEd.scale=_imgEd.fill*(Number(range.value)/100);imgEdDraw()};
+frame.addEventListener('pointerdown',e=>{frame.setPointerCapture(e.pointerId);_imgEd.pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+const now=Date.now();if(now-_imgEd.lastTap<320){const target=Math.abs(_imgEd.scale-_imgEd.fit)<0.001?_imgEd.fill*1.6:_imgEd.fit;_imgEd.scale=target;imgEdDraw()}_imgEd.lastTap=now;
+if(_imgEd.pointers.size===2){const a=[..._imgEd.pointers.values()];_imgEd.pinchD=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);_imgEd.pinchS=_imgEd.scale}});
+frame.addEventListener('pointermove',e=>{if(!_imgEd.pointers.has(e.pointerId))return;const prev=_imgEd.pointers.get(e.pointerId);_imgEd.pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+if(_imgEd.pointers.size===2){const a=[..._imgEd.pointers.values()];const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);if(_imgEd.pinchD>0){_imgEd.scale=Math.max(_imgEd.fit*0.5,Math.min(_imgEd.fill*3,_imgEd.pinchS*d/_imgEd.pinchD));imgEdDraw()}return}
+_imgEd.x+=e.clientX-prev.x;_imgEd.y+=e.clientY-prev.y;imgEdDraw()});
+const up=e=>{_imgEd.pointers.delete(e.pointerId)};
+frame.addEventListener('pointerup',up);frame.addEventListener('pointercancel',up);
+frame.addEventListener('dblclick',e=>{e.preventDefault()});
+frame.addEventListener('wheel',e=>{e.preventDefault();_imgEd.scale=Math.max(_imgEd.fit*0.5,Math.min(_imgEd.fill*3,_imgEd.scale*(e.deltaY<0?1.08:0.92)));imgEdDraw()},{passive:false})}
+function imgEdDraw(){const st=_imgEd;if(!st||!st.img.naturalWidth)return;const W=st.frame.clientWidth,H=st.frame.clientHeight,w=st.img.naturalWidth*st.scale,h=st.img.naturalHeight*st.scale;
+st.x=Math.max(-Math.abs(W-w)/2-40,Math.min(Math.abs(W-w)/2+40,st.x));st.y=Math.max(-Math.abs(H-h)/2-40,Math.min(Math.abs(H-h)/2+40,st.y));
+st.img.style.width=w+'px';st.img.style.height=h+'px';st.img.style.transform=`translate(${(W-w)/2+st.x}px,${(H-h)/2+st.y}px)`;
+if(st.range&&document.activeElement!==st.range)st.range.value=Math.round(st.scale/st.fill*100)}
+function imgEdFit(fill){if(!_imgEd)return;_imgEd.scale=fill?_imgEd.fill:_imgEd.fit;_imgEd.x=0;_imgEd.y=0;imgEdDraw()}
+function imgEdReset(){imgEdFit(false)}
+function imgEdSave(){const st=_imgEd;if(!st||!st.img.naturalWidth)return;const isCover=st.key==='cover';
+const OW=isCover?720:480,OH=isCover?900:480,W=st.frame.clientWidth,H=st.frame.clientHeight,k=OW/W;
+const c=document.createElement('canvas');c.width=OW;c.height=OH;const ctx=c.getContext('2d');
+const g=ctx.createLinearGradient(0,0,0,OH);g.addColorStop(0,'#0d3b4c');g.addColorStop(1,'#06202b');ctx.fillStyle=g;ctx.fillRect(0,0,OW,OH);
+const w=st.img.naturalWidth*st.scale,h=st.img.naturalHeight*st.scale;
+ctx.drawImage(st.img,((W-w)/2+st.x)*k,((H-h)/2+st.y)*k,w*k,h*k);
+const url=c.toDataURL('image/jpeg',0.82);const key=st.key;_imgEd=null;modalBack();applyProfileImg(key,url)}
+</script></body></html>
