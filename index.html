@@ -10515,7 +10515,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-grant-frames-store-342';
+const SH_BUILD='2026-12-21-rocket-video-system-343';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -11926,4 +11926,139 @@ html.sh-lite .sfWing,html.sh-slow .sfWing,html.sh-ulite .sfWing,html.sh-smooth .
 .pfWrap .sfRing{inset:-5px}.pfWrap .sfCrown{top:-16px}.pfWrap .sfRibbon{bottom:-12px}
 .pfWrap.sheet .sfCrown{width:34px;height:21px;top:-20px}.pfWrap.sheet .sfRibbon{font-size:9px;padding:3.5px 10px;bottom:-14px}
 .profCpTopDp,.spDpWrap{position:relative;overflow:visible!important}
-</style></body></html>
+</style>
+<style id="sh343style">
+/* Board343 rocket video system (original artwork) */
+#globalBanner.rocketGo{background:linear-gradient(90deg,#b71c1c,#e65100 45%,#f9a825);border:2px solid #ffd54f;border-radius:16px;box-shadow:0 10px 26px #0009,0 0 18px #ff8f0066}
+#globalBanner.rocketGo>.rocketGoBtn{display:none}
+.r343Banner{display:flex;align-items:center;gap:9px;cursor:pointer;text-align:left;color:#fff;padding:2px}
+.r343Dp{width:50px;height:50px;flex:0 0 50px;border-radius:50%;border:3px solid #ffd54f;background:linear-gradient(145deg,#1565c0,#7b1fa2);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font-weight:1000;font-size:20px;box-shadow:0 0 0 2px #b71c1c,0 4px 12px #0008}
+.r343Info{flex:1;min-width:0}
+.r343Info b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 4px #0009}
+.r343Info small{display:block;font-size:12px;color:#fff8e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r343Bag{flex:0 0 auto;text-align:center;font-size:24px;line-height:1}
+.r343Bag small{display:block;font-size:10px;font-weight:900;color:#ffe082}
+.r343Go{flex:0 0 auto;background:linear-gradient(180deg,#fff59d,#ffb300);color:#6d2c00;font-weight:1000;border-radius:999px;padding:9px 16px;box-shadow:0 4px 12px #0007;animation:r343GoPulse 1s ease-in-out infinite}
+@keyframes r343GoPulse{50%{transform:scale(1.09)}}
+.rocketOverlay.r343{background:radial-gradient(circle at 50% 30%,#7b1fa255,transparent 42%),radial-gradient(circle at 50% 115%,#ff6f0066,transparent 55%),linear-gradient(180deg,#12002fdd,#311b92cc 55%,#000000d9)}
+.r343Stars{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 12% 18%,#fff,transparent),radial-gradient(2px 2px at 82% 12%,#ffe082,transparent),radial-gradient(2px 2px at 66% 34%,#fff,transparent),radial-gradient(2px 2px at 26% 46%,#b3e5fc,transparent),radial-gradient(2px 2px at 90% 52%,#fff,transparent),radial-gradient(2px 2px at 8% 66%,#ffe082,transparent)}
+.r343Top{position:absolute;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(96vw,460px);text-align:center;z-index:6;color:#fff;animation:rocketTopFloat 2.4s ease-in-out infinite}
+.r343WingWrap{position:relative;width:118px;height:118px;margin:0 auto}
+.r343Wing{position:absolute;top:8px;width:118px;height:96px;z-index:0;filter:drop-shadow(0 6px 10px #000a)}
+.r343Wing.l{right:64px;transform-origin:100% 60%;animation:r343FlapL 1.6s ease-in-out infinite}
+.r343Wing.r{left:64px;transform-origin:0 60%;animation:r343FlapR 1.6s ease-in-out infinite}
+@keyframes r343FlapL{50%{transform:rotate(-7deg) translateY(-4px)}}
+@keyframes r343FlapR{50%{transform:rotate(7deg) translateY(-4px)}}
+.r343TopDp{position:absolute;inset:7px;border-radius:50%;border:4px solid #ffd54f;background:linear-gradient(145deg,#1565c0,#7b1fa2);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:1000;z-index:2;box-shadow:0 0 0 3px #0d47a1,0 0 26px #ffd54faa}
+.r343Crown{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:34px;z-index:3;filter:drop-shadow(0 4px 6px #000a)}
+.r343TopBadge{display:inline-block;margin-top:-8px;position:relative;z-index:3;background:linear-gradient(180deg,#29b6f6,#0d47a1);border:2px solid #ffd54f;color:#ffe082;font-weight:1000;font-size:21px;padding:2px 26px;clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);text-shadow:0 2px 3px #000}
+.r343TopName{font-weight:1000;font-size:17px;text-shadow:0 2px 6px #000;margin-top:3px}
+.r343TopName small{display:block;font-size:12px;color:#ffe082;font-weight:800}
+.r343Count{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);z-index:7;font-size:min(30vw,150px);font-weight:1000;line-height:1;color:#ffea00;-webkit-text-stroke:3px #ff8f00;text-shadow:0 0 22px #ffb300,0 0 60px #ff6f00,0 8px 0 #0009;pointer-events:none}
+.r343Count.pop{animation:r343Pop .55s ease-out}
+@keyframes r343Pop{0%{transform:translate(-50%,-50%) scale(1.5);opacity:.35}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+.r343Ship{position:absolute;left:50%;bottom:4%;width:min(74vw,340px);transform:translateX(-50%);z-index:5;animation:r343Hover 1.8s ease-in-out infinite;filter:drop-shadow(0 18px 24px #000c) drop-shadow(0 0 34px #29b6f688)}
+.r343Ship svg{width:100%;height:auto;display:block}
+.r343Ship.fly{animation:r343Fly 1.15s cubic-bezier(.3,.7,.4,1) forwards}
+@keyframes r343Hover{50%{transform:translateX(-50%) translateY(-10px)}}
+@keyframes r343Fly{to{transform:translateX(-50%) translateY(-115vh) scale(.72)}}
+.r343Flames{position:absolute;left:50%;bottom:-16%;transform:translateX(-50%);display:flex;gap:14px;z-index:-1}
+.r343Flames i{display:block;width:20px;height:110px;border-radius:50% 50% 50% 50%/30% 30% 70% 70%;background:radial-gradient(ellipse at 50% 8%,#fff 0 12%,#fff59d 30%,#ffb300 55%,#ff5722 78%,transparent 82%);filter:blur(1px);animation:r343Flame .28s ease-in-out infinite alternate;transform-origin:50% 0}
+.r343Flames i:nth-child(2){height:150px;width:26px}
+@keyframes r343Flame{from{transform:scaleY(.82)}to{transform:scaleY(1.18)}}
+.r343Gift{position:absolute;top:-46px;z-index:4;font-size:30px;animation:r343Fall linear forwards;filter:drop-shadow(0 6px 8px #0009)}
+@keyframes r343Fall{to{transform:translateY(112vh) rotate(320deg)}}
+.r343Reward{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(94vw,420px);max-height:90dvh;overflow:auto;background:linear-gradient(170deg,#1565c0f7,#0d2b6bf7);border:3px solid #64b5f6;border-radius:22px;padding:34px 14px 14px;color:#fff;box-shadow:0 22px 48px #000c;pointer-events:auto;z-index:8}
+.r343Reward h3{text-align:center;margin:0;font-size:23px}
+.r343Reward .sub{text-align:center;color:#bbdefb;font-size:12px;margin:3px 0 10px}
+.r343Pile{position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-size:44px;white-space:nowrap;filter:drop-shadow(0 8px 10px #000a)}
+.r343Close{position:absolute;top:8px;right:10px;width:32px;height:32px;border-radius:50%;border:0;background:#ffffff2b;color:#fff;font-size:17px;font-weight:900;cursor:pointer}
+.r343Row{display:flex;align-items:center;gap:9px;background:#ffffff17;border:1px solid #90caf955;border-radius:15px;padding:8px;margin:7px 0}
+.r343Row .ava{width:46px;height:46px;flex:0 0 46px;border-radius:50%;border:2px solid #ffd54f;background:linear-gradient(145deg,#1565c0,#7b1fa2);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font-weight:1000}
+.r343Row .who{flex:1;min-width:0}
+.r343Row .who b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r343Rank{display:inline-block;background:linear-gradient(90deg,#ffb300,#ff8f00);color:#4e2600;font-size:10px;font-weight:1000;border-radius:5px;padding:1px 6px}
+.r343Chips{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:46%}
+.r343Chip{background:linear-gradient(160deg,#283593,#4527a0);border:1.5px solid #ffd54f;border-radius:10px;padding:4px 6px;text-align:center;font-size:10px;font-weight:900;line-height:1.25}
+.r343Chip span{display:block;font-size:17px}
+.r343ClaimRow{display:flex;justify-content:space-between;gap:8px;padding:6px 9px;background:#ffffff14;border-radius:10px;margin:5px 0;font-size:13px}
+body.lite .r343Wing,body.slow .r343Wing,body.ulite .r343Wing,body.smooth .r343Wing,body.lite .r343Top,body.slow .r343Top{animation:none}
+@media (prefers-reduced-motion:reduce){.r343Wing,.r343Top,.r343Go{animation:none}}
+</style>
+<script id="sh343">
+/* Board343: rocket Go banner + launch + reward (original artwork, voice untouched) */
+function r343RewardSpec(rank){rank=Math.max(1,Math.min(3,Number(rank)||1));
+if(rank===1)return{frameDays:7,vehicleDays:7};
+if(rank===2)return{frameDays:7,vehicleDays:3};
+return{frameDays:3,vehicleDays:0}}
+function r343GrantItems(key,tier,rank){try{
+if(!me||!key)return;extra.rocketRewardSeen=Array.isArray(extra.rocketRewardSeen)?extra.rocketRewardSeen:[];
+if(extra.rocketRewardSeen.includes(key))return;extra.rocketRewardSeen.push(key);extra.rocketRewardSeen=extra.rocketRewardSeen.slice(-300);
+const spec=r343RewardSpec(rank);extra.items=Array.isArray(extra.items)?extra.items:[];
+extra.rocketRewardItems=extra.rocketRewardItems&&typeof extra.rocketRewardItems==='object'?extra.rocketRewardItems:{};
+const give=(name,days)=>{if(!days)return;const had=extra.items.includes(name);if(!had)extra.items.push(name);
+const until=Date.now()+days*86400000;if(!had||extra.rocketRewardItems[name])extra.rocketRewardItems[name]=Math.max(Number(extra.rocketRewardItems[name])||0,until)};
+give('Galaxy Frame',spec.frameDays);give('Rocket Vehicle',spec.vehicleDays);saveExtra();
+setTimeout(()=>toast('🎁 Rocket reward: Galaxy Frame '+spec.frameDays+' days'+(spec.vehicleDays?' + Rocket Vehicle '+spec.vehicleDays+' days':'')+' — Store-e paba'),600);
+}catch(e){}}
+function r343ExpireItems(){try{if(!extra||!extra.rocketRewardItems)return;let changed=false;const now=Date.now();
+Object.keys(extra.rocketRewardItems).forEach(n=>{if(Number(extra.rocketRewardItems[n])<=now){delete extra.rocketRewardItems[n];
+extra.items=(extra.items||[]).filter(x=>x!==n);if(extra.using)extra.using[n]=false;changed=true}});
+if(changed)saveExtra()}catch(e){}}
+r343ExpireItems();setInterval(r343ExpireItems,60000);
+const _r343OrigAward=awardRocketXp;
+awardRocketXp=function(key,tier,rank){const gain=_r343OrigAward(key,tier,rank);if(gain)r343GrantItems(key,tier,rank);return gain};
+function r343WingSvg(side){const g=side==='l'?'r343wgL':'r343wgR';
+return `<svg class="r343Wing ${side}" viewBox="0 0 140 110" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#64b5f6"/><stop offset=".55" stop-color="#1565c0"/><stop offset="1" stop-color="#ffd54f"/></linearGradient></defs>${[0,1,2,3].map(i=>`<path d="M${side==='l'?138:2} ${34+i*7} Q ${side==='l'?70:70} ${2+i*16} ${side==='l'?6+i*16:134-i*16} ${26+i*20} Q ${side==='l'?66:74} ${44+i*13} ${side==='l'?138:2} ${52+i*9} Z" fill="url(#${g})" stroke="#ffd54f" stroke-width="1.6" opacity="${1-i*.13}"/>`).join('')}</svg>`}
+function r343Sound(blast){try{
+const c=(typeof ensureAudioCtx==='function')?ensureAudioCtx():null;if(!c)return;
+if(c.state==='suspended')c.resume().catch(()=>{});
+const t=c.currentTime,dur=blast?2.6:1.4;
+const len=Math.floor(c.sampleRate*dur),buf=c.createBuffer(1,len,c.sampleRate),ch=buf.getChannelData(0);
+let last=0;for(let i=0;i<len;i++){const w=Math.random()*2-1;last=(last+.04*w)/1.04;ch[i]=last*3.2*(i/len)}
+const src=c.createBufferSource();src.buffer=buf;
+const f=c.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(blast?320:220,t);f.frequency.exponentialRampToValueAtTime(blast?2600:900,t+dur*.8);
+const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(blast?.34:.16,t+.35);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+src.connect(f);f.connect(g);g.connect(c.destination);src.start(t);src.stop(t+dur+.05);
+const o=c.createOscillator(),og=c.createGain();o.type='sawtooth';
+o.frequency.setValueAtTime(blast?70:55,t);o.frequency.exponentialRampToValueAtTime(blast?420:160,t+dur*.85);
+og.gain.setValueAtTime(.0001,t);og.gain.exponentialRampToValueAtTime(blast?.07:.035,t+.3);og.gain.exponentialRampToValueAtTime(.0001,t+dur);
+o.connect(og);og.connect(c.destination);o.start(t);o.stop(t+dur+.05);
+}catch(e){}}
+rocketBannerHtml=function(tier,roomName,roomDisplay,cover,secs,top1){
+const av=top1?rocketPersonAvatar(top1):(cover||'');
+const who=top1?esc(top1.name||'SH User'):'SH-Group';
+return `<div class="r343Banner" onclick="bannerGo()" title="Tap Go to enter this room"><div class="r343Dp" ${av?`style="background-image:url(${esc(av)})"`:''}>${av?'':'🚀'}</div><div class="r343Info"><b>🚀 ${who} · Rocket Lv.${tier}</b><small>🎙️ ${esc(roomName||'SH-Group')}${roomDisplay?' · Room ID: '+esc(roomDisplay):''}</small><small>First ${rocketReceiverLimit()} claim · Highest 170K · <b id="rocketGoCount">${secs}s</b></small></div><span class="r343Bag">🎁<small>LUCKY</small></span><span class="r343Go">Go</span></div>`};
+bannerGo=async function(){const rid=bannerRoom,meta=bannerMeta||{};hideBanner();if(!rid)return;
+const ok=await appConfirm('🚀 Rocket room-e dhukba?\n'+(meta.roomName||'SH-Group'));
+if(!ok)return;
+await enterRoom(rid);renderRocketClaimPill();
+if(room&&String(room.id)===String(rid)&&activeRocketClaim(rid))
+toast('🪙 Tap the rocket Claim button, earlier claim gets more coins!')};
+function r343RewardRows(receivers){return (receivers||[]).map(x=>{
+const av=rocketPersonAvatar(x),spec=r343RewardSpec(x.rank);
+return `<div class="r343Row"><span class="ava" ${av?`style="background-image:url(${esc(av)})"`:''}>${av?'':esc((x.name||'?')[0].toUpperCase())}</span><span class="who"><b>${x.id!=null?svipName(x.name,x.id):esc(x.name||'SH User')}</b><span class="r343Rank">TOP${x.rank}</span> <small>${x.id!=null?'ID '+(100000+Number(x.id))+' · ':''}🎁 ${fmt(x.total)}</small></span><span class="r343Chips"><span class="r343Chip"><span>⭐</span>EXP +${fmt(x.exp)}</span><span class="r343Chip"><span>🖼️</span>Frame ×${spec.frameDays} Days</span>${spec.vehicleDays?`<span class="r343Chip"><span>🚀</span>Vehicle ×${spec.vehicleDays} Days</span>`:''}</span></div>`}).join('')}
+showRocketLaunch=function(x){const tier=Math.max(1,Math.min(6,Number(x.tier)||1));
+if(!x.preview&&(!room||String(room.id)!==String(x.roomId)))return;
+document.querySelectorAll('.rocketOverlay').forEach(e=>e.remove());if(rocketOverlayTimer)clearTimeout(rocketOverlayTimer);
+const top1=x.top1||(x.preview&&me?{id:me.id,name:me.name,avatar:extra.avatar||'',total:0}:null);
+const receivers=(x.expReceivers&&x.expReceivers.length)?x.expReceivers:(x.preview&&top1?[{id:top1.id,name:top1.name,avatar:top1.avatar||'',total:top1.total||0,rank:1,exp:ROCKET_XP[tier-1]}]:[]);
+const av=top1?rocketPersonAvatar(top1):'';
+const gifts=Array.from({length:14},(_,i)=>`<span class="r343Gift" style="left:${4+i*6.8}%;animation-duration:${2.6+(i%5)*.55}s;animation-delay:${(i%7)*.45}s">${['🎁','🪙','🎁','✨'][i%4]}</span>`).join('');
+const d=document.createElement('div');d.className='rocketOverlay r343 lv'+tier;d.dataset.born=Date.now();
+d.innerHTML=`<div class="r343Stars"></div>${gifts}${top1?`<div class="r343Top"><div class="r343WingWrap">${r343WingSvg('l')}${r343WingSvg('r')}<div class="r343Crown">👑</div><div class="r343TopDp" ${av?`style="background-image:url(${esc(av)})"`:''}>${av?'':esc((top1.name||'?')[0].toUpperCase())}</div></div><div class="r343TopBadge">TOP1</div><div class="r343TopName">${top1.id!=null?svipName(top1.name,top1.id):esc(top1.name||'SH User')}<small>🚀 Rocket Lv.${tier} · 🎁 ${fmt(top1.total)} gift coins</small></div></div>`:''}<div class="r343Count">9</div><div class="r343Ship">${rpFighterSvg(5,'r343Fighter')}<div class="r343Flames"><i></i><i></i><i></i></div></div>`;
+document.body.appendChild(d);try{navigator.vibrate&&navigator.vibrate(160)}catch(e){}
+r343Sound(false);
+let rc=9;const rce=d.querySelector('.r343Count'),ship=d.querySelector('.r343Ship');
+const stepMs=x.preview?420:1000;
+const rci=setInterval(()=>{rc--;if(!d.isConnected){clearInterval(rci);return}
+if(rc<1){clearInterval(rci);if(rce)rce.remove();if(ship)ship.classList.add('fly');r343Sound(true);try{navigator.vibrate&&navigator.vibrate([120,60,220])}catch(e){}return}
+if(rce){rce.textContent=rc;rce.classList.remove('pop');void rce.offsetWidth;rce.classList.add('pop')}},stepMs);
+const rewardPhase=()=>{if(!d.isConnected)return;
+d.innerHTML=`<div class="r343Stars"></div><div class="r343Reward"><div class="r343Pile">🪙🎁🪙</div><button class="r343Close" onclick="this.closest('.rocketOverlay').remove()">✕</button><h3>Reward</h3><div class="sub">🚀 Rocket Lv.${tier} · TOP1/2/3 EXP + Frame/Vehicle · Gift 50K+</div>${r343RewardRows(receivers)||'<p style="text-align:center">No TOP EXP receiver</p>'}<h4 style="text-align:center;margin:12px 0 4px">🪙 Coin Claim</h4><div id="rocketClaimRows"><div class="r343ClaimRow"><span>Waiting for claims…</span><span>🪙 170K</span></div></div>${x.preview?'':`<button class="rocketClaimBtn" onclick="claimRocket('${x.claimKey||''}')">🪙 Claim Coin Rain</button>`}</div>`;
+const loadClaims=async()=>{if(!db||!x.claimKey)return;try{const q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_ROCKET_CLAIM__').eq('room_id',x.roomId).ilike('text','%'+x.claimKey+'%').order('id',{ascending:true}).limit(40);const seen=new Set(),rows=[];(q.data||[]).forEach(m=>{try{const v=JSON.parse(m.text);if(v&&v.key===x.claimKey&&!seen.has(String(m.profile_id))){seen.add(String(m.profile_id));rows.push({id:m.profile_id,name:v.name||'SH User'})}}catch(e){}});const el=d.querySelector('#rocketClaimRows');if(el&&rows.length)el.innerHTML=rows.slice(0,40).map((r,i)=>`<div class="r343ClaimRow"><span>#${i+1} ${esc(r.name)} · ID ${100000+Number(r.id)}</span><span>🪙 ${fmt(rocketClaimAmount(i+1))}</span></div>`).join('')}catch(e){}};
+loadClaims();const ct=setInterval(()=>{if(!d.isConnected){clearInterval(ct);return}loadClaims()},2500)};
+rocketOverlayTimer=setTimeout(rewardPhase,x.preview?4200:ROCKET_GO_SECONDS*1000+900);
+setTimeout(()=>{d.remove();renderRocketClaimPill()},x.preview?9200:17500)};
+</script>
+</body></html>
