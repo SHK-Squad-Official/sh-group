@@ -3872,7 +3872,17 @@ body.sh-lite .profFriendHands,body.sh-slow .profFriendHands{animation:none}
 .giftBal{overflow:hidden;text-overflow:ellipsis;max-width:32vw}
 .giftRecharge{flex:0 0 auto}
 </style>
-</head><body class="login-mode page-home">
+<style id="sh403css">
+.sh403row{display:flex;gap:8px;margin:8px 6px;padding:0;box-sizing:border-box}
+.sh403card{flex:1 1 0;min-width:0;height:86px;border:0;border-radius:14px;overflow:hidden;position:relative;padding:10px 12px;text-align:left;color:#fff;cursor:pointer;box-shadow:0 8px 20px #0003;font-family:inherit}
+.sh403card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 88% 12%,#fff9 0 8%,transparent 24%),radial-gradient(circle at 12% 95%,#ffffff55 0 12%,transparent 34%)}
+.sh403event{background:linear-gradient(135deg,#7b2ff7,#e91e8c 55%,#ff8a00)}
+.sh403support{background:linear-gradient(135deg,#ff2d78,#ff5722 52%,#ffb300)}
+.sh403card b,.sh403card span{position:relative;z-index:1;display:block;text-shadow:0 2px 6px #0007}
+.sh403card b{font-size:18px;line-height:1.1}.sh403card span{font-size:11px;margin-top:5px;opacity:.95}
+.sh403icon{position:absolute!important;right:9px;bottom:2px;font-size:38px;line-height:1;filter:drop-shadow(0 4px 6px #0006)}
+body.sh-lite .sh403card,body.sh-ulite .sh403card{box-shadow:none}
+</style></head><body class="login-mode page-home">
 <noscript><div style="max-width:560px;margin:40px auto;padding:20px;font-family:system-ui,sans-serif;text-align:center"><h1>SH-Group Voice Chat Rooms</h1><p>Free live voice party chat app — create your own room, voice chat with friends, send gifts, play games and build a family.</p><p>Please turn on JavaScript to run the app. Devoloper By Shakib.</p></div></noscript>
 
 <div id="installBar" role="banner" aria-label="Install SH-Group app"><img class="ibLogo" src="icon-192.png" alt="SH"><div class="ibText"><b>SH-Group App</b><small id="installSub">Install on your phone · Free</small></div><button class="ibBtn" id="installBtn" onclick="installApp()">📲 Install</button><button class="ibClose" onclick="dismissInstallBar()" aria-label="Close">×</button></div>
@@ -3924,7 +3934,7 @@ body.sh-lite .profFriendHands,body.sh-slow .profFriendHands{animation:none}
 <div id="appPages" style="display:none">
 <section id="page-home">
 <div class="searchWrap" id="searchWrap"><div class="searchHead"><button class="searchBack" type="button" onclick="closeSearchPanel()" aria-label="Back">‹</button><div class="searchPill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input id="searchBox" placeholder="Search Room" inputmode="search" autocomplete="off" oninput="searchAll()" onkeydown="if(event.key==='Escape')closeSearchPanel();if(event.key==='Enter'){clearTimeout(searchTimer);runSearch()}"><button id="searchClear" type="button" onclick="clearSearchText()" title="Clear search" aria-label="Clear search">×</button></div><button class="searchGo" type="button" onclick="clearTimeout(searchTimer);runSearch()" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div><div class="searchTabs"><button id="searchTabRoom" class="on" type="button" onclick="setSearchTab('room')">Room</button><button id="searchTabUser" type="button" onclick="setSearchTab('user')">User</button></div><div id="searchResults"></div></div>
-<div id="homeEventBanner" aria-label="Events"></div>
+<div id="homeEventBanner" aria-label="Events"></div><div class="sh403row" aria-label="Home banners"><button type="button" class="sh403card sh403event" onclick="openEvents()"><b>🎉 Events</b><span>Live event & rewards</span><span class="sh403icon">🎁</span></button><button type="button" class="sh403card sh403support" onclick="openRoomSupport(0)"><b>❤️ Room Support</b><span>Weekly reward</span><span class="sh403icon">🏆</span></button></div>
 <div class="shortcuts" id="homeShortcuts">
 <div class="short honor" onclick="openRanking()"><b>Honor</b><div class="shortAvatars" id="honorAvatars"></div></div>
 <div class="short charm" onclick="openRanking()"><b>Charm</b><div class="shortAvatars" id="charmAvatars"></div></div>
@@ -10900,7 +10910,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-seat-simple-manual-no-entering-402';
+const SH_BUILD='2026-12-22-home-two-image-banner-403';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
