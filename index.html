@@ -10846,7 +10846,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-music-page-compact-391';
+const SH_BUILD='2026-12-22-home-minimize-seat-voice-stay-392';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -11022,8 +11022,8 @@ if(document.visibilityState==='hidden'&&me){try{localStorage.setItem('shg_me',JS
 else if(document.visibilityState==='visible'&&!me)checkGoogleSession();
 });
 window.addEventListener('focus',()=>{if(!me)checkGoogleSession()});
-window.addEventListener('pagehide',leaveSeatOnClose);
-window.addEventListener('beforeunload',()=>{leaveSeatOnClose();if(me){try{localStorage.setItem('shg_me',JSON.stringify(me))}catch(e){}}});
+/*Board392: Home/minimize/pagehide-e seat delete hobe na, seat+voice thakbe*/
+window.addEventListener('beforeunload',()=>{if(me){try{localStorage.setItem('shg_me',JSON.stringify(me))}catch(e){}}});
 if(me){if(!db)seedLocal();showApp();loadRooms();ensureOwnRoom();startAdminSync()}
 setInterval(()=>{if(me&&(!room||roomMinimized)&&!document.hidden&&navigator.onLine&&document.body.classList.contains('page-home'))loadRooms()},6000);
 
@@ -15193,6 +15193,83 @@ if(typeof broadcastLevel==='function'&&!broadcastLevel.__sh389){
    .forEach(function(x){signal(x.profile_id,'level',
     {level:on?Math.max(0.2,Number(lvl.toFixed(2))):0,music:musicOn389()?1:0})})};
  broadcastLevel.__sh389=1;}
+}catch(e){}})();
+</script>
+<script id="sh392">
+/* Board392: Home / minimize korleo seat thakbe, voice background-e cholbe,
+   auto seat-down hobe na. Exit/Leave seat/Logout-e ager motoi seat jabe.
+   Mic/WebRTC/signaling-e hat nai — shudhu seat intent + heartbeat +
+   presence + audio resume dhore rakha. */
+(function(){try{
+function guard392(){
+ try{
+  if(typeof room==='undefined'||!room||typeof me==='undefined'||!me)return;
+  if(mySeat){
+   wantSeatNo=Number(mySeat.seat_no);
+   try{seatHeartbeat()}catch(e){}
+   try{if(typeof sendRoomPresence==='function')sendRoomPresence()}catch(e){}
+   if(document.hidden||roomMinimized){
+    try{if(window.SHNative&&SHNative.setVoiceActive)SHNative.setVoiceActive(true)}catch(e){}
+    try{if(typeof ensureAudioCtx==='function'){var c=ensureAudioCtx();if(c&&c.state==='suspended')c.resume().catch(function(){})}}catch(e){}
+    try{if(typeof playAllRemote==='function')playAllRemote()}catch(e){}
+   }
+  }else if(wantSeatNo!==null&&!(typeof seatMoveBusy!=='undefined'&&seatMoveBusy)){
+   try{refreshSeats()}catch(e){}
+  }
+ }catch(e){}
+}
+function beatKeepalive392(){
+ try{
+  if(typeof room==='undefined'||!room||typeof me==='undefined'||!me||!mySeat)return;
+  wantSeatNo=Number(mySeat.seat_no);
+  var token=null;
+  try{var raw=JSON.parse(localStorage.getItem(SUPABASE_AUTH_KEY)||'null');token=(raw&&(raw.access_token||(raw.currentSession&&raw.currentSession.access_token)))||null}catch(e){}
+  if(token&&typeof SUPABASE_URL!=='undefined'){
+   fetch(SUPABASE_URL+'/rest/v1/seats?room_id=eq.'+encodeURIComponent(room.id)+'&profile_id=eq.'+encodeURIComponent(me.id),
+    {method:'PATCH',keepalive:true,headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+token,'Content-Type':'application/json',Prefer:'return=minimal'},
+     body:JSON.stringify({updated_at:new Date().toISOString()})}).catch(function(){});
+  }
+  try{lastSeatBeat=0;seatHeartbeat()}catch(e){}
+  try{if(typeof sendRoomPresence==='function')sendRoomPresence()}catch(e){}
+  try{if(window.SHNative&&SHNative.setVoiceActive)SHNative.setVoiceActive(true)}catch(e){}
+ }catch(e){}
+}
+setInterval(guard392,4000);
+document.addEventListener('visibilitychange',function(){
+ if(document.hidden){beatKeepalive392();guard392()}
+ else if(typeof room!=='undefined'&&room){
+  try{lastSeatBeat=0;seatHeartbeat()}catch(e){}
+  try{refreshSeats()}catch(e){}
+  try{if(typeof pollSignals==='function')pollSignals()}catch(e){}
+  try{if(typeof syncPeers==='function')syncPeers()}catch(e){}
+  try{if(typeof playAllRemote==='function')playAllRemote()}catch(e){}
+ }
+});
+window.addEventListener('pagehide',beatKeepalive392);
+window.addEventListener('online',function(){guard392()});
+/* Keep/Home/Message/Me gele seat intent dhore rakha */
+['keepRoom','showPage','returnRoom'].forEach(function(name){
+ try{
+  var orig=window[name];
+  if(typeof orig!=='function'||orig.__sh392)return;
+  var wrapped=function(){
+   var seatBefore=(typeof mySeat!=='undefined'&&mySeat)?Number(mySeat.seat_no):null;
+   var r=orig.apply(this,arguments);
+   try{
+    if(typeof room!=='undefined'&&room&&seatBefore!==null){
+     wantSeatNo=seatBefore;
+     if(!mySeat){/* seat hariye gele guard reseat korbe */}
+     try{lastSeatBeat=0;seatHeartbeat()}catch(e){}
+     try{if(typeof sendRoomPresence==='function')sendRoomPresence()}catch(e){}
+     try{if(window.SHNative&&SHNative.setVoiceActive)SHNative.setVoiceActive(true)}catch(e){}
+     try{if(typeof playAllRemote==='function')playAllRemote()}catch(e){}
+    }
+   }catch(e){}
+   return r;
+  };
+  wrapped.__sh392=1;window[name]=wrapped;
+ }catch(e){}
+});
 }catch(e){}})();
 </script>
 </body></html>
