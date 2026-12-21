@@ -69,7 +69,7 @@ const SUPABASE_URL = "https://idqcmrqgezxqrownnpmb.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_WT7BscDNvsEcXGAfeokuIQ_yUHsUpTw"; // publishable key, secret na
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let me = {id:null,name:'Owner',coins:0};
-const DEF={events:null,announcement:'',announcements:null,gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},loginConnect:{},turnCfg:{},maintenance:false,maintenanceMsg:'App maintenance cholche, pore try koro.',updateNotice:'',coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},adminFrames:{},adminFramesAt:0,bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:30,rocketBanner:true,adminLog:[],adminSync:'local',apiKey:'',configVersion:1,rechargeRequests:[]};
+const DEF={events:null,announcement:'',announcements:null,gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},loginConnect:{},turnCfg:{},maintenance:false,maintenanceMsg:'App maintenance cholche, pore try koro.',updateNotice:'',coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},adminFrames:{},adminFramesAt:0,frameGrants:{},frameGrantsAt:0,bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:30,rocketBanner:true,adminLog:[],adminSync:'local',apiKey:'',configVersion:1,rechargeRequests:[]};
 let extra = Object.assign({}, DEF, JSON.parse(localStorage.getItem('shg_admin_extra')||'{}'));
 function saveExtra(){try{localStorage.setItem('shg_admin_extra',JSON.stringify(extra))}catch(e){}}
 function saveMe(){}
@@ -241,7 +241,7 @@ async function saveOwnerPayment(){const at=Date.now(),bkash=normPayNum(document.
  extra.paySettings={cardOn:document.getElementById('psCardOn').checked,gateway:document.getElementById('psGateway').value.trim(),storeId:document.getElementById('psStoreId').value.trim(),bkashAppKey:document.getElementById('psBkashKey').value.trim(),bkashUsername:document.getElementById('psBkashUser').value.trim(),nagadMerchantId:document.getElementById('psNagadMid').value.trim(),bkash,bkashName,nagad,nagadName,payAt:at};
  logAdmin('Payment settings update');const ok=await bumpConfig();
  toast(ok?'✅ Payment settings publish hoyeche, sob user Wallet-e number dekhbe':'⚠️ Supabase-e save hoy ni — net check kore abar Save chap dao');ownerPayment()}
-function adminTiles(){return [['🪙','Coins / Users','ownerCoins()','#ff9800,#d81b60'],['🏠','Rooms','ownerRooms()','#00c896,#0077b6'],['💗','Recharge','ownerRecharge()','#e2136e,#f6921e'],['📦','Packages','ownerPackages()','#7b2ff7,#f107a3'],['👑','SVIP','ownerSVIP()','#ffb300,#d84315'],['🖼️','Admin Frame','ownerCoins()','#d32f2f,#1565c0'],['🎮','Games Editor','ownerGames()','#2979ff,#7b2ff7'],['🚩','Events','ownerEvents()','#ff2e7e,#7b2ff7'],['📢','Announcement / Notification','ownerAnnounce()','#00bfa5,#00695c'],['🎁','Event Gifts','ownerEventGifts()','#ff7043,#c62828'],['👛','Coin Sellers','ownerSellers()','#26a69a,#1565c0'],['🚀','Rocket','ownerRocket()','#64d8ff,#311b92'],['💳','Payment Settings','ownerPayment()','#e2136e,#f6921e'],['🔐','Login Connect','ownerLogin()','#5e35b1,#00838f'],['🛠️','Maintenance','ownerApp()','#fb8c00,#6d4c00'],['🔑','API Key','ownerApi()','#00897b,#1a237e'],['🧾','Admin Log','ownerLog()','#546e7a,#263238'],['🔄','Sync Now','syncAdminNow()','#00c853,#00695c']]}
+function adminTiles(){return [['🪙','Coins / Users','ownerCoins()','#ff9800,#d81b60'],['🏠','Rooms','ownerRooms()','#00c896,#0077b6'],['💗','Recharge','ownerRecharge()','#e2136e,#f6921e'],['📦','Packages','ownerPackages()','#7b2ff7,#f107a3'],['👑','SVIP','ownerSVIP()','#ffb300,#d84315'],['🖼️','Frames','ownerCoins()','#d32f2f,#1565c0'],['🎮','Games Editor','ownerGames()','#2979ff,#7b2ff7'],['🚩','Events','ownerEvents()','#ff2e7e,#7b2ff7'],['📢','Announcement / Notification','ownerAnnounce()','#00bfa5,#00695c'],['🎁','Event Gifts','ownerEventGifts()','#ff7043,#c62828'],['👛','Coin Sellers','ownerSellers()','#26a69a,#1565c0'],['🚀','Rocket','ownerRocket()','#64d8ff,#311b92'],['💳','Payment Settings','ownerPayment()','#e2136e,#f6921e'],['🔐','Login Connect','ownerLogin()','#5e35b1,#00838f'],['🛠️','Maintenance','ownerApp()','#fb8c00,#6d4c00'],['🔑','API Key','ownerApi()','#00897b,#1a237e'],['🧾','Admin Log','ownerLog()','#546e7a,#263238'],['🔄','Sync Now','syncAdminNow()','#00c853,#00695c']]}
 async function ownerHome(){let users='—',rooms=allRooms.length||'—';
  if(db){try{const u=await db.from('profiles').select('id',{count:'exact',head:true});if(u.count!=null)users=u.count;
   const r=await db.from('rooms').select('id',{count:'exact',head:true});if(r.count!=null)rooms=r.count}catch(e){}}
@@ -260,7 +260,7 @@ async function changePin(){const p=document.getElementById('newPin').value.trim(
  if(!validNewPin(p,p2))return;
  await storePin(p);toast('PIN bodle geche. Mone rekho, chat e likho na.');ownerHome()}
 function bumpConfig(){extra.configVersion=Math.max(Number(extra.configVersion||1)+1,Date.now());extra.configAt=Date.now();saveExtra();return publishAdminConfig()}
-const ADMIN_KEYS=['events','announcement','announcements','gameCfg','eventGifts','sellers','sellersAt','sellerContact','payNumbers','paySettings','loginConnect','turnCfg','maintenance','maintenanceMsg','updateNotice','coinRate','coinPackages','svipPrices','svipGrants','adminFrames','bannedUsers','rocketTiers','rocketReceivers','rocketBanner','adminLog'];
+const ADMIN_KEYS=['events','announcement','announcements','gameCfg','eventGifts','sellers','sellersAt','sellerContact','payNumbers','paySettings','loginConnect','turnCfg','maintenance','maintenanceMsg','updateNotice','coinRate','coinPackages','svipPrices','svipGrants','adminFrames','frameGrants','bannedUsers','rocketTiers','rocketReceivers','rocketBanner','adminLog'];
 function logAdmin(action){extra.adminLog=extra.adminLog||[];extra.adminLog.unshift({at:Date.now(),action});extra.adminLog=extra.adminLog.slice(0,60)}
 function adminPayload(){const cfg={v:extra.configVersion,at:Date.now()};ADMIN_KEYS.forEach(k=>cfg[k]=extra[k]);return cfg}
 let adminSyncTimer=null,adminPublishPromise=null;
@@ -324,7 +324,7 @@ function mergeSellersInto(cfg){if(!cfg)return false;let changed=false;
 function applyAdminConfig(cfg){if(!cfg)return false;const cv=Number(cfg.v||0),cat=Number(cfg.at||0);
  const isNewer=cv>Number(extra.configVersion||1)||cat>Number(extra.configAt||0);
  const payChanged=mergePayInto(cfg),sellerChanged=mergeSellersInto(cfg);
- let frameChanged=false;if(cfg.adminFrames!==undefined&&cat>=Number(extra.adminFramesAt||0)&&JSON.stringify(cfg.adminFrames||{})!==JSON.stringify(extra.adminFrames||{})){extra.adminFrames=cfg.adminFrames||{};extra.adminFramesAt=cat;frameChanged=true}
+ let frameChanged=false;if(cfg.frameGrants!==undefined&&cat>=Number(extra.frameGrantsAt||0)&&JSON.stringify(cfg.frameGrants||{})!==JSON.stringify(extra.frameGrants||{})){extra.frameGrants=cfg.frameGrants||{};extra.frameGrantsAt=cat;frameChanged=true}if(cfg.adminFrames!==undefined&&cat>=Number(extra.adminFramesAt||0)&&JSON.stringify(cfg.adminFrames||{})!==JSON.stringify(extra.adminFrames||{})){extra.adminFrames=cfg.adminFrames||{};extra.adminFramesAt=cat;frameChanged=true}
  if(!isNewer){if(payChanged||sellerChanged||frameChanged)saveExtra();return payChanged||sellerChanged||frameChanged}
  ADMIN_KEYS.forEach(k=>{if(k==='payNumbers'||k==='paySettings'||k==='sellers'||k==='sellersAt'||k==='sellerContact')return;if(cfg[k]!==undefined)extra[k]=cfg[k]});
  extra.configVersion=Math.max(Number(extra.configVersion||1),cv);if(cat)extra.configAt=Math.max(Number(extra.configAt||0),cat);extra.adminSync='Supabase live';
@@ -377,7 +377,7 @@ function renderOwnerCoins(){const q=(document.getElementById('admSearch')?.value
  const sel=adminUsers.find(u=>String(u.id)===String(adminSelUser));
  openModal(adminHead('users')+`<h3>🪙 Coins / Users — Unlimited</h3>
  <input id="admSearch" placeholder="🔎 Nam / ID / Gmail khujo" value="${esc(q)}" oninput="renderOwnerCoins()">
- <div style="max-height:34vh;overflow:auto">${list.map(u=>`<div class="adminUser ${String(u.id)===String(adminSelUser)?'sel':''}" onclick="adminSelUser=${u.id};renderOwnerCoins()">${avatarHtml(u.name,'',44)}<div class="grow"><b>${esc(u.name)}</b> ${(extra.bannedUsers||[]).map(String).includes(String(u.id))?'🚫':''} ${extra.svipGrants&&extra.svipGrants[u.id]?'👑SVIP'+extra.svipGrants[u.id]:''} ${extra.adminFrames&&extra.adminFrames[u.id]?'🖼️Admin Frame':''}<div class="muted">ID ${100000+Number(u.id)} · ${esc(u.email||u.mobile||'')}</div></div><b>🪙 ${fmt(u.coins)}</b></div>`).join('')||'<p class="muted">User paoa jay ni.</p>'}</div>
+ <div style="max-height:34vh;overflow:auto">${list.map(u=>`<div class="adminUser ${String(u.id)===String(adminSelUser)?'sel':''}" onclick="adminSelUser=${u.id};renderOwnerCoins()">${avatarHtml(u.name,'',44)}<div class="grow"><b>${esc(u.name)}</b> ${(extra.bannedUsers||[]).map(String).includes(String(u.id))?'🚫':''} ${extra.svipGrants&&extra.svipGrants[u.id]?'👑SVIP'+extra.svipGrants[u.id]:''} ${['party','good','admin','seller'].filter(t=>frameGrantOf(u.id,t)).map(t=>'🖼️'+FRAME_LABEL[t]).join(' ')}<div class="muted">ID ${100000+Number(u.id)} · ${esc(u.email||u.mobile||'')}</div></div><b>🪙 ${fmt(u.coins)}</b></div>`).join('')||'<p class="muted">User paoa jay ni.</p>'}</div>
  <div class="adminCard"><h4>${sel?'Select: '+esc(sel.name)+' · ID '+(100000+Number(sel.id)):'User select koro'}</h4>
  <input id="admUid" placeholder="Ba direct User ID dao (jemon 100001)" inputmode="numeric">
  <input id="admAmt" placeholder="Coin amount (jemon 1000000)" inputmode="numeric">
@@ -387,9 +387,9 @@ function renderOwnerCoins(){const q=(document.getElementById('admSearch')?.value
  <div class="adminCard"><h4>🎁 Gift / Theme / Frame / Vehicle Dao</h4>
  <select id="admGift">${GRANT_ITEMS.map((g,i)=>`<option value="${i}">${g[1]} ${g[2]} (${g[0]})</option>`).join('')}</select>
  <button class="purple" onclick="adminGrantItem()">🎁 Gift Pathao — User er app-e upore notification jabe</button></div>
- <div class="adminCard"><h4>👑 Premium SH Admin Frame (gold-red-blue)</h4>
- <p class="muted" style="margin:4px 0">Shudhu jake diba tar seat + profile-e premium frame dekhabe. ${sel?(extra.adminFrames&&extra.adminFrames[sel.id]?'✅ '+esc(sel.name)+' ekhon frame peye ache.':'❌ '+esc(sel.name)+' ekhon frame pay ni.'):'Age user select koro ba User ID dao.'}</p>
- <div class="row"><button class="gold" onclick="adminFrameToggle(true)">👑 Frame Dao</button><button class="danger" onclick="adminFrameToggle(false)">Frame Soriye Dao</button></div></div>
+ <div class="adminCard"><h4>🖼️ Premium Frames — Party Host / Good Host / Admin / Seller</h4>
+ <p class="muted" style="margin:4px 0">Admin jake je frame dibe, shudhu sei Store &gt; Frame-e Use/Unuse pabe. Seat/profile-e chosen frame dekhabe. ${sel?'':'Age user select koro ba User ID dao.'}</p>
+ ${[['party','🎉 Party Host'],['good','💚 Good Host'],['admin','👑 SH Admin'],['seller','🛍️ Seller']].map(x=>`<div class="row" style="align-items:center;margin:6px 0"><b style="flex:1">${x[1]} Frame</b><span>${sel?(frameGrantOf(sel.id,x[0])?'✅ Peye ache':'❌ Pay ni'):''}</span><button class="gold" style="width:auto;padding:8px 12px" onclick="adminFrameToggle(true,'${x[0]}')">Dao</button><button class="danger" style="width:auto;padding:8px 12px" onclick="adminFrameToggle(false,'${x[0]}')">Soriye Dao</button></div>`).join('')}</div>
  <div class="row"><button class="purple" onclick="ownerSVIP()">👑 SVIP Grant</button><button class="danger" onclick="adminBanToggle()">${sel&&(extra.bannedUsers||[]).map(String).includes(String(sel.id))?'✅ Unban':'🚫 Ban'} User</button></div></div>
  <button class="alt" onclick="ownerHome()">← Admin</button>`);
  const si=document.getElementById('admSearch');if(si&&q){si.focus();si.setSelectionRange(si.value.length,si.value.length)}}
@@ -405,22 +405,24 @@ async function adminCoinChange(mode){const uid=adminUserId(document.getElementBy
  await sendGrant(uid,'coin',{amount:amt,mode,balance:next});
  logAdmin((mode==='add'?'Coin deya':mode==='remove'?'Coin kata':'Coin set')+': '+user.name+' ID '+(100000+uid)+' → '+fmt(next));
  bumpConfig();toast('🪙 '+user.name+' ekhon '+fmt(next)+' coins');renderOwnerCoins()}
-async function adminFrameToggle(on){const uid=adminUserId(document.getElementById('admUid')?.value)||Number(adminSelUser);
+const FRAME_LABEL={party:'Party Host',good:'Good Host',admin:'SH Admin',seller:'Seller'};function frameGrantOf(uid,t){const g=(extra.frameGrants&&extra.frameGrants[String(uid)])||{};return !!g[t]||(t==='admin'&&!!(extra.adminFrames&&extra.adminFrames[String(uid)]))}
+async function adminFrameToggle(on,type){type=FRAME_LABEL[type]?type:'admin';const _fl=FRAME_LABEL[type];const uid=adminUserId(document.getElementById('admUid')?.value)||Number(adminSelUser);
  if(!uid)return toast('Age user select koro ba User ID dao');
  let user=adminUsers.find(u=>String(u.id)===String(uid));
  if(!user&&db){const q=await db.from('profiles').select('id,name,coins').eq('id',uid).maybeSingle();user=q.data}
  if(!user)return toast('Ei ID-r user paoa jay ni');
  try{await pollAdminConfig()}catch(e){}
- extra.adminFrames=extra.adminFrames||{};
- const has=!!extra.adminFrames[String(uid)];
- if(on&&has)return toast('👑 '+user.name+' age thekei Admin Frame peye ache');
- if(!on&&!has)return toast(user.name+'-er Admin Frame nai');
- if(on)extra.adminFrames[String(uid)]=1;else delete extra.adminFrames[String(uid)];
- extra.adminFramesAt=Date.now();adminSelUser=uid;
- logAdmin((on?'Admin Frame deya':'Admin Frame sorano')+': '+user.name+' ID '+(100000+uid));
+ extra.frameGrants=extra.frameGrants||{};extra.frameGrants[String(uid)]=extra.frameGrants[String(uid)]||{};extra.adminFrames=extra.adminFrames||{};
+ const has=frameGrantOf(uid,type);
+ if(on&&has)return toast('🖼️ '+user.name+' age thekei '+_fl+' Frame peye ache');
+ if(!on&&!has)return toast(user.name+'-er '+_fl+' Frame nai');
+ if(on)extra.frameGrants[String(uid)][type]=1;else delete extra.frameGrants[String(uid)][type];
+ if(type==='admin'){if(on)extra.adminFrames[String(uid)]=1;else delete extra.adminFrames[String(uid)]}
+ extra.frameGrantsAt=Date.now();extra.adminFramesAt=extra.frameGrantsAt;adminSelUser=uid;
+ logAdmin((on?_fl+' Frame deya':_fl+' Frame sorano')+': '+user.name+' ID '+(100000+uid));
  await bumpConfig();
- await sendGrant(uid,'adminframe',{on:!!on});
- toast(on?('👑 '+user.name+' premium SH Admin Frame peye geche — seat/profile-e dekhabe'):'Admin Frame soriye deya hoyeche: '+user.name);
+ await sendGrant(uid,'framegrant',{on:!!on,frame:type});
+ toast(on?('🖼️ '+user.name+' '+_fl+' Frame peye geche — Store > Frame-e Use pabe'):_fl+' Frame soriye deya hoyeche: '+user.name);
  renderOwnerCoins()}
 function adminBanToggle(){const uid=Number(adminSelUser);if(!uid)return toast('Age user select koro');
  extra.bannedUsers=(extra.bannedUsers||[]).map(Number);
