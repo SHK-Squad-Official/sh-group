@@ -9723,7 +9723,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
 evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-21-room-welcome-chat-bounds';
+const SH_BUILD='2026-12-21-svip-name-water-wave';
 /* Permanent quota safeguard: throttled self-cleanup (once/day/phone, background, silent).
    Deletes only transient rows; profiles/rooms/coins/family/follow/invite/admin config never touched. */
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
@@ -10429,5 +10429,17 @@ return _origAnim(it,preview)};
 #roomView .announcebox.expanded{max-height:min(170px,36dvh)!important}
 #roomView #chat{min-height:0!important}
 }
+
+/* Board278 SVIP4+ water-wave name */
+@keyframes svipWaterWave{0%{background-position:250% 18%}25%{background-position:187% 72%}50%{background-position:125% 22%}75%{background-position:62% 78%}100%{background-position:0% 18%}}
+.svipname.svipredbluerun,html.sh-smooth .svipname.svipredbluerun{background-image:linear-gradient(100deg,#ff1744 0%,#ff5c8a 10%,#ffffff 18%,#69f0ff 27%,#2979ff 38%,#7c4dff 48%,#ff40a0 58%,#ffffff 67%,#40c4ff 76%,#2979ff 86%,#ff5c8a 94%,#ff1744 100%)!important;background-size:250% 190%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;font-weight:1000!important;animation:svipWaterWave 2.8s ease-in-out infinite!important;filter:brightness(1.38) saturate(1.55) drop-shadow(0 1px 1px rgba(0,0,0,.95)) drop-shadow(0 0 2px rgba(0,0,0,.85)) drop-shadow(0 0 7px rgba(64,196,255,.75)) drop-shadow(0 0 7px rgba(255,23,68,.55))!important}
+.svipname.svipredbluerun.svipname4{animation-duration:3.4s!important}.svipname.svipredbluerun.svipname5{animation-duration:3.1s!important}.svipname.svipredbluerun.svipname6{animation-duration:2.8s!important}.svipname.svipredbluerun.svipname7{animation-duration:2.5s!important}.svipname.svipredbluerun.svipname8{animation-duration:2.2s!important}.svipname.svipredbluerun.svipname9{animation-duration:1.9s!important}
+.seat small{width:max-content!important;max-width:116px!important;margin-left:auto!important;margin-right:auto!important;overflow:hidden!important}
+.seat small .svipname{max-width:104px!important;font-size:12.5px!important}
+.seat small .nameScroll{max-width:102px!important}
+.nameScroll>i{animation:nameScrollRun var(--ndur,9s) linear infinite!important;transform:none}
+html.sh-lite .svipname.svipredbluerun,html.sh-slow .svipname.svipredbluerun,html.sh-ulite .svipname.svipredbluerun,html.sh-lite .nameScroll>i,html.sh-slow .nameScroll>i,html.sh-ulite .nameScroll>i{animation:none!important}
+@media(prefers-reduced-motion:reduce){.svipname.svipredbluerun,.nameScroll>i{animation:none!important}}
+@media(max-width:380px){.seat small{max-width:104px!important}.seat small .svipname{max-width:94px!important;font-size:12px!important}.seat small .nameScroll{max-width:92px!important}}
 </style>
 </body></html>
