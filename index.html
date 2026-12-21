@@ -10189,7 +10189,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-profile-friendship-me-label-316';
+const SH_BUILD='2026-12-21-wallet-compact-317';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -11172,4 +11172,24 @@ body.page-home main{padding:4px 10px calc(62px + env(safe-area-inset-bottom))!im
 .bottomnav button{overflow:visible!important}
 .bottomnav .navLabel{overflow:visible!important;white-space:nowrap!important}
 body{padding-bottom:66px!important}
+/*317 wallet compact*/
+.sheet:has(.walletPage){padding:7px 10px}
+.walletPage{font-size:12.5px;padding-bottom:58px}
+.walletHead{padding:2px 0 0}.walletHead b{font-size:14.5px}.walletHead button{font-size:13px;padding:3px 5px}.walletHead .rec{font-size:12px}
+.walletTabs{margin:1px 0 7px}.walletTabs button{padding:5px;font-size:12.5px}
+.coinCard{min-height:0!important;padding:8px 11px!important;border-radius:12px}
+.coinCard small{font-size:11px}.coinCard h2{margin:2px 0 1px;font-size:clamp(19px,5.6vw,24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100% - 62px)}
+.coinCard .hist{right:8px;top:7px;padding:2px 8px;font-size:11px}
+.coinCard .bigcoin{right:8px;bottom:-18px;width:58px;height:58px;font-size:30px;box-shadow:inset 0 0 0 4px #ffe08288,0 5px 12px #0003}
+.walletPromo{margin:6px 0;padding:6px!important;font-size:12.5px;border-radius:9px}.walletPromo span{font-size:10.5px}
+.rechHead{margin:6px 0 4px}.rechHead b{font-size:12.5px}.rechHead span{font-size:11px}
+.rechChips{gap:5px;padding:6px 1px 2px}.rechChips button{padding:6px 9px;font-size:11.5px;border-radius:8px}
+.walletPage h4{margin:8px 0 4px;font-size:12.5px}
+.sellerCard{gap:7px;padding:6px 7px!important;margin:5px 0;border-radius:11px}
+.sellerCard .avatar{width:38px!important;height:38px!important;font-size:16px}
+.sellerCard .online{font-size:8px;padding:0 5px;bottom:-4px}
+.sellerCard .sname{font-size:12.5px}.sellerCard .sid{font-size:10px;padding:0 5px;margin:2px 0}.sellerCard .smeta{font-size:10.5px;line-height:1.25}
+.sellerCard .sbtns{gap:4px;flex-basis:68px}.sellerCard .sbtns button{padding:5px 3px;font-size:11px}
+.rechargeNow{margin:9px 0 2px;padding:10px;font-size:14px;bottom:6px}
+.walletSmall{gap:6px;margin-top:6px}.walletSmall button{padding:6px;font-size:11.5px}
 </style></body></html>
