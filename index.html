@@ -11107,7 +11107,7 @@ const ua=navigator.userAgent||'',isIOS=/iPhone|iPad|iPod/.test(ua),isAndroid=/An
 if(isAndroid){
 toast('⬇️ App downloading — when it finishes, tap the file to Install. If asked, Allow "Install unknown apps".');
 try{
-const _parts=['SH-Group-Client.apk.b64.1','SH-Group-Client.apk.b64.2'];let t='';for(const _p of _parts){const r=await fetch(new URL(_p,location.href).href,{cache:'no-store'});if(!r.ok)throw new Error('apk');t+=(await r.text()).replace(/\s+/g,'');}
+const _parts=['SH-Group-Client.apk.b64.1','SH-Group-Client.apk.b64.2','SH-Group-Client.apk.b64.3','SH-Group-Client.apk.b64.4'];let t='';for(const _p of _parts){const r=await fetch(new URL(_p,location.href).href,{cache:'no-store'});if(!r.ok)throw new Error('apk');t+=(await r.text()).replace(/\s+/g,'');}
 const bin=atob(t);const bytes=new Uint8Array(bin.length);
 for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
 const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
