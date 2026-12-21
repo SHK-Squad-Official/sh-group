@@ -9297,7 +9297,7 @@ let micLevelPct=0,micStartPromise=null,micTestRestoreMuted=null,micTestTimer=nul
 function newVoiceSession(){voiceSession=Math.random().toString(36).slice(2)+Date.now().toString(36)}
 function ensureAudioCtx(){try{if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
 if(audioCtx.state==='suspended')audioCtx.resume()}catch(e){}return audioCtx}
-function playAllRemote(){try{if(window.SHNative&&SHNative.setLoudspeaker)SHNative.setLoudspeaker(true)}catch(e){}
+function playAllRemote(){try{if(window.SHNative&&SHNative.setLoudspeaker)SHNative.setLoudspeaker(true);if(SHNative.setVoiceActive)SHNative.setVoiceActive(true)}catch(e){}
 document.querySelectorAll('#audios audio').forEach(a=>{a.muted=!speakerOn;a.volume=1;a.autoplay=true;a.playsInline=true;
 if(speakerOn)a.play().catch(()=>setVoiceNote())})}
 ['pointerdown','touchstart','click','keydown'].forEach(ev=>document.addEventListener(ev,()=>{ensureAudioCtx();playAllRemote()},{passive:true}));
@@ -9309,7 +9309,7 @@ if(r.type==='candidate-pair'&&(r.selected||r.nominated)&&r.state==='succeeded'){
 path=((lc&&lc.candidateType)||'')+((rc&&rc.candidateType)?'→'+rc.candidateType:'')}});
 peerBytes[pid]=bytes;const mt=peerMeta[pid];if(mt&&bytes>(mt.lastBytes||0)){mt.lastBytes=bytes;mt.lastBytesAt=Date.now();if(bytes>0)voiceStatus[pid]='awaz connected ✅'}if(path)peerPath[pid]=path}catch(e){}}setVoiceNote()}
 setInterval(()=>{if(room&&Object.keys(peers).length)refreshPeerStats()},2000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){ensureAudioCtx();playAllRemote();if(room){lastSeatBeat=0;seatHeartbeat();refreshSeats();pollSignals();syncPeers()}}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(room){try{ensureAudioCtx()}catch(e){} try{playAllRemote()}catch(e){}}}else{ensureAudioCtx();playAllRemote();if(room){lastSeatBeat=0;seatHeartbeat();refreshSeats();pollSignals();syncPeers()}}});
 function updateVoiceButtons(){const m=document.getElementById('muteBtn');
 if(m)m.textContent=!mySeat?'🎙️ Tap a seat to talk':muted?'🔇 Mic Off (Mute)':'🎙️ Mic On';
 const m2=document.getElementById('muteBtn2');if(m2){m2.textContent=muted?'🔇':'🎙️';m2.classList.toggle('muted',muted)}
@@ -9443,7 +9443,7 @@ if(p.name&&!profiles[pid])profiles[pid]={id:pid,name:String(p.name).slice(0,40)}
 if(wasNew)refreshSeats();
 updateRoomPeopleMeta();
 }
-function stopVoice(){stopRelay();Object.keys(peers).forEach(closePeer);voiceStatus={};peerMeta={};pendingIce={};peerBytes={},peerCand={};peerPath={};
+function stopVoice(){try{if(window.SHNative&&SHNative.setVoiceActive)SHNative.setVoiceActive(false)}catch(e){} stopRelay();Object.keys(peers).forEach(closePeer);voiceStatus={};peerMeta={};pendingIce={};peerBytes={},peerCand={};peerPath={};
 levelTimers.forEach(clearInterval);levelTimers=[];speakingLevels={};if(typeof watchedLevels!=='undefined')watchedLevels.clear();document.querySelectorAll('.seat.speaking').forEach(e=>e.classList.remove('speaking'));
 if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null}micLevelPct=0;
 if(micTestTimer){clearTimeout(micTestTimer);micTestTimer=null}micTestRestoreMuted=null;stopMicTest();const box=document.getElementById('audios');if(box)box.innerHTML='';
@@ -9723,7 +9723,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
 evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-21-svip-name-water-wave';
+const SH_BUILD='2026-12-21-background-voice-keepalive';
 /* Permanent quota safeguard: throttled self-cleanup (once/day/phone, background, silent).
    Deletes only transient rows; profiles/rooms/coins/family/follow/invite/admin config never touched. */
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
