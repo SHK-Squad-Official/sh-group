@@ -9987,7 +9987,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
 evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-21-profile-screenshot-306';
+const SH_BUILD='2026-12-21-room-chat-bounded-307';
 /* Permanent quota safeguard: throttled self-cleanup (once/day/phone, background, silent).
    Deletes only transient rows; profiles/rooms/coins/family/follow/invite/admin config never touched. */
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
@@ -10820,4 +10820,19 @@ html.sh-lite #roomView #chat .chatText,html.sh-ulite #roomView #chat .chatText{b
 #roomView #chat .msg{margin:5px 0!important}
 }
 </style><script>(function(){function init(){var chat=document.getElementById('chat');if(!chat||chat._chat304)return;chat._chat304=1;var main=chat.closest('main')||chat.parentElement;var nearBottom=true;chat.addEventListener('scroll',function(){nearBottom=chat.scrollHeight-chat.scrollTop-chat.clientHeight<180},{passive:true});function upd(){var n=chat.querySelectorAll('.msg:not(.sys)').length;if(main)main.classList.toggle('chat304',n>=1);if(nearBottom){requestAnimationFrame(function(){chat.scrollTop=chat.scrollHeight;setTimeout(function(){chat.scrollTop=chat.scrollHeight},480)})}}new MutationObserver(upd).observe(chat,{childList:true});upd()}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script>
-</body></html>
+<style id="roomChat307">/* Board307 chat bounded below seats, compact horizontal meta */
+#roomView main{display:flex!important;flex-direction:column!important;overflow:hidden!important}
+#roomView .seats,#roomView #seats{flex:0 0 auto!important;position:relative!important;z-index:3!important}
+#roomView .welcomebox,#roomView .announceWrap{flex:0 0 auto!important;position:relative!important;z-index:2!important}
+#roomView #chat{flex:1 1 auto!important;min-height:0!important;max-height:none!important;position:relative!important;z-index:1!important;overflow-y:auto!important;overflow-x:hidden!important;margin-top:2px!important}
+#roomView #chat .msg{word-break:normal!important;overflow-wrap:normal!important;max-width:100%!important;box-sizing:border-box!important}
+#roomView .chatHead300{width:100%!important;box-sizing:border-box!important}
+#roomView .chatWho300{min-width:0!important;flex:1 1 auto!important}
+#roomView .chatNameRow300{flex-wrap:nowrap!important;white-space:nowrap!important}
+#roomView .chatMeta300{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:5px!important;white-space:nowrap!important;overflow:hidden!important}
+#roomView .chatMeta300 .chatLv{flex:0 0 auto!important;white-space:nowrap!important;word-break:normal!important;font-size:10px!important;padding:1px 7px!important;line-height:1.5!important}
+#roomView .chatMedals300{flex:0 1 auto!important;flex-wrap:nowrap!important;overflow:hidden!important;white-space:nowrap!important}
+#roomView .chatMedals300 i{flex:0 0 16px!important;width:16px!important;height:16px!important;font-size:10px!important}
+#roomView .chatMeta300 .chatId{flex:0 0 auto!important;white-space:nowrap!important;word-break:normal!important;font-size:10.5px!important;padding:1px 7px!important;margin-left:0!important}
+#roomView #chat .chatText{overflow-wrap:anywhere!important;word-break:break-word!important}
+</style></body></html>
