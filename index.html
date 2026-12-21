@@ -10514,7 +10514,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-room-toolbar-water-fix-357';
+const SH_BUILD='2026-12-21-selected-frame-only-rocket-center-359';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -12957,4 +12957,144 @@ html.sh-lite #bottomNav,html.sh-slow #bottomNav,html.sh-ulite #bottomNav,html.sh
 #roomView>#commentBarBottom{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:61!important}
 #roomView #rocketBox{z-index:59!important}
 </style>
+
+<style id="sh358style">
+/* Board358: frame shudhu user Store-e Use korle; seat profile sheet-er
+   decorative wings-o chosen frame chara dekhabe na. */
+.spWings{display:none!important}
+.seatProfSheet.admSheet .spWings{display:block!important}
+</style>
+<style id="sh359style">
+/* Board359: launch rocket sob level-e screen-er thik majhkhane center,
+   pashe na. Countdown rocket-er upore, TOP1 profile sobar upore. */
+.rocketOverlay .r343Ship{left:50%!important;right:auto!important;top:59%!important;bottom:auto!important;margin:0!important;transform:translate(-50%,-50%)!important;transform-origin:50% 50%!important;animation:sh359Hover 1.8s ease-in-out infinite!important}
+.rocketOverlay .r343Ship.fly{animation:sh359Fly 1.15s cubic-bezier(.3,.7,.4,1) forwards!important}
+.rocketOverlay .r343Ship img,.rocketOverlay .rocketShipWrap img{display:block!important;margin:0 auto!important;object-position:50% 50%!important;transform-origin:50% 50%!important}
+.rocketOverlay .rocketShipWrap,.rocketOverlay.hasTop1 .rocketShipWrap{left:50%!important;right:auto!important;top:59%!important;margin:0!important;transform:translate(-50%,-50%)!important;transform-origin:50% 50%!important}
+@keyframes sh359Hover{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,calc(-50% - 10px))}}
+@keyframes sh359Fly{to{transform:translate(-50%,-165vh) scale(.72)}}
+@media(max-height:700px){.rocketOverlay .r343Ship,.rocketOverlay .rocketShipWrap,.rocketOverlay.hasTop1 .rocketShipWrap{top:61%!important}}
+</style>
+<script id="sh358">
+/* Board358: NO automatic frame for anyone.
+   Karon: seatFrameKind Host/SVIP/room-Admin hole nije nije frame dito,
+   chosenFrameType admin grant thakle default admin frame dito, grant/
+   bundle/buy/rocket-claim frame auto Use kore dito.
+   Ekhon: default none; shudhu Store-e Use kora chosen/granted frame.
+   Ager auto selection sobar jonno ekbar clear (per user), tarpor user
+   nije Use korlei dekhabe. Voice untouched. */
+(function(){
+try{
+const CUTOFF=1797865125000; /* 2026-12-21 20:58:45 Asia/Dhaka */
+function migrated(){try{return !!(me&&extra.frameChoiceV358ByUser&&extra.frameChoiceV358ByUser[String(me.id)])}catch(e){return false}}
+function clearFrames(){
+ extra.using=extra.using||{};
+ Object.keys(extra.using).forEach(k=>{try{if(storeItem(k)&&storeItem(k).cat==='Frame')extra.using[k]=false}catch(e){}});
+ extra.frameUsing='';extra.frameUsingAt=Date.now();
+}
+function markMigrated(){
+ if(!me)return;
+ extra.frameChoiceV358ByUser=extra.frameChoiceV358ByUser||{};
+ extra.frameChoiceV358ByUser[String(me.id)]=1;
+}
+function migrateOnce(){
+ try{
+  if(!me||migrated())return false;
+  clearFrames();markMigrated();saveExtra();
+  if(typeof publishMyProfile==='function')publishMyProfile(true);
+  if(typeof renderMe==='function')renderMe();
+  if(room){try{lastSeatSig=''}catch(e){}renderSeats()}
+  return true;
+ }catch(e){return false}
+}
+/* Only an explicit Store Use choice counts. Granted alone = no frame.
+   Other users: snapshot choice shudhu Board358-er porer holei (ager
+   auto frame snapshot ignore), special frame-e grant-o lagbe. */
+chosenFrameType=function(pid){
+ try{
+  if(me&&String(pid)===String(me.id)){
+   if(!migrated())return '';
+   const t=extra.frameUsing||'';
+   if(t&&FRAME_TYPES[t]&&hasFrameGrant(pid,t))return t;
+   const n=Object.keys(extra.using||{}).find(k=>extra.using[k]&&storeItem(k)&&storeItem(k).cat==='Frame'&&!specialFrameType(k));
+   return n?'store:'+n:'';
+  }
+  const sn=(typeof profileSnaps!=='undefined'&&profileSnaps)?profileSnaps[pid]:null;
+  if(!sn||Number(sn.frameUsingAt||0)<CUTOFF)return '';
+  const v=String(sn.frameUsing||'');
+  if(!v)return '';
+  if(v.indexOf('store:')===0)return v;
+  return FRAME_TYPES[v]&&hasFrameGrant(pid,v)?v:'';
+ }catch(e){return ''}
+};
+chosenFrame=function(pid){
+ const t=chosenFrameType(pid);if(!t)return null;
+ if(t.indexOf('store:')===0)return{kind:'store',label:t.slice(6).replace(/ Frame$/,'')};
+ return FRAME_TYPES[t]?{kind:t,label:FRAME_TYPES[t].label}:null;
+};
+/* Seat frame: chosen only. Host/SVIP/room-Admin auto frame bondho. */
+seatFrameKind=function(pid,i){try{return chosenFrame(pid)}catch(e){return null}};
+/* Store Use = user-er nijer choice. Prothom Use-er age ager auto clear. */
+const _358Use=useItem;
+useItem=function(n,force){
+ try{const it=storeItem(n);if(it&&it.cat==='Frame'&&!migrated()){clearFrames();markMigrated();saveExtra()}}catch(e){}
+ return _358Use(n,force);
+};
+/* Auto-select pothgulo: ager chosen frame-i thakbe, notun frame nije
+   nije Use hobe na (buy / SVIP bundle / Admin grant / item grant). */
+function keepChoice(fn){
+ return function(){
+  let before=null;
+  try{before={frameUsing:extra.frameUsing||'',at:Number(extra.frameUsingAt||0),
+   using:Object.assign({},extra.using||{})}}catch(e){}
+  const r=fn.apply(this,arguments);
+  const restore=()=>{
+   try{
+    if(!before)return;
+    extra.using=extra.using||{};
+    Object.keys(extra.using).forEach(k=>{try{if(storeItem(k)&&storeItem(k).cat==='Frame')extra.using[k]=!!before.using[k]}catch(e){}});
+    Object.keys(before.using).forEach(k=>{try{if(storeItem(k)&&storeItem(k).cat==='Frame')extra.using[k]=!!before.using[k]}catch(e){}});
+    /* grant soriye dile sei frame ar firbe na */
+    if(before.frameUsing&&FRAME_TYPES[before.frameUsing]&&!hasFrameGrant(me.id,before.frameUsing)){
+     extra.frameUsing='';extra.frameUsingAt=Date.now();
+     Object.keys(extra.using).forEach(k=>{if(specialFrameType(k)===before.frameUsing)extra.using[k]=false});
+    }else{extra.frameUsing=before.frameUsing;extra.frameUsingAt=before.at}
+    saveExtra();
+    if(typeof publishMyProfile==='function')publishMyProfile(true);
+    if(typeof renderMe==='function')renderMe();
+    if(room){try{lastSeatSig=''}catch(e){}renderSeats()}
+   }catch(e){}
+  };
+  if(r&&typeof r.then==='function')return r.then(v=>{restore();return v});
+  restore();return r;
+ };
+}
+if(typeof buyItem==='function')buyItem=keepChoice(buyItem);
+if(typeof applyBundleItems==='function')applyBundleItems=keepChoice(applyBundleItems);
+if(typeof applyGrant==='function')applyGrant=keepChoice(applyGrant);
+/* Rocket Galaxy Frame claim: pabe, kintu auto Use hobe na. */
+if(typeof claimRocketFrame==='function'){
+ claimRocketFrame=function(){
+  const info=rocketLevelInfo();
+  if(info.level<3)return toast('Galaxy Frame needs Level 3. Launch a rocket to earn XP, you are now Lv.'+info.level);
+  if(!extra.items.includes('Galaxy Frame'))extra.items.push('Galaxy Frame');
+  extra.rocketFrameClaimed=true;saveExtra();
+  toast('💫 Galaxy Frame peyechi — Store > Frame theke Use koro');
+  rocketPanel();
+ };
+}
+/* SVIP page theke frame tap korle Store-e pathabe; Use Store thekei. */
+if(typeof svipEquip==='function'){
+ const _358SvipEquip=svipEquip;
+ svipEquip=function(cat,name){
+  if(cat==='Frame'){svipGrantItem(name);saveExtra();openStore('Frame');
+   return toast('Store > Frame theke Use koro — auto frame bosbe na')}
+  return _358SvipEquip(cat,name);
+ };
+}
+migrateOnce();
+setInterval(migrateOnce,1200);
+}catch(e){}
+})();
+</script>
 </body></html>
