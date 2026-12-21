@@ -10846,7 +10846,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-seat-autodown-lownet-smooth-386';
+const SH_BUILD='2026-12-22-music-local-playlist-387';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -14667,6 +14667,197 @@ net();if(navigator.connection&&navigator.connection.addEventListener)navigator.c
 document.addEventListener('visibilitychange',function(){document.documentElement.classList.toggle('sh-hidden',!!document.hidden);
 if(!document.hidden&&typeof room!=='undefined'&&room){try{lastSeatBeat=0;seatHeartbeat()}catch(e){}try{refreshSeats()}catch(e){}}});
 window.addEventListener('online',function(){if(typeof room!=='undefined'&&room){try{lastSeatBeat=0;seatHeartbeat();refreshSeats()}catch(e){}}});
+}catch(e){}})();
+</script>
+
+<style id="sh387css">
+#sh387Music{position:fixed;inset:0;z-index:96;background:#fff;color:#111;display:flex;flex-direction:column;font-family:inherit}
+#sh387Music .m387top{display:flex;align-items:center;gap:8px;padding:14px 16px 4px}
+#sh387Music .m387back{background:none;border:0;font-size:30px;line-height:1;color:#111;padding:2px 8px 2px 0;cursor:pointer}
+#sh387Music .m387tabs{flex:1;display:flex;justify-content:center;gap:56px}
+#sh387Music .m387tab{background:none;border:0;font-size:21px;font-weight:600;color:#333;padding:6px 2px;cursor:pointer;position:relative}
+#sh387Music .m387tab.on{color:#00bfa5}
+#sh387Music .m387tab.on:after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:-2px;width:18px;height:3px;border-radius:2px;background:#00bfa5}
+#sh387Music .m387search{margin:12px 16px 4px;background:#f5f5f7;border-radius:22px;display:flex;align-items:center;gap:8px;padding:0 14px}
+#sh387Music .m387search span{color:#9a9aa0;font-size:17px}
+#sh387Music .m387search input{flex:1;border:0;background:none;outline:none;font-size:15px;padding:11px 0;color:#111;min-width:0}
+#sh387Music .m387count{padding:8px 16px 6px;color:#555;font-size:13px;border-bottom:1px solid #eee;display:flex;align-items:center;justify-content:space-between;gap:10px}
+#sh387Music .m387add{border:1.5px solid #00bfa5;color:#00a98f;background:#eafffb;border-radius:18px;padding:6px 13px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+#sh387Music .m387add input{display:none}
+#sh387Music .m387list{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:10px}
+#sh387Music .m387row{display:flex;align-items:center;gap:12px;padding:11px 16px;border-bottom:1px solid #f3f3f5;cursor:pointer}
+#sh387Music .m387row.on{background:#eafffb}
+#sh387Music .m387ic{width:42px;height:42px;border-radius:12px;flex:0 0 42px;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;background:linear-gradient(145deg,#00bfa5,#00897b)}
+#sh387Music .m387row.on .m387ic{background:linear-gradient(145deg,#ff4081,#7b1fa2)}
+#sh387Music .m387meta{flex:1;min-width:0}
+#sh387Music .m387name{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sh387Music .m387sub{font-size:12px;color:#888;margin-top:2px}
+#sh387Music .m387eq{display:flex;gap:2px;align-items:flex-end;height:16px}
+#sh387Music .m387eq i{width:3px;background:#00bfa5;border-radius:2px;animation:m387eq .7s ease-in-out infinite alternate}
+#sh387Music .m387eq i:nth-child(2){animation-delay:.2s}#sh387Music .m387eq i:nth-child(3){animation-delay:.4s}
+@keyframes m387eq{from{height:5px}to{height:16px}}
+#sh387Music .m387x{background:none;border:0;color:#bbb;font-size:17px;padding:6px;cursor:pointer}
+#sh387Music .m387empty{text-align:center;color:#999;padding:56px 28px;font-size:15px;line-height:1.6}
+#sh387Music .m387empty .big{font-size:52px;display:block;margin-bottom:10px}
+#sh387Music .m387bar{background:#151515;color:#fff;padding:14px 16px calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px}
+#sh387Music .m387play{width:52px;height:52px;flex:0 0 52px;border-radius:50%;border:0;background:#00c853;color:#fff;font-size:22px;cursor:pointer;box-shadow:0 4px 14px #00c85366}
+#sh387Music .m387mid{flex:1;min-width:0}
+#sh387Music .m387now{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:7px}
+#sh387Music .m387seek{width:100%;accent-color:#00bfa5;height:22px;margin:0}
+#sh387Music .m387times{display:flex;justify-content:space-between;font-size:12px;color:#ccc;margin-top:1px}
+#sh387Music .m387ctl{background:none;border:0;color:#fff;font-size:21px;padding:6px;cursor:pointer}
+#sh387Music .m387extra{background:#222;color:#fff;padding:10px 16px;display:none;align-items:center;gap:12px;flex-wrap:wrap}
+#sh387Music .m387extra.open{display:flex}
+#sh387Music .m387extra button{background:#333;color:#fff;border:0;border-radius:16px;padding:7px 13px;font-size:13px;cursor:pointer}
+#sh387Music .m387extra input[type=range]{accent-color:#00bfa5;width:110px}
+body.sh-lite #sh387Music .m387eq i,body.sh-ulite #sh387Music .m387eq i{animation:none;height:12px}
+</style>
+<script>
+/* Board387: Music Local / Play List page (screenshot layout).
+   Local = phone theke add kora sob gan (IndexedDB-te save, app bondho
+   kore khulleo thakbe). Play List = je gan play kora hoyeche segula
+   automatically add hoye thakbe. Broadcast Board375-er tai — seat-e
+   boshe play korle room-er sobai shunbe, nijer mute-eo music cholbe,
+   host mute korle onnora shunbe na. Voice code-e hat nai. */
+(function(){try{
+var tab387='local',q387='',sig387='';
+function esc387(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function id387(f){return (f.name||'')+'|'+(f.size||0)+'|'+(f.lastModified||0)}
+/* --- IndexedDB save/restore --- */
+function db387(cb){try{var r=indexedDB.open('sh-music-387',1);
+ r.onupgradeneeded=function(){r.result.createObjectStore('songs',{keyPath:'id'})};
+ r.onsuccess=function(){cb(r.result)};r.onerror=function(){cb(null)}}catch(e){cb(null)}}
+function save387(item){if(!item||!item.blob)return;db387(function(db){if(!db)return;
+ try{db.transaction('songs','readwrite').objectStore('songs').put(
+  {id:item.id,name:item.name,size:item.size,played:!!item.played,
+   lastPlayed:item.lastPlayed||0,blob:item.blob})}catch(e){}})}
+function del387(id){db387(function(db){if(!db)return;
+ try{db.transaction('songs','readwrite').objectStore('songs').delete(id)}catch(e){}})}
+function restore387(){db387(function(db){if(!db)return;try{
+ var req=db.transaction('songs','readonly').objectStore('songs').getAll();
+ req.onsuccess=function(){(req.result||[]).forEach(function(rec){
+  if(!rec||!rec.blob)return;
+  if(musicQueue.some(function(x){return x.id===rec.id}))return;
+  musicQueue.push({id:rec.id,name:rec.name,size:rec.size,played:!!rec.played,
+   lastPlayed:rec.lastPlayed||0,blob:rec.blob,url:URL.createObjectURL(rec.blob)})});
+  render387(true)};}catch(e){}})}
+/* --- play hole Play List-e add --- */
+function mark387(){var it=musicQueue[musicIndex];if(!it)return;
+ it.played=true;it.lastPlayed=Date.now();save387(it)}
+if(typeof window.playMusic==='function'&&!window.playMusic.__sh387){
+ var _play387=window.playMusic;
+ window.playMusic=function(){var r=_play387.apply(this,arguments);mark387();render387(true);return r};
+ window.playMusic.__sh387=1}
+if(typeof window.toggleMusic==='function'&&!window.toggleMusic.__sh387){
+ var _tog387=window.toggleMusic;
+ window.toggleMusic=function(){var r=_tog387.apply(this,arguments);
+  var a=(typeof musicAudio!=='undefined')?musicAudio:null;
+  if(a&&!a.paused)mark387();render387(true);return r};
+ window.toggleMusic.__sh387=1}
+/* --- phone theke gan add (Local-e save, auto play na) --- */
+window.addMusicFiles=function(input){
+ var files=[].slice.call(input.files||[]).filter(function(f){
+  return String(f.type||'').indexOf('audio/')===0||/\.(mp3|m4a|aac|ogg|wav|flac)$/i.test(f.name)});
+ var added=0;
+ files.forEach(function(f){var id=id387(f);
+  if(musicQueue.some(function(x){return x.id===id}))return;
+  var item={id:id,name:f.name.replace(/\.[^.]+$/,''),size:f.size,played:false,
+   lastPlayed:0,blob:f,url:URL.createObjectURL(f)};
+  musicQueue.push(item);save387(item);added++});
+ input.value='';render387(true);
+ if(added&&typeof toast==='function')toast('🎵 '+added+' song'+(added>1?'s':'')+' added to Local');
+ else if(!added&&files.length&&typeof toast==='function')toast('🎵 Songs already in Local')};
+/* --- page --- */
+window.musicPanel=function(){
+ if(typeof ensureMusicAudio==='function')ensureMusicAudio();
+ if(typeof closeModal==='function'){try{closeModal()}catch(e){}}
+ var old=document.getElementById('sh387Music');if(old)old.remove();
+ var d=document.createElement('div');d.id='sh387Music';
+ d.innerHTML=
+ '<div class="m387top"><button class="m387back" onclick="closeMusic387()" aria-label="Back">‹</button>'+
+ '<div class="m387tabs"><button class="m387tab" id="m387TabLocal" onclick="musicTab387(\'local\')">Local</button>'+
+ '<button class="m387tab" id="m387TabList" onclick="musicTab387(\'list\')">Play List</button></div>'+
+ '<span style="width:34px"></span></div>'+
+ '<div class="m387search"><span>⌕</span><input id="m387Q" type="text" placeholder="Search music" oninput="musicSearch387(this.value)"></div>'+
+ '<div class="m387count"><span id="m387Count">0 songs</span>'+
+ '<label class="m387add">＋ Add Music from Phone<input type="file" accept="audio/*,.mp3,.m4a,.aac,.ogg,.wav,.flac" multiple onchange="addMusicFiles(this)"></label></div>'+
+ '<div class="m387list" id="m387List"></div>'+
+ '<div class="m387extra" id="m387Extra"><span>🔊</span><input type="range" min="0" max="100" value="100" oninput="setMusicVolume(this.value)">'+
+ '<button onclick="prevMusic()">⏮ Prev</button><button onclick="nextMusic()">Next ⏭</button>'+
+ '<button onclick="stopMusic()">⏹ Stop</button><button onclick="announceMusic()">💬 Announce in Room</button></div>'+
+ '<div class="m387bar"><button class="m387play" id="m387PlayBtn" onclick="musicBarPlay387()">▶</button>'+
+ '<div class="m387mid"><div class="m387now" id="m387Now">Music</div>'+
+ '<input class="m387seek" id="m387Seek" type="range" min="0" max="1000" value="0" oninput="seekMusic(this.value)">'+
+ '<div class="m387times"><span id="m387Cur">00:00</span><span id="m387Dur">00:00</span></div></div>'+
+ '<button class="m387ctl" onclick="document.getElementById(\'m387Extra\').classList.toggle(\'open\')" aria-label="Music controls">🎚</button></div>';
+ document.body.appendChild(d);sig387='';render387(true)};
+window.closeMusic387=function(){var d=document.getElementById('sh387Music');if(d)d.remove()};
+window.musicTab387=function(t){tab387=t;render387(true)};
+window.musicSearch387=function(v){q387=String(v||'').toLowerCase();render387(true)};
+window.musicBarPlay387=function(){
+ if(!musicQueue.length){if(typeof toast==='function')toast('🎵 First add songs from your phone');return}
+ if(musicIndex<0){var first=tab387==='list'?musicQueue.findIndex(function(x){return x.played}):0;
+  playMusic(first<0?0:first);return}
+ toggleMusic()};
+window.musicRow387=function(i){
+ if(i===musicIndex){toggleMusic();return}
+ playMusic(i)};
+window.musicRemove387=function(ev,i){if(ev)ev.stopPropagation();
+ var it=musicQueue[i];if(!it)return;
+ if(tab387==='list'){it.played=false;it.lastPlayed=0;save387(it);
+  if(typeof toast==='function')toast('Removed from Play List');render387(true);return}
+ if(typeof removeMusic==='function')removeMusic(i);
+ if(it.id)del387(it.id);render387(true)};
+function fmt387(sec){sec=Math.max(0,Math.floor(Number(sec)||0));
+ return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
+function render387(force){
+ var page=document.getElementById('sh387Music');if(!page)return;
+ var a=(typeof musicAudio!=='undefined')?musicAudio:null;
+ var playing=!!(a&&!a.paused&&!a.ended);
+ var cur=musicQueue[musicIndex];
+ var now=document.getElementById('m387Now');
+ if(now)now.textContent=cur?cur.name:'Music';
+ var pb=document.getElementById('m387PlayBtn');if(pb)pb.textContent=playing?'⏸':'▶';
+ var ce=document.getElementById('m387Cur'),de=document.getElementById('m387Dur'),
+     sk=document.getElementById('m387Seek');
+ if(ce)ce.textContent=fmt387(a?a.currentTime:0);
+ if(de)de.textContent=fmt387(a?a.duration:0);
+ if(sk&&a&&isFinite(a.duration)&&a.duration>0&&document.activeElement!==sk)
+  sk.value=Math.round(a.currentTime/a.duration*1000);
+ var sig=tab387+'|'+q387+'|'+musicIndex+'|'+playing+'|'+
+  musicQueue.map(function(x){return x.id+(x.played?'*':'')}).join(',');
+ if(!force&&sig===sig387)return;sig387=sig;
+ var tl=document.getElementById('m387TabLocal'),tp=document.getElementById('m387TabList');
+ if(tl)tl.classList.toggle('on',tab387==='local');
+ if(tp)tp.classList.toggle('on',tab387==='list');
+ var rows=musicQueue.map(function(x,i){return{x:x,i:i}})
+  .filter(function(r){return tab387==='local'||r.x.played})
+  .filter(function(r){return !q387||r.x.name.toLowerCase().indexOf(q387)>=0});
+ if(tab387==='list')rows.sort(function(p,q){return (q.x.lastPlayed||0)-(p.x.lastPlayed||0)});
+ var total=tab387==='local'?musicQueue.length:
+  musicQueue.filter(function(x){return x.played}).length;
+ var cnt=document.getElementById('m387Count');
+ if(cnt)cnt.textContent=total+' song'+(total===1?'':'s');
+ var list=document.getElementById('m387List');if(!list)return;
+ if(!rows.length){
+  list.innerHTML='<div class="m387empty"><span class="big">🎵</span>'+
+   (tab387==='local'
+    ?'No songs yet.<br>Tap <b>＋ Add Music from Phone</b> and select your phone songs — all of them will show here and stay saved.'
+    :'Play List is empty.<br>Play any song from Local — it will be added here automatically.')+
+   '</div>';return}
+ list.innerHTML=rows.map(function(r){
+  var on=r.i===musicIndex;
+  return '<div class="m387row'+(on?' on':'')+'" onclick="musicRow387('+r.i+')">'+
+   '<div class="m387ic">'+(on&&playing?'🎶':'🎵')+'</div>'+
+   '<div class="m387meta"><div class="m387name">'+esc387(r.x.name)+'</div>'+
+   '<div class="m387sub">'+(r.x.size?(r.x.size/1048576).toFixed(1)+' MB':'')+
+   (r.x.played?' · ❤ In Play List':'')+'</div></div>'+
+   (on&&playing?'<div class="m387eq"><i></i><i></i><i></i></div>':'')+
+   '<button class="m387x" onclick="musicRemove387(event,'+r.i+')" aria-label="Remove">✕</button></div>'
+ }).join('')}
+/* audio event-e bottom bar/list update */
+window.updateMusicUi=function(){render387(false)};
+restore387();
 }catch(e){}})();
 </script>
 </body></html>
