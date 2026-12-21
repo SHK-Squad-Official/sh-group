@@ -9997,7 +9997,7 @@ setInterval(()=>{if(document.hidden||window.__SH_ULITE||window.__SH_SLOWNET||(ty
 evi=(evi+1)%ev.length;const t=document.getElementById('eventTitle'),s=document.getElementById('eventSub'),d=document.getElementById('eventDots');
 if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
-const SH_BUILD='2026-12-21-bottom-nav-room-grid-313';
+const SH_BUILD='2026-12-21-message-compact-314';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -10959,4 +10959,25 @@ body.page-home main{padding:4px 10px calc(62px + env(safe-area-inset-bottom))!im
 #popularBox .rooms,.rooms{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px 8px!important}
 #popularBox .room,.rooms .room{min-width:0!important;width:auto!important;margin:0!important}
 #popularBox .roomcover{aspect-ratio:1/.82!important}
+
+/* Board314 Message compact + bottom label not clipped */
+#page-message .card{padding:10px 12px!important;margin:8px 0!important;border-radius:16px!important}
+#msgListCard h3{font-size:16px!important;margin:2px 0 6px!important}
+#msgListCard h4{font-size:13px!important;margin:10px 0 4px!important}
+#msgMenu .msgrow{gap:9px!important;padding:8px 1px!important}
+#msgMenu .msgrow .ic{width:36px!important;height:36px!important;flex:0 0 36px!important;font-size:17px!important}
+#msgMenu .msgrow b{font-size:13.5px!important;line-height:16px!important}
+#msgMenu .msgrow small{font-size:11px!important;line-height:13px!important}
+#msgMenu .msgrow time{font-size:14px!important}
+#msgMenu .redbadge{font-size:10px!important;padding:1px 6px!important}
+#privateChats .listrow{gap:9px!important;padding:7px 1px!important;margin:0!important;border-radius:0!important;box-shadow:none!important;border-bottom:1px solid #eef4f1!important}
+#privateChats .listrow>*:first-child{width:36px!important;height:36px!important;flex:0 0 36px!important;font-size:14px!important}
+#privateChats .listrow b{font-size:13.5px!important;line-height:16px!important}
+#privateChats .listrow .muted{font-size:11px!important;line-height:13px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#privateChats .pmUnread{font-size:10px!important;padding:1px 6px!important}
+#privateChats .pmRowTime{font-size:10px!important;line-height:12px!important}
+.bottomnav{height:auto!important;min-height:56px!important;padding-bottom:calc(5px + env(safe-area-inset-bottom))!important;overflow:visible!important}
+.bottomnav button{overflow:visible!important}
+.bottomnav .navLabel{overflow:visible!important;white-space:nowrap!important}
+body{padding-bottom:66px!important}
 </style></body></html>
