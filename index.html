@@ -10514,7 +10514,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-rocket-queue-frame-use-349';
+const SH_BUILD='2026-12-21-go-banner-9s-350';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -12433,7 +12433,7 @@ showBanner=function(text,rid,seconds,meta){
  if(kind!=='fighter')return _348Show(text,rid,seconds,meta);
  /* Fighter Go banner always shows: bypass effect toggle + game queue. */
  bannerRoom=rid;bannerMeta=Object.assign({},meta||{},{kind:'fighter'});
- const secs=Math.max(15,Number(seconds)||15);bannerUntil=Date.now()+secs*1000;
+ const secs=Math.max(9,Number(seconds)||9);bannerUntil=Date.now()+secs*1000;
  const b=document.getElementById('globalBanner');if(!b)return false;
  document.getElementById('bannerText').innerHTML=text;
  b.classList.add('rocketGo');b.classList.remove('fxGiftB','fxGameB');
@@ -12576,6 +12576,39 @@ useItem=function(n,force){
   }
  }catch(e){}
  return r;
+};
+}catch(e){}
+})();
+</script>
+
+<script id="sh350">
+/* Board350: Go banner every room + Home top, exactly 9 seconds, click enters directly. */
+(function(){
+try{
+const _350Banner=r344Banner;
+r344Banner=function(entry){
+ entry=r344Record(entry);if(!entry)return false;
+ if(r344Seen('banner').includes(entry.key))return false;
+ if(room&&String(room.id)===String(entry.roomId))return false;
+ const age=Date.now()-entry.at;if(age<-60000||age>120000)return false;
+ let cover='';try{const tr=(allRooms||[]).find(r=>String(r.id)===String(entry.roomId));cover=rocketRoomCover(tr,null)}catch(e){}
+ const ok=showBanner(rocketBannerHtml(entry.tier,entry.roomName,entry.roomDisplayId,cover,9,entry.top1),
+   entry.roomId,9,{tier:entry.tier,roomName:entry.roomName,top1:entry.top1,key:entry.key});
+ if(ok)r344Mark('banner',entry.key);
+ if(ok&&typeof refreshRocketBanner==='function')refreshRocketBanner(entry.roomId,entry.tier);
+ return !!ok;
+};
+/* showBanner fighter duration exactly 9s */
+const _350Show=showBanner;
+showBanner=function(text,rid,seconds,meta){
+ const kind=meta&&meta.kind?meta.kind:(meta?'fighter':'game');
+ if(kind==='fighter')seconds=9;
+ return _350Show(text,rid,seconds,meta);
+};
+/* click Go/banner = enter room directly, no confirm popup */
+bannerGo=async function(){
+ const rid=bannerRoom;hideBanner();if(!rid)return;
+ await enterRoom(rid);
 };
 }catch(e){}
 })();
