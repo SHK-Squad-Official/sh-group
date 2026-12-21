@@ -10932,7 +10932,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-notice-bar-orange-label-410';
+const SH_BUILD='2026-12-22-settings-row-label-value-411';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -15946,5 +15946,13 @@ new MutationObserver(function(){scan408()}).observe(document.body,{childList:tru
 /* Board410 notice bar orange label */
 .announceHead span:first-child,.sh408tag{background:linear-gradient(90deg,#f97316,#fb923c)!important;color:#fff!important;border-radius:99px;padding:2px 9px;font-weight:1000}
 #annTopBanner{border-top:4px solid #f97316}
+</style>
+
+<style id="sh411css">
+/* Board411 settings row label left, value right */
+.rsRow{display:flex!important;align-items:center;gap:10px;min-height:56px;padding:10px 16px}
+.rsRow>*:first-child{flex:1;min-width:0;text-align:left;font-size:15px;font-weight:700;color:#20242b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rsRow .rsVal,.rsRow>*:nth-child(2){margin-left:auto;text-align:right;font-size:14px;color:#87868a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45%}
+.rsRow .rsArrow,.rsRow>*:last-child{flex:0 0 auto;color:#c3c7ce}
 </style>
 </body></html>
