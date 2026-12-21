@@ -3793,7 +3793,7 @@ let me=JSON.parse(localStorage.getItem('shg_me')||'null');
 let lang='en';try{localStorage.setItem('shg_lang','en')}catch(e){}
 let room=null,allRooms=[],seats=[],profiles={},roomCounts={},roomHosts={},roomPresence={},lastPresenceSent=0,roomCat='All',timers=[],lastMsg=0,lastSignal=0,localStream=null,micFallback=false,silentCtx=null,peers={},muted=false,speakerOn=true,mySeat=null,ownRoom=null,wantSeatNo=null,lastAutoSeat=0,voiceChannel=null,seatChannel=null,micPromise=null,roomMinimized=false,chatGen=0,chatBaselineRoom=null,chatBaselinePromise=null;
 let lastProfileCreated=false,googleProfileMeta={},setupAvatarData='';
-const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',familyId:'',familyPending:[],famPlayPending:null,playPending:null,cp:'',cpPartner:null,cpPending:[],cpSeen:[],items:[],using:{},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],followingIds:[],followerIds:[],followNames:{},followPending:[],visitors:[],visitorList:[],visitPending:[],followSeenAt:0,visitorSeenAt:0,blocked:[],contrib:[],giftRecord:[],giftReceived:[],giftSeen:[],diamondWallets:{},bagRecord:[],rocket:0,rocketXp:0,rocketXpSeen:[],rocketFreeGiftDay:'',rocketFrameClaimed:false,rocketClaimed:[],rocketRooms:{},lockedSeats:{},roomAdmins:{},roomAdminPending:[],kicked:{},roomPass:{},roomTheme:{},roomThemeImage:{},micSkin:'',superMic:{},roomBlocked:{},kickHistory:{},fireMicOffV1:false,listBorder:'golden',roomCover:{},seatCount:{},events:null,announcement:'',gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},rechargeRequests:[],apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance is in progress, please try again later.',updateNotice:'',coinRate:1000,coinPackages:[[600000,120,true,0],[3000000,650,true,399000],[6000000,1300,true,799000],[15000000,3250,true,1990000],[60000000,13000,true,7900000]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:40,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},chatCleared:{},notifications:[],checkinStreak:0,inviteCount:0,inviteWallets:{},inviteBy:{},invitePending:[],inviteEligibleAt:{},magicBall:{},medals:['🥇','🥈','🥉','🏆','⭐','💎']};
+const DEF={svip:0,level:1,todayWin:0,gamesToday:0,prevWinner:'',family:'',familyId:'',familyPending:[],famPlayPending:null,playPending:null,cp:'',cpPartner:null,cpPending:[],cpSeen:[],items:[],using:{},diamonds:0,bio:'',gender:'',birthday:'',avatar:'',cover:'',followers:[],following:[],followingIds:[],followerIds:[],followNames:{},followPending:[],visitors:[],visitorList:[],visitPending:[],followSeenAt:0,visitorSeenAt:0,blocked:[],contrib:[],giftRecord:[],giftReceived:[],giftSeen:[],diamondWallets:{},bagRecord:[],rocket:0,rocketXp:0,rocketXpSeen:[],rocketFreeGiftDay:'',rocketFrameClaimed:false,rocketClaimed:[],rocketRooms:{},lockedSeats:{},roomAdmins:{},roomAdminPending:[],kicked:{},roomPass:{},roomTheme:{},roomThemeImage:{},micSkin:'',superMic:{},roomBlocked:{},kickHistory:{},fireMicOffV1:false,listBorder:'golden',roomCover:{},seatCount:{},events:null,announcement:'',announcements:null,announcementSeenByUser:{},gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},rechargeRequests:[],apiKey:'',configVersion:1,loginConnect:{},maintenance:false,maintenanceMsg:'App maintenance is in progress, please try again later.',updateNotice:'',coinRate:1000,coinPackages:[[600000,120,true,0],[3000000,650,true,399000],[6000000,1300,true,799000],[15000000,3250,true,1990000],[60000000,13000,true,7900000]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:40,rocketBanner:true,adminLog:[],adminSync:'local',privateChats:{},chatCleared:{},notifications:[],checkinStreak:0,inviteCount:0,inviteWallets:{},inviteBy:{},invitePending:[],inviteEligibleAt:{},magicBall:{},medals:['🥇','🥈','🥉','🏆','⭐','💎']};
 let _storedExtra={};try{_storedExtra=JSON.parse(localStorage.getItem('shg_extra')||'{}')||{}}catch(e){}
 let extra=Object.assign({},DEF,_storedExtra);
 extra.items=Array.isArray(extra.items)?extra.items:[];extra.using=extra.using&&typeof extra.using==='object'?extra.using:{};
@@ -5005,20 +5005,20 @@ function shortAvatar(id,i,cls,label){const nm=(me&&String(id)===String(me.id))?m
 return `<span class="sa ${cls||''}" ${av?`style="background-image:url(${av})"`:`style="background:${cols[i%cols.length]}"`}>${av?'':esc(String(nm||'S')[0].toUpperCase())}${label?`<em>${label}</em>`:''}</span>`}
 
 let _hebIdx=0,_hebTimer=null,_hebSig='';
-function hebEvents(){const ev=(typeof eventList==='function')?eventList():[];return (Array.isArray(ev)&&ev.length?ev:[{title:'SH-Group Event',sub:'Join rooms, send gifts and win!',live:true}]).slice(0,8)}
+function hebEvents(){const ann=(typeof announcementItems==='function'?announcementItems():[]).map(a=>({kind:'announcement',id:a.id,title:a.title,sub:'📢 Tap to read announcement',body:a.body,live:true,at:a.at}));const ev=(typeof eventList==='function')?eventList():[];return ann.concat(Array.isArray(ev)&&ev.length?ev:[{title:'SH-Group Event',sub:'Join rooms, send gifts and win!',live:true}]).slice(0,10)}
 function renderHomeEventBanner(){const box=document.getElementById('homeEventBanner');if(!box)return;
-const evs=hebEvents();const sig=JSON.stringify(evs.map(e=>[e.title,e.sub,e.live]));
+const evs=hebEvents();const sig=JSON.stringify(evs.map(e=>[e.kind||'',e.id||'',e.title,e.sub,e.body||'',e.live]));
 if(sig===_hebSig&&box.innerHTML)return;_hebSig=sig;if(_hebIdx>=evs.length)_hebIdx=0;
 const grads=['linear-gradient(120deg,#7b1e3b,#c2185b 45%,#ff8a00)','linear-gradient(120deg,#4a148c,#7b2ff7 50%,#00b8d9)','linear-gradient(120deg,#00695c,#00a67e 50%,#7ac74f)','linear-gradient(120deg,#8e24aa,#d81b60 55%,#ffb300)','linear-gradient(120deg,#0d47a1,#1565c0 50%,#00acc1)'];
 const arts=['🎁','👑','🧧','🏆','🚀','💎','🎉','⭐'];
-box.innerHTML=`<div class="hebTrack" id="hebTrack">${evs.map((e,i)=>`<div class="hebSlide" style="background:${grads[i%grads.length]}" onclick="openEventDetail(${i})"><span class="hebLive ${e.live?'':'up'}">${e.live?'● LIVE':'Upcoming'}</span><h3>${esc(e.title||'Event')}</h3><p>${esc(e.sub||'')}</p><span class="hebArt">${arts[i%arts.length]}</span></div>`).join('')}</div><div class="hebDots" id="hebDots">${evs.map((e,i)=>`<i class="${i===_hebIdx?'on':''}"></i>`).join('')}</div>`;
+box.innerHTML=`<div class="hebTrack" id="hebTrack">${evs.map((e,i)=>`<div class="hebSlide" style="background:${grads[i%grads.length]}" onclick="openEventDetail(${i})"><span class="hebLive ${e.live?'':'up'}">${e.kind==='announcement'?'📢 ANNOUNCEMENT':(e.live?'● LIVE':'Upcoming')}</span><h3>${esc(e.title||'Event')}</h3><p>${esc(e.sub||'')}</p><span class="hebArt">${e.kind==='announcement'?'📢':arts[i%arts.length]}</span></div>`).join('')}</div><div class="hebDots" id="hebDots">${evs.map((e,i)=>`<i class="${i===_hebIdx?'on':''}"></i>`).join('')}</div>`;
 hebGo(_hebIdx,true);
 let sx=null;box.ontouchstart=e=>{sx=e.touches[0].clientX};box.ontouchend=e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40)hebGo(_hebIdx+(dx<0?1:-1))};
 clearInterval(_hebTimer);_hebTimer=setInterval(()=>{if(document.hidden)return;const b=document.getElementById('homeEventBanner');if(!b||b.style.display==='none'||!document.body.classList.contains('page-home'))return;if(typeof isGameOpen==='function'&&isGameOpen())return;hebGo(_hebIdx+1)},3500)}
 function hebGo(i,instant){const evs=hebEvents();if(!evs.length)return;_hebIdx=((i%evs.length)+evs.length)%evs.length;
 const tr=document.getElementById('hebTrack');if(tr){if(instant)tr.style.transition='none';tr.style.transform=`translateX(-${_hebIdx*100}%)`;if(instant)requestAnimationFrame(()=>{tr.style.transition=''})}
 const dots=document.getElementById('hebDots');if(dots)[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===_hebIdx))}
-function openEventDetail(i){const evs=hebEvents();const e=evs[i]||evs[0];if(!e)return;
+function openEventDetail(i){const evs=hebEvents();const e=evs[i]||evs[0];if(!e)return;if(e.kind==='announcement'&&typeof openAnnouncementDetail==='function'){openAnnouncementDetail(e.id);return}
 openModal(`<h3>🚩 ${esc(e.title||'Event')}</h3><div class="event"><b>${e.live?'🔴 LIVE now':'⏳ Upcoming'}</b><p style="font-size:16px;line-height:1.55">${esc(e.sub||'')}</p><p>Reward: coins, frame, medal</p></div><h4>All Events</h4>${evs.map((x,j)=>`<div class="listrow" onclick="openEventDetail(${j})"><div class="grow"><b>${x.live?'🔴':'⏳'} ${esc(x.title||'Event')}</b><div class="muted">${esc(x.sub||'')}</div></div><b>›</b></div>`).join('')}`)}
 function _giftTotals(key){const m={};(extra.contrib||[]).forEach(c=>{const id=c&&c[key];if(id==null||id===''||Number(id)===0)return;const amt=Number(c.amount)||0;if(amt<=0)return;m[String(id)]=(m[String(id)]||0)+amt});
 return Object.keys(m).map(id=>({id:Number(id),coins:m[id]})).sort((a,b)=>b.coins-a.coins||a.id-b.id).slice(0,3)}
@@ -9561,7 +9561,7 @@ let inboxOpenKey=null,pmBannerKey=null,pmBannerTimer=null,pmAudioCtx=null,pmInit
 function pmParseKey(key){const m=String(key||'').match(/^(.*)\s*\(ID ([^)]+)\)$/);if(!m)return{name:String(key||''),displayId:'',pid:0};const d=m[2].trim();return{name:m[1].trim(),displayId:d,pid:/^\d+$/.test(d)?Number(d)-100000:0}}
 function pmUnreadCount(key){const seen=((extra.pmRead||{})[key])||0;return (extra.privateChats[key]||[]).filter(x=>!x.me&&(x.at||0)>seen).length}
 function pmTotalUnread(){return Object.keys(extra.privateChats||{}).reduce((a,k)=>a+pmUnreadCount(k),0)}
-function updatePmBadges(){const t=pmTotalUnread();const nb=document.querySelector('#nav-message .navbadge');if(nb){nb.textContent=t>99?'99+':t;nb.style.display=t?'':'none'}const tb=document.querySelector('.toolbar .msgbadge');if(tb){tb.textContent=t>99?'99+':t;tb.style.display=t?'flex':'none'}}
+function updatePmBadges(){const t=pmTotalUnread()+(typeof announcementUnreadCount==='function'?announcementUnreadCount():0);const nb=document.querySelector('#nav-message .navbadge');if(nb){nb.textContent=t>99?'99+':t;nb.style.display=t?'':'none'}const tb=document.querySelector('.toolbar .msgbadge');if(tb){tb.textContent=t>99?'99+':t;tb.style.display=t?'flex':'none'}}
 function pmMarkRead(key){extra.pmRead=extra.pmRead||{};extra.pmRead[key]=Date.now();saveExtra();updatePmBadges()}
 function pmTime(at){if(!at)return'';const d=new Date(at);return d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
 function playPmSound(){try{if(typeof roomEffectOn==='function'&&!roomEffectOn('popup'))return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;pmAudioCtx=pmAudioCtx||new AC();const ctx=pmAudioCtx;if(ctx.state==='suspended')ctx.resume();const t0=ctx.currentTime+0.02;[[1318.5,0],[1760,0.14],[2637,0.28]].forEach(([f,off],i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;const st=t0+off,peak=i===2?0.05:0.16;g.gain.setValueAtTime(0.0001,st);g.gain.exponentialRampToValueAtTime(peak,st+0.03);g.gain.exponentialRampToValueAtTime(0.0001,st+0.42);o.connect(g);g.connect(ctx.destination);o.start(st);o.stop(st+0.46)});try{navigator.vibrate&&navigator.vibrate(90)}catch(e){}}catch(e){}}
@@ -9588,12 +9588,12 @@ th.innerHTML=`<div class="inboxHead"><button class="inboxBack" onclick="closeInb
 <div class="inboxBar"><input id="pcInput" placeholder="Message..." maxlength="500" autocomplete="off" enterkeyhint="send" onkeydown="if(event.key==='Enter')sendPrivate('${esc(name)}')"><button onclick="sendPrivate('${esc(name)}')">Send</button></div>`;
 const box=document.getElementById('inboxMsgs');if(box)box.scrollTop=box.scrollHeight}
 function renderMsgMenu(){const el=document.getElementById('msgMenu');if(!el||!me)return;fetchPrivateMessages();updatePmBadges();
-el.innerHTML=[['🔔','Notifications','Room, gift and system news','#2196f3','openNotifications()',extra.notifications.length],['🚩','Event <span class="badge">LIVE</span>','Family Honor Week is live','#ff7a00','openEvents()',1],['👨‍👩‍👧','Family',extra.family||'Join a family','#ffb300','openFamily()',0],['💬','Feedback','Report a problem, get help','#00a67e','feedbackPanel()',0],['👋','Say Hi','Say hi to a new friend','#7b2ff7','sayHiPanel()',0]]
+el.innerHTML=[['🔔','Notifications',(typeof announcementItems==='function'&&announcementItems()[0]?announcementItems()[0].title:'Room, gift and system news'),'#2196f3','openNotifications()',(typeof announcementUnreadCount==='function'?announcementUnreadCount():0)+extra.notifications.length],['🚩','Event <span class="badge">LIVE</span>','Family Honor Week is live','#ff7a00','openEvents()',1],['👨‍👩‍👧','Family',extra.family||'Join a family','#ffb300','openFamily()',0],['💬','Feedback','Report a problem, get help','#00a67e','feedbackPanel()',0],['👋','Say Hi','Say hi to a new friend','#7b2ff7','sayHiPanel()',0]]
 .map(m=>`<div class="msgrow" onclick="${m[4]}"><div class="ic" style="background:${m[3]}">${m[0]}</div><div class="grow"><b>${m[1]}</b><small>${esc(m[2])}</small></div>${m[5]?`<span class="redbadge">${m[5]}</span>`:''}<time>›</time></div>`).join('');
 const chats=Object.keys(extra.privateChats).sort((a,b)=>{const la=(extra.privateChats[a]||[]).slice(-1)[0],lb=(extra.privateChats[b]||[]).slice(-1)[0];return ((lb&&lb.at)||0)-((la&&la.at)||0)});
 document.getElementById('privateChats').innerHTML=chats.length?chats.map(n=>{const ms=extra.privateChats[n],last=ms[ms.length-1],info=pmParseKey(n),un=pmUnreadCount(n);
 return `<div class="listrow" onclick="privateChat('${esc(n)}')">${avatarHtml(info.name,info.pid?avatarOf(info.pid,profiles[info.pid]):'',46)}<div class="grow"><b>${info.pid?svipName(info.name,info.pid):esc(info.name)}</b>${info.displayId?`<div class="muted">ID: ${esc(info.displayId)}</div>`:''}<div class="muted" style="${un?'font-weight:900;color:#008f73':''}">${esc(last?last.text:'')}</div></div>${un?`<span class="pmUnread">${un>99?'99+':un}</span>`:''}<span class="pmRowTime">${pmTime(last&&last.at)}<br>›</span></div>`}).join(''):'<p class="muted">No private chats yet. Message someone from their profile in a room.</p>'}
-function openNotifications(){openModal('<h3>🔔 Notifications</h3>'+(extra.notifications.slice().reverse().map(n=>`<div class="menurow">${esc(n)}</div>`).join('')||'<p class="muted">No new notifications.</p>'))}
+function openNotifications(){if(typeof openAnnouncementsPage==='function')openAnnouncementsPage()}
 function feedbackPanel(){openModal(`<h3>💬 Feedback</h3><select id="fbCat"><option>App problem</option><option>Coin problem</option><option>Room problem</option><option>Other</option></select><textarea id="fbText" placeholder="Write your problem"></textarea><button onclick="extra.notifications.push('Feedback sent: '+document.getElementById('fbCat').value);saveExtra();closeModal();toast('Feedback sent')">Send</button>`)}
 function sayHiPanel(){openModal('<h3>👋 Say Hi</h3><p class="muted">Say hi to a new friend.</p><button onclick="privateChat(\'SH Friend\')">👋 Say Hi</button>')}
 
@@ -9660,7 +9660,7 @@ function accountPanel(){openModal(`<h3>👤 Account</h3><p><b>${esc(me.name)}</b
 function blockedPanel(){openModal('<h3>🚫 Blocked List</h3>'+(extra.blocked.length?extra.blocked.map(n=>`<div class="menurow">${esc(n)}<em><button style="width:auto;padding:6px 10px;margin:0" onclick="extra.blocked=extra.blocked.filter(x=>x!=='${esc(n)}');saveExtra();blockedPanel()">Unblock</button></em></div>`).join(''):'<p class="muted">No blocked users.</p>'))}
 function termsPanel(){openModal('<h3>📄 Terms</h3><p class="muted">Coins are virtual. Bad behaviour in rooms may lead to kick/ban. Privacy: the app never takes your password.</p>')}
 
-const ADMIN_KEYS=['events','announcement','gameCfg','eventGifts','sellers','sellersAt','sellerContact','payNumbers','paySettings','loginConnect','turnCfg','maintenance','maintenanceMsg','updateNotice','coinRate','coinPackages','svipPrices','svipGrants','bannedUsers','rocketTiers','rocketReceivers','rocketBanner','adminLog'];
+const ADMIN_KEYS=['events','announcement','announcements','gameCfg','eventGifts','sellers','sellersAt','sellerContact','payNumbers','paySettings','loginConnect','turnCfg','maintenance','maintenanceMsg','updateNotice','coinRate','coinPackages','svipPrices','svipGrants','bannedUsers','rocketTiers','rocketReceivers','rocketBanner','adminLog'];
 let adminSyncTimer=null;
 
 function mergePayInto(cfg){if(!cfg)return false;let changed=false;
@@ -9698,7 +9698,7 @@ ADMIN_KEYS.forEach(k=>{if(k==='payNumbers'||k==='paySettings'||k==='sellers'||k=
 extra.configVersion=Math.max(Number(extra.configVersion||1),cv);if(cat)extra.configAt=Math.max(Number(extra.configAt||0),cat);extra.adminSync='Supabase live';
 if(me&&extra.svipGrants&&Object.prototype.hasOwnProperty.call(extra.svipGrants,me.id)){extra.svip=Math.max(0,Math.min(9,Number(extra.svipGrants[me.id])||0));if(cat)extra.svipGrantAt=Math.max(Number(extra.svipGrantAt||0),cat)}
 saveExtra();renderMe();renderRooms();renderRocket();if(room)renderSeats();if(payChanged)refreshPayUi();if(sellerChanged)refreshWalletUi();
-if(extra.announcement)showBanner('📢 '+esc(extra.announcement),null);
+if(typeof syncAnnouncementsUI==='function')syncAnnouncementsUI(true);
 if(extra.updateNotice)toast(extra.updateNotice);
 if(me&&(extra.bannedUsers||[]).map(String).includes(String(me.id)))toast('Your account has been disabled by Admin.');
 return true}
@@ -10396,7 +10396,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-search-id-fix-330';
+const SH_BUILD='2026-12-21-announcement-notification-331';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -11549,4 +11549,52 @@ last=name}else{el.removeAttribute('data-rn');el.title='';last=''}
 new MutationObserver(function(){if(!busy)apply()}).observe(el,{childList:true,characterData:true,subtree:true});
 window.addEventListener('resize',function(){last='';var n=el.getAttribute('data-rn');if(n)el.textContent=n;apply()});
 apply()})();
-</script><style id="sh329css">.card.room,.mineRow,.mineOwn{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.card.room *{pointer-events:none}#toast{pointer-events:none!important}</style><script id="sh329js">document.addEventListener('click',function(e){var c=e.target&&e.target.closest?e.target.closest('.card.room[data-room-id]'):null;if(c&&typeof enterRoom==='function')enterRoom(c.getAttribute('data-room-id'))});</script></body></html>
+</script><style id="sh329css">.card.room,.mineRow,.mineOwn{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.card.room *{pointer-events:none}#toast{pointer-events:none!important}</style><script id="sh329js">document.addEventListener('click',function(e){var c=e.target&&e.target.closest?e.target.closest('.card.room[data-room-id]'):null;if(c&&typeof enterRoom==='function')enterRoom(c.getAttribute('data-room-id'))});</script>
+<style id="sh331css">
+#annTopBanner{display:none;position:fixed;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:10070;width:min(94vw,430px);box-sizing:border-box;background:linear-gradient(120deg,#0d47a1,#7b2ff7 55%,#d81b60);color:#fff;border:2px solid #fff;border-radius:18px;padding:10px 12px;box-shadow:0 12px 32px #0009;align-items:center;gap:9px}
+#annTopBanner .annTopText{flex:1;min-width:0}#annTopBanner b{display:block;font-size:15px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#annTopBanner small{display:block;opacity:.92;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+#annTopBanner button{width:auto!important;margin:0!important;min-height:40px;padding:7px 13px;border-radius:12px;background:#fff;color:#6a1b9a;font-weight:900;cursor:pointer}
+#annTopBanner .annTopX{min-width:40px;padding:7px 9px;background:#ffffff2b;color:#fff}
+.annCard{background:linear-gradient(145deg,#eef6ff,#fff7ed);border:1px solid #dbeafe;border-radius:16px;padding:12px 13px;margin:10px 0;box-shadow:0 5px 16px #0d47a114;cursor:pointer}
+.annCard h4{margin:0 0 5px;font-size:16px;line-height:1.35;color:#17365d}.annCard .annBody{white-space:pre-wrap;font-size:14.5px;line-height:1.55;color:#263238}
+.annMeta{display:flex;align-items:center;gap:7px;font-size:11.5px;color:#78909c;margin-bottom:6px}.annNew{background:#e53935;color:#fff;border-radius:99px;padding:1px 7px;font-weight:900;letter-spacing:.3px}
+.annDetailBody{white-space:pre-wrap;font-size:16px;line-height:1.65;background:#f8fbff;border:1px solid #dbeafe;border-radius:16px;padding:14px;color:#263238}
+</style>
+<script id="sh331js">
+function annHash331(s){let h=0;String(s||'').split('').forEach(c=>{h=((h<<5)-h+c.charCodeAt(0))|0});return Math.abs(h).toString(36)}
+function announcementItems(){let a=Array.isArray(extra.announcements)?extra.announcements:null;
+ if(!a)a=extra.announcement?[{id:'legacy-'+annHash331(extra.announcement),title:'📢 Announcement',body:String(extra.announcement),at:Number(extra.configAt||0),active:true}]:[];
+ return a.filter(x=>x&&x.active!==false&&(x.title||x.body)).map(x=>({id:String(x.id||('ann-'+annHash331((x.title||'')+(x.body||'')))),title:String(x.title||'📢 Announcement'),body:String(x.body||''),at:Number(x.at||x.updatedAt||0),updatedAt:Number(x.updatedAt||x.at||0),active:true})).sort((x,y)=>(y.updatedAt-x.updatedAt)||(y.at-x.at)).slice(0,30)}
+function annSeenStore(){extra.announcementSeenByUser=extra.announcementSeenByUser&&typeof extra.announcementSeenByUser==='object'&&!Array.isArray(extra.announcementSeenByUser)?extra.announcementSeenByUser:{};
+ const k=String(me&&me.id||'guest');let s=extra.announcementSeenByUser[k];if(!s||typeof s!=='object')s={banner:[],read:[]};s.banner=Array.isArray(s.banner)?s.banner:[];s.read=Array.isArray(s.read)?s.read:[];extra.announcementSeenByUser[k]=s;return s}
+function announcementUnreadCount(){if(!me)return 0;const read=new Set(annSeenStore().read.map(String));return announcementItems().filter(a=>!read.has(a.id)).length}
+function annMarkRead(ids){if(!me)return;const s=annSeenStore();(ids||[]).forEach(id=>{id=String(id);if(!s.read.includes(id))s.read.push(id);if(!s.banner.includes(id))s.banner.push(id)});s.read=s.read.slice(-100);s.banner=s.banner.slice(-100);saveExtra();if(typeof updatePmBadges==='function')updatePmBadges()}
+function annDate(at){return at?new Date(at).toLocaleString():'SH-Group'}
+function openAnnouncementDetail(id){const items=announcementItems();const a=items.find(x=>x.id===String(id))||items[0];if(!a)return;annMarkRead([a.id]);
+ openModal(`<h3>📢 ${esc(a.title)}</h3><div class="annMeta"><span>${esc(annDate(a.at))}</span><span>SH-Group Announcement</span></div><div class="annDetailBody">${esc(a.body)}</div>${items.length>1?'<h4>All Announcements</h4>'+items.map(x=>`<div class="listrow" onclick="openAnnouncementDetail('${esc(x.id)}')"><div class="grow"><b>📢 ${esc(x.title)}</b><div class="muted">${esc(annDate(x.at))}</div></div><b>›</b></div>`).join(''):''}`);
+ if(document.body.classList.contains('page-message')&&typeof renderMsgMenu==='function')renderMsgMenu()}
+function openAnnouncementsPage(){const items=announcementItems();const read=new Set(annSeenStore().read.map(String));
+ const annHtml=items.map(a=>`<div class="annCard" onclick="openAnnouncementDetail('${esc(a.id)}')"><div class="annMeta">${read.has(a.id)?'':'<span class="annNew">NEW</span>'}<span>${esc(annDate(a.at))}</span><span>Announcement</span></div><h4>📢 ${esc(a.title)}</h4><div class="annBody">${esc(a.body)}</div></div>`).join('');
+ const old=(extra.notifications||[]).slice().reverse().map(n=>`<div class="menurow">${esc(n)}</div>`).join('');
+ openModal('<h3>🔔 Notifications</h3>'+(annHtml||'')+(old?'<h4>Other Notifications</h4>'+old:'')+(!annHtml&&!old?'<p class="muted">No new notifications.</p>':''));
+ annMarkRead(items.map(a=>a.id));if(typeof renderMsgMenu==='function')renderMsgMenu()}
+let _annTopTimer=null,_annTopId='';
+function hideAnnouncementTop(){const b=document.getElementById('annTopBanner');if(b)b.style.display='none';clearTimeout(_annTopTimer);_annTopId=''}
+function syncAnnouncementsUI(showTop){try{
+ if(typeof _hebSig!=='undefined')_hebSig='';
+ if(typeof renderHomeEventBanner==='function'&&document.body.classList.contains('page-home'))renderHomeEventBanner();
+ if(typeof updatePmBadges==='function')updatePmBadges();
+ if(document.body.classList.contains('page-message')&&typeof renderMsgMenu==='function')renderMsgMenu();
+ if(!showTop||!me||document.body.classList.contains('login-mode'))return;
+ const seen=annSeenStore();const a=announcementItems().find(x=>!seen.read.includes(x.id)&&!seen.banner.includes(x.id));if(!a)return;
+ if((typeof isGameOpen==='function'&&isGameOpen())||document.hidden){setTimeout(()=>syncAnnouncementsUI(true),5000);return}
+ let b=document.getElementById('annTopBanner');if(!b){b=document.createElement('div');b.id='annTopBanner';document.body.appendChild(b)}
+ _annTopId=a.id;b.innerHTML=`<div class="annTopText"><b>📢 ${esc(a.title)}</b><small>${esc(String(a.body).split('\n')[0])}</small></div><button onclick="openAnnouncementDetail('${esc(a.id)}');hideAnnouncementTop()">Read</button><button class="annTopX" onclick="hideAnnouncementTop()" aria-label="Close announcement">×</button>`;
+ b.style.display='flex';if(!seen.banner.includes(a.id))seen.banner.push(a.id);seen.banner=seen.banner.slice(-100);saveExtra();
+ clearTimeout(_annTopTimer);_annTopTimer=setTimeout(hideAnnouncementTop,14000);
+}catch(e){}}
+setTimeout(()=>syncAnnouncementsUI(true),1200);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>syncAnnouncementsUI(true),800)});
+</script>
+</body></html>

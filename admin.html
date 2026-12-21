@@ -69,7 +69,7 @@ const SUPABASE_URL = "https://idqcmrqgezxqrownnpmb.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_WT7BscDNvsEcXGAfeokuIQ_yUHsUpTw"; // publishable key, secret na
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let me = {id:null,name:'Owner',coins:0};
-const DEF={events:null,announcement:'',gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},loginConnect:{},turnCfg:{},maintenance:false,maintenanceMsg:'App maintenance cholche, pore try koro.',updateNotice:'',coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:30,rocketBanner:true,adminLog:[],adminSync:'local',apiKey:'',configVersion:1,rechargeRequests:[]};
+const DEF={events:null,announcement:'',announcements:null,gameCfg:{},eventGifts:null,sellers:null,sellersAt:0,sellerContact:{name:'SH Support',whatsapp:''},payNumbers:{bkash:'',nagad:'',bkashName:'',nagadName:''},paySettings:{cardOn:false,gateway:'',storeId:'',bkashAppKey:'',bkashUsername:'',nagadMerchantId:''},loginConnect:{},turnCfg:{},maintenance:false,maintenanceMsg:'App maintenance cholche, pore try koro.',updateNotice:'',coinRate:1000,coinPackages:[[100000,100,true],[500000,500,true],[1000000,1000,true],[3000000,3000,true],[5000000,5000,true]],svipPrices:[600000,1200000,2500000,5000000,10000000,20000000,40000000,80000000,150000000],svipGrants:{},bannedUsers:[],rocketTiers:[3000000,6000000,9000000,15000000,22000000],rocketReceivers:30,rocketBanner:true,adminLog:[],adminSync:'local',apiKey:'',configVersion:1,rechargeRequests:[]};
 let extra = Object.assign({}, DEF, JSON.parse(localStorage.getItem('shg_admin_extra')||'{}'));
 function saveExtra(){try{localStorage.setItem('shg_admin_extra',JSON.stringify(extra))}catch(e){}}
 function saveMe(){}
@@ -241,7 +241,7 @@ async function saveOwnerPayment(){const at=Date.now(),bkash=normPayNum(document.
  extra.paySettings={cardOn:document.getElementById('psCardOn').checked,gateway:document.getElementById('psGateway').value.trim(),storeId:document.getElementById('psStoreId').value.trim(),bkashAppKey:document.getElementById('psBkashKey').value.trim(),bkashUsername:document.getElementById('psBkashUser').value.trim(),nagadMerchantId:document.getElementById('psNagadMid').value.trim(),bkash,bkashName,nagad,nagadName,payAt:at};
  logAdmin('Payment settings update');const ok=await bumpConfig();
  toast(ok?'✅ Payment settings publish hoyeche, sob user Wallet-e number dekhbe':'⚠️ Supabase-e save hoy ni — net check kore abar Save chap dao');ownerPayment()}
-function adminTiles(){return [['🪙','Coins / Users','ownerCoins()','#ff9800,#d81b60'],['🏠','Rooms','ownerRooms()','#00c896,#0077b6'],['💗','Recharge','ownerRecharge()','#e2136e,#f6921e'],['📦','Packages','ownerPackages()','#7b2ff7,#f107a3'],['👑','SVIP','ownerSVIP()','#ffb300,#d84315'],['🎮','Games Editor','ownerGames()','#2979ff,#7b2ff7'],['🚩','Events','ownerEvents()','#ff2e7e,#7b2ff7'],['📢','Announcement','ownerAnnounce()','#00bfa5,#00695c'],['🎁','Event Gifts','ownerEventGifts()','#ff7043,#c62828'],['👛','Coin Sellers','ownerSellers()','#26a69a,#1565c0'],['🚀','Rocket','ownerRocket()','#64d8ff,#311b92'],['💳','Payment Settings','ownerPayment()','#e2136e,#f6921e'],['🔐','Login Connect','ownerLogin()','#5e35b1,#00838f'],['🛠️','Maintenance','ownerApp()','#fb8c00,#6d4c00'],['🔑','API Key','ownerApi()','#00897b,#1a237e'],['🧾','Admin Log','ownerLog()','#546e7a,#263238'],['🔄','Sync Now','syncAdminNow()','#00c853,#00695c']]}
+function adminTiles(){return [['🪙','Coins / Users','ownerCoins()','#ff9800,#d81b60'],['🏠','Rooms','ownerRooms()','#00c896,#0077b6'],['💗','Recharge','ownerRecharge()','#e2136e,#f6921e'],['📦','Packages','ownerPackages()','#7b2ff7,#f107a3'],['👑','SVIP','ownerSVIP()','#ffb300,#d84315'],['🎮','Games Editor','ownerGames()','#2979ff,#7b2ff7'],['🚩','Events','ownerEvents()','#ff2e7e,#7b2ff7'],['📢','Announcement / Notification','ownerAnnounce()','#00bfa5,#00695c'],['🎁','Event Gifts','ownerEventGifts()','#ff7043,#c62828'],['👛','Coin Sellers','ownerSellers()','#26a69a,#1565c0'],['🚀','Rocket','ownerRocket()','#64d8ff,#311b92'],['💳','Payment Settings','ownerPayment()','#e2136e,#f6921e'],['🔐','Login Connect','ownerLogin()','#5e35b1,#00838f'],['🛠️','Maintenance','ownerApp()','#fb8c00,#6d4c00'],['🔑','API Key','ownerApi()','#00897b,#1a237e'],['🧾','Admin Log','ownerLog()','#546e7a,#263238'],['🔄','Sync Now','syncAdminNow()','#00c853,#00695c']]}
 async function ownerHome(){let users='—',rooms=allRooms.length||'—';
  if(db){try{const u=await db.from('profiles').select('id',{count:'exact',head:true});if(u.count!=null)users=u.count;
   const r=await db.from('rooms').select('id',{count:'exact',head:true});if(r.count!=null)rooms=r.count}catch(e){}}
@@ -260,7 +260,7 @@ async function changePin(){const p=document.getElementById('newPin').value.trim(
  if(!validNewPin(p,p2))return;
  await storePin(p);toast('PIN bodle geche. Mone rekho, chat e likho na.');ownerHome()}
 function bumpConfig(){extra.configVersion=Math.max(Number(extra.configVersion||1)+1,Date.now());extra.configAt=Date.now();saveExtra();return publishAdminConfig()}
-const ADMIN_KEYS=['events','announcement','gameCfg','eventGifts','sellers','sellersAt','sellerContact','payNumbers','paySettings','loginConnect','turnCfg','maintenance','maintenanceMsg','updateNotice','coinRate','coinPackages','svipPrices','svipGrants','bannedUsers','rocketTiers','rocketReceivers','rocketBanner','adminLog'];
+const ADMIN_KEYS=['events','announcement','announcements','gameCfg','eventGifts','sellers','sellersAt','sellerContact','payNumbers','paySettings','loginConnect','turnCfg','maintenance','maintenanceMsg','updateNotice','coinRate','coinPackages','svipPrices','svipGrants','bannedUsers','rocketTiers','rocketReceivers','rocketBanner','adminLog'];
 function logAdmin(action){extra.adminLog=extra.adminLog||[];extra.adminLog.unshift({at:Date.now(),action});extra.adminLog=extra.adminLog.slice(0,60)}
 function adminPayload(){const cfg={v:extra.configVersion,at:Date.now()};ADMIN_KEYS.forEach(k=>cfg[k]=extra[k]);return cfg}
 let adminSyncTimer=null,adminPublishPromise=null;
@@ -328,7 +328,7 @@ function applyAdminConfig(cfg){if(!cfg)return false;const cv=Number(cfg.v||0),ca
  ADMIN_KEYS.forEach(k=>{if(k==='payNumbers'||k==='paySettings'||k==='sellers'||k==='sellersAt'||k==='sellerContact')return;if(cfg[k]!==undefined)extra[k]=cfg[k]});
  extra.configVersion=Math.max(Number(extra.configVersion||1),cv);if(cat)extra.configAt=Math.max(Number(extra.configAt||0),cat);extra.adminSync='Supabase live';
  saveExtra();renderMe();renderRooms();renderRocket();
- if(extra.announcement)showBanner('📢 '+esc(extra.announcement),null);
+ /* announcement syncs to client; no admin banner */
  if(extra.updateNotice)toast(extra.updateNotice);
  return true}
 async function pollAdminConfig(){if(!db)return false;
@@ -467,8 +467,7 @@ function ownerEvents(){const ev=eventList();
  '<button onclick="saveOwnerEvents()">Save & Publish</button><button class="alt" onclick="ownerHome()">← Owner</button>')}
 function saveOwnerEvents(){extra.events=eventList().map((e,i)=>({title:document.getElementById('evT'+i).value,sub:document.getElementById('evS'+i).value,live:document.getElementById('evL'+i).checked}));
  bumpConfig();saveExtra();logAdmin('Events update');toast('Event publish hoyeche');ownerHome()}
-function ownerAnnounce(){openModal(adminHead('events')+`<h3>📢 Announcement</h3><textarea id="oaText">${esc(extra.announcement)}</textarea>
- <button onclick="extra.announcement=document.getElementById('oaText').value;bumpConfig();saveExtra();showBanner('📢 '+esc(extra.announcement),null);ownerHome()">Publish</button>`)}
+async function ownerAnnounce(){try{await loadLatestConfig()}catch(e){}ownerAnnouncementEditor()}
 function ownerGames(){openModal(adminHead('games')+'<h3>🎮 Games Editor</h3><p class="muted">Protita game on/off, nam, bet chips, multiplier note, rong.</p>'+
  GAME_LIST.map((g,i)=>{const c=gameCfg(g[1]);return `<div class="card"><b>${g[0]} ${esc(g[1])}</b>
  <label><input type="checkbox" id="gOn${i}" ${c.on!==false?'checked':''} style="width:auto"> On</label>
@@ -601,4 +600,46 @@ if(adminSessionOk()){
  loadLatestConfig().then(()=>republishPayIfSaved()).then(()=>refreshRechargeRequests()).then(()=>ownerHome()).catch(()=>ownerHome());
 }
 setInterval(()=>{if(adminSessionOk())refreshRechargeRequests()},20000);
-</script></body></html>
+</script>
+<style id="sh331admincss">
+.annAdminCard{background:#fff;border:1px solid #e3e8ef;border-radius:16px;padding:12px;margin:10px 0;box-shadow:0 4px 14px #0000000d}
+.annAdminCard.off{opacity:.58}.annAdminCard h4{margin:0 0 5px;font-size:16px}.annAdminBody{white-space:pre-wrap;font-size:14px;line-height:1.55;color:#37474f}
+.annAdminMeta{font-size:12px;color:#78909c;margin:4px 0 8px}.annAdminBtns{display:flex;gap:8px;flex-wrap:wrap}.annAdminBtns button{width:auto!important;flex:1;min-width:96px}
+.annLivePill{display:inline-block;background:#00a67e;color:#fff;border-radius:99px;padding:1px 8px;font-size:11px;font-weight:900}.annOffPill{background:#90a4ae}
+</style>
+<script id="sh331adminjs">
+let annEditingId='',annDeleteId='',annBaseAt=0;
+function adminAnnouncementItems(){let a=Array.isArray(extra.announcements)?extra.announcements:null;
+ if(!a)a=extra.announcement?[{id:'legacy-announcement',title:'📢 Announcement',body:String(extra.announcement),at:Number(extra.configAt||0),updatedAt:Number(extra.configAt||0),active:true}]:[];
+ return a.filter(x=>x&&(x.title||x.body)).map(x=>({id:String(x.id||('ann-'+Date.now())),title:String(x.title||'📢 Announcement'),body:String(x.body||''),at:Number(x.at||x.updatedAt||0),updatedAt:Number(x.updatedAt||x.at||0),active:x.active!==false})).sort((x,y)=>(y.updatedAt-x.updatedAt)||(y.at-x.at)).slice(0,30)}
+function ownerAnnouncementEditor(editId){annBaseAt=Number(extra.configAt||0);annEditingId=editId?String(editId):'';const items=adminAnnouncementItems();const cur=items.find(a=>a.id===annEditingId)||null;
+ openModal(adminHead('events')+`<h3>📢 Announcement / Notification</h3>
+ <p class="muted">Ekhane publish korle sob user-er Notification, Home announcement banner ar announcement page-e jabe. Update/delete-o sobar app-e sync hobe.</p>
+ <div class="annAdminCard"><h4>${cur?'✏️ Announcement Update':'➕ Notun Announcement'}</h4>
+ <label>Title</label><input id="annTitle" maxlength="120" placeholder="Announcement title" value="${esc(cur?cur.title:'')}">
+ <label>Message</label><textarea id="annBody" rows="9" maxlength="4000" placeholder="Sob user-ke ja janate chao ekhane lekho">${esc(cur?cur.body:'')}</textarea>
+ <label><input type="checkbox" id="annActive" ${!cur||cur.active?'checked':''} style="width:auto"> Active / sobaike dekhao</label>
+ <div class="annAdminBtns"><button onclick="annSave()">${cur?'Update & Publish':'Publish to All Users'}</button>${cur?'<button class="alt" onclick="ownerAnnouncementEditor()">Cancel Edit</button>':''}</div></div>
+ <h4>Published Announcements (${items.length})</h4>
+ ${items.map(a=>`<div class="annAdminCard ${a.active?'':'off'}"><h4>📢 ${esc(a.title)}</h4><div class="annAdminMeta"><span class="annLivePill ${a.active?'':'annOffPill'}">${a.active?'ACTIVE':'OFF'}</span> ${a.at?new Date(a.at).toLocaleString():''}${a.updatedAt&&a.updatedAt!==a.at?' · Updated '+new Date(a.updatedAt).toLocaleString():''}</div><div class="annAdminBody">${esc(a.body)}</div>
+ <div class="annAdminBtns"><button class="alt" onclick="ownerAnnouncementEditor('${esc(a.id)}')">✏️ Edit</button><button class="alt" onclick="annToggle('${esc(a.id)}')">${a.active?'⏸ Off':'▶ Active'}</button><button class="alt" onclick="annDelete('${esc(a.id)}')">${annDeleteId===a.id?'⚠️ Confirm Delete':'🗑 Delete'}</button></div></div>`).join('')||'<p class="muted">Ekhono kono announcement nai.</p>'}
+ <button class="alt" onclick="ownerHome()">← Owner</button>`)}
+async function annEnsureFresh(){try{const cfgs=await fetchAdminCfgs();const newest=cfgs[cfgs.length-1];
+ if(newest&&Number(newest.at||0)>annBaseAt&&JSON.stringify(newest.announcements||null)!==JSON.stringify(extra.announcements||null)){
+  applyAdminConfig(newest);toast('Server-e notun announcement ache — latest load korechi, abar check kore publish koro');ownerAnnouncementEditor();return false}}catch(e){}
+ return true}
+async function annPublish(list,action){extra.announcements=list.slice(0,30);const latest=list.find(a=>a.active);extra.announcement=latest?latest.body:'';
+ logAdmin(action);saveExtra();const ok=await bumpConfig();annBaseAt=Number(extra.configAt||0);annDeleteId='';
+ toast(ok?'✅ Announcement sob user-er kache publish hoyeche':'⚠️ Supabase-e save hoy ni — net check kore abar Publish chap dao');ownerAnnouncementEditor();return ok}
+async function annSave(){const title=document.getElementById('annTitle').value.trim(),body=document.getElementById('annBody').value.trim(),active=document.getElementById('annActive').checked;
+ if(!title)return toast('Age title dao');if(!body)return toast('Age message lekho');if(!(await annEnsureFresh()))return;
+ const now=Date.now();let list=adminAnnouncementItems();
+ if(annEditingId){list=list.map(a=>a.id===annEditingId?Object.assign({},a,{title,body,active,updatedAt:now}):a)}
+ else list.unshift({id:'ann-'+now+'-'+Math.random().toString(36).slice(2,8),title,body,active,at:now,updatedAt:now});
+ list.sort((a,b)=>(b.updatedAt-a.updatedAt)||(b.at-a.at));await annPublish(list,annEditingId?'Announcement update: '+title:'Announcement publish: '+title)}
+async function annToggle(id){if(!(await annEnsureFresh()))return;const now=Date.now();const list=adminAnnouncementItems().map(a=>a.id===String(id)?Object.assign({},a,{active:!a.active,updatedAt:now}):a);
+ await annPublish(list,'Announcement on/off: '+id)}
+async function annDelete(id){id=String(id);if(annDeleteId!==id){annDeleteId=id;ownerAnnouncementEditor(annEditingId);return toast('Delete sure hole abar Confirm Delete chap dao')}
+ if(!(await annEnsureFresh()))return;const list=adminAnnouncementItems().filter(a=>a.id!==id);await annPublish(list,'Announcement delete: '+id)}
+</script>
+</body></html>
