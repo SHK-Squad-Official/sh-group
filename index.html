@@ -4214,14 +4214,14 @@ async function sendLiveEmoji(emoji){if(!room||!me||!LIVE_EMOJIS.includes(emoji))
 // ===== Profile live sync: name/DP/bio sob jaygay (seller, seat, chat, search) =====
 let profileSnaps={},profileFetchAt={},sellerProfileFetchAt=0;
 
-const LEVEL_XP_TABLE=[0,100,300,600,1000,1600,2400,3500,5000,7000];
+const LEVEL_XP_TABLE=[0,1000,3000,6000,10000,16000,24000,35000,50000,70000];
 const USER_LV_MAX=130;
 /* User Level max 130 (2026-12-20): Lv.10 porjonto ager table,
 tarpor need(Lv)=7000+90*(Lv-10)^2.2 — Lv.50 pray 307K XP,
 Lv.100 pray 1.80M XP, Lv.130 pray 3.38M XP. Ager curve-e
 1000+ level uthe jeto, ekhon boro XP-o 130-tei cap hobe. */
 function userLevelNeed(lv){lv=Math.max(1,Math.min(USER_LV_MAX,Math.floor(Number(lv)||1)));
-return lv<=LEVEL_XP_TABLE.length?LEVEL_XP_TABLE[lv-1]:Math.round(7000+90*Math.pow(lv-10,2.2))}
+return lv<=LEVEL_XP_TABLE.length?LEVEL_XP_TABLE[lv-1]:Math.round(70000+900*Math.pow(lv-10,2.2))}
 function levelFromXp(xp){xp=Math.max(0,Number(xp)||0);let lv=1;
 while(lv<USER_LV_MAX&&xp>=userLevelNeed(lv+1))lv++;return lv}
 function userXpOf(pid){pid=Number(pid);let xp=0;
@@ -6814,8 +6814,8 @@ const ROCKET_TIERS=[3000000,6000000,15000000,30000000,40000000,60000000];
 const ROCKET_COLORS=[['#ff1744','#ff8a80','#fff'],['#ff2e9e','#c77dff','#ffe082'],['#7b2ff7','#e040fb','#ffd600'],['#ffb300','#ff7a00','#fff59d'],['#1267e8','#35b6ff','#ffd600'],['#00c853','#69f0ae','#ffd600']];
 const ROCKET_NAMES=['RED','PINK','PURPLE','GOLD','BLUE','GREEN'];
 
-const ROCKET_XP=[100,200,350,550,900,1300];
-const LEVEL_XP=[0,100,300,600,1000,1600,2400,3500,5000,7000];
+const ROCKET_XP=[50,100,175,275,450,650];
+const LEVEL_XP=[0,1000,3000,6000,10000,16000,24000,35000,50000,70000];
 const ROCKET_EXP_MIN_GIFT=50000,ROCKET_EXP_TOP=3;
 function rocketSegmentLength(tier){const tiers=rocketTiers();tier=Math.max(1,Math.min(tiers.length,Number(tier)||1));
 return tiers[tier-1]-(tier>1?tiers[tier-2]:0)}
@@ -6995,7 +6995,7 @@ function rocketLevelInfo(){const xp=rocketXpWallet().xp;const lv=levelFromXp(xp)
 const cur=levelNeed(lv),maxed=lv>=USER_LV_MAX,next=maxed?cur:levelNeed(lv+1);extra.level=lv;
 return{xp,level:lv,cur,next,maxed,left:maxed?0:Math.max(0,next-xp),pct:maxed?100:Math.max(0,Math.min(100,Math.round((xp-cur)/(next-cur)*100)))}}
 
-const GIFT_EXP_PER=50000,GIFT_EXP_GAIN=100;
+const GIFT_EXP_PER=250000,GIFT_EXP_GAIN=100;
 function awardGiftXp(gv){if(!gv||!me)return 0;
 const senderId=gv.senderId!=null?gv.senderId:null;
 if(senderId==null||String(senderId)!==String(me.id))return 0;
@@ -7291,7 +7291,7 @@ typeof fetchRoomXp==='function'?fetchRoomXp([rid],true):null])
 .then(()=>{_rpRefreshing=false;const sh=document.getElementById('sheet');
 if(sh&&sh.dataset.rocket==='1'&&document.getElementById('modal').style.display==='flex')
 rocketPanel(0,null,true)}).catch(()=>{_rpRefreshing=false})}
-const gw=rocketXpWallet(),giftCoins=Math.max(0,Number(gw.giftCoins)||0),giftInBlock=giftCoins%50000,giftLeft=giftInBlock===0&&giftCoins>0?0:50000-giftInBlock;
+const gw=rocketXpWallet(),giftCoins=Math.max(0,Number(gw.giftCoins)||0),giftInBlock=giftCoins%250000,giftLeft=giftInBlock===0&&giftCoins>0?0:250000-giftInBlock;
 openModal(`<div class="rocketPanelWrap">
 <div class="rpHead"><button class="rpHelp" onclick="openLevel()" title="EXP help">?</button><button class="rpRecord" onclick="rocketPanel()">Record ›</button><h3>🚀 Fighter Lv.${viewTier} ${ROCKET_NAMES[viewTier-1]}</h3><span style="width:34px"></span></div>
 <div class="rpStage">
@@ -9055,7 +9055,7 @@ openModal(`<div class="lvPage"><div class="lvHead"><button class="lvBack" onclic
 <div class="lvBarRow"><div class="lvBar"><i style="width:${li.maxed?100:Math.max(2,Math.min(100,li.pct))}%"></i></div>${li.maxed?'':`<span class="lvNext">Lv.${li.level+1}</span>`}</div>
 <div class="lvNeed">${li.maxed?'🏆 Highest User Level reached (max 130)':'Need '+fmtFull(li.left)+' EXP to reach the next level'}</div>
 <button class="lvHow" onclick="toggleLvHow()">How to upgrade? 🪙</button>
-${lvHowOpen?`<div class="lvHowBox">🎁 Gift EXP: gift in ANY room — every full 50,000 gift coins = +100 EXP. Small gifts add up.<br>⭐ Rocket EXP: TOP1/2/3 gifters (min 50,000 gift) get +100 to +1300 EXP by rocket level.<br>XP and Level never reset. Highest level is <b>130</b> — Lv.130 Medal is the last medal.</div>`:''}
+${lvHowOpen?`<div class="lvHowBox">🎁 Gift EXP: gift in ANY room — every full 250,000 gift coins = +100 EXP. Small gifts add up.<br>⭐ Rocket EXP: TOP1/2/3 gifters (min 50,000 gift) get +50 to +650 EXP by rocket level.<br>XP and Level never reset. Highest level is <b>130</b> — Lv.130 Medal is the last medal.</div>`:''}
 </div>
 <div class="lvSecTitle">Level</div><div class="lvRanges">${rangeHtml}</div>
 <div class="lvSecTitle">Medal</div><div class="lvMedalGrid">${medalHtml}</div>`}
@@ -10714,7 +10714,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-21-cup-server-total-373';
+const SH_BUILD='2026-12-21-level-xp-harder-374';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -13822,6 +13822,79 @@ if(typeof openContribution==='function'&&!openContribution.__sh373){
  openContribution.__sh373=1}
 /* already inside a room when this build loads: sync its cup now */
 try{if(typeof room!=='undefined'&&room)setTimeout(function(){fetch373(room.id,true)},800)}catch(e){}
+}catch(e){}})();
+</script>
+
+<script id="sh374">
+/* Board374: Level XP requirement much higher, level-up much slower,
+   current levels preserved.
+   Curve x10: Lv.10 70,000 XP (was 7,000), Lv.50 ~3.07M (was ~307K),
+   Lv.100 ~18.0M (was ~1.80M), Lv.130 ~33.8M (was ~3.38M).
+   Gift EXP x5 slower: +100 EXP per full 250,000 gift coins (was 50,000).
+   Rocket TOP EXP halved: 50/100/175/275/450/650 (was 100..1300).
+   Preserve: a level already earned never drops. extra.levelFloor locks
+   my level; rocketLevelInfo/adoptServerXp can no longer overwrite it
+   with the lower level the new curve computes from old XP, and profile
+   publish keeps the preserved level. Other users keep the level stored
+   in their profile snapshot (userLevelOf already takes the max).
+   Voice untouched. */
+(function(){try{
+function floor374(){
+ var f=1;
+ try{f=Math.max(f,Number(extra.levelFloor)||1,Number(extra.level)||1);
+  if(typeof me!=='undefined'&&me){
+   var pr=(typeof profiles!=='undefined'&&profiles)?profiles[me.id]:null;
+   var sn=(typeof profileSnaps!=='undefined'&&profileSnaps)?profileSnaps[me.id]:null;
+   f=Math.max(f,Number(pr&&pr.level)||1,Number(sn&&sn.level)||1);
+  }}catch(e){}
+ f=Math.max(1,Math.min(130,f));
+ try{if((Number(extra.levelFloor)||1)!==f){extra.levelFloor=f;
+  if(typeof saveExtra==='function')saveExtra()}}catch(e){}
+ return f}
+if(typeof rocketLevelInfo==='function'&&!rocketLevelInfo.__sh374){
+ var _info374=rocketLevelInfo;
+ rocketLevelInfo=function(){
+  var info=_info374.apply(this,arguments);
+  var f=floor374();
+  if(info.level<f){
+   info.level=f;
+   info.cur=typeof levelNeed==='function'?levelNeed(f):info.cur;
+   info.maxed=f>=130;
+   info.next=info.maxed?info.cur:(typeof levelNeed==='function'?levelNeed(f+1):info.next);
+   info.left=info.maxed?0:Math.max(0,info.next-info.xp);
+   info.pct=info.maxed?100:Math.max(0,Math.min(100,Math.round(
+    (info.xp-info.cur)/Math.max(1,info.next-info.cur)*100)));
+  }else if(info.level>f){
+   try{extra.levelFloor=info.level;if(typeof saveExtra==='function')saveExtra()}catch(e){}
+  }
+  try{extra.level=info.level}catch(e){}
+  return info};
+ rocketLevelInfo.__sh374=1}
+if(typeof adoptServerXp==='function'&&!adoptServerXp.__sh374){
+ var _adopt374=adoptServerXp;
+ adoptServerXp=function(pid,xp,giftCoins){
+  var isMe=false,f=1;
+  try{isMe=typeof me!=='undefined'&&me&&String(pid)===String(me.id);
+   if(isMe)f=floor374()}catch(e){}
+  var r=_adopt374.apply(this,arguments);
+  try{
+   if(isMe){
+    extra.levelFloor=Math.max(f,Number(extra.levelFloor)||1);
+    extra.level=Math.max(extra.levelFloor,Number(extra.level)||1);
+    if(typeof profiles!=='undefined'&&profiles&&profiles[pid])
+     profiles[pid].level=Math.max(extra.level,Number(profiles[pid].level)||1);
+    if(typeof profileSnaps!=='undefined'&&profileSnaps&&profileSnaps[pid])
+     profileSnaps[pid].level=Math.max(extra.level,Number(profileSnaps[pid].level)||1);
+   }else if(typeof profiles!=='undefined'&&profiles&&profiles[pid]){
+    /* other user: stored level never drops under the new curve */
+    var sn2=(typeof profileSnaps!=='undefined'&&profileSnaps)?profileSnaps[pid]:null;
+    var keep=Math.max(Number(profiles[pid].level)||1,Number(sn2&&sn2.level)||1);
+    profiles[pid].level=keep;if(sn2)sn2.level=keep;
+   }}catch(e){}
+  return r};
+ adoptServerXp.__sh374=1}
+/* lock my current level as soon as this build loads */
+try{floor374()}catch(e){}
 }catch(e){}})();
 </script>
 </body></html>
