@@ -1885,6 +1885,7 @@ body.sh-lite .lvTopShield,body.sh-slow .lvTopShield{animation:none}
 .profActions .profActLight,.profActions button:not(.profActTeal):not(.alt){background:#f1f1f1;color:#9e9e9e}
 .profActions .profActTeal,.profActions button.alt{background:linear-gradient(90deg,#00d68f,#00bfa5);color:#fff}
 @media(max-height:700px){.profCover{min-height:470px}.profHead{margin-top:34px}.profMedal{flex-basis:46px;height:52px}}
+.prof751Grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.prof751Cell{text-align:center;cursor:pointer;min-width:0}.prof751Cell b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.prof751Cell small{color:#f5a301;font-weight:800}.prof751Ic{height:64px;border-radius:16px;display:grid;place-items:center;font-size:34px;color:#fff}.prof751Photo{width:100%;height:76px;object-fit:cover;border-radius:14px}
 </style><style id="ptrStyle">
 #ptrIndicator{position:fixed;top:8px;left:50%;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px #0003;display:flex;align-items:center;justify-content:center;z-index:9998;transform:translateY(-64px);opacity:0;pointer-events:none;transition:transform .18s ease,opacity .18s ease}
 #ptrIndicator .ptrIcon{width:24px;height:24px;color:#00a67e;display:block}
@@ -4632,7 +4633,7 @@ const friendHtml=(friends.length||plusCard)?`<div class="profFriendGrid">${frien
 return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">CP</h4><button onclick="openCP()">CP Center &gt;</button></div>
 <div class="profCpPink"><span class="profCpLvTag">Lv.${lv}</span><div class="profCpPerson">${avatarHtml(u.name,avatarOf(pid,u),72)}<div class="profCpPersonName">${esc(u.name||'SH User')}</div></div><div class="profCpMid">${mid}</div>${right}</div>${note}</div>
 <div class="profSec"><div class="profCpHead"><h4 style="margin:0">Friendship (${friends.length}/9)</h4><button onclick="openFriendCenter()">Friend Center &gt;</button></div>${friendHtml}</div>
-${profileGiftMedalsHtml(pid,isMe)}`}
+${profile751Html(u,pid,isMe)}`}
 function profilePopupHtml(u,opts){opts=opts||{};const pid=Number(u.id),isMe=!!opts.isMe,rm=opts.room||null,liveRoom=opts.liveRoom||null;
  const level=userLevelOf(pid),xp=userXpOf(pid);
  const cnt=v=>Array.isArray(v)?v.length:(Number(v)||0);
@@ -10957,6 +10958,33 @@ if(!await spend(FRIEND_CUT_COST))return;
 await publishFriendEvent({type:'remove',fromId:me.id,toId:pid,fromName:me.name||'',at:Date.now()});
 closeModal();toast('✂️ Friendship cut');if(typeof openUserProfile==='function')openUserProfile(me.id)}
 function giftIconByName(name){try{for(const tab of Object.values(GIFT_TABS)){const g=tab.find(x=>x[1]===name);if(g)return g[0]}}catch(e){}return '🎁'}
+
+/*Board751 profile scroll: Photos Vehicle Frame Medal Gift, real data*/
+function profile751Html(u,pid,isMe){
+const stars=pr=>'★'.repeat(pr>=1500000?5:pr>=900000?4:pr>=500000?3:2);
+const cell=(ic,name,sub,bg,act)=>`<div class="prof751Cell" ${act?`onclick="${act}"`:''}><div class="prof751Ic" style="background:${bg}">${ic}</div><b>${esc(name)}</b><small>${sub}</small></div>`;
+const cover=isMe?(extra.cover||u.cover||''):(u.cover||'');
+const av=avatarOf(pid,u);
+const photos=[cover,av].filter(Boolean);
+const photoHtml=photos.map(x=>`<div class="prof751Cell"><img class="prof751Photo" src="${x}" onclick="openPhotoViewer&&openPhotoViewer(this.src)"></div>`).join('')
+ +(isMe?`<div class="prof751Cell" onclick="editProfile()"><div class="prof751Ic" style="background:#eef7f5;color:#00a88f">+</div><b>Add</b><small>Photo</small></div>`:'');
+const owned=isMe?(extra.items||[]):[];
+const veh=(typeof STORE!=='undefined'?STORE.Vehicle:[]).filter(x=>owned.includes(x[1])||(svipOf(pid)>0&&x[1]==='Dragon'));
+const vehHtml=veh.length?veh.map(x=>cell(x[0],x[1],stars(x[2]),x[3],isMe?`openStore('Vehicle')`:'' )).join('')
+ :`<div class="profFriendEmpty">No vehicle yet${isMe?' — <a href="#" onclick="openStore(\'Vehicle\');return false">Store theke nao</a>':''}</div>`;
+const frames=(typeof STORE!=='undefined'?STORE.Frame:[]).filter(x=>owned.includes(x[1]));
+const svipFrames=[];for(let i=1;i<=svipOf(pid);i++)svipFrames.push(['🪽','SVIP'+i+' Frame','★★★','linear-gradient(145deg,#3a2b00,#ff8500)']);
+const frameHtml=(svipFrames.concat(frames.map(x=>[x[0],x[1],stars(x[2]),x[3]]))).map(x=>cell(x[0],x[1],x[2],x[3],isMe?`openStore('Frame')`:'' )).join('')
+ ||'<div class="profFriendEmpty">No frame yet</div>';
+const lv=userLevelOf(pid);
+const meds=[['🏆','TOP','★★★★★','#ffb703'],['💖','CP','★★★★','#ef476f'],['⭐','Lv.'+lv,'★★★★★','#16a34a'],['👑',svipOf(pid)?'SVIP'+svipOf(pid):'SH','★★★','#8d6e63'],['🎁','Gift','★','#ff8500']];
+const medalHtml=meds.map(m=>cell(m[0],m[1],m[2],m[3],'')).join('');
+return `<div class="profSec"><h4>Photos</h4><div class="prof751Grid">${photoHtml||'<div class="profFriendEmpty">No photos yet</div>'}</div></div>
+<div class="profSec"><h4>Vehicle</h4><div class="prof751Grid">${vehHtml}</div></div>
+<div class="profSec"><h4>Frame</h4><div class="prof751Grid">${frameHtml}</div></div>
+<div class="profSec"><div class="profCpHead"><h4 style="margin:0">Medal</h4><button onclick="openMedal&&openMedal()">More &gt;</button></div><div class="prof751Grid">${medalHtml}</div></div>
+${profileGiftMedalsHtml(pid,isMe)}`}
+
 function profileGiftMedalsHtml(pid,isMe){const agg={};const rows=[];
 const add=(gift,icon,qty,total,from,at)=>{if(!gift)return;const k=gift;
 if(!agg[k])agg[k]={gift,icon:icon||giftIconByName(gift),qty:0,total:0};
@@ -10967,13 +10995,13 @@ if(isMe&&me){try{(myDiamondWallet().received||[]).forEach(r=>add(r.gift,r.icon,r
 if(isMe&&rows.some(r=>r.gift===c.label&&Math.abs(r.at-(Number(c.at)||0))<2000&&r.total===(Number(c.amount)||0)))return;
 add(c.label,null,1,c.amount,contribSenderName(c),c.at)});
 const medals=Object.values(agg).sort((a,b)=>b.total-a.total);
-if(!medals.length)return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 Gift Medals</h4></div><div class="profFriendEmpty">No gifts received yet.</div></div>`;
+if(!medals.length)return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">Gift</h4></div><div class="profFriendEmpty">No gifts received yet.</div></div>`;
 const totalCoins=medals.reduce((t,m)=>t+m.total,0);
-return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 Gift Medals</h4><span class="muted" style="font-size:12px">🪙 ${fmt(totalCoins)}</span></div>
+return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">Gift</h4><span class="muted" style="font-size:12px">🪙 ${fmt(totalCoins)}</span></div>
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-me749-749';
+const SH_BUILD='2026-12-22-profile751-751';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
