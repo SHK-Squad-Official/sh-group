@@ -10971,7 +10971,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-cachefirst746-746';
+const SH_BUILD='2026-12-22-aurora748-748';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -17775,4 +17775,43 @@ html.sh-slow img{content-visibility:auto}
    im.loading='lazy';im.decoding='async'})},3000);
 }catch(e){}})();
 </script>
+
+<style id="sh748roomcss">
+/*Board748 reference room placement, SH original aurora art: sobuj-nil
+ aurora porda, Host frame, No.1-8 locked seat lock icon, welcome/
+ announcement transparent, niche speaker/mic/chat/emoji/message/gift/grid.
+ Layout/res record size/placement guide, reference chobi/name copy na.
+ Voice hat na, seat manual eki, auto-reload na.*/
+#roomView{background:#02122a!important}
+#roomView:before{background:
+ radial-gradient(ellipse 55% 38% at 22% -4%,#00ffaacc,transparent 68%),
+ radial-gradient(ellipse 48% 36% at 52% -6%,#00e6c899,transparent 70%),
+ radial-gradient(ellipse 50% 38% at 84% -4%,#7c5cff88,transparent 70%),
+ repeating-linear-gradient(97deg,transparent 0 34px,#00ffaa22 52px,transparent 78px),
+ repeating-linear-gradient(83deg,transparent 0 52px,#00c8ff1c 74px,transparent 104px),
+ linear-gradient(180deg,#02122a 0%,#043a4a 38%,#045a52 64%,#03222e 100%)!important;
+ background-size:170% 170%!important;animation:sh748Aurora 16s ease-in-out infinite!important}
+@keyframes sh748Aurora{50%{background-position:78% 22%,22% 18%,60% 26%,40% 0,65% 0,0 0}}
+#roomView:after{background:
+ radial-gradient(ellipse 70% 60% at 50% 108%,#00e6aa55,transparent 70%),
+ linear-gradient(180deg,transparent,#021a2ecc 78%)!important}
+#roomView .roomtop{background:transparent!important}
+#roomView .seat.empty .avatar,#roomView .seat.lockedseat .avatar{
+ background:rgba(169,188,198,.55)!important;border:1.5px solid rgba(232,244,242,.65)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 5px 14px rgba(0,0,0,.35)!important;
+ backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#roomView .seat.empty:not(.lockedseat) .avatar{background:rgba(10,58,68,.45)!important}
+#roomView .seat .lockCentre{width:58%!important;height:58%!important}
+#roomView .seat .lockCentre path{fill:#f2f7f8!important}
+#roomView .welcomebox,#roomView .announcebox{
+ background:rgba(3,34,46,.42)!important;border:0!important;border-radius:10px!important;
+ color:#b9f6e4!important;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+ box-shadow:none!important}
+#roomView .announcebox{color:#fff!important}
+#roomView .toolbar{background:linear-gradient(180deg,rgba(3,24,38,.35),rgba(3,24,38,.72))!important;
+ backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:none!important}
+#roomView .toolbar button{background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.35)!important}
+html.sh-lite #roomView:before,html.sh-ulite #roomView:before{animation-duration:32s!important}
+@media(prefers-reduced-motion:reduce){#roomView:before{animation:none!important}}
+</style>
 </body></html>
