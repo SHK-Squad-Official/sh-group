@@ -1284,6 +1284,24 @@ clip-path:polygon(0 42%,14% 30%,30% 52%,46% 62%,60% 54%,76% 34%,100% 46%,100% 10
 .profTab{font-size:17px;font-weight:800;padding-bottom:13px;border-bottom:1px solid #eee;position:relative}.profTab:after{content:"";position:absolute;left:16px;bottom:-1px;width:18px;height:3px;border-radius:9px;background:#00c896}
 .profSec{margin-top:20px}.profSec h4{margin:0 0 10px;font-size:16px}.profSec p{margin:0;font-size:14.5px;color:#333;line-height:1.45}
 .profEditPill{width:100%;margin:14px 0 0;background:#f2f7f5;color:#555;border-radius:99px;padding:11px;font-size:14px}
+.pm755Head{display:flex;align-items:center;gap:8px;margin:-6px 0 8px}.pm755Head b{flex:1;text-align:center;font-size:18px}.pm755Head button{background:none;border:0;font-size:24px;color:#073b4c;padding:6px 10px}
+.pm755Dp{width:96px;height:96px;border-radius:50%;margin:14px auto 6px;position:relative;cursor:pointer}.pm755Dp img,.pm755Dp .avatar{width:96px;height:96px;border-radius:50%;object-fit:cover}
+.pm755Pen{position:absolute;right:0;bottom:2px;width:30px;height:30px;border-radius:50%;background:#00bfa6;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;border:2px solid #fff}
+.pm755Tap{text-align:center;color:#8a8f98;font-size:13px;margin-bottom:8px}
+.pm755Lab{color:#8a8f98;font-size:13px;margin:16px 4px 4px}
+.pm755Row{display:flex;align-items:center;gap:10px;padding:4px;border-bottom:1px solid #eee;cursor:pointer}
+.pm755Row input,.pm755Row select,.pm755Bio{flex:1;border:0;outline:0;font-size:16px;color:#073b4c;background:none;padding:8px 0}
+.pm755Cnt{color:#b0b5bc;font-size:13px}
+.pm755Gender{display:flex;gap:12px;padding:4px}
+.pm755G{flex:1;display:flex;align-items:center;gap:10px;padding:10px;border:2px solid #eee;border-radius:14px;cursor:pointer;background:#fff}
+.pm755G.on{border-color:#00bfa6;background:#e6f7f4}
+.pm755G .ic{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px}
+.profPicPill{background:#0006;color:#fff;border:0;border-radius:99px;padding:7px 12px;font-size:13px;font-weight:700;margin-left:6px}
+.pbg755Grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:#f4f6f7;padding:14px;border-radius:14px}
+.pbg755Slot{position:relative;aspect-ratio:3/4;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:38px;color:#f5b301;cursor:pointer;overflow:hidden}
+.pbg755Slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pbg755Rep{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:#000a;color:#fff;border:0;border-radius:99px;padding:7px 16px;font-size:13px;font-weight:700;z-index:2}
+.pbg755Rm{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:#000a;color:#fff;border:0;z-index:2}
 .profFamCard{position:relative;background:#f6f8f7;border-radius:12px;min-height:88px;display:flex;align-items:center;justify-content:center;text-align:center;color:#777;font-size:13.5px;padding:14px 74px 14px 14px}
 .profFamCard .avatar{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:56px;height:56px;font-size:23px;border:2px solid #00d68f}
 .profFamCard .liveTag{position:absolute;right:24px;bottom:8px;background:#00d68f;color:#fff;border-radius:6px;font-size:10px;font-weight:800;padding:1px 7px}
@@ -4673,7 +4691,7 @@ function profilePopupHtml(u,opts){opts=opts||{};const pid=Number(u.id),isMe=!!op
   ${cover?`<div class="profCoverBg" style="background-image:url(${cover})"></div>`:''}
   <div class="profCircle" ${cover?`style="background-image:url(${cover})"`:''}></div>
   <div class="profTop"><button class="profBack" onclick="modalBack()" title="Back" aria-label="Back">‹</button><span class="sp"></span>
-  ${isMe?`<button class="profDots" onclick="openProfileDots()" title="Edit" aria-label="Edit">•••</button>`:`<button class="profDots" onclick="profDots726(event,${pid})" title="More" aria-label="More">•••</button>`}</div>
+  ${isMe?`<button class="profPicPill" onclick="openProfileBackground755()">🖼 Picture</button><button class="profPicPill" onclick="editProfile()">✎ Edit</button><button class="profDots" onclick="openProfileDots()" title="More" aria-label="More">•••</button>`:`<button class="profDots" onclick="profDots726(event,${pid})" title="More" aria-label="More">•••</button>`}</div>
   ${roomBtn}
   <div class="profHead">
    ${cpTop}
@@ -10025,17 +10043,41 @@ function showEntryAnimation(it,preview){if(document.hidden)return;if(!preview&&(
 function playRoomEntry(){const v=roomEffectOn('vehicle')?usingItem('Vehicle'):null,e=roomEffectOn('entry')?usingItem('Entry'):null;const vi=storeItem(v),ei=storeItem(e);setTimeout(()=>{if(vi&&typeof showVehicleEffectFor==='function')showVehicleEffectFor(me.name,vi.icon,vi.name,me.id,typeof svipOf==='function'?svipOf(me.id):0);else if(ei)showEntryAnimation(ei);if(typeof showEntryStrip==='function')showEntryStrip(me.name,typeof userLevelOf==='function'?userLevelOf(me.id):1,typeof svipOf==='function'?svipOf(me.id):0,ei?ei.icon:'')},350)}
 
 function openProfileDetail(opts){const u=Object.assign({},me,{avatar:extra.avatar,cover:extra.cover,bio:extra.bio,gender:extra.gender});const liveRoom=(room&&me&&(mySeat||(seats||[]).some(x=>String(x.profile_id)===String(me.id))))?room:null;openModal(profilePopupHtml(u,{isMe:true,room:ownRoom||null,liveRoom,live:!!liveRoom}),{stack:!(opts&&opts.replace)})}
-function editProfile(){openModal(`<h3>✏️ Edit Profile</h3>
-<label>Profile photo</label><input type="file" accept="image/*" onchange="readImg(this,'avatar')">
-<label>Cover photo</label><input type="file" accept="image/*" onchange="readImg(this,'cover')">
-<label>Nickname</label><input id="epName" value="${esc(me.name)}" maxlength="24">
-<label>Gender</label><select id="epGender"><option value="">Select</option><option value="male" ${extra.gender==='male'?'selected':''}>Male</option><option value="female" ${extra.gender==='female'?'selected':''}>Female</option></select>
-<label>Birthday</label><input id="epBirth" type="date" value="${esc(extra.birthday)}">
-<label>🌍 Country / Location</label><select id="epCountry">${countryOptions(extra.country||me.country||'BD')}</select>
-<label>Bio</label><textarea id="epBio" maxlength="160">${esc(extra.bio)}</textarea>
-<button onclick="saveProfile()">Save</button>`,{stack:true})}
+function editProfile(){const g=extra.gender||'';
+openModal(`<div class="pm755Head"><button onclick="modalBack()" aria-label="Back">‹</button><b>Profile Modify</b><button onclick="saveProfile()" aria-label="Save">✓</button></div>
+<label class="pm755Dp" title="Tap to change photo">${extra.avatar?`<img id="epDpImg" src="${extra.avatar}" alt="">`:avatarHtml(me.name,'',96)}<span class="pm755Pen">✎</span><input type="file" accept="image/*" style="display:none" onchange="readImg(this,'avatar')"></label>
+<div class="pm755Tap">Tap to change photo</div>
+<div class="pm755Lab">Nickname</div>
+<div class="pm755Row"><input id="epName" value="${esc(me.name)}" maxlength="20" oninput="document.getElementById('epNameCnt').textContent=this.value.length+'/20'"><span class="pm755Cnt" id="epNameCnt">${String(me.name||'').length}/20</span></div>
+<div class="pm755Lab">Gender</div>
+<input type="hidden" id="epGender" value="${esc(g)}">
+<div class="pm755Gender">
+<div class="pm755G ${g==='male'?'on':''}" id="epGMale" onclick="pickGender755('male')"><span class="ic" style="background:#7fc8f8">👦</span><b>Boy</b></div>
+<div class="pm755G ${g==='female'?'on':''}" id="epGFemale" onclick="pickGender755('female')"><span class="ic" style="background:#ff8fa3">👧</span><b>Girl</b></div>
+</div>
+<div class="pm755Lab">Birthday</div>
+<div class="pm755Row"><input id="epBirth" type="date" value="${esc(extra.birthday||'')}"><span style="color:#bbb">›</span></div>
+<div class="pm755Lab">Bio</div>
+<textarea id="epBio" class="pm755Bio" maxlength="160" rows="3" style="width:100%;border-bottom:1px solid #eee" placeholder="Write about yourself…">${esc(extra.bio||'')}</textarea>
+<div class="pm755Lab">Country/Region</div>
+<div class="pm755Row"><select id="epCountry">${countryOptions(extra.country||me.country||'BD')}</select><span style="color:#bbb">›</span></div>`,{stack:true})}
+function pickGender755(g){document.getElementById('epGender').value=g;
+document.getElementById('epGMale').classList.toggle('on',g==='male');
+document.getElementById('epGFemale').classList.toggle('on',g==='female')}
+function openProfileBackground755(){const cover=extra.cover||'';
+openModal(`<div class="pm755Head"><button onclick="modalBack()" aria-label="Back">‹</button><b>Profile background</b><span style="width:44px"></span></div>
+<div class="pbg755Grid" id="profBg755">
+${cover?`<div class="pbg755Slot"><img src="${cover}" alt="" onclick="openPhotoViewer&&openPhotoViewer(this.src)"><button class="pbg755Rm" onclick="removeCover755()" aria-label="Remove">✕</button><label class="pbg755Rep">⟳ Replace<input type="file" accept="image/*" style="display:none" onchange="readImg(this,'cover')"></label></div>`
+:`<label class="pbg755Slot">+<input type="file" accept="image/*" style="display:none" onchange="readImg(this,'cover')"></label>`}
+<label class="pbg755Slot">+<input type="file" accept="image/*" style="display:none" onchange="readImg(this,'cover')"></label>
+<label class="pbg755Slot">+<input type="file" accept="image/*" style="display:none" onchange="readImg(this,'cover')"></label>
+</div>
+<p style="color:#8a8f98;font-size:12px;margin:12px 4px">＋ tap kore background photo dao — profile cover-e sobai dekhbe, server-e save hobe.</p>`,{stack:true})}
+async function removeCover755(){extra.cover='';saveExtra();renderMe();
+if(db){try{await db.from('profiles').update({cover:''}).eq('id',me.id)}catch(e){}}
+publishMyProfile(true);toast('Background remove hoyeche ✓');openProfileBackground755()}
 function shrinkImg(file,cb,maxPx){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const sc=Math.min(1,(maxPx||480)/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*sc));c.height=Math.max(1,Math.round(im.height*sc));c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.72))};im.onerror=()=>cb(r.result);im.src=r.result};r.readAsDataURL(file)}
-function readImg(input,key){const f=input.files[0];if(!f)return;shrinkImg(f,async url=>{extra[key]=url;saveExtra();profiles[me.id]=Object.assign({},profiles[me.id]||{},me,{avatar:extra.avatar});renderMe();if(room)renderSeats();refreshWalletUi();cacheProfile();publishMyProfile(true);toast('Photo saved — it will update everywhere');
+function readImg(input,key){const f=input.files[0];if(!f)return;shrinkImg(f,async url=>{extra[key]=url;saveExtra();profiles[me.id]=Object.assign({},profiles[me.id]||{},me,{avatar:extra.avatar});renderMe();if(room)renderSeats();refreshWalletUi();cacheProfile();publishMyProfile(true);toast('Photo saved — it will update everywhere');const _dp=document.getElementById('epDpImg');if(_dp&&key==='avatar')_dp.src=url;if(key==='cover'&&document.getElementById('profBg755'))openProfileBackground755();
 if(db&&key==='avatar'){try{await db.from('profiles').update({avatar:url}).eq('id',me.id)}catch(e){}}
 if(db&&key==='cover'){try{await db.from('profiles').update({cover:url}).eq('id',me.id)}catch(e){}}})}
 function readRoomCover(input){const f=input.files[0];if(!f||!room)return;shrinkImg(f,async url=>{extra.roomCover=extra.roomCover||{};extra.roomCover[room.id]=url;room.cover=url;if(ownRoom&&String(ownRoom.id)===String(room.id))ownRoom.cover=url;const ai=allRooms.find(x=>String(x.id)===String(room.id));if(ai)ai.cover=url;saveExtra();const pv=document.getElementById('rsCoverPrev');if(pv)pv.style.backgroundImage=`url(${url})`;applyRoomTheme();renderRooms();renderMe();const ok=await publishRoomCover(true);toast(ok?'Room cover saved — all users can see it ✅':'Room cover saved, tap Save')})}
@@ -10967,7 +11009,7 @@ const cover=isMe?(extra.cover||u.cover||''):(u.cover||'');
 const av=avatarOf(pid,u);
 const photos=[cover,av].filter(Boolean);
 const photoHtml=photos.map(x=>`<div class="prof751Cell"><img class="prof751Photo" src="${x}" onclick="openPhotoViewer&&openPhotoViewer(this.src)"></div>`).join('')
- +(isMe?`<div class="prof751Cell" onclick="editProfile()"><div class="prof751Ic" style="background:#eef7f5;color:#00a88f">+</div><b>Add</b><small>Photo</small></div>`:'');
+ +(isMe?`<div class="prof751Cell" onclick="openProfileBackground755()"><div class="prof751Ic" style="background:#eef7f5;color:#00a88f">+</div><b>Add</b><small>Photo</small></div>`:'');
 const owned=isMe?(extra.items||[]):[];
 const veh=(typeof STORE!=='undefined'?STORE.Vehicle:[]).filter(x=>owned.includes(x[1])||(svipOf(pid)>0&&x[1]==='Dragon'));
 const vehHtml=veh.length?veh.map(x=>cell(x[0],x[1],stars(x[2]),x[3],isMe?`openStore('Vehicle')`:'' )).join('')
@@ -11001,7 +11043,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">Gift</
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-profile751-751';
+const SH_BUILD='2026-12-22-profilemodify755-755';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
