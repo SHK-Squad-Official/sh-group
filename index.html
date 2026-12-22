@@ -10971,7 +10971,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-roomcover735-735';
+const SH_BUILD='2026-12-22-luckybag-myroom737-737';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -16950,6 +16950,62 @@ renderRooms=function(){var out=_renderRooms735.apply(this,arguments);try{decorat
 try{if(typeof _homeFallbackLoad==='function')_homeFallbackLoad()}catch(e){}
 try{decorate735()}catch(e){}
 setInterval(function(){try{if(document.hidden)return;var p=document.getElementById('popularBox');if(!p||p.offsetParent===null)return;decorate735()}catch(e){}},2000);
+}catch(e){}})();
+</script>
+<script id="sh736">/*Board736 owner nijer DP tap profile: karon Board397 tapSeat wrapper mySeat seat-e tap return kore dito, tai Board730 fix pouchato na. Ekhon shesh wrapper occupied nijer seat-e profile sheet. Room top owner DP + comment DP nijer holeo sheet/page. Visitor count barbe na (publishVisitEvent self guard eki). Voice hat na seat manual auto-reload na.*/
+(function(){try{
+function ownSheet736(){try{seatProfileById(me.id)}catch(e){try{openProfileDetail()}catch(e2){}}}
+var _tap736=tapSeat;
+tapSeat=async function(no){no=Number(no);
+ try{if(room&&me){var s=(seats||[]).find(function(x){return Number(x.seat_no)===no});
+  if((s&&String(s.profile_id)===String(me.id))||(mySeat&&Number(mySeat.seat_no)===no)){seatLongPressNo=null;ownSheet736();return}}}catch(e){}
+ return _tap736(no)};
+/* room top owner DP: nijer room hole thumb tap-e nijer profile, onner room-e ager members list eki */
+document.addEventListener('click',function(ev){
+ try{var th=ev.target&&ev.target.closest?ev.target.closest('#roomCoverThumb'):null;
+  if(th&&room&&me&&String(room.owner_id)===String(me.id)){ev.preventDefault();ev.stopPropagation();ownSheet736()}}catch(e){}
+},true);
+/* comment DP/name/ID: nijer holeo profile sheet (openChatProfile eki rasta, fallback shoho) */
+if(typeof openChatProfile==='function'){var _ocp736=openChatProfile;
+ openChatProfile=function(pid){pid=Number(pid);
+  if(me&&String(pid)===String(me.id)){ownSheet736();return}
+  return _ocp736(pid)}}
+}catch(e){}})();
+</script>
+<style id="sh737css">
+/*Board737 profile My Room click + Lucky Bag thik jayga. profHead (z2, pore DOM) profRoom button dheke dito, click pouchato na.*/
+.profCoverBg,.profCircle{pointer-events:none!important}
+.profRoom{position:absolute!important;z-index:30!important;pointer-events:auto!important;cursor:pointer}
+.profActions{position:sticky;z-index:30}
+.profActions button{pointer-events:auto!important;cursor:pointer}
+.sh722bagCup{margin-top:6px!important}
+#sh720float{left:10px!important;right:auto!important;top:calc(env(safe-area-inset-top,0px) + 198px)!important;bottom:auto!important;z-index:90!important;width:50px!important;height:50px!important}
+</style>
+<script id="sh737">/*Board737: (1) Board736 owner DP tap shoho push. (2) Profile upore LIVE/My Room + niche My Room/Enter Room click-e sorasori sei room enter — capture handler, modal bondho kore enterRoom, eki room hole returnRoom. (3) Lucky Bag: cup-er niche pill eki, float bag cup-er thik niche, banner shudhu charlei — fast 3s poll jeno 9s banner miss na hoy, Go enter, claim prothom 30 (Board720 shares verify). (4) Country: 249 country flag+name signup/profile edit, profile/room card flag, search country, default Bangladesh (Board400 verify). Voice hat na seat manual auto-reload na.*/
+(function(){try{
+document.addEventListener('click',function(ev){
+ try{var b=ev.target&&ev.target.closest?ev.target.closest('.profRoom,.profActions button'):null;if(!b)return;
+  var oc=b.getAttribute('onclick')||'';var m=oc.match(/enterRoom\((\d+)\)/);
+  var txt=(b.textContent||'').trim();
+  if(m){ev.preventDefault();ev.stopPropagation();try{closeModal()}catch(e){}enterRoom(Number(m[1]));return}
+  if(/My Room/.test(txt)&&oc.indexOf('enterOwnRoom')>=0){ev.preventDefault();ev.stopPropagation();try{closeModal()}catch(e){}enterOwnRoom()}
+ }catch(e){}
+},true);
+/* Lucky Bag fast banner poll: Board720 poll 8s, 9s banner miss hote parto */
+var seen737={},busy737=false;
+window.sh737Go=function(rid){try{hideBanner()}catch(e){}enterRoom(Number(rid));setTimeout(function(){try{toast('🧧 Tap the red Lucky Bag under the cup to claim!')}catch(e){}},600)};
+async function poll737(){if(!db||!me||busy737||document.hidden)return;busy737=true;
+ try{var q=await db.from('messages').select('id,room_id,profile_id,text').eq('name','__SH_LUCKY_BAG__').order('id',{ascending:false}).limit(3);
+  (q.data||[]).forEach(function(row){try{var b=JSON.parse(row.text);if(!b||!b.key||seen737[b.key])return;
+   var age=Date.now()-(b.at||0);if(age<0||age>9000)return;seen737[b.key]=1;
+   if(String(b.fromId)===String(me.id))return;
+   if(document.querySelector('.sh720bagBanner'))return;
+   var pic=b.roomPic||b.fromPic||'';var rid=b.roomDisplay||(100000+Number(b.roomId||0));
+   var html='<div class="sh720bagBanner" onclick="sh737Go('+Number(b.roomId)+')">'+(pic?'<span class="sh723bagPic" style="background-image:url(&quot;'+String(pic).replace(/"/g,'%22')+'&quot;)"></span>':'<span class="sh720bagIcon">🧧</span>')+'<span style="flex:1;min-width:0"><b>🧧 '+esc(b.fromName||'SH User')+' sent a Lucky Bag</b><br><small>🎙️ '+esc(b.roomName||'SH-Group')+' · Room ID: '+esc(String(rid))+' · 🪙 '+fmt(b.amount)+' · <b id="rocketGoCount">'+Math.max(1,9-Math.floor(age/1000))+'s</b></small></span><button type="button" class="sh720bagBtn" onclick="event.stopPropagation();sh737Go('+Number(b.roomId)+')">Go</button></div>';
+   showBanner(html,b.roomId,Math.max(1,9-Math.floor(age/1000)),{kind:'gift',key:b.key});
+  }catch(e){}});
+ }catch(e){}finally{busy737=false}}
+setInterval(poll737,3000);setTimeout(poll737,1500);
 }catch(e){}})();
 </script>
 </body></html>
