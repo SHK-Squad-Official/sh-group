@@ -17203,4 +17203,21 @@ try{var _739Veh=showVehicleEffectFor;
  showVehicleEffectFor=function(name,icon,veh,pid,svip){var r=_739Veh.apply(this,arguments);tagEntry739(document.getElementById('entryOverlay'),svip);return r};}catch(e){}
 }catch(e){}})();
 </script>
+
+<style id="sh739bg">
+/* Board739 add: room background norom premium — code-er moto govir norom gradient, ujjol teal/purple/water ring chokhe lage bole komano. Seat/comment poriskar. */
+#roomView{background:radial-gradient(ellipse 85% 38% at 50% -6%,rgba(94,168,175,.26),transparent 62%),radial-gradient(ellipse 55% 34% at 12% 20%,rgba(70,130,150,.16),transparent 68%),radial-gradient(ellipse 55% 34% at 88% 16%,rgba(90,110,160,.14),transparent 68%),linear-gradient(180deg,#0c2638 0%,#0f3644 38%,#11404a 62%,#0d2f3e 84%,#0a2233 100%)!important}
+#roomView:before{background:radial-gradient(ellipse 90% 60% at 50% 42%,transparent 55%,rgba(4,16,26,.28) 100%),linear-gradient(180deg,rgba(255,255,255,.045),transparent 26%,transparent 72%,rgba(3,14,24,.22))!important;animation:none!important}
+#roomView:after{opacity:.45!important}
+#roomView[data-theme="golden"]:before,#roomView[data-theme="blue"]:before,#roomView[data-theme="pink"]:before,#roomView[data-theme="ripple"]:before,#roomView[data-theme="blaze"]:before,#roomView[data-theme="vipgold"]:before{opacity:.62!important;animation:none!important}
+#roomView[data-theme="custom"]:before{opacity:.30!important}
+#roomView .welcomebox,#roomView .announcebox{background:rgba(7,28,40,.58)!important}
+#roomView #chat .chatText{background:rgba(7,26,38,.60)!important}
+#roomView .seat small{text-shadow:0 1px 4px rgba(0,0,0,.75)!important}
+/* Home water background halka norom */
+body{background:linear-gradient(180deg,#dff3ec 0%,#eef8f4 300px,#f7fbf9 100%)!important}
+body::before{opacity:.35!important;animation-duration:26s!important}
+body::after{opacity:.30!important}
+html.sh-lite body::before,html.sh-ulite body::before{opacity:.22!important}
+</style>
 </body></html>
