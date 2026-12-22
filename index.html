@@ -5193,7 +5193,7 @@ function clearSearch(){closeSearchPanel()}
 
 
 let _homeRenderTimer=null;
-function renderRoomsSoon(){if(_homeRenderTimer)return;_homeRenderTimer=setTimeout(()=>{_homeRenderTimer=null;renderRooms();renderMe()},120)}
+function renderRoomsSoon(){if(_homeRenderTimer)return;_homeRenderTimer=setTimeout(()=>{_homeRenderTimer=null;renderRooms();if(document.body.classList.contains('page-me'))renderMe()},120)}
 let _homeServerDown=false;
 function _homeFallbackLoad(){try{if(allRooms.length)return;const c=JSON.parse(localStorage.getItem('shg_rooms_fallback_v1')||'null');if(c&&Array.isArray(c.rooms)&&c.rooms.length){allRooms=c.rooms;roomCounts=c.counts||{};roomHosts=c.hosts||{}}}catch(e){}}
 function _homeFallbackSave(){try{const rooms=allRooms.slice(0,40).map(r=>({id:r.id,owner_id:r.owner_id,name:r.name,announcement:r.announcement||''}));localStorage.setItem('shg_rooms_fallback_v1',JSON.stringify({rooms:rooms,counts:roomCounts,hosts:roomHosts,at:Date.now()}))}catch(e){}}
@@ -5230,7 +5230,7 @@ syncFollows(false);syncFamily(false);
 }catch(e){_homeServerDown=true;_homeFallbackLoad();if(ownRoom&&!allRooms.some(r=>String(r.id)===String(ownRoom.id)))allRooms.push(ownRoom);if(ownRoom&&!(roomCounts[ownRoom.id]>0))roomCounts[ownRoom.id]=1;setTimeout(()=>{if(!document.hidden)loadRooms(true)},8000)}
 renderRooms();renderMe()}
 let searchTimer=null,searchSeq=0;
-function searchAll(){const b=document.getElementById('searchBox');(document.getElementById('searchWrap')||{classList:{toggle:function(){}}}).classList.toggle('hasText',!!(b&&b.value));renderRooms();clearTimeout(searchTimer);searchTimer=setTimeout(runSearch,350)}
+function searchAll(){const b=document.getElementById('searchBox');(document.getElementById('searchWrap')||{classList:{toggle:function(){}}}).classList.toggle('hasText',!!(b&&b.value));clearTimeout(searchTimer);searchTimer=setTimeout(runSearch,260)}
 async function runSearch(){const box=document.getElementById('searchResults');if(!box)return;const q=((document.getElementById('searchBox')||{}).value||'').trim();const seq=++searchSeq;
 if(!q){searchLastRooms=[];searchLastUsers=[];renderSearchResults();return}
 box.innerHTML='<div class="searchEmptyPage">🔍 Searching…</div>';
@@ -5321,9 +5321,11 @@ return `<span class="sa roomCover ${cls||''}" ${cv?`style="background-image:url(
 roomBox.innerHTML=slot(rooms[1],1,'','🥈')+slot(rooms[0],0,'mid','👑')+slot(rooms[2],2,'','🥉')}
 if(typeof maybeLoadRanking==='function')maybeLoadRanking()}
 
-function renderRooms(){renderHomeShortcuts();const q=((document.getElementById('searchBox')||{}).value||'').toLowerCase();
+function renderRooms(){const q=((document.getElementById('searchBox')||{}).value||'').toLowerCase();
 const _cnt=r=>Math.max(roomCounts[r.id]||0,(room&&String(room.id)===String(r.id))?(seats||[]).length:0);
 const list=allRooms.filter(r=>_cnt(r)>0&&(!q||r.name.toLowerCase().includes(q)||String(roomDisplayId(r)).includes(q)||String(r.id)===q)).sort((a,b)=>_cnt(b)-_cnt(a)||Number(b.id)-Number(a.id)).slice(0,40);
+const _rsig=q+'|'+list.map(r=>r.id+':'+_cnt(r)+':'+r.name+':'+(roomCoverOf(r)?1:0)+':'+svipOf(r.owner_id)).join(',')+'|'+((extra.contrib||[]).length)+'|'+_homeServerDown+'|'+((typeof rankTopCache!=='undefined'&&rankTopCache)?rankTopCache.map(x=>x.id+':'+x.coins).join(','):'');
+const _rbox=document.getElementById('rooms');if(_rsig===renderRooms._sig&&_rbox&&_rbox.innerHTML)return;renderRooms._sig=_rsig;renderHomeShortcuts();
 const covers=['linear-gradient(150deg,#4a148c,#d81b60,#ff8a00)','linear-gradient(150deg,#0d47a1,#00838f,#00c896)','linear-gradient(150deg,#311b92,#7b2ff7,#f107a3)','linear-gradient(150deg,#00695c,#26a69a,#ab47bc)','linear-gradient(150deg,#1a237e,#3949ab,#00acc1)','linear-gradient(150deg,#4e342e,#ad1457,#ffb300)'];
 const bars='<svg viewBox="0 0 16 12" fill="#fff"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="4.5" width="3" height="7.5" rx="1"/><rect x="9" y="2" width="3" height="10" rx="1"/><rect x="13" y="0" width="3" height="12" rx="1" opacity=".45"/></svg>';
 document.getElementById('rooms').innerHTML=list.map((r,_ri)=>{const cv=_ri<16?roomCoverOf(r):'';const sv=svipOf(r.owner_id);
@@ -8080,7 +8082,7 @@ openModal(`<div class="gameSheet greedyBg"><div class="gameTitleRow"><h3>ℹ️ 
 <h4 style="text-align:center;color:#ffe082;margin:12px 0 7px">📜 Full History — winner, my bet, and win or loss for each round</h4>
 <div class="greedyInfoList">${rows.join('')}</div>
 <button class="gold" onclick="openGame(currentGame,currentGameName)">← Back to Greedy</button></div>`)}
-function startGreedyClock(){clearGameTimer();greedyLastPhase='';settleStaleGreedy().finally(()=>{if(!document.getElementById('greedyBody'))return;greedyTick();gameTimer=setInterval(greedyTick,70)})}
+function startGreedyClock(){clearGameTimer();greedyLastPhase='';settleStaleGreedy().finally(()=>{if(!document.getElementById('greedyBody'))return;greedyTick();gameTimer=setInterval(greedyTick,120)})}
 
 const CRAZY_CHIPS=[100,1000,5000,10000,50000,100000,500000,1000000,5000000];
 function crazyInfo(now){const sec=Math.floor((now||Date.now())/1000),round=Math.floor(sec/45),t=sec%45;
@@ -8295,7 +8297,7 @@ openModal(`<div class="gameSheet greedyBg crazyBg"><div class="gameTitleRow"><h3
 <h4 style="text-align:center;color:#ffe082;margin:12px 0 7px">📜 Full History — winner, my bet, and win or loss for each round</h4>
 <div class="greedyInfoList">${rows.join('')}</div>
 <button class="gold" onclick="openGame(currentGame,currentGameName)">← Back to Crazy Fruit</button></div>`)}
-function startCrazyClock(){clearGameTimer();crazyLastPhase='';settleStaleCrazy().finally(()=>{if(!document.getElementById('crazyBody'))return;crazyTick();gameTimer=setInterval(crazyTick,70)})}
+function startCrazyClock(){clearGameTimer();crazyLastPhase='';settleStaleCrazy().finally(()=>{if(!document.getElementById('crazyBody'))return;crazyTick();gameTimer=setInterval(crazyTick,120)})}
 
 const LUDO_COLORS=['red','green','yellow','blue'];
 const LUDO_NAMES=['Red','Green','Yellow','Blue'];
@@ -10969,7 +10971,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-rocket-wing731-731';
+const SH_BUILD='2026-12-22-fast732-732';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -11030,7 +11032,7 @@ window.addEventListener('focus',()=>{if(!me)checkGoogleSession()});
 /*Board392: Home/minimize/pagehide-e seat delete hobe na, seat+voice thakbe*/
 window.addEventListener('beforeunload',()=>{if(me){try{localStorage.setItem('shg_me',JSON.stringify(me))}catch(e){}}});
 if(me){if(!db)seedLocal();showApp();loadRooms();ensureOwnRoom();startAdminSync()}
-setInterval(()=>{if(me&&(!room||roomMinimized)&&!document.hidden&&navigator.onLine&&document.body.classList.contains('page-home'))loadRooms()},6000);
+setInterval(()=>{if(me&&(!room||roomMinimized)&&!document.hidden&&navigator.onLine&&document.body.classList.contains('page-home')&&!document.body.classList.contains('search-open'))loadRooms()},10000);
 
 let shLastHomeBack=0,shBackExiting=false;
 function shVisible(el){return !!(el&&el.style.display!=='none'&&getComputedStyle(el).display!=='none'&&getComputedStyle(el).visibility!=='hidden')}
@@ -12921,7 +12923,7 @@ pollRocketLaunches=async function(force){
   return true;
  }catch(e){return false}finally{_348Polling=false}
 };
-setInterval(()=>{if(me&&!document.hidden&&navigator.onLine)pollRocketLaunches()},2000);
+/*Board732: duplicate rocket poll sorano, 900ms poll-i cholbe*/
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&me)setTimeout(()=>pollRocketLaunches(true),300)});
 setTimeout(()=>{if(me)pollRocketLaunches(true)},1200);
 /* Publish dedupe: same launch key once per 10 minutes per device. */
@@ -13903,7 +13905,7 @@ function wrap372(name){try{
 wrap372('leaveRoom');wrap372('keepRoom');wrap372('showPage');
 wrap372('returnRoom');wrap372('enterRoom');
 wrap372('openGame');wrap372('closeModal');wrap372('closeGameModal');
-setInterval(sweep372,200);
+setInterval(sweep372,1000);
 document.addEventListener('visibilitychange',function(){sweep372()});
 sweep372();
 }catch(e){}})();
@@ -14595,7 +14597,7 @@ setInterval(function(){try{
   &&Date.now()-e.at<120000&&!seen381[e.key]})
   .sort(function(a,b){return a.at-b.at||a.tier-b.tier});
  for(var i=0;i<list.length;i++){if(showEntry381(list[i]))break}
-}catch(e){}},700);
+}catch(e){}},1200);
 }catch(e){}})();
 </script>
 
@@ -14661,9 +14663,8 @@ function renderEvent(){try{
  var live=null,first=null;
  for(var i=0;i<list.length;i++){if(!first)first=list[i];if(list[i]&&list[i].live){live=list[i];break}}
  var el=document.getElementById('s382EvTxt');if(!el)return;
- if(live)el.innerHTML='<span class="s382live">🔴 LIVE</span><br>'+esc(String(live.title||'Event').slice(0,26));
- else if(first)el.textContent=String(first.title||'Upcoming event').slice(0,30);
- else el.textContent='Tap to see events';
+ var _h=live?('<span class="s382live">🔴 LIVE</span><br>'+esc(String(live.title||'Event').slice(0,26))):esc(first?String(first.title||'Upcoming event').slice(0,30):'Tap to see events');
+ if(el._sh732h!==_h){el._sh732h=_h;el.innerHTML=_h}
 }catch(e){}}
 
 /* support slide: room weekly total + amar progress/claim (server total, rsLoad cache) */
@@ -14697,7 +14698,7 @@ function vis382(){try{
  box.style.display=showIt?'block':'none';
  if(showIt){renderEvent();renderSupport()}
 }catch(e){}}
-setInterval(vis382,700);vis382();
+setInterval(vis382,1500);vis382();
 }catch(e){}})();
 </script>
 
@@ -15986,7 +15987,7 @@ function decorate408(card){
 }
 function scan408(){document.querySelectorAll('.annCard').forEach(decorate408)}
 scan408();
-new MutationObserver(function(){scan408()}).observe(document.body,{childList:true,subtree:true});
+new MutationObserver(function(){if(window._sh732t408)return;window._sh732t408=setTimeout(function(){window._sh732t408=null;scan408()},350)}).observe(document.body,{childList:true,subtree:true});
 }catch(e){}})();
 </script>
 
@@ -16173,7 +16174,7 @@ function decorate418(){
  });
 }
 decorate418();
-new MutationObserver(function(){decorate418()}).observe(document.body,{childList:true,subtree:true});
+new MutationObserver(function(){if(window._sh732t418)return;window._sh732t418=setTimeout(function(){window._sh732t418=null;decorate418()},350)}).observe(document.body,{childList:true,subtree:true});
 }catch(e){}})();
 </script>
 
@@ -16202,7 +16203,7 @@ function decorate419(){
  });
 }
 decorate419();
-new MutationObserver(function(){decorate419()}).observe(document.body,{childList:true,subtree:true});
+new MutationObserver(function(){if(window._sh732t419)return;window._sh732t419=setTimeout(function(){window._sh732t419=null;decorate419()},350)}).observe(document.body,{childList:true,subtree:true});
 }catch(e){}})();
 </script>
 
@@ -16311,7 +16312,7 @@ function decorate422(){
 }
 var _ow422=(typeof openWallet==='function')?openWallet:null;
 if(_ow422){openWallet=function(){var out=_ow422.apply(this,arguments);try{decorate422()}catch(e){}return out}}
-try{new MutationObserver(function(){decorate422()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+try{new MutationObserver(function(){if(window._sh732t422)return;window._sh732t422=setTimeout(function(){window._sh732t422=null;decorate422()},350)}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 decorate422();
 }catch(e){}})();
 </script>
@@ -16338,7 +16339,7 @@ function decorate423(){
   row.classList.add('sh423done');
  });
 }
-try{new MutationObserver(function(){decorate423()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+try{new MutationObserver(function(){if(window._sh732t423)return;window._sh732t423=setTimeout(function(){window._sh732t423=null;decorate423()},350)}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 decorate423();
 }catch(e){}})();
 </script>
@@ -16610,7 +16611,7 @@ function decorateMine(){
  });
 }
 if(typeof homeList==='function'){var _hl=homeList;homeList=function(){var out=_hl.apply(this,arguments);try{decorateMine()}catch(e){}return out}}
-setInterval(function(){try{if(document.getElementById('mineList'))decorateMine()}catch(e){}},4000);
+setInterval(function(){try{if(!document.hidden&&document.body.classList.contains('page-home')&&document.getElementById('mineList'))decorateMine()}catch(e){}},8000);
 try{decorateMine()}catch(e){}
 }catch(e){}})();
 </script>
@@ -16746,4 +16747,40 @@ function sh731GiftFeed(gv){try{
 }catch(e){}}
 </script>
 <style id="sh731bcss">.sh731gift{background:linear-gradient(90deg,rgba(255,45,120,.28),rgba(255,183,0,.28))!important;border:1px solid rgba(255,215,106,.55);color:#fff!important}.sh731gift b{color:#ffe082}</style>
+
+<style id="sh732">
+/*Board732 web fast: blur/shadow/animation halka, dekhte eki. Voice/seat hat nai.*/
+#rooms .card.room.sh719{box-shadow:0 4px 14px rgba(124,58,237,.20)!important}
+#rooms .card.room.sh719:before{animation:none!important}
+#rooms .card.room.sh719:after{box-shadow:none!important}
+.sh722liveLight{animation-duration:3.4s!important;box-shadow:0 4px 14px rgba(0,0,0,.45)!important}
+.sh722bars em{animation-duration:1s!important}
+html.sh-lite .sh722bars em,html.sh-ulite .sh722bars em,html.sh-slow .sh722bars em{animation:none!important}
+.svipname.svipredbluerun.svipname9{filter:brightness(1.25) saturate(1.4) drop-shadow(0 0 7px rgba(255,109,0,.85))!important;animation:redBlueNameRunLTR 6.5s linear infinite,sh722nameFire 1.6s ease-in-out infinite alternate!important}
+.sheet,.modalCard,#bottomNav,#homeHeader{backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+html.sh-lite .sheet,html.sh-lite .modalCard,html.sh-ulite .sheet,html.sh-ulite .modalCard,html.sh-slow .sheet,html.sh-slow .modalCard{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.listrow,.menurow,.searchRow,.mineRow{content-visibility:auto;contain-intrinsic-size:auto 56px}
+.giftTile{content-visibility:auto;contain-intrinsic-size:auto 76px}
+#chat .msg{contain:layout style}
+.seat .avatarwrap{will-change:auto}
+.rocketOverlay .r343Wing,.rocketOverlay .r343Top,.rocketOverlay .rocketTop1{will-change:transform}
+img{content-visibility:auto}
+</style>
+<script id="sh732js">
+/*Board732: low-end phone-e auto lite (FPS dekhe), chobi lazy. Voice/seat hat nai, auto-reload na.*/
+(function(){try{
+var dm=navigator.deviceMemory||0,hc=navigator.hardwareConcurrency||0;
+function liteOn(){document.documentElement.classList.add('sh-lite','sh363lite');if(document.body)document.body.classList.add('sh-lite')}
+if((dm&&dm<=2)||(hc&&hc<=2))liteOn();
+else if(!document.documentElement.classList.contains('sh-lite')){
+ var frames=0,last=performance.now(),slow=0;
+ function step(t){var d=t-last;last=t;if(d>0&&d<500){frames++;if(d>34)slow++}
+  if(frames<90){requestAnimationFrame(step)}
+  else if(slow>45)liteOn()}
+ requestAnimationFrame(step);
+}
+function lazy732(){document.querySelectorAll('img:not([loading])').forEach(function(i){i.loading='lazy';i.decoding='async'})}
+lazy732();
+}catch(e){}})();
+</script>
 </body></html>
