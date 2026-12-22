@@ -10971,7 +10971,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-svip9-micwave742-742';
+const SH_BUILD='2026-12-22-store-svip-frame743-743';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -17391,6 +17391,205 @@ fixDp742(document);tagSvip742();
 try{var mo=new MutationObserver(function(muts){var need=false;muts.forEach(function(mu){if(mu.addedNodes&&mu.addedNodes.length)need=true});if(need){fixDp742(document);tagSvip742()}});
  mo.observe(document.body,{childList:true,subtree:true});}catch(e){}
 try{if(typeof renderSeats==='function'&&!renderSeats.__sh742){var _r=renderSeats;renderSeats=function(){var x=_r.apply(this,arguments);tagSvip742();return x};renderSeats.__sh742=1}}catch(e){}
+}catch(e){}})();
+</script>
+
+<style id="sh743css">
+/* Board743: Store SVIP1-9 frame card-e asol frame (dana/crown/ribbon/ring/gems) DP-r charpashe code ronge.
+   Root cause: .storePreview span{position:relative} frame-er ring/crown/ribbon span-guloke flow-te namiye dito,
+   ar preview box-er rong frame-er ronger moto howay dana mishe jeto. Ekhon dark premium box-e frame poriskar.
+   Original sajano, asset copy na. Voice hat na seat manual auto-reload na. */
+#sheet .storeCard.sh743card{overflow:hidden!important}
+#sheet .storeCard .storePreview.sh743prev,#modal .storePreview.sh743prev{
+ background:radial-gradient(ellipse 90% 70% at 50% 42%,rgba(255,255,255,.14),transparent 62%),linear-gradient(160deg,#16283e 0%,#0d1b2c 55%,#122740 100%)!important;
+ overflow:hidden!important;display:grid!important;place-items:center!important;text-shadow:none!important}
+#sheet .storeCard .storePreview.sh743prev{height:172px!important;min-height:172px!important}
+#modal .storePreview.sh743prev{height:292px!important;min-height:292px!important}
+.storePreview.sh743prev:before{display:none!important;content:none!important}
+.storePreview.sh743prev span{animation:none!important}
+.sh743Wrap{position:relative;width:88px;height:88px;margin:auto;overflow:visible}
+.sh743Wrap.big{width:154px;height:154px}
+.sh743Wrap .sh743Dp{position:absolute;inset:15%;border-radius:50%;overflow:hidden;display:grid;place-items:center;
+ background:linear-gradient(145deg,#315a6b,#122b3a);color:#fff;font-weight:1000;font-size:30px;
+ border:2.5px solid rgba(255,255,255,.95);box-shadow:0 6px 16px rgba(0,0,0,.5);z-index:3}
+.sh743Wrap.big .sh743Dp{font-size:52px}
+.sh743Wrap .sh743Dp img{width:100%;height:100%;object-fit:cover;display:block}
+.sh743Wrap .pfWrap{position:absolute!important;inset:15%!important;overflow:visible!important;pointer-events:none!important;z-index:2!important}
+.sh743Wrap .sfWing{position:absolute!important;top:6%!important;width:58%!important;height:88%!important;z-index:0!important;
+ pointer-events:none!important;filter:drop-shadow(0 4px 6px rgba(0,0,0,.55)) drop-shadow(0 0 9px var(--sfglow))!important}
+.sh743Wrap .sfWing.l{left:-44%!important;right:auto!important;transform-origin:96% 78%!important;animation:sh741FlapL 2.6s ease-in-out infinite!important}
+.sh743Wrap .sfWing.r{right:-44%!important;left:auto!important;transform-origin:4% 78%!important;animation:sh741FlapR 2.6s ease-in-out infinite!important}
+.sh743Wrap .sfRing{position:absolute!important;inset:-7px!important;border-width:5px!important;z-index:4!important;
+ pointer-events:none!important;animation:sfGlow 2s ease-in-out infinite alternate!important}
+.sh743Wrap .sfCrown{position:absolute!important;left:50%!important;width:38px!important;height:24px!important;top:-25px!important;
+ z-index:8!important;pointer-events:none!important;animation:sh739Crown 2.6s ease-in-out infinite!important}
+.sh743Wrap.big .sfCrown{width:54px!important;height:34px!important;top:-35px!important}
+.sh743Wrap .sfGem{position:absolute!important;width:12px!important;height:12px!important;top:56%!important;border-width:2px!important;
+ z-index:7!important;pointer-events:none!important}
+.sh743Wrap .sfGem.gl{left:-10px!important}.sh743Wrap .sfGem.gr{right:-10px!important}
+.sh743Wrap.big .sfGem{width:16px!important;height:16px!important}
+.sh743Wrap.big .sfGem.gl{left:-13px!important}.sh743Wrap.big .sfGem.gr{right:-13px!important}
+.sh743Wrap .sfSpark{position:absolute!important;font-size:15px!important;z-index:7!important;pointer-events:none!important;
+ animation:sfTwinkle 1.7s ease-in-out infinite!important}
+.sh743Wrap .sfSpark.s1{right:-13px!important;top:6%!important}
+.sh743Wrap .sfSpark.s2{left:-13px!important;top:22%!important;font-size:12px!important}
+.sh743Wrap .sfRibbon{position:absolute!important;left:50%!important;transform:translateX(-50%)!important;bottom:-16px!important;
+ font-size:9px!important;padding:4px 11px!important;z-index:8!important;border-width:1.6px!important;pointer-events:none!important;
+ background-size:220% auto!important;animation:sh739Shine 4s ease-in-out infinite alternate!important}
+.sh743Wrap.big .sfRibbon{font-size:12px!important;padding:5px 15px!important;bottom:-20px!important}
+html.sh-lite .sh743Wrap .sfWing,html.sh-slow .sh743Wrap .sfWing,html.sh-ulite .sh743Wrap .sfWing{animation-duration:5.2s!important}
+html.sh-lite .sh743Wrap .sfSpark,html.sh-ulite .sh743Wrap .sfSpark{animation-duration:3.4s!important}
+html.sh-lite .sh743Wrap .sfCrown,html.sh-ulite .sh743Wrap .sfCrown{animation-duration:5.2s!important}
+@media(max-width:360px){.sh743Wrap{width:80px;height:80px}.sh743Wrap .sfWing{width:54%!important}
+ .sh743Wrap .sfWing.l{left:-40%!important}.sh743Wrap .sfWing.r{right:-40%!important}}
+@media(prefers-reduced-motion:reduce){.sh743Wrap .sfWing,.sh743Wrap .sfCrown{animation-duration:7s!important}}
+</style>
+<script id="sh743">
+/*Board743: Store SVIP1-9 frame card + Preview-te asol dana/crown/ribbon/ring/gems frame DP-r charpashe code ronge,
+  boro frame animation (flap/glow/spark/crown bob/ribbon shine). Re-render holeo observer diye abar bosbe.
+  Voice hat na seat manual auto-reload na.*/
+(function(){try{
+var PAL=[null,
+['#f0d0a8','#c98a54','#8a5a3b','#5a3825','#d9a066','rgba(201,138,84,.95)','#4a2c1a','#a06a42','#e8c39a'],
+['#ffffff','#a8b8d8','#7a90bc','#3a4460','#c8d4ec','rgba(168,184,216,.95)','#2c3550','#7a90bc','#e8eef8'],
+['#e8d8ff','#b48ae8','#8a5ad6','#4a2a8a','#dcc4ff','rgba(154,106,224,.95)','#3a1f70','#8a5ad6','#dcc4ff'],
+['#d8ffd8','#7ae89a','#2fbf5a','#0a5a2a','#b8f0c8','rgba(47,191,90,.95)','#074a22','#1f9a4a','#b8f0c8'],
+['#d8f4ff','#6ad0f0','#2a9ae0','#0a2a7a','#bdeaff','rgba(42,154,224,.95)','#082a66','#1f7ac8','#bdeaff'],
+['#fff8d8','#ffe97a','#f0c020','#8a5f00','#fff3c4','rgba(240,192,32,.98)','#7a5200','#e0aa00','#fff3c4'],
+['#fff0d8','#ffc46a','#f08a00','#8a3d00','#ffe0b0','rgba(240,138,0,.98)','#7a3400','#e87800','#ffe0b0'],
+['#ffe0d8','#ff9a7a','#e03040','#7a0a1a','#ffc4b0','rgba(224,48,64,.98)','#660818','#c81f33','#ffc4b0'],
+['#fff3c4','#ffd54f','#d99a00','#6a3d00','#ff8a00','rgba(255,170,0,1)','#5a3200','#c88600','#ffe97a']];
+function vars(lv){var t=PAL[lv];return '--sf1:'+t[0]+';--sf2:'+t[1]+';--sf3:'+t[2]+';--sf4:'+t[3]+';--sf5:'+t[4]+';--sfglow:'+t[5]+';--sfrib1:'+t[6]+';--sfrib2:'+t[7]+';--sfrib3:'+t[8]}
+function frameHtml743(lv,big){var dp='';
+ try{dp=(typeof extra!=='undefined'&&extra.avatar)?'<img src="'+String(extra.avatar).replace(/"/g,'&quot;')+'" alt="">':esc(((typeof me!=='undefined'&&me&&me.name)||'?')[0].toUpperCase())}catch(e){dp='👤'}
+ return '<div class="sh743Wrap'+(big?' big':'')+'"><div class="sh743Dp">'+dp+'</div><span style="'+vars(lv)+'" class="pfWrap frame-svip sv'+lv+'">'+seatFrameHtml({label:'SVIP'+lv})+'</span></div>'}
+function decorate743(){try{
+ document.querySelectorAll('#sheet .storeCard').forEach(function(card){
+  var b=card.querySelector('b');if(!b)return;var m=b.textContent.trim().match(/^SVIP([1-9]) Frame$/);if(!m)return;
+  var prev=card.querySelector('.storePreview');if(!prev)return;
+  if(prev.dataset.sh743===m[1]&&prev.querySelector('.sh743Wrap .sfWing'))return;
+  card.classList.add('sh743card');prev.classList.add('sh743prev');prev.dataset.sh743=m[1];
+  prev.innerHTML=frameHtml743(Number(m[1]),false);
+ })}catch(e){}}
+var _743Open=openStore;
+openStore=async function(tab){var r=await _743Open(tab);decorate743();setTimeout(decorate743,60);setTimeout(decorate743,350);return r};
+var _743Prev=previewStoreItem;
+previewStoreItem=function(name){var r=_743Prev(name);try{
+ var m=String(name||'').match(/^SVIP([1-9]) Frame$/);
+ if(m){var md=document.getElementById('modal');var prev=md&&md.querySelector('.storePreview');
+  if(prev){prev.classList.add('sh743prev');prev.dataset.sh743=m[1];prev.innerHTML=frameHtml743(Number(m[1]),true)}}
+}catch(e){}return r};
+decorate743();
+/* store re-render (tab bodol/Use refresh) hole frame abar bosbe — halka throttle */
+try{var pend=false;
+ new MutationObserver(function(){if(pend)return;
+  if(!document.querySelector('#sheet .storeCard'))return;
+  pend=true;requestAnimationFrame(function(){pend=false;decorate743()});
+ }).observe(document.body,{childList:true,subtree:true});
+}catch(e){}
+}catch(e){}})();
+</script>
+
+<style id="sh743dragoncss">
+/* Board743 add: SVIP9 dragon frame — SH nijer original dragon art (reference chobi copy na).
+   SVIP page boro dragon matha agun + SVIP9 ribbon + Identity coin/badge/frame card, Store SVIP9 frame-o dragon. */
+.dgSvg{display:block;overflow:visible}
+.dgHorn{fill:#ffe97a;stroke:#8a5f00;stroke-width:1.6;stroke-linejoin:round}
+.dgMane{fill:#e03040;stroke:#7a0a1a;stroke-width:1.4;stroke-linejoin:round}
+.dgHead{fill:#e8a812;stroke:#6a3d00;stroke-width:2;stroke-linejoin:round}
+.dgCheek{fill:#c88600;opacity:.85}
+.dgJaw{fill:#b96f00;stroke:#6a3d00;stroke-width:1.6;stroke-linejoin:round}
+.dgTooth{fill:#fff8e1;stroke:#d8c58d;stroke-width:.8;stroke-linejoin:round}
+.dgEyeW{fill:#fff}.dgEye{fill:#7a0a1a}.dgBrow{fill:none;stroke:#6a3d00;stroke-width:3;stroke-linecap:round}
+.dgFire1{fill:#ff6d00;opacity:.92}.dgFire2{fill:#ffb300;opacity:.95}.dgFire3{fill:#ffe97a}
+.dgFire{transform-origin:88px 52px;animation:dgFlick .55s ease-in-out infinite alternate}
+@keyframes dgFlick{from{transform:scale(.92) rotate(-1.5deg);opacity:.88}to{transform:scale(1.08) rotate(1.5deg);opacity:1}}
+.dgHeadBob{animation:dgBob 2.8s ease-in-out infinite}
+@keyframes dgBob{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-4px) rotate(-1.2deg)}}
+/* SVIP page hero dragon */
+.svipHero.dgHero .svipShield{width:210px;height:190px;clip-path:none;background:radial-gradient(ellipse 80% 70% at 50% 42%,rgba(255,150,0,.34),transparent 68%),linear-gradient(160deg,#2a1602,#171717 58%,#3a1c00);
+ border:2px solid #ffd54f;border-radius:26px;box-shadow:0 0 30px rgba(255,150,0,.75),inset 0 0 26px rgba(255,110,0,.35)}
+.svipHero.dgHero .svipShield:before{display:none}
+.svipHero.dgHero .dgSvg{width:196px;height:auto;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6)) drop-shadow(0 0 14px rgba(255,140,0,.8))}
+.dgRibbon{display:inline-block;margin-top:10px;padding:5px 26px;color:#fff8e1;font-weight:1000;letter-spacing:2px;font-size:15px;
+ background:linear-gradient(90deg,#7a0a1a,#e03040 30%,#ff8a00 55%,#c88600 80%,#5a3200);background-size:220% auto;
+ border:1.6px solid #ffe97a;border-radius:4px 4px 10px 10px;box-shadow:0 5px 14px rgba(0,0,0,.5),0 0 16px rgba(255,150,0,.8);
+ animation:sh739Shine 3.5s ease-in-out infinite alternate}
+.dgIdentity{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 16px}
+.dgIdCard{border:1.6px solid #ffd54f;border-radius:16px;padding:10px 4px 8px;text-align:center;color:#ffe9b0;font-weight:900;font-size:12.5px;
+ background:linear-gradient(165deg,#2a1a05,#171717 60%,#33200a);box-shadow:0 6px 16px rgba(0,0,0,.45),0 0 12px rgba(255,150,0,.35);cursor:pointer}
+.dgIdCard .dgIdArt{height:64px;display:grid;place-items:center;font-size:40px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}
+.dgIdCard .dgSvg{width:74px;height:auto}
+.dgIdCard .svipbadge{font-size:13px;padding:3px 12px}
+.dgIdCard small{display:block;color:#d8c58d;font-weight:700;margin-top:2px}
+/* Store SVIP9 dragon frame */
+.sh743Wrap .dgFrame{position:absolute;width:62%;top:-34%;z-index:6;pointer-events:none;
+ filter:drop-shadow(0 4px 6px rgba(0,0,0,.55)) drop-shadow(0 0 9px rgba(255,150,0,.9))}
+.sh743Wrap .dgFrame.l{left:-34%;transform:scaleX(-1)}
+.sh743Wrap .dgFrame.r{right:-34%}
+.sh743Wrap.big .dgFrame{width:58%;top:-30%}
+.sh743Wrap.big .dgFrame.l{left:-30%}.sh743Wrap.big .dgFrame.r{right:-30%}
+html.sh-lite .dgFire,html.sh-ulite .dgFire{animation-duration:1.1s!important}
+html.sh-lite .dgHeadBob,html.sh-ulite .dgHeadBob{animation-duration:5s!important}
+@media(prefers-reduced-motion:reduce){.dgFire,.dgHeadBob{animation-duration:2.4s!important}}
+</style>
+<script id="sh743dragon">
+/*Board743 add: SVIP9 dragon — original SVG dragon matha agun shoho (reference copy na).
+  SVIP page hero + SVIP9 ribbon + Identity coin/badge/frame card; Store SVIP9 frame-e dui pashe dragon matha.
+  Tabs SVIP1-9 scroll (SVIP10 system nai, fake tab na). Voice hat na seat manual auto-reload na.*/
+(function(){try{
+function dragonSvg(cls){return '<svg class="dgSvg '+(cls||'')+'" viewBox="0 0 130 96" aria-hidden="true">'
+ +'<g class="dgHeadBob">'
+ +'<path class="dgMane" d="M34 40 L14 30 L26 46 L10 44 L24 56 L12 62 L30 66 C24 56 26 46 34 40 Z"/>'
+ +'<path class="dgHorn" d="M40 30 C30 16 20 7 10 3 C20 15 27 25 31 37 Z"/>'
+ +'<path class="dgHorn" d="M54 24 C48 11 41 4 33 1 C40 11 45 19 47 29 Z"/>'
+ +'<path class="dgHead" d="M32 42 C38 26 56 17 74 21 L100 32 L114 42 L94 47 L106 56 L88 59 C76 71 56 75 44 66 C34 59 29 51 32 42 Z"/>'
+ +'<path class="dgCheek" d="M44 52 C54 45 68 44 78 50 C68 60 54 61 44 52 Z"/>'
+ +'<path class="dgJaw" d="M58 63 L88 59 L98 66 L76 74 C66 72 60 68 58 63 Z"/>'
+ +'<path class="dgTooth" d="M92 47 L96 47 L94 54 Z"/><path class="dgTooth" d="M102 45 L106 44 L104 51 Z"/>'
+ +'<path class="dgTooth" d="M84 60 L88 60 L86 54 Z"/>'
+ +'<circle class="dgEyeW" cx="66" cy="38" r="6.5"/><circle class="dgEye" cx="68" cy="38" r="3.2"/>'
+ +'<path class="dgBrow" d="M56 31 C63 27 72 27 78 31"/>'
+ +'<circle cx="104" cy="39" r="2.4" fill="#6a3d00"/>'
+ +'<g class="dgFire"><path class="dgFire1" d="M96 54 C108 52 120 56 128 66 C118 66 112 70 116 78 C106 72 98 65 96 54 Z"/>'
+ +'<path class="dgFire2" d="M97 57 C105 57 112 60 118 66 C111 66 107 69 109 74 C103 69 98 64 97 57 Z"/>'
+ +'<path class="dgFire3" d="M98 60 C103 60 107 62 110 66 C105 66 101 64 98 60 Z"/></g>'
+ +'</g></svg>'}
+function decorateDragonStore(){try{
+ document.querySelectorAll('#sheet .storePreview.sh743prev[data-sh743="9"] .sh743Wrap, #modal .storePreview.sh743prev[data-sh743="9"] .sh743Wrap').forEach(function(w){
+  if(w.querySelector('.dgFrame'))return;
+  w.insertAdjacentHTML('beforeend','<span class="dgFrame l">'+dragonSvg()+'</span><span class="dgFrame r">'+dragonSvg()+'</span>');
+ })}catch(e){}}
+var _dgOpen=openStore;
+openStore=async function(tab){var r=await _dgOpen(tab);decorateDragonStore();setTimeout(decorateDragonStore,80);setTimeout(decorateDragonStore,400);return r};
+var _dgPrev=previewStoreItem;
+previewStoreItem=function(name){var r=_dgPrev(name);decorateDragonStore();return r};
+var _dgSvip=openSVIP;
+openSVIP=function(tab){var r=_dgSvip(tab);try{
+ if(typeof svipTab!=='undefined'&&svipTab===9){
+  var hero=document.querySelector('#modal .svipHero');
+  if(hero&&!hero.classList.contains('dgHero')){
+   hero.classList.add('dgHero');
+   var sh=hero.querySelector('.svipShield');if(sh)sh.innerHTML=dragonSvg();
+   var h2=hero.querySelector('h2');if(h2)h2.textContent='SVIP 9 · Dragon';
+   var small=hero.querySelector('small');
+   var rib=document.createElement('div');rib.innerHTML='<span class="dgRibbon">SVIP 9</span>';
+   if(small)hero.insertBefore(rib,small);else hero.appendChild(rib);
+   var idn=document.createElement('div');idn.className='dgIdentity';
+   idn.innerHTML='<div class="dgIdCard" onclick="svipItem(\'coins\',9)"><div class="dgIdArt">🪙</div>SVIP Identity<small>Coin Reward</small></div>'
+    +'<div class="dgIdCard" onclick="svipItem(\'title\',9)"><div class="dgIdArt"><span class="svipbadge lv9">SVIP9</span></div>SVIP Identity<small>Badge</small></div>'
+    +'<div class="dgIdCard" onclick="openStore(\'Frame\')"><div class="dgIdArt">'+dragonSvg()+'</div>SVIP Identity<small>Dragon Frame</small></div>';
+   hero.insertAdjacentElement('afterend',idn);
+  }
+ }
+}catch(e){}return r};
+decorateDragonStore();
+try{var pend=false;
+ new MutationObserver(function(){if(pend)return;
+  if(!document.querySelector('.storePreview.sh743prev[data-sh743="9"]'))return;
+  pend=true;requestAnimationFrame(function(){pend=false;decorateDragonStore()});
+ }).observe(document.body,{childList:true,subtree:true});
+}catch(e){}
 }catch(e){}})();
 </script>
 </body></html>
