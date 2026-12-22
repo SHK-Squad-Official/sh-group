@@ -10956,7 +10956,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-luckybag30-live-svip9-722';
+const SH_BUILD='2026-12-22-luckybag-banner-live723-723';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -16481,9 +16481,9 @@ try{decorate719()}catch(e){}
 var W=[9,7.5,6.5,5.5,5,4.5,4.2,4,3.8,3.6,3.4,3.2,3,2.9,2.8,2.7,2.6,2.5,2.4,2.3,2.2,2.1,2,1.9,1.8,1.7,1.6,1.5,1.4,1.3],bags={},claims={},polling=false;
 function shares(a){var out=W.map(function(w){return Math.floor(a*w/100)});out[0]+=a-out.reduce(function(x,y){return x+y},0);return out}
 function left(b){return Math.max(0,Math.ceil(((b.at||0)+60000-Date.now())/1000))}
-function bannerHtml(b){return '<div class="sh720bagBanner" onclick="sh720Go(\''+b.key+'\')"><span class="sh720bagIcon">🧧</span><span style="flex:1"><b>'+esc(b.fromName||'SH User')+' sent a Lucky Bag</b><br><small>🎙️ '+esc(b.roomName||'SH-Group')+' theke asche · 🪙 '+fmt(b.amount)+' · First 30 claim · <b id="rocketGoCount">9s</b></small></span><span class="sh720bagBtn">Go</span></div>'}
-function showBag(b){bags[b.key]=b;floatBtn();
- if(left(b)<=0)return;
+function bannerHtml(b){var pic=b.roomPic||b.fromPic||'';var rid=b.roomDisplay||(100000+Number(b.roomId||0));return '<div class="sh720bagBanner" onclick="sh720Go(\''+b.key+'\')">'+(pic?'<span class="sh723bagPic" style="background-image:url(&quot;'+String(pic).replace(/"/g,'%22')+'&quot;)"></span>':'<span class="sh720bagIcon">🧧</span>')+'<span style="flex:1;min-width:0"><b>🧧 '+esc(b.fromName||'SH User')+' sent a Lucky Bag</b><br><small>🎙️ '+esc(b.roomName||'SH-Group')+' · Room ID: '+esc(String(rid))+' · 🪙 '+fmt(b.amount)+' · <b id="rocketGoCount">9s</b></small></span><button type="button" class="sh720bagBtn" onclick="event.stopPropagation();sh720Go(\''+b.key+'\')">Go</button></div>'}
+function showBag(b,quiet){bags[b.key]=b;floatBtn();
+ if(left(b)<=0||quiet)return;
  showBanner(bannerHtml(b),b.roomId,9,{kind:'gift',key:b.key});}
 function floatBtn(){var old=document.getElementById('sh720float');if(old)old.remove();
  var b=Object.values(bags).filter(function(x){return left(x)>0&&room&&String(room.id)===String(x.roomId)}).sort(function(a,c){return c.at-a.at})[0];
@@ -16496,7 +16496,7 @@ window.openLuckyBag=function(){openModal('<div class="sh720sheet"><div style="fo
  +'<br><button class="alt" onclick="bagRecord()">Record</button></div>')};
 window.dropBag=async function(a){if(!room)return toast('Enter a room first');if(!db||!me)return toast('Network not ready');
  if(!await spend(a))return;closeModal();
- var ev={key:'bag'+Date.now()+'-'+me.id,roomId:room.id,roomName:room.name||'SH-Group',fromId:me.id,fromName:me.name,amount:a,at:Date.now()};
+ var ev={key:'bag'+Date.now()+'-'+me.id,roomId:room.id,roomName:room.name||'SH-Group',roomDisplay:(typeof roomDisplayId==='function'?roomDisplayId(room):100000+Number(room.id)),roomPic:(typeof roomCoverOf==='function'?roomCoverOf(room):'')||'',fromPic:(typeof avatarOf==='function'?avatarOf(me.id,me):'')||'',fromId:me.id,fromName:me.name,amount:a,at:Date.now()};
  try{var r=await db.from('messages').insert({room_id:room.id,profile_id:me.id,name:'__SH_LUCKY_BAG__',text:JSON.stringify(ev)});
   if(r&&r.error)throw r.error;
   extra.bagRecord=extra.bagRecord||[];extra.bagRecord.push({amount:a,at:ev.at,key:ev.key});saveExtra();
@@ -16521,7 +16521,7 @@ async function poll(){if(!db||!me||polling||document.hidden)return;polling=true;
  try{var cur=shCursor('luckybag');var q=db.from('messages').select('id,room_id,profile_id,text').eq('name','__SH_LUCKY_BAG__');
   if(cur)q=q.gt('id',cur);q=await q.order('id',{ascending:!!cur}).limit(30);
   var rows=(q.data||[]).slice();rows.forEach(function(m){cur=Math.max(cur,Number(m.id)||0)});shSetCursor('luckybag',cur);
-  (cur&&rows.length?rows:rows.reverse()).forEach(function(m){try{var b=JSON.parse(m.text);if(b&&b.key&&left(b)>0)showBag(b)}catch(e){}});
+  (cur&&rows.length?rows:rows.reverse()).forEach(function(m){try{var b=JSON.parse(m.text);if(b&&b.key&&left(b)>0)showBag(b,Date.now()-(b.at||0)>9000)}catch(e){}});
  }catch(e){}finally{polling=false}}
 setInterval(poll,5000);setTimeout(poll,2500);
 /* Rocket: code colour per level + gift progress bar (launch/Go 9s/TOP system existing) */
@@ -16560,4 +16560,34 @@ html.sh-lite .sh722liveLight,html.sh-lite .sh722bars em,html.sh-lite .sh722bagCu
 html.sh-lite .sh722bars em{animation:sh722eq .7s ease-in-out infinite alternate!important}
 html.sh-lite .svipname.svipredbluerun.svipname9{animation:redBlueNameRunLTR 6.5s linear infinite,sh722nameFire 1.1s ease-in-out infinite alternate!important}
 </style>
+<style id="sh723">
+/*Board723 Lucky Bag niche+banner shudhu charle, LIVE Popular-e na Mine/vitore. Original CSS.*/
+.sh722bagCup{margin-top:16px!important}
+#rooms .sh719live{display:none!important}
+.sh723bagPic{flex:0 0 46px;width:46px;height:46px;border-radius:13px;background-size:cover;background-position:center;border:2px solid #ffc93c;box-shadow:0 5px 14px rgba(0,0,0,.35)}
+.sh720bagBtn{border:0;cursor:pointer;font-size:15px}
+.mineCoverWrap{position:relative}
+.sh723live{position:absolute;top:6px;left:6px;z-index:4;display:inline-flex;align-items:center;gap:5px;background:linear-gradient(160deg,#1a1a22,#000 70%);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:10px;font-weight:1000;letter-spacing:1px;border-radius:99px;padding:4px 8px;box-shadow:0 6px 16px rgba(0,0,0,.45),0 0 12px rgba(255,23,68,.4)}
+.sh723live i{width:7px;height:7px;border-radius:50%;background:#ff1744;box-shadow:0 0 9px #ff1744;animation:sh719pulse 1.1s ease-out infinite}
+.sh723liveCount{color:#ffe082;letter-spacing:0}
+</style>
+<script id="sh723js">
+/*Board723: Mine/Recent/Followed room live badge sundor. Voice/seat hat nai.*/
+(function(){try{
+function decorateMine(){
+ document.querySelectorAll('#mineList .mineRow,#mineList .mineOwn').forEach(function(row){
+  var m=String(row.getAttribute('onclick')||'').match(/enterRoom\((\d+)\)/);var own=row.classList.contains('mineOwn');
+  var id=m?m[1]:(own&&typeof me!=='undefined'&&me?me.id:null);if(!id)return;
+  var cnt=(typeof roomCounts!=='undefined'&&roomCounts[id])||0;
+  var wrap=row.querySelector('.mineCoverWrap');if(!wrap)return;
+  var old=wrap.querySelector('.sh723live');
+  if(cnt>0){if(!old){var s=document.createElement('span');s.className='sh723live';s.innerHTML='<i></i>LIVE <span class="sh723liveCount">'+cnt+'</span>';wrap.appendChild(s)}else{var c=old.querySelector('.sh723liveCount');if(c)c.textContent=cnt}}
+  else if(old)old.remove();
+ });
+}
+if(typeof homeList==='function'){var _hl=homeList;homeList=function(){var out=_hl.apply(this,arguments);try{decorateMine()}catch(e){}return out}}
+setInterval(function(){try{if(document.getElementById('mineList'))decorateMine()}catch(e){}},4000);
+try{decorateMine()}catch(e){}
+}catch(e){}})();
+</script>
 </body></html>
