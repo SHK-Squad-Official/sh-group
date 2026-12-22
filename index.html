@@ -10971,7 +10971,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-svip-frame-fix741-741';
+const SH_BUILD='2026-12-22-svip9-micwave742-742';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -17322,4 +17322,75 @@ html.sh-lite .sfWing,html.sh-slow .sfWing,html.sh-ulite .sfWing,html.sh-smooth .
 @media(max-width:360px){.sfWing{width:68%!important}.sfWing.l{left:-52%!important}.sfWing.r{right:-52%!important}}
 @media(prefers-reduced-motion:reduce){.sfWing{animation-duration:7s!important}}
 </style>
+
+<style id="sh742css">
+/* Board742: profile sheet DP pura dekha + frame thik, SVIP9 mic wave code on_speak speaking animation moto original sona-agun ring/bar, SVIP9 name/badge/frame/entry/chat/shield jayga moto. Voice code hat na shudhu visual, seat manual auto-reload na. */
+/* --- profile sheet DP: sada ulta-palta bondho --- */
+.seatProfSheet .spTop{overflow:visible!important}
+.seatProfSheet .spDpWrap{width:86px!important;height:86px!important;margin:8px auto 4px!important;position:relative!important;overflow:visible!important;z-index:3!important}
+.seatProfSheet .spDp{width:86px!important;height:86px!important;padding:0!important;border-radius:50%!important;position:relative!important;overflow:visible!important;background:linear-gradient(145deg,#315a6b,#122b3a)!important;box-shadow:0 6px 18px rgba(0,0,0,.45)!important;z-index:3!important}
+.seatProfSheet .spDp .avatar{width:100%!important;height:100%!important;border-radius:50%!important;position:relative!important;overflow:hidden!important;z-index:3!important;background-size:cover!important;background-position:center!important;border:2.5px solid rgba(255,255,255,.95)!important}
+.sh742dpImg{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important;z-index:4!important;display:block!important}
+.seatProfSheet .pfWrap.sheet{position:absolute!important;inset:0!important;overflow:visible!important;pointer-events:none!important;z-index:2!important}
+.seatProfSheet .pfWrap.sheet .sfWing{top:8%!important;width:72%!important;height:84%!important;z-index:0!important}
+.seatProfSheet .pfWrap.sheet .sfWing.l{left:-56%!important}
+.seatProfSheet .pfWrap.sheet .sfWing.r{right:-56%!important}
+.seatProfSheet .pfWrap.sheet .sfRing{inset:-6px!important;z-index:5!important;pointer-events:none!important}
+.seatProfSheet .pfWrap.sheet .sfCrown{top:-30px!important;z-index:8!important}
+.seatProfSheet .pfWrap.sheet .sfRibbon{bottom:-16px!important;z-index:8!important}
+.seatProfSheet .spWings{display:none!important}
+.profCpTopDp .avatar{position:relative!important;overflow:hidden!important;background-size:cover!important;background-position:center!important}
+/* --- SVIP9 mic wave: kotha bollei sona-agun ring ghire chole, bar lafay (on_speak moto) --- */
+.seat[data-svip="9"]{--mw1:#ffd54f!important;--mw2:#ff8a00!important;--mw3:#ff3d00!important;--mwglow:rgba(255,138,0,.85)!important}
+.seat[data-svip="9"].occupied .avatar{border-color:#ffd54f!important;box-shadow:0 0 0 2px rgba(255,170,0,.65),0 0 16px rgba(255,138,0,.75)!important}
+.seat[data-svip="9"].speaking .avatar{border-color:#fff3c4!important;box-shadow:0 0 0 3px #ffc400,0 0 26px rgba(255,120,0,1),0 0 44px rgba(255,61,0,.65)!important}
+.seat[data-svip="9"] .soundwaves{inset:-16px!important;z-index:1!important}
+.seat[data-svip="9"] .soundwaves i{border-width:3px!important;border-style:solid!important}
+.seat[data-svip="9"] .soundwaves i:nth-child(1){border-color:#ffe97a!important;box-shadow:0 0 14px rgba(255,213,79,.95),inset 0 0 10px rgba(255,170,0,.55)!important}
+.seat[data-svip="9"] .soundwaves i:nth-child(2){border-color:#ff8a00!important;box-shadow:0 0 16px rgba(255,138,0,.95),inset 0 0 12px rgba(255,90,0,.5)!important}
+.seat[data-svip="9"] .soundwaves i:nth-child(3){border-color:#ff3d00!important;box-shadow:0 0 18px rgba(255,61,0,.9),inset 0 0 14px rgba(255,61,0,.45)!important}
+.seat[data-svip="9"].speaking .soundwaves{opacity:calc(.65 + var(--lvl,0)*.35)!important}
+.seat[data-svip="9"].speaking .soundwaves i{animation:sh742Ring .95s ease-out infinite!important}
+.seat[data-svip="9"].speaking .soundwaves i:nth-child(2){animation-delay:.22s!important}
+.seat[data-svip="9"].speaking .soundwaves i:nth-child(3){animation-delay:.44s!important}
+@keyframes sh742Ring{0%{transform:translate(-50%,-50%) scale(.60);opacity:1}70%{opacity:.55}100%{transform:translate(-50%,-50%) scale(calc(1.02 + var(--lvl,0)*.28));opacity:0}}
+.seat[data-svip="9"] .soundbars{top:-18px!important;height:17px!important;gap:3px!important;z-index:9!important}
+.seat[data-svip="9"] .soundbars b{width:4px!important;border-radius:4px!important;background:linear-gradient(180deg,#fff3c4,#ffd54f 45%,#ff8a00 75%,#ff3d00)!important;box-shadow:0 0 9px rgba(255,150,0,.95)!important}
+.seat[data-svip="9"].speaking .soundbars{opacity:1!important}
+.seat[data-svip="9"].speaking .soundbars b{animation:sh742Bar .38s ease-in-out infinite alternate!important}
+.seat[data-svip="9"].speaking .soundbars b:nth-child(2){animation-delay:.08s!important}
+.seat[data-svip="9"].speaking .soundbars b:nth-child(3){animation-delay:.16s!important}
+.seat[data-svip="9"].speaking .soundbars b:nth-child(4){animation-delay:.24s!important}
+.seat[data-svip="9"].speaking .soundbars b:nth-child(5){animation-delay:.32s!important}
+@keyframes sh742Bar{from{transform:scaleY(.45)}to{transform:scaleY(calc(1.25 + var(--lvl,0)*1.1))}}
+.seat[data-svip="9"].speaking small .svipname9,.seat[data-svip="9"].speaking .svipname9{filter:brightness(1.35) saturate(1.5) drop-shadow(0 0 8px rgba(255,140,0,.95))!important}
+/* --- SVIP9 baki sob jayga moto joralo --- */
+.svipname9{filter:brightness(1.18) saturate(1.35) drop-shadow(0 0 6px rgba(255,150,0,.8))!important}
+.svipbadge.lv9{border:1.5px solid #ffe97a!important;box-shadow:0 0 12px rgba(255,150,0,.9),inset 0 1px 0 rgba(255,255,255,.75)!important}
+.seat.frame-svip.sv9 .sfRing,.pfWrap.frame-svip.sv9 .sfRing{border-color:#ffd54f!important;box-shadow:0 0 18px rgba(255,150,0,.95),inset 0 0 12px rgba(255,170,0,.55)!important}
+#roomView #chat .chatText.sh739sv9{border:1.5px solid #ffc400!important;box-shadow:0 3px 12px #0006,0 0 14px rgba(255,150,0,.85)!important}
+.fxEntryStrip.sh739sv9,.entryOverlay.sh739sv9 .entryName{border-color:#ffe97a!important;box-shadow:0 10px 30px #0009,0 0 24px rgba(255,150,0,.95)!important}
+html.sh-lite .seat[data-svip="9"].speaking .soundwaves i,html.sh-ulite .seat[data-svip="9"].speaking .soundwaves i{animation-duration:1.7s!important}
+html.sh-lite .seat[data-svip="9"].speaking .soundbars b,html.sh-ulite .seat[data-svip="9"].speaking .soundbars b{animation-duration:.7s!important}
+@media(prefers-reduced-motion:reduce){.seat[data-svip="9"].speaking .soundwaves i,.seat[data-svip="9"].speaking .soundbars b{animation-duration:2.4s!important}}
+</style>
+<script id="sh742">
+/*Board742: sheet/profile DP chobi pura (avatar background gradient-e dheke jeto, ekhon img bosano), SVIP9 seat data-svip nischit. Voice/seat hat nai.*/
+(function(){try{
+function fixDp742(root){try{(root||document).querySelectorAll('.seatProfSheet .spDp .avatar,.profCpTopDp .avatar').forEach(function(av){
+ if(av.querySelector('.sh742dpImg'))return;
+ var bg=av.style&&av.style.backgroundImage||'';var m=bg.match(/url\(["']?([^"')]+)["']?\)/);if(!m)return;
+ var img=document.createElement('img');img.className='sh742dpImg';img.alt='';img.src=m[1];
+ img.onerror=function(){img.remove()};av.appendChild(img);av.style.setProperty('background-image','none','important');
+})}catch(e){}}
+function tagSvip742(){try{document.querySelectorAll('#seats .seat[id^="seat-"]').forEach(function(seat){
+ var pid=seat.id.slice(5);if(!pid)return;var lv=0;try{lv=svipOf(Number(pid))}catch(e){}
+ if(lv)seat.dataset.svip=lv;else seat.removeAttribute('data-svip');
+})}catch(e){}}
+fixDp742(document);tagSvip742();
+try{var mo=new MutationObserver(function(muts){var need=false;muts.forEach(function(mu){if(mu.addedNodes&&mu.addedNodes.length)need=true});if(need){fixDp742(document);tagSvip742()}});
+ mo.observe(document.body,{childList:true,subtree:true});}catch(e){}
+try{if(typeof renderSeats==='function'&&!renderSeats.__sh742){var _r=renderSeats;renderSeats=function(){var x=_r.apply(this,arguments);tagSvip742();return x};renderSeats.__sh742=1}}catch(e){}
+}catch(e){}})();
+</script>
 </body></html>
