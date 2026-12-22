@@ -10932,7 +10932,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-android-design-web-718';
+const SH_BUILD='2026-12-22-popular-carousel-live-719';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -16330,4 +16330,110 @@ button{border-radius:99px}input,select,textarea{border-radius:16px!important;bac
 .avatar{border-color:var(--sh-gold)!important}
 .famSec,.profSec{background:#fff;border-radius:16px;padding:12px;margin:10px 0;box-shadow:0 4px 16px rgba(0,80,60,.08)}
 </style>
+
+<style id="sh719css">
+/*Board719 Popular fix: LIVE badge, banner carousel dots, 2-column room card. Original CSS.*/
+#homeHeader{background:linear-gradient(180deg,#00d9b0,#00bfa0 72%,#eefcf6)!important;box-shadow:none!important}
+#homeHeader .headtabs button{color:rgba(255,255,255,.78)!important}
+#homeHeader .headtabs button.on{color:#fff!important;font-weight:900!important;text-decoration:underline;text-underline-offset:6px}
+.sh403row{display:none!important}
+#homeEventBanner{margin:10px 10px 2px!important;overflow:hidden!important;border-radius:16px!important;box-shadow:0 8px 22px rgba(120,20,90,.22)!important;background:#fff}
+#homeEventBanner .hebTrack{display:flex!important;transition:transform .55s cubic-bezier(.22,.8,.3,1)!important;will-change:transform}
+#homeEventBanner .hebSlide{flex:0 0 100%!important;min-height:112px!important;box-sizing:border-box!important;position:relative!important;padding:16px 18px!important;color:#fff!important;overflow:hidden!important;cursor:pointer}
+#homeEventBanner .hebSlide h3{font-size:22px!important;margin:8px 0 4px!important;line-height:1.15!important;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+#homeEventBanner .hebSlide p{font-size:13px!important;margin:0!important;opacity:.96;text-shadow:0 1px 5px rgba(0,0,0,.35)}
+#homeEventBanner .hebLive{display:inline-block!important;background:rgba(0,0,0,.28)!important;color:#fff!important;border-radius:99px!important;padding:3px 10px!important;font-size:11px!important;font-weight:1000!important;letter-spacing:.4px}
+#homeEventBanner .hebArt{position:absolute!important;right:16px!important;bottom:8px!important;font-size:52px!important;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+#homeEventBanner .hebDots{display:flex!important;justify-content:center!important;align-items:center!important;gap:6px!important;padding:8px 0 9px!important;background:transparent!important}
+#homeEventBanner .hebDots i{display:block!important;width:7px!important;height:7px!important;border-radius:99px!important;background:rgba(0,120,100,.28)!important;transition:all .35s!important}
+#homeEventBanner .hebDots i.on{width:20px!important;background:linear-gradient(90deg,#00c9a7,#f107a3)!important}
+.sh719famcp{display:flex;gap:8px;margin:8px 10px 2px}
+.sh719famcp button{flex:1;border:0;border-radius:14px;padding:11px 8px;color:#fff;font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 6px 16px rgba(90,40,140,.18)}
+.sh719famcp .f{background:linear-gradient(135deg,#ffb300,#ff7a00)}
+.sh719famcp .c{background:linear-gradient(135deg,#f107a3,#7b2ff7)}
+#rooms.rooms{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px 9px!important;padding:10px!important;box-sizing:border-box}
+#rooms .card.room.sh719{display:block!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;background:#fff!important;border:2px solid #f2c94c!important;border-radius:16px!important;overflow:hidden!important;box-shadow:0 7px 20px rgba(90,40,140,.18)!important;cursor:pointer}
+.sh719cover{position:relative;aspect-ratio:1/1.02;background-size:cover!important;background-position:center!important;display:flex;align-items:center;justify-content:center;font-size:44px;color:#fff;overflow:hidden}
+.sh719live{position:absolute;top:8px;left:8px;display:inline-flex;align-items:center;gap:5px;background:linear-gradient(90deg,#ff1744,#f107a3);color:#fff;font-size:11px;font-weight:1000;letter-spacing:.6px;border-radius:99px;padding:4px 9px;box-shadow:0 4px 12px rgba(255,23,68,.45);z-index:3}
+.sh719live i{width:7px;height:7px;border-radius:50%;background:#fff;animation:sh719pulse 1.2s ease-out infinite}
+@keyframes sh719pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.8)}70%{box-shadow:0 0 0 7px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.sh719count{position:absolute;right:8px;bottom:8px;display:inline-flex;align-items:center;gap:4px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:900;border-radius:99px;padding:4px 9px;z-index:3;backdrop-filter:blur(4px)}
+.sh719count svg{width:15px;height:12px}
+.sh719cover .roomSvip{position:absolute;left:8px;bottom:8px;z-index:3;font-size:10px;font-weight:1000;color:#fff7d6;background:linear-gradient(90deg,#7c3aed,#f59e0b);border-radius:99px;padding:2px 8px}
+.sh719stack{position:absolute;left:8px;bottom:34px;z-index:3;display:flex}
+.sh719name{display:flex;align-items:center;gap:5px;padding:8px 10px 2px;font-size:14px;font-weight:900;color:#20242b;white-space:nowrap;overflow:hidden}
+.sh719name .rn{overflow:hidden;text-overflow:ellipsis}
+.sh719sub{padding:1px 10px 10px;font-size:11.5px;color:#87868a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.sh-lite .sh719live i,html.sh-lite .sh719live i{animation:none}
+@media (prefers-reduced-motion:reduce){.sh719live i{animation:none}#homeEventBanner .hebTrack{transition:none!important}}
+</style>
+<script id="sh719">
+/*Board719 Popular: banner carousel Events/RoomSupport/LuckyBag auto+swipe+dots, LIVE badge cover, 2-column room card, Family/CP shortcut (native audit). Voice/seat hat nai, auto-reload nai.*/
+(function(){try{
+var _hebOrig=hebEvents;
+hebEvents=function(){var base=[];try{base=_hebOrig()||[]}catch(e){}
+ return base.concat([
+  {kind:'events719',title:'🎉 Events',sub:'Live event & rewards — tap to open',live:true},
+  {kind:'support719',title:'❤️ Room Support',sub:'Weekly reward — tap to open',live:true},
+  {kind:'lucky719',title:'🧧 Lucky Bag',sub:'Open Lucky Bag and win coins!',live:true}
+ ]).slice(0,12)};
+var _openDetail=openEventDetail;
+openEventDetail=function(i){var e=hebEvents()[i];
+ if(e&&e.kind==='support719'&&typeof openRoomSupport==='function')return openRoomSupport(0);
+ if(e&&e.kind==='events719'&&typeof openEvents==='function')return openEvents();
+ if(e&&e.kind==='lucky719'&&typeof openLuckyBag==='function')return openLuckyBag();
+ return _openDetail.apply(this,arguments)};
+_hebSig='';if(typeof renderHomeEventBanner==='function')renderHomeEventBanner();
+/* mouse drag swipe (MuMu/PC) + touch agei ache */
+var box=document.getElementById('homeEventBanner'),px=null;
+if(box){box.addEventListener('pointerdown',function(e){px=e.clientX});
+ box.addEventListener('pointerup',function(e){if(px==null)return;var dx=e.clientX-px;px=null;if(Math.abs(dx)>40)hebGo(_hebIdx+(dx<0?1:-1))});}
+/* auto slide ekta por ekta */
+setInterval(function(){try{
+ if(document.hidden)return;
+ var b=document.getElementById('homeEventBanner'),p=document.getElementById('popularBox');
+ if(!b||!p||b.offsetParent===null||p.style.display==='none')return;
+ if(typeof isGameOpen==='function'&&isGameOpen())return;
+ if(typeof _hebTimer!=='undefined'&&_hebTimer)clearInterval(_hebTimer);
+ hebGo(_hebIdx+1);
+}catch(e){}},3500);
+/* Family / CP shortcut (native-e chilo, web Popular-e missing) */
+function famCp(){var sc=document.getElementById('homeShortcuts');
+ if(!sc||document.getElementById('sh719famcp'))return;
+ var d=document.createElement('div');d.className='sh719famcp';d.id='sh719famcp';
+ d.innerHTML='<button type="button" class="f" onclick="openFamily()">🏠 Family</button><button type="button" class="c" onclick="openCPCenter()">💞 CP / Friend</button>';
+ sc.after(d)}
+/* room card 2-column + LIVE badge */
+var bars='<svg viewBox="0 0 16 12" fill="#fff"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="4.5" width="3" height="7.5" rx="1"/><rect x="9" y="2" width="3" height="10" rx="1"/><rect x="13" y="0" width="3" height="12" rx="1" opacity=".45"/></svg>';
+function decorate719(){
+ document.querySelectorAll('#rooms .card.room[data-room-id]').forEach(function(card){
+  if(card.classList.contains('sh719'))return;
+  var id=card.getAttribute('data-room-id');
+  var r=(typeof allRooms!=='undefined'?allRooms:[]).find(function(x){return String(x.id)===String(id)})||{};
+  var stackEl=card.querySelector('.sh415stack');var stack=stackEl?stackEl.innerHTML:'';
+  var count=(typeof roomCounts!=='undefined'&&roomCounts[id])||0;
+  if(!count){var b=card.querySelector('.sh415live b,.listeners');count=b?parseInt(String(b.textContent).replace(/\D/g,''),10)||0:0}
+  var cv='';try{cv=roomCoverOf(r)||''}catch(e){}
+  var sv=0;try{sv=svipOf(r.owner_id)||0}catch(e){}
+  var flag='🇧🇩';try{flag=flagOf(countryOf(r.owner_id))}catch(e){}
+  var host=(typeof roomHosts!=='undefined'&&r.owner_id!=null&&roomHosts[r.owner_id])||'';
+  var locked='';try{if(extra.roomPass&&extra.roomPass[id])locked=' 🔒'}catch(e){}
+  var grads=['linear-gradient(150deg,#4a148c,#d81b60,#ff8a00)','linear-gradient(150deg,#0d47a1,#00838f,#00c896)','linear-gradient(150deg,#311b92,#7b2ff7,#f107a3)'];
+  var coverStyle=cv?'background-image:url(&quot;'+String(cv).replace(/"/g,'%22')+'&quot;)':'background:'+grads[Math.abs(Number(id)||0)%grads.length];
+  card.innerHTML='<div class="sh719cover" style="'+coverStyle+'">'+(cv?'':'🧑‍🎤👩‍🎤')
+   +'<span class="sh719live"><i></i>LIVE</span>'
+   +(stack?'<span class="sh719stack sh415stack">'+stack+'</span>':'')
+   +(sv?'<span class="roomSvip">SVIP'+sv+'</span>':'')
+   +'<span class="sh719count">'+bars+count+'</span></div>'
+   +'<div class="sh719name"><span>'+flag+'</span><span class="rn">'+esc(r.name||'SH Room')+locked+'</span></div>'
+   +'<div class="sh719sub">'+esc(host?host+' · ':'')+'ID: '+esc(String(typeof roomDisplayId==='function'?roomDisplayId(r):id))+'</div>';
+  card.classList.remove('sh415');card.classList.add('sh719');
+ });
+ famCp();
+}
+var _renderRooms719=renderRooms;
+renderRooms=function(){var out=_renderRooms719.apply(this,arguments);try{decorate719()}catch(e){}return out};
+try{decorate719()}catch(e){}
+}catch(e){}})();
+</script>
 </body></html>
