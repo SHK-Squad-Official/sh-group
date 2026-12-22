@@ -10932,7 +10932,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-popular-carousel-live-719';
+const SH_BUILD='2026-12-22-lucky-bag-rocket-720';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -16434,6 +16434,79 @@ function decorate719(){
 var _renderRooms719=renderRooms;
 renderRooms=function(){var out=_renderRooms719.apply(this,arguments);try{decorate719()}catch(e){}return out};
 try{decorate719()}catch(e){}
+}catch(e){}})();
+</script>
+
+<style>
+/* Board720 Lucky Bag (red/gold, code colour guide) + Rocket progress */
+.sh720bagBanner{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#e5392e,#b71c1c 55%,#7f0000);border:2px solid #ffc93c;color:#fff;border-radius:16px;padding:10px 12px;cursor:pointer;box-shadow:0 8px 24px rgba(183,28,28,.45)}
+.sh720bagIcon{font-size:38px;animation:sh720swing 1s ease-in-out infinite alternate}
+@keyframes sh720swing{from{transform:rotate(-8deg) scale(1)}to{transform:rotate(8deg) scale(1.08)}}
+.sh720bagBtn{background:linear-gradient(180deg,#ffe082,#ffb300);color:#7f0000;font-weight:900;border-radius:999px;padding:8px 14px}
+.sh720float{position:fixed;right:14px;bottom:150px;z-index:60;width:64px;height:64px;border-radius:50%;border:3px solid #ffc93c;background:radial-gradient(circle at 35% 30%,#ff6659,#c62828 70%);color:#fff;font-size:28px;box-shadow:0 10px 26px rgba(0,0,0,.4);cursor:pointer}
+.sh720float small{display:block;font-size:11px;font-weight:900;color:#ffe082}
+.sh720sheet{background:linear-gradient(180deg,#d32f2f,#8e0000);color:#fff;border:2px solid #ffc93c;border-radius:24px;padding:18px;text-align:center}
+.sh720amt{background:rgba(255,255,255,.14);border:1px solid #ffc93c;color:#fff;border-radius:14px;padding:12px;margin:6px;font-weight:800;cursor:pointer}
+.rocketWidget{position:relative;overflow:hidden}
+.sh720rbar{height:6px;background:rgba(255,255,255,.25);border-radius:99px;margin-top:4px;overflow:hidden}
+.sh720rbar i{display:block;height:100%;border-radius:99px;transition:width .6s}
+</style>
+<script>
+/* Board720: Lucky Bag server system + Rocket progress. Voice/seat untouched. */
+(function(){try{
+var W=[22,18,15,12,10,8,6,4,3,2],bags={},claims={},polling=false;
+function shares(a){var out=W.map(function(w){return Math.floor(a*w/100)});out[0]+=a-out.reduce(function(x,y){return x+y},0);return out}
+function left(b){return Math.max(0,Math.ceil(((b.at||0)+60000-Date.now())/1000))}
+function bannerHtml(b){return '<div class="sh720bagBanner" onclick="sh720Go(\''+b.key+'\')"><span class="sh720bagIcon">🧧</span><span style="flex:1"><b>'+esc(b.fromName||'SH User')+' sent a Lucky Bag</b><br><small>'+esc(b.roomName||'SH-Group')+' · 🪙 '+fmt(b.amount)+' · <b id="rocketGoCount">'+left(b)+'s</b></small></span><span class="sh720bagBtn">Go</span></div>'}
+function showBag(b){bags[b.key]=b;floatBtn();
+ if(left(b)<=0)return;
+ if(room&&String(room.id)===String(b.roomId)){toast('🧧 Lucky Bag! Tap the red bag to claim · '+left(b)+'s')}
+ else showBanner(bannerHtml(b),b.roomId,left(b),{kind:'gift',key:b.key});}
+function floatBtn(){var old=document.getElementById('sh720float');if(old)old.remove();
+ var b=Object.values(bags).filter(function(x){return left(x)>0&&room&&String(room.id)===String(x.roomId)}).sort(function(a,c){return c.at-a.at})[0];
+ if(!b)return;var d=document.createElement('button');d.id='sh720float';d.className='sh720float';
+ d.innerHTML='🧧<small>'+left(b)+'s</small>';d.onclick=function(){sh720Claim(b.key)};document.body.appendChild(d);
+ var iv=setInterval(function(){if(!d.isConnected||left(b)<=0){clearInterval(iv);d.remove();return}d.innerHTML='🧧<small>'+left(b)+'s</small>'},500);}
+window.sh720Go=async function(key){var b=bags[key];hideBanner();if(!b)return;await enterRoom(b.roomId);floatBtn();toast('🧧 Tap the red Lucky Bag to claim!')};
+window.openLuckyBag=function(){openModal('<div class="sh720sheet"><div style="font-size:64px">🧧</div><h3>Lucky Bag</h3><p>Drop a bag — everyone gets the banner for 1 minute. First 10 claimants share the coins, first gets more.</p>'
+ +[300000,600000,1500000,3000000].map(function(a){return '<button class="sh720amt" onclick="dropBag('+a+')">🧧 '+fmt(a)+' coins</button>'}).join('')
+ +'<br><button class="alt" onclick="bagRecord()">Record</button></div>')};
+window.dropBag=async function(a){if(!room)return toast('Enter a room first');if(!db||!me)return toast('Network not ready');
+ if(!await spend(a))return;closeModal();
+ var ev={key:'bag'+Date.now()+'-'+me.id,roomId:room.id,roomName:room.name||'SH-Group',fromId:me.id,fromName:me.name,amount:a,at:Date.now()};
+ try{var r=await db.from('messages').insert({room_id:room.id,profile_id:me.id,name:'__SH_LUCKY_BAG__',text:JSON.stringify(ev)});
+  if(r&&r.error)throw r.error;
+  extra.bagRecord=extra.bagRecord||[];extra.bagRecord.push({amount:a,at:ev.at,key:ev.key});saveExtra();
+  roomSay('🧧 Lucky Bag dropped '+fmt(a)+' coins! Tap the red bag within 1 minute!');
+  showBag(ev);
+ }catch(e){me.coins+=a;saveMe();syncCoins();toast('Lucky Bag could not be sent, coins returned.')}};
+window.sh720Claim=async function(key){var b=bags[key];if(!b||!db||!me)return;
+ if(String(b.fromId)===String(me.id))return toast('You sent this Lucky Bag — others will claim it.');
+ if(left(b)<=0)return toast('Lucky Bag time is over.');
+ if(claims[key]&&claims[key].some(function(c){return String(c.id)===String(me.id)}))return toast('Already claimed this Lucky Bag.');
+ try{var ins=await db.from('messages').insert({room_id:b.roomId,profile_id:me.id,name:'__SH_LUCKY_BAG_CLAIM__',text:JSON.stringify({key:key,id:me.id,name:me.name,at:Date.now()})});
+  if(ins&&ins.error)throw ins.error;
+  var q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_LUCKY_BAG_CLAIM__').eq('room_id',b.roomId).ilike('text','%'+key+'%').order('id',{ascending:true}).limit(30);
+  var seen={},rows=[];(q.data||[]).forEach(function(m){try{var v=JSON.parse(m.text);if(v&&v.key===key&&!seen[v.id]){seen[v.id]=1;rows.push(v)}}catch(e){}});
+  claims[key]=rows;var rank=rows.findIndex(function(c){return String(c.id)===String(me.id)});
+  if(rank<0||rank>=10)return toast('Lucky Bag finished — first 10 already claimed.');
+  var win=shares(b.amount)[rank];await earn(win);
+  openModal('<div class="sh720sheet"><div style="font-size:64px">🧧</div><h3>You got Lucky Bag #'+(rank+1)+'</h3><h1>🪙 '+fmt(win)+'</h1><p>'+esc(b.fromName)+' · '+fmt(b.amount)+' coins</p></div>');
+ }catch(e){toast('Claim failed, try again.')}};
+window.bagRecord=function(){openModal('<h3>🧧 Lucky Bag Record</h3>'+(((extra.bagRecord||[]).slice().reverse().map(function(r){return '<div class="menurow">🧧 Lucky Bag sent<em>🪙 '+fmt(r.amount)+'</em></div>'}).join(''))||'<p class="muted">No records yet.</p>'))};
+async function poll(){if(!db||!me||polling||document.hidden)return;polling=true;
+ try{var cur=shCursor('luckybag');var q=db.from('messages').select('id,room_id,profile_id,text').eq('name','__SH_LUCKY_BAG__');
+  if(cur)q=q.gt('id',cur);q=await q.order('id',{ascending:!!cur}).limit(30);
+  var rows=(q.data||[]).slice();rows.forEach(function(m){cur=Math.max(cur,Number(m.id)||0)});shSetCursor('luckybag',cur);
+  (cur&&rows.length?rows:rows.reverse()).forEach(function(m){try{var b=JSON.parse(m.text);if(b&&b.key&&left(b)>0)showBag(b)}catch(e){}});
+ }catch(e){}finally{polling=false}}
+setInterval(poll,5000);setTimeout(poll,2500);
+/* Rocket: code colour per level + gift progress bar (launch/Go 9s/TOP system existing) */
+var _rr=renderRocket;renderRocket=function(){_rr.apply(this,arguments);try{
+ var el=document.querySelector('#rocketBox .rocketCoinPill');if(!el)return;
+ var info=rocketProgressInfo(room?room.id:null),c=ROCKET_COLORS[info.nextTier-1];
+ if(!el.querySelector('.sh720rbar'))el.insertAdjacentHTML('beforeend','<span class="sh720rbar"><i style="width:'+info.pct+'%;background:linear-gradient(90deg,'+c[0]+','+c[1]+')"></i></span>');
+}catch(e){}};
 }catch(e){}})();
 </script>
 </body></html>
