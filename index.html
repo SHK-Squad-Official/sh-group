@@ -7599,7 +7599,7 @@ const r=people.find(x=>String(x.id)===String(v));if(!r)return;
 if(r.isMe)return toast('You cannot gift yourself. Tap someone else\'s photo.');
 const id=String(r.id);if(giftSelIds.map(String).includes(id))giftSelIds=giftSelIds.filter(x=>String(x)!==id);else giftSelIds.push(r.id);
 giftSelectionShow()}
-function giftQtyShow(){const el=document.getElementById('giftQtyVal');if(el)el.textContent=giftQty;document.querySelectorAll('.giftPanel .giftTile .giftQtyBadge').forEach(b=>b.remove());if(giftQty>1){const t=document.querySelectorAll('.giftPanel .giftTile')[giftSel];if(t){const b=document.createElement('span');b.className='giftQtyBadge';b.textContent='x'+giftQty;t.appendChild(b)}}giftTotalShow()}
+function giftQtyShow(){const el=document.getElementById('giftQtyVal');if(el)el.textContent=giftQty;const qs=document.querySelector('.giftQtySel');if(qs&&['1','7','14','21','77'].includes(String(giftQty)))qs.value=String(giftQty);document.querySelectorAll('.giftPanel .giftTile .giftQtyBadge').forEach(b=>b.remove());if(giftQty>1){const t=document.querySelectorAll('.giftPanel .giftTile')[giftSel];if(t){const b=document.createElement('span');b.className='giftQtyBadge';b.textContent='x'+giftQty;t.appendChild(b)}}giftTotalShow()}
 function selectGift(i){if(i!==giftSel){giftSel=i;giftQty=1}document.querySelectorAll('.giftPanel .giftTile').forEach((el,k)=>el.classList.toggle('sel',k===i));giftQtyShow()}
 function giftQtyStep(d){giftQty=Math.max(1,Math.min(77,giftQty+d));giftQtyShow()}
 function openGifts(tab,keepPreselect){if(!keepPreselect&&!tab)giftPreselect=null;if(tab&&tab!==giftTab){giftTab=tab;giftSel=0;giftQty=1}
@@ -7615,7 +7615,7 @@ openModal(`<div class="giftPanel">
 <div class="giftToLine"><span>To</span><b id="giftToName">${selRecs.length?esc(selRecs.length+' selected · '+selRecs.map(p=>p.name).join(', ')):'Select someone above'}</b><span class="giftTotal" id="giftTotalCost">Total 🪙 ${fmtFull((items[giftSel]?items[giftSel][2]:0)*giftQty*selRecs.length)} · ${selRecs.length} ${selRecs.length===1?'person':'people'}</span></div>
 <div class="giftTabs">${Object.keys(GIFT_TABS).map(t=>`<button class="${giftTab===t?'on':''}" onclick="openGifts('${t}',true)">${t}</button>`).join('')}<button class="giftClose" onclick="closeModal()" title="Close">✕</button></div>
 <div class="giftGrid">${items.map((g,i)=>`<div class="giftTile ${i===giftSel?'sel':''} ${g[2]>=500000?'premium':''}" onclick="selectGift(${i})"><span>${g[0]}</span><b>${esc(g[1])}</b><small><i>●</i> ${fmtFull(g[2])}</small></div>`).join('')||'<p class="muted">No gifts in this tab.</p>'}</div>
-<div class="giftBottom"><span class="giftBal"><span class="coinIc">●</span>${fmtFull(me.coins)}</span><button class="giftRecharge" onclick="openWallet('coins')">Recharge&gt;</button><span class="giftQty"><button onclick="giftQtyStep(-1)">−</button><b id="giftQtyVal">${giftQty}</b><button onclick="giftQtyStep(1)">+</button><select aria-label="Quantity" onchange="giftQty=Number(this.value)||1;giftQtyShow()" style="background:transparent;color:#fff;border:0;font-weight:900"><option value="1">x1▾</option><option value="7">x7</option><option value="14">x14</option><option value="21">x21</option><option value="77">x77</option></select></span><button class="giftSend" onclick="sendGift(giftSel)">Send</button></div>
+<div class="giftBottom"><span class="giftBal"><span class="coinIc">●</span><span class="giftBalNum">${fmtFull(me.coins)}</span></span><button class="giftRecharge" onclick="openWallet('coins')">Recharge&gt;</button><span class="giftQty"><button onclick="giftQtyStep(-1)">−</button><b id="giftQtyVal">${giftQty}</b><button onclick="giftQtyStep(1)">+</button><select class="giftQtySel" aria-label="Quantity" onchange="giftQty=Number(this.value)||1;giftQtyShow()"><option value="1">x1▾</option><option value="7">x7</option><option value="14">x14</option><option value="21">x21</option><option value="77">x77</option></select></span><button class="giftSend" onclick="sendGift(giftSel)">Send</button></div>
 </div>`)}
 let giftAnimQueue=[],giftAnimBusy=false;
 function showGiftAnimation(g,qty,to,sender){if(document.hidden||!roomEffectOn('gift'))return;const _eo=document.getElementById('entryOverlay');if(_eo)_eo.remove();const _gi={g,qty,to,sender:sender||me.name};if(giftAnimQueue.length)giftAnimQueue=[_gi];else giftAnimQueue.push(_gi);if(giftAnimBusy)return;giftAnimBusy=true;
@@ -10971,7 +10971,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-fast732-732';
+const SH_BUILD='2026-12-22-giftbottom733-733';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -16783,4 +16783,23 @@ function lazy732(){document.querySelectorAll('img:not([loading])').forEach(funct
 lazy732();
 }catch(e){}})();
 </script>
+<style id="sh733css">
+/*Board733: gift panel bottom phone-e overlap fix. Code guide: bg_send_gift_count
+  quantity pill bame, bg_send_gift Send gradient dane. Lomba balance (15 digit)
+  + Recharge + quantity + Send ek line-e chape overlap hoto, select sada box
+  lekha dekha jeto na. Ekhon dui line: upore coin balance pura + Recharge alada
+  pill, niche quantity - 1 + x1 selector + Send. Choto screen-eo overlap na.*/
+.giftBottom{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"bal recharge" "qty send"!important;align-items:center!important;column-gap:8px!important;row-gap:8px!important;padding:10px 12px calc(12px + env(safe-area-inset-bottom))!important;box-sizing:border-box!important;width:100%!important}
+.giftBal{grid-area:bal!important;display:flex!important;align-items:center!important;gap:6px!important;min-width:0!important;max-width:none!important;overflow:visible!important;white-space:nowrap!important;font-size:clamp(12px,3.6vw,14px)!important;font-weight:900!important;color:#ffd76a!important;letter-spacing:0!important}
+.giftBal .coinIc{flex:0 0 20px!important;width:20px!important;height:20px!important;min-width:20px!important;aspect-ratio:1/1!important;border-radius:50%!important}
+.giftBalNum{white-space:nowrap!important;overflow:visible!important}
+.giftRecharge{grid-area:recharge!important;justify-self:end!important;flex:none!important;width:auto!important;margin:0!important;padding:6px 12px!important;border:1.5px solid #00c896!important;border-radius:99px!important;background:#00c8961f!important;color:#00e5a0!important;font-size:13px!important;font-weight:900!important;white-space:nowrap!important}
+.giftQty{grid-area:qty!important;justify-self:start!important;display:flex!important;align-items:center!important;gap:2px!important;margin:0!important;border:1.5px solid #00c896!important;border-radius:99px!important;padding:2px 4px!important;background:#10161f!important}
+.giftQty button{width:30px!important;height:34px!important;margin:0!important;padding:0!important;background:none!important;border:0!important;color:#fff!important;font-size:18px!important;font-weight:900!important}
+.giftQty b{min-width:24px!important;text-align:center!important;color:#fff!important;font-size:15px!important}
+.giftQtySel{appearance:none!important;-webkit-appearance:none!important;background:#1c2530!important;color:#fff!important;border:0!important;border-radius:99px!important;padding:7px 8px!important;font-size:14px!important;font-weight:900!important;text-align:center!important;outline:none!important}
+.giftQtySel option{background:#fff!important;color:#111!important;font-weight:700!important}
+.giftSend{grid-area:send!important;justify-self:end!important;flex:none!important;width:auto!important;min-width:84px!important;margin:0!important;padding:11px 20px!important;border-radius:99px!important;background:linear-gradient(90deg,#00d68f,#00c896)!important;color:#fff!important;font-size:15px!important;font-weight:900!important;white-space:nowrap!important}
+@media(max-width:380px){.giftBal{font-size:12px!important}.giftRecharge{padding:5px 9px!important;font-size:12px!important}.giftQty button{width:27px!important}.giftSend{min-width:74px!important;padding:10px 15px!important}}
+</style>
 </body></html>
