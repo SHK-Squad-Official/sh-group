@@ -5804,7 +5804,7 @@ setInterval(magicTick,5000);
 
 function toggleMuteVoice(pid){window._mutedVoice=window._mutedVoice||{};window._mutedVoice[pid]=!window._mutedVoice[pid];document.querySelectorAll('audio').forEach(a=>{if(String(a.dataset.peer||'')===String(pid))a.muted=!!window._mutedVoice[pid]});toast(window._mutedVoice[pid]?'Voice muted for you':'Voice unmuted');seatProfileById(pid)}
 function seatProfChat(pid){pid=Number(pid);const pr=profiles[pid]||{};const nm=pr.name||(typeof cupPerson==='function'?cupPerson(pid).name:'')||('ID '+(100000+pid));privateChat(nm+' (ID '+(100000+pid)+')')}
-async function seatProfileById(pid){pid=Number(pid);if(!pid||!me)return;window._seatProfPid=pid;const st=(seats||[]).find(x=>String(x.profile_id)===String(pid));try{seatProfile(st||{profile_id:pid,seat_no:null,muted:false})}catch(e){if(me&&String(pid)===String(me.id)&&typeof openProfileDetail==='function'){openProfileDetail();return}throw e}try{await fetchProfiles([pid],true);if(window._seatProfPid===pid&&document.querySelector('.seatProfSheet')){const st2=(seats||[]).find(x=>String(x.profile_id)===String(pid));seatProfile(st2||{profile_id:pid,seat_no:null,muted:false})}}catch(e){}}
+async function seatProfileById(pid){pid=Number(pid);if(!pid||!me)return;window._seatProfPid=pid;const st=(seats||[]).find(x=>String(x.profile_id)===String(pid));try{seatProfile(st||{profile_id:pid,seat_no:null,muted:false})}catch(e){if(me&&String(pid)===String(me.id)&&typeof openProfileDetail==='function'){openProfileDetail();return}throw e}const _sh731sheet=document.querySelector('.seatProfSheet');try{await fetchProfiles([pid],true);if(window._seatProfPid===pid&&_sh731sheet&&_sh731sheet.isConnected&&document.querySelector('.seatProfSheet')===_sh731sheet){const st2=(seats||[]).find(x=>String(x.profile_id)===String(pid));seatProfile(st2||{profile_id:pid,seat_no:null,muted:false})}}catch(e){}}
 function chatBanState(pid){extra.chatBans=extra.chatBans||{};return !!(room&&extra.chatBans[room.id+':'+pid])}
 async function toggleChatBan(pid){pid=Number(pid);if(!canModerateUser(pid))return moderationDeniedToast();
 extra.chatBans=extra.chatBans||{};const key=room.id+':'+pid,on=!extra.chatBans[key];
@@ -6015,7 +6015,7 @@ if(typeof fetchRoomAdmins==='function')fetchRoomAdmins(false).then(_ach=>{if(_ac
 if(typeof fetchSeatLocks==='function')fetchSeatLocks(false).catch(()=>{});
 await initChatBaseline(rid);if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;
 const {data}=await db.from('messages').select('id,room_id,profile_id,name,text').eq('room_id',rid).gt('id',Math.max(lastMsg,chatClearedThrough(rid))).order('id').limit(25);if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;const _needProf=[...new Set((data||[]).map(m=>m.profile_id).filter(Boolean))].filter(id=>!profiles[id]);if(_needProf.length){const _fp=fetchProfiles(_needProf).catch(()=>{});await Promise.race([_fp,new Promise(r=>setTimeout(r,700))])}if(!room||String(room.id)!==String(rid)||gen!==chatGen)return;
-const _chatBox=document.getElementById('chat'),_stick=chatNearBottom(_chatBox);for(const m of (data||[])){lastMsg=Math.max(lastMsg,m.id);if(window.__sh394Seen&&window.__sh394Seen.has(String(m.id)))continue;if(window.__sh394Seen)window.__sh394Seen.add(String(m.id));if(String(m.name||'').startsWith('__SH_')&&!['__SH_EMOJI__','__SH_GIFT__','__SH_ENTER__','__SH_EXIT__','__SH_SEATDOWN__','__SH_KICK__','__SH_ROOMADMIN__','__SH_SEATLOCK__','__SH_PHOTO__','__SH_CHATBAN__','__SH_HOSTMUTE__','__SH_SEATINVITE__','__SH_SEATINVITE_REPLY__'].includes(m.name))continue;if(/sent gift .* coins/.test(String(m.text||'')))continue;if(m.name==='__SH_EMOJI__'){try{const ev=JSON.parse(m.text);if(String(m.profile_id)!==String(me.id))showLiveEmoji(m.profile_id,ev.emoji,ev.at)}catch(e){}continue}if(m.name==='__SH_ENTER__'){try{if(typeof applyRoomEntryEvent==='function')applyRoomEntryEvent(JSON.parse(m.text),m)}catch(e){}continue}if(m.name==='__SH_EXIT__'){try{const ev=JSON.parse(m.text);if(String(m.profile_id)===String(ev.pid)&&String(ev.pid)!==String(me.id)){delete roomPresence[String(ev.pid)];seats=seats.filter(x=>String(x.profile_id)!==String(ev.pid));renderSeats();updateRoomPeopleMeta();refreshSeats()}}catch(e){}continue}if(m.name==='__SH_GIFT__'){try{const gv=JSON.parse(m.text);if(typeof recordGiftEvent==='function')recordGiftEvent(gv,m);if(String(m.profile_id)!==String(me.id)&&Date.now()-(gv.at||0)<30000&&typeof showGiftAnimation==='function'&&!(typeof isGameOpen==='function'&&isGameOpen()))showGiftAnimation([gv.icon,gv.name,gv.price],gv.qty||1,gv.to||'All',gv.sender||'SH User')}catch(e){}continue}if(m.name==='__SH_SEATDOWN__'){try{const ev=JSON.parse(m.text);if(moderationSenderOk(m.profile_id,ev.pid)){if(me&&String(ev.pid)===String(me.id)){wantSeatNo=null;await leaveSeat();
+const _chatBox=document.getElementById('chat'),_stick=chatNearBottom(_chatBox);for(const m of (data||[])){lastMsg=Math.max(lastMsg,m.id);if(window.__sh394Seen&&window.__sh394Seen.has(String(m.id)))continue;if(window.__sh394Seen)window.__sh394Seen.add(String(m.id));if(String(m.name||'').startsWith('__SH_')&&!['__SH_EMOJI__','__SH_GIFT__','__SH_ENTER__','__SH_EXIT__','__SH_SEATDOWN__','__SH_KICK__','__SH_ROOMADMIN__','__SH_SEATLOCK__','__SH_PHOTO__','__SH_CHATBAN__','__SH_HOSTMUTE__','__SH_SEATINVITE__','__SH_SEATINVITE_REPLY__'].includes(m.name))continue;if(/sent gift .* coins/.test(String(m.text||'')))continue;if(m.name==='__SH_EMOJI__'){try{const ev=JSON.parse(m.text);if(String(m.profile_id)!==String(me.id))showLiveEmoji(m.profile_id,ev.emoji,ev.at)}catch(e){}continue}if(m.name==='__SH_ENTER__'){try{if(typeof applyRoomEntryEvent==='function')applyRoomEntryEvent(JSON.parse(m.text),m)}catch(e){}continue}if(m.name==='__SH_EXIT__'){try{const ev=JSON.parse(m.text);if(String(m.profile_id)===String(ev.pid)&&String(ev.pid)!==String(me.id)){delete roomPresence[String(ev.pid)];seats=seats.filter(x=>String(x.profile_id)!==String(ev.pid));renderSeats();updateRoomPeopleMeta();refreshSeats()}}catch(e){}continue}if(m.name==='__SH_GIFT__'){try{const gv=JSON.parse(m.text);if(typeof sh731GiftFeed==='function')sh731GiftFeed(gv);if(typeof recordGiftEvent==='function')recordGiftEvent(gv,m);if(String(m.profile_id)!==String(me.id)&&Date.now()-(gv.at||0)<30000&&typeof showGiftAnimation==='function'&&!(typeof isGameOpen==='function'&&isGameOpen()))showGiftAnimation([gv.icon,gv.name,gv.price],gv.qty||1,gv.to||'All',gv.sender||'SH User')}catch(e){}continue}if(m.name==='__SH_SEATDOWN__'){try{const ev=JSON.parse(m.text);if(moderationSenderOk(m.profile_id,ev.pid)){if(me&&String(ev.pid)===String(me.id)){wantSeatNo=null;await leaveSeat();
 const _sdMsg='⬇ You were removed from the seat by '+(String(m.profile_id)===String(room.owner_id)?'the room owner':'a Room Admin')+'. You can sit again on a free seat.';
 if(typeof isGameOpen==='function'&&isGameOpen())gameNotice(_sdMsg);else toast(_sdMsg)}else refreshSeats()}}catch(e){}continue}if(m.name==='__SH_KICK__'){try{const ev=JSON.parse(m.text);const _senderOk=ev.blocked||!ev.until?String(m.profile_id)===String(room.owner_id):moderationSenderOk(m.profile_id,ev.pid);if(_senderOk&&me&&String(ev.pid)===String(me.id)&&String(m.profile_id)!==String(me.id)){extra.kicked=extra.kicked||{};if(ev.until&&ev.until>Date.now()){
 if(typeof isGameOpen==='function'&&isGameOpen()){ 
@@ -7011,9 +7011,8 @@ const pending=rocketLaunchQueue[0];
 if(pending&&!item.preview){if((item.tier||0)>(pending.tier||0))rocketLaunchQueue[0]=item;return}
 rocketLaunchQueue=[item];if(rocketLaunchBusy)return;rocketLaunchBusy=true;
 const next=()=>{const x=rocketLaunchQueue.shift();if(!x){rocketLaunchBusy=false;return}
-if(document.querySelector('.giftOverlay')){rocketLaunchQueue.unshift(x);setTimeout(next,450);return}
 showRocketLaunch(x);setTimeout(next,x.preview?9200:16200)};
-setTimeout(next,250)}
+next()}
 function showRocketLaunch(x){const tier=Math.max(1,Math.min(6,Number(x.tier)||1));
 if(!x.preview&&(!room||String(room.id)!==String(x.roomId)))return;
 document.querySelectorAll('.rocketOverlay').forEach(e=>e.remove());if(rocketOverlayTimer)clearTimeout(rocketOverlayTimer);
@@ -7599,7 +7598,7 @@ if(r.isMe)return toast('You cannot gift yourself. Tap someone else\'s photo.');
 const id=String(r.id);if(giftSelIds.map(String).includes(id))giftSelIds=giftSelIds.filter(x=>String(x)!==id);else giftSelIds.push(r.id);
 giftSelectionShow()}
 function giftQtyShow(){const el=document.getElementById('giftQtyVal');if(el)el.textContent=giftQty;document.querySelectorAll('.giftPanel .giftTile .giftQtyBadge').forEach(b=>b.remove());if(giftQty>1){const t=document.querySelectorAll('.giftPanel .giftTile')[giftSel];if(t){const b=document.createElement('span');b.className='giftQtyBadge';b.textContent='x'+giftQty;t.appendChild(b)}}giftTotalShow()}
-function selectGift(i){if(i===giftSel){giftQty=giftQty<7?7:Math.min(77,giftQty+7)}else{giftSel=i;giftQty=1}document.querySelectorAll('.giftPanel .giftTile').forEach((el,k)=>el.classList.toggle('sel',k===i));giftQtyShow()}
+function selectGift(i){if(i!==giftSel){giftSel=i;giftQty=1}document.querySelectorAll('.giftPanel .giftTile').forEach((el,k)=>el.classList.toggle('sel',k===i));giftQtyShow()}
 function giftQtyStep(d){giftQty=Math.max(1,Math.min(77,giftQty+d));giftQtyShow()}
 function openGifts(tab,keepPreselect){if(!keepPreselect&&!tab)giftPreselect=null;if(tab&&tab!==giftTab){giftTab=tab;giftSel=0;giftQty=1}
 const people=giftRecipients();
@@ -7614,7 +7613,7 @@ openModal(`<div class="giftPanel">
 <div class="giftToLine"><span>To</span><b id="giftToName">${selRecs.length?esc(selRecs.length+' selected · '+selRecs.map(p=>p.name).join(', ')):'Select someone above'}</b><span class="giftTotal" id="giftTotalCost">Total 🪙 ${fmtFull((items[giftSel]?items[giftSel][2]:0)*giftQty*selRecs.length)} · ${selRecs.length} ${selRecs.length===1?'person':'people'}</span></div>
 <div class="giftTabs">${Object.keys(GIFT_TABS).map(t=>`<button class="${giftTab===t?'on':''}" onclick="openGifts('${t}',true)">${t}</button>`).join('')}<button class="giftClose" onclick="closeModal()" title="Close">✕</button></div>
 <div class="giftGrid">${items.map((g,i)=>`<div class="giftTile ${i===giftSel?'sel':''} ${g[2]>=500000?'premium':''}" onclick="selectGift(${i})"><span>${g[0]}</span><b>${esc(g[1])}</b><small><i>●</i> ${fmtFull(g[2])}</small></div>`).join('')||'<p class="muted">No gifts in this tab.</p>'}</div>
-<div class="giftBottom"><span class="giftBal"><span class="coinIc">●</span>${fmtFull(me.coins)}</span><button class="giftRecharge" onclick="openWallet('coins')">Recharge&gt;</button><span class="giftQty"><button onclick="giftQtyStep(-1)">−</button><b id="giftQtyVal">${giftQty}</b><button onclick="giftQtyStep(1)">+</button></span><button class="giftSend" onclick="sendGift(giftSel)">Send</button></div>
+<div class="giftBottom"><span class="giftBal"><span class="coinIc">●</span>${fmtFull(me.coins)}</span><button class="giftRecharge" onclick="openWallet('coins')">Recharge&gt;</button><span class="giftQty"><button onclick="giftQtyStep(-1)">−</button><b id="giftQtyVal">${giftQty}</b><button onclick="giftQtyStep(1)">+</button><select aria-label="Quantity" onchange="giftQty=Number(this.value)||1;giftQtyShow()" style="background:transparent;color:#fff;border:0;font-weight:900"><option value="1">x1▾</option><option value="7">x7</option><option value="14">x14</option><option value="21">x21</option><option value="77">x77</option></select></span><button class="giftSend" onclick="sendGift(giftSel)">Send</button></div>
 </div>`)}
 let giftAnimQueue=[],giftAnimBusy=false;
 function showGiftAnimation(g,qty,to,sender){if(document.hidden||!roomEffectOn('gift'))return;const _eo=document.getElementById('entryOverlay');if(_eo)_eo.remove();const _gi={g,qty,to,sender:sender||me.name};if(giftAnimQueue.length)giftAnimQueue=[_gi];else giftAnimQueue.push(_gi);if(giftAnimBusy)return;giftAnimBusy=true;
@@ -7678,13 +7677,14 @@ if(!lastGiftMsgId)rows.reverse();
 let changed=false;
 rows.forEach(m=>{lastGiftMsgId=Math.max(lastGiftMsgId,Number(m.id)||0);
 try{const gv=JSON.parse(m.text);
+if(typeof sh731GiftFeed==='function'&&Date.now()-(gv.at||0)<600000)sh731GiftFeed(gv);
 if(recordGiftEvent(gv,m))changed=true;
 if(String(m.profile_id)!==String(me.id)&&Date.now()-(gv.at||0)<30000&&typeof showGiftAnimation==='function'&&!(typeof isGameOpen==='function'&&isGameOpen()))
 showGiftAnimation([gv.icon,gv.name,gv.price],gv.qty||1,gv.to||'All',gv.sender||'SH User')}catch(e){}});
 if(changed){updateContribLabel();refreshContributionModal();
 if(room&&String(room.id)===String(rid))renderRocket()}}catch(e){}
 roomGiftPolling=false}
-let _giftTick=0;setInterval(()=>{if(room&&me&&!document.hidden&&!(shSlow()&&(++_giftTick%2)))pollRoomGiftsFast()},1200);
+let _giftTick=0;setInterval(()=>{if(room&&me&&!document.hidden&&!(shSlow()&&(++_giftTick%2)))pollRoomGiftsFast()},700);
 let _gwCursor=0;async function pollGiftWallet(){if(!db||!me||giftPolling||document.hidden)return;giftPolling=true;
 try{if(!_gwCursor)_gwCursor=shCursor('giftw');const _gwAsc=!!_gwCursor;let _q=db.from('messages').select('id,room_id,profile_id,text').in('name',['__SH_GIFT__','__SH_DIAMOND__','__SH_GAMEWIN__']);if(_gwCursor)_q=_q.gt('id',_gwCursor);const q=await _q.order('id',{ascending:_gwAsc}).limit(_gwCursor?50:150);(q.data||[]).forEach(m=>{_gwCursor=Math.max(_gwCursor,Number(m.id)||0)});shSetCursor('giftw',_gwCursor);
 (_gwAsc?(q.data||[]):(q.data||[]).slice().reverse()).forEach(m=>{try{const gv=JSON.parse(m.text);
@@ -7707,7 +7707,7 @@ to:rec.name,toId:rec.id,sender:me.name,senderId:me.id,senderAvatar:'',roomId:roo
 gvs.forEach(gv=>{addContrib(per,g[1],{giftId:gv.giftId,roomId:gv.roomId,name:me.name,avatar:extra.avatar||'',senderId:me.id,toId:gv.toId,at:gv.at});
 extra.giftRecord.push({giftId:gv.giftId,gift:g[1],icon:g[0],to:gv.to,toId:gv.toId,qty:giftQty,total:per,at:gv.at})});saveExtra();
 const toLabel=recs.length===1?recs[0].name:recs.length+' people';
-closeModal();giftPreselect=null;showGiftAnimation(g,giftQty,toLabel,me.name);
+closeModal();giftPreselect=null;showGiftAnimation(g,giftQty,toLabel,me.name);gvs.forEach(gv=>{if(typeof sh731GiftFeed==='function')sh731GiftFeed(gv);addRocketGift(per,gv.roomId,gv.giftId,gv)});
 const failed=[];
 if(db&&room){for(const gv of gvs){try{const r=await db.from('messages').insert({room_id:room.id,profile_id:me.id,name:'__SH_GIFT__',text:JSON.stringify(gv)});if(r.error)failed.push(gv)}catch(e){failed.push(gv)}}}
 if(failed.length){const failIds=new Set(failed.map(x=>x.giftId));
@@ -7717,7 +7717,7 @@ me.coins+=per*failed.length;saveMe();syncCoins();
 if(failed.length===gvs.length){toast('Gift failed, coins were refunded. Check your internet and try again.');return}
 toast('Gift to '+failed.length+' people failed, those coins were refunded.')}
 const ok=gvs.filter(gv=>!failed.includes(gv));
-ok.forEach(gv=>{addRocketGift(per,gv.roomId,gv.giftId,gv);
+ok.forEach(gv=>{
 if(typeof awardGiftXp==='function')awardGiftXp(gv);
 if(typeof roomXpRecordGift==='function')roomXpRecordGift(gv);
 if(typeof magicOnGift==='function')magicOnGift(gv,null)});
@@ -12589,7 +12589,7 @@ if(wrap&&!wrap.querySelector('.r344Again')){const b=document.createElement('butt
 b.textContent='🏆 Last Rocket Reward List — TOP1/2/3 EXP + Coin Claim';
 b.onclick=()=>r344OpenLastReward(room?room.id:null);wrap.insertBefore(b,wrap.children[1]||null)}}catch(e){}
 return r};
-setInterval(()=>{if(me&&!document.hidden&&navigator.onLine)pollRocketLaunches()},2500);
+setInterval(()=>{if(me&&!document.hidden&&navigator.onLine)pollRocketLaunches()},900);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&me){pollRocketLaunches(true);setTimeout(r344CatchupAll,600)}});
 setTimeout(()=>{if(me){pollRocketLaunches(true);setTimeout(r344CatchupAll,800)}},2500);
 
@@ -16731,4 +16731,19 @@ body:has(.rocketOverlay) #roomView .toolbar{position:fixed}
 .rocketOverlay .rocketTopWings .wr{transform-origin:0 62%;animation:sh731FlapR .62s ease-in-out infinite alternate}
 @media(prefers-reduced-motion:reduce){.rocketOverlay .r343Wing,.rocketOverlay .r343Top{animation-duration:1.4s!important}}
 </style>
+<script id="sh731b">
+/*Board731 add: gift feed mention line. Voice/seat untouched.*/
+window.__sh731GiftSeen=window.__sh731GiftSeen||new Set();
+function sh731GiftFeed(gv){try{
+ if(!gv||!room||String(gv.roomId)!=null&&gv.roomId!=null&&String(gv.roomId)!==String(room.id))return;
+ var key=gv.giftId||((gv.senderId||'')+'-'+(gv.toId||'')+'-'+(gv.at||''));
+ if(window.__sh731GiftSeen.has(key))return;window.__sh731GiftSeen.add(key);
+ var box=document.getElementById('chat');if(!box)return;
+ var d=document.createElement('div');d.className='msg sys sh731gift';
+ d.innerHTML='\u{1F381} <b>@'+esc(gv.sender||'SH User')+'</b> \u2192 <b>@'+esc(gv.to||'All')+'</b> '+(gv.icon||'\u{1F381}')+' '+esc(gv.name||'Gift')+' x'+(gv.qty||1)+' \u00B7 \u{1FA99} '+fmt(gv.total||((gv.price||0)*(gv.qty||1)))+' coins';
+ box.appendChild(d);while(box.children.length>140)box.firstChild.remove();
+ if(typeof chatScrollBottom==='function')chatScrollBottom(false);
+}catch(e){}}
+</script>
+<style id="sh731bcss">.sh731gift{background:linear-gradient(90deg,rgba(255,45,120,.28),rgba(255,183,0,.28))!important;border:1px solid rgba(255,215,106,.55);color:#fff!important}.sh731gift b{color:#ffe082}</style>
 </body></html>
