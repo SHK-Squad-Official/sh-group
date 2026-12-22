@@ -1186,8 +1186,8 @@ clip-path:polygon(0 42%,14% 30%,30% 52%,46% 62%,60% 54%,76% 34%,100% 46%,100% 10
 #page-me{margin:-4px -2px 0}
 #meInfo{background:linear-gradient(160deg,#00dcb4 0%,#35e0c0 38%,#b9f4e4 78%,#eafff6 100%);border-radius:20px;padding:16px 16px 12px;margin:0 0 10px;box-shadow:none;color:#123}
 #meInfo .mehead{display:flex;gap:13px;align-items:center;cursor:pointer}
-#meInfo .avatar{width:58px;height:58px;font-size:24px;border:2px solid #ffffffcc;box-shadow:0 3px 10px #009e7a33}
-#meInfo .mename{font-size:20px;font-weight:1000;letter-spacing:0;text-transform:none;color:#fff;text-shadow:0 1px 3px rgba(0,55,42,.75),0 2px 12px rgba(0,90,70,.45)}
+#meInfo .avatar{width:68px;height:68px;font-size:24px;border:2px solid #ffffffcc;box-shadow:0 3px 10px #009e7a33}
+#meInfo .mename{font-size:21px;font-weight:1000;letter-spacing:.5px;text-transform:none;color:#10231e}
 #meInfo .meid{font-size:12.5px;color:#33524a;margin-top:3px}
 #meInfo .meid .copyic{cursor:pointer;opacity:.75;font-size:12px}
 #meInfo .mearrow{margin-left:auto;font-size:22px;color:#173b33;font-weight:300}
@@ -1199,7 +1199,7 @@ clip-path:polygon(0 42%,14% 30%,30% 52%,46% 62%,60% 54%,76% 34%,100% 46%,100% 10
 #meInfo .stats span.lbl{display:block;font-size:12px;color:#5b7269;margin-top:1px}
 #meInfo .statbadge{position:absolute;top:-6px;margin-left:3px;background:#ff3355;color:#fff;border-radius:99px;padding:0 5px;font-size:10px;font-weight:700}
 #meMenu{background:#fff;border-radius:20px;padding:5px 16px;margin:0;box-shadow:0 4px 18px #0000000d}
-#meMenu .menurow{display:flex;align-items:center;gap:13px;padding:0;height:47px;border-bottom:none;cursor:pointer;font-weight:500;font-size:15px;color:#1c2b27}
+#meMenu .menurow{display:flex;align-items:center;gap:13px;padding:0;height:54px;border-bottom:none;cursor:pointer;font-weight:500;font-size:15px;color:#1c2b27}
 #meMenu .menurow .ic{width:27px;height:27px;flex:0 0 27px;background:transparent!important;border-radius:0;display:flex;align-items:center;justify-content:center}
 #meMenu .menurow .ic svg{width:25px;height:25px;display:block}
 #meMenu .menurow em{margin-left:auto;color:#a7b5b0;font-style:normal;font-size:13px;display:flex;align-items:center;gap:5px}
@@ -1554,8 +1554,8 @@ clip-path:polygon(0 42%,14% 30%,30% 52%,46% 62%,60% 54%,76% 34%,100% 46%,100% 10
 .famClaimBtn{width:100%;margin-top:12px;border:2px solid #fff;border-radius:99px;padding:12px;font-weight:1000;background:linear-gradient(90deg,#f5b301,#ff8a00);color:#4a1c00;cursor:pointer}
 .famClaimBtn:disabled{opacity:.55;cursor:default}
 .famListLogo{box-shadow:0 6px 16px #b4530955}
-#meMenu .menurow.famMenuRow{height:auto;min-height:52px;margin:6px 0;padding:8px 12px;border-radius:15px;color:#fff;font-weight:800;background:linear-gradient(100deg,#3b0a4a,#8a1a12 55%,#b45309);border:1.5px solid #f5b301;box-shadow:0 8px 20px #8a1a1233}
-#meMenu .menurow.famMenuRow em{color:#ffe9a8}
+#meMenu .menurow.famMenuRow{height:54px}
+
 .famMeBadge{display:inline-block;background:linear-gradient(180deg,#ffe082,#f5b301);color:#5b2b00;font-weight:1000;font-size:11.5px;padding:3px 10px;border-radius:99px;white-space:nowrap}
 .profFamCard{background:linear-gradient(120deg,#3b0a4a,#8a1a12 58%,#b45309);border:1.5px solid #f5b301;color:#ffe9a8;box-shadow:0 10px 24px #8a1a1233}
 .profFamCard b{color:#fff}
@@ -5053,7 +5053,7 @@ document.getElementById('meInfo').innerHTML=`<div class="mehead" onclick="openPr
 <div class="stats"><div onclick="openPeople('followers')"><b>${followCounts(me.id).followers}</b>${peopleBadge(newFollowerCount())}<span class="lbl">Followers</span></div><div onclick="openPeople('following')"><b>${followCounts(me.id).following}</b><span class="lbl">Following</span></div><div onclick="openPeople('visitors')"><b>${vis}</b>${peopleBadge(newVisitorCount())}<span class="lbl">Visitors</span></div></div>`+(typeof friendReqBanner729==='function'?friendReqBanner729('me'):'');
 const ic={
 wallet:'<svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="13" rx="3" fill="#00c9a7"/><path d="M2.5 9.5h19" stroke="#009e7a" stroke-width="1.6"/><circle cx="17.5" cy="14.5" r="1.7" fill="#fff"/></svg>',
-invite:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffb300"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="sans-serif">H</text></svg>',
+invite:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffb300"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="sans-serif">S</text></svg>',
 svip:'<svg viewBox="0 0 24 24"><path d="M3 8l5 2L12 5l4 5 5-2-2.5 8h-13z" fill="#263238"/><path d="M5.5 16h13l-1 3h-11z" fill="#ffb300"/></svg>',
 medal:'<svg viewBox="0 0 24 24"><path d="M8 2h3l1 7H9zM13 2h3l-1 7h-3z" fill="#5e35b1"/><circle cx="12" cy="15.5" r="6" fill="#2979ff"/><path d="M12 11.8l1.1 2.3 2.5.3-1.8 1.7.4 2.5-2.2-1.2-2.2 1.2.4-2.5-1.8-1.7 2.5-.3z" fill="#fff"/></svg>',
 level:'<svg viewBox="0 0 24 24"><path d="M3 17l1.8-8L9 12l3-6 3 6 4.2-3L21 17z" fill="#ff7a00"/><rect x="4" y="18.2" width="16" height="2.6" rx="1.3" fill="#e65100"/></svg>',
@@ -10971,7 +10971,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-aurora748-748';
+const SH_BUILD='2026-12-22-me749-749';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
