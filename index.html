@@ -10971,7 +10971,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-svip-colour-frame738-738';
+const SH_BUILD='2026-12-22-svip-colour-animation739-739';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -17093,6 +17093,114 @@ profileFrameHtml=function(pid,cls){var h=_738Pf(pid,cls);try{var fr=chosenFrame(
  if(fr&&fr.kind==='store'){var m=String(fr.label).match(/^SVIP([1-9])$/);
   if(m)h=h.replace('class="pfWrap','style="'+vars(Number(m[1]))+'" class="pfWrap')}}catch(e){}
  return h};
+}catch(e){}})();
+</script>
+
+<style id="sh739css">
+/* Board739 SVIP colour + animation code onujayi (Board738 palette: 1 bronze,2 silver-blue,3 purple,4 green,5 blue-cyan,6 gold,7 orange-gold,8 red-gold,9 deep gold fire; original sajano, asset copy na) */
+@keyframes sh739Name{0%{background-position:0% 50%}100%{background-position:220% 50%}}
+@keyframes sh739Shine{0%{background-position:0% 50%}100%{background-position:220% 50%}}
+@keyframes sh739Fire{from{filter:brightness(1.18) saturate(1.35) drop-shadow(0 1px 2px rgba(0,0,0,.8)) drop-shadow(0 0 6px rgba(255,109,0,.8))}to{filter:brightness(1.38) saturate(1.6) drop-shadow(0 1px 2px rgba(0,0,0,.8)) drop-shadow(0 0 14px rgba(255,64,0,1)) drop-shadow(0 0 22px rgba(255,193,7,.75))}}
+@keyframes sh739Glow{from{box-shadow:0 0 6px var(--sh739glow,rgba(255,215,106,.55))}to{box-shadow:0 0 16px var(--sh739glow,rgba(255,215,106,.95))}}
+@keyframes sh739Crown{0%,100%{transform:translateX(-50%) rotate(-6deg) translateY(0)}50%{transform:translateX(-50%) rotate(-2deg) translateY(-2.5px)}}
+@keyframes sh739Entry{0%{opacity:0;transform:translate(-50%,-14px) scale(.94)}18%{opacity:1;transform:translate(-50%,0) scale(1.02)}28%{transform:translate(-50%,0) scale(1)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
+@keyframes sh739Pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes sh739Float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+/* name: gradient chole, level barle druto + ujjol; SVIP4-9 slow LTR (ager niyom) */
+html body .svipname{background-size:220% auto!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;animation:sh739Name 6s ease-in-out infinite alternate!important}
+html body .svipname.svipname2{animation-duration:5.5s!important}
+html body .svipname.svipname3{animation-duration:5s!important}
+html body .svipname.svipname4{animation-duration:18s!important}
+html body .svipname.svipname5{animation-duration:17.2s!important}
+html body .svipname.svipname6{animation-duration:16.4s!important}
+html body .svipname.svipname7{animation-duration:15.6s!important}
+html body .svipname.svipname8{animation-duration:14.8s!important}
+html body .svipname.svipname9{animation:sh739Name 14s ease-in-out infinite alternate,sh739Fire 1.5s ease-in-out infinite alternate!important}
+/* badge: code rong shine + glow */
+.svipbadge{background-size:220% auto!important;animation:sh739Shine 4.5s ease-in-out infinite alternate!important}
+.svipbadge.lv1{--sh739glow:rgba(201,138,84,.9)}.svipbadge.lv2{--sh739glow:rgba(168,184,216,.9)}
+.svipbadge.lv3{--sh739glow:rgba(154,106,224,.95)}.svipbadge.lv4{--sh739glow:rgba(47,191,90,.95)}
+.svipbadge.lv5{--sh739glow:rgba(42,154,224,.95)}.svipbadge.lv6{--sh739glow:rgba(240,192,32,.98)}
+.svipbadge.lv7{--sh739glow:rgba(240,138,0,.98)}.svipbadge.lv8{--sh739glow:rgba(224,48,64,.98)}
+.svipbadge.lv9{--sh739glow:rgba(255,170,0,1);animation:sh739Shine 3s ease-in-out infinite alternate,sh739Glow 1.4s ease-in-out infinite alternate!important}
+/* frame: dana flap, ring glow, spark twinkle, crown bob, ribbon shine (seat + profile + store preview) */
+.seat.framed .sfWing.l,.pfWrap .sfWing.l{animation:sfFlapL 2.6s ease-in-out infinite!important}
+.seat.framed .sfWing.r,.pfWrap .sfWing.r{animation:sfFlapR 2.6s ease-in-out infinite!important}
+.seat.framed .sfRing,.pfWrap .sfRing{animation:sfGlow 2.2s ease-in-out infinite alternate!important}
+.seat.framed .sfSpark,.pfWrap .sfSpark{animation:sfTwinkle 1.9s ease-in-out infinite!important}
+.seat.framed .sfCrown,.pfWrap .sfCrown{animation:sh739Crown 2.6s ease-in-out infinite!important}
+.seat.framed .sfRibbon,.pfWrap .sfRibbon{background-size:220% auto!important;animation:sh739Shine 4s ease-in-out infinite alternate!important}
+.seat.frame-svip.sv9 .avatarwrap{animation:sh739Glow 1.5s ease-in-out infinite alternate!important;--sh739glow:rgba(255,150,0,.95);border-radius:50%}
+/* entry strip + overlay: code rong gradient slide/shine */
+.fxEntryStrip.sh739sv{background:linear-gradient(90deg,var(--sh739d),var(--sh739b),var(--sh739a),var(--sh739b),var(--sh739d))!important;background-size:220% auto!important;border:1.5px solid var(--sh739a)!important;box-shadow:0 10px 28px #0009,0 0 18px var(--sh739glow)!important;animation:sh739Entry .55s ease-out both,sh739Shine 3.5s ease-in-out .55s infinite alternate!important}
+.entryOverlay.sh739sv .entryName{background:linear-gradient(90deg,var(--sh739d),var(--sh739b),var(--sh739a),var(--sh739b),var(--sh739d))!important;background-size:220% auto!important;border:1.5px solid var(--sh739a);box-shadow:0 0 30px var(--sh739glow)!important;animation:pop .6s both,sh739Shine 3s ease-in-out .6s infinite alternate!important}
+.entryOverlay.sh739sv .entryRing{border-color:var(--sh739b)!important;box-shadow:0 0 24px var(--sh739glow)!important}
+/* chat bubble: SVIP rong border + halka glow; pulse shudhu sesh message-e (performance) */
+#roomView #chat .chatText.sh739bubble{border:1.5px solid var(--sh739b)!important;background:linear-gradient(135deg,rgba(6,18,30,.72),var(--sh739soft))!important;box-shadow:0 3px 12px #0006,0 0 10px var(--sh739glow)!important}
+#roomView #chat .msg:last-child .chatText.sh739bubble{animation:sh739Glow 2.4s ease-in-out infinite alternate!important}
+#roomView #chat .chatText.sh739sv9{border-color:#ffc400!important}
+/* mic wave: SVIP rong ring/bar (speaking-ei cholbe, ager wave system eki) */
+.seat[data-svip] .soundwaves i{border-color:var(--sh739b)!important;box-shadow:0 0 10px var(--sh739glow)!important}
+.seat[data-svip] .soundbars b{background:linear-gradient(180deg,var(--sh739a),var(--sh739b),var(--sh739d))!important;box-shadow:0 0 7px var(--sh739glow)!important}
+.seat[data-svip="9"].speaking .avatar{box-shadow:0 0 0 2px rgba(255,196,0,.75),0 0 20px rgba(255,120,0,.95)!important}
+/* SVIP page: shield float, mic ring pulse, bubble glow, tag shine */
+.svipShield{animation:sh739Float 3s ease-in-out infinite!important}
+.svipRing{animation:sh739Pulse 1.8s ease-in-out infinite!important}
+.svipBubbleArt{animation:sh739Glow 2.2s ease-in-out infinite alternate!important;--sh739glow:var(--svglow)}
+.svipArt .tag{background-size:220% auto!important;animation:sh739Shine 3.5s ease-in-out infinite alternate!important}
+.svipTabs button.on{background-size:220% auto!important;animation:sh739Shine 3.5s ease-in-out infinite alternate!important}
+/* lite/slow: animation thakbe kintu aste + halka, slow hobe na */
+html.sh-lite .svipname,html.sh-slow .svipname,html.sh-ulite .svipname{animation-duration:12s!important}
+html.sh-lite .svipname.svipname9,html.sh-ulite .svipname.svipname9{animation:sh739Name 14s ease-in-out infinite alternate!important;filter:brightness(1.25) saturate(1.4) drop-shadow(0 0 7px rgba(255,120,0,.85))!important}
+html.sh-lite .svipbadge,html.sh-slow .svipbadge,html.sh-ulite .svipbadge{animation-duration:9s!important}
+html.sh-lite .seat.framed .sfWing,html.sh-slow .seat.framed .sfWing,html.sh-ulite .seat.framed .sfWing,html.sh-lite .pfWrap .sfWing,html.sh-ulite .pfWrap .sfWing{animation-duration:5s!important}
+html.sh-lite .seat.framed .sfRing,html.sh-ulite .seat.framed .sfRing,html.sh-lite .pfWrap .sfRing{animation-duration:4.5s!important}
+html.sh-lite .seat.framed .sfSpark,html.sh-ulite .seat.framed .sfSpark{animation-duration:3.8s!important}
+html.sh-lite .seat.framed .sfCrown,html.sh-ulite .seat.framed .sfCrown{animation-duration:5s!important}
+html.sh-lite #chat .msg:last-child .chatText.sh739bubble,html.sh-ulite #chat .msg:last-child .chatText.sh739bubble{animation:none!important}
+html.sh-lite .svipShield,html.sh-ulite .svipShield,html.sh-lite .svipRing,html.sh-ulite .svipRing{animation-duration:4.5s!important}
+@media(prefers-reduced-motion:reduce){.svipname,.svipbadge{animation-duration:16s!important}.seat.framed .sfWing,.pfWrap .sfWing,.seat.framed .sfCrown,.svipShield,.svipRing{animation-duration:7s!important}}
+</style>
+<script id="sh739">/*Board739: SVIP colour + animation code onujayi — name gradient chole (SVIP4-9 slow 18-14s), badge shine/glow, frame dana flap/ring glow/spark/crown bob/ribbon shine, entry strip+overlay code rong slide/shine, chat bubble SVIP rong border/glow (pulse shudhu sesh message), mic wave SVIP rong ring/bar speaking-e, SVIP9 agun glow, SVIP page shield/ring/bubble/tag animation. Lite-e aste halka, performance slow na. Voice hat na seat manual auto-reload na.*/
+(function(){try{
+var PAL=[null,
+['#f0d0a8','#c98a54','#5a3825','rgba(201,138,84,.9)','rgba(160,106,66,.28)'],
+['#ffffff','#a8b8d8','#3a4460','rgba(168,184,216,.9)','rgba(122,144,188,.28)'],
+['#e8d8ff','#b48ae8','#4a2a8a','rgba(154,106,224,.95)','rgba(138,90,214,.30)'],
+['#d8ffd8','#7ae89a','#0a5a2a','rgba(47,191,90,.95)','rgba(31,154,74,.30)'],
+['#d8f4ff','#6ad0f0','#0a2a7a','rgba(42,154,224,.95)','rgba(31,122,200,.30)'],
+['#fff8d8','#ffe97a','#8a5f00','rgba(240,192,32,.98)','rgba(224,170,0,.30)'],
+['#fff0d8','#ffc46a','#8a3d00','rgba(240,138,0,.98)','rgba(232,120,0,.30)'],
+['#ffe0d8','#ff9a7a','#7a0a1a','rgba(224,48,64,.98)','rgba(200,31,51,.30)'],
+['#fff3c4','#ffd54f','#6a3d00','rgba(255,170,0,1)','rgba(216,150,0,.34)']];
+function vars(el,lv){var t=PAL[lv];if(!t||!el)return;el.style.setProperty('--sh739a',t[0]);el.style.setProperty('--sh739b',t[1]);el.style.setProperty('--sh739d',t[2]);el.style.setProperty('--sh739glow',t[3]);el.style.setProperty('--sh739soft',t[4])}
+/* seat mic wave SVIP rong */
+function decorateSeats739(){try{document.querySelectorAll('#seats .seat[id^="seat-"]').forEach(function(seat){
+ var pid=seat.id.slice(5);if(!pid)return;var lv=0;try{lv=svipOf(Number(pid))}catch(e){}
+ if(lv){seat.dataset.svip=lv;vars(seat,lv)}else seat.removeAttribute('data-svip');
+})}catch(e){}}
+var _739Render=renderSeats;
+renderSeats=function(){var r=_739Render.apply(this,arguments);decorateSeats739();return r};
+/* chat bubble SVIP rong */
+function decorateMsg739(msg){try{if(!msg||!msg.querySelector)return;var t=msg.querySelector('.chatText');if(!t||t.classList.contains('sh739bubble'))return;
+ var lv=0,b=msg.querySelector('.svipbadge');if(b){var m=b.className.match(/lv([1-9])/);if(m)lv=Number(m[1])}
+ if(!lv){var n=msg.querySelector('.svipname');if(n){var m2=n.className.match(/svipname([1-9])/);if(m2)lv=Number(m2[1])}}
+ if(lv){t.classList.add('sh739bubble','sh739sv'+lv);vars(t,lv)}}catch(e){}}
+try{var chatEl=document.getElementById('chat');
+ if(chatEl){chatEl.querySelectorAll('.msg').forEach(decorateMsg739);
+  new MutationObserver(function(muts){muts.forEach(function(mu){mu.addedNodes.forEach(function(nd){if(nd.nodeType===1)decorateMsg739(nd)})})}).observe(chatEl,{childList:true});}
+}catch(e){}
+/* entry strip/overlay code rong */
+function tagEntry739(el,lv){try{if(!el)return;lv=Math.max(0,Math.min(9,Number(lv)||0));
+ if(!lv){var m=(el.textContent||'').match(/SVIP\s*([1-9])/);if(m)lv=Number(m[1])}
+ if(!lv&&typeof me!=='undefined'&&me){try{lv=svipOf(me.id)}catch(e){}}
+ if(lv){el.classList.add('sh739sv','sh739sv'+lv);vars(el,lv)}}catch(e){}}
+try{var _739Strip=showEntryStrip;
+ showEntryStrip=function(name,level,svip,icon){var r=_739Strip.apply(this,arguments);tagEntry739(document.getElementById('fxEntryStrip'),svip);return r};}catch(e){}
+try{var _739Anim=showEntryAnimation;
+ showEntryAnimation=function(it,preview){var r=_739Anim.apply(this,arguments);tagEntry739(document.getElementById('entryOverlay'),0);return r};}catch(e){}
+try{var _739Veh=showVehicleEffectFor;
+ showVehicleEffectFor=function(name,icon,veh,pid,svip){var r=_739Veh.apply(this,arguments);tagEntry739(document.getElementById('entryOverlay'),svip);return r};}catch(e){}
 }catch(e){}})();
 </script>
 </body></html>
