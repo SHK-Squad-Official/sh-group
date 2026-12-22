@@ -4008,10 +4008,10 @@ html.sh-lite .emTongue{animation:emTongueWiggle .7s ease-in-out infinite!importa
 </nav></div>
 <div id="roomView"><main>
 <div class="glass roomtop"><div class="grow"><div class="roomidbox" onclick="openRoomMembers()" title="Room ID and people in this room"><div id="roomCoverThumb">🎙️</div><div><b id="roomName"></b><span class="badge" id="roomMeta"></span> <span class="roomLvBadge" id="roomLvBadge" onclick="event.stopPropagation();openRoomLevel()" title="Room Level">🏠 Room Lv.1</span></div></div>
-<div id="announce"></div><button class="trophybtn" onclick="openContribution()">🏆 <span id="contrib">0</span> ›</button></div>
+<div id="announce"></div><button class="trophybtn" onclick="openContribution()">🏆 <span id="contrib">0</span> ›</button><br><button class="sh722bagCup" onclick="openLuckyBag()" title="Lucky Bag">🧧 Lucky Bag</button></div>
 <div class="topbtns"><button class="rtSettings" id="rtSettingsBtn" style="display:none" onclick="roomSettings()" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8.2A3.8 3.8 0 1 0 12 15.8 3.8 3.8 0 0 0 12 8.2Z" fill="#fff"/><path d="M19.4 13.5c.1-.5.1-1 0-1.5l2-1.6-2-3.4-2.4 1a8 8 0 0 0-1.3-.8L15.3 4h-4l-.4 2.6a8 8 0 0 0-1.3.8l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 1.5l-2 1.6 2 3.4 2.4-1c.4.3.8.6 1.3.8l.4 2.6h4l.4-2.6c.5-.2.9-.5 1.3-.8l2.4 1 2-3.4-2-1.6Z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/></svg></button><button class="rtShare" onclick="shareRoom()" title="Share" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.3 10.8 15.2 6.7M8.3 13.2l6.9 4.1" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/><circle cx="5.8" cy="12" r="3" fill="#fff"/><circle cx="18" cy="5.5" r="3" fill="#fff"/><circle cx="18" cy="18.5" r="3" fill="#fff"/><circle cx="5.8" cy="12" r="1.15" fill="#079b72"/><circle cx="18" cy="5.5" r="1.15" fill="#079b72"/><circle cx="18" cy="18.5" r="1.15" fill="#079b72"/></svg></button><button class="rtExit" onclick="confirmLeave()" title="Exit" aria-label="Exit"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M6.7 6.2a8 8 0 1 0 10.6 0" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></button></div></div>
-<p id="voiceNote"></p>
-<button id="magicBallBtn" style="display:none" onclick="openMagicBall()" title="Magic Ball" aria-label="Magic Ball"><span class="mbOrb"></span><span id="magicPendingBadge" class="mbPendingBadge" hidden></span></button><div class="roomside"><div class="sidebtn" onclick="openEvents()"><div class="evicon ev1" id="roomEventIcon">🎁</div>Event</div><div class="sidebtn" onclick="openLuckyBag()"><div class="evicon ev2">🧧</div>Lucky Bag</div><div class="sidebtn" onclick="rocketPanel()"><div class="evicon ev3">🚀</div>Rocket</div><div class="sidebtn" onclick="openContribution()"><div class="evicon ev4">🏆</div>Ranking</div></div><div id="roomCoverBanner"></div><div class="seats" id="seats"></div><div style="text-align:center"><span class="comemic">🎙️ Come on mic and chat together~</span></div>
+<p id="voiceNote"></p><div class="sh722liveLight" aria-label="Live"><i></i><b>LIVE</b><span class="sh722bars"><em></em><em></em><em></em><em></em></span></div>
+<button id="magicBallBtn" style="display:none" onclick="openMagicBall()" title="Magic Ball" aria-label="Magic Ball"><span class="mbOrb"></span><span id="magicPendingBadge" class="mbPendingBadge" hidden></span></button><div class="roomside"><div class="sidebtn" onclick="openEvents()"><div class="evicon ev1" id="roomEventIcon">🎁</div>Event</div><div class="sidebtn" onclick="rocketPanel()"><div class="evicon ev3">🚀</div>Rocket</div><div class="sidebtn" onclick="openContribution()"><div class="evicon ev4">🏆</div>Ranking</div></div><div id="roomCoverBanner"></div><div class="seats" id="seats"></div><div style="text-align:center"><span class="comemic">🎙️ Come on mic and chat together~</span></div>
 <div class="welcomebox">Welcome to SH-Group! Please respect each other and talk politely. Abusing, third-party advertising, fake official information and politically sensitive topics are strictly prohibited. Please report if you find these situations.</div><div class="announceWrap"><div class="announcebox" id="announceBox" onclick="toggleAnnouncement(event)" title="Announcement"><div class="announceHead"><span>Announcement</span><span class="editpen" onclick="event.stopPropagation();editAnnouncement()">✎</span><span class="announceToggle">⌃</span></div><div id="roomAnnounce2"></div></div></div>
 <div id="chat"></div>
 <div class="glass" id="rocketBox"></div>
@@ -10956,7 +10956,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-emoji-live-721';
+const SH_BUILD='2026-12-22-luckybag30-live-svip9-722';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -16478,21 +16478,20 @@ try{decorate719()}catch(e){}
 <script>
 /* Board720: Lucky Bag server system + Rocket progress. Voice/seat untouched. */
 (function(){try{
-var W=[22,18,15,12,10,8,6,4,3,2],bags={},claims={},polling=false;
+var W=[9,7.5,6.5,5.5,5,4.5,4.2,4,3.8,3.6,3.4,3.2,3,2.9,2.8,2.7,2.6,2.5,2.4,2.3,2.2,2.1,2,1.9,1.8,1.7,1.6,1.5,1.4,1.3],bags={},claims={},polling=false;
 function shares(a){var out=W.map(function(w){return Math.floor(a*w/100)});out[0]+=a-out.reduce(function(x,y){return x+y},0);return out}
 function left(b){return Math.max(0,Math.ceil(((b.at||0)+60000-Date.now())/1000))}
-function bannerHtml(b){return '<div class="sh720bagBanner" onclick="sh720Go(\''+b.key+'\')"><span class="sh720bagIcon">🧧</span><span style="flex:1"><b>'+esc(b.fromName||'SH User')+' sent a Lucky Bag</b><br><small>'+esc(b.roomName||'SH-Group')+' · 🪙 '+fmt(b.amount)+' · <b id="rocketGoCount">'+left(b)+'s</b></small></span><span class="sh720bagBtn">Go</span></div>'}
+function bannerHtml(b){return '<div class="sh720bagBanner" onclick="sh720Go(\''+b.key+'\')"><span class="sh720bagIcon">🧧</span><span style="flex:1"><b>'+esc(b.fromName||'SH User')+' sent a Lucky Bag</b><br><small>🎙️ '+esc(b.roomName||'SH-Group')+' theke asche · 🪙 '+fmt(b.amount)+' · First 30 claim · <b id="rocketGoCount">9s</b></small></span><span class="sh720bagBtn">Go</span></div>'}
 function showBag(b){bags[b.key]=b;floatBtn();
  if(left(b)<=0)return;
- if(room&&String(room.id)===String(b.roomId)){toast('🧧 Lucky Bag! Tap the red bag to claim · '+left(b)+'s')}
- else showBanner(bannerHtml(b),b.roomId,left(b),{kind:'gift',key:b.key});}
+ showBanner(bannerHtml(b),b.roomId,9,{kind:'gift',key:b.key});}
 function floatBtn(){var old=document.getElementById('sh720float');if(old)old.remove();
  var b=Object.values(bags).filter(function(x){return left(x)>0&&room&&String(room.id)===String(x.roomId)}).sort(function(a,c){return c.at-a.at})[0];
  if(!b)return;var d=document.createElement('button');d.id='sh720float';d.className='sh720float';
  d.innerHTML='🧧<small>'+left(b)+'s</small>';d.onclick=function(){sh720Claim(b.key)};document.body.appendChild(d);
  var iv=setInterval(function(){if(!d.isConnected||left(b)<=0){clearInterval(iv);d.remove();return}d.innerHTML='🧧<small>'+left(b)+'s</small>'},500);}
 window.sh720Go=async function(key){var b=bags[key];hideBanner();if(!b)return;await enterRoom(b.roomId);floatBtn();toast('🧧 Tap the red Lucky Bag to claim!')};
-window.openLuckyBag=function(){openModal('<div class="sh720sheet"><div style="font-size:64px">🧧</div><h3>Lucky Bag</h3><p>Drop a bag — everyone gets the banner for 1 minute. First 10 claimants share the coins, first gets more.</p>'
+window.openLuckyBag=function(){openModal('<div class="sh720sheet"><div style="font-size:64px">🧧</div><h3>Lucky Bag</h3><p>Drop a bag — banner shows on top for everyone with 9s countdown, Go tap kore room-e dhuke bag dhoro. First 30 claimants share the coins, first gets more.</p>'
  +[300000,600000,1500000,3000000].map(function(a){return '<button class="sh720amt" onclick="dropBag('+a+')">🧧 '+fmt(a)+' coins</button>'}).join('')
  +'<br><button class="alt" onclick="bagRecord()">Record</button></div>')};
 window.dropBag=async function(a){if(!room)return toast('Enter a room first');if(!db||!me)return toast('Network not ready');
@@ -16501,7 +16500,7 @@ window.dropBag=async function(a){if(!room)return toast('Enter a room first');if(
  try{var r=await db.from('messages').insert({room_id:room.id,profile_id:me.id,name:'__SH_LUCKY_BAG__',text:JSON.stringify(ev)});
   if(r&&r.error)throw r.error;
   extra.bagRecord=extra.bagRecord||[];extra.bagRecord.push({amount:a,at:ev.at,key:ev.key});saveExtra();
-  roomSay('🧧 Lucky Bag dropped '+fmt(a)+' coins! Tap the red bag within 1 minute!');
+  roomSay('🧧 Lucky Bag dropped '+fmt(a)+' coins! First 30 claim — tap the red bag under the cup!');
   showBag(ev);
  }catch(e){me.coins+=a;saveMe();syncCoins();toast('Lucky Bag could not be sent, coins returned.')}};
 window.sh720Claim=async function(key){var b=bags[key];if(!b||!db||!me)return;
@@ -16510,10 +16509,10 @@ window.sh720Claim=async function(key){var b=bags[key];if(!b||!db||!me)return;
  if(claims[key]&&claims[key].some(function(c){return String(c.id)===String(me.id)}))return toast('Already claimed this Lucky Bag.');
  try{var ins=await db.from('messages').insert({room_id:b.roomId,profile_id:me.id,name:'__SH_LUCKY_BAG_CLAIM__',text:JSON.stringify({key:key,id:me.id,name:me.name,at:Date.now()})});
   if(ins&&ins.error)throw ins.error;
-  var q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_LUCKY_BAG_CLAIM__').eq('room_id',b.roomId).ilike('text','%'+key+'%').order('id',{ascending:true}).limit(30);
+  var q=await db.from('messages').select('id,profile_id,text').eq('name','__SH_LUCKY_BAG_CLAIM__').eq('room_id',b.roomId).ilike('text','%'+key+'%').order('id',{ascending:true}).limit(90);
   var seen={},rows=[];(q.data||[]).forEach(function(m){try{var v=JSON.parse(m.text);if(v&&v.key===key&&!seen[v.id]){seen[v.id]=1;rows.push(v)}}catch(e){}});
   claims[key]=rows;var rank=rows.findIndex(function(c){return String(c.id)===String(me.id)});
-  if(rank<0||rank>=10)return toast('Lucky Bag finished — first 10 already claimed.');
+  if(rank<0||rank>=30)return toast('Lucky Bag finished — first 30 already claimed.');
   var win=shares(b.amount)[rank];await earn(win);
   openModal('<div class="sh720sheet"><div style="font-size:64px">🧧</div><h3>You got Lucky Bag #'+(rank+1)+'</h3><h1>🪙 '+fmt(win)+'</h1><p>'+esc(b.fromName)+' · '+fmt(b.amount)+' coins</p></div>');
  }catch(e){toast('Claim failed, try again.')}};
@@ -16533,4 +16532,32 @@ var _rr=renderRocket;renderRocket=function(){_rr.apply(this,arguments);try{
 }catch(e){}};
 }catch(e){}})();
 </script>
+<style id="sh722">
+/*Board722 Lucky Bag cup-niche+9s banner+30 claim, live light, Popular frame, SVIP9 fire. Original CSS.*/
+.sh722bagCup{margin-top:4px;border:2px solid #ffc93c;background:linear-gradient(135deg,#e5392e,#b71c1c 55%,#7f0000);color:#ffe082;font-weight:1000;font-size:13px;border-radius:0 10px 10px 0;padding:4px 12px 5px 8px;cursor:pointer;box-shadow:0 6px 16px rgba(183,28,28,.45);animation:sh722bagPulse 1.6s ease-in-out infinite}
+@keyframes sh722bagPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.sh720float{left:10px!important;right:auto!important;bottom:auto!important;top:196px!important}
+.sh722liveLight{position:fixed;right:10px;top:118px;z-index:55;display:flex;align-items:center;gap:6px;background:linear-gradient(160deg,#1a1a22,#000 70%);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:99px;padding:6px 11px;font-size:11px;font-weight:1000;letter-spacing:1.2px;box-shadow:0 8px 22px rgba(0,0,0,.55),0 0 16px rgba(255,23,68,.35);animation:sh722float 2.6s ease-in-out infinite;pointer-events:none}
+.sh722liveLight i{width:8px;height:8px;border-radius:50%;background:#ff1744;box-shadow:0 0 10px #ff1744;animation:sh719pulse 1.1s ease-out infinite}
+.sh722bars{display:inline-flex;align-items:flex-end;gap:2px;height:12px}
+.sh722bars em{width:3px;border-radius:2px;background:linear-gradient(180deg,#ffe082,#ff1744);animation:sh722eq .7s ease-in-out infinite alternate}
+.sh722bars em:nth-child(1){height:5px}.sh722bars em:nth-child(2){height:11px;animation-delay:.15s}.sh722bars em:nth-child(3){height:7px;animation-delay:.3s}.sh722bars em:nth-child(4){height:12px;animation-delay:.45s}
+@keyframes sh722eq{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+@keyframes sh722float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}
+/* Popular sundor frame */
+#rooms .card.room.sh719{border:3px solid transparent!important;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(160deg,#ffe082,#f59e0b 30%,#7c3aed 65%,#f107a3) border-box!important;border-radius:18px!important;overflow:visible!important;box-shadow:0 10px 26px rgba(124,58,237,.28),0 0 0 1px rgba(255,201,60,.5)!important;position:relative}
+#rooms .card.room.sh719:before{content:"👑";position:absolute;top:-13px;left:50%;transform:translateX(-50%);z-index:6;font-size:17px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.4));animation:sh722float 2.8s ease-in-out infinite}
+#rooms .card.room.sh719:after{content:"";position:absolute;inset:5px;border:1.5px solid rgba(255,201,60,.85);border-radius:13px;pointer-events:none;z-index:5;box-shadow:inset 0 0 18px rgba(245,158,11,.25)}
+.sh719cover{border-radius:15px 15px 0 0}
+/* SVIP9 agun glow, SVIP4-9 gradient eki */
+.svipname.svipredbluerun.svipname9{background-image:linear-gradient(90deg,#ff1744,#ff6d00,#ffc400,#fff59d,#ff6d00,#d500f9,#2979ff,#ff1744)!important;background-size:220% auto!important;animation:redBlueNameRunLTR 6.5s linear infinite,sh722nameFire 1.1s ease-in-out infinite alternate!important;filter:brightness(1.3) saturate(1.5) drop-shadow(0 1px 2px rgba(0,0,0,.8)) drop-shadow(0 0 8px rgba(255,109,0,.95)) drop-shadow(0 0 16px rgba(255,23,68,.8))!important}
+@keyframes sh722nameFire{from{text-shadow:0 0 6px rgba(255,109,0,.7),0 -2px 8px rgba(255,23,68,.5)}to{text-shadow:0 0 14px rgba(255,196,0,1),0 -4px 14px rgba(255,61,0,.9)}}
+.svipbadge.lv9{animation:svipShine 1.4s linear infinite,sh722badgeFire 1s ease-in-out infinite alternate!important}
+@keyframes sh722badgeFire{from{box-shadow:0 0 10px rgba(255,109,0,.8)}to{box-shadow:0 0 22px rgba(255,23,68,1),0 0 34px rgba(255,196,0,.8)}}
+.seat.frame-svip.sv9 .avatarwrap{animation:sh722frameFire 1.15s ease-in-out infinite alternate}
+@keyframes sh722frameFire{from{filter:drop-shadow(0 0 6px rgba(255,109,0,.85)) drop-shadow(0 -3px 8px rgba(255,23,68,.6))}to{filter:drop-shadow(0 0 16px rgba(255,196,0,1)) drop-shadow(0 -7px 18px rgba(255,61,0,.95))}}
+html.sh-lite .sh722liveLight,html.sh-lite .sh722bars em,html.sh-lite .sh722bagCup,html.sh-lite .svipname.svipredbluerun.svipname9,html.sh-lite .seat.frame-svip.sv9 .avatarwrap,html.sh-slow .sh722liveLight,html.sh-slow .svipname.svipredbluerun.svipname9{animation-duration:2.6s!important}
+html.sh-lite .sh722bars em{animation:sh722eq .7s ease-in-out infinite alternate!important}
+html.sh-lite .svipname.svipredbluerun.svipname9{animation:redBlueNameRunLTR 6.5s linear infinite,sh722nameFire 1.1s ease-in-out infinite alternate!important}
+</style>
 </body></html>
