@@ -4593,15 +4593,8 @@ function cpHeartHtml(lv){const c=CP_HEART_COLORS[Math.max(1,Math.min(9,lv))-1];
 return `<div class="cpHeartLv" title="CP Lv.${lv}"><svg viewBox="0 0 100 92"><defs><linearGradient id="cph${lv}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><path d="M50 86C20 62 6 44 6 27 6 12 17 4 29 4c9 0 17 5 21 13C54 9 62 4 71 4c12 0 23 8 23 23 0 17-14 35-44 59z" fill="url(#cph${lv})" stroke="#ffd54f" stroke-width="4"/></svg><b>${lv}</b></div>`}
 function friendGiftCoins(a,b){return (extra.contrib||[]).filter(c=>isGiftContrib(c)&&((String(c.senderId)===String(a)&&String(c.toId)===String(b))||(String(c.senderId)===String(b)&&String(c.toId)===String(a)))).reduce((t,c)=>t+(Number(c.amount)||0),0)}
 function friendsOf(pid){const out=[];
-Object.values(typeof followPairs!=='undefined'?followPairs:{}).forEach(x=>{if(!x.on)return;
-let other=null;if(String(x.fromId)===String(pid))other=x.toId;else if(String(x.toId)===String(pid))other=x.fromId;else return;
-const back=followPairs[followKey(other,pid)];if(!back||!back.on)return;
-if(out.some(f=>String(f.id)===String(other)))return;
-const since=Math.max(Number(x.at)||0,Number(back.at)||0);
-const days=since?Math.max(0,Math.floor((Date.now()-since)/864e5)):0;
-const coins=friendGiftCoins(pid,other);
-const pts=days+coins/50000;let lv=1;[0,10,30,70,150,300,600,1200,2500].forEach((t,i)=>{if(pts>=t)lv=i+1});
-out.push({id:Number(other),name:(profiles[other]&&profiles[other].name)||extra.followNames[other]||x.toName||x.fromName||('ID '+(100000+Number(other))),days,coins,lv,since})});
+/* Board727: friendship shudhu invite + accept server record-e (__SH_FRIEND__).
+   Mutual follow hole auto friendship hobe na. */
 Object.values((typeof friendState!=='undefined'&&friendState.pairs)||{}).forEach(pr=>{
 let other=null;if(String(pr.a)===String(pid))other=pr.b;else if(String(pr.b)===String(pid))other=pr.a;else return;
 if(out.some(f=>String(f.id)===String(other)))return;
@@ -4614,9 +4607,9 @@ const FRIEND_GLOW=['#b0bec5','#4db6ac','#66bb6a','#42a5f5','#ab47bc','#7e57c2','
 function friendCardHtml(f,owner,ownerId,isMe){const lv=Math.max(1,Math.min(9,f.lv));const bg=FRIEND_CARD_BG[lv-1];const glow=FRIEND_GLOW[lv-1];
 const frame=`box-shadow:0 0 0 ${lv>=7?2:1}px ${glow},0 4px ${8+lv*2}px ${glow}${lv>=5?'cc':'88'};`;
 const cut=(isMe&&f.heart)?`<button class="profFriendCut" title="Cut friendship (🪙 50K)" aria-label="Cut friendship" onclick="event.stopPropagation();cutFriend(${f.id},'${esc(f.name).replace(/'/g,"\\'")}')">✂️</button>`:'';
-const pair=owner?`<div class="profFriendPair">${avatarHtml(owner.name,avatarOf(ownerId,owner),34)}<span class="profFriendHands" title="Holding hands · Friendship Lv.${lv}" style="filter:drop-shadow(0 0 ${2+lv}px ${glow}) drop-shadow(0 0 ${4+lv*2}px ${glow})">${friendHands726()}</span>${avatarHtml(f.name,avatarOf(f.id,profiles[f.id]),34)}</div>`
+const pair=owner?`<div class="profFriendPair">${avatarHtml(owner.name,avatarOf(ownerId,owner),34)}<span class="profFriendHands" title="Holding hands · Friendship Lv.${lv}" style="filter:drop-shadow(0 0 ${2+lv}px ${glow}) drop-shadow(0 0 ${4+lv*2}px ${glow})">${friendHands726(lv)}</span>${avatarHtml(f.name,avatarOf(f.id,profiles[f.id]),34)}</div>`
 :`${avatarHtml(f.name,avatarOf(f.id,profiles[f.id]),58)}`;
-return `<div class="profFriendCard" style="background:${bg};${frame}" onclick="openUserProfile(${f.id})">${cut}<span class="profFriendHeart" style="filter:drop-shadow(0 0 ${2+lv}px ${glow})">💞</span><span class="profFriendLv">Lv.${lv}</span>${pair}<div class="profFriendName">${esc(f.name)}</div><div class="profFriendDays">🤝 ${f.days} days</div>${f.coins?`<div class="profFriendCoin">🪙 ${fmt(f.coins)} gift</div>`:''}</div>`}
+return `<div class="profFriendCard friendLv${lv}" style="background:${bg};${frame}" onclick="openUserProfile(${f.id})">${cut}<span class="profFriendLv">🤝 Lv.${lv}</span>${pair}<div class="profFriendName">${esc(f.name)}</div><div class="profFriendDays">🤝 ${f.days} days</div>${f.coins?`<div class="profFriendCoin">🪙 ${fmt(f.coins)} gift</div>`:''}</div>`}
 function profileCpFriendHtml(u,pid,isMe){const pair=(typeof cpPartnerOf==='function')?cpPartnerOf(pid):null;
 const lv=pair?cpLevelOf(pair):1,days=pair?cpDaysOf(pair):0;
 let mid='',note='';
@@ -4635,7 +4628,7 @@ const right=pair?`<div class="profCpPerson" onclick="openUserProfile(${pair.id})
 const friends=friendsOf(pid);
 const plusCard=(isMe&&friends.length<9)?`<div class="profPlusCard" onclick="openFriendInvite()"><b>+</b><span>Add Friend</span></div>`:'';
 const friendHtml=(friends.length||plusCard)?`<div class="profFriendGrid">${friends.slice(0,9).map(f=>friendCardHtml(f,u,pid,isMe)).join('')}${plusCard}</div>`
-:`<div class="profFriendEmpty">No friends yet — follow each other to become friends.</div>`;
+:`<div class="profFriendEmpty">No friends yet — send a Friendship invite, friendship starts only when they Accept.</div>`;
 return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">CP</h4><button onclick="openCP()">CP Center &gt;</button></div>
 <div class="profCpPink"><span class="profCpLvTag">Lv.${lv}</span><div class="profCpPerson">${avatarHtml(u.name,avatarOf(pid,u),72)}<div class="profCpPersonName">${esc(u.name||'SH User')}</div></div><div class="profCpMid">${mid}</div>${right}</div>${note}</div>
 <div class="profSec"><div class="profCpHead"><h4 style="margin:0">Friendship (${friends.length}/9)</h4><button onclick="openFriendCenter()">Friend Center &gt;</button></div>${friendHtml}</div>
@@ -5453,7 +5446,7 @@ const _box0=document.getElementById('seats');if(_sig===lastSeatSig&&_box0&&_box0
 const palettes=[['#ffe082','#ff7eb6','#7b2ff7','#ffb30099'],['#69f0ae','#00c896','#0077b6','#00ffcc88'],['#64d8ff','#2979ff','#7b2ff7','#64d8ff88'],['#ff9e80','#ff4081','#8e24aa','#ff408188'],['#ffd54f','#ff8f00','#d84315','#ffb30088'],['#80cbc4','#00897b','#283593','#00ffcc77'],['#ea80fc','#7b2ff7','#303f9f','#ea80fc88'],['#a7ffeb','#00bfa5','#00695c','#00ffcc88'],['#90caf9','#1976d2','#6a1b9a','#64d8ff88'],['#f48fb1','#d81b60','#6a1b9a','#ff7eb688']];
 const _seatedIds=new Set(seats.map(x=>String(x.profile_id)));const _seatNoOf={};seats.forEach(x=>_seatNoOf[String(x.profile_id)]=Number(x.seat_no));
 const _friendKeys=new Set();try{Object.values((typeof friendState!=='undefined'&&friendState.pairs)||{}).forEach(pr=>{if(pr&&pr.a!=null&&pr.b!=null)_friendKeys.add([String(pr.a),String(pr.b)].sort().join(':'))});
-Object.values(typeof followPairs!=='undefined'?followPairs:{}).forEach(x=>{if(!x||!x.on)return;const back=followPairs[followKey(x.toId,x.fromId)];if(back&&back.on)_friendKeys.add([String(x.fromId),String(x.toId)].sort().join(':'))})}catch(e){}
+}catch(e){}
 const _pairBadge=(pid,i)=>{try{const _adj=(pn)=>pn===i+1&&i>0&&Math.floor((i-1)/4)===Math.floor((pn-1)/4);const _adjL=(pn)=>pn===i-1&&i>1&&Math.floor((i-1)/4)===Math.floor((pn-1)/4);
 const cp=typeof cpPartnerOf==='function'?cpPartnerOf(pid):null;
 if(cp&&_seatedIds.has(String(cp.id))){const pn=_seatNoOf[String(cp.id)];
@@ -5461,10 +5454,10 @@ if(_adj(pn))return '<span class="pairBadge cpPairBadge bridge" title="CP"><i cla
 if(_adjL(pn))return '';
 return '<span class="pairBadge cpPairBadge" title="CP"><i class="ph1">💗</i><i class="ph2">💜</i></span>'}
 let fr=null;_friendKeys.forEach(k=>{if(fr)return;const ab=k.split(':');if(String(pid)===ab[0]&&_seatedIds.has(ab[1]))fr=ab[1];else if(String(pid)===ab[1]&&_seatedIds.has(ab[0]))fr=ab[0]});
-if(fr){const pn=_seatNoOf[String(fr)];
-if(_adj(pn))return '<span class="pairBadge friendPairBadge bridge" title="Friendship">'+friendHands726()+'</span>';
+if(fr){const pn=_seatNoOf[String(fr)];const _flv=(typeof friendsOf==='function'?(friendsOf(pid).find(f=>String(f.id)===String(fr))||{}).lv:1)||1;
+if(_adj(pn))return '<span class="pairBadge friendPairBadge bridge" title="Friendship Lv.'+_flv+'">'+friendHands726(_flv)+'</span>';
 if(_adjL(pn))return '';
-return '<span class="pairBadge friendPairBadge" title="Friendship">'+friendHands726()+'</span>'}
+return '<span class="pairBadge friendPairBadge" title="Friendship Lv.'+_flv+'">'+friendHands726(_flv)+'</span>'}
 }catch(e){}return ''};
 for(let i=0;i<=total;i++){const dispNo=i;const s=seats.find(x=>Number(x.seat_no)===i),p=s?profiles[s.profile_id]:null;
 const locked=(extra.lockedSeats[room.id]||[]).includes(i),c=palettes[i%palettes.length];const isMeSeat=!!(s&&me&&String(s.profile_id)===String(me.id));const _rawSkin=s?(isMeSeat?(extra.micSkin||''):((profileSnaps[s.profile_id]&&'micSkin' in profileSnaps[s.profile_id])?(profileSnaps[s.profile_id].micSkin||''):((p&&'micSkin' in p)?(p.micSkin||''):''))):'';const seatSkin=(_rawSkin==='fire'||!_rawSkin)?'teal':_rawSkin;const skinCls=s?(seatSkin&&seatSkin!=='none'?' mic-skin-'+seatSkin+(isMeSeat?' my-mic-skin':''):' no-mic-skin'):'';
@@ -9865,7 +9858,7 @@ return `<div class="cpfSubTabs">${items.map(x=>`<button class="${cpfSub[tab]===x
 function cpfSetTab(tab){cpfTab=tab;openCPCenter(tab)}
 function cpfSetSub(tab,sub){cpfSub[tab]=sub;openCPCenter(tab,true).then(()=>{const el=document.getElementById('cpf-'+tab+'-'+sub);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})})}
 function cpfSetPriv(tab,lv){cpfPrivLv[tab]=lv;openCPCenter(tab,true).then(()=>{const el=document.getElementById('cpf-'+tab+'-priv');if(el)el.scrollIntoView({block:'start'})})}
-function cpfLvRow(tab,curLv){return `<div class="cpfLvRow">${[1,2,3,4,5,6].map(lv=>`<button class="cpfLv ${cpfPrivLv[tab]===lv?'on':''} ${lv<=curLv?'got':''}" onclick="cpfSetPriv('${tab}',${lv})"><span class="cpfLvIcon">${tab==='cp'?cpHeartHtml(lv):friendHands726()}</span><b>Lv.${lv}</b></button>`).join('')}</div>`}
+function cpfLvRow(tab,curLv){return `<div class="cpfLvRow">${[1,2,3,4,5,6].map(lv=>`<button class="cpfLv ${cpfPrivLv[tab]===lv?'on':''} ${lv<=curLv?'got':''}" onclick="cpfSetPriv('${tab}',${lv})"><span class="cpfLvIcon">${tab==='cp'?cpHeartHtml(lv):friendHands726(lv)}</span><b>Lv.${lv}</b></button>`).join('')}</div>`}
 function cpfReqRows(kind,incoming,outgoing){let h='';
 if(incoming.length)h+=`<div class="cpfReqBox"><h4>${kind==='cp'?'💞 CP requests for you':'👥 Friendship requests for you'}</h4>`+incoming.map(r=>cpUserRow({id:r.fromId,name:r.fromName},kind==='cp'?`<span class="cpRowBtns"><button onclick="respondCP(${r.fromId},true)">Accept</button><button class="alt" onclick="respondCP(${r.fromId},false)">Reject</button></span>`:friendRowBtn({id:r.fromId}))).join('')+'</div>';
 if(outgoing.length)h+=`<div class="cpfReqBox"><h4>⏳ Request sent</h4>`+outgoing.map(r=>cpUserRow({id:r.toId,name:r.toName},kind==='cp'?`<span class="cpRowBtns"><button class="alt" onclick="cancelCP(${r.toId})">Cancel</button></span>`:friendRowBtn({id:r.toId}))).join('')+'</div>';
@@ -9911,7 +9904,7 @@ return `<section id="cpf-friend-priv" class="cpfCard cpfPrivCard"><span class="c
 <small>${best?`🤝 ${best.days} days with ${esc(best.name)} · 🪙 ${fmt(best.coins)} gift`:'Make a friendship to start levelling up'}</small></div>
 <h4>Gift</h4><div class="cpfPrivArt">🥂<b>Friends</b></div>
 <h4>Friend Emoji</h4><div class="cpfPrivArt fist">🤜🤛</div>
-<h4>Icon&amp;Medal</h4><div class="cpfMedalPair"><span>${friendHands726()}<b>LV${sel}</b></span><span>${friendHands726()}<b>LV${sel}</b></span></div>
+<h4>Icon&amp;Medal</h4><div class="cpfMedalPair"><span>${friendHands726(sel)}<b>LV${sel}</b></span><span>${friendHands726(sel)}<b>LV${sel}</b></span></div>
 <h4>Friend Frame</h4><div class="cpfFriendFrame">${avatarHtml(me.name,extra.avatar,72)}<span>🤝 LV${sel}</span></div>
 <p class="cpfPrivNote">${best&&sel<=curLv?`✅ Friend Lv.${sel} privileges unlocked`:`🔒 Reach Friend Lv.${sel} to unlock`}</p></div></section>`}
 function cpfFriendRules(){return `<section id="cpf-friend-rules" class="cpfCard cpfRulesCard"><span class="cpfRibbon">Rules</span>
@@ -10956,7 +10949,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-voice-music-clear727-727';
+const SH_BUILD='2026-12-22-voice-music-friend727-727';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -16638,22 +16631,33 @@ lazy();setInterval(function(){if(!document.hidden)lazy()},15000);
 .profFriendHands .friendHands726{width:42px;height:27px}
 .cpfMedalPair .friendHands726,.cpfLvIcon .friendHands726{width:34px;height:22px}
 @keyframes friendHold726{0%,100%{transform:rotate(-4deg) translateY(0) scale(1)}30%{transform:rotate(2deg) translateY(-2px) scale(1.08)}55%{transform:rotate(4deg) translateY(0) scale(1.03)}75%{transform:rotate(-1deg) translateY(-1px) scale(1.1)}}
-@media (prefers-reduced-motion:reduce){.friendHands726{animation:none!important}}
+.profFriendCard[class*="friendLv"]{animation:friendCardGlow727 2.2s ease-in-out infinite}
+@keyframes friendCardGlow727{0%,100%{filter:brightness(1)}50%{filter:brightness(1.14)}}
+@media (prefers-reduced-motion:reduce){.friendHands726,.profFriendCard[class*="friendLv"]{animation:none!important}}
 #sh726toast{display:none;position:fixed;left:50%;bottom:110px;transform:translateX(-50%);z-index:99999;background:#123;color:#fff;padding:11px 18px;border-radius:18px;box-shadow:0 8px 24px #0007;font-weight:800;pointer-events:none;max-width:min(92vw,420px);text-align:center}
 </style>
 <script id="sh726js">
 /*Board726: sheet-er upore/DP/name tap-e sorasori profile, report shudhu ... menu theke,
   ID tap-e copy toast shoho. Voice/seat hat nai, auto-reload nai.*/
-function friendHands726(){return '<svg class="friendHands726" viewBox="0 0 64 40" aria-label="Holding hands" role="img">'
-+'<path d="M15 5l1.6 3.4L20 10l-3.4 1.6L15 15l-1.6-3.4L10 10l3.4-1.6z" fill="#ffd54f"/>'
-+'<path d="M49 3l1.3 2.7L53 7l-2.7 1.3L49 11l-1.3-2.7L45 7l2.7-1.3z" fill="#ff8fab"/>'
-+'<path d="M1 11l16 5-2 13L1 31z" fill="#00bfa5"/><path d="M63 11L47 16l2 13 14 2z" fill="#ec407a"/>'
-+'<path d="M13 15l5 1.4-1.6 11-4.6-.8z" fill="#e0fff7"/><path d="M51 15l-5 1.4 1.6 11 4.6-.8z" fill="#ffe3ee"/>'
-+'<path d="M16 17q11 0 17 6-6 7-16 5z" fill="#f6b26b"/><path d="M48 17q-11 0-17 6 6 7 16 5z" fill="#e89a52"/>'
-+'<ellipse cx="32" cy="24" rx="10" ry="7.5" fill="#f9c784" stroke="#d98a4b" stroke-width="1.6"/>'
-+'<path d="M25.5 19.5q3.4 4.6.6 9.4M30 18.2q3.2 5 .8 11M34.6 18.4q3 4.8.6 10.4M39 20q2.6 4 .4 8.2" fill="none" stroke="#c97b3f" stroke-width="1.7" stroke-linecap="round"/>'
-+'<ellipse cx="24" cy="21" rx="4.4" ry="2.8" transform="rotate(-28 24 21)" fill="#f9c784" stroke="#d98a4b" stroke-width="1.3"/>'
-+'<ellipse cx="40" cy="21" rx="4.4" ry="2.8" transform="rotate(28 40 21)" fill="#f2a65a" stroke="#c97b3f" stroke-width="1.3"/>'
+function friendHands726(lv){lv=Math.max(1,Math.min(9,Number(lv)||1));
+var cols=[['#90a4ae','#546e7a','#b0bec5'],['#26a69a','#00897b','#4db6ac'],['#66bb6a','#2e7d32','#a5d6a7'],['#42a5f5','#1565c0','#90caf9'],['#ab47bc','#7b1fa2','#ea80fc'],['#7e57c2','#512da8','#b39ddb'],['#ec407a','#c2185b','#ff8fab'],['#ff4081','#ad1457','#ffd54f'],['#ffb300','#e65100','#fff176']][lv-1];
+var gid='fh727_'+lv+'_'+Math.random().toString(36).slice(2,7);
+var spark=lv>=4?'<path d="M32 1l1.8 4.2L38 7l-4.2 1.8L32 13l-1.8-4.2L26 7l4.2-1.8z" fill="'+cols[2]+'"/>':'';
+var spark2=lv>=7?'<circle cx="10" cy="34" r="2.2" fill="#fff176"/><circle cx="54" cy="34" r="2.2" fill="#ff8fab"/><circle cx="32" cy="37" r="2.6" fill="#ffd54f"/>':'';
+return '<svg class="friendHands726 friendHandsLv'+lv+'" viewBox="0 0 64 40" aria-label="Holding hands Lv.'+lv+'" role="img" style="filter:drop-shadow(0 2px 4px rgba(0,0,0,.45)) drop-shadow(0 0 '+(3+lv*1.6)+'px '+cols[2]+')">'
++'<defs><linearGradient id="'+gid+'a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+cols[0]+'"/><stop offset="1" stop-color="'+cols[1]+'"/></linearGradient>'
++'<linearGradient id="'+gid+'b" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+cols[2]+'"/><stop offset="1" stop-color="'+cols[1]+'"/></linearGradient></defs>'
++spark+spark2
++'<path d="M0 10l17 5-2.4 14L0 32z" fill="url(#'+gid+'a)" stroke="#ffffff88" stroke-width="1"/>'
++'<path d="M64 10L47 15l2.4 14L64 32z" fill="url(#'+gid+'b)" stroke="#ffffff88" stroke-width="1"/>'
++'<path d="M13.5 14.5l5.5 1.6-1.8 12-5-1z" fill="#ffffff" opacity=".92"/>'
++'<path d="M50.5 14.5L45 16.1l1.8 12 5-1z" fill="#ffffff" opacity=".92"/>'
++'<path d="M15 16.5q10.5-1 18 5.5-5.5 8-17 6.5z" fill="#f6b26b" stroke="#c97b3f" stroke-width="1.2"/>'
++'<path d="M49 16.5q-10.5-1-18 5.5 5.5 8 17 6.5z" fill="#e89a52" stroke="#b96f35" stroke-width="1.2"/>'
++'<ellipse cx="32" cy="24" rx="10.5" ry="8" fill="#f9c784" stroke="#c97b3f" stroke-width="1.6"/>'
++'<path d="M24.5 19q3.6 5 .8 10.5M29.5 17.8q3.4 5.4.8 12M34.8 18q3.2 5.2.6 11.4M39.5 19.5q2.8 4.4.4 9" fill="none" stroke="#b96f35" stroke-width="1.8" stroke-linecap="round"/>'
++'<ellipse cx="23.5" cy="20.5" rx="4.8" ry="3" transform="rotate(-28 23.5 20.5)" fill="#f9c784" stroke="#c97b3f" stroke-width="1.3"/>'
++'<ellipse cx="40.5" cy="20.5" rx="4.8" ry="3" transform="rotate(28 40.5 20.5)" fill="#f2a65a" stroke="#b96f35" stroke-width="1.3"/>'
 +'</svg>'}
 function spTopProfile726(ev,pid,mine){try{if(ev){if(ev.target&&ev.target.closest&&ev.target.closest('button,a,.spDots726,.spCpMini'))return;ev.stopPropagation()}}catch(e){}
   if(mine&&typeof openProfileDetail==='function')openProfileDetail();else if(typeof openUserProfile==='function')openUserProfile(Number(pid))}
