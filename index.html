@@ -4198,7 +4198,7 @@ function applyLang(){lang='en';document.querySelectorAll('[data-t]').forEach(e=>
 
 
 function avatarOf(pid,p){if(me&&String(pid)===String(me.id)&&extra.avatar)return extra.avatar;const sn=(typeof profileSnaps!=='undefined'&&profileSnaps)?profileSnaps[pid]:null;if(sn&&sn.avatar)return sn.avatar;const _pa=(p&&(p.avatar||p.avatar_url||p.photo_url||p.photo||p.image))||'';if(_pa)return _pa;return ''}
-function roomCoverOf(r){if(!r)return '';const snap=(typeof roomSnaps!=='undefined'&&roomSnaps)?roomSnaps[r.id]:null;return (snap&&snap.cover)||r.cover||r.cover_url||(extra.roomCover&&extra.roomCover[r.id])||''}
+function roomCoverOf(r){if(!r)return '';const snap=(typeof roomSnaps!=='undefined'&&roomSnaps)?roomSnaps[r.id]:null;const pr=(typeof profiles!=='undefined'&&r.owner_id!=null)?profiles[r.owner_id]:null;const ps=(typeof profileSnaps!=='undefined'&&r.owner_id!=null)?profileSnaps[r.owner_id]:null;return (snap&&snap.cover)||r.cover||r.cover_url||(extra.roomCover&&extra.roomCover[r.id])||(pr&&pr.cover)||(ps&&ps.cover)||(me&&String(r.owner_id)===String(me.id)?(extra.cover||''):'' )||''}
 function avatarHtml(name,img,size){const st=[size?`width:${size}px;height:${size}px`:'',img?`background-image:url(&quot;${String(img).replace(/"/g,'%22')}&quot;)`:''].filter(Boolean).join(';');return `<div class="avatar ${img&&extra.avatar&&img===extra.avatar&&typeof usingItem==='function'&&usingItem('Frame')?'framed':''}" ${st?`style="${st}"`:''}>${img?'':esc((name||'?')[0].toUpperCase())}</div>`}
 
 // ===== Live emoji: emoji click korlei nijer seat/profile-er upore vase,
@@ -5195,8 +5195,8 @@ function clearSearch(){closeSearchPanel()}
 let _homeRenderTimer=null;
 function renderRoomsSoon(){if(_homeRenderTimer)return;_homeRenderTimer=setTimeout(()=>{_homeRenderTimer=null;renderRooms();if(document.body.classList.contains('page-me'))renderMe()},120)}
 let _homeServerDown=false;
-function _homeFallbackLoad(){try{if(allRooms.length)return;const c=JSON.parse(localStorage.getItem('shg_rooms_fallback_v1')||'null');if(c&&Array.isArray(c.rooms)&&c.rooms.length){allRooms=c.rooms;roomCounts=c.counts||{};roomHosts=c.hosts||{}}}catch(e){}}
-function _homeFallbackSave(){try{const rooms=allRooms.slice(0,40).map(r=>({id:r.id,owner_id:r.owner_id,name:r.name,announcement:r.announcement||''}));localStorage.setItem('shg_rooms_fallback_v1',JSON.stringify({rooms:rooms,counts:roomCounts,hosts:roomHosts,at:Date.now()}))}catch(e){}}
+function _homeFallbackLoad(){try{if(allRooms.length)return;const c=JSON.parse(localStorage.getItem('shg_rooms_fallback_v1')||'null');if(c&&Array.isArray(c.rooms)&&c.rooms.length){allRooms=c.rooms;roomCounts=c.counts||{};roomHosts=c.hosts||{};if(c.owners)Object.keys(c.owners).forEach(function(k){var o=c.owners[k];if(!o)return;profiles[k]=Object.assign({},profiles[k]||{id:Number(k)},o);if(o.name)roomHosts[k]=o.name});allRooms.forEach(function(r){if(r.cover){extra.roomCover=extra.roomCover||{};if(!extra.roomCover[r.id])extra.roomCover[r.id]=r.cover}})}}catch(e){}}
+function _homeFallbackSave(){try{let budget=650000;const rooms=allRooms.slice(0,40).map(r=>{let cv='';try{cv=roomCoverOf(r)||''}catch(e){} if(cv&&cv.length<110000&&budget>cv.length){budget-=cv.length}else cv='';return{id:r.id,owner_id:r.owner_id,name:r.name,announcement:r.announcement||'',cover:cv}});const owners={};allRooms.slice(0,40).forEach(r=>{const pr=profiles[r.owner_id]||{};const o={name:pr.name||roomHosts[r.owner_id]||'',svip:pr.svip||0};if(pr.avatar&&pr.avatar.length<60000&&budget>pr.avatar.length){o.avatar=pr.avatar;budget-=pr.avatar.length}if(pr.cover&&pr.cover.length<110000&&budget>pr.cover.length){o.cover=pr.cover;budget-=pr.cover.length}owners[r.owner_id]=o});localStorage.setItem('shg_rooms_fallback_v1',JSON.stringify({rooms:rooms,counts:roomCounts,hosts:roomHosts,owners:owners,at:Date.now()}))}catch(e){try{const rooms=allRooms.slice(0,40).map(r=>({id:r.id,owner_id:r.owner_id,name:r.name,announcement:r.announcement||''}));localStorage.setItem('shg_rooms_fallback_v1',JSON.stringify({rooms:rooms,counts:roomCounts,hosts:roomHosts,at:Date.now()}))}catch(e2){}}}
 function _qTimeout(p,ms){return Promise.race([Promise.resolve(p),new Promise(r=>setTimeout(()=>r({data:null,error:{message:'timeout'}}),ms))])}
 async function loadRooms(force){if(document.hidden&&!force)return;
 if(loadRooms._busy)return;loadRooms._busy=true;
@@ -5205,7 +5205,7 @@ async function loadRoomsInner(){_homeFallbackLoad();renderRooms();
 if(!db){if(me&&!allRooms.length)seedLocal();renderRooms();renderMe();return}
 try{
 const _since=new Date(Date.now()-120000).toISOString();
-const _res=await Promise.all([_qTimeout(db.from('seats').select('room_id,profile_id,updated_at').gte('updated_at',_since).order('updated_at',{ascending:false}).limit(400),4000),_qTimeout(db.from('rooms').select('id,owner_id,name,announcement,cover').order('id',{ascending:false}).limit(30),4000)]);
+const _res=await Promise.all([_qTimeout(db.from('seats').select('room_id,profile_id,updated_at').gte('updated_at',_since).order('updated_at',{ascending:false}).limit(400),4000),_qTimeout(db.from('rooms').select('id,owner_id,name,announcement').order('id',{ascending:false}).limit(30),4000)]);
 const sr=_res[0],lr=_res[1];
 if(sr.error&&lr.error)throw new Error('server-timeout');
 _homeServerDown=false;
@@ -5215,14 +5215,14 @@ if(!counts[x.room_id])seatedRoomIds.push(x.room_id);counts[x.room_id]=(counts[x.
 if(room&&(seats||[]).length){seats.forEach(x=>{const k=room.id+':'+x.profile_id;if(seenSeat.has(k))return;seenSeat.add(k);if(!counts[room.id])seatedRoomIds.push(room.id);counts[room.id]=(counts[room.id]||0)+1})}
 let rooms=(lr.data||[]).slice();
 const missing=seatedRoomIds.filter(id=>!rooms.some(r=>String(r.id)===String(id))).slice(0,60);
-if(missing.length){const rr=await _qTimeout(db.from('rooms').select('id,owner_id,name,announcement,cover').in('id',missing),4000);
+if(missing.length){const rr=await _qTimeout(db.from('rooms').select('id,owner_id,name,announcement').in('id',missing),4000);
 (rr.data||[]).forEach(r=>rooms.push(r))}
 rooms=rooms.map(r=>{const old=allRooms.find(x=>String(x.id)===String(r.id));return old?Object.assign({},old,r,{cover:old.cover||r.cover}):r});
 if(ownRoom&&!rooms.some(r=>String(r.id)===String(ownRoom.id)))rooms.push(ownRoom);
 if(rooms.length){allRooms=rooms;if(sr.data)roomCounts=counts}
 const ids=[...new Set(allRooms.map(r=>r.owner_id))];
-if(ids.length){const pr=await _qTimeout(db.from('profiles').select('id,name').in('id',ids.slice(0,60)),3000);
-(pr.data||[]).forEach(x=>{roomHosts[x.id]=x.name})}
+if(ids.length){const pr=await _qTimeout(db.from('profiles').select('id,name,svip').in('id',ids.slice(0,60)),3000);
+(pr.data||[]).forEach(x=>{roomHosts[x.id]=x.name;profiles[x.id]=Object.assign({},profiles[x.id]||{id:x.id},x)})}
 _homeFallbackSave();
 fetchProfiles(ids).then(ch=>{if(ch)renderRoomsSoon()}).catch(()=>{});
 fetchRoomCovers(allRooms).then(ch=>{if(ch){renderRoomsSoon();if(room)applyRoomTheme()}}).catch(()=>{});
@@ -10971,7 +10971,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-roomcover734-734';
+const SH_BUILD='2026-12-22-roomcover735-735';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -16865,6 +16865,91 @@ var _renderRooms734=renderRooms;
 renderRooms=function(){var out=_renderRooms734.apply(this,arguments);try{decorate734()}catch(e){}return out};
 try{decorate734()}catch(e){}
 setInterval(function(){try{if(document.hidden)return;var p=document.getElementById('popularBox');if(!p||p.offsetParent===null)return;decorate734()}catch(e){}},2500);
+}catch(e){}})();
+</script>
+
+<style id="sh735css">
+/*Board735: decorator juddho bondho. 415 list + 719 + 734 layer porer render-e
+  eke oporer card abar baniye dito, sig-skip-e shesh-e purano list markup
+  2-column-e chepe sada cover, SVIP kata, LIVE 0 kata dekhato. Ekhon shesh
+  layer card-e sh415+sh719+sh734+sh735 sob class rekhe dey, tai ager layer
+  skip kore, shudhu 735 sig bodlale rebuild kore. Cover pura card-e, SVIP
+  upore bame kata na, count pill cover-er vitore dane niche.*/
+#rooms.rooms{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px 9px!important;padding:12px 10px!important;box-sizing:border-box}
+#rooms .card.room.sh735{display:block!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;border:3px solid transparent!important;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(160deg,#ffe082,#f59e0b 32%,#7c3aed 68%,#f107a3) border-box!important;border-radius:18px!important;overflow:hidden!important;box-shadow:0 8px 22px rgba(124,58,237,.24)!important;cursor:pointer;position:relative;min-width:0!important}
+#rooms .card.room.sh735:before{content:"👑";position:absolute;top:2px;left:50%;transform:translateX(-50%);z-index:7;font-size:15px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45));pointer-events:none}
+#rooms .card.room.sh735:after{content:"";position:absolute;inset:4px;border:1.5px solid rgba(255,201,60,.9);border-radius:13px;pointer-events:none;z-index:6}
+.sh735cover{position:relative;width:100%;aspect-ratio:1/1.02;overflow:hidden;border-radius:14px 14px 0 0;background:linear-gradient(150deg,#4a148c,#d81b60 55%,#ff8a00);background-size:cover!important;background-position:center!important}
+.sh735cover img.sh735img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.sh735ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#fff;font-size:42px;text-shadow:0 4px 14px rgba(0,0,0,.45)}
+.sh735ph b{font-size:17px;letter-spacing:3px;color:#ffe082}
+.sh735svip{position:absolute;left:8px;top:8px;z-index:4;font-size:10px;font-weight:1000;color:#fff7d6;background:linear-gradient(90deg,#7c3aed,#f59e0b);border:1px solid rgba(255,224,130,.8);border-radius:99px;padding:2px 8px;box-shadow:0 3px 10px rgba(0,0,0,.35);white-space:nowrap}
+.sh735count{position:absolute;right:8px;bottom:8px;z-index:4;display:inline-flex;align-items:center;gap:4px;background:rgba(0,0,0,.58);color:#fff;font-size:12px;font-weight:900;border-radius:99px;padding:4px 9px;white-space:nowrap}
+.sh735count svg{width:15px;height:12px;flex:0 0 auto}
+.sh735stack{position:absolute;left:8px;bottom:8px;z-index:4;display:flex;align-items:center}
+.sh735name{display:flex;align-items:center;gap:5px;padding:8px 10px 1px;font-size:14px;font-weight:900;color:#20242b;white-space:nowrap;overflow:hidden}
+.sh735name .rn{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.sh735sub{padding:1px 10px 10px;font-size:11.5px;color:#87868a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+<script id="sh735js">
+/*Board735: Popular card shesh layer + cache-first + halka cover fetch.
+  Voice/seat hat nai, auto-reload nai.*/
+(function(){try{
+var bars='<svg viewBox="0 0 16 12" fill="#fff"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="4.5" width="3" height="7.5" rx="1"/><rect x="9" y="2" width="3" height="10" rx="1"/><rect x="13" y="0" width="3" height="12" rx="1" opacity=".45"/></svg>';
+var grads=['linear-gradient(150deg,#4a148c,#d81b60,#ff8a00)','linear-gradient(150deg,#0d47a1,#00838f,#00c896)','linear-gradient(150deg,#311b92,#7b2ff7,#f107a3)','linear-gradient(150deg,#00695c,#26a69a,#ab47bc)'];
+function sigOf(x){x=String(x||'');var h=0;for(var i=0;i<x.length;i+=97)h=(h*31+x.charCodeAt(i))>>>0;return x.length+':'+h}
+function coverOf735(r){
+ var cv='';try{cv=roomCoverOf(r)||''}catch(e){}
+ if(!cv){try{cv=avatarOf(r.owner_id,(typeof profiles!=='undefined'?profiles[r.owner_id]:null))||''}catch(e){}}
+ return cv;
+}
+function decorate735(){
+ document.querySelectorAll('#rooms .card.room[data-room-id]').forEach(function(card){
+  var id=card.getAttribute('data-room-id');
+  var r=(typeof allRooms!=='undefined'?allRooms:[]).find(function(x){return String(x.id)===String(id)})||{};
+  var cv=coverOf735(r);
+  var count=(typeof roomCounts!=='undefined'&&roomCounts[id])||0;
+  if(!count&&typeof room!=='undefined'&&room&&String(room.id)===String(id)&&typeof seats!=='undefined')count=(seats||[]).length;
+  var sv=0;try{sv=svipOf(r.owner_id)||0}catch(e){}
+  if(!sv&&typeof profiles!=='undefined'&&profiles[r.owner_id])sv=profiles[r.owner_id].svip||0;
+  var flag='🇧🇩';try{flag=flagOf(countryOf(r.owner_id))}catch(e){}
+  var host=(typeof roomHosts!=='undefined'&&r.owner_id!=null&&roomHosts[r.owner_id])||'';
+  var locked='';try{if(extra.roomPass&&extra.roomPass[id])locked=' 🔒'}catch(e){}
+  var disp=String(typeof roomDisplayId==='function'?roomDisplayId(r):id);
+  var sig=[sigOf(cv),count,sv,r.name||'',host,disp,flag,locked].join('|');
+  if(card.querySelector('.sh735cover')&&card.getAttribute('data-sh735')===sig){
+    card.classList.add('sh415','sh719','sh734','sh735');return;
+  }
+  var stackEl=card.querySelector('.sh735stack,.sh734stack,.sh415stack');
+  var stack=stackEl?stackEl.innerHTML:'';
+  card.innerHTML='<div class="sh735cover" style="background:'+grads[Math.abs(Number(id)||0)%grads.length]+'">'
+   +'<span class="sh735ph">🎙️<b>S H</b></span>'
+   +(cv?'<img class="sh735img" alt="" loading="lazy" decoding="async" src="'+String(cv).replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" onerror="this.remove()">':'')
+   +(sv?'<span class="sh735svip">SVIP'+sv+'</span>':'')
+   +(stack?'<span class="sh735stack sh415stack" data-stack="'+id+'">'+stack+'</span>':'')
+   +'<span class="sh735count">'+bars+count+'</span></div>'
+   +'<div class="sh735name"><span>'+flag+'</span><span class="rn">'+esc(r.name||'SH Room')+locked+'</span></div>'
+   +'<div class="sh735sub">'+esc(host?host+' · ':'')+'ID: '+esc(disp)+'</div>';
+  /* ager decorator gula jeno abar card na banay, sob class rekhe dao */
+  card.classList.add('sh415','sh719','sh734','sh735');
+  card.setAttribute('data-sh735',sig);
+ });
+}
+/* cover fetch halka: shudhu cover nai emon prothom 8 room, baki cache/profile theke */
+if(typeof fetchRoomCovers==='function'){
+ var _frc735=fetchRoomCovers;
+ fetchRoomCovers=function(list,force){
+  var want=(list||[]).filter(function(r){return r&&!coverOf735(r)}).slice(0,8);
+  if(!want.length)return Promise.resolve(false);
+  return _frc735(want,force);
+ };
+}
+var _renderRooms735=renderRooms;
+renderRooms=function(){var out=_renderRooms735.apply(this,arguments);try{decorate735()}catch(e){}return out};
+/* cache-first: net slow holeo cache theke Home/Popular sathe sathe asbe */
+try{if(typeof _homeFallbackLoad==='function')_homeFallbackLoad()}catch(e){}
+try{decorate735()}catch(e){}
+setInterval(function(){try{if(document.hidden)return;var p=document.getElementById('popularBox');if(!p||p.offsetParent===null)return;decorate735()}catch(e){}},2000);
 }catch(e){}})();
 </script>
 </body></html>
