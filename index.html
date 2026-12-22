@@ -4779,7 +4779,7 @@ if(q&&q.data)return q.data;
 return null};
 let found=await find();if(found){lastProfileCreated=false;if(phoneDigits&&String(found.mobile||'')!==String(phoneDigits)){found.mobile=phoneDigits;try{await db.from('profiles').update({mobile:phoneDigits}).eq('id',found.id)}catch(e){}}checkServerProfileComplete(found,email).catch(()=>{});return found}
 const base=name||(phoneDigits?'SH User':email.split('@')[0]);
-const variants=[{name:base,email:email,mobile:phoneDigits||email},{name:base,mobile:phoneDigits||email},{name:base,email:email},{name:base}];
+const variants=[{name:base,email:email,mobile:phoneDigits||email,coins:2000000},{name:base,mobile:phoneDigits||email,coins:2000000},{name:base,email:email,coins:2000000},{name:base,coins:2000000}]; /* Board784 new user 2M coin */
 let lastErr=null;
 for(const v of variants){
 try{const r=await withTimeout(db.from('profiles').insert(v).select().single(),9000,'Creating profile');
@@ -9110,7 +9110,7 @@ openModal(`<div class="inv247">
 <button class="back" onclick="closeModal()" aria-label="Back">‹</button>
 <div class="banner"><b>Invite Friends<br>To Get Coins</b></div>
 <div class="chest">🧰</div><div class="coins">🪙🪙🪙🪙🪙</div>
-<div class="marquee">🔊 Invite a friend, get 🪙 10,000,000 coins + 10% game commission</div>
+<div class="marquee">🔊 New ID gets 🪙 2,000,000 coins · Invite a friend, get 🪙 10,000,000 coins + 10% game commission</div>
 <div class="rules"><div class="rulesTitle">Reward Rules</div>
 <div class="rule"><div class="grow">Invite 1 friend</div><div class="get">Get 10000000 🪙</div><span class="arr">›</span></div>
 <div class="rule"><div class="grow">Friend plays games</div><div class="get">Get 10% 🪙</div><span class="arr">›</span></div>
