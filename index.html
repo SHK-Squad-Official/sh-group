@@ -10956,7 +10956,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-luckybag-banner-live723-723';
+const SH_BUILD='2026-12-22-luckybag-place-fast724-724';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -16489,7 +16489,7 @@ function floatBtn(){var old=document.getElementById('sh720float');if(old)old.rem
  var b=Object.values(bags).filter(function(x){return left(x)>0&&room&&String(room.id)===String(x.roomId)}).sort(function(a,c){return c.at-a.at})[0];
  if(!b)return;var d=document.createElement('button');d.id='sh720float';d.className='sh720float';
  d.innerHTML='🧧<small>'+left(b)+'s</small>';d.onclick=function(){sh720Claim(b.key)};document.body.appendChild(d);
- var iv=setInterval(function(){if(!d.isConnected||left(b)<=0){clearInterval(iv);d.remove();return}d.innerHTML='🧧<small>'+left(b)+'s</small>'},500);}
+ var sm=d.querySelector('small');var iv=setInterval(function(){var rv=document.getElementById('roomView');if(!d.isConnected||left(b)<=0||!room||String(room.id)!==String(b.roomId)||(rv&&rv.style.display==='none')){clearInterval(iv);d.remove();return}if(sm)sm.textContent=left(b)+'s'},1000);}
 window.sh720Go=async function(key){var b=bags[key];hideBanner();if(!b)return;await enterRoom(b.roomId);floatBtn();toast('🧧 Tap the red Lucky Bag to claim!')};
 window.openLuckyBag=function(){openModal('<div class="sh720sheet"><div style="font-size:64px">🧧</div><h3>Lucky Bag</h3><p>Drop a bag — banner shows on top for everyone with 9s countdown, Go tap kore room-e dhuke bag dhoro. First 30 claimants share the coins, first gets more.</p>'
  +[300000,600000,1500000,3000000].map(function(a){return '<button class="sh720amt" onclick="dropBag('+a+')">🧧 '+fmt(a)+' coins</button>'}).join('')
@@ -16523,7 +16523,7 @@ async function poll(){if(!db||!me||polling||document.hidden)return;polling=true;
   var rows=(q.data||[]).slice();rows.forEach(function(m){cur=Math.max(cur,Number(m.id)||0)});shSetCursor('luckybag',cur);
   (cur&&rows.length?rows:rows.reverse()).forEach(function(m){try{var b=JSON.parse(m.text);if(b&&b.key&&left(b)>0)showBag(b,Date.now()-(b.at||0)>9000)}catch(e){}});
  }catch(e){}finally{polling=false}}
-setInterval(poll,5000);setTimeout(poll,2500);
+setInterval(poll,8000);setTimeout(poll,2500);
 /* Rocket: code colour per level + gift progress bar (launch/Go 9s/TOP system existing) */
 var _rr=renderRocket;renderRocket=function(){_rr.apply(this,arguments);try{
  var el=document.querySelector('#rocketBox .rocketCoinPill');if(!el)return;
@@ -16588,6 +16588,32 @@ function decorateMine(){
 if(typeof homeList==='function'){var _hl=homeList;homeList=function(){var out=_hl.apply(this,arguments);try{decorateMine()}catch(e){}return out}}
 setInterval(function(){try{if(document.getElementById('mineList'))decorateMine()}catch(e){}},4000);
 try{decorateMine()}catch(e){}
+}catch(e){}})();
+</script>
+<style id="sh724">
+/*Board724 Lucky Bag thik jayga + web fast. Original CSS.*/
+/* Bag button choto sundor cup-er niche, pulse animation nai (halka) */
+.sh722bagCup{margin-top:6px!important;font-size:11px!important;padding:3px 10px 4px 7px!important;border-width:1.5px!important;border-radius:999px!important;animation:none!important;box-shadow:0 3px 10px rgba(183,28,28,.35)!important}
+/* Active bag: boro floating na, choto kore cup/bag button-er niche, sesh hole JS soriye dey */
+.sh720float{width:46px!important;height:46px!important;font-size:20px!important;border-width:2px!important;left:12px!important;right:auto!important;top:calc(env(safe-area-inset-top,0px) + 214px)!important;bottom:auto!important;box-shadow:0 5px 14px rgba(0,0,0,.35)!important}
+.sh720float small{font-size:9px!important;line-height:1}
+/* Fast: screen-e nai emon card/msg render skip, hidden page-e animation bondho */
+#rooms .card.room,#mineList .mineRow,#chat .msg{content-visibility:auto;contain-intrinsic-size:auto 90px}
+html.sh724hidden *,html.sh724hidden *:before,html.sh724hidden *:after{animation-play-state:paused!important}
+/* Fast: bhari blur/shadow halka, dekhte eki rokom */
+.glass,.roomtop,.toolbar{backdrop-filter:blur(6px)!important;-webkit-backdrop-filter:blur(6px)!important}
+html.sh-lite .glass,html.sh-lite .roomtop,html.sh-lite .toolbar,html.sh-ulite .glass,html.sh-ulite .roomtop,html.sh-ulite .toolbar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.sh-lite .svipname.svipredbluerun.svipname9,html.sh-ulite .svipname.svipredbluerun.svipname9{filter:brightness(1.25) saturate(1.4) drop-shadow(0 0 6px rgba(255,109,0,.8))!important}
+html.sh-lite .seat.frame-svip.sv9 .avatarwrap,html.sh-ulite .seat.frame-svip.sv9 .avatarwrap{animation-duration:1.8s!important}
+img{decoding:async}
+</style>
+<script id="sh724js">
+/*Board724: hidden hole animation pause, chobi lazy. Voice/seat hat nai.*/
+(function(){try{
+function vis(){document.documentElement.classList.toggle('sh724hidden',!!document.hidden)}
+document.addEventListener('visibilitychange',vis);vis();
+function lazy(){document.querySelectorAll('img:not([loading])').forEach(function(i){i.loading='lazy';i.decoding='async'})}
+lazy();setInterval(function(){if(!document.hidden)lazy()},15000);
 }catch(e){}})();
 </script>
 </body></html>
