@@ -10372,13 +10372,13 @@ try{startRelayCapture();ensureRelayChannel()}catch(e){}return true}
 if(localStream&&!micFallback&&!_live(localStream)){localStream=null}
 try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('no mic');
 const raw=await navigator.mediaDevices.getUserMedia({audio:{
-echoCancellation:{ideal:true},noiseSuppression:{ideal:true},autoGainControl:{ideal:true},
+echoCancellation:{ideal:true},noiseSuppression:{ideal:true},autoGainControl:{ideal:false},
 channelCount:{ideal:1},sampleRate:{ideal:48000},latency:{ideal:0.01}}});
 if(ctx&&ctx.state==='suspended'){try{await ctx.resume()}catch(e){}}
 
 localStream=raw;
 micFallback=false;
-try{raw.getAudioTracks().forEach(t=>{if(t.applyConstraints)t.applyConstraints({autoGainControl:{ideal:true},noiseSuppression:{ideal:true},echoCancellation:{ideal:true}}).catch(()=>{})})}catch(e){}
+try{raw.getAudioTracks().forEach(t=>{if(t.applyConstraints)t.applyConstraints({autoGainControl:{ideal:false},noiseSuppression:{ideal:true},echoCancellation:{ideal:true}}).catch(()=>{})})}catch(e){}
 localStream.getAudioTracks().forEach(t=>{t.enabled=!muted;t.onended=()=>{voiceStatus={};setVoiceNote()}});
 watchLevel(localStream,me.id);startRelayCapture();ensureRelayChannel();
 Object.values(peers).forEach(pc=>{try{ensureTracks(pc)}catch(e){}});
@@ -10956,7 +10956,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-profile-tap-report-dots-id-copy726-726';
+const SH_BUILD='2026-12-22-voice-music-clear727-727';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -14157,14 +14157,14 @@ window.__sh375HostMute=function(on){hostMuted375=!!on;if(on)window.__sh375SelfMu
  if(typeof toast==='function')toast(on?'🔇 Host muted your seat — others will not hear your voice/music':'🎙️ Host unmuted your seat')};
 window.__sh375MusicOn=function(){return !!(musicPlaying375()&&typeof room!=='undefined'&&room&&typeof mySeat!=='undefined'&&mySeat&&!hostMuted375)};
 function applyGains375(){
- try{if(micGain375)micGain375.gain.value=(typeof muted!=='undefined'&&muted)?0:1}catch(e){}
- try{if(musicGain375)musicGain375.gain.value=hostMuted375?0:0.85}catch(e){}
+ try{if(micGain375)micGain375.gain.value=(typeof muted!=='undefined'&&muted)?0:0.92}catch(e){}
+ try{if(musicGain375)musicGain375.gain.value=(hostMuted375||!(typeof mySeat!=='undefined'&&mySeat))?0:0.62}catch(e){}
  try{if(typeof localStream!=='undefined'&&localStream)
   localStream.getAudioTracks().forEach(function(t){
    t.enabled=!(typeof muted!=='undefined'&&muted)||window.__sh375MusicOn()})}catch(e){}}
 function setupMix375(){
  try{
-  if(typeof room==='undefined'||!room||typeof mySeat==='undefined'||!mySeat)return false;
+  if(typeof room==='undefined'||!room)return false;
   var a=musicEl375();if(!a)return false;
   var ctx=typeof ensureAudioCtx==='function'?ensureAudioCtx():null;
   if(!ctx)return false;ctx375=ctx;
@@ -14172,7 +14172,7 @@ function setupMix375(){
   if(!mixDest375){
    mixDest375=ctx.createMediaStreamDestination();
    micGain375=ctx.createGain();micGain375.connect(mixDest375);
-   musicGain375=ctx.createGain();musicGain375.gain.value=0.85;
+   musicGain375=ctx.createGain();musicGain375.gain.value=0.62;
    musicGain375.connect(mixDest375);
    musicGain375.connect(ctx.destination); /* self hears song */
   }
@@ -14253,9 +14253,8 @@ if(typeof startMic==='function'&&!startMic.__sh375){
 setInterval(function(){
  try{
   var seated=typeof mySeat!=='undefined'&&!!mySeat;
-  if(!seated&&musicGain375)musicGain375.gain.value=0;
-  else if(musicPlaying375()&&seated&&!mixDest375)setupMix375();
-  else applyGains375();
+  if(musicPlaying375())setupMix375();
+  applyGains375();
  }catch(e){}},900);
 }catch(e){}})();
 </script>
@@ -14392,7 +14391,7 @@ html.sh-lite .r378FireWall i,html.sh-ulite .r378FireWall i,html.sh363lite .r378F
 (function(){
 var R380={};
 function comp380(ctx){var c=ctx.createDynamicsCompressor();
- try{c.threshold.value=-20;c.knee.value=18;c.ratio.value=8;c.attack.value=0.003;c.release.value=0.25}catch(e){}
+ try{c.threshold.value=-18;c.knee.value=24;c.ratio.value=2.5;c.attack.value=0.01;c.release.value=0.3}catch(e){}
  return c}
 window.__sh380RelayComp=function(ctx){try{
  if(!ctx.__sh380Comp){ctx.__sh380Comp=comp380(ctx);ctx.__sh380Comp.connect(ctx.destination)}
@@ -14409,10 +14408,10 @@ window.__sh380Attach=function(pid,stream,el){try{
  if(!ctx||!stream)return;
  var src=ctx.createMediaStreamSource(stream);
  var an=ctx.createAnalyser();an.fftSize=2048;
- var cp=comp380(ctx);var gn=ctx.createGain();gn.gain.value=2.2;
+ var cp=comp380(ctx);var gn=ctx.createGain();gn.gain.value=1.15;
  src.connect(an);src.connect(cp);cp.connect(gn);gn.connect(ctx.destination);
  R380[pid]={src:src,an:an,comp:cp,gain:gn,stream:stream,el:el,
-  gainVal:2.2,peakSm:0,silentSince:0,fallback:false,buf:new Float32Array(an.fftSize)};
+  gainVal:1.15,peakSm:0,silentSince:0,fallback:false,buf:new Float32Array(an.fftSize)};
  if(el)el.volume=0;
 }catch(e){}};
 setInterval(function(){try{
@@ -14425,7 +14424,7 @@ setInterval(function(){try{
   try{st.an.getFloatTimeDomainData(st.buf);
    for(var i=0;i<st.buf.length;i+=4){var av=Math.abs(st.buf[i]);if(av>peak)peak=av}
   }catch(e){}
-  st.peakSm=Math.max(peak,st.peakSm*0.82);
+  st.peakSm=Math.max(peak,st.peakSm*0.9);
   var speaking=(typeof speakingLevels!=='undefined'&&speakingLevels[pid])||0;
   if(speaking>0.12&&peak<0.0005&&ctx.state==='running'){
    if(!st.silentSince)st.silentSince=Date.now();
@@ -14437,8 +14436,8 @@ setInterval(function(){try{
     return}
   }else st.silentSince=0;
   if(st.peakSm>0.004){
-   var tgt=Math.max(1.2,Math.min(8,0.95/st.peakSm));
-   st.gainVal+=(tgt-st.gainVal)*(tgt<st.gainVal?0.45:0.16);
+   var tgt=Math.max(1,Math.min(2.4,0.68/st.peakSm));
+   st.gainVal+=(tgt-st.gainVal)*(tgt<st.gainVal?0.25:0.07);
   }
   var out=(typeof speakerOn!=='undefined'&&!speakerOn)?0:st.gainVal;
   try{st.gain.gain.setTargetAtTime(out,ctx.currentTime,0.05)}catch(e){st.gain.gain.value=out}
@@ -14889,13 +14888,19 @@ if(typeof window.toggleMusic==='function'&&!window.toggleMusic.__sh387){
 window.addMusicFiles=function(input){
  var files=[].slice.call(input.files||[]).filter(function(f){
   return String(f.type||'').indexOf('audio/')===0||/\.(mp3|m4a|aac|ogg|wav|flac)$/i.test(f.name)});
- var added=0;
+ var added=0,firstAdded=-1;
  files.forEach(function(f){var id=id387(f);
   if(musicQueue.some(function(x){return x.id===id}))return;
   var item={id:id,name:f.name.replace(/\.[^.]+$/,''),size:f.size,played:false,
    lastPlayed:0,blob:f,url:URL.createObjectURL(f)};
+  if(firstAdded<0)firstAdded=musicQueue.length;
   musicQueue.push(item);save387(item);added++});
  input.value='';render387(true);
+ var _a=(typeof musicAudio!=='undefined')?musicAudio:null;
+ if(added&&firstAdded>=0&&(!_a||_a.paused||musicIndex<0)){
+  try{playMusic(firstAdded)}catch(e){}
+  if(typeof room!=='undefined'&&room&&!(typeof mySeat!=='undefined'&&mySeat)&&typeof toast==='function')
+   toast('🎵 Sit on a seat — then everyone in the room will hear your music');}
  if(added&&typeof toast==='function')toast('🎵 '+added+' song'+(added>1?'s':'')+' added to Local');
  else if(!added&&files.length&&typeof toast==='function')toast('🎵 Songs already in Local')};
 /* --- page --- */
@@ -14911,7 +14916,7 @@ window.musicPanel=function(){
  '<span style="width:34px"></span></div>'+
  '<div class="m387search"><span>⌕</span><input id="m387Q" type="text" placeholder="Search music" oninput="musicSearch387(this.value)"></div>'+
  '<div class="m387count"><span id="m387Count">0 songs</span>'+
- '</div>'+
+ '<label class="m387add">➕ Add Songs<input type="file" accept="audio/*,.mp3,.m4a,.aac,.ogg,.wav,.flac" multiple onchange="addMusicFiles(this)"></label></div>'+
  '<div class="m387list" id="m387List"></div>'+
  '<div class="m387extra" id="m387Extra"><span>🔊</span><input type="range" min="0" max="100" value="100" oninput="setMusicVolume(this.value)">'+
  '<button onclick="prevMusic()">⏮ Prev</button><button onclick="nextMusic()">Next ⏭</button>'+
@@ -14926,7 +14931,7 @@ window.closeMusic387=function(){var d=document.getElementById('sh387Music');if(d
 window.musicTab387=function(t){tab387=t;render387(true)};
 window.musicSearch387=function(v){q387=String(v||'').toLowerCase();render387(true)};
 window.musicBarPlay387=function(){
- if(!musicQueue.length){if(typeof toast==='function')toast('🎵 No songs found on this phone');return}
+ if(!musicQueue.length){if(typeof toast==='function')toast('🎵 Upore ➕ Add Songs tap kore gan add koro');return}
  if(musicIndex<0){var first=tab387==='list'?musicQueue.findIndex(function(x){return x.played}):0;
   playMusic(first<0?0:first);return}
  toggleMusic()};
@@ -15042,8 +15047,8 @@ setInterval(function(){try{
    try{t.contentHint=mus?'music':'speech'}catch(e){}});
  if(typeof peers!=='undefined')Object.values(peers).forEach(function(pc){try{
   pc.getReceivers().forEach(function(r){try{
-   if('jitterBufferTarget' in r)r.jitterBufferTarget=220;
-   if('playoutDelayHint' in r)r.playoutDelayHint=0.22;
+   if('jitterBufferTarget' in r)r.jitterBufferTarget=190;
+   if('playoutDelayHint' in r)r.playoutDelayHint=0.19;
   }catch(e){}});
  }catch(e){}});
  var a=document.getElementById('phoneMusicAudio');
@@ -15073,8 +15078,8 @@ if(typeof playRelayChunk==='function'&&!playRelayChunk.__sh388){
   for(var i=0;i<n;i++){raw[i]=muLawDecode(bin.charCodeAt(i));
    var av=Math.abs(raw[i]);if(av>pk)pk=av}
   if(st.gain==null)st.gain=1.7;
-  if(pk>0.008){var tgt=Math.max(1.3,Math.min(4.2,0.95/pk));
-   st.gain+=(tgt-st.gain)*(tgt<st.gain?0.55:0.18)}
+  if(pk>0.008){var tgt=Math.max(1,Math.min(2,0.68/pk));
+   st.gain+=(tgt-st.gain)*(tgt<st.gain?0.25:0.07)}
   var buf=ctx.createBuffer(1,n,16000),ch=buf.getChannelData(0);
   for(var j=0;j<n;j++){var v=raw[j]*st.gain,av2=Math.abs(v);
    if(av2>.92)v=Math.sign(v)*(.92+.08*Math.tanh((av2-.92)/.08));ch[j]=v}
@@ -15133,7 +15138,7 @@ if(typeof startRelayCapture==='function'&&!startRelayCapture.__sh388){
      if(Math.abs(v)>peak)peak=Math.abs(v);
      bytes[b]=muLawEncode(Math.round(v*32767))}
     if(peakRaw>=0.0012)relayCapture.lastLoud=nowMs;
-    if(peakRaw<0.0012&&nowMs-(relayCapture.lastLoud||0)>500)continue;
+    if(peakRaw<0.0012&&nowMs-(relayCapture.lastLoud||0)>1000)continue;
     var bin='';
     for(var c=0;c<bytes.length;c+=512)
      bin+=String.fromCharCode.apply(null,bytes.subarray(c,c+512));
@@ -15297,11 +15302,11 @@ var outFlow393=0, stable393=0, lastMus393=null;
 function st393(pid,pc){
  var st=S393[pid];
  if(!st||st.pc!==pc){st={pc:pc,bitrate:0,applied:0,appliedHint:'',good:0,
-  jitterTarget:240,goodRx:0,prev:null,lastApply:0};S393[pid]=st}
+  jitterTarget:200,goodRx:0,prev:null,lastApply:0};S393[pid]=st}
  return st}
 function cap393(count){
- if(count<=1)return 96000; if(count===2)return 80000;
- if(count===3)return 64000; if(count<=5)return 56000; return 48000}
+ if(count<=1)return 80000; if(count===2)return 64000;
+ if(count===3)return 56000; if(count<=5)return 48000; return 40000}
 function peerCount393(){
  try{return Object.keys(peers||{}).filter(function(pid){
   var pc=peers[pid];return pc&&pc.connectionState!=='closed'}).length}
@@ -15327,7 +15332,7 @@ function applySender393(pid,pc,force){
   var mus=musicOn393(), st=st393(pid,pc), count=Math.max(1,peerCount393());
   var cap=cap393(count);
   if(mus){if(!st.bitrate)st.bitrate=cap;st.bitrate=clamp393(st.bitrate,32000,cap)}
-  var desired=mus?Math.round(st.bitrate/1000)*1000:64000;
+  var desired=mus?Math.round(st.bitrate/1000)*1000:(count<=2?48000:(count<=5?40000:32000));
   var hint=mus?'music':'speech';
   var now=Date.now();
   pc.getSenders().forEach(function(sd){try{
@@ -15358,7 +15363,7 @@ tuneOpusSdp=function(sdp){try{
   var q=params.split(';').map(function(x){return x.trim()}).filter(function(x){
    return x&&!/^(useinbandfec|usedtx|maxaveragebitrate|stereo|sprop-stereo|maxplaybackrate|ptime)=/.test(x)});
   q.push('useinbandfec=1','usedtx=0',
-   'maxaveragebitrate='+(mus?96000:64000),
+   'maxaveragebitrate='+(mus?80000:48000),
    'stereo='+(mus?1:0),'sprop-stereo='+(mus?1:0),'ptime=20');
   return 'a=fmtp:'+pt+' '+q.join(';')});
 }catch(e){return sdp}};
@@ -15416,16 +15421,16 @@ function adapt393(pid,pc){
     var dt=prev.at?Math.max(0.5,(now-prev.at)/1000):2;
     var inRate=dBytes*8/dt;
     if(rJit>60||rLoss>0.04||dConceal>=2){
-     st.jitterTarget=Math.min(500,st.jitterTarget+100);st.goodRx=0;
+     st.jitterTarget=Math.min(340,st.jitterTarget+60);st.goodRx=0;
     }else if(rJit>35||rLoss>0.02||dConceal===1){
-     st.jitterTarget=Math.min(420,st.jitterTarget+50);st.goodRx=0;
+     st.jitterTarget=Math.min(300,st.jitterTarget+40);st.goodRx=0;
     }else{
      st.goodRx++;
-     var floor=inRate>60000?240:160;
+     var floor=inRate>60000?220:140;
      if(st.goodRx>=4&&st.jitterTarget>floor){
       st.jitterTarget=Math.max(floor,st.jitterTarget-40);st.goodRx=0}
     }
-    if(inRate>60000&&st.jitterTarget<240)st.jitterTarget=240;
+    if(inRate>60000&&st.jitterTarget<220)st.jitterTarget=220;
     pc.getReceivers().forEach(function(r){try{
      if('jitterBufferTarget' in r&&Math.abs((r.jitterBufferTarget||0)-st.jitterTarget)>=50)
       r.jitterBufferTarget=st.jitterTarget;
@@ -15483,7 +15488,7 @@ if(typeof playRelayChunk==='function'){
   if(!speakerOn)return;
   var ctx=ensureAudioCtx();if(!ctx)return;
   if(ctx.state==='suspended'){ctx.resume().catch(function(){});playAllRemote();return}
-  var st=relayPlay[p.f]||(relayPlay[p.f]={next:0,seq:0,gain:1.7,target:0.42,
+  var st=relayPlay[p.f]||(relayPlay[p.f]={next:0,seq:0,gain:1.15,target:0.34,
    lastArr:0,lastDur:0.1,jitEma:0,under:0});
   if(p.s&&st.seq&&p.s<=st.seq&&p.s>st.seq-50)return;
   var bin=atob(p.d),n=bin.length;
@@ -15499,16 +15504,16 @@ if(typeof playRelayChunk==='function'){
   if(st.lastArr&&st.lastDur){
    var jit=Math.abs((nowMs-st.lastArr)/1000-st.lastDur);
    st.jitEma=st.jitEma?st.jitEma*0.8+jit*0.2:jit;
-   st.target=clamp393(0.30+2.5*st.jitEma,0.32,0.85);
+   st.target=clamp393(0.28+2*st.jitEma,0.30,0.65);
   }
   st.lastArr=nowMs;st.lastDur=dur;
   if(!st.next||(p.s&&st.seq&&p.s<st.seq-50))st.next=now+st.target;
-  else if(st.next<now+0.02){st.under++;st.next=now+0.05;
-   st.target=Math.min(0.9,st.target+0.08)}
+  else if(st.next<now+0.02){st.under++;st.next=now+0.12;
+   st.target=Math.min(0.7,st.target+0.06)}
   else if(st.next>now+1.3)st.next=now+st.target;
   st.seq=p.s||st.seq;
   var ahead=st.next-now;
-  var rate=ahead>0.75?1.04:(ahead<0.18?0.97:1);
+  var rate=ahead>0.75?1.01:(ahead<0.18?0.995:1);
   var effDur=dur/rate,t0=st.next;
   var srcNode=ctx.createBufferSource();srcNode.buffer=buf;
   try{srcNode.playbackRate.value=rate}catch(e){}
@@ -15554,24 +15559,23 @@ if(typeof startRelayCapture==='function'){
      else stable393=0;
      /* relay bondho shudhu tokhoni: listener nai, sob peer connected
         3s dhore stable, outbound bytes sotti jacche */
-     skip=allConn&&!listeners&&stable393&&nowMs-stable393>3000
-      &&nowMs-outFlow393<4000;
+     skip=false; /* Board727: relay sob somoy — listener/music miss bondho */
     }else stable393=0;
    }
    if(skip){head=tail=count=0;accSum=0;accN=0;frac=0;return}
    var inp=e.inputBuffer.getChannelData(0);
    for(var i=0;i<inp.length;i++){accSum+=inp[i];accN++;frac+=1;
     if(frac>=ratio){ringPush(accSum/Math.max(1,accN));accSum=0;accN=0;frac-=ratio}}
-   var need=mus?2400:1600;
+   var need=1600;
    while(count>=need){
     var chunk=new Float32Array(need),peakRaw=0;
     for(var a=0;a<need;a++){chunk[a]=ring[tail];tail=(tail+1)&32767;count--;
      var av=Math.abs(chunk[a]);if(av>peakRaw)peakRaw=av}
     if(relayCapture.agc==null)relayCapture.agc=1;
     if(peakRaw>0.004){
-     var capA=mus?1.6:6;
-     var tgtA=Math.max(1,Math.min(capA,0.88/peakRaw));
-     relayCapture.agc+=(tgtA-relayCapture.agc)*(tgtA<relayCapture.agc?0.55:0.16)}
+     var capA=mus?1.3:2.4;
+     var tgtA=Math.max(1,Math.min(capA,0.60/peakRaw));
+     relayCapture.agc+=(tgtA-relayCapture.agc)*(tgtA<relayCapture.agc?0.35:0.06)}
     var agc=relayCapture.agc,bytes=new Uint8Array(need),peak=0;
     for(var b=0;b<need;b++){var v=chunk[b]*agc,av2=Math.abs(v);
      if(av2>.92)v=Math.sign(v)*(.92+.08*Math.tanh((av2-.92)/.08));
@@ -15627,7 +15631,7 @@ function savePlayed395(m){try{localStorage.setItem('sh_music_played395',JSON.str
 window.__sh395Empty=function(){
  if(state395==='noperm')return 'Phone-er gan dekhate permission lagbe.<br><button class="m387allow" onclick="requestMusic395()">Allow</button>';
  if(state395==='scanning')return 'Phone-er gan khujchi…';
- if(state395==='web')return 'Phone-er sob gan SH-Group app-e automatically show hobe.<br>App ta install kore Music khulo.';
+ if(state395==='web')return 'No songs yet.<br>Upore <b>➕ Add Songs</b> tap kore phone theke gan add koro — seat-e boshe play korle room-er sobai shunbe.';
  return 'No songs found on this phone.'};
 window.requestMusic395=function(){var n=native395();
  if(n&&typeof n.requestMusicPermission==='function'){state395='scanning';try{n.requestMusicPermission()}catch(e){}}
