@@ -10932,7 +10932,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-section-header-bold-424';
+const SH_BUILD='2026-12-22-android-design-web-718';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -16301,5 +16301,33 @@ decorate423();
 .rechOptsHead{font-size:14.5px;margin:14px 0 8px}
 .sheet h3,.modal h3{font-size:17px}
 .sheet h4,.modal h4,.walletPage h4{font-size:14.5px;margin:16px 0 8px}
+</style>
+<style id="sh718css">
+/*Board718 Android code design web-e convert. Original CSS, layout size guide: login pill48 radius28, header48, room card radius10, gift selected teal, chat bubble #4D000000 radius8, family tag #FDF8E6 radius10.*/
+:root{--sh-teal:#00c9a7;--sh-teal2:#009e8c;--sh-gold:#f2c94c;--sh-purple:#7b2ff7;--sh-pink:#f107a3}
+body{background:linear-gradient(180deg,#c9f7e8,#eefcf6 240px,#f7fbf9)!important}
+header{background:linear-gradient(180deg,#00d9b0,#00bfa0 70%,#eefcf6)!important;padding:10px 14px 18px!important;box-shadow:none!important}
+.headtabs{background:transparent!important}.headtabs button{font-size:16px;opacity:.75}.headtabs button.on{background:transparent!important;color:#fff!important;opacity:1;font-size:21px;font-weight:900;text-decoration:underline;text-underline-offset:6px}
+.card,.listrow,.msgrow{background:#fff;border-radius:16px;box-shadow:0 4px 16px rgba(0,80,60,.08)}
+.short{min-height:78px!important;border-radius:16px!important;font-size:15px!important}.short span{font-size:26px!important}
+.rooms{gap:8px!important}.room{border:2px solid var(--sh-gold)!important;border-radius:14px!important;box-shadow:0 6px 18px rgba(90,40,140,.18)!important}
+.roomcover{min-height:150px!important}
+button{border-radius:99px}input,select,textarea{border-radius:16px!important;background:#f3f3f3!important;border-color:transparent!important}
+.tabs{background:#fff;border-radius:99px;box-shadow:0 3px 12px rgba(0,80,60,.08)}.tabs button.on{background:linear-gradient(135deg,var(--sh-teal),var(--sh-teal2))!important}
+.bottomnav{height:65px;align-items:center;border-radius:18px 18px 0 0;box-shadow:0 -4px 18px rgba(0,80,60,.12)}
+.bottomnav button.on span{background:var(--sh-teal);color:#fff;width:44px;height:44px;line-height:44px;border-radius:50%;margin:0 auto}
+#roomView{background:radial-gradient(circle at 20% 0,rgba(0,255,204,.35),transparent 35%),linear-gradient(180deg,#2b1055,#0b6e6e 55%,#3d2b63)!important}
+.seat .avatar{border:3px solid var(--sh-gold)!important;box-shadow:0 0 0 3px rgba(123,47,247,.55),0 6px 16px rgba(0,0,0,.35)}
+.seat.empty .avatar{background:radial-gradient(circle at 35% 30%,#8e6be8,#4a2a8a)!important;border-color:var(--sh-gold)!important}
+.msg{background:rgba(0,0,0,.3)!important;border-radius:8px!important}
+.toolbar{background:rgba(10,10,25,.88)!important;backdrop-filter:blur(8px);padding:10px!important}
+.toolbar input{background:rgba(255,255,255,.16)!important;color:#fff;border-radius:99px!important}
+.sheet{border-radius:24px 24px 0 0!important}
+.tile{border-radius:10px!important}.tile.sel{border:1px solid #1bd9b3!important;box-shadow:none!important}
+.chips button.on{background:linear-gradient(135deg,#ffb300,#ff7a00)!important}
+.menurow .ic{border-radius:50%!important}
+.cover{border-radius:0 0 24px 24px!important}
+.avatar{border-color:var(--sh-gold)!important}
+.famSec,.profSec{background:#fff;border-radius:16px;padding:12px;margin:10px 0;box-shadow:0 4px 16px rgba(0,80,60,.08)}
 </style>
 </body></html>
