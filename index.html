@@ -10971,7 +10971,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-store-svip-frame743-743';
+const SH_BUILD='2026-12-22-svip-setting744-744';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -17590,6 +17590,147 @@ try{var pend=false;
   pend=true;requestAnimationFrame(function(){pend=false;decorateDragonStore()});
  }).observe(document.body,{childList:true,subtree:true});
 }catch(e){}
+}catch(e){}})();
+</script>
+
+<style id="sh744css">
+/*Board744 SVIP setting same-to-same: identity sob level, daily/discount/use*/
+.sh744Id{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 16px}
+.sh744Card{border:1.6px solid var(--sv1);border-radius:16px;padding:10px 4px 8px;text-align:center;color:#ffe9b0;font-weight:900;font-size:12.5px;background:linear-gradient(165deg,#241a08,#171717 60%,#2a1c08);box-shadow:0 6px 16px #0008,0 0 12px var(--svglow);cursor:pointer}
+.sh744Card .art{height:64px;display:grid;place-items:center;font-size:40px}
+.sh744Card small{display:block;color:#d8c58d;font-weight:700;margin-top:2px}
+.sh744Box{margin:22px 0 4px;border:1.6px solid var(--sv1);border-radius:18px;padding:14px;background:linear-gradient(165deg,#1d1608,#121212 65%);box-shadow:0 8px 20px #0008}
+.sh744Box h3{text-align:center;color:#ffe9b0;margin:0 0 12px}
+.sh744Grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sh744Grid button{border:1px solid var(--sv1);background:#ffffff10;color:#ffe9b0;border-radius:14px;padding:12px 8px;font-weight:900;line-height:1.35}
+.sh744Grid button:disabled{opacity:.5}
+.sh744Grid small{display:block;color:#d8c58d;font-weight:700}
+html.sh-lite .sh744Card,html.sh-ulite .sh744Card{box-shadow:0 4px 10px #0007}
+</style>
+<script id="sh744">
+/*Board744: SVIP setting page same-to-same sajano + sob kaj real.
+ Tabs1-9, identity coin/badge/frame sob level, privilege list, price/buy server coin,
+ daily bonus claim, store discount, entry/chat/mic/frame Use. Dummy na.
+ Voice hat na seat manual auto-reload na.*/
+(function(){try{
+var PAL=[['#cd8a52','#5a3418','#cd8a5266','Wolf','🐺'],['#cfd8dc','#455a64','#90caf966','Eagle','🦅'],
+['#ba68c8','#4a148c','#ab47bc77','Leopard','🐆'],['#2eaa5e','#0b3d20','#2eaa5e66','Lion','🦁'],
+['#29b6f6','#0d3a5c','#29b6f666','Elephant','🐘'],['#ffd54f','#8d5a00','#ffd54f77','Dragon','🐉'],
+['#ff8a3d','#7a2e00','#ff8a3d77','Unicorn','🦄'],['#e03040','#5a0a14','#e0304077','King','👑'],
+['#ffb300','#6a3d00','#ff960088','Dragon','🐉']];
+function dailyAmt(lv){return lv*10000*(lv+1)}
+function today(){return new Date().toISOString().slice(0,10)}
+window.svip744Daily=function(lv){if(typeof claimSvipTreasure==='function')claimSvipTreasure(lv)};
+window.svip744Use=function(kind,lv){
+ if(typeof svipNeed==='function'&&svipNeed(lv))return;
+ if(kind==='frame'){var n='SVIP'+lv+' Frame';
+   if(typeof useItem==='function'){useItem(n,true);setTimeout(function(){openSVIP(lv)},60);return}
+   return openStore('Frame')}
+ if(kind==='mic')return svipMicPopup(lv);
+ if(kind==='entry'){var m=SVIP_META[lv-1];svipEquip('Vehicle',m.vehicle);
+   if(typeof showEntryAnimation==='function'&&typeof storeItem==='function')showEntryAnimation(storeItem(m.vehicle),true);
+   return setTimeout(function(){openSVIP(lv)},60)}
+ if(kind==='chat')return svipItem('bubble',lv);
+};
+function decorate744(){
+ var page=document.querySelector('#modal .svipPage');if(!page)return;
+ var lv=(typeof svipTab!=='undefined'&&svipTab)||1;if(page.dataset.sh744==String(lv))return;
+ page.dataset.sh744=lv;var pal=PAL[lv-1];
+ page.style.setProperty('--sv1',pal[0]);page.style.setProperty('--sv2',pal[1]);page.style.setProperty('--svglow',pal[2]);
+ var hero=page.querySelector('.svipHero');
+ if(hero){var h2=hero.querySelector('h2');if(h2)h2.textContent='SVIP '+lv+' · '+pal[3];
+  if(lv!==9&&!hero.querySelector('.dgRibbon')){
+   var rib=document.createElement('div');rib.innerHTML='<span class="dgRibbon">SVIP '+lv+'</span>';
+   var small=hero.querySelector('small');if(small)hero.insertBefore(rib,small);else hero.appendChild(rib)}}
+ if(hero&&!page.querySelector('.dgIdentity,.sh744Id')){
+  var idn=document.createElement('div');idn.className='sh744Id';
+  idn.innerHTML='<div class="sh744Card" onclick="svipItem(\'coins\','+lv+')"><div class="art">🪙</div>SVIP Identity<small>Coin Reward '+(lv*100000).toLocaleString()+'</small></div>'
+   +'<div class="sh744Card" onclick="svipItem(\'title\','+lv+')"><div class="art"><span class="svipbadge lv'+lv+'">SVIP'+lv+'</span></div>SVIP Identity<small>Badge</small></div>'
+   +'<div class="sh744Card" onclick="svip744Use(\'frame\','+lv+')"><div class="art">'+pal[4]+'</div>SVIP Identity<small>Frame · Use</small></div>';
+  hero.insertAdjacentElement('afterend',idn)}
+ var bar=page.querySelector('.svipBar');
+ if(bar&&!page.querySelector('.sh744Box')){
+  var mine=(typeof svipOf==='function'&&me)?svipOf(me.id):0;
+  var claimed=!!(extra.svipTreasure&&extra.svipTreasure[today()]);
+  var price=(typeof svipPrices==='function')?svipPrices()[lv-1]:0;
+  var box=document.createElement('div');box.className='sh744Box';
+  box.innerHTML='<h3>SVIP'+lv+' Privileges · Price 🪙 '+fmt(price)+'</h3><div class="sh744Grid">'
+   +'<button '+(claimed?'disabled':'')+' onclick="svip744Daily('+lv+')">🎁 Daily Bonus<small>'+(claimed?'Claimed today':'Claim 🪙 '+fmt(dailyAmt(lv)))+'</small></button>'
+   +'<button onclick="openStore(\'Frame\')">🏷️ Store Discount<small>SVIP'+lv+' = '+(lv*2)+'% OFF store buy</small></button>'
+   +'<button onclick="svip744Use(\'entry\','+lv+')">🚗 Entry / Vehicle<small>Use + preview</small></button>'
+   +'<button onclick="svip744Use(\'chat\','+lv+')">💬 Chat Bubble<small>Use</small></button>'
+   +'<button onclick="svip744Use(\'mic\','+lv+')">🎙️ Mic Wave<small>Use</small></button>'
+   +'<button onclick="svip744Use(\'frame\','+lv+')">🖼️ SVIP Frame<small>Use / Unuse</small></button>'
+   +'</div>'+(mine>=lv?'<p style="text-align:center;color:#ffe9b0;font-weight:900">✅ SVIP'+lv+' active — discount auto store buy-te katbe</p>':'');
+  bar.insertAdjacentElement('beforebegin',box)}
+}
+var _o744=openSVIP;
+openSVIP=function(tab){var r=_o744(tab);decorate744();setTimeout(decorate744,60);return r};
+/* Store discount real: SVIP level x2% off, coin server record spend diyei */
+if(typeof buyItem==='function'&&!buyItem.__sh744){
+ var _b744=buyItem;
+ buyItem=async function(name,price){
+  var lv=(typeof svipOf==='function'&&me)?svipOf(me.id):0;
+  if(lv>0&&Number(price)>0&&!(extra.items||[]).includes(name)){
+   var off=Math.floor(Number(price)*lv*2/100);
+   if(off>0){toast('👑 SVIP'+lv+' discount −🪙 '+fmt(off));price=Number(price)-off}}
+  return _b744(name,price)};
+ buyItem.__sh744=1}
+/* Buy pore profile server-e publish */
+if(typeof buySVIP==='function'&&!buySVIP.__sh744){
+ var _buy744=buySVIP;
+ buySVIP=async function(lv,price){var r=await _buy744(lv,price);
+  try{if(typeof publishMyProfile==='function')publishMyProfile(true)}catch(e){}
+  decorate744();return r};
+ buySVIP.__sh744=1}
+}catch(e){}})();
+</script>
+
+<style id="sh744entrycss">
+/*Board744 add: room entry SVIP frame/banner sobai dekhbe code ronge*/
+#fxEntryStrip.sh744entry{padding:12px 20px!important;border:2px solid var(--e1)!important;
+ background:linear-gradient(100deg,#171717,var(--e2) 55%,#171717)!important;color:#fff8e1!important;
+ box-shadow:0 10px 28px #0009,0 0 22px var(--eglow)!important;font-weight:1000!important;
+ animation:sh744EntryIn .55s cubic-bezier(.2,1.4,.4,1) both!important}
+@keyframes sh744EntryIn{from{transform:translate(-50%,-26px) scale(.85);opacity:0}to{transform:translate(-50%,0) scale(1);opacity:1}}
+.sh744EntryFrame{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;vertical-align:middle;
+ margin-right:8px;border:3px solid var(--e1);background:radial-gradient(circle,var(--e2),#111);
+ box-shadow:0 0 16px var(--eglow);font-size:24px;position:relative;animation:sh744Bob 1.6s ease-in-out infinite}
+.sh744EntryFrame:before{content:"👑";position:absolute;top:-17px;font-size:17px}
+.sh744EntryFrame:after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px dashed var(--e1);opacity:.8;animation:sh744Spin 5s linear infinite}
+@keyframes sh744Bob{50%{transform:translateY(-3px)}}
+@keyframes sh744Spin{to{transform:rotate(360deg)}}
+#entryOverlay.sh744entry .entryName{border:2px solid var(--e1)!important;box-shadow:0 0 24px var(--eglow)!important}
+html.sh-lite .sh744EntryFrame,html.sh-ulite .sh744EntryFrame{animation-duration:3.2s}
+@media(prefers-reduced-motion:reduce){.sh744EntryFrame,.sh744EntryFrame:after{animation-duration:6s}}
+</style>
+<script id="sh744entry">
+/*Board744 add: karo room-e dhukle SVIP frame entry banner/vehicle animation
+ SVIP ronge sundor, room-er sobai dekhbe (publishRoomEntry broadcast eki,
+ own playRoomEntry eki). Voice hat na seat manual auto-reload na.*/
+(function(){try{
+var PAL=[['#cd8a52','#5a3418','#cd8a5288','🐺'],['#cfd8dc','#455a64','#90caf988','🦅'],
+['#ba68c8','#4a148c','#ab47bc99','🐆'],['#2eaa5e','#0b3d20','#2eaa5e88','🦁'],
+['#29b6f6','#0d3a5c','#29b6f688','🐘'],['#ffd54f','#8d5a00','#ffd54f99','🐉'],
+['#ff8a3d','#7a2e00','#ff8a3d99','🦄'],['#e03040','#5a0a14','#e0304099','👑'],
+['#ffb300','#6a3d00','#ff9600aa','🐉']];
+function paint(el,svip){if(!el||!(svip>0))return;var p=PAL[Math.min(9,svip)-1];
+ el.classList.add('sh744entry');
+ el.style.setProperty('--e1',p[0]);el.style.setProperty('--e2',p[1]);el.style.setProperty('--eglow',p[2])}
+if(typeof showEntryStrip==='function'&&!showEntryStrip.__sh744){
+ var _s=showEntryStrip;
+ showEntryStrip=function(name,level,svip,icon){var r=_s.apply(this,arguments);
+  try{var el=document.getElementById('fxEntryStrip');
+   if(el&&svip>0&&!el.querySelector('.sh744EntryFrame')){
+    paint(el,svip);
+    el.insertAdjacentHTML('afterbegin','<span class="sh744EntryFrame">'+PAL[Math.min(9,svip)-1][3]+'</span>')}
+  }catch(e){}return r};
+ showEntryStrip.__sh744=1}
+if(typeof showVehicleEffectFor==='function'&&!showVehicleEffectFor.__sh744){
+ var _v=showVehicleEffectFor;
+ showVehicleEffectFor=function(name,icon,veh,pid,svip){var r=_v.apply(this,arguments);
+  try{paint(document.getElementById('entryOverlay'),svip||0)}catch(e){}return r};
+ showVehicleEffectFor.__sh744=1}
 }catch(e){}})();
 </script>
 </body></html>
