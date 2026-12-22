@@ -10971,7 +10971,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-svip-setting744-744';
+const SH_BUILD='2026-12-22-cachefirst746-746';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -17731,6 +17731,48 @@ if(typeof showVehicleEffectFor==='function'&&!showVehicleEffectFor.__sh744){
  showVehicleEffectFor=function(name,icon,veh,pid,svip){var r=_v.apply(this,arguments);
   try{paint(document.getElementById('entryOverlay'),svip||0)}catch(e){}return r};
  showVehicleEffectFor.__sh744=1}
+}catch(e){}})();
+</script>
+<style id="sh746cachecss">
+/*Board746 slow-net cache-first: touch sob somoy kaj korbe, loading
+ atke thakbe na. Voice/seat hat na.*/
+html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#restoringLogin{pointer-events:none!important}
+html.sh-slow .loginSlide{background-image:none!important;animation:none!important}
+html.sh-slow img{content-visibility:auto}
+</style>
+<script id="sh746cache">
+(function(){try{
+ // slow net chinhe lite mode + bhari login chobi bondho (bandwidth banchbe)
+ var cn=navigator.connection||{};
+ if(cn.saveData||/^(slow-)?2g$|^3g$/.test(cn.effectiveType||'')){
+  document.documentElement.classList.add('sh-slow','sh-lite');window.__SH_SLOWNET=1}
+ // restoring overlay kokhono atke thakbe na: 8s por nije sore jabe
+ var _r0=0;setInterval(function(){var el=document.getElementById('restoringLogin');
+  if(el&&el.classList.contains('open')){if(!_r0)_r0=Date.now();
+   if(Date.now()-_r0>8000){el.classList.remove('open');_r0=0}}
+  else _r0=0},1000);
+ // cache-first: khullei cache Home/Popular/profile, server background-e
+ function cacheFirst(){try{if(typeof me!=='undefined'&&me){
+   if(typeof _homeFallbackLoad==='function')_homeFallbackLoad();
+   if(typeof renderRooms==='function')renderRooms();
+   if(typeof renderMe==='function')renderMe()}}catch(e){}}
+ if(window.requestIdleCallback)requestIdleCallback(cacheFirst,{timeout:800});
+ else setTimeout(cacheFirst,0);
+ // loadRooms duplicate call atkano: slow net-e ek-i query bar bar na
+ if(typeof loadRooms==='function'&&!loadRooms.__sh746){
+  var _lr=loadRooms,_t=0;
+  loadRooms=function(force){var now=Date.now();
+   if(!force&&now-_t<9000)return;_t=now;return _lr(force)};
+  loadRooms.__sh746=1}
+ // net fire ele background-e ekbar update, touch atkano charai
+ var _onT=0;window.addEventListener('online',function(){
+  var now=Date.now();if(now-_onT<10000)return;_onT=now;
+  try{if(typeof loadRooms==='function')loadRooms(true)}catch(e){}});
+ // chobi lazy: prothom screen age, baki pore
+ setInterval(function(){if(document.hidden)return;
+  document.querySelectorAll('img:not([loading])').forEach(function(im){
+   im.loading='lazy';im.decoding='async'})},3000);
 }catch(e){}})();
 </script>
 </body></html>
