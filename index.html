@@ -5467,7 +5467,7 @@ const box=document.getElementById('seats');if(h===lastSeatHtml&&box.children.len
 seats.forEach(x=>{const _g=(typeof _spkGate!=='undefined')?_spkGate[x.profile_id]:null;if(_g&&_g.on)setSpeaking(x.profile_id,speakingLevels[x.profile_id])})}
 let seatMoveBusy=false,seatPressTimer=null,seatLongPressNo=null,seatLongPressAt=0;
 function seatNotice(msg){const c=document.getElementById('chat');if(c&&room){c.insertAdjacentHTML('beforeend','<div class="msg sys">ℹ️ '+esc(msg)+'</div>');c.scrollTop=c.scrollHeight}else toast(msg)}
-function seatPressStart(ev,no){seatPressEnd();if(!isRoomAdmin())return;seatPressTimer=setTimeout(()=>{seatLongPressNo=Number(no);seatLongPressAt=Date.now();const occ=seats.find(x=>Number(x.seat_no)===Number(no));if(occ)seatProfile(occ);else openSeatSheet(Number(no))},550)}
+function seatPressStart(ev,no){seatPressEnd();const _occ=seats.find(x=>Number(x.seat_no)===Number(no));if(_occ&&me&&String(_occ.profile_id)===String(me.id))return;if(!isRoomAdmin())return;seatPressTimer=setTimeout(()=>{seatLongPressNo=Number(no);seatLongPressAt=Date.now();const occ=seats.find(x=>Number(x.seat_no)===Number(no));if(occ)seatProfile(occ);else openSeatSheet(Number(no))},550)}
 function seatPressEnd(){if(seatPressTimer){clearTimeout(seatPressTimer);seatPressTimer=null}}
 function seatContextMenu(ev,no){if(isRoomAdmin()){ev.preventDefault();seatLongPressNo=Number(no);seatLongPressAt=Date.now();const occ=seats.find(x=>Number(x.seat_no)===Number(no));if(occ)seatProfile(occ);else openSeatSheet(Number(no));return false}return true}
 async function clearStaleSeatRow(no){if(!db||!room)return false;try{const q=await db.from('seats').select('id,profile_id,seat_no,updated_at').eq('room_id',room.id).eq('seat_no',no);const rows=q.data||[];let cleared=false;
@@ -5489,7 +5489,7 @@ mySeat=r.data;seats=seats.filter(x=>String(x.profile_id)!==String(me.id));seats.
 async function tapSeat(no){no=Number(no);if(seatLongPressNo===no&&Date.now()-seatLongPressAt<900){seatLongPressNo=null;return}
 if(!room||!me||seatMoveBusy)return;
 const s=seats.find(x=>Number(x.seat_no)===no);
-if(s){seatProfile(s);return}
+if(s){if(me&&String(s.profile_id)===String(me.id)){seatProfileById(me.id);return}seatProfile(s);return}
 if(no===0&&!isOwner()){seatNotice('Host seat is for the room owner.');return}
 if(no>=1&&isRoomAdmin()){if(seatMenuBypass===no)seatMenuBypass=null;else{openSeatSheet(no);return}}
 const locked=(extra.lockedSeats[room.id]||[]).includes(no);
@@ -5811,7 +5811,7 @@ await publishRoomEvent('__SH_CHATBAN__',{pid,on,at:Date.now(),by:me.id});
 toast(on?'🚫 Public chat banned for '+rsPersonName(pid):'✅ Public chat allowed for '+rsPersonName(pid));
 seatProfileById(pid)}
 async function inviteToSeat(pid){pid=Number(pid);if(!room)return;const _locks=(typeof seatLocks==='function')?seatLocks():[];const _no=(typeof emptySeatNos==='function'?emptySeatNos():[]).find(n=>!_locks.includes(n));if(_no==null){toast('No empty seat right now');return} await sendSeatInvite(pid,_no)}
-function seatProfile(s){const p=profiles[s.profile_id]||{name:'ID '+s.profile_id};const pid=s.profile_id;const mine=!!(me&&String(pid)===String(me.id));window._seatProfPid=Number(pid);
+function seatProfile(s){const _mine0=!!(me&&String(s.profile_id)===String(me.id));const p=_mine0?Object.assign({},profiles[s.profile_id]||{},{name:me.name,avatar:extra.avatar}):(profiles[s.profile_id]||{name:'ID '+s.profile_id});const pid=s.profile_id;const mine=!!(me&&String(pid)===String(me.id));window._seatProfPid=Number(pid);
 const seated=s.seat_no!=null&&(seats||[]).some(x=>String(x.profile_id)===String(pid)&&Number(x.seat_no)===Number(s.seat_no));
 const targetOwner=!!(room&&String(pid)===String(room.owner_id)),targetAdmin=!!(room&&roomAdminIds().map(String).includes(String(pid)));
 const gender=mine?(extra.gender||p.gender||''):(p.gender||'');
