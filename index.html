@@ -5469,7 +5469,7 @@ let seatMoveBusy=false,seatPressTimer=null,seatLongPressNo=null,seatLongPressAt=
 function seatNotice(msg){const c=document.getElementById('chat');if(c&&room){c.insertAdjacentHTML('beforeend','<div class="msg sys">ℹ️ '+esc(msg)+'</div>');c.scrollTop=c.scrollHeight}else toast(msg)}
 function seatPressStart(ev,no){seatPressEnd();const _occ=seats.find(x=>Number(x.seat_no)===Number(no));if(_occ&&me&&String(_occ.profile_id)===String(me.id))return;if(!isRoomAdmin())return;seatPressTimer=setTimeout(()=>{seatLongPressNo=Number(no);seatLongPressAt=Date.now();const occ=seats.find(x=>Number(x.seat_no)===Number(no));if(occ)seatProfile(occ);else openSeatSheet(Number(no))},550)}
 function seatPressEnd(){if(seatPressTimer){clearTimeout(seatPressTimer);seatPressTimer=null}}
-function seatContextMenu(ev,no){if(isRoomAdmin()){ev.preventDefault();seatLongPressNo=Number(no);seatLongPressAt=Date.now();const occ=seats.find(x=>Number(x.seat_no)===Number(no));if(occ)seatProfile(occ);else openSeatSheet(Number(no));return false}return true}
+function seatContextMenu(ev,no){const _o=seats.find(x=>Number(x.seat_no)===Number(no));if(_o&&me&&String(_o.profile_id)===String(me.id)){ev.preventDefault();seatLongPressNo=null;return false}if(isRoomAdmin()){ev.preventDefault();seatLongPressNo=Number(no);seatLongPressAt=Date.now();const occ=seats.find(x=>Number(x.seat_no)===Number(no));if(occ)seatProfile(occ);else openSeatSheet(Number(no));return false}return true}
 async function clearStaleSeatRow(no){if(!db||!room)return false;try{const q=await db.from('seats').select('id,profile_id,seat_no,updated_at').eq('room_id',room.id).eq('seat_no',no);const rows=q.data||[];let cleared=false;
 for(const x of rows){if(String(x.profile_id)===String(me.id))continue;const age=Date.now()-Date.parse(x.updated_at||0);const hostSquatter=Number(no)===0&&String(x.profile_id)!==String(room.owner_id);
 const _present=roomPresence[String(x.profile_id)]&&Date.now()-roomPresence[String(x.profile_id)].at<15000;
@@ -5486,10 +5486,12 @@ let r=await write();
 if(r.error&&await clearStaleSeatRow(no))r=await write();
 if(r.error){mySeat=prevSeat;seats=prevSeats;renderSeats();return false}
 mySeat=r.data;seats=seats.filter(x=>String(x.profile_id)!==String(me.id));seats.push(r.data);renderSeats();lastSeatBeat=0;seatHeartbeat();return true}
-async function tapSeat(no){no=Number(no);if(seatLongPressNo===no&&Date.now()-seatLongPressAt<900){seatLongPressNo=null;return}
-if(!room||!me||seatMoveBusy)return;
+async function tapSeat(no){no=Number(no);
+if(!room||!me)return;
 const s=seats.find(x=>Number(x.seat_no)===no);
-if(s){if(me&&String(s.profile_id)===String(me.id)){seatProfileById(me.id);return}seatProfile(s);return}
+if(s){seatLongPressNo=null;try{if(String(s.profile_id)===String(me.id)){seatProfileById(me.id)}else seatProfile(s)}catch(e){try{openProfileDetail()}catch(e2){}}return}
+if(seatLongPressNo===no&&Date.now()-seatLongPressAt<900){seatLongPressNo=null;return}
+if(seatMoveBusy)return;
 if(no===0&&!isOwner()){seatNotice('Host seat is for the room owner.');return}
 if(no>=1&&isRoomAdmin()){if(seatMenuBypass===no)seatMenuBypass=null;else{openSeatSheet(no);return}}
 const locked=(extra.lockedSeats[room.id]||[]).includes(no);
@@ -5802,7 +5804,7 @@ setInterval(magicTick,5000);
 
 function toggleMuteVoice(pid){window._mutedVoice=window._mutedVoice||{};window._mutedVoice[pid]=!window._mutedVoice[pid];document.querySelectorAll('audio').forEach(a=>{if(String(a.dataset.peer||'')===String(pid))a.muted=!!window._mutedVoice[pid]});toast(window._mutedVoice[pid]?'Voice muted for you':'Voice unmuted');seatProfileById(pid)}
 function seatProfChat(pid){pid=Number(pid);const pr=profiles[pid]||{};const nm=pr.name||(typeof cupPerson==='function'?cupPerson(pid).name:'')||('ID '+(100000+pid));privateChat(nm+' (ID '+(100000+pid)+')')}
-async function seatProfileById(pid){pid=Number(pid);if(!pid||!me)return;window._seatProfPid=pid;const st=(seats||[]).find(x=>String(x.profile_id)===String(pid));seatProfile(st||{profile_id:pid,seat_no:null,muted:false});try{await fetchProfiles([pid],true);if(window._seatProfPid===pid&&document.querySelector('.seatProfSheet')){const st2=(seats||[]).find(x=>String(x.profile_id)===String(pid));seatProfile(st2||{profile_id:pid,seat_no:null,muted:false})}}catch(e){}}
+async function seatProfileById(pid){pid=Number(pid);if(!pid||!me)return;window._seatProfPid=pid;const st=(seats||[]).find(x=>String(x.profile_id)===String(pid));try{seatProfile(st||{profile_id:pid,seat_no:null,muted:false})}catch(e){if(me&&String(pid)===String(me.id)&&typeof openProfileDetail==='function'){openProfileDetail();return}throw e}try{await fetchProfiles([pid],true);if(window._seatProfPid===pid&&document.querySelector('.seatProfSheet')){const st2=(seats||[]).find(x=>String(x.profile_id)===String(pid));seatProfile(st2||{profile_id:pid,seat_no:null,muted:false})}}catch(e){}}
 function chatBanState(pid){extra.chatBans=extra.chatBans||{};return !!(room&&extra.chatBans[room.id+':'+pid])}
 async function toggleChatBan(pid){pid=Number(pid);if(!canModerateUser(pid))return moderationDeniedToast();
 extra.chatBans=extra.chatBans||{};const key=room.id+':'+pid,on=!extra.chatBans[key];
@@ -10967,7 +10969,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-friendreq-banner729-729';
+const SH_BUILD='2026-12-22-rocket-wing731-731';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -16713,4 +16715,20 @@ async function copyUserId726(ev,pid){try{ev&&ev.stopPropagation();ev&&ev.prevent
     ta.focus();ta.select();ta.setSelectionRange(0,disp.length);ok=document.execCommand('copy');ta.remove()}catch(e){}}
   sh726Toast(ok?('ID copied: '+disp):('Copy failed, ID: '+disp));return ok}
 </script>
+<style id="sh731">
+/*Board731 rocket wing flap + transparent bright room. Original CSS. Voice/seat untouched.*/
+.rocketOverlay,.rocketOverlay.r343{background:radial-gradient(circle at 50% 58%,rgba(255,183,77,.20),transparent 42%),radial-gradient(circle at 50% 26%,rgba(255,255,255,.16),transparent 46%)!important;pointer-events:none!important}
+.rocketOverlay .r378FireWall,.rocketOverlay .r379Around,.rocketOverlay .r381Fire,.rocketOverlay .r343Stars,.rocketOverlay .rocketRays{display:none!important}
+body:has(.rocketOverlay) #roomView .roomtop,body:has(.rocketOverlay) #roomView .toolbar,body:has(.rocketOverlay) #roomView .roomside{position:relative;z-index:10045}
+body:has(.rocketOverlay) #roomView .toolbar{position:fixed}
+.rocketOverlay .r343Top,.rocketOverlay .rocketTop1{animation:sh731TopRise 8.5s ease-in-out forwards!important}
+@keyframes sh731TopRise{0%{transform:translateX(-50%) translateY(26px);opacity:0}10%{opacity:1}55%{transform:translateX(-50%) translateY(-14px)}100%{transform:translateX(-50%) translateY(-52px);opacity:1}}
+.rocketOverlay .r343Wing.l,body.lite .rocketOverlay .r343Wing.l,body.slow .rocketOverlay .r343Wing.l,body.ulite .rocketOverlay .r343Wing.l,body.smooth .rocketOverlay .r343Wing.l,html.sh-lite .rocketOverlay .r343Wing.l,html.sh-smooth .rocketOverlay .r343Wing.l{transform-origin:100% 62%!important;animation:sh731FlapL .62s ease-in-out infinite alternate!important}
+.rocketOverlay .r343Wing.r,body.lite .rocketOverlay .r343Wing.r,body.slow .rocketOverlay .r343Wing.r,body.ulite .rocketOverlay .r343Wing.r,body.smooth .rocketOverlay .r343Wing.r,html.sh-lite .rocketOverlay .r343Wing.r,html.sh-smooth .rocketOverlay .r343Wing.r{transform-origin:0 62%!important;animation:sh731FlapR .62s ease-in-out infinite alternate!important}
+@keyframes sh731FlapL{0%{transform:rotate(16deg) translateY(5px) scaleY(.92)}100%{transform:rotate(-22deg) translateY(-9px) scaleY(1.06)}}
+@keyframes sh731FlapR{0%{transform:rotate(-16deg) translateY(5px) scaleY(.92)}100%{transform:rotate(22deg) translateY(-9px) scaleY(1.06)}}
+.rocketOverlay .rocketTopWings .wl{transform-origin:100% 62%;animation:sh731FlapL .62s ease-in-out infinite alternate}
+.rocketOverlay .rocketTopWings .wr{transform-origin:0 62%;animation:sh731FlapR .62s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){.rocketOverlay .r343Wing,.rocketOverlay .r343Top{animation-duration:1.4s!important}}
+</style>
 </body></html>
