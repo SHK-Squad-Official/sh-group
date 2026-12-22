@@ -6759,13 +6759,17 @@ try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
 drawTick.ctx=drawTick.ctx||new AC();const ctx=drawTick.ctx;
 if(ctx.state==='suspended')ctx.resume();
 const t=ctx.currentTime,note=(freq,at,dur,gain)=>{const o=ctx.createOscillator(),g=ctx.createGain();
-o.type='sine';o.frequency.value=freq;
+o.type='triangle';o.frequency.value=freq;
 g.gain.setValueAtTime(0.0001,t+at);g.gain.exponentialRampToValueAtTime(gain,t+at+0.012);
 g.gain.exponentialRampToValueAtTime(0.0001,t+at+dur);
 o.connect(g);g.connect(ctx.destination);o.start(t+at);o.stop(t+at+dur+0.02)};
-if(locked){note(1046,0,.16,.055);note(1568,.09,.22,.05)}
+if(locked){note(784,0,.22,.22);note(1046,.1,.24,.24);note(1318,.2,.28,.26);note(1568,.32,.4,.28);note(2093,.46,.5,.22)}
 else{const p=total?Math.max(0,Math.min(1,step/total)):0;
-note(620+p*560,0,.055,.032+p*.018)}}catch(e){}}
+note(620+p*560,0,.09,.14+p*.1);note(1240+p*1120,0,.05,.05)}}catch(e){}}
+function betSound729(game){const key=game==='crazy'?'crazySound':'greedySound';if(extra[key]===false||document.hidden)return;
+try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;drawTick.ctx=drawTick.ctx||new AC();const ctx=drawTick.ctx;if(ctx.state==='suspended')ctx.resume();const t=ctx.currentTime;
+[[1568,0],[2093,.07],[2637,.14]].forEach(([f,at])=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+at);g.gain.exponentialRampToValueAtTime(.2,t+at+.015);g.gain.exponentialRampToValueAtTime(.0001,t+at+.18);o.connect(g);g.connect(ctx.destination);o.start(t+at);o.stop(t+at+.2)});
+try{navigator.vibrate&&navigator.vibrate(35)}catch(e){}}catch(e){}}
 function greedyBeep(freq){if(extra.greedySound===false)return;drawTick('greedy',Math.round((freq-620)/560*24),24,false)}
 function toggleGreedySound(){extra.greedySound=extra.greedySound===false?true:false;saveExtra();
 const b=document.getElementById('greedySoundBtn');if(b)b.textContent=extra.greedySound===false?'🔇':'🔊';
@@ -7993,7 +7997,7 @@ const gev={betId:'gb'+Date.now().toString(36)+Math.random().toString(36).slice(2
 recordGamePlay(amount,'GreedyBaby','gamebet:'+gev.betId);
 if(greedyBetEvents.round!==info.round)greedyBetEvents={round:info.round,map:{},fetchAt:0,fetching:false};
 greedyBetEvents.map[gev.betId]=gev;publishGreedyBet(gev);
-floatCoin(amount,false);
+floatCoin(amount,false);betSound729('greedy');
 updateGreedyBetUi(target,g)}
 function greedyWinLabel(win){return win==='fruit'?'🍎 Fruit':win==='pizza'?'🍕 Pizza':FOODS[win][0]+' '+FOODS[win][1]}
 function greedyFinalCards(win){return win==='fruit'?[0,1,2,3]:win==='pizza'?[4,5,6,7]:[win]}
@@ -8074,7 +8078,7 @@ openModal(`<div class="gameSheet greedyBg"><div class="gameTitleRow"><h3>ℹ️ 
 <h4 style="text-align:center;color:#ffe082;margin:12px 0 7px">📜 Full History — winner, my bet, and win or loss for each round</h4>
 <div class="greedyInfoList">${rows.join('')}</div>
 <button class="gold" onclick="openGame(currentGame,currentGameName)">← Back to Greedy</button></div>`)}
-function startGreedyClock(){clearGameTimer();greedyLastPhase='';settleStaleGreedy().finally(()=>{if(!document.getElementById('greedyBody'))return;greedyTick();gameTimer=setInterval(greedyTick,window.__SH_ULITE?400:250)})}
+function startGreedyClock(){clearGameTimer();greedyLastPhase='';settleStaleGreedy().finally(()=>{if(!document.getElementById('greedyBody'))return;greedyTick();gameTimer=setInterval(greedyTick,70)})}
 
 const CRAZY_CHIPS=[100,1000,5000,10000,50000,100000,500000,1000000,5000000];
 function crazyInfo(now){const sec=Math.floor((now||Date.now())/1000),round=Math.floor(sec/45),t=sec%45;
@@ -8206,7 +8210,7 @@ const gev={betId:'cb'+Date.now().toString(36)+Math.random().toString(36).slice(2
 recordGamePlay(amount,'Crazy Fruit','gamebet:'+gev.betId);
 if(crazyBetEvents.round!==info.round)crazyBetEvents={round:info.round,map:{},fetchAt:0,fetching:false};
 crazyBetEvents.map[gev.betId]=gev;publishCrazyBet(gev);
-floatCoin(amount,false);crazyBeep(740);
+floatCoin(amount,false);betSound729('crazy');
 updateCrazyBetUi(target,g)}
 function crazyWinLabel(win){return win==='fruit'?'✨ Lucky':win==='outside'?'🌈 Super Lucky':FRUITS[win][0]+' '+FRUITS[win][1]}
 function crazyFinalCards(win){return win==='fruit'?[0,1,2,3]:win==='outside'?[4,5,6,7]:[win]}
@@ -8289,7 +8293,7 @@ openModal(`<div class="gameSheet greedyBg crazyBg"><div class="gameTitleRow"><h3
 <h4 style="text-align:center;color:#ffe082;margin:12px 0 7px">📜 Full History — winner, my bet, and win or loss for each round</h4>
 <div class="greedyInfoList">${rows.join('')}</div>
 <button class="gold" onclick="openGame(currentGame,currentGameName)">← Back to Crazy Fruit</button></div>`)}
-function startCrazyClock(){clearGameTimer();crazyLastPhase='';settleStaleCrazy().finally(()=>{if(!document.getElementById('crazyBody'))return;crazyTick();gameTimer=setInterval(crazyTick,window.__SH_ULITE?400:250)})}
+function startCrazyClock(){clearGameTimer();crazyLastPhase='';settleStaleCrazy().finally(()=>{if(!document.getElementById('crazyBody'))return;crazyTick();gameTimer=setInterval(crazyTick,70)})}
 
 const LUDO_COLORS=['red','green','yellow','blue'];
 const LUDO_NAMES=['Red','Green','Yellow','Blue'];
@@ -16641,6 +16645,12 @@ lazy();setInterval(function(){if(!document.hidden)lazy()},15000);
 .friendPairBadge{right:-21px!important;top:1px!important}
 .pairBadge.friendPairBadge.bridge{right:-39px!important;top:13px!important}
 /* Board729 friendship request banner/card */
+.gameSheet .foodCard.lit{transform:translate(-50%,-50%) scale(1.18)!important;filter:brightness(1.35)!important;box-shadow:0 0 0 6px #fff,0 0 44px #ffd600,0 0 84px #ff7a00!important;z-index:9}
+.gameSheet .foodCard.trail{transform:translate(-50%,-50%) scale(1.08)!important;filter:brightness(1.18)!important;box-shadow:0 0 0 3px #fff9,0 0 26px #ffd600cc!important}
+.gameSheet .foodCard.winner{box-shadow:0 0 0 7px #fff,0 0 64px #ffd600,0 0 110px #00e5ff!important}
+.cfTile.lit{transform:scale(1.12)!important;filter:brightness(1.35)!important;box-shadow:0 0 0 4px #fff,0 0 38px #ffd600,0 0 70px #ff7a00!important;z-index:6}
+.cfTile.trail{transform:scale(1.05)!important;filter:brightness(1.18)!important;box-shadow:0 0 0 3px #fff9,0 0 24px #ffd600cc!important}
+.cfTile.winner{box-shadow:0 0 0 5px #fff,0 0 54px #ffd600,0 0 96px #00e5ff!important}
 .friendReq729{margin:10px 12px;padding:12px;border-radius:18px;background:linear-gradient(135deg,#fff3e0,#ffe4ec 55%,#e8f6ff);border:2px solid #ffb300;box-shadow:0 6px 18px rgba(255,143,0,.35);animation:friendReqPulse729 1.8s ease-in-out infinite}
 @keyframes friendReqPulse729{0%,100%{transform:scale(1)}50%{transform:scale(1.015)}}
 .friendReq729 h4{margin:0 0 8px;color:#ad1457;font-size:15px}
