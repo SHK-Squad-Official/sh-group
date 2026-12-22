@@ -5195,7 +5195,7 @@ function clearSearch(){closeSearchPanel()}
 let _homeRenderTimer=null;
 function renderRoomsSoon(){if(_homeRenderTimer)return;_homeRenderTimer=setTimeout(()=>{_homeRenderTimer=null;renderRooms();if(document.body.classList.contains('page-me'))renderMe()},120)}
 let _homeServerDown=false;
-function _homeFallbackLoad(){try{if(allRooms.length)return;const c=JSON.parse(localStorage.getItem('shg_rooms_fallback_v1')||'null');if(c&&Array.isArray(c.rooms)&&c.rooms.length){allRooms=c.rooms;roomCounts=c.counts||{};roomHosts=c.hosts||{};if(c.owners)Object.keys(c.owners).forEach(function(k){var o=c.owners[k];if(!o)return;profiles[k]=Object.assign({},profiles[k]||{id:Number(k)},o);if(o.name)roomHosts[k]=o.name});allRooms.forEach(function(r){if(r.cover){extra.roomCover=extra.roomCover||{};if(!extra.roomCover[r.id])extra.roomCover[r.id]=r.cover}})}}catch(e){}}
+function _homeFallbackLoad(){try{if(allRooms.length)return;const c=JSON.parse(localStorage.getItem('shg_rooms_fallback_v1')||'null');if(c&&Array.isArray(c.rooms)&&c.rooms.length){allRooms=c.rooms;roomCounts=(c.at&&Date.now()-c.at<75000)?(c.counts||{}):{}; /*Board750 purono cache count Popular-e offline room dekhabe na*/roomHosts=c.hosts||{};if(c.owners)Object.keys(c.owners).forEach(function(k){var o=c.owners[k];if(!o)return;profiles[k]=Object.assign({},profiles[k]||{id:Number(k)},o);if(o.name)roomHosts[k]=o.name});allRooms.forEach(function(r){if(r.cover){extra.roomCover=extra.roomCover||{};if(!extra.roomCover[r.id])extra.roomCover[r.id]=r.cover}})}}catch(e){}}
 function _homeFallbackSave(){try{let budget=650000;const rooms=allRooms.slice(0,40).map(r=>{let cv='';try{cv=roomCoverOf(r)||''}catch(e){} if(cv&&cv.length<110000&&budget>cv.length){budget-=cv.length}else cv='';return{id:r.id,owner_id:r.owner_id,name:r.name,announcement:r.announcement||'',cover:cv}});const owners={};allRooms.slice(0,40).forEach(r=>{const pr=profiles[r.owner_id]||{};const o={name:pr.name||roomHosts[r.owner_id]||'',svip:pr.svip||0};if(pr.avatar&&pr.avatar.length<60000&&budget>pr.avatar.length){o.avatar=pr.avatar;budget-=pr.avatar.length}if(pr.cover&&pr.cover.length<110000&&budget>pr.cover.length){o.cover=pr.cover;budget-=pr.cover.length}owners[r.owner_id]=o});localStorage.setItem('shg_rooms_fallback_v1',JSON.stringify({rooms:rooms,counts:roomCounts,hosts:roomHosts,owners:owners,at:Date.now()}))}catch(e){try{const rooms=allRooms.slice(0,40).map(r=>({id:r.id,owner_id:r.owner_id,name:r.name,announcement:r.announcement||''}));localStorage.setItem('shg_rooms_fallback_v1',JSON.stringify({rooms:rooms,counts:roomCounts,hosts:roomHosts,at:Date.now()}))}catch(e2){}}}
 function _qTimeout(p,ms){return Promise.race([Promise.resolve(p),new Promise(r=>setTimeout(()=>r({data:null,error:{message:'timeout'}}),ms))])}
 async function loadRooms(force){if(document.hidden&&!force)return;
@@ -5204,22 +5204,24 @@ try{await Promise.race([loadRoomsInner(),new Promise(r=>setTimeout(r,6000))])}fi
 async function loadRoomsInner(){_homeFallbackLoad();renderRooms();
 if(!db){if(me&&!allRooms.length)seedLocal();renderRooms();renderMe();return}
 try{
-const _since=new Date(Date.now()-120000).toISOString();
-const _res=await Promise.all([_qTimeout(db.from('seats').select('room_id,profile_id,updated_at').gte('updated_at',_since).order('updated_at',{ascending:false}).limit(400),4000),_qTimeout(db.from('rooms').select('id,owner_id,name,announcement').order('id',{ascending:false}).limit(30),4000)]);
-const sr=_res[0],lr=_res[1];
-if(sr.error&&lr.error)throw new Error('server-timeout');
+const _since=new Date(Date.now()-75000).toISOString(); /*Board750 room-er vitore thaklei Popular*/
+const _res=await Promise.all([_qTimeout(db.from('seats').select('room_id,profile_id,updated_at').gte('updated_at',_since).order('updated_at',{ascending:false}).limit(400),4000),_qTimeout(db.from('rooms').select('id,owner_id,name,announcement').order('id',{ascending:false}).limit(30),4000),_qTimeout(db.from('messages').select('room_id,profile_id,created_at').eq('name','__SH_PRESENCE750__').gte('created_at',_since).order('created_at',{ascending:false}).limit(400),4000)]);
+const sr=_res[0],lr=_res[1],pr750=_res[2];
+if(sr.error&&lr.error&&(!pr750||pr750.error))throw new Error('server-timeout');
 _homeServerDown=false;
 const counts={},seenSeat=new Set(),seatedRoomIds=[];
 (sr.data||[]).forEach(x=>{const k=x.room_id+':'+x.profile_id;if(seenSeat.has(k))return;seenSeat.add(k);
 if(!counts[x.room_id])seatedRoomIds.push(x.room_id);counts[x.room_id]=(counts[x.room_id]||0)+1});
-if(room&&(seats||[]).length){seats.forEach(x=>{const k=room.id+':'+x.profile_id;if(seenSeat.has(k))return;seenSeat.add(k);if(!counts[room.id])seatedRoomIds.push(room.id);counts[room.id]=(counts[room.id]||0)+1})}
+((pr750&&pr750.data)||[]).forEach(x=>{const k=x.room_id+':'+x.profile_id;if(seenSeat.has(k))return;seenSeat.add(k);
+if(!counts[x.room_id])seatedRoomIds.push(x.room_id);counts[x.room_id]=(counts[x.room_id]||0)+1});
+if(room&&me){const k=room.id+':'+me.id;if(!seenSeat.has(k)){seenSeat.add(k);if(!counts[room.id])seatedRoomIds.push(room.id);counts[room.id]=(counts[room.id]||0)+1}}
 let rooms=(lr.data||[]).slice();
 const missing=seatedRoomIds.filter(id=>!rooms.some(r=>String(r.id)===String(id))).slice(0,60);
 if(missing.length){const rr=await _qTimeout(db.from('rooms').select('id,owner_id,name,announcement').in('id',missing),4000);
 (rr.data||[]).forEach(r=>rooms.push(r))}
 rooms=rooms.map(r=>{const old=allRooms.find(x=>String(x.id)===String(r.id));return old?Object.assign({},old,r,{cover:old.cover||r.cover}):r});
 if(ownRoom&&!rooms.some(r=>String(r.id)===String(ownRoom.id)))rooms.push(ownRoom);
-if(rooms.length){allRooms=rooms;if(sr.data)roomCounts=counts}
+if(rooms.length){allRooms=rooms;if(sr.data||(pr750&&pr750.data))roomCounts=counts}
 const ids=[...new Set(allRooms.map(r=>r.owner_id))];
 if(ids.length){const pr=await _qTimeout(db.from('profiles').select('id,name,svip').in('id',ids.slice(0,60)),3000);
 (pr.data||[]).forEach(x=>{roomHosts[x.id]=x.name;profiles[x.id]=Object.assign({},profiles[x.id]||{id:x.id},x)})}
@@ -5227,7 +5229,7 @@ _homeFallbackSave();
 fetchProfiles(ids).then(ch=>{if(ch)renderRoomsSoon()}).catch(()=>{});
 fetchRoomCovers(allRooms).then(ch=>{if(ch){renderRoomsSoon();if(room)applyRoomTheme()}}).catch(()=>{});
 syncFollows(false);syncFamily(false);
-}catch(e){_homeServerDown=true;_homeFallbackLoad();if(ownRoom&&!allRooms.some(r=>String(r.id)===String(ownRoom.id)))allRooms.push(ownRoom);if(ownRoom&&!(roomCounts[ownRoom.id]>0))roomCounts[ownRoom.id]=1;setTimeout(()=>{if(!document.hidden)loadRooms(true)},8000)}
+}catch(e){_homeServerDown=true;_homeFallbackLoad();if(ownRoom&&!allRooms.some(r=>String(r.id)===String(ownRoom.id)))allRooms.push(ownRoom);/*Board750 server down holeo offline room Popular-e na*/setTimeout(()=>{if(!document.hidden)loadRooms(true)},8000)}
 renderRooms();renderMe()}
 let searchTimer=null,searchSeq=0;
 function searchAll(){const b=document.getElementById('searchBox');(document.getElementById('searchWrap')||{classList:{toggle:function(){}}}).classList.toggle('hasText',!!(b&&b.value));clearTimeout(searchTimer);searchTimer=setTimeout(runSearch,260)}
@@ -5256,7 +5258,7 @@ const seenR=new Set();rooms=rooms.filter(r=>{const k=String(r.id);if(seenR.has(k
 if(me)users=users.map(u=>String(u.id)===String(me.id)?Object.assign({},u,me,{avatar:extra.avatar||me.avatar||u.avatar||''}):u);
 if(ownRoom)rooms=rooms.map(r=>String(r.id)===String(ownRoom.id)?Object.assign({},r,ownRoom):r);
 let liveCounts={},userRoom={};
-try{if(db){const _since=new Date(Date.now()-120000).toISOString();const seen=new Set();
+try{if(db){const _since=new Date(Date.now()-75000).toISOString();const seen=new Set();
 const _uids=[...new Set(users.map(u=>u.id).filter(Boolean))],_rids=[...new Set(rooms.map(r=>r.id).filter(Boolean))];
 const _queries=[];
 if(_uids.length)_queries.push(db.from('seats').select('room_id,profile_id,updated_at').in('profile_id',_uids).gte('updated_at',_since).limit(50));
@@ -5314,7 +5316,7 @@ honor.innerHTML=_top3Html(honorList,'🏆');
 const charm=document.getElementById('charmAvatars');
 if(charm)charm.innerHTML=_top3Html(_giftTotals('toId'),'💖');
 const roomBox=document.getElementById('roomRankAvatars');
-if(roomBox){const rooms=(allRooms||[]).slice().sort((a,b)=>((roomCounts[b.id]||0)-(roomCounts[a.id]||0))||Number(b.id)-Number(a.id)).slice(0,3);
+if(roomBox){const rooms=(allRooms||[]).filter(r=>(roomCounts[r.id]||0)>0).sort((a,b)=>((roomCounts[b.id]||0)-(roomCounts[a.id]||0))||Number(b.id)-Number(a.id)).slice(0,3);
 const slot=(r,i,cls,label)=>{if(!r)return `<span class="sa empty roomCover ${cls||''}">🎙️<em>${label}</em></span>`;
 const cv=(typeof roomCoverOf==='function'?roomCoverOf(r):'')||avatarOf(r.owner_id,profiles[r.owner_id])||'';
 return `<span class="sa roomCover ${cls||''}" ${cv?`style="background-image:url(${cv})"`:'style="background:linear-gradient(150deg,#ff8a65,#e91e63)"'}>${cv?'':'🎙️'}<em>${label}</em></span>`};
@@ -10981,7 +10983,7 @@ const weekAgo=new Date(Date.now()-8*86400000).toISOString();
 await db.from('voice_signals').delete().lt('created_at',dayAgo);
 await db.from('seats').delete().lt('updated_at',dayAgo);
 await db.from('messages').delete().lt('created_at',weekAgo)
- .in('name',['__SH_EMOJI__','__SH_ENTER__','__SH_GREEDY_BET__','__SH_CRAZY_BET__','__SH_CRASH_BET__','__SH_VISIT__']);
+ .in('name',['__SH_EMOJI__','__SH_ENTER__','__SH_GREEDY_BET__','__SH_CRAZY_BET__','__SH_CRASH_BET__','__SH_VISIT__','__SH_PRESENCE750__']);
 }catch(e){}},60000)}}catch(e){}
 
 try{ /*Board399: auto-update/auto-reload puropuri bondho (ager moto). Kono build check, toast, resume-enter ba reload hobe na — room/Home/minimize kothao na. Notun build pete user nije app bondho kore khulbe. Purano update state muche deya holo jeno ager resume ar room-e tene na ney. Voice code-e hat nai.*/
@@ -17814,4 +17816,16 @@ html.sh-slow img{content-visibility:auto}
 html.sh-lite #roomView:before,html.sh-ulite #roomView:before{animation-duration:32s!important}
 @media(prefers-reduced-motion:reduce){#roomView:before{animation:none!important}}
 </style>
+<script>/*Board750 Popular online-only: room-er vitore thakle heartbeat jabe,
+ keu na thakle 75 second-e Popular theke sore jabe. Mine/Recent-e room thakbe.
+ Voice-e hat nai, seat manual eki, auto-reload nai.*/
+(function(){var last750=0;
+function beat750(){try{
+ if(typeof db==='undefined'||!db||typeof me==='undefined'||!me||typeof room==='undefined'||!room)return;
+ var now=Date.now();if(now-last750<25000)return;last750=now;
+ db.from('messages').insert({room_id:room.id,profile_id:me.id,name:'__SH_PRESENCE750__',text:'{}'}).then(function(){},function(){});
+}catch(e){}}
+setInterval(beat750,5000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden){last750=0;beat750()}});
+})();</script>
 </body></html>
