@@ -4526,7 +4526,7 @@ extra.visitorList=extra.visitorList.slice(0,100);
 extra.visitors=extra.visitorList.map(v=>v.name||('ID '+(100000+Number(v.id))));
 if(ev.fromName)extra.followNames[ev.fromId]=ev.fromName;
 return true}
-async function publishVisitEvent(ev){if(!db||!me)return false;
+async function publishVisitEvent(ev){if(!db||!me||!ev||String(ev.fromId)===String(ev.toId)||String(ev.fromId)!==String(me.id))return false;
 try{const rid=await rechargeRoomId();if(!rid)return false;
 const r=await db.from('messages').insert({room_id:rid,profile_id:me.id,name:'__SH_VISIT__',text:JSON.stringify(ev)});
 return !r.error}catch(e){return false}}
@@ -4537,7 +4537,7 @@ if(!await publishVisitEvent(ev)){ensurePeopleExtra();extra.visitPending.push(ev)
 async function syncVisits(force){if(!db||!me||visitFetching)return false;
 if(!force&&Date.now()-visitFetchAt<(shSlow()?120000:60000))return false;
 visitFetching=true;visitFetchAt=Date.now();let changed=false;
-try{ensurePeopleExtra();
+try{ensurePeopleExtra();extra.visitorList=extra.visitorList.filter(v=>String(v.id)!==String(me.id));extra.visitors=extra.visitorList.map(v=>v.name||('ID '+(100000+Number(v.id))));extra.visitPending=extra.visitPending.filter(ev=>String(ev.fromId)!==String(ev.toId));
 const pend=extra.visitPending.slice();extra.visitPending=[];
 for(const ev of pend){if(!await publishVisitEvent(ev))extra.visitPending.push(ev)}
 if(!visitCursor)visitCursor=shCursor('visit');
@@ -4639,7 +4639,7 @@ function profilePopupHtml(u,opts){opts=opts||{};const pid=Number(u.id),isMe=!!op
  const fc=followCounts(pid);
  const followers=followLoaded?fc.followers:Math.max(fc.followers,isMe?extra.followers.length:cnt(u.followers_count!=null?u.followers_count:u.followers));
  const following=followLoaded?fc.following:Math.max(fc.following,isMe?extra.following.filter(n=>!String(n).startsWith('room:')).length:cnt(u.following_count!=null?u.following_count:u.following));
- const visitors=isMe?extra.visitors.length:cnt(u.visitors_count!=null?u.visitors_count:u.visitors);
+ const visitors=isMe?(extra.visitorList||[]).filter(v=>String(v.id)!==String(pid)).length:cnt(u.visitors_count!=null?u.visitors_count:u.visitors);
  const bio=isMe?(extra.bio||''):(u.bio||'');
  const famObj=(typeof familyOfUser==='function')?familyOfUser(pid):null;const family=famObj?famObj.name:(isMe?extra.family:(u.family||''));
  const cpPair=(typeof cpPartnerOf==='function')?cpPartnerOf(pid):null;const cp=cpPair?cpPair.name:'';
@@ -4659,9 +4659,9 @@ function profilePopupHtml(u,opts){opts=opts||{};const pid=Number(u.id),isMe=!!op
  if(followers>=100)medalList.push(shield('🌟','100+','#aed581','#33691e'));
  const medals=medalList.join('');
  
- const roomBtn=liveRoom?`<button class="profRoom" onclick="closeModal();enterRoom(${liveRoom.id})">▥ Room</button>`:'';
+ const _profRoom=liveRoom||rm; const roomBtn=_profRoom?`<button class="profRoom" onclick="closeModal();enterRoom(${_profRoom.id})">${liveRoom?'● LIVE · ':''}🎙️ ${isMe?'My Room':'Room'} ›</button>`:'';
  const actions=isMe?`<div class="profActions"><button class="profActLight" onclick="editProfile()">✏️ Edit Profile</button><button class="profActTeal" onclick="closeModal();enterOwnRoom()">🎙️ My Room</button></div>`
-  :`<div class="profActions">${followBtnHtml(pid,u.name)}<button class="profActTeal" onclick="privateChat('${esc(u.name)} (ID ${100000+pid})')">💬 Chat</button>${liveRoom?`<button class="profActTeal" onclick="closeModal();enterRoom(${liveRoom.id})">Enter Room</button>`:''}</div>`;
+  :`<div class="profActions">${followBtnHtml(pid,u.name)}<button class="profActTeal" onclick="privateChat('${esc(u.name)} (ID ${100000+pid})')">💬 Chat</button>${(liveRoom||rm)?`<button class="profActTeal" onclick="closeModal();enterRoom(${(liveRoom||rm).id})">🎙️ Enter Room</button>`:''}</div>`;
  const cpTop=cpPair?`<div class="profCpTop"><div class="profCpTopDp" onclick="openUserProfile(${pid})">${avatarHtml(u.name,avatarOf(pid,u),72)}${profileFrameHtml(pid,'prof')}</div><div class="profCpTopHeart">${cpHeartHtml(cpLevelOf(cpPair))}</div><div class="profCpTopDp" onclick="openUserProfile(${cpPair.id})">${avatarHtml(cpPair.name,avatarOf(cpPair.id,profiles[cpPair.id]),72)}</div></div>`
   :`<div class="profCpTop single"><div class="profCpTopDp" onclick="openUserProfile(${pid})" title="Profile">${avatarHtml(u.name,avatarOf(pid,u),84)}<span class="liveEmojiSlot" data-live-emoji="${pid}">${liveEmojiHtml(pid)}</span>${profileFrameHtml(pid,'prof')}</div></div>`;
  const famRibbon=family?`<div class="profFamRibbon" onclick="openFamily()"><span class="profFamLv">Lv.${famObj?famLevel(famObj):1}</span><span class="profFamRibbonName">${esc(family)}</span></div>`:'';
@@ -4703,7 +4703,7 @@ if(room&&(seats||[]).some(x=>String(x.profile_id)===String(pid)))liveRoom=room;
 try{if(db){const r=await db.from('rooms').select('id,owner_id,name,announcement,cover').eq('owner_id',pid).limit(1).maybeSingle();rm=r.data||null;
 const sr=await db.from('seats').select('room_id,updated_at').eq('profile_id',pid).order('updated_at',{ascending:false}).limit(1);
 const seat=(sr.data||[])[0];
-if(seat&&Date.now()-Date.parse(seat.updated_at||0)<=30000){
+if(seat&&Date.now()-Date.parse(seat.updated_at||0)<=600000){
 if(rm&&String(rm.id)===String(seat.room_id))liveRoom=rm;
 else{const rr=await db.from('rooms').select('id,owner_id,name,announcement,cover').eq('id',seat.room_id).maybeSingle();liveRoom=rr.data||liveRoom}}
 else if(!liveRoom||String(liveRoom.id)!==String(seat&&seat.room_id))liveRoom=(room&&(seats||[]).some(x=>String(x.profile_id)===String(pid)))?room:null;
@@ -5048,7 +5048,7 @@ const dur=Math.max(7,Math.min(15,Math.round(len*0.45)));
 return '<span class="nameScroll" style="--ndur:'+dur+'s" title="'+n+'"><i>'+inner+'<span class="nameScrollGap">✦</span>'+inner+'<span class="nameScrollGap">✦</span></i></span>'}
 function syncMySvip(render){if(!me)return false;const g=extra.svipGrants||{};if(!Object.prototype.hasOwnProperty.call(g,me.id))return false;const lv=Math.max(0,Math.min(9,Number(g[me.id])||0));const changed=Number(extra.svip||0)!==lv;extra.svip=lv;if(changed){saveExtra();if(render!==false){renderMe();if(room)renderSeats()}}return changed}
 function renderMe(){if(!me)return;syncMySvip(false);
-ensurePeopleExtra();const vis=extra.visitorList.length;updatePeopleBadges();
+ensurePeopleExtra();extra.visitorList=extra.visitorList.filter(v=>String(v.id)!==String(me.id));const vis=extra.visitorList.length;updatePeopleBadges();
 document.getElementById('meInfo').innerHTML=`<div class="mehead" onclick="openProfileDetail()"><div class="megem">${avatarHtml(me.name,extra.avatar)}<span class="liveEmojiSlot" data-live-emoji="${me.id}">${liveEmojiHtml(me.id)}</span></div><div style="flex:1;min-width:0"><div class="mename">${svipName(me.name,me.id)} ${svipBadge(me.id)}</div><div class="meid" onclick="copyUserId726(event,${Number(me.id)})" title="Copy ID" style="cursor:pointer">Id: <span class="idcopy">${100000+Number(me.id)}</span> <span class="copyic" title="Copy ID" onclick="copyUserId726(event,${Number(me.id)})">⧉</span></div></div><span class="mearrow" onclick="event.stopPropagation();openSettings()" title="Settings" style="font-size:18px;margin-right:2px">⚙</span><span class="mearrow">›</span></div>
 <div class="stats"><div onclick="openPeople('followers')"><b>${followCounts(me.id).followers}</b>${peopleBadge(newFollowerCount())}<span class="lbl">Followers</span></div><div onclick="openPeople('following')"><b>${followCounts(me.id).following}</b><span class="lbl">Following</span></div><div onclick="openPeople('visitors')"><b>${vis}</b>${peopleBadge(newVisitorCount())}<span class="lbl">Visitors</span></div></div>`;
 const ic={
@@ -10949,7 +10949,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-voice-music-friend727-727';
+const SH_BUILD='2026-12-22-selfvisit-room728-728';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
