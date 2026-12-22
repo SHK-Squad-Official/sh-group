@@ -10971,7 +10971,7 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">🎁 G
 <div class="profGiftMedalGrid">${medals.slice(0,12).map(m=>`<div class="profGiftMedal" title="${esc(m.gift)}"><div class="ic">${m.icon}</div><b>${esc(m.gift)}</b><small>x${m.qty} · 🪙 ${fmt(m.total)}</small></div>`).join('')}</div>
 <div style="margin-top:8px">${rows.sort((a,b)=>b.at-a.at).slice(0,8).map(r=>`<div class="profGiftRow"><span>${r.icon}</span><span class="grow"><b>${esc(r.gift)}</b> x${r.qty}${r.from?' · from '+esc(r.from):''}</span><b>🪙 ${fmt(r.total)}</b></div>`).join('')}</div></div>`}
 
-const SH_BUILD='2026-12-22-svip-colour-animation739-739';
+const SH_BUILD='2026-12-22-svip-frame-big740-740';
 
 try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
 if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
@@ -17220,4 +17220,89 @@ body::before{opacity:.35!important;animation-duration:26s!important}
 body::after{opacity:.30!important}
 html.sh-lite body::before,html.sh-ulite body::before{opacity:.22!important}
 </style>
+
+<style id="sh740css">
+/* Board740 VIP frame boro sundor code moto (original sajano, asset copy na): wings/crown/gems/ribbon seat+profile+store-e pura, kata na. Animation flap/glow/spark code ronge, lite-e aste. */
+#roomView .seats,#seats{overflow:visible!important;padding-top:16px!important}
+#roomView .seat.framed{overflow:visible!important;z-index:4}
+#roomView .seat.framed .avatarwrap{width:58px!important;height:58px!important;overflow:visible!important;margin-top:10px!important}
+#roomView .seat.host.framed .avatarwrap{width:74px!important;height:74px!important;margin-top:12px!important}
+#roomView .seat.framed{height:94px!important;min-height:94px!important;max-height:94px!important}
+#roomView .seat.host.framed{height:110px!important;min-height:110px!important;max-height:110px!important}
+.seat.framed .sfWing,.pfWrap .sfWing{top:-4%!important;width:92%!important;height:108%!important;z-index:1!important;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5)) drop-shadow(0 0 10px var(--sfglow))!important}
+.seat.framed .sfWing.l,.pfWrap .sfWing.l{left:-76%!important;transform-origin:98% 84%!important}
+.seat.framed .sfWing.r,.pfWrap .sfWing.r{right:-76%!important;transform-origin:2% 84%!important}
+.seat.framed .sfRing,.pfWrap .sfRing{inset:-8px!important;border-width:5px!important;z-index:4!important}
+.seat.framed .sfRing::before{inset:2px!important;border-width:1.8px!important}
+.seat.framed .sfCrown,.pfWrap .sfCrown{width:42px!important;height:26px!important;top:-27px!important;z-index:8!important}
+.seat.host.framed .sfCrown{width:50px!important;height:31px!important;top:-31px!important}
+.seat.framed .sfGem,.pfWrap .sfGem{width:13px!important;height:13px!important;top:56%!important;border-width:2px!important;z-index:7!important}
+.seat.framed .sfGem.gl,.pfWrap .sfGem.gl{left:-11px!important}
+.seat.framed .sfGem.gr,.pfWrap .sfGem.gr{right:-11px!important}
+.seat.framed .sfSpark,.pfWrap .sfSpark{font-size:16px!important;z-index:7!important}
+.seat.framed .sfSpark.s1,.pfWrap .sfSpark.s1{right:-14px!important;top:8%!important}
+.seat.framed .sfSpark.s2,.pfWrap .sfSpark.s2{left:-14px!important;top:24%!important;font-size:13px!important}
+.seat.framed .sfRibbon,.pfWrap .sfRibbon{bottom:-17px!important;font-size:9px!important;padding:4px 11px!important;z-index:8!important;border-width:1.6px!important}
+.seat.framed small{margin-top:21px!important}
+.seat.host.framed small{margin-top:22px!important}
+/* profile + sheet */
+.profCpTopDp,.spDpWrap{overflow:visible!important}
+.pfWrap{overflow:visible!important;z-index:6!important}
+.pfWrap.prof .sfCrown{width:48px!important;height:30px!important;top:-30px!important}
+.pfWrap.prof .sfRibbon{font-size:10px!important;padding:4.5px 13px!important;bottom:-18px!important}
+.pfWrap.sheet .sfCrown{width:56px!important;height:35px!important;top:-34px!important}
+.pfWrap.sheet .sfRibbon{font-size:11px!important;padding:5px 15px!important;bottom:-19px!important}
+.pfWrap.sheet .sfGem{width:16px!important;height:16px!important}
+.pfWrap.sheet .sfGem.gl{left:-13px!important}.pfWrap.sheet .sfGem.gr{right:-13px!important}
+/* store preview eki boro frame */
+.storeCard.sh740card{overflow:visible!important}
+.storeCard.sh740card .storePreview{overflow:visible!important;height:158px!important;min-height:158px!important;display:grid!important;place-items:center!important}
+#modal .storePreview.sh740prev{overflow:visible!important;height:270px!important;display:grid!important;place-items:center!important}
+.sh740Wrap{position:relative;width:104px;height:104px;margin:auto;overflow:visible}
+.sh740Wrap.big{width:150px;height:150px}
+.sh740Wrap .sh740Dp{position:absolute;inset:14%;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(145deg,#315a6b,#122b3a);color:#fff;font-weight:1000;font-size:34px;border:2.5px solid rgba(255,255,255,.92);box-shadow:0 6px 16px rgba(0,0,0,.45);z-index:3}
+.sh740Wrap .sh740Dp img{width:100%;height:100%;object-fit:cover}
+.sh740Wrap .pfWrap{inset:14%!important}
+/* animation code moto: flap boro, glow, spark, crown bob */
+@keyframes sh740FlapL{0%,100%{transform:scaleX(-1) rotate(0deg) translateY(0)}50%{transform:scaleX(-1) rotate(-8deg) translateY(-3px)}}
+@keyframes sh740FlapR{0%,100%{transform:rotate(0deg) translateY(0)}50%{transform:rotate(8deg) translateY(-3px)}}
+.seat.framed .sfWing.l,.pfWrap .sfWing.l{animation:sh740FlapL 2.4s ease-in-out infinite!important}
+.seat.framed .sfWing.r,.pfWrap .sfWing.r{animation:sh740FlapR 2.4s ease-in-out infinite!important}
+.seat.framed .sfRing,.pfWrap .sfRing{animation:sfGlow 2s ease-in-out infinite alternate!important}
+.seat.framed .sfSpark,.pfWrap .sfSpark{animation:sfTwinkle 1.7s ease-in-out infinite!important}
+html.sh-lite .seat.framed .sfWing,html.sh-slow .seat.framed .sfWing,html.sh-ulite .seat.framed .sfWing,html.sh-lite .pfWrap .sfWing,html.sh-ulite .pfWrap .sfWing{animation-duration:4.8s!important}
+html.sh-lite .seat.framed .sfSpark,html.sh-ulite .seat.framed .sfSpark,html.sh-lite .pfWrap .sfSpark{animation-duration:3.4s!important}
+@media(max-width:360px){#roomView .seat.framed .avatarwrap{width:52px!important;height:52px!important}#roomView .seat.host.framed .avatarwrap{width:66px!important;height:66px!important}.seat.framed .sfWing,.pfWrap .sfWing{width:84%!important}.seat.framed .sfWing.l,.pfWrap .sfWing.l{left:-68%!important}.seat.framed .sfWing.r,.pfWrap .sfWing.r{right:-68%!important}}
+@media(prefers-reduced-motion:reduce){.seat.framed .sfWing,.pfWrap .sfWing{animation-duration:7s!important}}
+</style>
+<script id="sh740">/*Board740: VIP/SVIP frame boro sundor — store preview-eo seat/profile-er eki wings/crown/gems/ribbon frame code ronge, kata na. Voice hat na seat manual auto-reload na slow na.*/
+(function(){try{
+var PAL=[null,
+['#f0d0a8','#c98a54','#8a5a3b','#5a3825','#d9a066','rgba(201,138,84,.95)','#4a2c1a','#a06a42','#e8c39a'],
+['#ffffff','#a8b8d8','#7a90bc','#3a4460','#c8d4ec','rgba(168,184,216,.95)','#2c3550','#7a90bc','#e8eef8'],
+['#e8d8ff','#b48ae8','#8a5ad6','#4a2a8a','#dcc4ff','rgba(154,106,224,.95)','#3a1f70','#8a5ad6','#dcc4ff'],
+['#d8ffd8','#7ae89a','#2fbf5a','#0a5a2a','#b8f0c8','rgba(47,191,90,.95)','#074a22','#1f9a4a','#b8f0c8'],
+['#d8f4ff','#6ad0f0','#2a9ae0','#0a2a7a','#bdeaff','rgba(42,154,224,.95)','#082a66','#1f7ac8','#bdeaff'],
+['#fff8d8','#ffe97a','#f0c020','#8a5f00','#fff3c4','rgba(240,192,32,.98)','#7a5200','#e0aa00','#fff3c4'],
+['#fff0d8','#ffc46a','#f08a00','#8a3d00','#ffe0b0','rgba(240,138,0,.98)','#7a3400','#e87800','#ffe0b0'],
+['#ffe0d8','#ff9a7a','#e03040','#7a0a1a','#ffc4b0','rgba(224,48,64,.98)','#660818','#c81f33','#ffc4b0'],
+['#fff3c4','#ffd54f','#d99a00','#6a3d00','#ff8a00','rgba(255,170,0,1)','#5a3200','#c88600','#ffe97a']];
+function vars(lv){var t=PAL[lv];return '--sf1:'+t[0]+';--sf2:'+t[1]+';--sf3:'+t[2]+';--sf4:'+t[3]+';--sf5:'+t[4]+';--sfglow:'+t[5]+';--sfrib1:'+t[6]+';--sfrib2:'+t[7]+';--sfrib3:'+t[8]}
+function frameWrap740(lv,big){var dp='';try{dp=(typeof extra!=='undefined'&&extra.avatar)?'<img src="'+String(extra.avatar).replace(/"/g,'&quot;')+'" alt="">':esc(((typeof me!=='undefined'&&me&&me.name)||'?')[0].toUpperCase())}catch(e){dp='👤'}
+ return '<div class="sh740Wrap'+(big?' big':'')+'"><div class="sh740Dp">'+dp+'</div><span style="'+vars(lv)+'" class="pfWrap frame-svip sv'+lv+'">'+seatFrameHtml({label:'SVIP'+lv})+'</span></div>'}
+function decorateStore740(){try{if(typeof storeTab!=='undefined'&&storeTab!=='Frame')return;
+ document.querySelectorAll('#sheet .storeCard').forEach(function(card){
+  var b=card.querySelector('b');if(!b)return;var m=b.textContent.trim().match(/^SVIP([1-9]) Frame$/);if(!m)return;
+  var prev=card.querySelector('.storePreview');if(!prev||prev.querySelector('.sh740Wrap'))return;
+  card.classList.add('sh740card');prev.innerHTML=frameWrap740(Number(m[1]),false);
+ })}catch(e){}}
+var _740Open=openStore;
+openStore=async function(tab){var r=await _740Open(tab);decorateStore740();return r};
+var _740Prev=previewStoreItem;
+previewStoreItem=function(name){var r=_740Prev(name);try{var m=String(name||'').match(/^SVIP([1-9]) Frame$/);
+ if(m){var md=document.getElementById('modal');var prev=md&&md.querySelector('.storePreview');
+  if(prev){prev.classList.add('sh740prev');prev.innerHTML=frameWrap740(Number(m[1]),true)}}}catch(e){}
+ return r};
+}catch(e){}})();
+</script>
 </body></html>
