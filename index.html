@@ -11045,15 +11045,18 @@ return `<div class="profSec"><div class="profCpHead"><h4 style="margin:0">Gift</
 
 const SH_BUILD='2026-12-22-profilemodify755-755';
 
-try{const _clLast=+localStorage.getItem('shg_cleanup_at')||0;
-if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at',String(Date.now()));
+try{const _clLast=+localStorage.getItem('shg_cleanup_at2')||0;
+if(Date.now()-_clLast>86400000){localStorage.setItem('shg_cleanup_at2',String(Date.now()));
 setTimeout(async()=>{try{if(typeof db==='undefined'||!db||typeof me==='undefined'||!me)return;
 const dayAgo=new Date(Date.now()-86400000).toISOString();
 const weekAgo=new Date(Date.now()-8*86400000).toISOString();
 await db.from('voice_signals').delete().lt('created_at',dayAgo);
 await db.from('seats').delete().lt('updated_at',dayAgo);
+/*Board794: bet system row 1 diner purono holei porishkar (quota), baki transient 8 din. Profile/coin/room/chat-e hat nai.*/
+await db.from('messages').delete().lt('created_at',dayAgo)
+ .in('name',['__SH_GREEDY_BET__','__SH_CRAZY_BET__','__SH_CRASH_BET__']);
 await db.from('messages').delete().lt('created_at',weekAgo)
- .in('name',['__SH_EMOJI__','__SH_ENTER__','__SH_GREEDY_BET__','__SH_CRAZY_BET__','__SH_CRASH_BET__','__SH_VISIT__','__SH_PRESENCE750__']);
+ .in('name',['__SH_EMOJI__','__SH_ENTER__','__SH_VISIT__','__SH_PRESENCE750__']);
 }catch(e){}},60000)}}catch(e){}
 
 try{ /*Board399: auto-update/auto-reload puropuri bondho (ager moto). Kono build check, toast, resume-enter ba reload hobe na — room/Home/minimize kothao na. Notun build pete user nije app bondho kore khulbe. Purano update state muche deya holo jeno ager resume ar room-e tene na ney. Voice code-e hat nai.*/
