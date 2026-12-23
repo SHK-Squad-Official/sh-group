@@ -4618,7 +4618,7 @@ Object.values((typeof friendState!=='undefined'&&friendState.pairs)||{}).forEach
 let other=null;if(String(pr.a)===String(pid))other=pr.b;else if(String(pr.b)===String(pid))other=pr.a;else return;
 if(out.some(f=>String(f.id)===String(other)))return;
 const since=Number(pr.since)||0;const days=since?Math.max(0,Math.floor((Date.now()-since)/864e5)):0;
-const coins=friendGiftCoins(pid,other);const pts=days+coins/50000;let lv=1;[0,10,30,70,150,300,600,1200,2500].forEach((t,i)=>{if(pts>=t)lv=i+1});
+const coins=friendGiftCoins(pid,other);let lv=1;[0,16000000,48000000,112000000,240000000,496000000,1008000000,2032000000,4080000000].forEach((t,i)=>{if(coins>=t)lv=i+1});
 out.push({id:Number(other),name:(profiles[other]&&profiles[other].name)||extra.followNames[other]||pr.names&&pr.names[other]||('ID '+(100000+Number(other))),days,coins,lv,since,heart:true})});
 return out.sort((a,b)=>b.lv-a.lv||b.days-a.days)}
 const FRIEND_CARD_BG=['linear-gradient(165deg,#90a4ae,#546e7a)','linear-gradient(165deg,#4db6ac,#00897b)','linear-gradient(165deg,#81c784,#2e7d32)','linear-gradient(165deg,#64b5f6,#1565c0)','linear-gradient(165deg,#ba68c8,#7b1fa2)','linear-gradient(165deg,#9575cd,#512da8)','linear-gradient(165deg,#f48fb1,#c2185b)','linear-gradient(165deg,#ff4081,#ad1457)','linear-gradient(165deg,#ffb300,#e65100)'];
@@ -9941,9 +9941,9 @@ return `<section id="cpf-friend-priv" class="cpfCard cpfPrivCard"><span class="c
 function cpfFriendRules(){return `<section id="cpf-friend-rules" class="cpfCard cpfRulesCard"><span class="cpfRibbon">Rules</span>
 <h4>💗 How to become Friends?</h4>
 <p>1. Click the "Invite" button on Profile Page or from "Me - CP/Friend", select the friend you want to bind and send the invitation.</p>
-<p>2. You need to spend <b>🪙 100,000 coins</b> to send a friendship invitation. If they reject or you cancel, the coins are refunded.</p>
+<p>2. You need to spend <b>🪙 600,000 coins</b> to send a friendship invitation. If they reject or you cancel, the coins are refunded.</p>
 <p>3. When they Accept, you hold hands 🤝 side by side in Profile and in room seats. You can have up to <b>9 friends</b>.</p>
-<p>4. Friendship level rises to Lv.9 with days together and gifts. Cutting a friendship costs <b>🪙 50,000 coins</b>.</p>
+<p>4. Friendship Lv.1-9 rises by gift coins between friends: Lv.2 at 16M, then double each level (32M, 64M, 128M...). Cutting a friendship costs <b>🪙 50,000 coins</b>.</p>
 <h4>💞 How to make CP?</h4>
 <p>1. Open CP tab, tap <b>+ Invite</b>, search by ID or pick someone you follow, and send a CP request.</p>
 <p>2. One CP per person. When they Accept, pink-purple hearts 💗💜 beat between your seats. CP level rises with days together.</p></section>`}
@@ -10848,7 +10848,7 @@ if(t)t.textContent=ev[evi].title;if(s)s.textContent=ev[evi].sub||'';
 if(d)d.textContent=ev.map((_,i)=>i===evi?'●':'○').join('');const ri=document.getElementById('roomEventIcon');if(ri)ri.textContent=['🎁','🏆','🧧','🚀'][evi%4]},8000);
 
 function openCPInvite(){openCpFriendInvite('cp')}
-const FRIEND_FORM_COST=100000,FRIEND_CUT_COST=50000;
+const FRIEND_FORM_COST=600000,FRIEND_CUT_COST=50000;
 function friendKey(a,b){return [String(a),String(b)].sort((x,y)=>Number(x)-Number(y)).join(':')}
 function friendIncoming(){if(!me)return[];return Object.values(friendState.requests).filter(r=>String(r.toId)===String(me.id)&&r.status==='pending')}
 function friendOutgoing(){if(!me)return[];return Object.values(friendState.requests).filter(r=>String(r.fromId)===String(me.id)&&r.status==='pending')}
@@ -10932,7 +10932,7 @@ if(String(pid)===String(me.id))return '<span class="muted">You</span>';
 if(isFriendPair(me.id,pid)||friendsOf(me.id).some(f=>String(f.id)===String(pid)))return '<span class="muted">💞 Friends</span>';
 if(friendOutgoing().some(r=>String(r.toId)===String(pid)))return `<span class="cpRowBtns"><button class="alt" onclick="cancelFriend(${pid})">Cancel</button></span>`;
 if(friendIncoming().some(r=>String(r.fromId)===String(pid)))return `<span class="cpRowBtns"><button onclick="respondFriend(${pid},true)">Accept</button><button class="alt" onclick="respondFriend(${pid},false)">Reject</button></span>`;
-return `<span class="cpRowBtns"><button onclick="sendFriendRequest(${pid})">👥 Friendship 🪙100K</button></span>`}
+return `<span class="cpRowBtns"><button onclick="sendFriendRequest(${pid})">👥 Friendship 🪙600K</button></span>`}
 function friendSearchHtml(){if(!friendSearchRows)return '';
 if(!friendSearchRows.length)return '<p class="muted">No user found. Check the ID or name.</p>';
 return friendSearchRows.map(u=>cpUserRow(u,friendRowBtn(u))).join('')}
@@ -10954,7 +10954,7 @@ ${cpfReqRows(kind,incoming,outgoing)}
 <h3 class="cpfRecommend">Recommend</h3>
 ${recommend.length?recommend.map(u=>cpUserRow(u,rowBtn(u))).join(''):`<div class="cpfInvEmpty"><div class="cpfInvBox">📦</div><p>${emptyText}</p></div>`}
 <button class="cpfSearchIdBtn" onclick="${kind==='cp'?'searchCP()':'searchFriend()'}">Search ID</button>
-<p class="cpfInvNote">${kind==='cp'?'💞 They Accept from CP / Friend, then your pair shows in Profile, Home and room seats.':'👥 Sending costs 🪙 100K (refunded if rejected/cancelled). Cutting a friendship costs 🪙 50K.'}</p>
+<p class="cpfInvNote">${kind==='cp'?'💞 They Accept from CP / Friend, then your pair shows in Profile, Home and room seats.':'👥 Sending costs 🪙 600K (refunded if rejected/cancelled). Cutting a friendship costs 🪙 50K.'}</p>
 </div></div>`;
 openModal(html)}
 async function openFriendInvite(fromSync){return openCpFriendInvite('friend',fromSync===true)}
