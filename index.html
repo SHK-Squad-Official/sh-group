@@ -2,7 +2,9 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'unsafe-inline';style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https:;media-src 'self' data: blob: https:;connect-src 'self' https: wss:;font-src 'self' data:;object-src 'none';base-uri 'self';form-action 'self' https:">
-<script id="sh371poly">/*Board371 old Android WebView polyfills*/
+<script id="sh853native">/*Board853 Native Google/Facebook login return: app theke ele token shoho app-e fire jabe*/
+(function(){try{if(location.search.indexOf('nativeLogin=1')>-1&&location.hash.indexOf('access_token=')>-1){location.replace('shgroup://login'+location.hash)}}catch(e){}})();
+</script><script id="sh371poly">/*Board371 old Android WebView polyfills*/
 (function(){try{
 if(!Promise.allSettled)Promise.allSettled=function(ps){return Promise.all(ps.map(function(p){return Promise.resolve(p).then(function(v){return{status:'fulfilled',value:v}},function(e){return{status:'rejected',reason:e}})}))};
 if(!String.prototype.replaceAll)String.prototype.replaceAll=function(a,b){return this.split(a).join(b)};
@@ -11415,7 +11417,7 @@ function updateInstallBar(){
 const bar=document.getElementById('installBar');if(!bar)return;if(window.SHNative){bar.classList.remove('show');return}
 const sub=document.getElementById('installSub'),btn=document.getElementById('installBtn');
 const ua=navigator.userAgent||'',isIOS=/iPhone|iPad|iPod/.test(ua),isAndroid=/Android/.test(ua);
-if(sub)sub.textContent=isIOS?'Share → Add to Home Screen':(isAndroid?'Android app · 121 KB · Free':'Install on your phone · Free');
+if(sub)sub.textContent=isIOS?'Share → Add to Home Screen':(isAndroid?'Android Native app · 2.9 MB · Free':'Install on your phone · Free');
 if(btn)btn.textContent=isIOS?'📲 Install':'⬇️ Install';
 bar.classList.toggle('show',installBarEligible());
 }
@@ -11425,17 +11427,17 @@ const ua=navigator.userAgent||'',isIOS=/iPhone|iPad|iPod/.test(ua),isAndroid=/An
 if(isAndroid){
 toast('⬇️ App downloading — when it finishes, tap the file to Install. If asked, Allow "Install unknown apps".');
 try{
-const _parts=['SH-Group-Client.apk.b64.1','SH-Group-Client.apk.b64.2','SH-Group-Client.apk.b64.3','SH-Group-Client.apk.b64.4'];let t='';for(const _p of _parts){const r=await fetch(new URL(_p,location.href).href,{cache:'no-store'});if(!r.ok)throw new Error('apk');t+=(await r.text()).replace(/\s+/g,'');}
+const _parts=['SH-Group-Native.apk.b64','SH-Group-Native.apk.b64.1','SH-Group-Native.apk.b64.2','SH-Group-Native.apk.b64.3','SH-Group-Native.apk.b64.4','SH-Group-Native.apk.b64.5','SH-Group-Native.apk.b64.6','SH-Group-Native.apk.b64.7'];let t='';for(const _p of _parts){const r=await fetch(new URL(_p,location.href).href,{cache:'no-store'});if(!r.ok)throw new Error('apk');t+=(await r.text()).replace(/\s+/g,'');}
 const bin=atob(t);const bytes=new Uint8Array(bin.length);
 for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
 const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
-const a=document.createElement('a');a.href=url;a.download='SH-Group-Client.apk';
+const a=document.createElement('a');a.href=url;a.download='SH-Group-Native.apk';
 document.body.appendChild(a);a.click();a.remove();
 setTimeout(()=>URL.revokeObjectURL(url),60000);
 }catch(e){
 const a=document.createElement('a');
-a.href=new URL('SH-Group-Client.apk',location.href).href;
-a.download='SH-Group-Client.apk';
+a.href=new URL('SH-Group-Native.apk.b64',location.href).href;
+a.download='SH-Group-Native.apk';
 document.body.appendChild(a);a.click();a.remove();
 }
 return;
