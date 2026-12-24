@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache">
+<title>Download SH-Group Android App</title>
+<meta name="description" content="Download the latest SH-Group Voice Chat Rooms Android app. Free.">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#fff;background:radial-gradient(120% 90% at 50% 0,#0e5f6e 0,#083344 45%,#04121f 100%);display:flex;align-items:center;justify-content:center;padding:20px}
+.card{width:min(420px,100%);text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,215,130,.55);border-radius:26px;padding:30px 22px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.logo{width:96px;height:96px;border-radius:24px;box-shadow:0 0 0 2px rgba(255,215,130,.7),0 10px 30px rgba(0,0,0,.5)}
+h1{margin:16px 0 4px;font-size:30px} .sub{margin:0 0 6px;color:#bfefff;font-weight:700}
+.ver{color:#ffe9a8;font-weight:800;min-height:22px}
+button{width:100%;border:0;border-radius:999px;padding:17px 18px;margin-top:16px;font-size:20px;font-weight:900;color:#231600;background:linear-gradient(180deg,#ffd95e,#ff9d1c);box-shadow:0 10px 26px rgba(255,157,28,.4);cursor:pointer}
+button:disabled{opacity:.65}
+.bar{height:12px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin-top:18px;display:none}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#19e3c2,#ffd95e);transition:width .3s}
+.msg{margin-top:14px;min-height:44px;line-height:1.45;color:#e8fbff;font-weight:650}
+.steps{text-align:left;color:#d8f6ff;line-height:1.6;margin:14px 4px 0;padding-left:22px}
+a{color:#8ff5e2}
+</style></head>
+<body><main class="card">
+<img class="logo" src="icon-192.png" alt="SH-Group">
+<h1>SH-Group</h1>
+<p class="sub">Voice Chat Rooms — Android App</p>
+<div class="ver" id="ver">Latest app · Free</div>
+<button id="btn" onclick="dl()">⬇️ Download App</button>
+<div class="bar" id="bar"><i id="fill"></i></div>
+<div class="msg" id="msg">Tap Download App. The latest app will download on your phone.</div>
+<ol class="steps"><li>Download finish hole file-e tap koro.</li><li><b>Install</b> dao.</li><li>“Install unknown apps” chaile <b>Allow</b> dao.</li></ol>
+<p><a href="./">Open SH-Group website</a></p>
+</main>
+<script>
+var BASES=['','https://shk-squad-official.github.io/sh-group/','https://raw.githubusercontent.com/SHK-Squad-Official/sh-group/main/','https://cdn.jsdelivr.net/gh/SHK-Squad-Official/sh-group@main/'];
+var ver=null,busy=false;
+function msg(t){document.getElementById('msg').textContent=t}
+function prog(p){var b=document.getElementById('bar');b.style.display='block';document.getElementById('fill').style.width=p+'%'}
+function fetchTO(u,ms){var c=new AbortController();var t=setTimeout(function(){c.abort()},ms);return fetch(u,{cache:'no-store',signal:c.signal}).finally(function(){clearTimeout(t)})}
+async function loadVer(){
+ var rs=await Promise.allSettled(BASES.map(function(b){return fetchTO(b+'native-version.json?t='+Date.now(),15000).then(function(r){if(!r.ok)throw 0;return r.json()})}));
+ var best=null;rs.forEach(function(r){if(r.status==='fulfilled'&&r.value&&(!best||r.value.versionCode>best.versionCode))best=r.value});
+ if(!best)throw new Error('version');ver=best;
+ document.getElementById('ver').textContent='Latest Native v'+best.versionName+' · code '+best.versionCode+' · '+(best.size/1048576).toFixed(1)+' MB · Free';
+ return best;
+}
+async function chunk(v,i){
+ var name='SH-Group-Native.apk.b64'+(i?'.'+i:''),last=null;
+ for(var bi=0;bi<BASES.length;bi++){for(var a=0;a<2;a++){
+  try{
+   var r=await fetchTO(BASES[bi]+name+'?v='+v.versionCode+'&t='+Date.now(),45000);
+   if(!r.ok)throw new Error('http '+r.status);
+   var t=(await r.text()).replace(/\s+/g,''),bin=atob(t),bytes=new Uint8Array(bin.length);
+   for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);
+   if(v.sizes&&v.sizes[i]&&bytes.length!==v.sizes[i])throw new Error('size');
+   if(v.chunkSha256&&v.chunkSha256[i]&&window.crypto&&crypto.subtle){
+    var h=await crypto.subtle.digest('SHA-256',bytes);
+    var hex=[].map.call(new Uint8Array(h),function(x){return x.toString(16).padStart(2,'0')}).join('');
+    if(hex!==v.chunkSha256[i])throw new Error('hash');
+   }
+   return bytes;
+  }catch(e){last=e;await new Promise(function(r){setTimeout(r,600*(a+1))})}
+ }}
+ throw last||new Error('chunk');
+}
+async function dl(){
+ if(busy)return;
+ if(/iPhone|iPad|iPod/.test(navigator.userAgent)){msg('iPhone: website khule Share → Add to Home Screen dao.');return}
+ busy=true;var btn=document.getElementById('btn');btn.disabled=true;btn.textContent='Downloading…';prog(2);
+ try{
+  var v=ver||await loadVer(),n=v.chunks||8,parts=[],total=0;
+  for(var i=0;i<n;i++){parts.push(await chunk(v,i));total+=parts[i].length;var p=Math.round((i+1)*100/n);prog(p);msg('Downloading latest app v'+v.versionName+' — '+p+'%');}
+  if(v.size&&total!==v.size)throw new Error('size');
+  var url=URL.createObjectURL(new Blob(parts,{type:'application/vnd.android.package-archive'}));
+  var a=document.createElement('a');a.href=url;a.download='SH-Group-Native.apk';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url)},120000);
+  msg('✅ Download hoyeche — file-e tap kore Install dao. “Install unknown apps” chaile Allow dao.');
+  btn.textContent='⬇️ Download Again';
+ }catch(e){msg('⚠️ Download fail — internet check kore abar Download App tap koro.');btn.textContent='⬇️ Try Again';}
+ btn.disabled=false;busy=false;
+}
+loadVer().catch(function(){});
+</script></body></html>
