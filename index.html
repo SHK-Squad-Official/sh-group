@@ -10788,17 +10788,19 @@ if(relayCapture.agc==null)relayCapture.agc=1;
 if(peakRaw>0.004){const _tgt=Math.max(1,Math.min(6,0.88/peakRaw));
 relayCapture.agc+=(_tgt-relayCapture.agc)*(_tgt<relayCapture.agc?0.55:0.16)}
 const _agc=relayCapture.agc;
-const bytes=new Uint8Array(1600);let peak=0;
+const _vals=new Float32Array(1600);let peak=0;
 for(let i=0;i<1600;i++){let v=chunk[i]*_agc;const av=Math.abs(v);
 if(av>.92)v=Math.sign(v)*(.92+.08*Math.tanh((av-.92)/.08));
-if(Math.abs(v)>peak)peak=Math.abs(v);bytes[i]=muLawEncode(Math.round(v*32767))}
+if(Math.abs(v)>peak)peak=Math.abs(v);_vals[i]=v}
+const bytes=new Uint8Array(800);
+for(let i=0;i<800;i++)bytes[i]=muLawEncode(Math.round((_vals[2*i]+_vals[2*i+1])/2*32767))
 const _nowMs=Date.now();if(peakRaw>=0.0012)relayCapture.lastLoud=_nowMs;
 if(peakRaw<0.0012&&_nowMs-(relayCapture.lastLoud||0)>500)continue;
 let bin='';for(let i=0;i<bytes.length;i+=512)
 bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+512));
 relaySeq++;
 relayChannel.send({type:'broadcast',event:'a',
-payload:{f:Number(me.id),s:relaySeq,l:Math.round(peak*100),d:btoa(bin)}}).catch(()=>{})}
+payload:{f:Number(me.id),s:relaySeq,r:8,l:Math.round(peak*100),d:btoa(bin)}}).catch(()=>{})}
 }catch(_){}};
 src.connect(node);const sink=ctx.createGain();sink.gain.value=0;
 node.connect(sink);sink.connect(ctx.destination);
@@ -10819,10 +10821,15 @@ voiceStatus[p.f]='awaz connected ✅';
 if(!speakerOn)return;
 const ctx=ensureAudioCtx();if(!ctx)return;
 if(ctx.state==='suspended'){ctx.resume().catch(()=>{});playAllRemote();return}
-const bin=atob(p.d),n=bin.length;
+const bin=atob(p.d);let _bin=bin;
+if(p.r===8||bin.length<=800){const _d=[];for(let i=0;i<bin.length;i++)_d.push(muLawDecode(bin.charCodeAt(i)));
+let _o='';for(let i=0;i<_d.length*2;i++){const _pos=i/2,_j=Math.floor(_pos);
+const _a=_d[_j]||0,_b=_d[_j+1]!=null?_d[_j+1]:_a;
+_o+=String.fromCharCode(muLawEncode(Math.round((_a+(_b-_a)*(_pos-_j))*32767)))}_bin=_o}
+const n=_bin.length;
 const st=relayPlay[p.f]||(relayPlay[p.f]={next:0,seq:0});
 let _pk=0;const _raw=new Float32Array(n);
-for(let i=0;i<n;i++){_raw[i]=muLawDecode(bin.charCodeAt(i));const av=Math.abs(_raw[i]);if(av>_pk)_pk=av}
+for(let i=0;i<n;i++){_raw[i]=muLawDecode(_bin.charCodeAt(i));const av=Math.abs(_raw[i]);if(av>_pk)_pk=av}
 if(st.gain==null)st.gain=1.7;
 if(_pk>0.008){const _tgt=Math.max(1.3,Math.min(4.2,0.95/_pk));
 st.gain+=(_tgt-st.gain)*(_tgt<st.gain?0.55:0.18)}
@@ -10831,7 +10838,7 @@ for(let i=0;i<n;i++){let v=_raw[i]*st.gain;const av=Math.abs(v);
 if(av>.92)v=Math.sign(v)*(.92+.08*Math.tanh((av-.92)/.08));ch[i]=v}
 if(p.s&&st.seq&&p.s<=st.seq&&p.s>st.seq-50)return;
 const dur=n/16000,now=ctx.currentTime;
-if(!st.next||(p.s&&st.seq&&p.s<st.seq-50))st.next=now+0.16;
+if(!st.next||(p.s&&st.seq&&p.s<st.seq-50))st.next=now+0.22;
 else if(st.next<now+0.02)st.next=now+0.07;
 else if(st.next>now+0.75)st.next=now+0.18;
 st.seq=p.s||st.seq;
