@@ -11413,11 +11413,42 @@ if(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)re
 if(navigator.standalone)return false;
 return true;
 }
+
+const SH_DL_BASES=['','https://shk-squad-official.github.io/sh-group/','https://raw.githubusercontent.com/SHK-Squad-Official/sh-group/main/','https://cdn.jsdelivr.net/gh/SHK-Squad-Official/sh-group@main/'];
+async function shFetchTO(url,ms){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms||30000);try{return await fetch(url,{cache:'no-store',signal:c.signal})}finally{clearTimeout(t)}}
+async function shLoadNativeVer(){
+const rs=await Promise.allSettled(SH_DL_BASES.map(b=>shFetchTO(b+'native-version.json?t='+Date.now(),15000).then(r=>{if(!r.ok)throw 0;return r.json()})));
+let best=null;for(const r of rs){if(r.status==='fulfilled'&&r.value&&(!best||r.value.versionCode>best.versionCode))best=r.value}
+if(!best)throw new Error('version');window.__shNativeVer=best;return best;
+}
+async function shChunkBytes(v,i){
+const name='SH-Group-Native.apk.b64'+(i?'.'+i:'');
+let lastErr=null;
+for(const b of SH_DL_BASES){
+for(let a=0;a<2;a++){
+try{
+const r=await shFetchTO(b+name+'?v='+v.versionCode+'&t='+Date.now(),45000);
+if(!r.ok)throw new Error('http '+r.status);
+const t=(await r.text()).replace(/\s+/g,'');
+const bin=atob(t);const bytes=new Uint8Array(bin.length);
+for(let j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);
+if(v.sizes&&v.sizes[i]&&bytes.length!==v.sizes[i])throw new Error('chunk size');
+if(v.chunkSha256&&v.chunkSha256[i]&&window.crypto&&crypto.subtle){
+const h=await crypto.subtle.digest('SHA-256',bytes);
+const hex=[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('');
+if(hex!==v.chunkSha256[i])throw new Error('chunk hash');
+}
+return bytes;
+}catch(e){lastErr=e;await new Promise(r=>setTimeout(r,600*(a+1)))}
+}
+}
+throw lastErr||new Error('chunk '+i);
+}
 function updateInstallBar(){
 const bar=document.getElementById('installBar');if(!bar)return;if(window.SHNative){bar.classList.remove('show');return}
 const sub=document.getElementById('installSub'),btn=document.getElementById('installBtn');
 const ua=navigator.userAgent||'',isIOS=/iPhone|iPad|iPod/.test(ua),isAndroid=/Android/.test(ua);
-if(sub)sub.textContent=isIOS?'iPhone: Share → Add to Home Screen':(window.__shNativeVer?('Latest Native v'+window.__shNativeVer.versionName+' · code '+window.__shNativeVer.versionCode+' · '+(window.__shNativeVer.size/1048576).toFixed(1)+' MB · Free'):'Latest Android Native app · Free'); if(!window.__shNativeVer&&!window.__shNativeVerLoading){window.__shNativeVerLoading=1;fetch('https://raw.githubusercontent.com/SHK-Squad-Official/sh-group/main/native-version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{window.__shNativeVer=v;updateInstallBar()}).catch(()=>{})}
+if(sub)sub.textContent=isIOS?'iPhone: Share → Add to Home Screen':(window.__shNativeVer?('Latest Native v'+window.__shNativeVer.versionName+' · code '+window.__shNativeVer.versionCode+' · '+(window.__shNativeVer.size/1048576).toFixed(1)+' MB · Free'):'Latest Android Native app · Free'); if(!window.__shNativeVer&&!window.__shNativeVerLoading){window.__shNativeVerLoading=1;shLoadNativeVer().then(()=>updateInstallBar()).catch(()=>{window.__shNativeVerLoading=0})}
 if(btn)btn.textContent=isIOS?'📲 Install':'⬇️ Download App';
 bar.classList.toggle('show',installBarEligible());
 }
@@ -11425,23 +11456,27 @@ function dismissInstallBar(){const ua=navigator.userAgent||'';if(/Android/.test(
 async function installApp(){
 const ua=navigator.userAgent||'',isIOS=/iPhone|iPad|iPod/.test(ua);
 if(isIOS){toast('📲 On iPhone: tap Share (⬆️) below → "Add to Home Screen" → Add. SH-Group will be on your phone.');return}
+if(window.__shDownloading){toast('⬇️ Download already running — please wait…');return}
+window.__shDownloading=1;
 try{
 toast('⬇️ Latest SH-Group Android app downloading…');
 let v=window.__shNativeVer;
-if(!v){const vr=await fetch('https://raw.githubusercontent.com/SHK-Squad-Official/sh-group/main/native-version.json?t='+Date.now(),{cache:'no-store'});if(!vr.ok)throw new Error('version');v=await vr.json();window.__shNativeVer=v;updateInstallBar()}
-const n=v.chunks||8;let t='';
-for(let i=0;i<n;i++){const name='SH-Group-Native.apk.b64'+(i?'.'+i:'');const r=await fetch('https://raw.githubusercontent.com/SHK-Squad-Official/sh-group/main/'+name+'?v='+v.versionCode+'&t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('apk '+i);t+=(await r.text()).replace(/\s+/g,'');toast('⬇️ Downloading latest app v'+v.versionName+' — '+Math.round((i+1)*100/n)+'%')}
-const bin=atob(t);const bytes=new Uint8Array(bin.length);
-for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-if(v.size&&bytes.length!==v.size)throw new Error('size');
-const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
+try{v=await shLoadNativeVer();updateInstallBar()}catch(e){if(!v)throw e}
+const n=v.chunks||8;const parts=[];let total=0;
+for(let i=0;i<n;i++){
+parts.push(await shChunkBytes(v,i));total+=parts[i].length;
+toast('⬇️ Downloading latest app v'+v.versionName+' — '+Math.round((i+1)*100/n)+'%');
+}
+if(v.size&&total!==v.size)throw new Error('size');
+const url=URL.createObjectURL(new Blob(parts,{type:'application/vnd.android.package-archive'}));
 const a=document.createElement('a');a.href=url;a.download='SH-Group-Native.apk';
 document.body.appendChild(a);a.click();a.remove();
-setTimeout(()=>URL.revokeObjectURL(url),60000);
+setTimeout(()=>URL.revokeObjectURL(url),120000);
 toast('✅ Latest app v'+v.versionName+' downloaded — tap the file to Install. If asked, Allow "Install unknown apps".');
 }catch(e){toast('⚠️ Download failed — check internet and tap Download App again.')}
+window.__shDownloading=0;
 }
-if(!window.SHNative&&'serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=879').catch(()=>{})}
+if(!window.SHNative&&'serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=881').catch(()=>{})}
 updateInstallBar();window.addEventListener('pageshow',updateInstallBar);document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateInstallBar()});setInterval(()=>{if(!document.hidden)updateInstallBar()},20000);
 </script>
 <script>
