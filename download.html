@@ -5,6 +5,9 @@
 <title>Download SH-Group Android App</title>
 <meta name="description" content="Download the latest SH-Group Voice Chat Rooms Android app. Free.">
 <link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preconnect" href="https://shk-squad-official.github.io" crossorigin>
+<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100dvh;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#fff;background:radial-gradient(120% 90% at 50% 0,#0e5f6e 0,#083344 45%,#04121f 100%);display:flex;align-items:center;justify-content:center;padding:20px}
 .card{width:min(420px,100%);text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,215,130,.55);border-radius:26px;padding:30px 22px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
@@ -37,7 +40,7 @@ function msg(t){document.getElementById('msg').textContent=t}
 function prog(p){var b=document.getElementById('bar');b.style.display='block';document.getElementById('fill').style.width=p+'%'}
 function fetchTO(u,ms){var c=new AbortController();var t=setTimeout(function(){c.abort()},ms);return fetch(u,{cache:'no-store',signal:c.signal}).finally(function(){clearTimeout(t)})}
 async function loadVer(){
- var rs=await Promise.allSettled(BASES.map(function(b){return fetchTO(b+'native-version.json?t='+Date.now(),15000).then(function(r){if(!r.ok)throw 0;return r.json()})}));
+ var rs=await Promise.allSettled(BASES.map(function(b){return fetchTO(b+'native-version.json?t='+Date.now(),6000).then(function(r){if(!r.ok)throw 0;return r.json()})}));
  var best=null;rs.forEach(function(r){if(r.status==='fulfilled'&&r.value&&(!best||r.value.versionCode>best.versionCode))best=r.value});
  if(!best)throw new Error('version');ver=best;
  document.getElementById('ver').textContent='Latest Native v'+best.versionName+' · code '+best.versionCode+' · '+(best.size/1048576).toFixed(1)+' MB · Free';
@@ -47,7 +50,7 @@ async function chunk(v,i){
  var name='SH-Group-Native.apk.b64'+(i?'.'+i:''),last=null;
  for(var bi=0;bi<BASES.length;bi++){for(var a=0;a<2;a++){
   try{
-   var r=await fetchTO(BASES[bi]+name+'?v='+v.versionCode+'&t='+Date.now(),45000);
+   var r=await fetchTO(BASES[bi]+name+'?v='+v.versionCode+'&t='+Date.now(),25000);
    if(!r.ok)throw new Error('http '+r.status);
    var t=(await r.text()).replace(/\s+/g,''),bin=atob(t),bytes=new Uint8Array(bin.length);
    for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);
@@ -67,8 +70,11 @@ async function dl(){
  if(/iPhone|iPad|iPod/.test(navigator.userAgent)){msg('iPhone: website khule Share → Add to Home Screen dao.');return}
  busy=true;var btn=document.getElementById('btn');btn.disabled=true;btn.textContent='Downloading…';prog(2);
  try{
-  var v=ver||await loadVer(),n=v.chunks||8,parts=[],total=0;
-  for(var i=0;i<n;i++){parts.push(await chunk(v,i));total+=parts[i].length;var p=Math.round((i+1)*100/n);prog(p);msg('Downloading latest app v'+v.versionName+' — '+p+'%');}
+  var v=ver||await loadVer(),n=v.chunks||8,parts=new Array(n),total=0,done=0;
+  // Board997 website fast: 8 chunk ekta ekta na, 4ta ekshathe parallel
+  var idx=0;
+  async function worker(){while(idx<n){var i=idx++;parts[i]=await chunk(v,i);total+=parts[i].length;done++;var p=Math.round(done*100/n);prog(p);msg('Downloading latest app v'+v.versionName+' — '+p+'%');}}
+  await Promise.all([worker(),worker(),worker(),worker()]);
   if(v.size&&total!==v.size)throw new Error('size');
   var url=URL.createObjectURL(new Blob(parts,{type:'application/vnd.android.package-archive'}));
   var a=document.createElement('a');a.href=url;a.download='SH-Group-Native.apk';document.body.appendChild(a);a.click();a.remove();
