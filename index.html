@@ -2,8 +2,12 @@
 <html lang="en"><head><meta charset="utf-8">
 <!--Board882 stuck loading fix: halka download page, boro index slow net-e sada atke thakle download link sathe sathe khulbe--><script>try{if(/[?&]download=1/.test(location.search))location.replace('download.html'+location.search.replace(/[?&]download=1/,'').replace(/^&/,'?'))}catch(e){}</script><style>html{background:#04121f}</style><meta http-equiv="Cache-Control" content="no-cache"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'unsafe-inline';style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https:;media-src 'self' data: blob: https:;connect-src 'self' https: wss:;font-src 'self' data:;object-src 'none';base-uri 'self';form-action 'self' https:">
-<script id="sh853native">/*Board853 Native Google/Facebook login return: app theke ele token shoho app-e fire jabe*/
-(function(){try{if(location.search.indexOf('nativeLogin=1')>-1&&location.hash.indexOf('access_token=')>-1){location.replace('shgroup://login'+location.hash)}}catch(e){}})();
+<script id="sh853native">/*Board934 Native login return: website UI boot hobe na, soja app-e fire jabe; invite link download page-e jabe*/
+(function(){try{var q=location.search||'';
+if(q.indexOf('nativeLogin=1')>-1){document.documentElement.innerHTML='<head><meta name="viewport" content="width=device-width,initial-scale=1"><title>SH-Group</title></head><body style="font-family:sans-serif;background:#04121f;color:#fff;text-align:center;padding:60px 20px"><h2>SH-Group</h2><p>Returning to the app...</p><p><a style="color:#8ff5e2;font-weight:bold" href="shgroup://login'+location.hash+'">Open SH-Group App</a></p><p><a style="color:#ffe9a8" href="download.html">Download App</a></p></body>';
+location.replace('shgroup://login'+location.hash);return;}
+if(/[?&]invite=/.test(q)){location.replace('download.html'+q);return;}
+}catch(e){}})();
 </script><script id="sh371poly">/*Board371 old Android WebView polyfills*/
 (function(){try{
 if(!Promise.allSettled)Promise.allSettled=function(ps){return Promise.all(ps.map(function(p){return Promise.resolve(p).then(function(v){return{status:'fulfilled',value:v}},function(e){return{status:'rejected',reason:e}})}))};
