@@ -8,7 +8,7 @@ if(q.indexOf('nativeLogin=1')>-1){document.documentElement.innerHTML='<head><met
 location.replace('shgroup://login'+location.hash);return;}
 if(/[?&]invite=/.test(q)){location.replace('download.html'+q);return;}
 }catch(e){}})();
-</script><script id="sh372poly">/*Board372 old Android WebView polyfills*/
+</script><script id="sh371poly">/*Board371 old Android WebView polyfills*/
 (function(){try{
 if(!Promise.allSettled)Promise.allSettled=function(ps){return Promise.all(ps.map(function(p){return Promise.resolve(p).then(function(v){return{status:'fulfilled',value:v}},function(e){return{status:'rejected',reason:e}})}))};
 if(!String.prototype.replaceAll)String.prototype.replaceAll=function(a,b){return this.split(a).join(b)};
@@ -4787,7 +4787,7 @@ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))throw new Error('Enter a valid emai
 if(!db)throw new Error('Database is not connected');
 const find=async()=>{
 for(const col of ['email','mobile']){
-const q=await withTimeout(db.from('profiles').select('id,name,mobile,email,coins,avatar,cover,gender,birthday,bio,profile_complete,svip,banned,created_at').eq(col,email).maybeSingle(),9000,'Finding profile');
+const q=await withTimeout(db.from('profiles').select('id,name,mobile,email,coins,avatar,cover,gender,birthday,bio,profile_complete,svip,banned,created_at').eq(col,email).order('id',{ascending:true}).limit(1).maybeSingle(),9000,'Finding profile');
 if(q&&q.data)return q.data;
 }
 return null};
@@ -10767,7 +10767,7 @@ let x=((mant<<3)+132)<<exp;x-=132;return (sign?-x:x)/32768}
 // Board896: 16kHz IMA-ADPCM (800 sample -> 400 byte), Native-er same.
 // Ager 8kHz mu-law-er soman data, kotha sposhto; q/i state prottek
 // chunk-e thake bole harano chunk-e porer ta nijei sync hoy.
-const ADPCM_STEP896=[7,8,9,10,11,12,13,14,16,17,19,21,23,25,28,31,34,37,41,45,50,55,60,66,73,80,88,97,107,118,130,143,157,173,190,209,230,253,279,307,337,372,408,449,494,544,598,658,724,796,876,963,1060,1166,1282,1411,1552,1707,1878,2066,2272,2499,2749,3024,3327,3660,4026,4428,4871,5358,5894,6484,7132,7845,8630,9493,10442,11487,12635,13899,15289,16818,18500,20350,22385,24623,27086,29794,32767];
+const ADPCM_STEP896=[7,8,9,10,11,12,13,14,16,17,19,21,23,25,28,31,34,37,41,45,50,55,60,66,73,80,88,97,107,118,130,143,157,173,190,209,230,253,279,307,337,371,408,449,494,544,598,658,724,796,876,963,1060,1166,1282,1411,1552,1707,1878,2066,2272,2499,2749,3024,3327,3660,4026,4428,4871,5358,5894,6484,7132,7845,8630,9493,10442,11487,12635,13899,15289,16818,18500,20350,22385,24623,27086,29794,32767];
 const ADPCM_IDX896=[-1,-1,-1,-1,2,4,6,8,-1,-1,-1,-1,2,4,6,8];
 function adpcmEncode896(vals,st){const out=new Uint8Array(400);
 for(let i=0;i<800;i++){const sample=Math.round(vals[i]*32767);
@@ -13929,20 +13929,20 @@ tuneOpusSdp=function(sdp){try{return String(sdp||'').replace(/a=fmtp:(\d+) ([^\r
 setInterval(function(){try{if(localStream)localStream.getAudioTracks().forEach(function(t){t.contentHint='speech'});Object.values(peers||{}).forEach(tuneSender)}catch(e){}},10000);
 }catch(e){}})();
 </script>
-<style id="sh372css">/*Board372 all-Android compat + instant touch*/
+<style id="sh371css">/*Board371 all-Android compat + instant touch*/
 *{-webkit-tap-highlight-color:transparent}
 button,a,input,select,textarea,[onclick],.roomCard,.seat{touch-action:manipulation}
 img{image-rendering:auto}
-html.sh372old *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-html.sh372old .waterFx,html.sh372old .sparkle,html.sh372old .sh356ripple{animation:none!important}
+html.sh371old *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.sh371old .waterFx,html.sh371old .sparkle,html.sh371old .sh356ripple{animation:none!important}
 </style>
-<script id="sh372">/*Board372: old/low phone-e lite + instant touch, voice-e hat na*/
+<script id="sh371">/*Board371: old/low phone-e lite + instant touch, voice-e hat na*/
 (function(){try{
 var ua=navigator.userAgent||'';
 var m=ua.match(/Chrome\/(\d+)/);var chrome=m?+m[1]:999;
 var dm=navigator.deviceMemory||0,hc=navigator.hardwareConcurrency||0;
 var oldWebView=chrome<90;
-if(oldWebView)document.documentElement.classList.add('sh372old');
+if(oldWebView)document.documentElement.classList.add('sh371old');
 if(window.SHNative||oldWebView||(dm&&dm<=3)||(hc&&hc<=4)){
  document.documentElement.classList.add('sh-lite','sh-ulite','sh363lite');
  if(document.body)document.body.classList.add('sh-lite','sh-ulite');
