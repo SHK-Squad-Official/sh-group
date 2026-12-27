@@ -163,7 +163,7 @@ window.supabase={createClient:function(baseUrl,anonKey){
     if(this.orderBy)qs.push('order='+encodeURIComponent(this.orderBy));
     if(this.limitN!=null)qs.push('limit='+this.limitN);
     if(this.offsetN!=null)qs.push('offset='+this.offsetN);
-    var url=baseUrl+'/rest/v1/'+encodeURIComponent(this.table)+(qs.length?'?'+qs.join('&'):'');
+    var url=(window.__SH_PC_BASE__||baseUrl)+'/rest/v1/'+encodeURIComponent(this.table)+(qs.length?'?'+qs.join('&'):'');
     var prefer=this.wantSelect||this.singleMode?'return=representation':'return=minimal';
     if(this.upsertFlag)prefer+=',resolution=merge-duplicates';
     var headers=authHeaders({'Prefer':prefer});
@@ -4079,6 +4079,14 @@ html.sh-lite .emTongue{animation:emTongueWiggle .7s ease-in-out infinite!importa
 
 const SUPABASE_URL = "https://xahqxdaodrrehkgdmyry.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_0_9roZJzT4hUAm0rOpo3_w_YAUtgk6B";
+/* Board1033: data (ID/coin/room/seat/chat/gift/game) Abbar nijer PC
+   server-e; login (Google/phone) ar voice realtime ager jaygay.
+   Tunnel link bodlale server-config.json theke app nije notun link
+   khuje nebe. */
+const SH_PC_BAKED="https://clicking-discover-sites-prevent.trycloudflare.com";
+window.__SH_PC_BASE__=SH_PC_BAKED;
+try{const _sv=localStorage.getItem('sh_pc_server');if(_sv&&_sv.startsWith('https://'))window.__SH_PC_BASE__=_sv.replace(/\/+$/,'')}catch(e){}
+try{fetch('server-config.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.server&&String(j.server).startsWith('https://')){window.__SH_PC_BASE__=String(j.server).replace(/\/+$/,'');try{localStorage.setItem('sh_pc_server',window.__SH_PC_BASE__)}catch(e){}}}).catch(()=>{})}catch(e){}
 
 const googleOAuthReturn=/access_token|refresh_token|provider_token|[?&]code=|error=|error_description=/.test(location.hash+location.search);
 try{const _invP=new URLSearchParams(location.search).get('invite')||new URLSearchParams(String(location.hash||'').replace(/^#/,'')).get('invite');
@@ -10302,7 +10310,7 @@ if(q.data&&q.data.config)cfgs.push(q.data.config)}catch(e){}
 let msgRows=[];try{const q=await db.from('messages').select('text').eq('name','__SH_ADMIN__').order('id',{ascending:false}).limit(3);
 if(!q.error&&q.data)msgRows=q.data;else throw new Error('adminmsg')}catch(e){msgRows=null}
 if(msgRows&&msgRows.length){msgRows.forEach(m=>{try{cfgs.push(JSON.parse(m.text))}catch(e){}})}
-else if(msgRows===null){try{const r=await fetch(SUPABASE_URL+'/rest/v1/messages?select=text&name=eq.__SH_ADMIN__&order=id.desc&limit=3',{headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY}});
+else if(msgRows===null){try{const r=await fetch((window.__SH_PC_BASE__||SUPABASE_URL)+'/rest/v1/messages?select=text&name=eq.__SH_ADMIN__&order=id.desc&limit=3',{headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY}});
 if(r.ok){const rows=await r.json();(rows||[]).forEach(m=>{try{cfgs.push(JSON.parse(m.text))}catch(e){}})}}catch(e){}}
 cfgs.sort((a,b)=>(Number(a.at||0)-Number(b.at||0))||(Number(a.v||0)-Number(b.v||0)));
 let changed=false;for(const cfg of cfgs){if(applyAdminConfig(cfg))changed=true}
