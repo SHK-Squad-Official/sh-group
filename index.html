@@ -4083,10 +4083,10 @@ const SUPABASE_ANON_KEY = "sb_publishable_0_9roZJzT4hUAm0rOpo3_w_YAUtgk6B";
    server-e; login (Google/phone) ar voice realtime ager jaygay.
    Tunnel link bodlale server-config.json theke app nije notun link
    khuje nebe. */
-const SH_PC_BAKED="https://novels-performing-compilation-does.trycloudflare.com";
+const SH_PC_BAKED=SUPABASE_URL; /* Board1056 PC bad, Supabase-e fera */
 window.__SH_PC_BASE__=SH_PC_BAKED;
-try{const _sv=localStorage.getItem('sh_pc_server');if(_sv&&_sv.startsWith('https://')&&_sv.indexOf('clicking-discover')<0&&_sv.indexOf('modern-define')<0)window.__SH_PC_BASE__=_sv.replace(/\/+$/,'')}catch(e){}
-try{fetch('server-config.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.server&&String(j.server).startsWith('https://')){window.__SH_PC_BASE__=String(j.server).replace(/\/+$/,'');try{localStorage.setItem('sh_pc_server',window.__SH_PC_BASE__)}catch(e){}}}).catch(()=>{})}catch(e){}
+try{localStorage.removeItem('sh_pc_server')}catch(e){}
+try{localStorage.removeItem('sh_pc_server')}catch(e){}
 
 const googleOAuthReturn=/access_token|refresh_token|provider_token|[?&]code=|error=|error_description=/.test(location.hash+location.search);
 try{const _invP=new URLSearchParams(location.search).get('invite')||new URLSearchParams(String(location.hash||'').replace(/^#/,'')).get('invite');
