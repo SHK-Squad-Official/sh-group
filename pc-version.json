@@ -1,0 +1,31 @@
+{
+  "versionCode": 1004,
+  "versionName": "pc-test-3.1",
+  "apk": "SH-Group-PC-Server.apk.b64",
+  "base": "https://raw.githubusercontent.com/SHK-Squad-Official/sh-group/main/SH-Group-PC-Server.apk.b64",
+  "raw": "https://raw.githubusercontent.com/SHK-Squad-Official/sh-group/main/SH-Group-PC-Server.apk.b64",
+  "alt": "https://shk-squad-official.github.io/sh-group/SH-Group-PC-Server.apk.b64",
+  "chunks": 8,
+  "sizes": [
+    575430,
+    575430,
+    575430,
+    575430,
+    575430,
+    575430,
+    575430,
+    575426
+  ],
+  "chunkSha256": [
+    "73b79323f8cb61cce0502e4198d9611f315299bda76179e6847af28ca8da47f6",
+    "69d8b2420894a37336c94bf0733798aef78cb659af963816d1894ba1b0123b0b",
+    "fff96c55dbe304591c32eb4de1416bd26242bacabe1bb5306b3f5e68265f2b21",
+    "53c484f337a727cf3eabf5b8b35c94e25aa66740e5079592d75d78fa34297ec8",
+    "38944f45773393c2b46d9d43d502d29634ccd5bec7b24502adeeef4102f56991",
+    "3d0caaafaf36c22446b8419d45f01fd1d8b539d7d6e2d8b65c714b9a28669c02",
+    "eddc844b306c9d3b7949e17ff7914feae68e201a837c2fcb0f98e62ef19e7e3a",
+    "ff378d8d96a9ccb886c2164e60c00bf7145fcadedba29a71130ad5383b36a243"
+  ],
+  "sha256": "6e8fccc06a7975b2239f4262649f97257c12495c84095fd10412a48ec1f6ce10",
+  "size": 4603436
+}
