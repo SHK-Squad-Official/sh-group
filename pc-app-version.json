@@ -1,10 +1,10 @@
 {
-  "versionCode": 1006,
-  "versionName": "pc-test-3.3",
-  "apk": "SH-Group-PC-Server.apk.b64",
-  "base": "https://raw.githubusercontent.com/SHK-Squad-Official/sh-group/main/SH-Group-PC-Server.apk.b64",
-  "raw": "https://raw.githubusercontent.com/SHK-Squad-Official/sh-group/main/SH-Group-PC-Server.apk.b64",
-  "alt": "https://shk-squad-official.github.io/sh-group/SH-Group-PC-Server.apk.b64",
+  "versionCode": 1008,
+  "versionName": "pc-test-3.5",
+  "apk": "SH-Group-PCServ.apk.b64",
+  "base": "https://raw.githubusercontent.com/SHK-Squad-Official/sh-group/main/SH-Group-PCServ.apk.b64",
+  "raw": "https://raw.githubusercontent.com/SHK-Squad-Official/sh-group/main/SH-Group-PCServ.apk.b64",
+  "alt": "https://shk-squad-official.github.io/sh-group/SH-Group-PCServ.apk.b64",
   "chunks": 8,
   "sizes": [
     575430,
@@ -17,15 +17,15 @@
     575426
   ],
   "chunkSha256": [
-    "d4fac93f1d063b7fcc6dadd588d9f61bf4583bcaa278ef66c1240eb75b6d06c3",
-    "a733dfc1bdc2470e6d95007284a0bb3f5c3f00a69fad7b3ec39c048d8e1c5e8f",
+    "8cd6db2756026f4ea789ce36229de310335ccc0332778449e20fdfc889ab32f9",
+    "184696b0b265221f0947d59d701edd64dd84a480bddf0f428f35b57983125097",
     "273892deb1868fdf4daf9618734b9b82ebdf5648a3cdc5e902ae91fa4cb0fdeb",
     "d9353426e1bbb68251343f5010139e50392f7caf401254af87dd4e06de620f4a",
     "27064765140a3dc6d85df7a2b44b308d52ca8cc8f07e485a2241d587615dff22",
     "65b1efd725a5279bef0118e766a7b2156e879ecba071288deb15fe0f7fcb4345",
     "732f6308f7bacf781225cdf1fa8265f020ef0b117835939bb46450fc1f5d12b5",
-    "532e394579bd0edc480ee473f7878d82526e4e5eb5f91b855302497afabb7625"
+    "32007e5d6d1579a61d831d52072b8bd43bb65357358f948eb1a0ba6d8ec1f285"
   ],
-  "sha256": "cd38a2e831c072ba263410eb4279750b3ca0b8a34a8129c7a1799bc2e6b66598",
+  "sha256": "01daa87ed1e080af0b1d26d6a30173d3ec506a5967cb76d81f68004ae40a52cf",
   "size": 4603436
 }
