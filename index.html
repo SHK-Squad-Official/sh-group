@@ -5077,9 +5077,12 @@ if(googleLoginBusy)return;googleLoginBusy=true;
 setLoginProvider('google');
 try{history.pushState({shBackGuard:1,shLoginGuard:1},'',location.href)}catch(e){}
 try{sessionStorage.setItem('sh_oauth_pending',String(Date.now()))}catch(e){}
-toast('Opening Google page… select your Gmail');
 try{
 if(!db||!db.auth||!db.auth.signInWithOAuth)throw new Error('Login service is loading');
+/* Board1069: Google provider notun server-e ekhono ON na, dead page-e
+   pathano hobe na. Name+Gmail box khulbe, eki Gmail eki account. */
+try{const sr=await fetch(SUPABASE_URL+'/auth/v1/settings',{headers:{apikey:SUPABASE_ANON_KEY}});if(sr.ok){const sj=await sr.json();if(sj&&sj.external&&sj.external.google===false){googleLoginBusy=false;try{sessionStorage.removeItem('sh_oauth_pending')}catch(_){}toggleFacebook(true);toast('Google login is being set up. Use Facebook name + Gmail for now — same Gmail brings back your same account.');return}}}catch(e){}
+toast('Opening Google page… select your Gmail');
 const queryParams={prompt:'select_account'};if(emailHint)queryParams.login_hint=emailHint;
 const result=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:queryParams}});
 if(result&&result.error)throw result.error;
