@@ -1,31 +1,31 @@
 {
-  "versionCode": 402,
-  "versionName": "8.92-rbk.402",
+  "versionCode": 403,
+  "versionName": "8.92-rbk.403",
   "apk": "SH-Group-Native.apk.b64",
   "base": "https://sh-group-9bn.pages.dev/SH-Group-Native.apk.b64",
   "raw": "https://raw.githubusercontent.com/SHK-Squad-Official/sh-group/main/SH-Group-Native.apk.b64",
   "alt": "https://shk-squad-official.github.io/sh-group/SH-Group-Native.apk.b64",
   "chunks": 8,
   "sizes": [
-    580550,
-    580550,
-    580550,
-    580550,
-    580550,
-    580550,
-    580550,
-    580546
+    581062,
+    581062,
+    581062,
+    581062,
+    581062,
+    581062,
+    581062,
+    581058
   ],
   "chunkSha256": [
-    "44d652ae47e2380ac684d1fed7d42432ed6efd5842d08bdba13adc20f078a4fd",
-    "02fba0d95e18392e8137020e7fb13b6917c7a5575a3ad7abb5eb69eb38e8ab84",
-    "180143cde0c601ca5cacd2a8a1002473c7e1d61f5ec1a904b5a041db52e7c8c4",
-    "4d04248de1706ca1d35f59daf58fa4d3d84218324fb95f6df633ec1f4dc719f2",
-    "a1e5e02bbef07c15476a5cf292ea04813ae21dfee64de7fd326aa81527985b8e",
-    "c48b9056c49525e72193bb476403281ab51c481421d609819dfb634ad90dd4f1",
-    "d4d8beea3c01ac6b147b3e1abb05cfb64613dee3475497b4685b4e5b3882f0a0",
-    "256f5a17cede7d6eab4648a7bad72078b5594bc682278a43c6bf1474db386f27"
+    "cff9544877425c73896838641b2fc15ee909ba92d933e7006a1de12a1bb4e276",
+    "437fb0fa66ca1585097cde2d704f532723fc8daca8bd2c28741ed6c858021417",
+    "7d7c1347f414750d1ab916dce52a80f777db0fe23352002cb0d81c597a4430dd",
+    "2eec0f074fba2cb21cf7132d0a1a58338377983be392d37d8c2638a2822fd488",
+    "8d820ccb87168075078cabaf253277844e29bd8e0728b0d7c5cc25b65fbd7027",
+    "78f36aac5cf9dd15720eede580ea52a1195b81e89d4556ab962fae23f093708e",
+    "c283e13ff58c56216deee19f441cd07c0474da2d4ccf5370466ee2cc8a99c5ad",
+    "cf63ab6cfdf464179e5f2efb81f8081315ce5acc5e9de89e4f3f5fe1bb66fd79"
   ],
-  "sha256": "fa42b2d5313e3474bf323eb2dbfb0cc2b08f79b5b13bb6967577bd50cd2f655a",
-  "size": 4644396
+  "sha256": "649eaa19bf0feb42ea31620770f4706f4e35fb1e64a803d10fe82d24e1f20c88",
+  "size": 4648492
 }
