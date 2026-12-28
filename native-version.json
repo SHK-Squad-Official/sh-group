@@ -1,6 +1,6 @@
 {
-  "versionCode": 401,
-  "versionName": "8.92-rbk.401",
+  "versionCode": 402,
+  "versionName": "8.92-rbk.402",
   "apk": "SH-Group-Native.apk.b64",
   "base": "https://sh-group-9bn.pages.dev/SH-Group-Native.apk.b64",
   "raw": "https://raw.githubusercontent.com/SHK-Squad-Official/sh-group/main/SH-Group-Native.apk.b64",
@@ -24,8 +24,8 @@
     "a1e5e02bbef07c15476a5cf292ea04813ae21dfee64de7fd326aa81527985b8e",
     "c48b9056c49525e72193bb476403281ab51c481421d609819dfb634ad90dd4f1",
     "d4d8beea3c01ac6b147b3e1abb05cfb64613dee3475497b4685b4e5b3882f0a0",
-    "fab0c7b2281a878a755e506c28d2fa3795322a7aba8315efad9def23fb93f9b5"
+    "256f5a17cede7d6eab4648a7bad72078b5594bc682278a43c6bf1474db386f27"
   ],
-  "sha256": "5cf33ceaf9d15107ab8685cb83553b6edea924576ad13caffae539da11e23fd7",
+  "sha256": "fa42b2d5313e3474bf323eb2dbfb0cc2b08f79b5b13bb6967577bd50cd2f655a",
   "size": 4644396
 }
