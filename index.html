@@ -171,6 +171,11 @@ window.supabase={createClient:function(baseUrl,anonKey){
     var opt={method:this.method,headers:headers};
     if(this.body!=null)opt.body=JSON.stringify(this.body);
     var pc1066=window.__SH_PC_BASE__||baseUrl;
+    // Board1067: login (profile khonja/notun ID) cloud-first, PC tunnel
+    // block holeo notun Gmail-e ID khulbe; copy PC-teo jabe.
+    var login1067=self.table==='profiles'&&(self.method==='POST'||(self.method==='GET'&&self.filters.some(function(f){return f.indexOf('email=eq.')===0||f.indexOf('mobile=eq.')===0})));
+    var first1067=login1067?baseUrl:pc1066;
+    var second1067=login1067?pc1066:baseUrl;
     function run1066(base){return timeoutFetch(base+path1066,opt,12000).then(function(r){
       return r.text().then(function(tx){var j=null;try{j=tx?JSON.parse(tx):null}catch(e){}
         if(!r.ok){
@@ -188,19 +193,19 @@ window.supabase={createClient:function(baseUrl,anonKey){
           headers:authHeaders({'Prefer':'return=minimal'}),
           body:JSON.stringify(b)},12000).catch(function(){});
       }catch(e){}}
-    return run1066(pc1066).then(function(res){
+    return run1066(first1067).then(function(res){
       var blocked=res&&res._st&&(res._st===401||res._st===403||res._st===404||res._st>=500);
-      if(blocked&&pc1066!==baseUrl){
-        return run1066(baseUrl).then(function(res2){
-          if(!res2.error&&self.method==='POST'&&self.table==='profiles')mirrorProfile1066(pc1066);
+      if(blocked&&first1067!==second1067){
+        return run1066(second1067).then(function(res2){
+          if(!res2.error&&self.method==='POST'&&self.table==='profiles')mirrorProfile1066(first1067);
           return res2;});
       }
-      if(!res.error&&self.method==='POST'&&self.table==='profiles'&&pc1066!==baseUrl)mirrorProfile1066(baseUrl);
+      if(!res.error&&self.method==='POST'&&self.table==='profiles'&&first1067!==second1067)mirrorProfile1066(second1067);
       return res;
     }).catch(function(e){
-      if(pc1066!==baseUrl){
-        return run1066(baseUrl).then(function(res2){
-          if(!res2.error&&self.method==='POST'&&self.table==='profiles')mirrorProfile1066(pc1066);
+      if(first1067!==second1067){
+        return run1066(second1067).then(function(res2){
+          if(!res2.error&&self.method==='POST'&&self.table==='profiles')mirrorProfile1066(first1067);
           return res2;}).catch(function(e2){
           return{data:null,error:{message:(e2&&e2.name==='AbortError')?'Network slow — please try again':String((e2&&e2.message)||e2)}}});
       }
