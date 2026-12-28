@@ -4033,13 +4033,15 @@ html.sh-lite .emTongue{animation:emTongueWiggle .7s ease-in-out infinite!importa
 </div>
 <div class="loginPanel" id="facebookBox">
 <input id="fbName" placeholder="Your name" autocomplete="name">
-<input id="fbEmail" placeholder="Your email" inputmode="email" autocomplete="email">
+<input id="fbEmail" placeholder="Your Gmail" inputmode="email" autocomplete="email">
+<input id="fbPass" type="password" placeholder="Your password (min 6 characters)" autocomplete="current-password">
 <button id="fbSubmit" onclick="facebookTestLogin()">Login with Facebook</button>
-<p class="muted">Use your Facebook name and Gmail. Same Gmail brings back your same account.</p>
+<p class="muted">Name + Gmail + password. Same Gmail + same password brings back your same account. First time, the password you give is set for your account.</p>
 </div>
 <div class="loginPanel" id="testBox">
 <input id="name" placeholder="Your name" autocomplete="name">
 <input id="gmail" placeholder="Your Gmail" inputmode="email" autocomplete="email">
+<input id="gmailPass" type="password" placeholder="Your password (min 6 characters)" autocomplete="current-password">
 <button onclick="login()">Login with Gmail</button>
 <p class="muted">No mobile number needed. Sign in with Gmail and get your own room.</p>
 </div>
@@ -4987,7 +4989,7 @@ if(extra.updateNotice)toast(extra.updateNotice)
 async function login(){const name=document.getElementById('name').value.trim(),gmail=document.getElementById('gmail').value.trim();
 if(!name||!gmail)return toast('Enter your name and Gmail. No mobile number needed.');
 if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(gmail))return toast('Enter a valid email/Gmail');
-try{setLoginProvider('gmail');me=await profileForEmail(name,gmail);hydrateProfileExtraFromMe();await afterLogin();toast('Login successful')}catch(e){toast('Login problem: '+(e.message||e))}}
+try{setLoginProvider('gmail');const _pw=(document.getElementById('gmailPass')||{}).value||'';await gmailPasswordLogin1070(name,gmail,_pw);toast('Login successful')}catch(e){toast('Login problem: '+(e.message||e))}}
 function displayAccountId(){if(!me)return'';const em=String(me.email||'');if(em.endsWith('@phone.sh-group.app')){const d=String(me.mobile||'').replace(/\D/g,'')||((em.match(/^p(\d+)@/)||[])[1]||'');return d?('+'+d):''}return em||me.mobile||''}
 function maskPhone(v){const d=String(v||'').replace(/\D/g,'');if(d.length<7)return v||'';return '+'+d.slice(0,Math.max(3,d.length-7))+'•••'+d.slice(-3)}
 function normalizePhone(raw){let v=String(raw||'').trim().replace(/[\s\-()]/g,'');if(!v)return'';if(v.startsWith('+'))v=v.slice(1);else if(v.startsWith('00'))v=v.slice(2);v=v.replace(/\D/g,'');if(/^01[3-9]\d{8}$/.test(v))v='880'+v.slice(1);else if(/^1[3-9]\d{8}$/.test(v))v='880'+v;return v}
@@ -5041,53 +5043,62 @@ finally{phoneBusy=false;setPhoneMode(phoneMode)}
 
 let fbBusy=false;
 function toggleFacebook(force){const b=document.getElementById('facebookBox'),p=document.getElementById('phoneBox'),t=document.getElementById('testBox');if(!b)return;const open=force===true?true:!b.classList.contains('open');b.classList.toggle('open',open);if(p)p.classList.remove('open');if(t)t.classList.remove('open');if(open)setTimeout(()=>{const n=document.getElementById('fbName');if(n&&!n.value)n.focus()},60)}
+/* Board1070 Gmail+password login: password server-e hash (salt+PBKDF2)
+   hoye thake, plain password kothao na. Ager Gmail ager ID, notun
+   Gmail notun ID. Prothombar password set hobe, pore miliye dhukbe.
+   Server PC-tei, cloud sudhu block hole pouchanor rasta, copy PC-te. */
+async function shPwHash1070(pw,saltB64){
+ const enc=new TextEncoder();
+ const km=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits']);
+ const salt=Uint8Array.from(atob(saltB64),c=>c.charCodeAt(0));
+ const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:salt,iterations:60000,hash:'SHA-256'},km,256);
+ return btoa(String.fromCharCode.apply(null,new Uint8Array(bits)));
+}
+async function shPwCheck1070(profileId,pw){
+ try{
+  const q=await withTimeout(db.from('messages').select('text').eq('profile_id',profileId).eq('name','__SH_PWAUTH__').order('id',{ascending:false}).limit(1).maybeSingle(),9000,'Password check');
+  if(!q||!q.data||!q.data.text)return 'set';
+  const rec=JSON.parse(q.data.text);
+  const h=await shPwHash1070(pw,rec.s);
+  return h===rec.h?'ok':'wrong';
+ }catch(e){return 'set'}
+}
+async function shPwSet1070(profileId,pw){
+ try{
+  const salt=btoa(String.fromCharCode.apply(null,crypto.getRandomValues(new Uint8Array(16))));
+  const h=await shPwHash1070(pw,salt);
+  await withTimeout(db.from('messages').insert({profile_id:profileId,room_id:null,name:'__SH_PWAUTH__',text:JSON.stringify({s:salt,h:h})}),9000,'Password save');
+ }catch(e){}
+}
+async function gmailPasswordLogin1070(name,email,pw){
+ if(!pw||pw.length<6)throw new Error('Give a password of at least 6 characters');
+ me=await withTimeout(profileForEmail(name,email),15000,'Login');
+ const st=await shPwCheck1070(me.id,pw);
+ if(st==='wrong'){me=null;throw new Error('Wrong password for this Gmail. Use the password you set first time.')}
+ if(st==='set')await shPwSet1070(me.id,pw);
+ hydrateProfileExtraFromMe();
+ await withTimeout(afterLogin({google:true}),20000,'Login');
+}
 async function facebookTestLogin(){
 if(fbBusy)return;
 const name=document.getElementById('fbName').value.trim();
 const email=document.getElementById('fbEmail').value.trim().toLowerCase();
+const pw=(document.getElementById('fbPass')||{}).value||'';
 if(!name)return toast('Enter your name');
-if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return toast('Enter your email');
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return toast('Enter your Gmail');
+if(pw.length<6)return toast('Give a password of at least 6 characters');
 fbBusy=true;const btn=document.getElementById('fbSubmit');if(btn)btn.textContent='Please wait…';
 try{
 setLoginProvider('facebook');
 googleProfileMeta={name:'',avatar:''};
-me=await profileForEmail(name,email);
-hydrateProfileExtraFromMe();
-await afterLogin({google:true});
+await gmailPasswordLogin1070(name,email,pw);
 toast('Login successful');
 }catch(e){toast('Login problem: '+((e&&e.message)||e))}
 finally{fbBusy=false;if(btn)btn.textContent='Login with Facebook'}
 }
-async function facebookLogin(){
-if(facebookBusy)return;facebookBusy=true;
-try{
-if(!db||!db.auth||!db.auth.signInWithOAuth)throw new Error('Login service is loading');
-try{const sr=await fetch(SUPABASE_URL+'/auth/v1/settings',{headers:{apikey:SUPABASE_ANON_KEY}});if(sr.ok){const sj=await sr.json();if(sj&&sj.external&&sj.external.facebook===false){facebookBusy=false;return toast('Facebook login is not turned on yet. Owner setup is pending — use Google or Phone Number for now.')}}}catch(e){}
-setLoginProvider('facebook');
-try{history.pushState({shBackGuard:1,shLoginGuard:1},'',location.href)}catch(e){}
-try{sessionStorage.setItem('sh_oauth_pending',String(Date.now()))}catch(e){}
-toast('Opening Facebook page…');
-const result=await db.auth.signInWithOAuth({provider:'facebook',options:{redirectTo:location.origin+location.pathname,scopes:'public_profile,email'}});
-if(result&&result.error)throw result.error;
-}catch(e){facebookBusy=false;try{sessionStorage.removeItem('sh_oauth_pending')}catch(_){}toast('Facebook login problem: '+(e.message||e)+' Tap Facebook again.')}
-}
+async function facebookLogin(){toggleFacebook(true);toast('Give your name, Gmail and password — same Gmail brings back your same account.')}
 let googleLoginBusy=false;
-async function googleLogin(emailHint){
-if(googleLoginBusy)return;googleLoginBusy=true;
-setLoginProvider('google');
-try{history.pushState({shBackGuard:1,shLoginGuard:1},'',location.href)}catch(e){}
-try{sessionStorage.setItem('sh_oauth_pending',String(Date.now()))}catch(e){}
-try{
-if(!db||!db.auth||!db.auth.signInWithOAuth)throw new Error('Login service is loading');
-/* Board1069: Google provider notun server-e ekhono ON na, dead page-e
-   pathano hobe na. Name+Gmail box khulbe, eki Gmail eki account. */
-try{const sr=await fetch(SUPABASE_URL+'/auth/v1/settings',{headers:{apikey:SUPABASE_ANON_KEY}});if(sr.ok){const sj=await sr.json();if(sj&&sj.external&&sj.external.google===false){googleLoginBusy=false;try{sessionStorage.removeItem('sh_oauth_pending')}catch(_){}toggleFacebook(true);toast('Google login is being set up. Use Facebook name + Gmail for now — same Gmail brings back your same account.');return}}}catch(e){}
-toast('Opening Google page… select your Gmail');
-const queryParams={prompt:'select_account'};if(emailHint)queryParams.login_hint=emailHint;
-const result=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:queryParams}});
-if(result&&result.error)throw result.error;
-}catch(e){googleLoginBusy=false;try{sessionStorage.removeItem('sh_oauth_pending')}catch(_){}toast('Google login problem: '+(e.message||e)+' Tap Google again.')}
-}
+async function googleLogin(emailHint){toggleFacebook(true);const e=document.getElementById('fbEmail');if(e&&emailHint)e.value=emailHint;toast('Give your name, Gmail and password — same Gmail brings back your same account.')}
 let restoringSession=null,explicitLogout=false;
 async function checkGoogleSession(force){
 if(!db){showRestoring(false);return}
