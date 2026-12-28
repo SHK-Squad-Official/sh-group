@@ -16,6 +16,8 @@ h1{margin:16px 0 4px;font-size:30px} .sub{margin:0 0 6px;color:#bfefff;font-weig
 .ver{color:#ffe9a8;font-weight:800;min-height:22px}
 button{width:100%;border:0;border-radius:999px;padding:17px 18px;margin-top:16px;font-size:20px;font-weight:900;color:#231600;background:linear-gradient(180deg,#ffd95e,#ff9d1c);box-shadow:0 10px 26px rgba(255,157,28,.4);cursor:pointer}
 button:disabled{opacity:.65}
+button.alt{background:transparent;color:#bfefff;border:2px solid rgba(143,245,226,.65);box-shadow:none;font-size:16px;padding:13px 18px}
+.note{color:#ffe9a8;font-weight:700;line-height:1.45;margin:12px 0 0}
 .bar{height:12px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin-top:18px;display:none}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#19e3c2,#ffd95e);transition:width .3s}
 .msg{margin-top:14px;min-height:44px;line-height:1.45;color:#e8fbff;font-weight:650}
@@ -26,28 +28,35 @@ a{color:#8ff5e2}
 <img class="logo" src="icon-192.png" alt="SH-Group">
 <h1>SH-Group</h1>
 <p class="sub">Voice Chat Rooms — Android App</p>
-<div class="ver" id="ver">Latest app · Free</div>
-<button id="btn" onclick="dl()">⬇️ Download App</button>
+<div class="ver" id="ver">Latest PC Server app · Free</div>
+<button id="btn-pc" onclick="dl('pc')">⬇️ Download PC Server App</button>
+<p class="note">Ei app cholte server PC chalu thaka lagbe.</p>
+<button id="btn-native" class="alt" onclick="dl('native')">⬇️ Download Native App (old)</button>
 <div class="bar" id="bar"><i id="fill"></i></div>
-<div class="msg" id="msg">Tap Download App. The latest app will download on your phone.</div>
+<div class="msg" id="msg">Tap Download PC Server App. The latest app will download on your phone.</div>
 <ol class="steps"><li>Download finish hole file-e tap koro.</li><li><b>Install</b> dao.</li><li>“Install unknown apps” chaile <b>Allow</b> dao.</li></ol>
 <p><a href="./">Open SH-Group website</a></p>
 </main>
 <script>
 var BASES=['','https://shk-squad-official.github.io/sh-group/','https://raw.githubusercontent.com/SHK-Squad-Official/sh-group/main/','https://cdn.jsdelivr.net/gh/SHK-Squad-Official/sh-group@main/'];
-var ver=null,busy=false;
+var APPS={
+ pc:{label:'PC Server',verFile:'pc-app-version.json',file:'SH-Group-PC-Server.apk',ver:null},
+ native:{label:'Native',verFile:'native-version.json',file:'SH-Group-Native.apk',ver:null}
+};
+var busy=false;
 function msg(t){document.getElementById('msg').textContent=t}
 function prog(p){var b=document.getElementById('bar');b.style.display='block';document.getElementById('fill').style.width=p+'%'}
 function fetchTO(u,ms){var c=new AbortController();var t=setTimeout(function(){c.abort()},ms);return fetch(u,{cache:'no-store',signal:c.signal}).finally(function(){clearTimeout(t)})}
-async function loadVer(){
- var rs=await Promise.allSettled(BASES.map(function(b){return fetchTO(b+'native-version.json?t='+Date.now(),6000).then(function(r){if(!r.ok)throw 0;return r.json()})}));
+async function loadVer(kind){
+ var app=APPS[kind];
+ var rs=await Promise.allSettled(BASES.map(function(b){return fetchTO(b+app.verFile+'?t='+Date.now(),6000).then(function(r){if(!r.ok)throw 0;return r.json()})}));
  var best=null;rs.forEach(function(r){if(r.status==='fulfilled'&&r.value&&(!best||r.value.versionCode>best.versionCode))best=r.value});
- if(!best)throw new Error('version');ver=best;
- document.getElementById('ver').textContent='Latest Native v'+best.versionName+' · code '+best.versionCode+' · '+(best.size/1048576).toFixed(1)+' MB · Free';
+ if(!best)throw new Error('version');app.ver=best;
+ if(kind==='pc')document.getElementById('ver').textContent='Latest PC Server '+best.versionName+' · code '+best.versionCode+' · '+(best.size/1048576).toFixed(1)+' MB · Free';
  return best;
 }
 async function chunk(v,i){
- var name='SH-Group-Native.apk.b64'+(i?'.'+i:''),last=null;
+ var name=v.apk+(i?'.'+i:''),last=null;
  for(var bi=0;bi<BASES.length;bi++){for(var a=0;a<2;a++){
   try{
    var r=await fetchTO(BASES[bi]+name+'?v='+v.versionCode+'&t='+Date.now(),25000);
@@ -65,24 +74,26 @@ async function chunk(v,i){
  }}
  throw last||new Error('chunk');
 }
-async function dl(){
+async function dl(kind){
  if(busy)return;
  if(/iPhone|iPad|iPod/.test(navigator.userAgent)){msg('iPhone: website khule Share → Add to Home Screen dao.');return}
- busy=true;var btn=document.getElementById('btn');btn.disabled=true;btn.textContent='Downloading…';prog(2);
+ var app=APPS[kind];
+ busy=true;var btn=document.getElementById('btn-'+kind),other=document.getElementById(kind==='pc'?'btn-native':'btn-pc');
+ btn.disabled=true;other.disabled=true;btn.textContent='Downloading…';prog(2);
  try{
-  var v=ver||await loadVer(),n=v.chunks||8,parts=new Array(n),total=0,done=0;
+  var v=app.ver||await loadVer(kind),n=v.chunks||8,parts=new Array(n),total=0,done=0;
   // Board997 website fast: 8 chunk ekta ekta na, 4ta ekshathe parallel
   var idx=0;
-  async function worker(){while(idx<n){var i=idx++;parts[i]=await chunk(v,i);total+=parts[i].length;done++;var p=Math.round(done*100/n);prog(p);msg('Downloading latest app v'+v.versionName+' — '+p+'%');}}
+  async function worker(){while(idx<n){var i=idx++;parts[i]=await chunk(v,i);total+=parts[i].length;done++;var p=Math.round(done*100/n);prog(p);msg('Downloading '+app.label+' app '+v.versionName+' — '+p+'%');}}
   await Promise.all([worker(),worker(),worker(),worker()]);
   if(v.size&&total!==v.size)throw new Error('size');
   var url=URL.createObjectURL(new Blob(parts,{type:'application/vnd.android.package-archive'}));
-  var a=document.createElement('a');a.href=url;a.download='SH-Group-Native.apk';document.body.appendChild(a);a.click();a.remove();
+  var a=document.createElement('a');a.href=url;a.download=app.file;document.body.appendChild(a);a.click();a.remove();
   setTimeout(function(){URL.revokeObjectURL(url)},120000);
   msg('✅ Download hoyeche — file-e tap kore Install dao. “Install unknown apps” chaile Allow dao.');
   btn.textContent='⬇️ Download Again';
- }catch(e){msg('⚠️ Download fail — internet check kore abar Download App tap koro.');btn.textContent='⬇️ Try Again';}
- btn.disabled=false;busy=false;
+ }catch(e){msg('⚠️ Download fail — internet check kore abar tap koro.');btn.textContent='⬇️ Try Again';}
+ btn.disabled=false;other.disabled=false;busy=false;
 }
-loadVer().catch(function(){});
+loadVer('pc').catch(function(){});loadVer('native').catch(function(){});
 </script></body></html>
