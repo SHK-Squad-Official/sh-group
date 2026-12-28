@@ -171,12 +171,18 @@ window.supabase={createClient:function(baseUrl,anonKey){
     var opt={method:this.method,headers:headers};
     if(this.body!=null)opt.body=JSON.stringify(this.body);
     var pc1066=window.__SH_PC_BASE__||baseUrl;
-    // Board1067: login (profile khonja/notun ID) cloud-first, PC tunnel
-    // block holeo notun Gmail-e ID khulbe; copy PC-teo jabe.
+    // Board1068: login (profile khonja/notun ID) sudhu cloud-e jabe,
+    // PC tunnel 403 block holeo login atkabe na. PC block dekhle
+    // 10 minute cloud-first, pore abar PC try hobe (server PC-tei).
     var login1067=self.table==='profiles'&&(self.method==='POST'||(self.method==='GET'&&self.filters.some(function(f){return f.indexOf('email=eq.')===0||f.indexOf('mobile=eq.')===0})));
-    var first1067=login1067?baseUrl:pc1066;
-    var second1067=login1067?pc1066:baseUrl;
-    function run1066(base){return timeoutFetch(base+path1066,opt,12000).then(function(r){
+    var pcBlocked1068=(window.__SH_PC_BLOCKED_UNTIL__||0)>Date.now();
+    var first1067=(login1067||pcBlocked1068)?baseUrl:pc1066;
+    var second1067=login1067?baseUrl:(pcBlocked1068?pc1066:baseUrl);
+    function run1066(base,anonOnly1068){var o1068=opt;
+      if(anonOnly1068){var h1068={};for(var k1068 in opt.headers)h1068[k1068]=opt.headers[k1068];
+        h1068['Authorization']='Bearer '+anonKey;o1068={method:opt.method,headers:h1068};
+        if(opt.body!=null)o1068.body=opt.body;}
+      return timeoutFetch(base+path1066,o1068,12000).then(function(r){
       return r.text().then(function(tx){var j=null;try{j=tx?JSON.parse(tx):null}catch(e){}
         if(!r.ok){
           if(self.singleMode==='maybe'&&r.status===406)return{data:null,error:null,_st:r.status};
@@ -195,14 +201,24 @@ window.supabase={createClient:function(baseUrl,anonKey){
       }catch(e){}}
     return run1066(first1067).then(function(res){
       var blocked=res&&res._st&&(res._st===401||res._st===403||res._st===404||res._st>=500);
+      if(blocked&&first1067===pc1066&&pc1066!==baseUrl)
+        window.__SH_PC_BLOCKED_UNTIL__=Date.now()+600000;
+      if(blocked&&login1067&&res._st===401){
+        // Purono session token cloud na manle anon diye abar login try
+        return run1066(baseUrl,true);}
       if(blocked&&first1067!==second1067){
         return run1066(second1067).then(function(res2){
-          if(!res2.error&&self.method==='POST'&&self.table==='profiles')mirrorProfile1066(first1067);
+          if(!res2.error&&self.method==='POST'&&self.table==='profiles'&&!login1067)mirrorProfile1066(first1067);
           return res2;});
       }
-      if(!res.error&&self.method==='POST'&&self.table==='profiles'&&first1067!==second1067)mirrorProfile1066(second1067);
+      if(!res.error&&self.method==='POST'&&self.table==='profiles'&&first1067!==second1067&&!login1067)mirrorProfile1066(second1067);
       return res;
     }).catch(function(e){
+      if(first1067===pc1066&&pc1066!==baseUrl)
+        window.__SH_PC_BLOCKED_UNTIL__=Date.now()+600000;
+      if(login1067){
+        return run1066(baseUrl,true).catch(function(e2){
+          return{data:null,error:{message:(e2&&e2.name==='AbortError')?'Network slow — please try again':String((e2&&e2.message)||e2)}}});}
       if(first1067!==second1067){
         return run1066(second1067).then(function(res2){
           if(!res2.error&&self.method==='POST'&&self.table==='profiles')mirrorProfile1066(first1067);
@@ -4816,10 +4832,13 @@ email=String(email||'').trim().toLowerCase();
 if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))throw new Error('Enter a valid email/Gmail');
 if(!db)throw new Error('Database is not connected');
 const find=async()=>{
+let lastFindErr=null;
 for(const col of ['email','mobile']){
 const q=await withTimeout(db.from('profiles').select('id,name,mobile,email,coins,avatar,cover,gender,birthday,bio,profile_complete,svip,banned,created_at').eq(col,email).order('id',{ascending:true}).limit(1).maybeSingle(),9000,'Finding profile');
 if(q&&q.data)return q.data;
+if(q&&q.error)lastFindErr=q.error;
 }
+if(lastFindErr)throw new Error(lastFindErr.message||'Login server problem');
 return null};
 const cached1066=!phoneDigits?cachedProfileFor(email):null;
 if(cached1066&&cached1066.id){lastProfileCreated=false;
