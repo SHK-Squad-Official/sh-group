@@ -163,23 +163,48 @@ window.supabase={createClient:function(baseUrl,anonKey){
     if(this.orderBy)qs.push('order='+encodeURIComponent(this.orderBy));
     if(this.limitN!=null)qs.push('limit='+this.limitN);
     if(this.offsetN!=null)qs.push('offset='+this.offsetN);
-    var url=(window.__SH_PC_BASE__||baseUrl)+'/rest/v1/'+encodeURIComponent(this.table)+(qs.length?'?'+qs.join('&'):'');
+    var path1066='/rest/v1/'+encodeURIComponent(this.table)+(qs.length?'?'+qs.join('&'):'');
     var prefer=this.wantSelect||this.singleMode?'return=representation':'return=minimal';
     if(this.upsertFlag)prefer+=',resolution=merge-duplicates';
     var headers=authHeaders({'Prefer':prefer});
     if(this.singleMode==='single')headers['Accept']='application/vnd.pgrst.object+json';
     var opt={method:this.method,headers:headers};
     if(this.body!=null)opt.body=JSON.stringify(this.body);
-    return timeoutFetch(url,opt,25000).then(function(r){
+    var pc1066=window.__SH_PC_BASE__||baseUrl;
+    function run1066(base){return timeoutFetch(base+path1066,opt,12000).then(function(r){
       return r.text().then(function(tx){var j=null;try{j=tx?JSON.parse(tx):null}catch(e){}
         if(!r.ok){
-          if(self.singleMode==='maybe'&&r.status===406)return{data:null,error:null};
+          if(self.singleMode==='maybe'&&r.status===406)return{data:null,error:null,_st:r.status};
           var m=(j&&(j.message||j.msg||j.hint))||('Request failed ('+r.status+')');
-          return{data:null,error:{message:String(m),code:j&&j.code,status:r.status,details:j&&j.details}}}
-        if(self.singleMode==='maybe'){if(Array.isArray(j))return{data:j[0]||null,error:null};return{data:j||null,error:null}}
-        if(self.singleMode==='single'&&Array.isArray(j))return{data:j[0]||null,error:j[0]?null:{message:'No rows'}};
-        return{data:j,error:null}})}).catch(function(e){
-        return{data:null,error:{message:(e&&e.name==='AbortError')?'Network slow — please try again':String((e&&e.message)||e)}}})};
+          return{data:null,error:{message:String(m),code:j&&j.code,status:r.status,details:j&&j.details},_st:r.status}}
+        if(self.singleMode==='maybe'){if(Array.isArray(j))return{data:j[0]||null,error:null,_st:r.status};return{data:j||null,error:null,_st:r.status}}
+        if(self.singleMode==='single'&&Array.isArray(j))return{data:j[0]||null,error:j[0]?null:{message:'No rows'},_st:r.status};
+        return{data:j,error:null,_st:r.status}})})}
+    function mirrorProfile1066(otherBase){
+      // Notun ID ek jaygay hole onno jaygay-o copy: ek Gmail ek account,
+      // serial dui server-e ek thake. Duplicate hole chupchap bad.
+      try{var b=Object.assign({},self.body||{});delete b.id;
+        timeoutFetch(otherBase+'/rest/v1/profiles',{method:'POST',
+          headers:authHeaders({'Prefer':'return=minimal'}),
+          body:JSON.stringify(b)},12000).catch(function(){});
+      }catch(e){}}
+    return run1066(pc1066).then(function(res){
+      var blocked=res&&res._st&&(res._st===401||res._st===403||res._st===404||res._st>=500);
+      if(blocked&&pc1066!==baseUrl){
+        return run1066(baseUrl).then(function(res2){
+          if(!res2.error&&self.method==='POST'&&self.table==='profiles')mirrorProfile1066(pc1066);
+          return res2;});
+      }
+      if(!res.error&&self.method==='POST'&&self.table==='profiles'&&pc1066!==baseUrl)mirrorProfile1066(baseUrl);
+      return res;
+    }).catch(function(e){
+      if(pc1066!==baseUrl){
+        return run1066(baseUrl).then(function(res2){
+          if(!res2.error&&self.method==='POST'&&self.table==='profiles')mirrorProfile1066(pc1066);
+          return res2;}).catch(function(e2){
+          return{data:null,error:{message:(e2&&e2.name==='AbortError')?'Network slow — please try again':String((e2&&e2.message)||e2)}}});
+      }
+      return{data:null,error:{message:(e&&e.name==='AbortError')?'Network slow — please try again':String((e&&e.message)||e)}}})};
   /* ---- Realtime (Phoenix websocket) ---- */
   var ws=null,wsReady=false,wsQueue=[],channels=[],refN=0,heartbeat=null;
   function wsUrl(){return baseUrl.replace(/^http/,'ws')+'/realtime/v1/websocket?apikey='+encodeURIComponent(anonKey)+'&vsn=1.0.0'}
@@ -3989,12 +4014,12 @@ html.sh-lite .emTongue{animation:emTongueWiggle .7s ease-in-out infinite!importa
 <input id="fbName" placeholder="Your name" autocomplete="name">
 <input id="fbEmail" placeholder="Your email" inputmode="email" autocomplete="email">
 <button id="fbSubmit" onclick="facebookTestLogin()">Login with Facebook</button>
-<p class="muted">Test Facebook Login</p>
+<p class="muted">Use your Facebook name and Gmail. Same Gmail brings back your same account.</p>
 </div>
 <div class="loginPanel" id="testBox">
 <input id="name" placeholder="Your name" autocomplete="name">
 <input id="gmail" placeholder="Your Gmail" inputmode="email" autocomplete="email">
-<button onclick="login()">Login with Gmail (Test)</button>
+<button onclick="login()">Login with Gmail</button>
 <p class="muted">No mobile number needed. Sign in with Gmail and get your own room.</p>
 </div>
 <div class="loginTerms">Log In means you agree to <a href="#" onclick="return loginTerms('Term of Service')">Term of Service</a>, <a href="#" onclick="return loginTerms('Privacy Policy')">Privacy Policy</a></div>
@@ -4791,6 +4816,10 @@ const q=await withTimeout(db.from('profiles').select('id,name,mobile,email,coins
 if(q&&q.data)return q.data;
 }
 return null};
+const cached1066=!phoneDigits?cachedProfileFor(email):null;
+if(cached1066&&cached1066.id){lastProfileCreated=false;
+  find().then(function(f){if(f&&String(f.id)===String(cached1066.id)&&me&&String(me.id)===String(f.id)){me=f;try{hydrateProfileExtraFromMe();saveMe()}catch(e){}}}).catch(function(){});
+  return cached1066}
 let found=await find();if(found){lastProfileCreated=false;if(phoneDigits&&String(found.mobile||'')!==String(phoneDigits)){found.mobile=phoneDigits;try{await db.from('profiles').update({mobile:phoneDigits}).eq('id',found.id)}catch(e){}}checkServerProfileComplete(found,email).catch(()=>{});return found}
 const base=name||(phoneDigits?'SH User':email.split('@')[0]);
 const variants=[{name:base,email:email,mobile:phoneDigits||email,coins:2000000},{name:base,mobile:phoneDigits||email,coins:2000000},{name:base,email:email,coins:2000000},{name:base,coins:2000000}]; /* Board784 new user 2M coin */
