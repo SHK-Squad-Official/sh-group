@@ -1,6 +1,6 @@
 {
-  "versionCode": 1008,
-  "versionName": "pc-test-3.5",
+  "versionCode": 1010,
+  "versionName": "pc-test-3.7",
   "apk": "SH-Group-PCServ.apk.b64",
   "base": "https://raw.githubusercontent.com/SHK-Squad-Official/sh-group/main/SH-Group-PCServ.apk.b64",
   "raw": "https://raw.githubusercontent.com/SHK-Squad-Official/sh-group/main/SH-Group-PCServ.apk.b64",
@@ -24,8 +24,8 @@
     "27064765140a3dc6d85df7a2b44b308d52ca8cc8f07e485a2241d587615dff22",
     "65b1efd725a5279bef0118e766a7b2156e879ecba071288deb15fe0f7fcb4345",
     "732f6308f7bacf781225cdf1fa8265f020ef0b117835939bb46450fc1f5d12b5",
-    "32007e5d6d1579a61d831d52072b8bd43bb65357358f948eb1a0ba6d8ec1f285"
+    "11541aff5081fcef1cbe7170935337d364c6586c819170393b12d63a2c085ec0"
   ],
-  "sha256": "01daa87ed1e080af0b1d26d6a30173d3ec506a5967cb76d81f68004ae40a52cf",
+  "sha256": "e62d9538d1986425385b7617aa277dfc61194fae7c79ccf690d455f2f6de1f6f",
   "size": 4603436
 }
