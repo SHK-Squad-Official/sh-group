@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache">
-<title>Download SH-Group Android App</title>
+<title>Download SH-Group Voice Chat Rooms</title>
 <meta name="description" content="Download the latest SH-Group Voice Chat Rooms Android app. Free.">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="preconnect" href="https://shk-squad-official.github.io" crossorigin>
@@ -12,9 +12,9 @@
 *{box-sizing:border-box}body{margin:0;min-height:100dvh;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#fff;background:radial-gradient(120% 90% at 50% 0,#0e5f6e 0,#083344 45%,#04121f 100%);display:flex;align-items:center;justify-content:center;padding:20px}
 .card{width:min(420px,100%);text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,215,130,.55);border-radius:26px;padding:30px 22px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
 .logo{width:96px;height:96px;border-radius:24px;box-shadow:0 0 0 2px rgba(255,215,130,.7),0 10px 30px rgba(0,0,0,.5)}
-h1{margin:16px 0 4px;font-size:30px} .sub{margin:0 0 6px;color:#bfefff;font-weight:700}
+h1{margin:16px 0 4px;font-size:27px;line-height:1.2} .sub{margin:0 0 6px;color:#bfefff;font-weight:700}
 .ver{color:#ffe9a8;font-weight:800;min-height:22px}
-button{width:100%;border:0;border-radius:999px;padding:17px 18px;margin-top:16px;font-size:20px;font-weight:900;color:#231600;background:linear-gradient(180deg,#ffd95e,#ff9d1c);box-shadow:0 10px 26px rgba(255,157,28,.4);cursor:pointer}
+button{width:100%;border:0;border-radius:999px;padding:17px 18px;margin-top:16px;font-size:18px;font-weight:900;line-height:1.25;color:#231600;background:linear-gradient(180deg,#ffd95e,#ff9d1c);box-shadow:0 10px 26px rgba(255,157,28,.4);cursor:pointer}
 button:disabled{opacity:.65}
 button.alt{background:transparent;color:#bfefff;border:2px solid rgba(143,245,226,.65);box-shadow:none;font-size:16px;padding:13px 18px}
 .note{color:#ffe9a8;font-weight:700;line-height:1.45;margin:12px 0 0}
@@ -25,20 +25,20 @@ button.alt{background:transparent;color:#bfefff;border:2px solid rgba(143,245,22
 a{color:#8ff5e2}
 </style></head>
 <body><main class="card">
-<img class="logo" src="icon-192.png" alt="SH-Group">
-<h1>SH-Group</h1>
-<p class="sub">Voice Chat Rooms — Android App</p>
-<div class="ver" id="ver">Latest PC Server app · Free</div>
-<button id="btn-pc" onclick="dl('pc')">⬇️ Download PC Server App</button>
+<img class="logo" src="icon-192.png" alt="SH-Group Voice Chat Rooms">
+<h1>SH-Group Voice Chat Rooms</h1>
+<p class="sub">Android App</p>
+<div class="ver" id="ver">Latest app · Free</div>
+<button id="btn-pc" onclick="dl('pc')">⬇️ Download SH-Group Voice Chat Rooms</button>
 <div class="bar" id="bar"><i id="fill"></i></div>
-<div class="msg" id="msg">Tap Download PC Server App. The latest app will download on your phone.</div>
+<div class="msg" id="msg">Tap Download. SH-Group Voice Chat Rooms will download on your phone.</div>
 <ol class="steps"><li>Download finish hole file-e tap koro.</li><li><b>Install</b> dao.</li><li>“Install unknown apps” chaile <b>Allow</b> dao.</li></ol>
 <p><a href="./">Open SH-Group website</a></p>
 </main>
 <script>
 var BASES=['','https://shk-squad-official.github.io/sh-group/','https://raw.githubusercontent.com/SHK-Squad-Official/sh-group/main/','https://cdn.jsdelivr.net/gh/SHK-Squad-Official/sh-group@main/'];
 var APPS={
- pc:{label:'PC Server',verFile:'pc-app-version.json',file:'SH-Group-PC-Server.apk',ver:null},
+ pc:{label:'SH-Group Voice Chat Rooms',verFile:'pc-app-version.json',file:'SH-Group-Voice-Chat-Rooms.apk',ver:null},
  native:{label:'Native',verFile:'native-version.json',file:'SH-Group-Native.apk',ver:null}
 };
 var busy=false;
@@ -50,7 +50,7 @@ async function loadVer(kind){
  var rs=await Promise.allSettled(BASES.map(function(b){return fetchTO(b+app.verFile+'?t='+Date.now(),6000).then(function(r){if(!r.ok)throw 0;return r.json()})}));
  var best=null;rs.forEach(function(r){if(r.status==='fulfilled'&&r.value&&(!best||r.value.versionCode>best.versionCode))best=r.value});
  if(!best)throw new Error('version');app.ver=best;
- if(kind==='pc')document.getElementById('ver').textContent='Latest PC Server '+best.versionName+' · code '+best.versionCode+' · '+(best.size/1048576).toFixed(1)+' MB · Free';
+ if(kind==='pc')document.getElementById('ver').textContent='Latest '+best.versionName+' · code '+best.versionCode+' · '+(best.size/1048576).toFixed(1)+' MB · Free';
  return best;
 }
 async function chunk(v,i){
