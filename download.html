@@ -30,7 +30,6 @@ a{color:#8ff5e2}
 <p class="sub">Voice Chat Rooms — Android App</p>
 <div class="ver" id="ver">Latest PC Server app · Free</div>
 <button id="btn-pc" onclick="dl('pc')">⬇️ Download PC Server App</button>
-<button id="btn-native" class="alt" onclick="dl('native')">⬇️ Download Native App (old)</button>
 <div class="bar" id="bar"><i id="fill"></i></div>
 <div class="msg" id="msg">Tap Download PC Server App. The latest app will download on your phone.</div>
 <ol class="steps"><li>Download finish hole file-e tap koro.</li><li><b>Install</b> dao.</li><li>“Install unknown apps” chaile <b>Allow</b> dao.</li></ol>
@@ -77,7 +76,7 @@ async function dl(kind){
  if(busy)return;
  if(/iPhone|iPad|iPod/.test(navigator.userAgent)){msg('iPhone: website khule Share → Add to Home Screen dao.');return}
  var app=APPS[kind];
- busy=true;var btn=document.getElementById('btn-'+kind),other=document.getElementById(kind==='pc'?'btn-native':'btn-pc');
+ busy=true;var btn=document.getElementById('btn-'+kind),other=btn;
  btn.disabled=true;other.disabled=true;btn.textContent='Downloading…';prog(2);
  try{
   var v=app.ver||await loadVer(kind),n=v.chunks||8,parts=new Array(n),total=0,done=0;
@@ -94,5 +93,5 @@ async function dl(kind){
  }catch(e){msg('⚠️ Download fail — internet check kore abar tap koro.');btn.textContent='⬇️ Try Again';}
  btn.disabled=false;other.disabled=false;busy=false;
 }
-loadVer('pc').catch(function(){});loadVer('native').catch(function(){});
+loadVer('pc').catch(function(){});
 </script></body></html>
