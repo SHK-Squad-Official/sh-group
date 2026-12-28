@@ -1,31 +1,31 @@
 {
-  "versionCode": 1016,
-  "versionName": "pc-test-3.13",
+  "versionCode": 1018,
+  "versionName": "pc-test-3.15",
   "apk": "SH-Group-PCServ.apk.b64",
   "base": "https://raw.githubusercontent.com/SHK-Squad-Official/sh-group/main/SH-Group-PCServ.apk.b64",
   "raw": "https://raw.githubusercontent.com/SHK-Squad-Official/sh-group/main/SH-Group-PCServ.apk.b64",
   "alt": "https://shk-squad-official.github.io/sh-group/SH-Group-PCServ.apk.b64",
   "chunks": 8,
   "sizes": [
-    577990,
-    577990,
-    577990,
-    577990,
-    577990,
-    577990,
-    577990,
-    577986
+    578502,
+    578502,
+    578502,
+    578502,
+    578502,
+    578502,
+    578502,
+    578498
   ],
   "chunkSha256": [
-    "34904a7b58128044a017c91911dec5f8dd680f58f68238d24d7fd74832aa25e0",
-    "8fed6d96579ab835d34d5ed573a625eb0b274375d4a15071bc9681915b4eb291",
-    "90c9a6635958a1b9405706f4e19288918b06f3ea79a7dbeeaccc227227e3c065",
-    "6bf759dee990eb85a7ae8415834322f039dfb1f135b6eca2d487014624c22360",
-    "91aa466299f3e26dc6540885df35043df83a7f882c964a647325ceae6fa610cb",
-    "75d24bacacf94eb40b688fb3a55270ec060a0f9947f6111e600397fa13d440eb",
-    "09f4f14b5fa4cf7501d15353a984d0bbd049d7c700c9f13dffe018a6eb619f2b",
-    "a7dc78246b5005e3c8d6455be1923d862fb1a25f27c75da986a27c4f66bfbdc6"
+    "b46d99d4bdc9fb5e0780fffa174db96f0e57bd6a9c26cffac3ff91b1bfbb2726",
+    "eeb73240719497c01b7aefa8a69f2ff1a4e81a093d8e4b34190331b4fcdc4ed0",
+    "f1acd8718b541bc85b22dc672e4b3af8827b06897a0d63b1a87cbcdcd08b9aa3",
+    "ca6b5fb34e796b16e1cae7377bd7c886c9eabee22d2ae38f3e3f94211aca248f",
+    "e9c5c563aca1f3d84356077f114645fff59bd5c8190a23ac0b5aab28410cb0e8",
+    "b004ae0bbd513f7ebffb9ace7694fee1410e8192438a14b4852758690459ad27",
+    "9f7478d4f86185592cb82a8e038d1927854c8188f7fa47d480eebe2426febe8c",
+    "794294f9a270bbceb1e5ee4c94090d4cccff53b4fa99510a469e9f3eb5fc3cff"
   ],
-  "sha256": "2e2edd4b2b67ecc9d706f17df331c62dab21f223fa3187adeffe0b7737d4083f",
-  "size": 4623916
+  "sha256": "47a2d4922b75a886ff25a94f24c5ebe8f8aaa299f69d7da19a6cc7e717016f53",
+  "size": 4628012
 }
