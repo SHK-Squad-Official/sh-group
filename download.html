@@ -80,10 +80,10 @@ async function dl(kind,attempt){
  btn.disabled=true;other.disabled=true;btn.textContent='Downloading…';prog(2);
  try{
   var v=app.ver||await loadVer(kind),n=v.chunks||8,parts=new Array(n),total=0,done=0;
-  // Board997 website fast: 8 chunk ekta ekta na, 4ta ekshathe parallel
+  // Board997 website fast: 8 chunk ekta ekta na, 8ta ekshathe parallel (Board1151)
   var idx=0;
   async function worker(){while(idx<n){var i=idx++;parts[i]=await chunk(v,i);total+=parts[i].length;done++;var p=Math.round(done*100/n);prog(p);msg('Downloading '+app.label+' app '+v.versionName+' — '+p+'%');}}
-  await Promise.all([worker(),worker(),worker(),worker()]);
+  await Promise.all([worker(),worker(),worker(),worker(),worker(),worker(),worker(),worker()]);
   if(v.size&&total!==v.size)throw new Error('size');
   if(v.sha256&&window.crypto&&crypto.subtle){
    var all=new Uint8Array(total),off=0;
