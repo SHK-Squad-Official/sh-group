@@ -1,89 +1,89 @@
 {
- "versionCode": 1129,
- "versionName": "pc-test-4.27",
+ "versionCode": 1131,
+ "versionName": "pc-test-4.29",
  "packageName": "com.shgroup.pcserver1",
- "size": 33077631,
- "sha256": "bb5303b3cae82e602de835435d53939aaaa58455074672992ecebdb7b8dc9616",
+ "size": 33081727,
+ "sha256": "4fa8de008e0c83c28e8feaab441c07aea7630ff675680ece7812231d546706b6",
  "chunks": [
   {
    "index": 0,
-   "size": 2067352,
-   "sha256": "a45068c5f1cb308a3ea94f5a6e5809827b503178870a2b57f20111d436e2e165"
+   "size": 2067608,
+   "sha256": "b53602fa1ee73d0da8aadc9249f94aa0bd4e0be168b30afc43b8f89b823afb65"
   },
   {
    "index": 1,
-   "size": 2067352,
-   "sha256": "ceabf12af6a0fe47316269a2870466e567ec070d560688f3f561b208dfc0d868"
+   "size": 2067608,
+   "sha256": "a1b4463a76847bf1bc2eafcf918a78bb8a7716c5f55ae0cacf85a01a0ff6c5d1"
   },
   {
    "index": 2,
-   "size": 2067352,
-   "sha256": "b350f8346c4636f25911cff8bb219738e11ed33a4b15301d724ca74d627db0d5"
+   "size": 2067608,
+   "sha256": "84183c1873270d5412a4176330cb9191c282c1f6fd4c8ecc576345cba15d6e2c"
   },
   {
    "index": 3,
-   "size": 2067352,
-   "sha256": "3e9933451da23186e8412c831523b39f404ca851b02cb84650e88d06c5755f63"
+   "size": 2067608,
+   "sha256": "c940201198c9b7465d7a71ec02891b3f282dbbc574bf4573754b796cc6ba1f57"
   },
   {
    "index": 4,
-   "size": 2067352,
-   "sha256": "12990a71ba62075bfb0e36578fedc1edd935ffae8d64fbb850993177572600fe"
+   "size": 2067608,
+   "sha256": "fbe0785794b82a475c0746ea79fee2fcec7f55372be84f4f52892ad98c9b97f4"
   },
   {
    "index": 5,
-   "size": 2067352,
-   "sha256": "8d37770ecf2a8f614cb747aafabeb9e7b2de9e41079fead84e7cdc99d0fbb009"
+   "size": 2067608,
+   "sha256": "379a952af409b7c3b86266e6b9516a253a5d77c813cbbfd25575ede8900fd3a9"
   },
   {
    "index": 6,
-   "size": 2067352,
-   "sha256": "96b2904fdc43166ce59bf4f47be504d0ad51ad398c699239d13ba928d824a511"
+   "size": 2067608,
+   "sha256": "f46d6398f74b646592e54378765f880fe14a2908c71db47d10f410208ea5775e"
   },
   {
    "index": 7,
-   "size": 2067352,
-   "sha256": "46761cdcb4dcc589a4370c355a9140c801c52023c310dc1353e3466e891f10e1"
+   "size": 2067608,
+   "sha256": "f5448af020d4d381666d955680450b02b064d67aca8e9596dc0586f2b09e6dff"
   },
   {
    "index": 8,
-   "size": 2067352,
-   "sha256": "f48e22b332faeecfcfdfc789ac9892d3eefd6b9849a58a90026adcc5c0a335b8"
+   "size": 2067608,
+   "sha256": "16c6c4b216f61e0e3e78db27021830a6b46f6d2c7490eee04c0c3a2b32b9d98c"
   },
   {
    "index": 9,
-   "size": 2067352,
-   "sha256": "137ffcb68735d805795f07ef0f457c4b18e1a2050338f931fbd79617cd902ae0"
+   "size": 2067608,
+   "sha256": "76ece1d2ffad7bb14b3402b2d56bd2fe545c894ddd3a079ad55291f53568051c"
   },
   {
    "index": 10,
-   "size": 2067352,
-   "sha256": "18c34b960263d8850cfb98e0035b13e91ec89eea3e586f04fc9b235a57631912"
+   "size": 2067608,
+   "sha256": "1841371f08d2544fce6b1d4762c5c0048a318dd0143d2dbcbf487ca4c5feef5c"
   },
   {
    "index": 11,
-   "size": 2067352,
-   "sha256": "9787a5617dcef34b41d67c8c7f5cfced1255c57c340b39e09496bf5bd1f8fa61"
+   "size": 2067608,
+   "sha256": "a38ebac453df0b3423a749d6577cebe981923b8fe8bda3bdab3a275ac0e52ae1"
   },
   {
    "index": 12,
-   "size": 2067352,
-   "sha256": "45a67a71367d5be7e7f4a20ef1e05eecf4fdd93f86c9d74a1c58066e0637d380"
+   "size": 2067608,
+   "sha256": "064abcc254b59c8ecbedac592230da35b279ed3e5394e47402dbfecbccb2dde8"
   },
   {
    "index": 13,
-   "size": 2067352,
-   "sha256": "79b2b1b107f8cfc007deb2cac04f8243727d1169e23ba2a4e272646fb923ca74"
+   "size": 2067608,
+   "sha256": "c842352bfa9cc70ef21561d6ef9e91502fb54c232ad217e6c66a8a5cb7b5bdf0"
   },
   {
    "index": 14,
-   "size": 2067352,
-   "sha256": "d3b7fb7cf72dd6cadcc80b6bd05570dcb2561c1c1975c53ab8cda0af30383c44"
+   "size": 2067608,
+   "sha256": "2d63f52605468efe061ed28a22e5112be9cc4c495df8a271b300b9fd7ed2149f"
   },
   {
    "index": 15,
-   "size": 2067351,
-   "sha256": "8bc9dd2a52628c71cdd7123fdc42cd356eb2e3fe53c3b58729c05ae0809b67f6"
+   "size": 2067607,
+   "sha256": "b87600b823ba45ca1b322e52bdb66de7e4aa2a725e82ffa3b2a23c3cf776038f"
   }
  ]
 }
