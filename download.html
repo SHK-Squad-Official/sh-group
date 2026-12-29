@@ -72,7 +72,7 @@ async function chunk(v,i){
  }}
  throw last||new Error('chunk');
 }
-async function dl(kind){
+async function dl(kind,attempt){
  if(busy)return;
  if(/iPhone|iPad|iPod/.test(navigator.userAgent)){msg('iPhone: website khule Share → Add to Home Screen dao.');return}
  var app=APPS[kind];
@@ -85,12 +85,21 @@ async function dl(kind){
   async function worker(){while(idx<n){var i=idx++;parts[i]=await chunk(v,i);total+=parts[i].length;done++;var p=Math.round(done*100/n);prog(p);msg('Downloading '+app.label+' app '+v.versionName+' — '+p+'%');}}
   await Promise.all([worker(),worker(),worker(),worker()]);
   if(v.size&&total!==v.size)throw new Error('size');
+  if(v.sha256&&window.crypto&&crypto.subtle){
+   var all=new Uint8Array(total),off=0;
+   parts.forEach(function(p){all.set(p,off);off+=p.length});
+   var fh=await crypto.subtle.digest('SHA-256',all);
+   var fhex=[].map.call(new Uint8Array(fh),function(x){return x.toString(16).padStart(2,'0')}).join('');
+   if(fhex!==v.sha256)throw new Error('fullhash');
+  }
   var url=URL.createObjectURL(new Blob(parts,{type:'application/vnd.android.package-archive'}));
   var a=document.createElement('a');a.href=url;a.download=app.file;document.body.appendChild(a);a.click();a.remove();
   setTimeout(function(){URL.revokeObjectURL(url)},120000);
   msg('✅ Download hoyeche — file-e tap kore Install dao. “Install unknown apps” chaile Allow dao.');
   btn.textContent='⬇️ Download Again';
- }catch(e){msg('⚠️ Download fail — internet check kore abar tap koro.');btn.textContent='⬇️ Try Again';}
+ }catch(e){
+  if(!attempt){busy=false;btn.disabled=false;msg('Download abar try hocche…');return dl(kind,1)}
+  msg('⚠️ Download fail — internet check kore abar tap koro.');btn.textContent='⬇️ Try Again';}
  btn.disabled=false;other.disabled=false;busy=false;
 }
 loadVer('pc').catch(function(){});
