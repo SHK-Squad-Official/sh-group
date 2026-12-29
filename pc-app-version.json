@@ -1,89 +1,89 @@
 {
- "versionCode": 1143,
- "versionName": "pc-test-4.41",
+ "versionCode": 1145,
+ "versionName": "pc-test-4.43",
  "packageName": "com.shgroup.pcserver1",
- "size": 33085823,
- "sha256": "d41c8f5b503f167e39e7e09de569c4bb0544ebe56d933d7bf21a885a38f4856b",
+ "size": 33094015,
+ "sha256": "6cabb291bab0636b4251820e7df2add378f2afcd21d7c0f524b8d8a647ded30e",
  "chunks": [
   {
    "index": 0,
-   "size": 2067864,
-   "sha256": "b937eb2c204ef1520e55972c6c5ae76dc361ada1485ca0ef00ad1feb0ba9286b"
+   "size": 2068376,
+   "sha256": "bb63224d410ab03f3a501cf266c8156e5d9d13e80b5a54675ea471ac143e3962"
   },
   {
    "index": 1,
-   "size": 2067864,
-   "sha256": "691c7ee8afd862a4589d6b94d9e6f604879065450f397123e467ad5024ba8dcd"
+   "size": 2068376,
+   "sha256": "cfc84b766d6b5699339955ce02ae4e9adb6275823a8673512d0df711dfe3050a"
   },
   {
    "index": 2,
-   "size": 2067864,
-   "sha256": "2d16798a145f9efbdf25b88b13150956dcd71e3208e37da75ec85511ee05784b"
+   "size": 2068376,
+   "sha256": "10de0c1f4faf088be70ebbb3df71089a787f9a9a9781b9e1890ffa8be2ae2131"
   },
   {
    "index": 3,
-   "size": 2067864,
-   "sha256": "d4d62101e167d022f50998971a2aae53cbbae7984470b8872ba3a3d40c17e014"
+   "size": 2068376,
+   "sha256": "0c6bcd7c191836a6019366150694436780c100cb40f4d28c464c3d3085589a0e"
   },
   {
    "index": 4,
-   "size": 2067864,
-   "sha256": "5a0f70d9be9c0bae69f74136838804e1679c888d0f594c5ca78ba1acdf08b455"
+   "size": 2068376,
+   "sha256": "61144a8a4735e926c22c5776a0136a50ffe918d34d2ee5eb480844bd749d94c0"
   },
   {
    "index": 5,
-   "size": 2067864,
-   "sha256": "679e52ead74694d1d190d51f9e61727388b618af2dc200e24db85972e363421c"
+   "size": 2068376,
+   "sha256": "bae2fecc162f141616c8248f311a99cb93a83c4176e31b3a5f0df86af2ef894f"
   },
   {
    "index": 6,
-   "size": 2067864,
-   "sha256": "43ddbd44c94864bfcce67c3adb62c62fa61f0a970a6279db06cd7fcff2326245"
+   "size": 2068376,
+   "sha256": "4ebb1a46bb52728f7cbb2fbcc162e87b6a58a368887c5de098cf9a292303b25c"
   },
   {
    "index": 7,
-   "size": 2067864,
-   "sha256": "ef37639052c0bc39b281e2d0e435f0253afa85573121c0111e50c370b08f9117"
+   "size": 2068376,
+   "sha256": "027b3e5fb7a4ce5c68b33a19b5d7739d02562094f73c5f4fa70c1033c406a6ff"
   },
   {
    "index": 8,
-   "size": 2067864,
-   "sha256": "99ce6d0ec8f51baa6010997841cf5df8d7ed3a9dc654e3abdc0dab56d121e751"
+   "size": 2068376,
+   "sha256": "ad1e0d3735d3553a61eaac9c019a2906f5ab78faacedb8e6ce739604e05c6791"
   },
   {
    "index": 9,
-   "size": 2067864,
-   "sha256": "0b57958c85edfff79e043df97643b6c9f76e1d35558f3619bb0575a6da4eef4f"
+   "size": 2068376,
+   "sha256": "116a68ee5824378ecacc13ca078bb7475cbe2dff40454b9ff8f4074726f6da6d"
   },
   {
    "index": 10,
-   "size": 2067864,
-   "sha256": "ad157d3f584d2277f144aa526765fe634f810790030bd63a029dfc723869b274"
+   "size": 2068376,
+   "sha256": "108db4a98ad4a7c0df7d4566a577ef1cb0278380952e4dce63ed69e81d500e81"
   },
   {
    "index": 11,
-   "size": 2067864,
-   "sha256": "4b382ae1a63667b02f62551bce3a39a5f546d3af428cbfd51c4d74163e0de6bc"
+   "size": 2068376,
+   "sha256": "7f930fe361f1d488296b93584bbcb8f7c60f6bc121cee637af764394536c90a2"
   },
   {
    "index": 12,
-   "size": 2067864,
-   "sha256": "0467deb6b5ac9d50e916455ed24343a532ed618c6c46273bfc050184334d6d90"
+   "size": 2068376,
+   "sha256": "bc3f537643c1f181c834e68ab99bef2c4f5e99f76f41430dcc43f251fbc41a28"
   },
   {
    "index": 13,
-   "size": 2067864,
-   "sha256": "fe5d5d38fa21d1fc5e5000a8d2683dea06f4110498d8e21a7e0ea07419c32735"
+   "size": 2068376,
+   "sha256": "dc44da80205aae5bbde8a841601877ad2d296045872be916dbe74cc3ec6d41c5"
   },
   {
    "index": 14,
-   "size": 2067864,
-   "sha256": "3fdb6ef623c31f914d0ee32ee57d85a5ce45d2f8ec71b13b1b5ff98b5815b42b"
+   "size": 2068376,
+   "sha256": "a283500c18f9a9a1f0bbc176228408a72a3ec19e545cd06677273bf17463234b"
   },
   {
    "index": 15,
-   "size": 2067863,
-   "sha256": "bec04da4f3c795a38a85c2a9b8101eb8c8f3998a5fc3482509c8f721c36ceb75"
+   "size": 2068375,
+   "sha256": "e6a58c6bee9792ea2c2bcb5057fbba702cbd773d3a25160bf0d5c8192f22db8b"
   }
  ],
  "raw": "https://raw.githubusercontent.com/SHK-Squad-Official/sh-group/main/SH-Group-PCServ.apk.b64",
