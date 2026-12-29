@@ -79,7 +79,7 @@ async function dl(kind,attempt){
  busy=true;var btn=document.getElementById('btn-'+kind),other=btn;
  btn.disabled=true;other.disabled=true;btn.textContent='Downloading…';prog(2);
  try{
-  var v=app.ver||await loadVer(kind),n=v.chunks||8,parts=new Array(n),total=0,done=0;
+  var v=await loadVer(kind).catch(function(){return app.ver});if(!v)throw new Error('version');var n=v.chunks||8,parts=new Array(n),total=0,done=0;
   // Board997 website fast: 8 chunk ekta ekta na, 8ta ekshathe parallel (Board1151)
   var idx=0;
   async function worker(){while(idx<n){var i=idx++;parts[i]=await chunk(v,i);total+=parts[i].length;done++;var p=Math.round(done*100/n);prog(p);msg('Downloading '+app.label+' app '+v.versionName+' — '+p+'%');}}
@@ -103,4 +103,8 @@ async function dl(kind,attempt){
  btn.disabled=false;other.disabled=false;busy=false;
 }
 loadVer('pc').catch(function(){});
+// Board1165: page khola thakleo latest version dekhabe, purono
+// cache-e atke thakbe na — 30s por por + tab-e firlei fresh check.
+setInterval(function(){if(!busy)loadVer('pc').catch(function(){})},30000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&!busy)loadVer('pc').catch(function(){})});
 </script></body></html>
