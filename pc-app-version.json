@@ -1,6 +1,6 @@
 {
-  "versionCode": 1028,
-  "versionName": "pc-test-3.25",
+  "versionCode": 1030,
+  "versionName": "pc-test-3.27",
   "apk": "SH-Group-PCServ.apk.b64",
   "base": "https://raw.githubusercontent.com/SHK-Squad-Official/sh-group/main/SH-Group-PCServ.apk.b64",
   "raw": "https://raw.githubusercontent.com/SHK-Squad-Official/sh-group/main/SH-Group-PCServ.apk.b64",
@@ -31,17 +31,17 @@
     "cf27dafd9ec5fc76ba54640cb5bb9a03c11ab31f09251ea7c84cd702ec11367a",
     "b9e32c3be01846d20bc2e32d2cf48d1caa004bc5ade8897e174fd4cfbfb84920",
     "3e3a37034abdca96373e3dbeb11dba3d9b88c0a21832fd0fa1b0ca391f143b78",
-    "8688a4b3d2941cd756dd1b09584e749cd67d2a70560963047c6d3164c6fdab25",
-    "45b59278fd81c82a1204f3994e152e89be1fd426decb724b3661b362f9205909",
-    "78b3f5bd891ebe3dad31428d1e74716eaa8a5ab990c3a88c1128f5a47f13f56c",
-    "c38a618a921732a9cca5eba15ce812030fe9a3371eb7d67591ce875183af4449",
-    "829a429d130e9b5c5a4744dfc9f7c8b237696070707acda37be3c1133d56b0ec",
-    "c5db905f85cf5a1e09087a25dd1d58173f45d13cdaa11364c9d8a6effb6d8323",
-    "af22274ab8cc262d578172e7058c2800eec8c11fc31cae3b5eee574a3ab9d1c4",
-    "4631e5bf1454e9a8f88fd62c35e85cf13fb42dd9be4b96cd8d3e2b01622aef01",
-    "733c4755fa62bc3f1d656592eeed4252b5d484bc90134a0da113034b8495d073",
-    "e044c778abbc5ee0e0849504255f4bb6b253e6d1b42a2cf7e2c479f6e1cc7fd5"
+    "9534daa8a6338065475153d469bff2d3b62a0dc4df29427ff6bfcc5b08153fc4",
+    "f6d87a5f52dec8ee5e14d54032f2b22976e2e9850087d2587fd4879d5e27a102",
+    "f84d29b41b820af19e77ec84fabdfa0005662df9d2c78f9360f78efa795af968",
+    "fa52e2142b3721dda1cbe5423e1b208abb31f69faabd2b628cf28d09a34a72d5",
+    "b33c12392bb4809356f1dd33b8b4c02effddd15fc7e4e32569d9bbaede6a4308",
+    "a15e3900a2d72da1edb2bc022058167f53ce1c545bf3e6c78856acbad3dacd5e",
+    "f689883cb243e612140a75b66e8b69ab5cddf785bc25e58c3b8132b79a0f63df",
+    "1bf530a7c9e95bae3fd26bb2e65a8c53ad316340a384ce26abeaedd3b86818da",
+    "8bb5f9debca3fe240c9d1155089c1cf0c01dfcd4fee6120c51a18f96d42b44a7",
+    "46cca186ae058315890b8826a89983f40a7061d4aef5253525ced88f0be5f708"
   ],
-  "sha256": "aec49f87397f2a4127571db6530a18cc64a6641fd26cdf6711dab359a4f069e1",
+  "sha256": "1dbd91edfdc0b4a61ee50d030d067c936046eee0536c27cae2673cb197ca0edc",
   "size": 11872076
 }
