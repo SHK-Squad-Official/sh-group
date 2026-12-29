@@ -1,48 +1,89 @@
 {
-  "versionCode": 1113,
-  "versionName": "pc-test-4.11",
-  "apk": "SH-Group-PCServ.apk.b64",
-  "base": "https://raw.githubusercontent.com/SHK-Squad-Official/sh-group/main/SH-Group-PCServ.apk.b64",
-  "raw": "https://raw.githubusercontent.com/SHK-Squad-Official/sh-group/main/SH-Group-PCServ.apk.b64",
-  "alt": "https://shk-squad-official.github.io/sh-group/SH-Group-PCServ.apk.b64",
-  "chunks": 16,
-  "sizes": [
-    1598114,
-    1598114,
-    1598114,
-    1598114,
-    1598114,
-    1598114,
-    1598114,
-    1598114,
-    1598114,
-    1598114,
-    1598114,
-    1598114,
-    1598114,
-    1598114,
-    1598114,
-    1598106
-  ],
-  "sha256": "68c92183de78f5d490888a4b37898b7c394f4dac6dd4fc490b3980414b297f5d",
-  "size": 25569816,
-  "chunkSha256": [
-    "de22eba1dabcb45768e77c6fa55917e9f0362dc92bfc3506d9da7b0eefceb225",
-    "964ddfd3c46d4e9d27a3ae84bc06092c29ecc36edced3e5488c8b068186c5d1b",
-    "35469ef83193cd686df196479813bb647616c8b476bf7291cb1ae9cae318b07d",
-    "23b686187f9eedb803b8496d406148446b5647e0006445bfb2088aa3d902bdd8",
-    "2f4499912647d857cacdf37cce34e9f99b8bc6818cf9678d1848f79fbbdd3296",
-    "b1ae5e1279748b52e16887fa42451c3ed369e0e634ff5f22d027abbd3db53f3b",
-    "6e7a6dc556ca0ee7d7dc585c0953ef9e867f3aedd65b3464b9b6680baeb4ee41",
-    "9e4acce24b2a88efca6a5045fcd1ab9667f36dd1898d4ae1eec0b2462cf48267",
-    "3f162faf827aafecbfc30afd63baf29b2b03220e1a39d6c7db8e54afa3526211",
-    "9807a38df95c74a9b9b95b1e242a2987d2be79be50a9c297670ffcd569d91f50",
-    "cfbf939761cb0232d47e0b27dfbd41b9ab9e0988da742cc29eded36221e75f7e",
-    "ab63d45bf59af9252b439b9bc1e49c8cbc9113a406d2bb10670ce3dbc0e848c2",
-    "d3dc34a515f409b70a3bcda4e46aee30aef782ad8e2d231b0556ba339b48a660",
-    "23a12455b7619a951b0e21ab1d4268fb6481fd9445e04dd5445257bd8eb804cb",
-    "7a15fd4bac925a05ac06473a5d1628dc71c72cca492a43fb1724549c4a055ec4",
-    "b44e3c857bdfc57e42008c308853bcdca892c8e01f26c2f0328b572ca74a1654"
-  ],
-  "apkSha256": "68c92183de78f5d490888a4b37898b7c394f4dac6dd4fc490b3980414b297f5d"
+ "versionCode": 1115,
+ "versionName": "pc-test-4.13",
+ "packageName": "com.shgroup.pcserver1",
+ "size": 33061247,
+ "sha256": "1da0c4842dbf69dd92ee6303f78e94665c205dcaeba83386b29f8803210b01d4",
+ "chunks": [
+  {
+   "index": 0,
+   "size": 2066328,
+   "sha256": "e35aa25f2c0c99146c5976c9043ebefce49c00b057bbce4117c055b65c063329"
+  },
+  {
+   "index": 1,
+   "size": 2066328,
+   "sha256": "3e92708ba934e53f814d9289d6f8b85fc0799192896493b55d42650770d8415c"
+  },
+  {
+   "index": 2,
+   "size": 2066328,
+   "sha256": "668ff77fa315c9c9f4b89e3cad34f9d19fe6d5d9bfb6c9c84fbeab246899f639"
+  },
+  {
+   "index": 3,
+   "size": 2066328,
+   "sha256": "3581e9bfab6ea4dcde1fbf13c0044100105114b42eab723002ea86db75af0f95"
+  },
+  {
+   "index": 4,
+   "size": 2066328,
+   "sha256": "320fe47e3d86a7033219dab776ad292488f7504de6532c332d22ebd08343ee4b"
+  },
+  {
+   "index": 5,
+   "size": 2066328,
+   "sha256": "6bce7641a84a27783fee0a22eddf9feac6002e19602fd90fcf078464328c0cc1"
+  },
+  {
+   "index": 6,
+   "size": 2066328,
+   "sha256": "c135e8840a109e2fd01323517bf2dd5f0a280795c88908d37c2a16ce29134166"
+  },
+  {
+   "index": 7,
+   "size": 2066328,
+   "sha256": "e84cd4656fa523f549234fb0b56ea907e35dcc99d116a0550894445d5104f384"
+  },
+  {
+   "index": 8,
+   "size": 2066328,
+   "sha256": "92b8453ea35d5a6ad1a9c9f7a2a85e2cfc9dd8d2a1baeb19570998698a07c286"
+  },
+  {
+   "index": 9,
+   "size": 2066328,
+   "sha256": "d223967c66e0184ab8eef91944ae1e465ff71b1fd3370de8f7a2717cfeb9e90c"
+  },
+  {
+   "index": 10,
+   "size": 2066328,
+   "sha256": "008108edb2426fa0b16f8a31a0718cef1cd655e5e836f6b255fa1d91e00de755"
+  },
+  {
+   "index": 11,
+   "size": 2066328,
+   "sha256": "b505dcccbc8d83f25bb406edbb23c9c08cdc064dac5e6a2f0b40ada200842f7b"
+  },
+  {
+   "index": 12,
+   "size": 2066328,
+   "sha256": "1178bb9f1628192f19052df1e3b5639964f297ac3ba312fd2dd148f3b90836ff"
+  },
+  {
+   "index": 13,
+   "size": 2066328,
+   "sha256": "d3337f923b915f352aeb99f75c918d1d9a9546fcda9ec3748a17a1bd0b770d69"
+  },
+  {
+   "index": 14,
+   "size": 2066328,
+   "sha256": "1fb36cb22d5ac84f5ad7b921e5eb10eaf08844b5f42b755eb5f58b0370c6a084"
+  },
+  {
+   "index": 15,
+   "size": 2066327,
+   "sha256": "f51324cd955ac97d0144cbeb45007357a2cc537fbfe1a0e10ebb31914b322b7c"
+  }
+ ]
 }
