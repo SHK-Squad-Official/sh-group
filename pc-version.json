@@ -1,6 +1,6 @@
 {
-  "versionCode": 1083,
-  "versionName": "pc-test-3.80",
+  "versionCode": 1085,
+  "versionName": "pc-test-3.82",
   "apk": "SH-Group-PCServ.apk.b64",
   "base": "https://raw.githubusercontent.com/SHK-Squad-Official/sh-group/main/SH-Group-PCServ.apk.b64",
   "raw": "https://raw.githubusercontent.com/SHK-Squad-Official/sh-group/main/SH-Group-PCServ.apk.b64",
@@ -24,7 +24,7 @@
     743797,
     743793
   ],
-  "sha256": "15a297362dbecb27d1c6b54840a34c8fe038994880fbd248f17b2ca057b3b294",
+  "sha256": "36454ac109a3169d5d0a1acfc681f6af0782d2950cfe3b51a3e343b2a3790c53",
   "size": 11900748,
   "chunkSha256": [
     "281af90bb3093029285fd70d1ce6e932d9e42de13a1899f54187a21700589264",
@@ -33,16 +33,16 @@
     "de67ca658d160bbbdfbeb1d8bb55d26e9049d2e77d06b9e29062760722fd5dbf",
     "692d8aee60d3053a214d67abdec885ab07f2510c3645e45ef15dd10924c02f83",
     "06fe45d446339315023f3fbc049cd9d15fc904b7bfa40701c251445f981105d3",
-    "6d6d28704c26d1c50845bbe5afc35b91889ea75a5f495f3a3150a9ef230f6623",
-    "478294dc44f8ebbabac95eff9823949d7960a2b01cdd761a88f699736e9f05bb",
-    "dae6615aa69b72358c851371e964b828b0bdcbb9d5173fd8ec93bd7e2cd0d851",
-    "5a49629cacdf9ca57fca99b4f34cab7086dd3baa51b10360d07a163afeccfc51",
-    "46819bb2e83bc2db7468af420932919dd711dfbb582132bb70a9880a52989d08",
-    "5637e5067775a8e81ac331907bb8b7f85e58bc6ebf7e9ce4259a2c25ed3eab7b",
-    "1593ebdc422ab4cae9ec4ac2101461babbdcee560d92d275153a079887291be0",
-    "eedb1e45c35e8f09ff05d642dd8230a06972fe482ad7379119950f1e09f66e4e",
-    "4cd297ec63daf63308c92dfda70171ef1931c5bbb8fa2d599efc19aa10498cd5",
-    "b60d5368c65340430230145ad0133f5dede2ebe393f84c5db3bb0fb59c395bde"
+    "dfc0ae89b5e89b44dda36ab489acbf8ba5d784e1c7eeacc72aebcda522abe5d9",
+    "cef5ed64862da78f44ef8d9b1a8436e44efd1c98bee3d0b6e8cef3411b4d0b47",
+    "f01b29af806d154c7ebffcbad32cc5696a89ae28f957c0a15074b2ad86de2e1a",
+    "d80443d956a76b70accef8f7039a3e40a4cd0c18a18bd20d7be8c64b5b9a2a10",
+    "e840a1f00d4d9f17a74fa15403398326d673f244c8ec52cefdc0a516fb268282",
+    "6e947e5fcb0220d8e99cc2de4acebd354d9ba50daccf5ff42599eb5e27f2b221",
+    "5ebe80cda039e9481f17b8e7543b3daa2422c49f6e6aecd7f3165188cb310520",
+    "24ffd5dde06a20ae0e2e2c5bdf520e24a3c4a515dd5649868a7eee91fb614c05",
+    "7a4a8aca42733f8aa4a2b2b8fcfba7b4c20b2c30b807f4f8d5a6ce79553f65a9",
+    "3978294379fb6cff8e5340ecdec12b8a3be8ec5daaa829abc42745de10061837"
   ],
-  "apkSha256": "15a297362dbecb27d1c6b54840a34c8fe038994880fbd248f17b2ca057b3b294"
+  "apkSha256": "36454ac109a3169d5d0a1acfc681f6af0782d2950cfe3b51a3e343b2a3790c53"
 }
