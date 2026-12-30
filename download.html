@@ -49,7 +49,11 @@ async function loadVer(kind){
  var app=APPS[kind];
  var rs=await Promise.allSettled(BASES.map(function(b){return fetchTO(b+app.verFile+'?t='+Date.now(),6000).then(function(r){if(!r.ok)throw 0;return r.json()})}));
  var best=null;rs.forEach(function(r){if(r.status==='fulfilled'&&r.value&&(!best||r.value.versionCode>best.versionCode))best=r.value});
- if(!best)throw new Error('version');app.ver=best;
+ if(!best)throw new Error('version');
+ // Board1195: version file-e chunks kokhono list, kokhono songkhya thake — dutoi cholbe.
+ if(Array.isArray(best.chunks)){best.sizes=best.chunks.map(function(c){return c.size});best.chunkSha256=best.chunks.map(function(c){return c.sha256});best.chunks=best.chunks.length}
+ if(!best.apk)best.apk=(kind==='pc'?'SH-Group-PCServ.apk.b64':'SH-Group-Native.apk.b64');
+ app.ver=best;
  if(kind==='pc')document.getElementById('ver').textContent='Latest '+best.versionName+' · code '+best.versionCode+' · '+(best.size/1048576).toFixed(1)+' MB · Free';
  return best;
 }
@@ -79,11 +83,11 @@ async function dl(kind,attempt){
  busy=true;var btn=document.getElementById('btn-'+kind),other=btn;
  btn.disabled=true;other.disabled=true;btn.textContent='Downloading…';prog(2);
  try{
-  var v=await loadVer(kind).catch(function(){return app.ver});if(!v)throw new Error('version');var n=v.chunks||8,parts=new Array(n),total=0,done=0;
-  // Board997 website fast: 8 chunk ekta ekta na, 8ta ekshathe parallel (Board1151)
+  var v=app.ver||await loadVer(kind),n=v.chunks||8,parts=new Array(n),total=0,done=0;
+  // Board997 website fast: 8 chunk ekta ekta na, 4ta ekshathe parallel
   var idx=0;
   async function worker(){while(idx<n){var i=idx++;parts[i]=await chunk(v,i);total+=parts[i].length;done++;var p=Math.round(done*100/n);prog(p);msg('Downloading '+app.label+' app '+v.versionName+' — '+p+'%');}}
-  await Promise.all([worker(),worker(),worker(),worker(),worker(),worker(),worker(),worker()]);
+  await Promise.all([worker(),worker(),worker(),worker()]);
   if(v.size&&total!==v.size)throw new Error('size');
   if(v.sha256&&window.crypto&&crypto.subtle){
    var all=new Uint8Array(total),off=0;
@@ -103,8 +107,4 @@ async function dl(kind,attempt){
  btn.disabled=false;other.disabled=false;busy=false;
 }
 loadVer('pc').catch(function(){});
-// Board1165: page khola thakleo latest version dekhabe, purono
-// cache-e atke thakbe na — 30s por por + tab-e firlei fresh check.
-setInterval(function(){if(!busy)loadVer('pc').catch(function(){})},30000);
-document.addEventListener('visibilitychange',function(){if(!document.hidden&&!busy)loadVer('pc').catch(function(){})});
 </script></body></html>
