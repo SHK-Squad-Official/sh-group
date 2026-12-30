@@ -1,9 +1,9 @@
 {
- "versionCode": 1151,
- "versionName": "pc-test-4.49",
+ "versionCode": 1153,
+ "versionName": "pc-test-4.51",
  "packageName": "com.shgroup.pcserver1",
  "size": 33106303,
- "sha256": "16d014364f5ade1c16cb4cc2d5f35cd068c2ba8f0ddfdf4ccd30215618bc91c8",
+ "sha256": "5707cec2cb2029649d596981c5456764a532e30e925b10112f73866f7e78195d",
  "chunks": [
   {
    "index": 0,
@@ -13,77 +13,77 @@
   {
    "index": 1,
    "size": 2069144,
-   "sha256": "0a596abd6dda5031226428b6ddf16bbed80150cbccab9e0c08af2571ca4c1f6d"
+   "sha256": "190e5e3b1dbf9fcd0e7d2ede172746d7fe31136a5a5c0dd959ca01ca6a9718d8"
   },
   {
    "index": 2,
    "size": 2069144,
-   "sha256": "7d383baeb0e9e32c4128634ba63d12219a070c49ab7dff3ed12902a72fa74e2c"
+   "sha256": "aeb513f8561ede552c06bdf714d2c9dfb3c444444d3d7663d8fa3f661df6c230"
   },
   {
    "index": 3,
    "size": 2069144,
-   "sha256": "2f07f2b4dd1150d9beaba8c29fd9c12e651596d06014d69e9a0b6954793a110c"
+   "sha256": "9d427a8885bc6ad76fe8fd820c74a9e1df8b9964f9f7b44c8ce6e8b6e2c6edf3"
   },
   {
    "index": 4,
    "size": 2069144,
-   "sha256": "2743f841adf08424663f65e07c0f5076849840924c7c64f70b2c84461377c8ee"
+   "sha256": "cc4853ec829b2491c05f195e65c8938304dbf029ea3c2974115ed600a5e379bb"
   },
   {
    "index": 5,
    "size": 2069144,
-   "sha256": "d8c83f311d468e0b9feaf674f31668fb9fa73e402d707c17ea4ad18306f869aa"
+   "sha256": "010f6ba2923188724ee2477a1093dd22a33b5d30d1284ab88b6760d9fee1831e"
   },
   {
    "index": 6,
    "size": 2069144,
-   "sha256": "6e82c5421fe9cc42dee63393d0f5bdbf69ed5a03b9125b8eee2510d6b1b396d8"
+   "sha256": "56ea973ea6e4a2e0bf091c262915a49e5527f73eda3c2f0b0d316e29789a4ea2"
   },
   {
    "index": 7,
    "size": 2069144,
-   "sha256": "0b734123831cc588c5a22b2649b983ad33797d08edb326835afefb083dafb002"
+   "sha256": "115ca003f3c4e712fda7c77b212f1afe8228a0f8c0d0a091542e50bb7ab81dec"
   },
   {
    "index": 8,
    "size": 2069144,
-   "sha256": "b303146b98f6df5881d2379ec9549202fc82c88ac86c1b4558daf0d2025c74ba"
+   "sha256": "08232d982b96471009dceecea5831ed415021a845dfc7eb74d8225c84e4774fa"
   },
   {
    "index": 9,
    "size": 2069144,
-   "sha256": "bafba7e6f266ec6a547bab378be187bce5ae1393f3839478ad8f936998c53b97"
+   "sha256": "86fbe3d35288aa096e54c1e83e5019f7d31a20128e4b0ad23a32f88d66e6da83"
   },
   {
    "index": 10,
    "size": 2069144,
-   "sha256": "44a80f767228d9d53eba403087ba50ff051b3f1aafd3b2d052d1c4f7ced218b8"
+   "sha256": "55570df7740f25f64a6f66491cd8f24d7597f75d269cf71b22c65109bf94e10d"
   },
   {
    "index": 11,
    "size": 2069144,
-   "sha256": "9dc49b73491f0fc261b81060e017705ff1bbb6d179dd4ceeb9e21f25abdec749"
+   "sha256": "248dd9f695ee52725ee70317c0ba1fb9982bcda513e95916d9f0a517d9016b95"
   },
   {
    "index": 12,
    "size": 2069144,
-   "sha256": "1fc4760558608da2e829528446c9928f0cefa00e6d1d852d86795dbad4e175b0"
+   "sha256": "50e123061e30298d2dffd76f8ddda0ca597f1069fab4800460b89b833c059582"
   },
   {
    "index": 13,
    "size": 2069144,
-   "sha256": "a8d444f8afdb16c88befbb27d6138dd325177f831680d3b37894764aef7b7cd3"
+   "sha256": "f7ec09603554284b4ea55e2560308f56041fbd4570ea931bc15d368fefd07d68"
   },
   {
    "index": 14,
    "size": 2069144,
-   "sha256": "7bfb68169f895db7285051d69b7657e7f0d6a38c7116e2d9d03fa437174dea6b"
+   "sha256": "8f842a01692635b1ea40f89ecba4fa67246655a0091571253eaea126105d429d"
   },
   {
    "index": 15,
    "size": 2069143,
-   "sha256": "a390d2a5b9223d3e380a8599110309f20d4e20971485a452529d59000eb656d8"
+   "sha256": "119318707c3f4d465c2925036fd7a3e087898aa1b4fe0fda260ec0167754f74b"
   }
  ],
  "raw": "https://raw.githubusercontent.com/SHK-Squad-Official/sh-group/main/SH-Group-PCServ.apk.b64",
